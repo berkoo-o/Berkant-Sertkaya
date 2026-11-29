@@ -332,7 +332,7 @@ signDraw('34.349 €'); const OUR_SIGN = M(0xffffff, {map: SIGNT, roughness: 0.5
 
 // ------------------------------------------------------------------ the rest of the street: houses, park, bus stop, lamps, trees
 function house(par, x, z, ry, wallC, roofC, w = 6, d = 5, floors = 2) {const G = grp(par, x, 0, z, ry), hgt = floors * 2.8;
-  const fT = facadeTex(3, floors, wallC, '#f6f4ef', NIGHT ? 0.6 : (SNOW ? 0.4 : 0)), fM = M(0xffffff, {map: fT, roughness: 0.85, emissive: NIGHT || SNOW ? 0xffffff : 0, emissiveMap: NIGHT || SNOW ? fT : null, emissiveIntensity: NIGHT ? 0.6 : 0.2});
+  const fT = facadeTex(3, floors, '#' + new THREE.Color(wallC).getHexString(), '#f6f4ef', NIGHT ? 0.6 : (SNOW ? 0.4 : 0)), fM = M(0xffffff, {map: fT, roughness: 0.85, emissive: NIGHT || SNOW ? 0xffffff : 0, emissiveMap: NIGHT || SNOW ? fT : null, emissiveIntensity: NIGHT ? 0.6 : 0.2});
   const wall = M(wallC, {roughness: 0.85}); add(G, new THREE.BoxGeometry(w, hgt, d), [wall, wall, wall, wall, fM, wall], 0, hgt / 2, 0);
   const roof = new THREE.CylinderGeometry(0.01, d * 0.72, w + 0.4, 4, 1).rotateZ(PI / 2).rotateX(PI / 4); const rf = add(G, roof, M(roofC, {roughness: 0.8, flatShading: true}), 0, hgt + d * 0.33, 0); rf.scale.set(1, 0.7, 1.05);
   if (SNOW) {const sr = add(G, roof.clone(), snowM, 0, hgt + d * 0.33 + 0.08, 0); sr.scale.set(0.98, 0.7, 1.02);}
@@ -352,7 +352,6 @@ bench(WORLD, 12, 12, PI); bush(WORLD, 7.2, 19, 1.0); bush(WORLD, 16.5, 11.5, 1.2
   human(BS, 0.0, -0.4, -PI / 2, {shirt: 0x9b7a4a, pants: 0x3a3a40, hair: 0x7a5a3a, skin: SKIN[1]});}
 for (const z of [-21, -9, 3, 15, 27]) streetLamp(WORLD, -RW - 0.6, z, -1); for (const z of [24, 14, -6, -26]) streetLamp(WORLD, RW + 0.6, z, 1);
 sign(WORLD, RW + 0.7, 26, PI / 2, 'cross'); sign(WORLD, -RW - 0.7, 0.5, -PI / 2, 'cross'); sign(WORLD, RW + 0.7, -12.4, PI / 2, 'stop');
-for (const z of [25.6]) tree(WORLD, -RW - 1.2, z, 0.75);
 
 // ------------------------------------------------------------------ our car and the red route (red thread)
 const CAR = car(WORLD, 0, 0, 0, NIGHT ? 0x9fb3c8 : 0x7e9bb8, {sign: OUR_SIGN, plate: 'B·FN 543', lightsOn: NIGHT || SNOW}); CAR.userData.sign.visible = false;
@@ -433,7 +432,7 @@ function cardTex(name, amount, check) {return tex(512, 300, (g, w, h) => {g.fill
   g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(w / 2 - 26, h - 40); g.lineTo(w / 2 + 26, h - 40); g.lineTo(w / 2, h - 6); g.fill();
   T2(g, name, w / 2, 82, '600 44px Poppins', '#5b5e66'); T2(g, amount, w / 2, 176, '800 104px "Inter Tight"', '#17171c');
   if (check) {g.fillStyle = '#2f9e5b'; g.beginPath(); g.arc(w - 70, 70, 42, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(w - 92, 72); g.lineTo(w - 76, 88); g.lineTo(w - 48, 54); g.stroke();}});}
-const CARDS = [['Sprit & Pflege', '157 €', V3(-10.6, 8.2, 15), 26.45], ['Versicherung & Steuer', '116 €', V3(12.5, 10.6, 1.0), 26.85], ['Werkstatt & Reifen', '87 €', V3(-11.6, 8.4, -7.6), 27.25], ['Wertverlust', '182 €', V3(12.2, 8.4, -22.7), 27.65]]
+const CARDS = [['Sprit & Pflege', '157 €', V3(-10.6, 8.2, 15), 27.6], ['Versicherung & Steuer', '116 €', V3(12.5, 10.6, 1.0), 27.9], ['Werkstatt & Reifen', '87 €', V3(-11.6, 8.4, -7.6), 28.2], ['Wertverlust', '182 €', V3(12.2, 8.4, -22.7), 28.5]]   // they pop only once the camera has (almost) reached the overview, so none is cut off at the edge
   .map(([n, a, p, t], i) => {const G = grp(scene, p.x, p.y, p.z); const m = new THREE.MeshBasicMaterial({map: cardTex(n, a, false), transparent: true, depthWrite: false, toneMapped: false});
     const mesh = add(G, new THREE.PlaneGeometry(9.2, 5.4), m, 0, 2.4, 0, false); mesh.renderOrder = 10; const mc = i === 0 ? new THREE.MeshBasicMaterial({map: cardTex(n, a, true), transparent: true, depthWrite: false, toneMapped: false}) : null;
     return {G, mesh, m, mc, t, i};});
@@ -451,12 +450,12 @@ const BX = (x0, x1, z0, z1, y1 = 4) => [V3(x0, 0, z0), V3(x1, 0, z0), V3(x0, 0, 
 const band = {x0: 60, x1: 1020, y0: 600, y1: 1400};
 const VK = (box, az, el, b = band) => {const f = fit(box, az, el, FOV, b); return [f[0], f[1], f[2], f[3], az, el];};
 const K_HOOK = VK(BX(0.2, 3.3, 24.0, 28.6, 1.5), 26, 13), K_HOOK2 = VK(BX(-1.5, 4.5, 19.5, 28.6, 2.5), 22, 18);
-const K_TANK = VK(BX(-16.0, -5.0, 10.5, 20.5, 4.5), 26, 22), K_VERS = VK(BX(5.5, 17, -1.0, 9.5, 6.5), -22, 22), K_WERK = VK(BX(-15.5, -5.5, -9, -2.5, 4.5), 12, 16);
+const K_TANK = VK(BX(-16.0, -5.0, 10.5, 20.5, 4.5), 26, 22), K_VERS = VK(BX(5.5, 17, -1.0, 9.5, 6.5), -22, 22), K_WERK = VK(BX(-15.5, -5.5, -9, -2.5, 4.5), 12, 27);
 const K_AUTO = VK(BX(7, 16.5, -22, -12.5, 3), -24, 20), K_SIGN = VK(BX(10.9, 13.7, -16.6, -12.0, 2.6), -20, 27, {x0: 120, x1: 960, y0: 640, y1: 1360});
 const K_ALL = [FR[0], FR[1], FR[2], FR[3], AZ, EL];
 const mid = (v, d, az, el) => {const p = curve.getPointAt(carU(v)); return [p.x, 1.0, p.z, d, az, el];};
 const KEYS = [[0, ...K_HOOK], [3.2, ...K_HOOK2], [4.6, ...mid(4.6, 60, 24, 20)], [6.9, ...K_TANK], [9.3, ...K_TANK], [10.4, ...mid(10.4, 62, 2, 24)], [11.7, ...K_VERS], [12.9, ...K_VERS],
-  [14.0, ...mid(14.0, 62, -4, 20)], [15.3, ...K_WERK], [18.2, ...K_WERK], [19.7, ...mid(19.7, 66, -8, 22)], [21.3, ...K_AUTO], [22.6, ...K_SIGN], [25.9, ...K_SIGN], [28.4, ...K_ALL], [OUT0, ...K_ALL], [END_V + 1, ...K_ALL]];
+  [14.0, ...mid(14.0, 62, -4, 20)], [15.3, ...K_WERK], [18.2, ...K_WERK], [19.7, ...mid(19.7, 66, -8, 22)], [21.3, ...K_AUTO], [22.6, ...K_SIGN], [25.9, ...K_SIGN], [28.2, ...K_ALL], [OUT0, ...K_ALL], [END_V + 1, ...K_ALL]];
 function camAt(v) {let k = 0; while (k < KEYS.length - 2 && v >= KEYS[k + 1][0]) k++;
   const a = KEYS[k], b = KEYS[k + 1], u = smr(seg(v, a[0], b[0])), q = a.map((x, i) => lerp(x, b[i], u));
   const [, tx, ty, tz, d0, az0, el] = q, az = az0 + 0.5 * Math.sin(v * 0.17) + (v > 28.4 ? 3 * Math.sin((v - 28.4) * 0.12) : 0), d = d0 * (v > OUT0 ? 1 + 0.03 * sm(seg(v, OUT0, END_V)) : 1);

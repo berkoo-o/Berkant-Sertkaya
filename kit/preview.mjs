@@ -15,6 +15,6 @@ const done = new Promise(r => enc.on('close', r)); const ready = new Map(); let 
 async function flush() {if (flushing) return; flushing = true; while (ready.has(next)) {const buf = ready.get(next); ready.delete(next); next++; if (!enc.stdin.write(buf)) await once(enc.stdin, 'drain');
   if (Date.now() - last > 60000) {last = Date.now(); console.log(`${next}/${n} · ${(next / ((Date.now() - t0) / 1000)).toFixed(2)} fps`);}} flushing = false;}
 await Promise.all(pages.map(async (p, w) => {for (let i = w; i < n; i += tabs) {while (i - next > 24) await new Promise(r => setTimeout(r, 10));
-  await p.evaluate(f => window.renderFrame(f), F0 + i * STEP); ready.set(i, await p.screenshot(FINAL ? {type: 'png'} : {type: 'jpeg', quality: 92})); flush();}}));
+  await p.evaluate(f => window.renderFrame(f), F0 + i * STEP); ready.set(i, await p.screenshot(FINAL ? {type: 'png', timeout: 300000} : {type: 'jpeg', quality: 92, timeout: 300000})); flush();}}));
 while (next < n) {await flush(); await new Promise(r => setTimeout(r, 10));}
 enc.stdin.end(); await done; await b.close(); console.log(`fertig: ${n} Bilder in ${((Date.now() - t0) / 60000).toFixed(1)} min`);

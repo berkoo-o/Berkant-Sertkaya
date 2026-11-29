@@ -19,7 +19,7 @@ for k, at in enumerate((4.45, 8.05, 11.8, 15.15, 21.55, 29.55, 33.8)): m.click(a
 m.pop(21.05, 0.07, 1.0); m.add(cut(rf('coin_single'), 0.0, 0.8, 0.002, 0.3), 27.3, 0.06)
 # camera pulls back to the whole street, the four labels pop in, the check mark for the petrol costs
 m.whoosh(26.1, 0.06, 0); m.whoosh(19.6, 0.05, 1)
-for at, r in ((26.45, 0.95), (26.85, 1.0), (27.25, 1.05), (27.65, 1.1)): m.pop(at, 0.05, r)
+for at, r in ((27.6, 0.95), (27.9, 1.0), (28.2, 1.05), (28.5, 1.1)): m.pop(at, 0.05, r)
 m.pop(38.35, 0.06, 1.3)
 m.outro()
 m.write('auto')
