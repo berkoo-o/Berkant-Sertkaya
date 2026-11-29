@@ -527,6 +527,7 @@ function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly);
   if (bokeh) bokeh.uniforms.focus.value = cam.position.distanceTo(CAR.position);
   GRADE.uniforms.t.value = v; outro(v);}
 window.setT = setT;
+window.inView = (lo, hi) => {cam.updateMatrixWorld(); const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); return f.intersectsBox(new THREE.Box3(V3(...lo), V3(...hi)));};   // used to find frames that a change does not touch
 window.TOTAL = Math.round((END_V + VO) * 30);
 window.renderFrame = f => {setT(f / 30 - VO); composer.render();};
 const VT = [1.5, 8.6, 12.4, 16.6, 24.5, 30.0];   // old test views → times
