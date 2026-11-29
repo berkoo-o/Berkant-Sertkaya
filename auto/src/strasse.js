@@ -197,8 +197,12 @@ function snowCap(par, w, d, x, y, z) {if (!SNOW) return; add(par, rb(w + 0.1, 0.
 
 // ------------------------------------------------------------------ stations
 const ST = new THREE.Group(); WORLD.add(ST);
+const PUMP = (() => {const c = document.createElement('canvas'); c.width = c.height = 128; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return {c, g: c.getContext('2d'), tex: t, last: ''};})();
+function pumpDraw(eur) {const k = eur.toFixed(2); if (k === PUMP.last) return; PUMP.last = k; const g = PUMP.g; g.fillStyle = '#0d2a2a'; g.fillRect(0, 0, 128, 128);
+  T2(g, k.replace('.', ',') + ' €', 64, 44, '600 26px Poppins', '#9ff2e0'); T2(g, (eur / 1.71).toFixed(1).replace('.', ',') + ' l', 64, 86, '600 22px Poppins', '#9ff2e0'); PUMP.tex.needsUpdate = true;}
+pumpDraw(0);
 // 1 Tankstelle (left front): canopy over two pump islands, shop along the left edge, price pylon at the road
-{const G = grp(ST, -10.6, 0, 15); plane(G, -6.9, 5.1, -5.5, 5.5, lotM, 0.04);
+{const G = grp(ST, -10.6, 0, 15); plane(G, -6.9, 5.1, -5.5, 5.5, lotM, 0.04); plane(G, -2.2, 5.1, 5.5, 8.6, lotM, 0.04);
   const canC = NIGHT ? 0xe9eef2 : 0xf3f5f6, accent = 0x1f8a8a;
   add(G, rb(9.6, 0.7, 7.4, 0.08), M(canC, {roughness: 0.4}), 0.6, 4.95, 0); add(G, rb(9.7, 0.22, 7.5, 0.06), M(accent, {roughness: 0.4}), 0.6, 4.62, 0);
   add(G, new THREE.PlaneGeometry(9.2, 7.0).rotateX(PI / 2), emitM(0xf4f6ff, 0.15, 0.8), 0.6, 4.5, 0, false); snowCap(G, 9.6, 7.4, 0.6, 5.3, 0);
@@ -207,9 +211,9 @@ const ST = new THREE.Group(); WORLD.add(ST);
   const pumpScreen = tex(128, 128, (g, w, h) => {g.fillStyle = '#0d2a2a'; g.fillRect(0, 0, w, h); T2(g, '43,18 €', 64, 44, '600 26px Poppins', '#9ff2e0'); T2(g, '26,4 l', 64, 86, '600 22px Poppins', '#9ff2e0');});
   for (const ix of [-1.8, 3.6]) {const I = grp(G, ix, 0, 0); add(I, rb(1.0, 0.2, 5.4, 0.06), concreteM, 0, 0.1, 0); for (const s of [-1, 1]) add(I, new THREE.CylinderGeometry(0.09, 0.09, 1.0, 10), M(0xe8c547, {roughness: 0.5}), 0, 0.6, s * 2.85);
     for (const pz of [-1.2, 1.2]) {const Pp = grp(I, 0, 0.2, pz); add(Pp, rb(0.7, 1.75, 0.5, 0.06), M(0xf1f3f4, {roughness: 0.4}), 0, 0.88, 0); add(Pp, rb(0.72, 0.3, 0.52, 0.05), M(accent, {roughness: 0.4}), 0, 1.65, 0);
-      for (const s of [-1, 1]) {add(Pp, new THREE.PlaneGeometry(0.42, 0.42), M(0xffffff, {map: pumpScreen, emissive: 0xffffff, emissiveMap: pumpScreen, emissiveIntensity: NIGHT ? 1.0 : 0.25}), s * 0.36, 1.15, 0, false).rotation.y = s * PI / 2;
+      for (const s of [-1, 1]) {const scr = ix < 0 && s > 0 ? PUMP.tex : pumpScreen; add(Pp, new THREE.PlaneGeometry(0.42, 0.42), M(0xffffff, {map: scr, emissive: 0xffffff, emissiveMap: scr, emissiveIntensity: NIGHT ? 1.0 : 0.35}), s * 0.36, 1.15, 0, false).rotation.y = s * PI / 2;
         for (const k of [-1, 1]) {add(Pp, rb(0.08, 0.22, 0.08, 0.02), M(k < 0 ? 0x2c2d31 : 0x2e8b3a, {roughness: 0.4}), s * 0.38, 0.75, k * 0.14, false);
-          const hose = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(s * 0.36, 1.4, k * 0.14), V3(s * 0.55, 0.9, k * 0.18), V3(s * 0.42, 0.62, k * 0.14)]), 12, 0.022, 6); add(Pp, hose, darkM, 0, 0, 0, false);}}}}
+          const hose = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(s * 0.36, 1.4, k * 0.14), V3(s * 0.47, 0.9, k * 0.18), V3(s * 0.4, 0.62, k * 0.14)]), 12, 0.022, 6); add(Pp, hose, darkM, 0, 0, 0, false);}}}}
   // shop with glass front facing the road (+x)
   const S = grp(G, -5.6, 0, 1.5); add(S, rb(2.6, 3.4, 7.6, 0.06), M(0xeef0f1, {roughness: 0.6}), 0, 1.7, 0); add(S, rb(2.8, 0.35, 7.8, 0.05), M(accent, {roughness: 0.4}), 0, 3.5, 0); snowCap(S, 2.8, 7.8, 0, 3.6, 0);
   const shopGlass = M(NIGHT ? 0xffe2b0 : 0x9cb4c4, {roughness: 0.08, metalness: 0.3, emissive: NIGHT ? 0xffd9a0 : 0x000000, emissiveIntensity: NIGHT ? 0.9 : 0});
@@ -221,7 +225,7 @@ const ST = new THREE.Group(); WORLD.add(ST);
   roofSign(S, 0.2, 3.7, 0, PI / 2, 'TANKSTELLE', '#1f8a8a', '#ffffff', 5.2);
   // extras: air pump, bins, ice box, gas cage, bollards
   {const A = grp(G, -3.0, 0, -4.8); add(A, rb(0.5, 1.2, 0.4, 0.06), M(0x3b78b8), 0, 0.6, 0); add(A, rb(0.36, 0.3, 0.05, 0.02), M(0xf3f3f3), 0, 0.9, 0.21, false);}
-  for (const bz of [-3.3, 3.3]) {add(G, new THREE.CylinderGeometry(0.25, 0.22, 0.75, 16), M(0x5a6b5f, {roughness: 0.6}), -1.8, 0.4, bz); add(G, new THREE.CylinderGeometry(0.27, 0.27, 0.06, 16), darkM, -1.8, 0.8, bz);}
+  for (const bz of [-1.2, 0.0]) {add(G, new THREE.CylinderGeometry(0.25, 0.22, 0.75, 16), M(0x5a6b5f, {roughness: 0.6}), -3.6, 0.4, bz); add(G, new THREE.CylinderGeometry(0.27, 0.27, 0.06, 16), darkM, -3.6, 0.8, bz);}
   add(G, rb(1.1, 0.9, 0.7, 0.05), M(0xeaf2f7), -3.6, 0.45, 5.0);
   // price pylon by the road
   const PY = grp(G, -5.6, 0, -4.4); add(PY, rb(0.4, 5.6, 0.4, 0.06), M(0xdfe3e6, {roughness: 0.4, metalness: 0.2}), 0, 2.8, 0);
@@ -233,11 +237,12 @@ const ST = new THREE.Group(); WORLD.add(ST);
   human(G, 3.65, 0.4, -PI / 2, {shirt: 0x37506b, pants: 0x2b2f38, hair: 0x2a1d16}).G.position.y = 0.2;   // a man refuelling at the second island
   car(G, 2.1, 0.6, PI / 2, 0xd9d6cf, {plate: 'M·KL 802', snowRoof: SNOW});}
 
+let MAILBOX = null;
 // 2 Versicherung (right): two-storey office facing the camera (+z), parking bays in front, a mailbox with the tax letter
 {const G = grp(ST, 11, 0, 4); plane(G, -5.5, 6.5, -5.5, 5.5, lotM, 0.04);
   const fT = facadeTex(4, 2, '#e4ded4', '#f7f5f0', NIGHT ? 0.55 : (SNOW ? 0.35 : 0)), fM = M(0xffffff, {map: fT, roughness: 0.8, emissive: NIGHT || SNOW ? 0xffffff : 0, emissiveMap: NIGHT || SNOW ? fT : null, emissiveIntensity: NIGHT ? 0.7 : 0.25});
   const sideT = facadeTex(3, 2, '#e4ded4', '#f7f5f0', NIGHT ? 0.4 : 0), sM = M(0xffffff, {map: sideT, roughness: 0.8, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? sideT : null, emissiveIntensity: 0.6});
-  const B = grp(G, 1.5, 0, -3.0); const wall = M(0xe4ded4, {roughness: 0.85});
+  const B = grp(G, 2.0, 0, -3.0); const wall = M(0xe4ded4, {roughness: 0.85});
   add(B, new THREE.BoxGeometry(7.4, 6.4, 5.0), [sM, sM, wall, wall, fM, wall], 0, 3.2, 0); add(B, rb(7.7, 0.3, 5.3, 0.05), M(0x5d6470, {roughness: 0.6}), 0, 6.5, 0); snowCap(B, 7.7, 5.3, 0, 6.65, 0);
   add(B, rb(1.8, 2.5, 0.12, 0.03), M(0x2e3640, {roughness: 0.3}), -2.6, 1.25, 2.52); add(B, new THREE.PlaneGeometry(1.5, 2.2), M(NIGHT ? 0xffe0b0 : 0x9db3c3, {roughness: 0.05, metalness: 0.3, emissive: NIGHT ? 0xffd090 : 0, emissiveIntensity: 0.8}), -2.6, 1.2, 2.59, false);
   add(B, rb(2.6, 0.12, 1.2, 0.03), M(0x5d6470), -2.6, 2.75, 3.0);   // canopy over the door
@@ -247,7 +252,7 @@ const ST = new THREE.Group(); WORLD.add(ST);
   for (let i = 0; i < 4; i++) {add(G, new THREE.BoxGeometry(0.1, 0.012, 4.6), paint, -2.3 + i * 2.6, 0.05, 2.6, false);}
   car(G, 4.2, 2.7, PI / 2, 0x41526b, {plate: 'K·AR 117', snowRoof: SNOW});
   // mailbox with the letter
-  const MB = grp(G, -6.0, 0.12, -3.0); add(MB, rb(0.12, 1.0, 0.12, 0.02), darkM, 0, 0.5, 0); add(MB, rb(0.55, 0.65, 0.42, 0.08), M(0xf2c230, {roughness: 0.45}), 0, 1.25, 0); add(MB, rb(0.35, 0.03, 0.05, 0.01), darkM, 0, 1.42, 0.22, false);
+  const MB = grp(G, -6.0, 0.12, -3.0); MAILBOX = MB; add(MB, rb(0.12, 1.0, 0.12, 0.02), darkM, 0, 0.5, 0); add(MB, rb(0.55, 0.65, 0.42, 0.08), M(0xf2c230, {roughness: 0.45}), 0, 1.25, 0); add(MB, rb(0.35, 0.03, 0.05, 0.01), darkM, 0, 1.42, 0.22, false);
   snowCap(MB, 0.5, 0.4, 0, 1.55, 0);
   bush(G, 5.6, 4.6, 1.1); bush(G, 5.8, -0.6, 1.0); tree(G, 5.6, -5.0, 0.9);
   // bike rack and planters by the entrance
@@ -255,6 +260,7 @@ const ST = new THREE.Group(); WORLD.add(ST);
   for (const px of [-0.4, 3.6]) {add(G, rb(0.8, 0.6, 0.8, 0.05), concreteM, px, 0.42, -0.1); bush(G, px, -0.1, 0.6).position.y = 0.72;}
   human(G, -1.6, 0.6, 0.4, {shirt: 0x8a5a7a, pants: 0x34363d, hair: 0x6b4a2c, skin: SKIN[1]});}
 
+const ARMS = [];
 // 3 Werkstatt (left): hall with doors on the front (+z, open) and back, a lift in the middle, tyre rack outside
 {const G = grp(ST, -10.6, 0, -7); plane(G, -6.9, 5.1, -5.5, 5.5, lotM, 0.04);
   const H2 = grp(G, -1.0, 0, -0.6); const wallT = tex(512, 256, (g, w, h) => {g.fillStyle = '#d8d4cc'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 2; for (let x = 0; x < w; x += 24) {g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();}}, [3, 1]);
@@ -266,13 +272,14 @@ const ST = new THREE.Group(); WORLD.add(ST);
   plane(H2, -HW / 2, HW / 2, -HD / 2, HD / 2, floor, 0.06);
   for (const s of [-1, 1]) {const z = s * HD / 2; add(H2, new THREE.BoxGeometry(HW + 0.3, 1.0, 0.3), wm, 0, HH - 0.5, z);   // lintel over the open doors
     add(H2, new THREE.BoxGeometry(1.2, HH - 1.0, 0.3), wm, -HW / 2 + 0.6, (HH - 1.0) / 2, z); add(H2, new THREE.BoxGeometry(1.2, HH - 1.0, 0.3), wm, HW / 2 - 0.6, (HH - 1.0) / 2, z);
-    add(H2, new THREE.BoxGeometry(0.7, HH - 1.0, 0.3), wm, 0, (HH - 1.0) / 2, z);
+    if (s < 0) add(H2, new THREE.BoxGeometry(0.7, HH - 1.0, 0.3), wm, 0, (HH - 1.0) / 2, z);
     for (const dx of [-1.85, 1.85]) {add(H2, rb(2.5, 0.5, 0.5, 0.1), M(0x9aa1ab, {roughness: 0.5, metalness: 0.4}), dx, HH - 1.2, z + s * 0.1);}}   // rolled-up doors
   // lifts: one with a car up in the far bay, one empty (our car drives on)
   for (const lx of [-1.85, 1.85]) {for (const s of [-1, 1]) add(H2, rb(0.3, 3.0, 0.3, 0.05), M(0x2f5f9e, {roughness: 0.45}), lx + s * 1.35, 1.5, 1.4);
     add(H2, rb(3.0, 0.15, 0.3, 0.04), M(0x2f5f9e), lx, 3.0, 1.4);}
-  const up = car(H2, -1.85, 1.4, 0, 0x6e7a5e, {plate: 'S·WE 33'}); up.rotation.y = PI / 2; up.position.y = 1.5;
-  for (const s of [-1, 1]) for (const k of [-1, 1]) add(H2, rb(0.9, 0.08, 0.12, 0.02), darkM, -1.85 + s * 0.8, 1.48, 1.4 + k * 1.3).rotation.y = s * 0.4;
+  const up = car(H2, -1.85, 1.4, 0, 0x6e7a5e, {plate: 'S·WE 33'}); up.rotation.y = PI / 2; up.position.y = 1.2;
+  for (const s of [-1, 1]) for (const k of [-1, 1]) add(H2, rb(0.9, 0.08, 0.12, 0.02), darkM, -1.85 + s * 0.8, 1.18, 1.4 + k * 1.3).rotation.y = s * 0.4;
+  for (const s of [-1, 1]) for (const k of [-1, 1]) {const a = grp(H2, 1.85 + s * 1.35, 0.25, 1.4); const arm = add(a, rb(0.85, 0.07, 0.12, 0.02), darkM, -s * 0.42, 0, 0); a.rotation.y = -s * k * 0.95; a.userData.k = k; ARMS.push(a);}
   // tool wall, toolbox, compressor, oil drums
   add(H2, new THREE.PlaneGeometry(4.5, 1.6).rotateY(PI / 2), pic(512, 180, (g, w, h) => {g.fillStyle = '#8f949c'; g.fillRect(0, 0, w, h); for (let y = 10; y < h; y += 16) for (let x = 10; x < w; x += 16) {g.fillStyle = '#6e737a'; g.fillRect(x, y, 3, 3);}
     for (let i = 0; i < 22; i++) {g.fillStyle = ['#2b2c30', '#c9cdd3', '#3a6fb0', '#d9a33a'][i % 4]; g.fillRect(14 + i * 22, 30 + (i % 3) * 40, 8, 40 + (i % 2) * 30);}}), -HW / 2 + 0.17, 2.4, 0.5, false);
@@ -286,16 +293,18 @@ const ST = new THREE.Group(); WORLD.add(ST);
   for (const s of [-1, 1]) for (const k of [-1, 1]) add(TR, rb(0.06, 2.0, 0.06, 0.02), metalM, s * 0.4, 1.0, k * 1.35);
   for (let r = 0; r < 3; r++) {add(TR, rb(0.9, 0.04, 2.8, 0.01), metalM, 0, 0.2 + r * 0.7, 0, false); for (let i = 0; i < 5; i++) add(TR, new THREE.TorusGeometry(0.24, 0.1, 10, 20), M(0x1d1d20, {roughness: 0.85}), 0, 0.5 + r * 0.7, -1.1 + i * 0.55).rotation.y = 0;}
   for (let i = 0; i < 4; i++) add(G, new THREE.TorusGeometry(0.28, 0.11, 10, 20).rotateX(PI / 2), M(0x1d1d20, {roughness: 0.85}), 4.2, 0.18 + i * 0.22, 2.4);
-  human(H2, -0.1, 2.9, -0.5, {shirt: 0x2f4f7a, pants: 0x2f4f7a, vest: 0x2f4f7a, hair: 0x1e1612, skin: SKIN[2], cap: 0x2a2c31});
-  tree(G, -5.6, 4.6, 0.8, 'fir'); bush(G, -5.8, -4.6, 1.2);}
+  human(H2, -1.0, 3.3, -0.4, {shirt: 0x2f4f7a, pants: 0x2f4f7a, vest: 0x2f4f7a, hair: 0x1e1612, skin: SKIN[2], cap: 0x2a2c31});
+  tree(G, -5.6, 4.6, 0.8, 'fir'); plane(G, -1.2, 5.1, -11.5, -5.5, lotM, 0.04);}
 function chromeLine() {return M(0xc9cdd3, {roughness: 0.3, metalness: 0.8});}
 
 // 4 Autohaus (right back): glass showroom facing the camera, a row of used cars with price signs, flags
 const priceSign = (txt, red) => M(0xffffff, {map: tex(256, 154, (g, w, h) => {g.fillStyle = red ? '#E01E2B' : '#ffffff'; g.fillRect(0, 0, w, h); if (!red) {g.strokeStyle = '#d6d6d6'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);}
   T2(g, txt, w / 2, h / 2 + 4, '800 60px "Inter Tight"', red ? '#ffffff' : '#16161a');}), roughness: 0.5, side: THREE.DoubleSide, ...(red ? {emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.35 : 0.06} : {})});
-const OUR_SIGN = priceSign('34.349 €', true);
-{const G = grp(ST, 11, 0, -18.5); plane(G, -5.5, 6.5, -6.0, 6.0, lotM, 0.04);
-  const SR = grp(G, 1.2, 0, -3.4); const frameM = M(0x30343b, {roughness: 0.4, metalness: 0.5});
+const SIGNC = document.createElement('canvas'); SIGNC.width = 256; SIGNC.height = 154; const SIGNT = new THREE.CanvasTexture(SIGNC); SIGNT.colorSpace = THREE.SRGBColorSpace; SIGNT.anisotropy = 8;
+let signLast = ''; function signDraw(txt) {if (txt === signLast) return; signLast = txt; const g = SIGNC.getContext('2d'); g.fillStyle = '#E01E2B'; g.fillRect(0, 0, 256, 154); T2(g, txt, 128, 81, '800 58px "Inter Tight"', '#ffffff'); SIGNT.needsUpdate = true;}
+signDraw('34.349 €'); const OUR_SIGN = M(0xffffff, {map: SIGNT, roughness: 0.5, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: SIGNT, emissiveIntensity: NIGHT ? 0.35 : 0.1});
+{const G = grp(ST, 11, 0, -18.5); plane(G, -5.5, 6.5, -7.6, 6.7, lotM, 0.04);
+  const SR = grp(G, 1.2, 0, -4.2); const frameM = M(0x30343b, {roughness: 0.4, metalness: 0.5});
   add(SR, rb(9.6, 0.5, 4.6, 0.05), M(0xeceff2, {roughness: 0.5}), 0, 4.75, 0); snowCap(SR, 9.6, 4.6, 0, 5.0, 0);
   add(SR, new THREE.BoxGeometry(9.4, 0.1, 4.4), M(0xd9dce0, {roughness: 0.3}), 0, 0.12, 0);
   add(SR, new THREE.BoxGeometry(9.4, 4.5, 0.2), M(0xe2e5e9, {roughness: 0.7}), 0, 2.3, -2.2);   // back wall
@@ -310,9 +319,9 @@ const OUR_SIGN = priceSign('34.349 €', true);
   roofSign(SR, 0, 5.0, 0.6, 0, 'AUTOHAUS', '#ffffff', '#24272e', 5.4);
   // row of used cars facing the camera with white price signs; our car takes the free slot (x = 1.0)
   const cols = [0x8d9299, 0x2e3a4d, 0xc9c1b0, 0x5f7f6d];
-  [[-4.2, '18.900 €'], [-1.6, '21.450 €'], [3.6, '16.990 €']].forEach(([x, p], i) => {car(G, x, 2.4, -PI / 2, cols[i], {plate: 'GW ' + (40 + i), sign: priceSign(p, false), lightsOn: false, snowRoof: SNOW});
-    add(G, new THREE.BoxGeometry(0.1, 0.012, 4.6), paint, x + 1.3, 0.05, 2.4, false);});
-  add(G, new THREE.BoxGeometry(0.1, 0.012, 4.6), paint, -5.5, 0.05, 2.4, false);
+  [[-4.4, '18.900 €'], [-2.0, '21.450 €']].forEach(([x, p], i) => {car(G, x, 4.2, -PI / 2, cols[i], {plate: 'GW ' + (40 + i), sign: priceSign(p, false), lightsOn: false, snowRoof: SNOW});
+    add(G, new THREE.BoxGeometry(0.1, 0.012, 4.6), paint, x + 1.3, 0.05, 4.2, false);});
+  add(G, new THREE.BoxGeometry(0.1, 0.012, 4.6), paint, -5.5, 0.05, 4.2, false);
   // flags and a pennant line
   for (const [fx, c] of [[-5.0, 0xf2f2f2], [-3.8, 0x24272e], [5.6, 0xf2f2f2], [6.0, 0x24272e]]) {add(G, new THREE.CylinderGeometry(0.05, 0.05, 6, 8), metalM, fx, 3.0, 5.4);
     const fg = new THREE.PlaneGeometry(0.7, 2.4, 6, 1); const fl = add(G, fg, M(c, {roughness: 0.8, side: THREE.DoubleSide}), fx + 0.38, 4.6, 5.4, false); fl.name = 'flag';}
@@ -332,7 +341,7 @@ function house(par, x, z, ry, wallC, roofC, w = 6, d = 5, floors = 2) {const G =
   return G;}
 bush(WORLD, -7.2, 6.6, 1.2); bush(WORLD, -15.8, 7.4, 1.0); bush(WORLD, -12.5, 2.0, 0.9); bench(WORLD, -10.5, 6.0, 0); bench(WORLD, -14.0, 3.5, PI / 2); tree(WORLD, -16.2, 1.0, 0.85, 'fir');
 {const sb = grp(WORLD, -11.0, 0, 2.6); add(sb, rb(2.4, 0.3, 2.4, 0.05), M(0xb48a5a, {roughness: 0.9}), 0, 0.15, 0); add(sb, new THREE.BoxGeometry(2.1, 0.06, 2.1), M(SNOW ? 0xf3f5f8 : 0xe9d8b0, {roughness: 1}), 0, 0.28, 0);}
-house(WORLD, -11.5, -21.5, 0, 0xd5dde3, 0x5f6a78, 7, 6, 2); tree(WORLD, -7.2, -25.5, 1.0, 'fir'); bush(WORLD, -15.5, -15.5, 1.1);
+house(WORLD, -12.0, -24.2, 0, 0xd5dde3, 0x5f6a78, 7, 5.4, 2); tree(WORLD, -7.2, -25.5, 1.0, 'fir'); bush(WORLD, -15.5, -15.5, 1.1);
 // right front: small park with a bench, bus stop on the walkway
 for (const [tx, tz, s, k] of [[9, 14, 1.0, 'round'], [14.5, 17, 1.15, 'fir'], [9.5, 23, 0.9, 'round'], [15, 24.5, 1.0, 'round']]) tree(WORLD, tx, tz, s, k);
 bench(WORLD, 12, 12, PI); bush(WORLD, 7.2, 19, 1.0); bush(WORLD, 16.5, 11.5, 1.2);
@@ -343,12 +352,12 @@ bench(WORLD, 12, 12, PI); bush(WORLD, 7.2, 19, 1.0); bush(WORLD, 16.5, 11.5, 1.2
   human(BS, 0.0, -0.4, -PI / 2, {shirt: 0x9b7a4a, pants: 0x3a3a40, hair: 0x7a5a3a, skin: SKIN[1]});}
 for (const z of [-21, -9, 3, 15, 27]) streetLamp(WORLD, -RW - 0.6, z, -1); for (const z of [24, 14, -6, -26]) streetLamp(WORLD, RW + 0.6, z, 1);
 sign(WORLD, RW + 0.7, 26, PI / 2, 'cross'); sign(WORLD, -RW - 0.7, 0.5, -PI / 2, 'cross'); sign(WORLD, RW + 0.7, -12.4, PI / 2, 'stop');
-for (const z of [26, 22]) tree(WORLD, -RW - 1.2, z, 0.75);
+for (const z of [25.6]) tree(WORLD, -RW - 1.2, z, 0.75);
 
 // ------------------------------------------------------------------ our car and the red route (red thread)
-const CAR = car(WORLD, 0, 0, 0, NIGHT ? 0x9fb3c8 : 0x7e9bb8, {sign: OUR_SIGN, plate: 'B·FN 543'}); CAR.userData.sign.visible = false;
-const ROUTE = [[1.75, 27], [1.75, 22.5], [0.2, 20.4], [-4.5, 19.6], [-8.6, 19.0], [-10.6, 17.4], [-10.9, 15.0], [-10.9, 12.6], [-9.4, 10.6], [-4.5, 9.8], [0, 9.5], [4.8, 8.8], [7.0, 7.6], [7.4, 6.2], [7.4, 2.0], [6.4, -1.0],
-  [2.0, -2.0], [-4.0, -2.2], [-8.6, -2.6], [-9.8, -4.0], [-9.8, -7.6], [-9.8, -11.2], [-8.6, -13.0], [-4.0, -13.8], [1.6, -14.4], [5.6, -15.6], [9.6, -17.0], [12.0, -16.6], [12.0, -15.6]];
+const CAR = car(WORLD, 0, 0, 0, NIGHT ? 0x9fb3c8 : 0x7e9bb8, {sign: OUR_SIGN, plate: 'B·FN 543', lightsOn: NIGHT || SNOW}); CAR.userData.sign.visible = false;
+const ROUTE = [[1.75, 27], [1.75, 24.6], [0.2, 22.7], [-4.0, 22.2], [-8.4, 22.1], [-10.3, 21.3], [-10.7, 19.8], [-10.7, 16.33], [-10.7, 13.4], [-10.3, 11.6], [-8.6, 10.3], [-5.5, 9.8], [-2.0, 9.6], [2.0, 9.3], [4.8, 8.8], [7.0, 7.6], [7.4, 6.2], [7.4, 2.0], [7.1, -0.7], [5.0, -1.3], [3.0, -1.2], [-4.0, -1.2], [-7.4, -1.3], [-9.3, -2.1], [-9.8, -3.4], [-9.8, -4.87], [-9.8, -11.0], [-9.8, -13.6], [-9.3, -15.8],
+  [-6.8, -18.2], [-2.0, -18.6], [3.0, -18.7], [6.0, -18.7], [8.5, -18.55], [10.5, -18.0], [11.8, -17.1], [12.3, -16.3], [12.3, -15.63]];
 const curve = new THREE.CatmullRomCurve3(ROUTE.map(([x, z]) => V3(x, 0.06, z)), false, 'centripetal', 0.5);
 const NSEG = 900, rPos = [], rIdx = [];
 for (let i = 0; i <= NSEG; i++) {const u = i / NSEG, p = curve.getPointAt(u), t = curve.getTangentAt(u), n = V3(-t.z, 0, t.x).normalize().multiplyScalar(0.2);
@@ -357,8 +366,9 @@ const rGeo = new THREE.BufferGeometry(); rGeo.setAttribute('position', new THREE
 const routeM = new THREE.MeshStandardMaterial({color: RED, emissive: RED, emissiveIntensity: NIGHT ? 1.4 : 0.35, roughness: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2});
 const ROUTE_MESH = add(WORLD, rGeo, routeM, 0, 0, 0, false);
 const nearU = (x, z) => {let best = 0, bd = 1e9; for (let i = 0; i <= 2000; i++) {const p = curve.getPointAt(i / 2000), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) {bd = d; best = i / 2000;}} return best;};
-const STOPS = [0, nearU(-10.9, 15.0), nearU(7.4, 4.6), nearU(-9.8, -6.2), 1];   // route progress at start, Tankstelle, Versicherung, Werkstatt (lift), Autohaus
-function placeCar(u, liftY = 0) {const p = curve.getPointAt(clamp(u, 0, 1)), t = curve.getTangentAt(clamp(u, 0.0005, 0.9995)); CAR.position.set(p.x, 0.02 + liftY, p.z); CAR.rotation.y = Math.atan2(-t.z, t.x);
+const STOPS = [0, nearU(-10.7, 16.33), nearU(7.4, 5.93), nearU(-9.8, -4.87), 1];   // the route is the path of the rear axle   // route progress at start, Tankstelle, Versicherung, Werkstatt (lift), Autohaus
+function placeCar(u, liftY = 0) {const p = curve.getPointAt(clamp(u, 0, 1)), t = curve.getTangentAt(clamp(u, 0.0005, 0.9995)), a = Math.atan2(-t.z, t.x);
+  CAR.position.set(p.x + Math.cos(a) * 1.33, 0.02 + liftY, p.z - Math.sin(a) * 1.33); CAR.rotation.y = a;
   rGeo.setDrawRange(0, Math.max(0, Math.floor(clamp(u) * NSEG)) * 6);}
 
 // ------------------------------------------------------------------ light
@@ -368,7 +378,7 @@ const sun = new THREE.DirectionalLight(LOOK.sun[0], LOOK.sun[1]);
   sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.04; Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 10, far: 140});}
 if (!NIGHT) {const f = new THREE.DirectionalLight(0xfff6ee, SNOW ? 0.35 : 0.45); f.position.set(-20, 30, 40); scene.add(f);}
 // our car's headlights at night
-if (NIGHT) {const hl = new THREE.SpotLight(0xfff2d8, 40, 18, 0.5, 0.6, 1.4); hl.position.set(2.0, 0.7, 0); hl.target.position.set(8, 0, 0); CAR.add(hl, hl.target);}
+if (NIGHT || SNOW) {const hl = new THREE.SpotLight(0xfff2d8, NIGHT ? 40 : 12, 18, 0.5, 0.6, 1.4); hl.position.set(2.0, 0.7, 0); hl.target.position.set(8, 0, 0); CAR.add(hl, hl.target);}
 
 // falling snow
 let FLAKES = null;
@@ -407,30 +417,129 @@ const GRADE = new ShaderPass({uniforms: {tDiffuse: {value: null}, t: {value: 0},
     void main(){vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; q.x *= 0.62; float d = length(q); c.rgb *= tint; c.rgb = mix(c.rgb, smoothstep(0.0, 1.0, c.rgb), con); float l = dot(c.rgb, vec3(0.299, 0.587, 0.114)); c.rgb = mix(vec3(l), c.rgb, sat); c.rgb *= 1.0 - vig * smoothstep(0.18, 0.62, d); c.rgb += (h(vUv * vec2(1080.0, 1920.0)) - 0.5) * grain; gl_FragColor = c;}`});
 composer.addPass(GRADE);
 
-// ------------------------------------------------------------------ test views (the timeline follows after the look is chosen)
-const $ = id => document.getElementById(id);
+// ------------------------------------------------------------------ timeline (voice times, voice/words.json Take 1; the voice starts at 0.15 s in the video)
+const VO = 0.15, OUT0 = 46.15, END_V = 49.9;
+const WORDS = (await (await fetch('voice/words.json')).json()).words;
+const eo = u => 1 - Math.pow(1 - u, 3), smr = u => u * u * u * (u * (u * 6 - 15) + 10);
+const back = u => {if (u <= 0) return 0; if (u >= 1) return 1; const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);};
+// drive profile: smooth start, steady middle, smooth stop
+const trap = (x, r = 0.3) => {x = clamp(x); if (x < r) return 0.5 * x * x / (r * (1 - r)); if (x > 1 - r) return 1 - 0.5 * (1 - x) * (1 - x) / (r * (1 - r)); return (x - r / 2) / (1 - r);};
+const DRIVES = [[1.0, 6.6, STOPS[0], STOPS[1]], [9.4, 11.4, STOPS[1], STOPS[2]], [12.95, 15.0, STOPS[2], STOPS[3]], [18.45, 21.0, STOPS[3], STOPS[4]]];
+const carU = v => {let u = STOPS[0]; for (const [a, b, u0, u1] of DRIVES) {if (v >= b) u = u1; else if (v > a) return lerp(u0, u1, trap(seg(v, a, b))); else return u;} return u;};
+const LIFT = v => 1.2 * sm(seg(v, 15.35, 16.15)) * (1 - sm(seg(v, 17.45, 18.25)));
+const ROUTE_LEN = curve.getLength();
+// 3D labels over the stations (overview): name and monthly amount, billboard cards
+function cardTex(name, amount, check) {return tex(512, 300, (g, w, h) => {g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, w, h);
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(w / 2 - 26, h - 40); g.lineTo(w / 2 + 26, h - 40); g.lineTo(w / 2, h - 6); g.fill();
+  T2(g, name, w / 2, 82, '600 44px Poppins', '#5b5e66'); T2(g, amount, w / 2, 176, '800 104px "Inter Tight"', '#17171c');
+  if (check) {g.fillStyle = '#2f9e5b'; g.beginPath(); g.arc(w - 70, 70, 42, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(w - 92, 72); g.lineTo(w - 76, 88); g.lineTo(w - 48, 54); g.stroke();}});}
+const CARDS = [['Sprit & Pflege', '157 €', V3(-10.6, 8.2, 15), 26.45], ['Versicherung & Steuer', '116 €', V3(12.5, 10.6, 1.0), 26.85], ['Werkstatt & Reifen', '87 €', V3(-11.6, 8.4, -7.6), 27.25], ['Wertverlust', '182 €', V3(12.2, 8.4, -22.7), 27.65]]
+  .map(([n, a, p, t], i) => {const G = grp(scene, p.x, p.y, p.z); const m = new THREE.MeshBasicMaterial({map: cardTex(n, a, false), transparent: true, depthWrite: false, toneMapped: false});
+    const mesh = add(G, new THREE.PlaneGeometry(9.2, 5.4), m, 0, 2.4, 0, false); mesh.renderOrder = 10; const mc = i === 0 ? new THREE.MeshBasicMaterial({map: cardTex(n, a, true), transparent: true, depthWrite: false, toneMapped: false}) : null;
+    return {G, mesh, m, mc, t, i};});
+// the tax letter that drops into the mailbox, and the year card above the car at the dealership
+const LETTER = grp(scene, 0, 0, 0); {const lt = tex(256, 160, (g, w, h) => {g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9d3c4'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+    g.strokeStyle = '#c9c1ae'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, 4); g.lineTo(w / 2, h * 0.55); g.lineTo(w - 4, 4); g.stroke(); T2(g, 'Kfz-Steuer', w / 2, h * 0.78, '800 34px "Inter Tight"', '#26375a');});
+  add(LETTER, new THREE.PlaneGeometry(0.62, 0.39), M(0xffffff, {map: lt, roughness: 0.7, side: THREE.DoubleSide}), 0, 0, 0, false);}
+const YEARC = document.createElement('canvas'); YEARC.width = 256; YEARC.height = 128; const YEART = new THREE.CanvasTexture(YEARC); YEART.colorSpace = THREE.SRGBColorSpace; let yearLast = '';
+function yearDraw(y) {if (y === yearLast) return; yearLast = y; const g = YEARC.getContext('2d'); g.clearRect(0, 0, 256, 128); g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, 244, 116, 26); g.fill();
+  g.fillStyle = '#5b5e66'; g.fillRect(6, 6, 244, 30); T2(g, 'Jahr', 128, 22, '600 20px Poppins', '#ffffff'); T2(g, y, 128, 80, '800 58px "Inter Tight"', '#17171c'); YEART.needsUpdate = true;}
+yearDraw('2026'); const YEAR = grp(scene, 0, 0, 0); {const m = new THREE.MeshBasicMaterial({map: YEART, transparent: true, depthWrite: false, toneMapped: false}); const ym = add(YEAR, new THREE.PlaneGeometry(1.7, 0.85), m, 0, 0, 0, false); ym.renderOrder = 10;}
+
+// ------------------------------------------------------------------ camera keys
 const BX = (x0, x1, z0, z1, y1 = 4) => [V3(x0, 0, z0), V3(x1, 0, z0), V3(x0, 0, z1), V3(x1, 0, z1), V3(x0, y1, z0), V3(x1, y1, z0), V3(x0, y1, z1), V3(x1, y1, z1)];
-const VIEWS = [
-  {u: 0.02, title: 'Was kostet dein Auto<br>im Monat?', sub: 'Dein Auto kostet dich wahrscheinlich doppelt so viel, wie du denkst.', box: BX(-0.5, 4.0, 22.5, 27.5, 1.6), az: 24, el: 15},
-  {u: STOPS[1], num: ['157 €', 'im Monat für Sprit und Pflege'], sub: 'Fürs Tanken und die Pflege zahlst du rund 160 Euro im Monat.', box: BX(-16.5, -4.5, 10, 20.5, 4.5), az: 26, el: 22},
-  {u: STOPS[2], num: ['116 €', 'im Monat für Versicherung und Steuer'], sub: 'Versicherung und Steuer kosten etwa 115 Euro,', box: BX(5.5, 17, -1, 9.5, 6.5), az: -22, el: 22},
-  {u: STOPS[3], lift: 1.5, num: ['87 €', 'im Monat für Werkstatt und Reifen'], sub: 'Werkstatt und Reifen noch einmal knapp 90.', box: BX(-15.5, -5.5, -9, -2.5, 4.5), az: 12, el: 16},
-  {u: STOPS[4], sign: true, num: ['182 €', 'Wertverlust im Monat, in 5 Jahren 10.920 €'], sub: 'Der größte Posten fehlt aber noch: der Wertverlust.', box: BX(7, 16.5, -21, -13, 3), az: -24, el: 20},
-  {u: 1.0, sign: true, num: ['543 €', 'im Monat für einen neuen VW Golf'], sub: 'Zusammen sind das über 540 Euro im Monat.', all: true}];
-VIEWS.forEach(V => {if (V.box) V.fr = fit(V.box, V.az, V.el, FOV, {x0: 60, x1: 1020, y0: 600, y1: 1400});});
-const SRC = 'Quelle: ADAC-Autokosten, VW Golf 1.5 TSI GOAL, 5 Jahre, 15.000 km im Jahr · Modell vereinfacht';
-function show(k, time = 3) {const V = VIEWS[k]; placeCar(V.u, V.lift ?? 0); CAR.userData.sign.visible = !!V.sign;
-  if (V.all) {const [x, y, z, d] = FR; setCam([x, y, z], d, AZ, EL);} else setCam(V.fr.slice(0, 3), V.fr[3], V.az, V.el);
-  $('title').innerHTML = V.title || ''; $('title').style.opacity = V.title ? 1 : 0;
-  if (V.num) {$('num').innerHTML = V.num[0] + '<small>' + V.num[1] + '</small>'; $('num').style.opacity = 1;} else $('num').style.opacity = 0;
-  $('sub').textContent = V.sub; $('sub').style.opacity = 1; $('src').textContent = SRC; $('src').style.opacity = 1;
-  for (const w of CAR.userData.wheels) w.rotation.z = -time * 3;
-  ST.traverse(o => {if (o.name === 'flag') {const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) {const x = p.getX(i); p.setZ(i, Math.sin(x * 6 + time * 4 + p.getY(i)) * 0.06 * (x + 0.35));} p.needsUpdate = true;}});
-  if (FLAKES) {const p = FLAKES.geometry.attributes.position, b = FLAKES.userData.base; for (let i = 0; i < p.count; i++) {p.setY(i, ((b[i * 3 + 1] - time * 1.6) % 22 + 22) % 22); p.setX(i, b[i * 3] + Math.sin(time * 0.8 + i) * 0.3);} p.needsUpdate = true;}
+const band = {x0: 60, x1: 1020, y0: 600, y1: 1400};
+const VK = (box, az, el, b = band) => {const f = fit(box, az, el, FOV, b); return [f[0], f[1], f[2], f[3], az, el];};
+const K_HOOK = VK(BX(0.2, 3.3, 24.0, 28.6, 1.5), 26, 13), K_HOOK2 = VK(BX(-1.5, 4.5, 19.5, 28.6, 2.5), 22, 18);
+const K_TANK = VK(BX(-16.0, -5.0, 10.5, 20.5, 4.5), 26, 22), K_VERS = VK(BX(5.5, 17, -1.0, 9.5, 6.5), -22, 22), K_WERK = VK(BX(-15.5, -5.5, -9, -2.5, 4.5), 12, 16);
+const K_AUTO = VK(BX(7, 16.5, -22, -12.5, 3), -24, 20), K_SIGN = VK(BX(10.9, 13.7, -16.6, -12.0, 2.6), -20, 27, {x0: 120, x1: 960, y0: 640, y1: 1360});
+const K_ALL = [FR[0], FR[1], FR[2], FR[3], AZ, EL];
+const mid = (v, d, az, el) => {const p = curve.getPointAt(carU(v)); return [p.x, 1.0, p.z, d, az, el];};
+const KEYS = [[0, ...K_HOOK], [3.2, ...K_HOOK2], [4.6, ...mid(4.6, 60, 24, 20)], [6.9, ...K_TANK], [9.3, ...K_TANK], [10.4, ...mid(10.4, 62, 2, 24)], [11.7, ...K_VERS], [12.9, ...K_VERS],
+  [14.0, ...mid(14.0, 62, -4, 20)], [15.3, ...K_WERK], [18.2, ...K_WERK], [19.7, ...mid(19.7, 66, -8, 22)], [21.3, ...K_AUTO], [22.6, ...K_SIGN], [25.9, ...K_SIGN], [28.4, ...K_ALL], [OUT0, ...K_ALL], [END_V + 1, ...K_ALL]];
+function camAt(v) {let k = 0; while (k < KEYS.length - 2 && v >= KEYS[k + 1][0]) k++;
+  const a = KEYS[k], b = KEYS[k + 1], u = smr(seg(v, a[0], b[0])), q = a.map((x, i) => lerp(x, b[i], u));
+  const [, tx, ty, tz, d0, az0, el] = q, az = az0 + 0.5 * Math.sin(v * 0.17) + (v > 28.4 ? 3 * Math.sin((v - 28.4) * 0.12) : 0), d = d0 * (v > OUT0 ? 1 + 0.03 * sm(seg(v, OUT0, END_V)) : 1);
+  setCam([tx, ty, tz], d, az, el);}
+
+// ------------------------------------------------------------------ texts (title, big number, subtitles, source, logo)
+const $ = id => document.getElementById(id);
+const wordsN = WORDS.filter(w => !w.text.startsWith('[') && !w.text.endsWith(']'));
+const SUBG = [[5, 'Dein Auto kostet dich wahrscheinlich'], [6, 'doppelt so viel, wie du denkst.'], [6, 'Nehmen wir einen neuen VW Golf.'], [7, 'Fürs Tanken und die Pflege zahlst du'], [5, 'rund 160 Euro im Monat.'],
+  [4, 'Versicherung und Steuer kosten'], [3, 'etwa 115 Euro,'], [7, 'Werkstatt und Reifen noch einmal knapp 90.'], [6, 'Der größte Posten fehlt aber noch,'], [5, 'und den vergessen fast alle:'], [2, 'der Wertverlust.'],
+  [5, 'Rund 180 Euro im Monat,'], [6, 'in fünf Jahren fast 11.000 Euro.'], [8, 'Zusammen sind das über 540 Euro im Monat.'], [7, 'Jeder Kilometer kostet dich gut 40 Cent.'], [3, 'Eine Studie zeigt:'],
+  [6, 'Im Schnitt schätzen Autofahrer ihre Kosten'], [9, 'nur halb so hoch ein, wie sie wirklich sind.'], [5, 'Beim Tanken liegen sie richtig,'], [4, 'alles andere unterschätzen sie.'], [7, 'Was kostet dich dein Auto im Monat?'], [4, 'Schreib’s in die Kommentare.']];
+const SUBS = []; {let i = 0; SUBG.forEach(([n, s]) => {SUBS.push([wordsN[i].start - 0.05, wordsN[i + n - 1].end + 0.25, s]); i += n;}); for (let k = 0; k < SUBS.length - 1; k++) SUBS[k][1] = Math.min(SUBS[k][1], SUBS[k + 1][0]);}
+const fmt = n => Math.round(n).toLocaleString('de-DE') + ' €';
+const NUMS = [[4.45, 7.7, '≈ 34.000 €', 'Neupreis des Beispielautos, VW Golf'], [8.05, 9.95, '157 €', 'im Monat für Sprit und Pflege'], [11.8, 13.3, '116 €', 'im Monat für Versicherung und Steuer'],
+  [15.15, 16.1, '87 €', 'im Monat für Werkstatt und Reifen'], [21.55, 23.42, '182 €', 'Wertverlust im Monat'], [23.42, 25.95, v => fmt(10920 * sm(seg(v, 23.5, 25.5))), 'Wertverlust in fünf Jahren', 'cont'],
+  [27.3, 29.55, '543 €', 'im Monat für einen neuen VW Golf'], [29.55, 32.5, '43,5 Cent', 'pro Kilometer'], [33.8, 41.75, '52 %', 'zu niedrig schätzen Autofahrer ihre Kosten im Schnitt']];
+const TITLES = [[-1, 3.85, 'Was kostet dein Auto<br>im Monat?'], [42.15, OUT0, 'Was kostet dich<br>dein Auto?']];
+const SRCS = [[-1, 32.5, 'Quelle: ADAC-Autokosten, VW Golf 1.5 TSI GOAL (34.349 €), 5 Jahre, 15.000 km im Jahr · Modell vereinfacht'],
+  [32.5, 41.8, 'Quelle: Andor u. a., Nature 2020 (Befragung von Autobesitzern in Deutschland) · Modell vereinfacht']];
+const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
+let lastNum = '', lastTitle = '', lastSrc = '', lastSub = '';
+function overlays(v) {const ti = TITLES.find(q => v >= q[0] && v < q[1]); const tt = ti ? ti[2] : ''; if (tt !== lastTitle) {$('title').innerHTML = tt; lastTitle = tt;}
+  $('title').style.opacity = ti ? fadeIn(v, ti[0], ti[1]) : 0; $('title').style.transform = ti ? `translateY(${(1 - eo(seg(v, ti[0], ti[0] + 0.4))) * 14}px)` : 'none';
+  const n = NUMS.find(q => v >= q[0] && v < q[1]);
+  if (n) {const big = typeof n[2] === 'function' ? n[2](v) : n[2]; const html = big + '<small>' + n[3] + '</small>'; if (html !== lastNum) {$('num').innerHTML = html; lastNum = html;}
+    const cont = n[4] === 'cont'; $('num').style.opacity = cont ? 1 - seg(v, n[1] - 0.22, n[1]) : fadeIn(v, n[0], n[1]); $('num').style.transform = `translateY(${(1 - eo(seg(v, n[0], n[0] + 0.35))) * (cont ? 0 : 16)}px)`;}
+  else $('num').style.opacity = 0;
+  const s = SUBS.find(q => v >= q[0] && v < q[1]); const st = s ? s[2] : ''; if (st !== lastSub) {$('sub').textContent = st; lastSub = st;}
+  $('sub').style.opacity = s ? Math.min(1, (v - s[0]) / 0.18 + 0.15) * (1 - seg(v, OUT0 - 0.1, OUT0 + 0.2)) : 0;
+  const r = SRCS.find(q => v >= q[0] && v < q[1]); const rt2 = r ? r[2] : ''; if (rt2 !== lastSrc) {$('src').textContent = rt2; lastSrc = rt2;} $('src').style.opacity = r ? fadeIn(v, r[0], r[1]) : 0;
+  $('logo').style.opacity = 1 - seg(v, OUT0, OUT0 + 0.35);}
+// outro (2D, as in the clay videos): the picture gets darker, „function“ fades in letter by letter, the red dot pops in
+const endG = $('end').getContext('2d'), LOGO_FS = 170, LOGO_Y = 1010; await document.fonts.load('500 170px Poppins'); endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px';
+const LW = endG.measureText('function').width, DW = endG.measureText('.').width, DOT = endG.measureText('.');
+const LX = W / 2 - (LW + DW) / 2, DOTX = LX + LW + (DOT.actualBoundingBoxRight - DOT.actualBoundingBoxLeft) / 2, DOTR = (DOT.actualBoundingBoxAscent + DOT.actualBoundingBoxDescent) / 2, DOTY = LOGO_Y - DOT.actualBoundingBoxAscent + DOTR;
+const LETX = []; {let x = LX; for (const ch of 'function') {LETX.push(x); x = LX + endG.measureText('function'.slice(0, LETX.length)).width;}}
+function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) return;
+  const f = sm(seg(u, 0, 0.45)); const bg = endG.createRadialGradient(W / 2, 980, 60, W / 2, 980, 1250); bg.addColorStop(0, '#2c2247'); bg.addColorStop(0.55, '#1a1430'); bg.addColorStop(1, '#07070b');
+  endG.globalAlpha = 0.72 * f; endG.fillStyle = bg; endG.fillRect(0, 0, W, H); endG.globalAlpha = 1;
+  {const g = endG.createRadialGradient(W / 2, LOGO_Y - 55, 40, W / 2, LOGO_Y - 55, 560); g.addColorStop(0, `rgba(10,8,20,${0.4 * f})`); g.addColorStop(1, 'rgba(10,8,20,0)'); endG.fillStyle = g; endG.fillRect(0, 0, W, H);}
+  const dp = back(seg(u, 1.28, 1.62)), land = seg(u, 1.28, 1.62), sq = land > 0 && land < 1 ? Math.sin(PI * land) * 0.18 : 0;
+  if (dp > 0) {endG.save(); endG.fillStyle = '#E01E2B'; endG.beginPath(); endG.ellipse(DOTX, DOTY, DOTR * dp * (1 + sq), DOTR * dp * (1 - sq), 0, 0, PI * 2); endG.fill(); endG.restore();}
+  endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px'; endG.fillStyle = '#E01E2B'; endG.textAlign = 'left'; endG.textBaseline = 'alphabetic';
+  'function'.split('').forEach((ch, i) => {const a = sm(seg(u, 0.4 + i * 0.07, 0.85 + i * 0.07)); if (a <= 0) return; endG.save(); endG.globalAlpha = a; endG.fillText(ch, LETX[i], LOGO_Y + (1 - a) * 34); endG.restore();});}
+
+// ------------------------------------------------------------------ the frame at voice time v
+const _p = V3(0, 0, 0);
+function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly);
+  // wheels turn with the distance driven, the front wheels steer with the curve
+  const dist = u * ROUTE_LEN; CAR.userData.wheels.forEach((w, i) => {w.rotation.z = -dist / 0.33; w.rotation.y = 0;});
+  {const t0 = curve.getTangentAt(clamp(u, 0.001, 0.999)), t1 = curve.getTangentAt(clamp(u + 0.004, 0.001, 0.999)); const steer = clamp(Math.atan2(t0.x * t1.z - t0.z * t1.x, t0.x * t1.x + t0.z * t1.z) * -9, -0.45, 0.45);
+    CAR.userData.wheels[0].rotation.y = CAR.userData.wheels[1].rotation.y = steer;}
+  // lift arms swing in under the car, then go up and down with it
+  {const sw = sm(seg(v, 15.05, 15.3)) * (1 - sm(seg(v, 18.25, 18.4))); ARMS.forEach(a => {a.visible = sw > 0.01; a.rotation.y = -Math.sign(a.position.x - 1.85) * a.userData.k * lerp(0.95, 0.45, sw); a.position.y = 0.25 + ly;});}
+  pumpDraw(43.18 * sm(seg(v, 7.0, 9.4)));
+  // the tax letter: comes down from above and slides into the mailbox slot
+  {const a = seg(v, 11.75, 12.5); MAILBOX.getWorldPosition(_p); LETTER.visible = v > 11.7 && v < 12.55; LETTER.position.set(_p.x, _p.y + 1.42 + 1.6 * (1 - eo(a)), _p.z + 0.22); LETTER.rotation.set(-0.2, 0.0, 0.25 * (1 - a));
+    LETTER.scale.setScalar(Math.max(0.001, a < 0.85 ? 1 : 1 - (a - 0.85) / 0.15)); LETTER.quaternion.premultiply(new THREE.Quaternion());}
+  // the red price sign pops in, then counts down over five years; the year card shows 2026 → 2031
+  {const sg = back(seg(v, 21.05, 21.4)); CAR.userData.sign.visible = sg > 0.01; CAR.userData.sign.scale.setScalar(Math.max(0.001, sg)); const k = sm(seg(v, 23.5, 25.5));
+    signDraw(fmt(34349 - 10920 * k)); yearDraw(String(2026 + Math.round(5 * k))); const ys = back(seg(v, 23.2, 23.55)) * (1 - sm(seg(v, 26.0, 26.3))); YEAR.visible = ys > 0.01; YEAR.scale.setScalar(Math.max(0.001, ys));
+    YEAR.position.set(CAR.position.x, 2.35, CAR.position.z); YEAR.quaternion.copy(cam.quaternion);}
+  CARDS.forEach(c => {const s = back(seg(v, c.t, c.t + 0.35)) * (1 - sm(seg(v, OUT0 - 0.1, OUT0 + 0.25))); c.G.visible = s > 0.01; const pulse = c.i > 0 ? 1 + 0.12 * Math.sin(PI * seg(v, 40.0 + c.i * 0.18, 40.45 + c.i * 0.18)) : 1;
+    c.G.scale.setScalar(Math.max(0.001, s * pulse)); c.G.quaternion.copy(cam.quaternion); if (c.mc) c.mesh.material = v >= 38.35 ? c.mc : c.m;});
+  ST.traverse(o => {if (o.name === 'flag') {const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) {const x = p.getX(i); p.setZ(i, Math.sin(x * 6 + v * 4 + p.getY(i)) * 0.06 * (x + 0.35));} p.needsUpdate = true;}});
+  if (FLAKES) {const p = FLAKES.geometry.attributes.position, b = FLAKES.userData.base; for (let i = 0; i < p.count; i++) {p.setY(i, ((b[i * 3 + 1] - v * 1.6) % 22 + 22) % 22); p.setX(i, b[i * 3] + Math.sin(v * 0.8 + i) * 0.3);} p.needsUpdate = true;}
+  camAt(v); overlays(v);
   if (bokeh) bokeh.uniforms.focus.value = cam.position.distanceTo(CAR.position);
-  GRADE.uniforms.t.value = time;}
-window.TOTAL = 1;
-window.renderFrame = () => {show(VIEW); composer.render();};
-window.renderView = k => {show(k); composer.render();};
-window.renderFrame(0);
+  GRADE.uniforms.t.value = v; outro(v);}
+window.setT = setT;
+window.TOTAL = Math.round((END_V + VO) * 30);
+window.renderFrame = f => {setT(f / 30 - VO); composer.render();};
+const VT = [1.5, 8.6, 12.4, 16.6, 24.5, 30.0];   // old test views → times
+window.renderView = k => {setT(VT[k]); composer.render();};
+// collision check: ?check=1 tests the car's footprint against everything it must not touch (logged to the console)
+if (Q.get('check')) {const obst = []; const box = new THREE.Box3(), car0 = new THREE.Box3();
+  WORLD.updateMatrixWorld(true); const skip = new Set(); CAR.traverse(o => skip.add(o)); ARMS.forEach(a => a.traverse(o => skip.add(o))); ROUTE_MESH && skip.add(ROUTE_MESH);
+  WORLD.traverse(o => {if (!o.isMesh || skip.has(o)) return; if (o.geometry.type === 'PlaneGeometry') return; box.setFromObject(o); if (box.max.y < 0.2 || box.min.y > 1.6) return; obst.push(box.clone());});
+  const hits = new Map();
+  for (let v = 0; v <= OUT0; v += 0.05) {setT(v); CAR.updateMatrixWorld(true); const c = CAR.position, a = CAR.rotation.y, ca = Math.cos(a), sa = Math.sin(a);
+    const pts = []; for (const lx of [-2.22, -1.1, 0, 1.1, 2.22]) for (const lz of [-0.93, 0, 0.93]) pts.push(V3(c.x + lx * ca + lz * sa, c.y + 0.6, c.z - lx * sa + lz * ca));
+    for (const b of obst) for (const p of pts) if (p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z && p.y + 0.6 > b.min.y && p.y - 0.4 < b.max.y) {const k = b.min.toArray().map(x => x.toFixed(1)).join(','); if (!hits.has(k)) hits.set(k, v.toFixed(2));}}
+  window.CHECK = [...hits.entries()].map(([k, v]) => `t=${v} box ${k}`); console.log('CHECK', window.CHECK.length, JSON.stringify(window.CHECK.slice(0, 40)));}
+const q0 = Q.get('t'); window.renderFrame(Math.round(((q0 != null ? +q0 : VT[VIEW] ?? 0) + VO) * 30));
 window.ready = true;
