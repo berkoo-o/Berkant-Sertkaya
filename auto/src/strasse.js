@@ -56,7 +56,7 @@ scene.add(new THREE.HemisphereLight(...LOOK.hemi));
 // ------------------------------------------------------------------ ground: road along z, sidewalks, lots, grass
 const X0 = -18, X1 = 18, Z0 = -28, Z1 = 28, RW = 3.5, SW = 2.0;
 const WORLD = new THREE.Group(); scene.add(WORLD);
-add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), M(LOOK.slabTop), M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, 0);
+add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), M(LOOK.slabTop, {visible: false}), M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, 0);   // the top face lies 5 mm under the grass and is never seen; drawing it let one of its triangles win the depth test in a single overview frame (v 32.52), so it is not drawn
 const asphT = tex(512, 512, (g, w, h) => {g.fillStyle = LOOK.asph; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) {const v = R() < 0.5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},${0.04 + R() * 0.06})`; g.fillRect(R() * w, R() * h, 1 + R() * 2, 1 + R() * 2);}
   for (let i = 0; i < 6; i++) {g.strokeStyle = 'rgba(20,20,24,0.25)'; g.lineWidth = 1 + R() * 2; g.beginPath(); let x = R() * w, y = R() * h; g.moveTo(x, y); for (let k = 0; k < 8; k++) {x += (R() - 0.5) * 60; y += R() * 40; g.lineTo(x, y);} g.stroke();}}, [3, 12]);
 const asphM = M(0xffffff, {map: asphT, roughness: NIGHT || SNOW ? 0.45 : 0.85, bumpMap: NZ, bumpScale: 0.3});
@@ -504,7 +504,7 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
 
 // ------------------------------------------------------------------ the frame at voice time v
 const _p = V3(0, 0, 0);
-function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly);
+function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly); camAt(v);   // camera first: the cards and the year card copy its rotation (before, they used the previous frame's camera, so the first frames of a fresh page were off)
   // wheels turn with the distance driven, the front wheels steer with the curve
   const dist = u * ROUTE_LEN; CAR.userData.wheels.forEach((w, i) => {w.rotation.z = -dist / 0.33; w.rotation.y = 0;});
   {const t0 = curve.getTangentAt(clamp(u, 0.001, 0.999)), t1 = curve.getTangentAt(clamp(u + 0.004, 0.001, 0.999)); const steer = clamp(Math.atan2(t0.x * t1.z - t0.z * t1.x, t0.x * t1.x + t0.z * t1.z) * -9, -0.45, 0.45);
@@ -523,7 +523,7 @@ function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly);
     c.G.scale.setScalar(Math.max(0.001, s * pulse)); c.G.quaternion.copy(cam.quaternion); if (c.mc) c.mesh.material = v >= 38.35 ? c.mc : c.m;});
   ST.traverse(o => {if (o.name === 'flag') {const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) {const x = p.getX(i); p.setZ(i, Math.sin(x * 6 + v * 4 + p.getY(i)) * 0.06 * (x + 0.35));} p.needsUpdate = true;}});
   if (FLAKES) {const p = FLAKES.geometry.attributes.position, b = FLAKES.userData.base; for (let i = 0; i < p.count; i++) {p.setY(i, ((b[i * 3 + 1] - v * 1.6) % 22 + 22) % 22); p.setX(i, b[i * 3] + Math.sin(v * 0.8 + i) * 0.3);} p.needsUpdate = true;}
-  camAt(v); overlays(v);
+  overlays(v);
   if (bokeh) bokeh.uniforms.focus.value = cam.position.distanceTo(CAR.position);
   GRADE.uniforms.t.value = v; outro(v);}
 window.setT = setT;
