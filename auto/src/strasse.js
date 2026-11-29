@@ -56,7 +56,8 @@ scene.add(new THREE.HemisphereLight(...LOOK.hemi));
 // ------------------------------------------------------------------ ground: road along z, sidewalks, lots, grass
 const X0 = -18, X1 = 18, Z0 = -28, Z1 = 28, RW = 3.5, SW = 2.0;
 const WORLD = new THREE.Group(); scene.add(WORLD);
-add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), M(LOOK.slabTop, {visible: false}), M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, 0);   // the top face lies 5 mm under the grass and is never seen; drawing it let one of its triangles win the depth test in a single overview frame (v 32.52), so it is not drawn
+const SLABTOP_M = M(LOOK.slabTop, {visible: false});
+add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), SLABTOP_M, M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, 0);   // the top face lies 5 mm under the grass and is never seen; drawing it let one of its triangles win the depth test in a single overview frame (v 32.52), so it is not drawn
 const asphT = tex(512, 512, (g, w, h) => {g.fillStyle = LOOK.asph; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) {const v = R() < 0.5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},${0.04 + R() * 0.06})`; g.fillRect(R() * w, R() * h, 1 + R() * 2, 1 + R() * 2);}
   for (let i = 0; i < 6; i++) {g.strokeStyle = 'rgba(20,20,24,0.25)'; g.lineWidth = 1 + R() * 2; g.beginPath(); let x = R() * w, y = R() * h; g.moveTo(x, y); for (let k = 0; k < 8; k++) {x += (R() - 0.5) * 60; y += R() * 40; g.lineTo(x, y);} g.stroke();}}, [3, 12]);
 const asphM = M(0xffffff, {map: asphT, roughness: NIGHT || SNOW ? 0.45 : 0.85, bumpMap: NZ, bumpScale: 0.3});
@@ -541,5 +542,12 @@ if (Q.get('check')) {const obst = []; const box = new THREE.Box3(), car0 = new T
     const pts = []; for (const lx of [-2.22, -1.1, 0, 1.1, 2.22]) for (const lz of [-0.93, 0, 0.93]) pts.push(V3(c.x + lx * ca + lz * sa, c.y + 0.6, c.z - lx * sa + lz * ca));
     for (const b of obst) for (const p of pts) if (p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z && p.y + 0.6 > b.min.y && p.y - 0.4 < b.max.y) {const k = b.min.toArray().map(x => x.toFixed(1)).join(','); if (!hits.has(k)) hits.set(k, v.toFixed(2));}}
   window.CHECK = [...hits.entries()].map(([k, v]) => `t=${v} box ${k}`); console.log('CHECK', window.CHECK.length, JSON.stringify(window.CHECK.slice(0, 40)));}
+// diagnosis (?diag=1): the hidden slab top in magenta, everything else plain black (same geometry, same depth test, full size, 4 samples like the composer; cautious on purpose: MAG is drawn after the grass, so ties count, and &margin=n pulls it n depth steps forward, so near misses count as well), counts the magenta pixels, i.e. where the slab top won the depth test against the grass in the old code
+if (Q.get('diag')) {const drt = new THREE.WebGLRenderTarget(W, H, {samples: 4}), buf = new Uint8Array(W * H * 4); let swapped = false;
+  window.diag = f => {setT(f / 30 - VO);
+    if (!swapped) {swapped = true; renderer.shadowMap.enabled = false; const BLK = new THREE.MeshBasicMaterial({color: 0x000000}), NOC = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}), MAG = new THREE.MeshBasicMaterial({color: 0xff00ff, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -(+Q.get('margin') || 0)});
+      const sw = m => m === SLABTOP_M ? MAG : (m.transparent || m.depthWrite === false ? NOC : BLK); scene.traverse(o => {if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(sw) : sw(o.material);});}
+    renderer.setRenderTarget(drt); renderer.render(scene, cam); renderer.readRenderTargetPixels(drt, 0, 0, W, H, buf); renderer.setRenderTarget(null);
+    let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 200 && buf[i + 1] < 90 && buf[i + 2] > 200) n++; return n;};}
 const q0 = Q.get('t'); window.renderFrame(Math.round(((q0 != null ? +q0 : VT[VIEW] ?? 0) + VO) * 30));
 window.ready = true;
