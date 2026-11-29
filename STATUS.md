@@ -1,4 +1,4 @@
-# STATUS – function. (Stand 27.11.2026)
+# STATUS – function. (Stand 29.11.2026)
 
 > **Für jede neue Sitzung:** Zuerst diese Datei und `CLAUDE.md` lesen. Dort stehen alle festen Regeln (Stimme, Musik, Look, Thumbnails, Outro, Texte, Rendern). Nichts davon neu erfragen. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Das ausführliche Protokoll aller früheren Schritte steht in `STATUS_Verlauf.md`, die Checkliste für einen neuen Claude-Account in `UEBERGABE.md`.
 
@@ -10,6 +10,7 @@
 
 | Video | Ordner | Fertiges Video | Stand |
 |---|---|---|---|
+| Was kostet dein Auto wirklich im Monat? (ADAC, VW Golf) | `auto/` | noch nicht gerendert | Straße mit vier Stationen (Tankstelle, Versicherung, Werkstatt, Autohaus), das Auto zieht die rote Navi-Route hinter sich her. Der Nutzer hat am 29.11.2026 die hellen Looks 1 „Morgen-Miniatur“ und 3 „Wintermorgen“ gewählt (`auto/strasse.html?s=1|3`). Testversionen mit 15 Bildern pro Sekunde: `auto/Test_Autokosten_Morgen.mp4` (vor drei Korrekturen) und `auto/Test_Autokosten_Winter.mp4` (mit Korrekturen). Kollisionsprüfung 0 Treffer, Ton, Sounds und Texte fertig, Thumbnail fehlt noch. **Wartet auf die Wahl des Looks und das „Go“.** |
 | Was kostet ein Kind, bis es 18 ist? | `kind/` | `kind/renders/Kind_bis_18_Abendlicht_mit_Musik.mp4` und `kind/renders/Kind_bis_18_Morgen_mit_Musik.mp4` (je 42,7 s, Fassungen „nur Effekte“ daneben) | Kinderzimmer, das mit dem Kind mitwächst (kein Knete-Look, Wunsch vom 27.11.2026), in zwei Looks: Look 2 „Abendlicht“ und Look 3 „Morgen“. Auf Wunsch des Nutzers am 28.11.2026 in der Cloud gerendert (Einzelbilder verlustfrei, Handy-Fassung CRF 19), Kontaktbogen alle 0,3 s geprüft. Upload-Paket in `upload/Kind_bis_18/`, Thumbnail und Texte in `kind/social/`. |
 | A und B haben dieselbe Farbe (Schachbrett-Schatten) | `schatten/` | noch nicht gerendert | Szene, Stimme, Ton, Thumbnail und Texte fertig, Vorschau `schatten/Vorschau_Gleiche_Farbe_mit_Ton.mp4`. **Wartet auf das „Go“ des Nutzers** (PC-Auftrag über `schatten/render.json`). |
 | Diese Reihenfolge gab es noch nie (Kartenspiel, 52!) | `karten/` | `karten/renders/Kartenspiel_Noir_mit_Musik_Upload.mp4` (44,1 s, 37 MB zum Hochladen); volle PC-Qualität in drei Teilen `Kartenspiel_Noir_mit_Musik.mp4.part01–03` (zusammen 269 MB) | Look „Spieltisch Noir“ (modern, dunkel, sehr detailreich, vom Nutzer am 27.11.2026 aus drei Stiltests gewählt). Stimme, Szene, Ton, Thumbnail und Texte fertig, Kollisionsprüfung 0 Treffer. Am 27.11.2026 auf dem PC gerendert, geprüft (1.323 Bilder, −14,8 LUFS, Kontaktbogen `karten/Kontaktbogen_Render.jpg`) und geschickt. Thumbnail und Texte in `karten/social/`. |
@@ -38,6 +39,7 @@ Alle 19 Thumbnails im System „Galerie A“ mit Knete-Motiv liegen in `thumbs/f
 
 - **Kinderkosten hochladen** (Look 2 oder Look 3 wählen), Texte in `kind/social/Texte.md`. Läuft jederzeit.
 - **Feld-Video „Gleiche Farbe“** wartet auf das „Go“ zum Rendern.
+- **Autokosten:** Der Nutzer wählt zwischen Morgen und Winter und gibt das „Go“; danach Thumbnail (Galerie A, Knete-Motiv) und Render.
 - **Kartenspiel hochladen**, Texte in `karten/social/Texte.md`. Läuft jederzeit (kein Datum).
 - Hinweis: Der Filmkorn-Look macht die PC-Datei sehr groß (269 MB, in drei Teilen). Für den Upload gibt es eine Kopie mit CRF 20 (37 MB), die sich sichtbar nicht unterscheidet. Die Teile setzt man mit `cat …part01 …part02 …part03 > datei.mp4` zusammen.
 - **Weihnachtsgeld hochladen**, solange das Thema läuft (Ende November bis Anfang Dezember), Texte in `weihnachtsgeld/social/Texte.md`.
