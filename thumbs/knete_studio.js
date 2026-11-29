@@ -604,6 +604,36 @@ MOTIFS.schatten = () => {   // A und B haben dieselbe Farbe: Schachbrett aus Kne
   VIEW = {az: 0.35, el: 0.5, fov: 24};
 };
 
+// a bigger hatchback for the car motif (front at +x): body, window band, roof, lights, wheels with hubcaps
+function hatch(par, x, z, c, ry = 0, s = 1) {const C = grp(par, x, 0, z, ry); C.scale.setScalar(s); const m = clay(c), win = clay(0x56648a, {roughness: 0.3, bumpScale: 0.2});
+  add(C, rbox(0.92, 0.2, 0.42, 0.08), m, 0, 0.18, 0);
+  const sh = new THREE.Shape(); sh.moveTo(-0.37, 0); sh.lineTo(0.2, 0); sh.lineTo(0.07, 0.15); sh.lineTo(-0.32, 0.15); sh.closePath();
+  const cg = new THREE.ExtrudeGeometry(sh, {depth: 0.3, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.035, bevelSegments: 4}); cg.translate(0, 0, -0.15); add(C, cg, m, 0, 0.27, 0);
+  const ws = new THREE.Shape(); ws.moveTo(-0.33, 0.02); ws.lineTo(0.16, 0.02); ws.lineTo(0.055, 0.14); ws.lineTo(-0.3, 0.14); ws.closePath();
+  for (const sz of [-1, 1]) {add(C, new THREE.ExtrudeGeometry(ws, {depth: 0.006, bevelEnabled: false}), win, 0, 0.27, sz * 0.186 - 0.003);
+    add(C, rbox(0.04, 0.13, 0.012, 0.004), m, -0.1, 0.35, sz * 0.19);}
+  {const L = Math.hypot(0.13, 0.15), a = Math.atan2(0.15, -0.13), wf = add(C, rbox(L * 0.8, 0.008, 0.28, 0.004), win, 0.135 + 0.026, 0.27 + 0.075 + 0.022, 0); wf.rotation.z = a;
+    const wr = add(C, rbox(0.12, 0.008, 0.28, 0.004), win, -0.345 - 0.03, 0.27 + 0.075, 0); wr.rotation.z = Math.atan2(0.15, 0.05);}
+  for (const sz of [-1, 1]) {add(C, rbox(0.02, 0.04, 0.09, 0.012), clay(0xfff4d6, {emissive: 0xfff2c8, emissiveIntensity: 0.25}), 0.455, 0.2, sz * 0.14);
+    add(C, rbox(0.02, 0.045, 0.06, 0.012), clay(0xf28c5a), -0.455, 0.23, sz * 0.15);
+    add(C, rbox(0.05, 0.03, 0.03, 0.01), m, 0.12, 0.31, sz * 0.225);
+    for (const wx of [-0.27, 0.27]) {add(C, new THREE.CylinderGeometry(0.095, 0.095, 0.07, 24).rotateX(PI / 2), clay(PAL.dark), wx, 0.095, sz * 0.19);
+      add(C, new THREE.CylinderGeometry(0.05, 0.05, 0.075, 18).rotateX(PI / 2), clay(0xdedbe6, {bumpScale: 0.6}), wx, 0.095, sz * 0.191);}}
+  add(C, rbox(0.02, 0.05, 0.22, 0.01), clay(PAL.dark), 0.458, 0.15, 0);
+  return C;}
+MOTIFS.auto = () => {   // Was kostet dein Auto wirklich im Monat? Das Auto fährt auf der roten Navi-Route (roter Faden) an vier Münzstapeln vorbei: Sprit, Versicherung, Werkstatt und zuletzt der höchste, der Wertverlust
+  plinth(2.9, 1.95, [[-1, -1], [1, -1]]);
+  const RZ = 0.32; add(S, rbox(2.5, 0.03, 0.78, 0.015), clay(PAL.street, {bumpScale: 1.4}), 0, 0.015, RZ);
+  for (let k = 0; k < 9; k++) add(S, rbox(0.14, 0.008, 0.03, 0.004), clay(0xf7f1e6), -1.1 + k * 0.275, 0.034, RZ);
+  for (const sz of [-1, 1]) add(S, rbox(2.5, 0.05, 0.08, 0.02), clay(PAL.walk), 0, 0.025, RZ + sz * 0.43);
+  const CX = 0.5, LZ = RZ + 0.17; hatch(S, CX, LZ, PAL.sky, 0, 0.95);
+  add(S, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-1.22, LZ], [-0.6, LZ], [CX - 0.45, LZ]].map(([x, z]) => new THREE.Vector3(x, 0.035, z))), 60, 0.03, 10), redClay());
+  const C = grp(S, 0, 0, -0.42); C.scale.setScalar(1.6);
+  [[-0.66, 12], [-0.24, 9], [0.18, 7], [0.6, 14]].forEach(([x, n]) => coins(C, x, 0, n));
+  tree(S, -0.72, -0.78, 1.2); tree(S, 0.62, -0.8, 1.1);
+  VIEW = {az: -0.3, el: 0.46, fov: 24};
+};
+
 // ------------------------------------------------------------------ Foto-Beiträge (Slides, 22.11.2026): Hauptmotive, kleine Symbole und Deko
 const extr = (shape, d = 0.08) => {const g = new THREE.ExtrudeGeometry(shape, {depth: d, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 16}); g.center(); return g;};
 const tubeM = (pts, r, m) => add(S, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 80, r, 14, false), m);
