@@ -4,7 +4,7 @@
 
 Fast jeder Autofahrer denkt beim Auto an Tanken und Versicherung und unterschätzt dabei, was sein Auto wirklich kostet. Laut einer Studie in der Fachzeitschrift Nature liegen Autofahrer im Schnitt um die Hälfte daneben. Das Video rechnet es an einem neuen VW Golf mit den Zahlen des ADAC vor: Ein Auto fährt eine Straße entlang und hält an vier Stationen, der Tankstelle, der Versicherung, der Werkstatt und zuletzt am Autohaus, wo der größte und unsichtbarste Posten wartet, der Wertverlust. Der rote Faden ist die rote Navi-Route, die das Auto auf die Straße zeichnet und die am Ende alle Stationen verbindet.
 
-Looks (Stiltests vom 29.11.2026, Seite `auto/strasse.html?s=1|2|3`): 1 Miniatur am sonnigen Morgen mit Tilt-Shift, 2 Stadt bei Nacht mit Neonlicht, 3 Wintermorgen mit Schnee. Der Nutzer wählt einen Look, danach werden Szenenplan und Zeitleiste fertig gebaut.
+Looks (Stiltests vom 29.11.2026, Seite `auto/strasse.html?s=1|2|3`): 1 Miniatur am sonnigen Morgen mit Tilt-Shift, 2 Stadt bei Nacht mit Neonlicht, 3 Wintermorgen mit Schnee. Der Nutzer hat die beiden hellen Looks 1 und 3 gewählt; von beiden gibt es eine animierte Testversion (`auto/Test_Autokosten_Morgen.mp4`, `auto/Test_Autokosten_Winter.mp4`, 15 Bilder pro Sekunde).
 
 ## A. Drei Hook-Varianten
 
