@@ -365,6 +365,7 @@ for (let i = 0; i <= NSEG; i++) {const u = i / NSEG, p = curve.getPointAt(u), t 
 const rGeo = new THREE.BufferGeometry(); rGeo.setAttribute('position', new THREE.Float32BufferAttribute(rPos, 3)); rGeo.setIndex(rIdx); rGeo.computeVertexNormals();
 const routeM = new THREE.MeshStandardMaterial({color: RED, emissive: RED, emissiveIntensity: NIGHT ? 1.4 : 0.35, roughness: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2});
 const ROUTE_MESH = add(WORLD, rGeo, routeM, 0, 0, 0, false);
+const NOROUTE = Q.get('route') === '0'; ROUTE_MESH.visible = !NOROUTE;   // &route=0: the version without the red route (user's wish, 30.11.2026); everything else stays the same
 const nearU = (x, z) => {let best = 0, bd = 1e9; for (let i = 0; i <= 2000; i++) {const p = curve.getPointAt(i / 2000), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) {bd = d; best = i / 2000;}} return best;};
 const STOPS = [0, nearU(-10.7, 16.33), nearU(7.4, 5.93), nearU(-9.8, -4.87), 1];   // the route is the path of the rear axle   // route progress at start, Tankstelle, Versicherung, Werkstatt (lift), Autohaus
 function placeCar(u, liftY = 0) {const p = curve.getPointAt(clamp(u, 0, 1)), t = curve.getTangentAt(clamp(u, 0.0005, 0.9995)), a = Math.atan2(-t.z, t.x);
@@ -530,7 +531,8 @@ function setT(v) {const u = carU(v), ly = LIFT(v); placeCar(u, ly); camAt(v);   
 window.setT = setT;
 window.inView = (lo, hi) => {cam.updateMatrixWorld(); const f = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); return f.intersectsBox(new THREE.Box3(V3(...lo), V3(...hi)));};   // used to find frames that a change does not touch
 window.TOTAL = Math.round((END_V + VO) * 30);
-window.renderFrame = f => {setT(f / 30 - VO); composer.render();};
+const FPSQ = +(Q.get('fps') || 30);   // &fps=45 for render-pc.mjs, which counts frames at the video's own rate (kit/preview.mjs converts to 30 itself, so leave it out there)
+window.renderFrame = f => {setT(f / FPSQ - VO); composer.render();};
 const VT = [1.5, 8.6, 12.4, 16.6, 24.5, 30.0];   // old test views → times
 window.renderView = k => {setT(VT[k]); composer.render();};
 // collision check: ?check=1 tests the car's footprint against everything it must not touch (logged to the console)
@@ -549,5 +551,5 @@ if (Q.get('diag')) {const drt = new THREE.WebGLRenderTarget(W, H, {samples: 4}),
       const sw = m => m === SLABTOP_M ? MAG : (m.transparent || m.depthWrite === false ? NOC : BLK); scene.traverse(o => {if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(sw) : sw(o.material);});}
     renderer.setRenderTarget(drt); renderer.render(scene, cam); renderer.readRenderTargetPixels(drt, 0, 0, W, H, buf); renderer.setRenderTarget(null);
     let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 200 && buf[i + 1] < 90 && buf[i + 2] > 200) n++; return n;};}
-const q0 = Q.get('t'); window.renderFrame(Math.round(((q0 != null ? +q0 : VT[VIEW] ?? 0) + VO) * 30));
+const q0 = Q.get('t'); window.renderFrame(Math.round(((q0 != null ? +q0 : VT[VIEW] ?? 0) + VO) * FPSQ));
 window.ready = true;
