@@ -621,13 +621,12 @@ function hatch(par, x, z, c, ry = 0, s = 1) {const C = grp(par, x, 0, z, ry); C.
       add(C, new THREE.CylinderGeometry(0.05, 0.05, 0.075, 18).rotateX(PI / 2), clay(0xdedbe6, {bumpScale: 0.6}), wx, 0.095, sz * 0.191);}}
   add(C, rbox(0.02, 0.05, 0.22, 0.01), clay(PAL.dark), 0.458, 0.15, 0);
   return C;}
-MOTIFS.auto = () => {   // Was kostet dein Auto wirklich im Monat? Das Auto fährt auf der roten Navi-Route (roter Faden) an vier Münzstapeln vorbei: Sprit, Versicherung, Werkstatt und zuletzt der höchste, der Wertverlust
+MOTIFS.auto = () => {   // Was kostet dein Auto wirklich im Monat? Das Auto fährt an vier Münzstapeln vorbei (ohne rote Route, Wunsch des Nutzers vom 30.11.2026, wie im Video): Sprit, Versicherung, Werkstatt und zuletzt der höchste, der Wertverlust
   plinth(2.9, 1.95, [[-1, -1], [1, -1]]);
   const RZ = 0.32; add(S, rbox(2.5, 0.03, 0.78, 0.015), clay(PAL.street, {bumpScale: 1.4}), 0, 0.015, RZ);
   for (let k = 0; k < 9; k++) add(S, rbox(0.14, 0.008, 0.03, 0.004), clay(0xf7f1e6), -1.1 + k * 0.275, 0.034, RZ);
   for (const sz of [-1, 1]) add(S, rbox(2.5, 0.05, 0.08, 0.02), clay(PAL.walk), 0, 0.025, RZ + sz * 0.43);
   const CX = 0.5, LZ = RZ + 0.17; hatch(S, CX, LZ, PAL.sky, 0, 0.95);
-  add(S, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-1.22, LZ], [-0.6, LZ], [CX - 0.45, LZ]].map(([x, z]) => new THREE.Vector3(x, 0.035, z))), 60, 0.03, 10), redClay());
   const C = grp(S, 0, 0, -0.42); C.scale.setScalar(1.6);
   [[-0.66, 12], [-0.24, 9], [0.18, 7], [0.6, 14]].forEach(([x, n]) => coins(C, x, 0, n));
   tree(S, -0.72, -0.78, 1.2); tree(S, 0.62, -0.8, 1.1);
