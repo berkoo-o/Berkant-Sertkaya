@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „Was kostet dein Auto wirklich im Monat?“
 
-Stand: 29.11.2026 · Video: `auto/renders/Autokosten_Morgen_45fps_mit_Musik.mp4` (Look 1 „Morgen-Miniatur“, 45 Bilder pro Sekunde) · Thumbnail: `Thumbnail_Autokosten_9x16.png`
+Stand: 29.11.2026 · Video: `auto/renders/Autokosten_ohne_Route_mit_Musik_Handy.mp4` (Look 1 „Morgen-Miniatur“, 45 Bilder pro Sekunde, ohne rote Route) · Thumbnail: `Thumbnail_Autokosten_9x16.png`
 
 ## TikTok – Titel
 

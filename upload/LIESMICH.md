@@ -2,7 +2,7 @@
 
 Alles zum Hochladen an einem Ort (Stand 22.11.2026). Thumbnails im festen Stil „Galerie A“ mit Motiven im Knete-Look von „Wem gehört Deutschland?“, eine Datei (1080 × 1920) passt für TikTok, Instagram und YouTube Shorts.
 
-- `Autokosten/`: „Was kostet dein Auto wirklich im Monat?“ in Look 1 „Morgen-Miniatur“ mit 45 Bildern pro Sekunde (vorher privat testen), Thumbnail, Texte je Kanal
+- `Autokosten/`: „Was kostet dein Auto wirklich im Monat?“ in Look 1 „Morgen-Miniatur“ mit 45 Bildern pro Sekunde und ohne rote Route (vorher privat testen), Thumbnail, Texte je Kanal
 - `Kind_bis_18/`: „Was kostet ein Kind bis 18?“ in zwei Looks (Abendlicht und Morgen, einen davon hochladen), Thumbnail, Texte je Kanal
 - `Diese_5_Gesetze/`: Video mit Musik, Thumbnail, Texte je Kanal (`Texte.md`, jeder Text in einem eigenen Codeblock)
 - `Wem_gehoert_Deutschland/`: Video mit Musik (Knete-Fassung), Thumbnail, Texte je Kanal
