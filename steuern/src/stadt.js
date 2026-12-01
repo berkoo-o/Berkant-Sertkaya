@@ -487,13 +487,15 @@ if (SNOW) {const n = 3000, pos = new Float32Array(n * 3); for (let i = 0; i < n;
 
 // Ukraine-Hilfe: a depot hall with two roll-up doors and a loading ramp, aid pallets in front, a flag pole with the Ukrainian flag (blue and yellow, no red)
 // (built after everything that uses random numbers, so the rest of the town stays exactly the same)
+// the roof sign pops up only when Tom says „Ukraine“: before that the depot stands far back in other views, where the train would hide half of the sign („AINE-HILFE“)
+let UKS = null;
 {const s = B.ukr, G = s.G, WD = 7.0, DP = 5.0, HH = 3.4;
   add(G, rb(WD, HH, DP, 0.08), M(0xdde2e8, {roughness: 0.8}), 0, HH / 2, 0);
   add(G, rb(WD + 0.3, 0.32, DP + 0.3, 0.06), M(0x5d6672, {roughness: 0.6}), 0, HH + 0.16, 0); snowCap(G, WD + 0.3, DP + 0.3, 0, HH + 0.32, 0);
   for (const dx of [-1.6, 1.6]) {add(G, rb(2.3, 2.6, 0.08, 0.02), M(0x7d8794, {roughness: 0.5, metalness: 0.25}), dx, 1.3, DP / 2 + 0.02);
     for (let i = 1; i < 9; i++) add(G, rb(2.3, 0.025, 0.03, 0.005), M(0x646d78), dx, i * 0.29, DP / 2 + 0.075);}
   add(G, rb(WD, 0.12, 0.9, 0.03), concreteM, 0, 0.06, DP / 2 + 0.45);
-  roofSign(G, 1.0, HH + 0.32, 0.2, s.side * PI / 3, 'UKRAINE-HILFE', '#0057b7', '#ffd500', 6.8);
+  UKS = roofSign(G, 1.0, HH + 0.32, 0.2, s.side * PI / 3, 'UKRAINE-HILFE', '#0057b7', '#ffd500', 6.8);
   const FP = grp(WORLD, -11.9, 0.04, -44.0); add(FP, new THREE.CylinderGeometry(0.35, 0.45, 0.2, 16), concreteM, 0, 0.1, 0);
   add(FP, new THREE.CylinderGeometry(0.06, 0.08, 6.6, 12), metalM, 0, 3.3, 0); add(FP, new THREE.SphereGeometry(0.11, 12, 8), metalM, 0, 6.66, 0);
   const fT = tex(256, 172, g => {g.fillStyle = '#0057b7'; g.fillRect(0, 0, 256, 86); g.fillStyle = '#ffd500'; g.fillRect(0, 86, 256, 86);});
@@ -621,6 +623,7 @@ function setT(v) {camAt(v);   // camera first: the cards copy its rotation
   GHOST.forEach((m, j) => {const p = popIn(v, 27.1 + j * 0.2, 0.3); m.visible = p > 0.01; m.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p));});
   {const p = popIn(v, 28.6, 0.35) * (1 - sm(seg(v, 29.15, 29.45))); GTAG.visible = p > 0.01; GTAG.scale.setScalar(Math.max(1e-3, p)); GTAG.quaternion.copy(cam.quaternion);}
   // the IOU pops up where the coins were; the stamp comes down on „geliehen“ (its rubber face touches the sheet at local z 0.28)
+  {const p = popIn(v, 40.95, 0.45); UKS.visible = p > 0.01; UKS.scale.setScalar(Math.max(1e-3, p));}
   {const p = popIn(v, 51.44, 0.45); IOU.visible = p > 0.01; IOU.scale.setScalar(Math.max(1e-3, p));
     const T0 = 53.19, down = sm(seg(v, T0, T0 + 0.35)), up = sm(seg(v, T0 + 0.55, T0 + 0.95));
     STAMP.visible = v > T0 - 0.3 && v < T0 + 1.4; STAMP.position.set(1.2 * (1 - down) + 1.8 * up, -1.75 + 1.0 * (1 - down) + 1.6 * up, 0.28 + 3.0 * (1 - down) + 3.2 * up);
