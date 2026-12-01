@@ -247,7 +247,7 @@ for (const s of ST) {s.xb = s.side * XB; s.xs = s.side * XS; s.zs = s.z + ZS; s.
   add(G, rb(9.8, 0.5, 8.6, 0.05), stone2, -1.0, 7.7, 0.1); add(G, rb(10.0, 0.18, 8.8, 0.04), M(0xd9d1c1), -1.0, 8.0, 0.1); snowCap(G, 10.0, 8.8, -1.0, 8.09, 0.1);   // flat roof with a cornice (a gable would cut the sign)
   roofSign(G, 1.2, 8.1, -0.4, s.side * PI / 3, 'STAATSKASSE', '#ffffff', '#3b3f4a', 6.4);
   if (NIGHT || SNOW) lamp(G, -1.0, 5.5, 5.5, 0xffe2b0, 14, 10);}
-const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r < 5; r++) {const x = s.side * (6.9 + r * 1.9), z = s.z + 6.0 + c * 1.9;
+const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r < 5; r++) {const x = s.side * (9.9 + r * 1.9), z = s.z + 6.0 + c * 1.9;   // 4 m from the walkway: the green tunnel hill must not hide any stack
     add(WORLD, new THREE.CylinderGeometry(CR + 0.1, CR + 0.15, 0.12, 32), padM, x, 0.1, z);
     for (let j = 0; j < 10; j++) {const m = coin(WORLD); m.position.set(x, 0.16 + CH * (j + 0.5), z); m.rotation.y = R() * 6; KC.push({m, x, z, y: m.position.y, c, r, j});}}}
 // Rentenkasse: three floors with balconies, an older couple on a bench
@@ -342,7 +342,8 @@ function planter(x, z, w = 1.6) {const G = grp(WORLD, x, 0.04, z); add(G, rb(0.7
 const hedge = (x, z, len, alongZ = true) => add(WORLD, rb(alongZ ? 0.6 : len, 0.8, alongZ ? len : 0.6, 0.2), M(0x5f8a48, {roughness: 0.95, bumpMap: NZF, bumpScale: 1.2}), x, 0.44, z);
 // grass strips between the lots: trees, bushes, benches
 for (const [x, z] of [[-12, 11.0], [12, 2.9], [-12, -5.0], [12, -13.0], [-12, -21.0], [12, -29.0]]) {tree(WORLD, Math.sign(x) * 17.8, z, 0.75 + R() * 0.2, R() < 0.35 ? 'fir' : 'round'); bush(WORLD, Math.sign(x) * 10.5, z, 0.8);}
-for (const [x, z] of [[-18.6, 26.5], [18.6, 26.6], [-18.6, -8.6], [18.7, -40.2], [-18.6, -40.4]]) tree(WORLD, x, z, 0.7 + R() * 0.3, R() < 0.3 ? 'fir' : 'round');
+for (const [x, z] of [[-18.6, 26.5], [18.6, 26.6], [-18.6, -8.6], [18.7, -40.2], [-18.6, -40.4]]) {const t = tree(WORLD, x, z, 0.7 + R() * 0.3, R() < 0.3 ? 'fir' : 'round');
+  if (x < 0 && z > 20) WORLD.remove(t);}   // no tree at the front left corner any more (the coins of the Staatskasse stand there now); built and removed so the random sequence stays the same
 // bus stop with a shelter in the grass strip between Jobcenter and Rentenkasse, people waiting
 {const BS = grp(WORLD, 6.6, 0.12, 3.0, PI); const gl = new THREE.MeshStandardMaterial({color: 0xcfe2ee, transparent: true, opacity: 0.35, roughness: 0.05, depthWrite: false});
   add(BS, rb(1.3, 0.1, 2.6, 0.03), darkM, 0, 2.5, 0); for (const z of [-1.25, 1.25]) add(BS, rb(0.08, 2.5, 0.08, 0.02), darkM, -0.55, 1.25, z);
@@ -450,8 +451,8 @@ const GHOST = []; for (let j = 0; j < 7; j++) {const m = coin(WORLD, GHOSTM); m.
 const GTAG = grp(OVL, B.zins.xs + 3.6, 2.1, B.zins.zs + 1.2); {const t = tex(512, 140, (g, w, h) => {g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 34); g.fill(); T2(g, '2030: fast doppelt', w / 2, h / 2 + 3, '600 52px Poppins', '#26375a');});
   const m = add(GTAG, new THREE.PlaneGeometry(5.6, 1.53), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, depthTest: false, toneMapped: false}), 0, 0, 0, false); m.renderOrder = 10;}
 // the IOU: a big sheet on a stand where the coins of the Staatskasse were
-// its two legs stand right in the middle of two coin pads (x -12.6 | z +7.9 and x -8.8 | z +6.0), not half in them
-const IOU = grp(WORLD, -10.7, 0, B.kasse.z + 6.95, Math.atan2(1, 2));
+// its two legs stand right in the middle of two coin pads (x -13.7 | z +7.9 and x -9.9 | z +6.0), not half in them
+const IOU = grp(WORLD, -11.8, 0, B.kasse.z + 6.95, Math.atan2(1, 2));
 const SHEETT = tex(600, 800, (g, w, h) => {g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9d3c4'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
   T2(g, 'SCHULDSCHEIN', w / 2, 110, '800 64px "Inter Tight"', '#3b3f4a'); g.fillStyle = '#d9d3c4'; g.fillRect(60, 160, w - 120, 6);
   T2(g, '21 €', w / 2, 330, '800 210px "Inter Tight"', '#17171c'); T2(g, 'von 100 €', w / 2, 490, '600 66px Poppins', '#5b5e66');});
@@ -494,10 +495,10 @@ const EL = NIGHT ? 30 : 32;
 const stBox = s => {const x0 = s.side < 0 ? -17.2 : 3.0, x1 = s.side < 0 ? -3.0 : 17.2, top = Math.max(s.k === 'zins' ? 12.5 : 9.5, s.n ? s.top + 4.0 : 0); return BX(x0, x1, s.z - 6.4, s.z + 6.4, top);};
 // camera per station: azimuth, elevation and zoom found by an automatic search (scratchpad camsearch.mjs, 01.12.2026): no sign is cut at the edge of the picture,
 // no sign lies under the big number or the title, the station with its stack and card stays fully in the picture, also at the end of the slow push-in (zoom × 0.96)
-const CAMP = {kasse: [52, 30, 0.95], rente: [-18, 50, 0.84], bund: [12, 42, 1.0], sozial: [-8, 40, 0.9], zins: [24, 30, 0.95], bild: [-22, 38, 1.0], verk: [34, 44, 0.84], rest: [-28, 36, 1.0], iou: [28, 40, 1.0]};
+const CAMP = {kasse: [52, 34, 0.9], rente: [-18, 50, 0.84], bund: [12, 42, 1.0], sozial: [-4, 38, 0.9], zins: [24, 30, 0.95], bild: [-22, 38, 1.0], verk: [34, 44, 0.84], rest: [-28, 36, 1.0], iou: [28, 42, 1.0]};   // kasse, iou and sozial searched again with camsearch2/3.mjs: also no coin stack and no part of the IOU hidden (tunnel hill, bus shelter)
 const KV = Object.fromEntries(ST.filter(s => s.n).map(s => [s.k, VK(s.k === 'zins' ? [...stBox(s), ...BX(-5.2, -2.0, s.zs - 1, s.zs + 1, 5)] : stBox(s), CAMP[s.k][0], CAMP[s.k][1])]));
-KV.kasse = VK(BX(-17.4, -5.6, 12.4, 27.6, 10), CAMP.kasse[0], CAMP.kasse[1]);
-KV.iou = VK(BX(-15.0, -6.5, 13.0, 27.0, 9.0), CAMP.iou[0], CAMP.iou[1]);
+KV.kasse = VK(BX(-19.2, -5.6, 12.4, 28.0, 10), CAMP.kasse[0], CAMP.kasse[1]);
+KV.iou = VK(BX(-15.6, -6.5, 13.0, 27.4, 9.0), CAMP.iou[0], CAMP.iou[1]);
 const KALL = VK(BX(X0, X1, Z0, Z1, 7), 8, 38, {x0: 30, x1: 1050, y0: 470, y1: 1420});
 const KK = (t, k, push = 1) => [t, k[0], k[1], k[2], k[3] * push, k[4], k[5]];
 const KS = (t, k, f = 1) => KK(t, KV[k], CAMP[k][2] * f);   // a station view at its zoom (f = 0.96: end of the slow push-in)
