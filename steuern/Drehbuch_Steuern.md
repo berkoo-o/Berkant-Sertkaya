@@ -4,9 +4,11 @@
 
 Der Bund gibt 2027 rund 560 Milliarden Euro aus. Das Video rechnet das auf 100 Euro herunter und zeigt, wie sich diese 100 Euro verteilen. Der größte Posten ist nicht die Bundeswehr, sondern die Rente: Fast jeder vierte Euro geht als Zuschuss an die Rentenversicherung. Danach folgen Bundeswehr, Bürgergeld und Co., die Zinsen, Bildung und Forschung, Verkehr und alles andere. Am Ende kommt die Wendung: Mehr als jeder fünfte dieser 100 Euro ist geliehen.
 
-Bild: eine lange Platte mit acht Stationen in einer Reihe. Am Anfang steht die Staatskasse mit 100 Münzen (zehn Stapel zu je zehn). Die Münzen fliegen nach oben aus dem Bild und regnen an jeder Station auf einen Stapel, der genau so hoch wird wie der Betrag. Am Ende zeigt die Kamera alle Stapel nebeneinander, und ein roter Stempel drückt „21 € geliehen“ auf einen Zettel an der Staatskasse.
+Bild: eine realistische Miniatur-Stadt wie im Auto-Video (Wunsch des Nutzers vom 30.11.2026: kein Knete-Look). Eine Straße läuft in die Tiefe, links und rechts stehen abwechselnd acht Stationen: Staatskasse, Rentenkasse, Bundeswehr, Jobcenter, Bank, Schule, Eisenbahnbrücke, Polizei und Krankenhaus. Vor der Staatskasse liegen 100 große Goldmünzen (zehn Stapel zu je zehn). Sie fliegen nach oben aus dem Bild und regnen an jeder Station auf einen Stapel, der genau so hoch wird wie der Betrag. Am Ende drückt ein roter Stempel „GELIEHEN“ auf einen Schuldschein über 21 € vor der Staatskasse, dann zeigt die Kamera die ganze Straße.
 
-Looks (Stiltest, Seite `steuern/steuern.html?s=1|2|3|4`): 1 Knete, 2 Morgen-Miniatur, 3 Nacht-Diorama, 4 Podest Violett.
+Viele Details (Wunsch vom 01.12.2026): Autos fahren in beiden Spuren und verschwinden an beiden Enden in Tunneln (geschlossene Runde), sie halten an zwei Zebrastreifen, über die Fußgänger auf einer festen Runde gehen; dazu Bushaltestelle, Fahrräder, geparkte Autos, Spielplatz, Krankenwagen, Baustelle mit Bagger, Pflanzkübel, Laternen, Mülleimer und Bäume. Ein eigener Prüf-Agent prüft das ganze Video auf Fehler.
+
+Look: Morgen-Miniatur (Seite `steuern/stadt.html?s=1`, gewählt am 01.12.2026). Ältere Stiltests: `steuern/steuern.html?s=1|2|3|4` (Knete und Abwandlungen, abgelehnt) und `stadt.html?s=3|4` (Wintermorgen, Abendsonne).
 
 ## A. Drei Hook-Varianten
 
@@ -59,7 +61,7 @@ Knapp sieben Euro gehen in Bildung, Familie und Forschung, knapp fünf in Straß
 
 ## E. Szenenplan (Technik)
 
-Three.js, Seite `steuern/steuern.html?s=1|2|3|4`, Code `steuern/src/steuern.js`, gebaut mit `kit/knete_kit.js`. Eine lange Platte mit einem Weg und acht Stationen in einer Reihe, alle mit derselben Blickrichtung zur Kamera, damit sich nichts verdeckt. Jede Station hat ein Gebäude oder Symbol und davor einen freien Platz für ihren Münzstapel. Die Münzstapel werden so hoch wie der Betrag (eine Münze pro Euro), große Stapel stehen in zwei oder drei Säulen nebeneinander, damit sie nicht zu hoch werden. Über jedem Stapel erscheint eine kleine Karte mit dem Namen und dem Betrag. Die Looks unterscheiden sich nur in Material, Licht und Hintergrund, die Geometrie bleibt gleich.
+Three.js ohne Knete, Seite `steuern/stadt.html?s=1`, Code `steuern/src/stadt.js` (Werkzeuge aus `auto/src/strasse.js`). Die Fahrzeuge werden beim Laden einmal simuliert (Abstand halten, vor Zebrastreifen anhalten), deshalb ist jedes Bild nur von der Zeit abhängig. Eine lange Platte mit einem Weg und acht Stationen in einer Reihe, alle mit derselben Blickrichtung zur Kamera, damit sich nichts verdeckt. Jede Station hat ein Gebäude oder Symbol und davor einen freien Platz für ihren Münzstapel. Die Münzstapel werden so hoch wie der Betrag (eine Münze pro Euro), große Stapel stehen in zwei oder drei Säulen nebeneinander, damit sie nicht zu hoch werden. Über jedem Stapel erscheint eine kleine Karte mit dem Namen und dem Betrag. Die Looks unterscheiden sich nur in Material, Licht und Hintergrund, die Geometrie bleibt gleich.
 
 ## F. Higgsfield-Prompts
 
