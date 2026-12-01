@@ -437,16 +437,19 @@ function trafficAt(v) {
 // ------------------------------------------------------------------ the coins at the stations, the cards, the IOU and the red stamp
 const RAIN = {rente: [13.25, 0.045], bund: [17.6, 0.035], sozial: [20.15, 0.055], zins: [24.05, 0.07], bild: [30.0, 0.07], verk: [33.55, 0.08], rest: [35.85, 0.045]};
 const FALL = 0.42, HFALL = 2.8;
-function cardTex(name, amount) {return tex(512, 300, (g, w, h) => {g.clearRect(0, 0, w, h);
-  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(w / 2 - 26, h - 40); g.lineTo(w / 2 + 26, h - 40); g.lineTo(w / 2, h - 6); g.fill();
+function cardTex(name, amount, tail = 0) {return tex(512, 300, (g, w, h) => {g.clearRect(0, 0, w, h); const tx = w / 2 + tail;   // tail: the tip sits off-centre (overview: the card body moves toward the road)
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(tx - 26, h - 40); g.lineTo(tx + 26, h - 40); g.lineTo(tx, h - 6); g.fill();
   T2(g, name, w / 2, 82, '600 44px Poppins', '#5b5e66'); T2(g, amount, w / 2, 176, '800 104px "Inter Tight"', '#17171c');});}
 const OVL = new THREE.Scene();   // cards and tags: drawn after the ambient occlusion, on top of everything (no ghost shading, no lamp through a card)
-const card = (name, amount, wdt = 4.4) => {const G = grp(OVL, 0, 0, 0); const m = new THREE.MeshBasicMaterial({map: cardTex(name, amount), transparent: true, depthWrite: false, depthTest: false, toneMapped: false});
-  const mesh = add(G, new THREE.PlaneGeometry(wdt, wdt * 300 / 512), m, 0, wdt * 300 / 512 / 2, 0, false); mesh.renderOrder = 10; return G;};
+const card = (name, amount, wdt = 4.4, tail = 0) => {const G = grp(OVL, 0, 0, 0); const mk = tl => new THREE.MeshBasicMaterial({map: cardTex(name, amount, tl), transparent: true, depthWrite: false, depthTest: false, toneMapped: false});
+  const mesh = add(G, new THREE.PlaneGeometry(wdt, wdt * 300 / 512), mk(0), 0, wdt * 300 / 512 / 2, 0, false); mesh.renderOrder = 10; G.userData.c = mesh;
+  // overview variant: same card, the body moved toward the road and the tip still on the stack (else a card hides the first letter of the neighbour's roof sign, e.g. „RENTENKASSE“)
+  if (tail) {const o = add(G, new THREE.PlaneGeometry(wdt, wdt * 300 / 512), mk(tail), -tail / 512 * wdt, wdt * 300 / 512 / 2, 0, false); o.renderOrder = 10; o.visible = false; G.userData.o = o;}
+  return G;};
 for (const s of ST) {if (!s.n) continue; s.coins = []; const [t0, dt] = RAIN[s.k];
   for (let j = 0; j < s.n; j++) {const m = coin(WORLD); m.rotation.y = R() * 6; s.coins.push({m, t: t0 + j * dt, y: 0.2 + CH * (j + 0.5)});}
   s.landed = t0 + (s.n - 1) * dt + FALL; s.top = 0.2 + CH * (s.k === 'zins' ? 14 : s.n);
-  s.card = card(s.name, s.n + ' €'); s.card.position.set(s.xs, s.top + 0.3, s.zs);}   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
+  s.card = card(s.name, s.n + ' €', 4.4, s.side > 0 ? 180 : 0); s.card.position.set(s.xs, s.top + 0.3, s.zs);}   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
 const GHOST = []; for (let j = 0; j < 7; j++) {const m = coin(WORLD, GHOSTM); m.position.set(B.zins.xs, 0.2 + CH * (7 + j + 0.5), B.zins.zs); m.rotation.y = j; GHOST.push(m);}
 const GTAG = grp(OVL, B.zins.xs + 3.6, 2.1, B.zins.zs + 1.2); {const t = tex(512, 140, (g, w, h) => {g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 34); g.fill(); T2(g, '2030: fast doppelt', w / 2, h / 2 + 3, '600 52px Poppins', '#26375a');});
   const m = add(GTAG, new THREE.PlaneGeometry(5.6, 1.53), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, depthTest: false, toneMapped: false}), 0, 0, 0, false); m.renderOrder = 10;}
@@ -583,7 +586,8 @@ function setT(v) {camAt(v);   // camera first: the cards copy its rotation
   for (const s of ST) {if (!s.n) continue;
     for (const c of s.coins) {const u = seg(v, c.t, c.t + FALL), g = sm(clamp(u / 0.3)); c.m.visible = u > 0; c.m.position.set(s.xs, c.y + HFALL * (1 - u * u), s.zs); c.m.scale.setScalar(Math.max(1e-3, g));}
     const h = HOLD[s.k], here = popIn(v, s.landed + 0.02, 0.35) * (1 - sm(seg(v, h[1] - 0.1, h[1] + 0.2))), all = popIn(v, 46.3 + ST.indexOf(s) * 0.08, 0.35) * (1 - sm(seg(v, OUT0 - 0.1, OUT0 + 0.25)));
-    const p = Math.max(here, all); s.card.visible = p > 0.01; s.card.scale.setScalar(Math.max(1e-3, p)); s.card.quaternion.copy(cam.quaternion);}
+    const p = Math.max(here, all); s.card.visible = p > 0.01; s.card.scale.setScalar(Math.max(1e-3, p)); s.card.quaternion.copy(cam.quaternion);
+    if (s.card.userData.o) {const ov = all > here; s.card.userData.o.visible = ov; s.card.userData.c.visible = !ov;}}
   GHOST.forEach((m, j) => {const p = popIn(v, 27.1 + j * 0.2, 0.3); m.visible = p > 0.01; m.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p));});
   {const p = popIn(v, 28.6, 0.35) * (1 - sm(seg(v, 29.15, 29.45))); GTAG.visible = p > 0.01; GTAG.scale.setScalar(Math.max(1e-3, p)); GTAG.quaternion.copy(cam.quaternion);}
   // the IOU pops up where the coins were; the stamp comes down on „geliehen“ (its rubber face touches the sheet at local z 0.28)
