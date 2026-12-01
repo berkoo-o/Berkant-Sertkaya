@@ -10,3 +10,6 @@ schatten/sfx/
 thumbs/motive_knete_hd/
 auto/sfx/
 steuern/sfx/
+
+# zusammengesetzte PC-Renders über 100 MB (im Repository liegen die Teile .part01/.part02)
+steuern/renders/Steuergeld_mit_Musik.mp4

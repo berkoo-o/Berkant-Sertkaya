@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „Wohin geht eigentlich dein Steuergeld?“
 
-Stand: 01.12.2026 · Video: `steuern/renders/Steuergeld_mit_Musik.mp4` (Look „Morgen-Miniatur“, 45 Bilder pro Sekunde, kommt nach dem „Go“ vom PC) · Thumbnail: `Thumbnail_Steuern_9x16.png`
+Stand: 01.12.2026 · Video: `steuern/renders/Steuergeld_mit_Musik_Handy.mp4` (Look „Morgen-Miniatur“ mit Ukraine-Hilfe, 45 Bilder pro Sekunde, 62 s, vom PC gerendert) · Thumbnail: `Thumbnail_Steuern_9x16.png`
 
 TikTok, Instagram und Facebook bekommen wie beim Auto-Video keinen eigenen Titel, nur YouTube. Alle Zahlen beziehen sich auf den Kernhaushalt des Bundes 2027 (rund 560 Milliarden Euro), heruntergerechnet auf 100 Euro. Länder und Gemeinden sind nicht dabei.
 
