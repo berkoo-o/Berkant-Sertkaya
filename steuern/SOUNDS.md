@@ -8,7 +8,7 @@ Die Dateien liegen nicht im Repository (Lizenz, `steuern/sfx/` ist ausgeschlosse
 | ambience_city | Epidemic `e825d157-4017-4cdd-a304-4338cb69f48b` („Ambience, Urban, City, Hum, Distant Traffic“), Datei aus dem Bankrun-Video | ganz leises Stadt-Klangbett, man sieht immer Verkehr und Leute |
 | coin_single | Epidemic `11214eb1-567c-4cff-953d-8408c4c26832` („Coin, Money, Down On Table“), Datei aus dem Rundfunk-Video | die 100 Münzen hüpfen bei „hundert Euro“; jeweils die letzte Münze bei Zinsen, Bildung und Verkehr |
 | coins_stack_slow | Epidemic `e600d5bc-881e-4559-85d5-382533817807` („Coins, Stack, Slow“) | Münzregen bei der Rente und bei „alles andere“ |
-| coins_stack | Epidemic `54de9752-7c7a-4a98-9e0d-9ea8b0be1f91` („Coins, Stacking In Hand 01“) | Münzregen bei der Bundeswehr |
+| coins_handful | Epidemic `528e259c-0839-4835-8fc8-f829cbbe1c0b` („Coins, Handful, Drop Onto Wood“), Datei aus dem Rundfunk-Video | Münzregen bei der Bundeswehr |
 | coins_drop | Epidemic `8e7e3f28-f5cc-4f6c-9342-7e762b5b98a6` („Coins, Drop 01“) | Münzregen bei Bürgergeld und Co. |
 | stamp | Epidemic `d530c5b9-3047-42fe-a06a-7c479d637b60` („Office Supplies, Rubber Stamp, Document 01“) | der rote Stempel „GELIEHEN“ trifft den Schuldschein |
 | whoosh, clicks | Epidemic, vom Nutzer geliefert (`paket-test/sfx_epidemic/`, Kopie in `rundfunk/sfx/`) | Münzen fliegen weg, Kamera fährt über die ganze Straße; ein Klick bei „560 Mrd.“ und bei „21 €“ |

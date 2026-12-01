@@ -61,7 +61,7 @@ scene.add(new THREE.HemisphereLight(...LOOK.hemi));
 const X0 = -20, X1 = 20, Z0 = -45, Z1 = 29, RW = 3.5, SW = 2.0;
 const WORLD = new THREE.Group(); scene.add(WORLD);
 const SLABTOP_M = M(LOOK.slabTop, {visible: false});
-add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), SLABTOP_M, M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, 0);   // the top face lies 5 mm under the grass and is never seen; drawing it let one of its triangles win the depth test in a single overview frame (v 32.52), so it is not drawn
+add(WORLD, new THREE.BoxGeometry(X1 - X0, 1.2, Z1 - Z0), [M(LOOK.slab), M(LOOK.slab), SLABTOP_M, M(LOOK.slab), M(LOOK.slab), M(LOOK.slab)], 0, -0.6, (Z0 + Z1) / 2);   // the top face lies 5 mm under the grass and is never seen; drawing it let one of its triangles win the depth test in a single overview frame (v 32.52), so it is not drawn
 const asphT = tex(512, 512, (g, w, h) => {g.fillStyle = LOOK.asph; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) {const v = R() < 0.5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},${0.04 + R() * 0.06})`; g.fillRect(R() * w, R() * h, 1 + R() * 2, 1 + R() * 2);}
   for (let i = 0; i < 6; i++) {g.strokeStyle = 'rgba(20,20,24,0.25)'; g.lineWidth = 1 + R() * 2; g.beginPath(); let x = R() * w, y = R() * h; g.moveTo(x, y); for (let k = 0; k < 8; k++) {x += (R() - 0.5) * 60; y += R() * 40; g.lineTo(x, y);} g.stroke();}}, [3, 12]);
 const asphM = M(0xffffff, {map: asphT, roughness: NIGHT || SNOW ? 0.45 : 0.85, bumpMap: NZ, bumpScale: 0.3});
@@ -77,13 +77,13 @@ plane(WORLD, X0, X1, Z0, Z1, grassM, 0.005);
 plane(WORLD, -RW, RW, Z0, Z1, asphM, 0.02);
 const walkM = M(0xffffff, {map: walkT, roughness: SNOW ? 0.6 : 0.8});
 for (const s of [-1, 1]) {plane(WORLD, s < 0 ? -RW - SW : RW, s < 0 ? -RW : RW + SW, Z0, Z1, walkM, 0.12, 1.2);
-  add(WORLD, new THREE.BoxGeometry(0.16, 0.14, Z1 - Z0), M(0xb9b6b0, {roughness: 0.8}), s * (RW + 0.08), 0.07, 0);}   // curbs
+  for (const [za, zb] of [[Z0, -26.5], [-23.5, 5.5], [8.5, Z1]]) add(WORLD, new THREE.BoxGeometry(0.16, 0.14, zb - za), M(0xb9b6b0, {roughness: 0.8}), s * (RW + 0.08), 0.07, (za + zb) / 2);}   // curbs, open at the two zebra crossings
 add(WORLD, new THREE.BoxGeometry(SW * 2 + RW * 2, 0.12, 0.01), M(LOOK.slab), 0, 0.06, Z1);   // closes the walkway edge
 // lane markings: dashed centre line, solid edge lines, a zebra crossing
 const paint = M(SNOW ? 0xe8ecf0 : 0xf2f0ea, {roughness: 0.6});
-for (let z = Z0 + 1; z < Z1 - 1; z += 4) add(WORLD, new THREE.BoxGeometry(0.14, 0.01, 2.2), paint, 0, 0.026, z + 1.1, false);
-for (const s of [-1, 1]) add(WORLD, new THREE.BoxGeometry(0.12, 0.01, Z1 - Z0 - 0.4), paint, s * (RW - 0.3), 0.026, 0, false);
-for (const zz of [7.0, -25.0]) for (let i = 0; i < 7; i++) add(WORLD, new THREE.BoxGeometry(0.55, 0.012, 3.0), paint, -RW + 0.55 + i * 1.0, 0.027, zz, false);   // two zebra crossings (people cross here, cars stop)
+for (let z = Z0 + 1; z < Z1 - 1; z += 4) if (z > -37.8 && z + 2.2 < 23.4 && Math.abs(z + 1.1 - 7.0) > 2.7 && Math.abs(z + 1.1 + 25.0) > 2.7) add(WORLD, new THREE.BoxGeometry(0.14, 0.01, 2.2), paint, 0, 0.026, z + 1.1, false);   // only between the tunnel portals and not on the zebras
+for (const s of [-1, 1]) for (const [za, zb] of [[-37.8, -26.6], [-23.4, 5.4], [8.6, 23.4]]) add(WORLD, new THREE.BoxGeometry(0.12, 0.01, zb - za), paint, s * (RW - 0.3), 0.026, (za + zb) / 2, false);
+for (const zz of [7.0, -25.0]) for (let i = 0; i < 7; i++) add(WORLD, new THREE.BoxGeometry(0.55, 0.012, 3.0), paint, -RW + 0.55 + i * 1.0, 0.03, zz, false);   // two zebra crossings (people cross here, cars stop)
 if (SNOW) {for (const s of [-1, 1]) {const g = new THREE.BoxGeometry(0.5, 0.08, Z1 - Z0); add(WORLD, g, M(0xf6f8fb, {roughness: 0.85, bumpMap: NZF, bumpScale: 0.6}), s * (RW - 0.25), 0.05, 0, false);}}
 // manhole covers
 for (const [x, z] of [[1.8, 12], [-1.5, -10], [1.6, -22]]) add(WORLD, new THREE.CylinderGeometry(0.35, 0.35, 0.02, 24), M(0x3a3b3f, {roughness: 0.5, metalness: 0.4}), x, 0.03, z, false);
@@ -189,7 +189,7 @@ function roofSign(par, x, y, z, ry, txt, bg, fg, w = 5.2) {const G = grp(par, x,
   const te = NIGHT ? tex(1024, 200, (g, cw, ch) => {g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch); T2(g, txt, cw / 2, ch / 2 + 6, '800 120px "Inter Tight"', fg);}) : null;
   const m = NIGHT ? M(0xffffff, {map: t, emissive: 0xffffff, emissiveMap: te, emissiveIntensity: 0.9, roughness: 0.4}) : M(0xffffff, {map: t, roughness: 0.4});
   add(G, rb(w + 0.2, w / 5.12 + 0.2, 0.18, 0.04), darkM, 0, 0.75, -0.06); add(G, new THREE.PlaneGeometry(w, w / 5.12), m, 0, 0.75, 0.04, false);
-  for (const s of [-1, 1]) add(G, rb(0.08, 0.5, 0.08, 0.02), darkM, s * w * 0.35, 0.1, -0.06);
+  for (const s of [-1, 1]) add(G, rb(0.08, 0.5, 0.08, 0.02), darkM, s * w * 0.35, 0.1, -0.06); SIGNS.push(G);
   if (NIGHT) lamp(G, 0, 0.75, 1.2, new THREE.Color(fg).getHex(), 3, 5); return G;}
 // building box with a window band; facades get a texture with real window frames
 function facadeTex(cols, rows, wallC, frameC, lit = 0, door = -1) {return tex(512, 512, (g, w, h) => {g.fillStyle = wallC; g.fillRect(0, 0, w, h);
@@ -225,12 +225,12 @@ const padM = concreteM;
 
 // stations along the road, alternating left (side -1) and right (+1), from the front to the back
 const ST = [{k: 'kasse', side: -1, z: 19}, {k: 'rente', side: 1, z: 11, n: 23, name: 'Rente'}, {k: 'bund', side: -1, z: 3, n: 20, name: 'Bundeswehr'}, {k: 'sozial', side: 1, z: -5, n: 13, name: 'Bürgergeld & Co.'},
-  {k: 'zins', side: -1, z: -13, n: 7, name: 'Zinsen'}, {k: 'bild', side: 1, z: -21, n: 7, name: 'Bildung & Forschung'}, {k: 'verk', side: -1, z: -29, n: 5, name: 'Straßen & Schiene'}, {k: 'rest', side: 1, z: -37, n: 25, name: 'Alles andere'}];
+  {k: 'zins', side: -1, z: -13, n: 7, name: 'Zinsen'}, {k: 'bild', side: 1, z: -21, n: 7, name: 'Bildung & Forschung'}, {k: 'verk', side: -1, z: -29, n: 5, name: 'Straßen & Schienen'}, {k: 'rest', side: 1, z: -37, n: 25, name: 'Alles andere'}];
 const B = Object.fromEntries(ST.map(s => [s.k, s]));
 const XB = 13.2, XS = 8.0, ZS = 5.2;   // building centre |x|, coin stack |x| and its z offset (beside the front end of the building, near the road)
 // the buildings face the road (their front +z turns to the road), so the camera looks across the road at each station and no station stands in front of another
 for (const s of ST) {s.xb = s.side * XB; s.xs = s.side * XS; s.zs = s.z + ZS; s.G = grp(WORLD, s.xb, 0, s.z - 1.2, s.side < 0 ? PI / 2 : -PI / 2);
-  plane(WORLD, s.side < 0 ? -RW - SW - 13.8 : RW + SW, s.side < 0 ? -RW - SW : RW + SW + 13.8, s.z - 6.6, s.z + (s.k === 'kasse' ? 8.6 : 6.6), lotM, 0.04);   // the lot of the station
+  plane(WORLD, s.side < 0 ? -RW - SW - 13.8 : RW + SW, s.side < 0 ? -RW - SW : RW + SW + 13.8, s.z - 6.6, s.z + (s.k === 'kasse' ? 9.0 : 6.6), lotM, 0.04);   // the lot of the station
   if (s.n) add(WORLD, new THREE.CylinderGeometry(CR + 0.35, CR + 0.45, 0.16, 40), padM, s.xs, 0.12, s.zs);}
 
 // Staatskasse: podium, six columns, frieze with the name, pediment; the 100 coins on the forecourt
@@ -243,17 +243,17 @@ for (const s of ST) {s.xb = s.side * XB; s.xs = s.side * XS; s.zs = s.z + ZS; s.
   for (let i = 0; i < 6; i++) add(G, new THREE.CylinderGeometry(0.33, 0.38, 5.6, 18), stone2, -1.0 - 4.0 + i * 1.6, 3.6, 3.7);
   add(G, rb(9.6, 1.1, 2.8, 0.05), stone2, -1.0, 6.95, 3.0);
   const fr = tex(1024, 110, (g, w, h) => {g.fillStyle = '#f6f2ea'; g.fillRect(0, 0, w, h); T2(g, 'STAATSKASSE', w / 2, h / 2 + 4, '800 78px "Inter Tight"', NIGHT ? '#2a2c31' : '#3b3f4a');});
-  add(G, new THREE.PlaneGeometry(8.6, 0.93), M(0xffffff, {map: fr, roughness: 0.7, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? fr : null, emissiveIntensity: 0.35}), -1.0, 6.95, 4.41, false);
+  SIGNS.push(add(G, new THREE.PlaneGeometry(8.6, 0.93), M(0xffffff, {map: fr, roughness: 0.7, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? fr : null, emissiveIntensity: 0.35}), -1.0, 6.95, 4.41, false));
   add(G, rb(9.8, 0.5, 8.6, 0.05), stone2, -1.0, 7.7, 0.1); add(G, rb(10.0, 0.18, 8.8, 0.04), M(0xd9d1c1), -1.0, 8.0, 0.1); snowCap(G, 10.0, 8.8, -1.0, 8.09, 0.1);   // flat roof with a cornice (a gable would cut the sign)
-  roofSign(G, -1.0, 8.1, -0.4, s.side * PI / 3, 'STAATSKASSE', '#ffffff', '#3b3f4a', 6.4);
+  roofSign(G, 1.2, 8.1, -0.4, s.side * PI / 3, 'STAATSKASSE', '#ffffff', '#3b3f4a', 6.4);
   if (NIGHT || SNOW) lamp(G, -1.0, 5.5, 5.5, 0xffe2b0, 14, 10);}
-const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r < 5; r++) {const x = s.side * (6.9 + r * 1.9), z = s.z + 5.3 + c * 1.9;
+const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r < 5; r++) {const x = s.side * (6.9 + r * 1.9), z = s.z + 6.0 + c * 1.9;
     add(WORLD, new THREE.CylinderGeometry(CR + 0.1, CR + 0.15, 0.12, 32), padM, x, 0.1, z);
     for (let j = 0; j < 10; j++) {const m = coin(WORLD); m.position.set(x, 0.16 + CH * (j + 0.5), z); m.rotation.y = R() * 6; KC.push({m, x, z, y: m.position.y, c, r, j});}}}
 // Rentenkasse: three floors with balconies, an older couple on a bench
 {const s = B.rente, G = block(s.G, 0, 0, 0, 9.0, 7.0, 3, 0xe9c2a6, {roof: 0x6b5a50});
   for (let f = 1; f < 3; f++) for (const bx of [-2.9, 2.9]) {add(G, rb(2.2, 0.15, 1.0, 0.03), M(0xf4efe6), bx, f * 2.9, 3.95); add(G, rb(2.2, 0.8, 0.06, 0.02), M(0xf4efe6, {transparent: true, opacity: 0.85}), bx, f * 2.9 + 0.45, 4.43);}
-  roofSign(G, 0, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'RENTENKASSE', '#ffffff', '#5b3f8a', 6.6);
+  roofSign(G, -2.4, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'RENTENKASSE', '#ffffff', '#5b3f8a', 6.6);
   bench(WORLD, s.side * 14.6, s.z + 4.6, PI);
   human(WORLD, s.side * 13.6, s.z + 5.8, -0.4, {shirt: 0x8d9bb0, pants: 0x4a4f5a, hair: 0xe6e2da, skin: SKIN[0]});
   human(WORLD, s.side * 15.4, s.z + 5.7, 0.3, {shirt: 0xb59ac8, pants: 0x5a5560, hair: 0xf2efe8, skin: SKIN[1]});
@@ -261,8 +261,8 @@ const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r
   bush(WORLD, s.side * 18.6, s.z + 5.6, 1.0); tree(WORLD, s.side * 18.4, s.z - 5.4, 0.85);}
 // Bundeswehr: barracks with a sign on the roof, a gate barrier and an olive truck
 {const s = B.bund, G = block(s.G, 0, 0, 0, 10.0, 6.4, 2, 0xcfc9a8, {roof: 0x5c6046, frame: '#e9e5d0'});
-  roofSign(G, 0, G.userData.h + 0.35, 0.6, s.side * PI / 3, 'BUNDESWEHR', '#3e4a2f', '#ffffff', 6.4);
-  const ol = M(0x5d6a45, {roughness: 0.6}), T = grp(WORLD, s.side * 15.6, 0, s.z + 5.2, 0.12);
+  roofSign(G, 2.6, G.userData.h + 0.35, 0.6, s.side * PI / 3, 'BUNDESWEHR', '#3e4a2f', '#ffffff', 6.4);
+  const ol = M(0x5d6a45, {roughness: 0.6}), T = grp(WORLD, s.side * 15.6, 0, s.z + 5.4, 0);
   add(T, rb(4.0, 2.2, 2.3, 0.08), M(0x6a7650, {roughness: 0.7}), -1.0, 1.75, 0); add(T, rb(1.8, 1.9, 2.3, 0.15), ol, 1.95, 1.45, 0); add(T, rb(0.06, 0.8, 2.0, 0.02), M(0x1b2129, {roughness: 0.1, metalness: 0.5}), 2.86, 1.85, 0, false);
   add(T, rb(5.8, 0.25, 2.2, 0.05), M(0x2a2c31), 0.0, 0.6, 0);
   for (const wx of [-2.2, -1.0, 2.0]) for (const wz of [-1, 1]) add(T, new THREE.CylinderGeometry(0.5, 0.5, 0.35, 20).rotateX(PI / 2), M(0x1b1c20, {roughness: 0.85}), wx, 0.5, wz * 1.05);
@@ -271,7 +271,7 @@ const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r
   human(WORLD, s.side * 8.6, s.z - 2.0, -s.side * PI / 2 + 0.5, {shirt: 0x5d6a45, pants: 0x4c5638, hair: 0x2a1d16, cap: 0x4c5638});}
 // Jobcenter: office with people waiting at the door
 {const s = B.sozial, G = block(s.G, 0, 0, 0, 9.0, 7.0, 3, 0xc5d0da, {roof: 0x56606c});
-  roofSign(G, 0, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'JOBCENTER', '#ffffff', '#26375a', 6.0);
+  roofSign(G, -2.4, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'JOBCENTER', '#ffffff', '#26375a', 6.0);
   [[0xb07a5a, 0x2b2f38], [0x5f7f6d, 0x3a3a40], [0x8a5a7a, 0x34363d], [0x37506b, 0x2b2f38]].forEach(([sh, pa], i) => human(WORLD, s.side * (8.7 + i * 0.12), s.z - 2.6 + i * 0.95, PI + 0.15, {shirt: sh, pants: pa, hair: [0x3b2a20, 0x6b4a2c, 0x1e1612, 0x8a6a4a][i], skin: SKIN[i % 3]}));
   bush(WORLD, s.side * 18.6, s.z + 5.4, 1.1); tree(WORLD, s.side * 18.5, s.z - 5.6, 0.9, 'fir');}
 // Bank: a glass tower with a percent sign on the roof
@@ -284,20 +284,21 @@ const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r
   add(G, rb(7.9, 0.4, 6.9, 0.05), M(0xc9ced6, {roughness: 0.5}), 0, hgt + 0.2, 0); snowCap(G, 7.9, 6.9, 0, hgt + 0.4, 0);
   add(G, rb(8.4, 3.0, 7.4, 0.05), M(0xe6e8ec, {roughness: 0.6}), 0, 1.5, 0); add(G, rb(2.0, 2.4, 0.14, 0.03), M(0x2e3640, {roughness: 0.3}), 0, 1.2, 3.75);
   const pT = tex(256, 256, (g, w, h) => {g.fillStyle = '#26375a'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 4, 0, 7); g.fill(); T2(g, '%', w / 2, h / 2 + 8, '800 170px "Inter Tight"', '#ffffff');});
-  const pc = grp(G, 0, hgt + 0.4, -0.6, s.side * PI / 3); add(pc, rb(0.3, 1.2, 0.3, 0.05), darkM, 0, 0.6, 0); add(pc, new THREE.CylinderGeometry(1.6, 1.6, 0.22, 40).rotateX(PI / 2), M(0x26375a), 0, 2.6, 0);
+  const pc = grp(G, 0, hgt + 0.4, -0.6, s.side * PI / 3); SIGNS.push(pc); add(pc, rb(0.3, 1.2, 0.3, 0.05), darkM, 0, 0.6, 0); add(pc, new THREE.CylinderGeometry(1.6, 1.6, 0.22, 40).rotateX(PI / 2), M(0x26375a), 0, 2.6, 0);
   add(pc, new THREE.CircleGeometry(1.55, 40), M(0xffffff, {map: pT, roughness: 0.4, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? pT : null, emissiveIntensity: 0.9}), 0, 2.6, 0.115, false);
-  roofSign(G, 0, 2.95, 3.85, s.side * PI / 3, 'BANK', '#ffffff', '#26375a', 3.2);
+  {const bT = tex(512, 96, (g, w, h) => {g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); T2(g, 'BANK', w / 2, h / 2 + 4, '800 72px "Inter Tight"', '#26375a');});
+    SIGNS.push(add(G, new THREE.PlaneGeometry(3.0, 0.56), M(0xffffff, {map: bT, roughness: 0.4}), 0, 2.71, 3.71, false));}   // flat on the windowless base, above the door
   car(WORLD, s.side * 15.4, s.z + 4.9, PI, 0x2e3a4d, {plate: 'F·ZN 27', snowRoof: SNOW}); tree(WORLD, s.side * 18.4, s.z - 5.4, 0.9);}
 // Schule with an observatory dome on the roof, a child with a backpack
 {const s = B.bild, G = block(s.G, 0, 0, 0, 10.0, 7.0, 2, 0xe9cf8a, {roof: 0x7a6a50, door: 2, cols: 5});
-  roofSign(G, -1.8, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'SCHULE', '#ffffff', '#3a5a2e', 4.4);
+  roofSign(G, -2.4, G.userData.h + 0.35, 0.8, s.side * PI / 3, 'SCHULE', '#ffffff', '#3a5a2e', 4.4);
   add(G, new THREE.CylinderGeometry(1.4, 1.4, 1.0, 32), M(0xeeeeee), 3.0, G.userData.h + 0.85, -1.2); add(G, new THREE.SphereGeometry(1.4, 32, 16, 0, PI * 2, 0, PI / 2), M(0xf6f6f6, {roughness: 0.35, metalness: 0.2}), 3.0, G.userData.h + 1.35, -1.2);
   add(G, rb(0.4, 1.3, 0.4, 0.05), darkM, 3.0, G.userData.h + 2.2, -0.4).rotation.x = -0.6;
   {const c = tex(128, 128, (g) => {g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#2a2c31'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 56, 0, 7); g.stroke(); g.lineWidth = 7; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 24); g.moveTo(64, 64); g.lineTo(92, 74); g.stroke();});
     add(G, new THREE.CircleGeometry(0.6, 32), M(0xffffff, {map: c}), -4.0, G.userData.h - 0.95, 3.52, false);}   // clock high up, between the window columns
   human(WORLD, s.side * 11.6, s.z + 4.8, PI + 0.4, {shirt: 0xe07aa0, pants: 0x3a4a6a, hair: 0x8a5a3a, skin: SKIN[0]}).G.scale.setScalar(0.7);
   human(WORLD, s.side * 12.8, s.z + 5.3, PI - 0.3, {shirt: 0x4a8ac4, pants: 0x2b2f38, hair: 0x2a1d16, skin: SKIN[2]}).G.scale.setScalar(0.65);
-  tree(WORLD, s.side * 18.4, s.z + 5.2, 0.9);}
+}
 // Straßen und Schienen: a railway bridge with a train over a side road, a road works corner
 {const s = B.verk, G = grp(s.G, 0, 0, 0); const con = M(0xcfcac0, {roughness: 0.85, bumpMap: NZ, bumpScale: 0.4});
   plane(G, -6.0, 6.0, -1.6, 1.6, asphM, 0.06);
@@ -310,22 +311,22 @@ const KC = []; {const s = B.kasse; for (let c = 0; c < 2; c++) for (let r = 0; r
   car(G, 1.5, 0.0, 0, 0xd9a43a, {plate: 'B·AU 5', snowRoof: SNOW}).position.y = 0.06;
   for (let i = 0; i < 4; i++) {const cz = add(G, new THREE.ConeGeometry(0.25, 0.75, 16), M(0xf08a2c), -1.0 + i * 0.9, 0.42, 3.4); add(G, new THREE.CylinderGeometry(0.22, 0.22, 0.12, 16), M(0xf6f6f6), -1.0 + i * 0.9, 0.5, 3.4, false);}
   add(G, rb(3.4, 0.9, 0.12, 0.03), pic(256, 64, (g, w, h) => {for (let i = 0; i < 8; i++) {g.fillStyle = i % 2 ? '#ffffff' : '#f08a2c'; g.beginPath(); g.moveTo(i * 36, h); g.lineTo(i * 36 + 36, 0); g.lineTo(i * 36 + 72, 0); g.lineTo(i * 36 + 36, h); g.fill();}}), 2.6, 0.9, 3.6);
-  bush(WORLD, s.side * 18.6, s.z + 5.6, 1.0);}
+}
 // Alles andere: police station with a patrol car, a hospital
 {const s = B.rest, P = block(s.G, 3.0, 0.4, 0, 5.4, 6.2, 2, 0xf3f3f5, {roof: 0x4a5260, cols: 2, door: 0});   // the lower police station in front, the hospital behind it (its sign stays visible above)
-  add(P, rb(5.45, 0.5, 6.25, 0.02), M(0x2f6fd6, {roughness: 0.5}), 0, 2.95, 0); roofSign(P, 0, P.userData.h + 0.35, 0.6, s.side * PI / 3, 'POLIZEI', '#2f6fd6', '#ffffff', 4.2);
+  add(P, rb(5.45, 0.5, 6.25, 0.02), M(0x2f6fd6, {roughness: 0.5}), 0, 2.95, 0); roofSign(P, -0.6, P.userData.h + 0.35, 0.6, s.side * PI / 3, 'POLIZEI', '#2f6fd6', '#ffffff', 4.2);
   const Hh = block(s.G, -2.6, -0.4, 0, 5.2, 7.0, 3, 0xf6f6f8, {roof: 0x8a94a2, cols: 2, door: 1});
-  {const hs = grp(Hh, 0, Hh.userData.h + 0.35, 0.6); add(hs, rb(0.12, 1.0, 0.12, 0.02), darkM, -0.8, 0.5, 0); add(hs, rb(0.12, 1.0, 0.12, 0.02), darkM, 0.8, 0.5, 0);
+  {const hs = grp(Hh, 0, Hh.userData.h + 0.35, 0.6); SIGNS.push(hs); add(hs, rb(0.12, 1.0, 0.12, 0.02), darkM, -0.8, 0.5, 0); add(hs, rb(0.12, 1.0, 0.12, 0.02), darkM, 0.8, 0.5, 0);
     const hT = tex(128, 128, (g, w, h) => {g.fillStyle = '#2f6fd6'; g.fillRect(0, 0, w, h); T2(g, 'H', w / 2, h / 2 + 6, '800 100px "Inter Tight"', '#ffffff');});
     add(hs, rb(2.2, 2.2, 0.16, 0.05), darkM, 0, 2.0, -0.06); add(hs, new THREE.PlaneGeometry(2.0, 2.0), M(0xffffff, {map: hT, roughness: 0.4, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? hT : null, emissiveIntensity: 0.8}), 0, 2.0, 0.03, false);}
-  const pcar = car(WORLD, s.side * 12.4, s.z + 5.0, 0, 0xf4f4f2, {plate: 'POL 110', snowRoof: SNOW});
+  const pcar = car(WORLD, s.side * 12.4, s.z + 5.7, 0, 0xf4f4f2, {plate: 'POL 110', snowRoof: SNOW});
   add(pcar.userData.B, rb(4.2, 0.18, 1.86, 0.03), M(0x2f6fd6, {roughness: 0.4}), 0, 0.72, 0, false); add(pcar.userData.B, rb(0.9, 0.16, 1.0, 0.05), emitM(0x3aa0ff, 0.6, 2.4), -0.4, 1.47, 0, false);
   human(WORLD, s.side * 15.6, s.z + 5.6, PI + 0.3, {shirt: 0x2f4f8f, pants: 0x2a2f45, hair: 0x2a1d16, cap: 0x2a2f45, skin: SKIN[1]});
-  tree(WORLD, s.side * 18.4, s.z + 5.4, 0.85);}
+}
 // more of the town: lamps, bins, bus stop, bikes, parked cars, playground, road works, tunnels
 const LAMPZ = []; for (let z = Z1 - 6; z > Z0 + 6; z -= 10) {streetLamp(WORLD, -RW - 0.6, z, -1); LAMPZ.push([-RW - 0.6, z]); if (z - 5 > -37.5) {streetLamp(WORLD, RW + 0.6, z - 5, 1); LAMPZ.push([RW + 0.6, z - 5]);}}   // none inside the tunnel hills
 // bins next to some lamps (outside the walking line at |x| 4.6)
-for (const [x, z] of LAMPZ.filter((_, i) => i % 3 === 0)) {const b = grp(WORLD, Math.sign(x) * 5.25, 0.12, z + 1.2); add(b, new THREE.CylinderGeometry(0.22, 0.19, 0.8, 16), M(0x3e5a4a, {roughness: 0.6}), 0, 0.4, 0); add(b, new THREE.CylinderGeometry(0.24, 0.24, 0.05, 16), darkM, 0, 0.82, 0);}
+for (const [x, z] of LAMPZ.filter((_, i) => i % 3 === 0).filter(([, z]) => z + 1.2 < 23.0 && z + 1.2 > -37.5)) {const b = grp(WORLD, Math.sign(x) * 5.25, 0.12, z + 1.2); add(b, new THREE.CylinderGeometry(0.22, 0.19, 0.8, 16), M(0x3e5a4a, {roughness: 0.6}), 0, 0.4, 0); add(b, new THREE.CylinderGeometry(0.24, 0.24, 0.05, 16), darkM, 0, 0.82, 0);}
 // a bicycle (two wheels, a frame, handlebar and saddle), front along +x
 function bike(par, x, z, ry, col) {const G = grp(par, x, 0.12, z, ry); const tyre = M(0x1d1d20, {roughness: 0.8}), fr = M(col, {roughness: 0.4, metalness: 0.3});
   for (const wx of [-0.52, 0.52]) add(G, new THREE.TorusGeometry(0.33, 0.035, 8, 24), tyre, wx, 0.36, 0, false);
@@ -341,15 +342,15 @@ function planter(x, z, w = 1.6) {const G = grp(WORLD, x, 0.04, z); add(G, rb(0.7
 const hedge = (x, z, len, alongZ = true) => add(WORLD, rb(alongZ ? 0.6 : len, 0.8, alongZ ? len : 0.6, 0.2), M(0x5f8a48, {roughness: 0.95, bumpMap: NZF, bumpScale: 1.2}), x, 0.44, z);
 // grass strips between the lots: trees, bushes, benches
 for (const [x, z] of [[-12, 11.0], [12, 2.9], [-12, -5.0], [12, -13.0], [-12, -21.0], [12, -29.0]]) {tree(WORLD, Math.sign(x) * 17.8, z, 0.75 + R() * 0.2, R() < 0.35 ? 'fir' : 'round'); bush(WORLD, Math.sign(x) * 10.5, z, 0.8);}
-for (const [x, z] of [[-18.6, 26.5], [18.6, 26.6], [18.6, 4.9], [-18.6, -8.6], [18.7, -40.2], [-18.6, -40.4]]) tree(WORLD, x, z, 0.7 + R() * 0.3, R() < 0.3 ? 'fir' : 'round');
+for (const [x, z] of [[-18.6, 26.5], [18.6, 26.6], [-18.6, -8.6], [18.7, -40.2], [-18.6, -40.4]]) tree(WORLD, x, z, 0.7 + R() * 0.3, R() < 0.3 ? 'fir' : 'round');
 // bus stop with a shelter in the grass strip between Jobcenter and Rentenkasse, people waiting
 {const BS = grp(WORLD, 6.6, 0.12, 3.0, PI); const gl = new THREE.MeshStandardMaterial({color: 0xcfe2ee, transparent: true, opacity: 0.35, roughness: 0.05, depthWrite: false});
   add(BS, rb(1.3, 0.1, 2.6, 0.03), darkM, 0, 2.5, 0); for (const z of [-1.25, 1.25]) add(BS, rb(0.08, 2.5, 0.08, 0.02), darkM, -0.55, 1.25, z);
   add(BS, new THREE.PlaneGeometry(2.5, 2.0).rotateY(PI / 2), gl, -0.6, 1.2, 0, false); add(BS, rb(0.4, 0.06, 1.8, 0.02), M(0x9a6a43), -0.3, 0.48, 0);
   add(BS, new THREE.CylinderGeometry(0.04, 0.04, 2.8, 8), metalM, 0.5, 1.4, -1.6); add(BS, new THREE.CylinderGeometry(0.3, 0.3, 0.04, 20).rotateX(PI / 2), pic(64, 64, (g) => {g.fillStyle = '#f2c230'; g.beginPath(); g.arc(32, 32, 31, 0, 7); g.fill(); g.fillStyle = '#2e7d3a'; g.beginPath(); g.arc(32, 32, 26, 0, 7); g.fill(); T2(g, 'H', 32, 34, '800 36px "Inter Tight"', '#f2c230');}), 0.5, 2.7, -1.6).rotation.y = PI / 2;
-  human(WORLD, 6.9, 2.4, -PI / 2, {shirt: 0x9b7a4a, pants: 0x3a3a40, hair: 0x7a5a3a, skin: SKIN[1]}); human(WORLD, 6.8, 3.7, -PI / 2 - 0.3, {shirt: 0x4a6a9a, pants: 0x2b2f38, hair: 0x2a1d16, skin: SKIN[2], short: true});}
+  human(WORLD, 6.3, 2.4, -PI / 2, {shirt: 0x9b7a4a, pants: 0x3a3a40, hair: 0x7a5a3a, skin: SKIN[1]}); human(WORLD, 6.3, 3.7, -PI / 2 - 0.3, {shirt: 0x4a6a9a, pants: 0x2b2f38, hair: 0x2a1d16, skin: SKIN[2], short: true});}
 // parked cars on the lots (behind the buildings or at the plate edge, never in front of a facade)
-car(WORLD, 18.0, 8.6, PI / 2, 0x8d9299, {plate: 'R·EN 1'}); car(WORLD, 18.0, -8.0, PI / 2, 0x2e3a4d, {plate: 'J·C 22'});
+car(WORLD, 18.0, 8.6, PI / 2, 0x8d9299, {plate: 'R·EN 1'}); car(WORLD, 18.0, -7.0, PI / 2, 0x2e3a4d, {plate: 'J·C 22'});
 // bike racks and planters in front of the Jobcenter, the school and the Rentenkasse
 bikeRack(7.2, -10.4, 0, 4); bikeRack(7.2, -26.2, 0, 4); bikeRack(-7.2, -18.4, PI, 3);
 planter(6.1, 8.0); planter(6.1, -8.8); planter(-6.1, 6.5); planter(-6.1, -16.0); planter(6.1, -23.4); planter(-6.1, 15.2, 1.4);
@@ -358,12 +359,12 @@ hedge(19.4, -22.6, 9.2); hedge(-19.4, -13.0, 12.4);
 {const s = B.bund; for (let i = 0; i <= 12; i++) add(WORLD, rb(0.08, 1.6, 0.08, 0.02), metalM, -19.4, 0.8, s.z - 6.2 + i * 1.03, false); add(WORLD, rb(0.05, 0.05, 12.4, 0.01), metalM, -19.4, 1.5, s.z, false); add(WORLD, rb(0.05, 0.05, 12.4, 0.01), metalM, -19.4, 0.7, s.z, false);
   const GH = grp(WORLD, -7.0, 0, s.z - 3.6); add(GH, rb(1.4, 2.3, 1.4, 0.05), M(0xcfc9a8), 0, 1.15, 0); add(GH, rb(1.6, 0.15, 1.6, 0.03), M(0x5c6046), 0, 2.38, 0); add(GH, new THREE.PlaneGeometry(0.9, 0.7).rotateY(PI / 2), M(0x9db3c3, {roughness: 0.05, metalness: 0.3}), 0.71, 1.5, 0, false);}
 // school: a small playground (swing and slide) at the front corner, away from the stack
-{const PG = grp(WORLD, 17.6, 0.04, -15.1); add(PG, rb(3.2, 0.03, 3.6, 0.05), M(0xd8b98a, {roughness: 1}), 0, 0.02, 0);
+{const PG = grp(WORLD, 17.6, 0.04, -16.0); add(PG, rb(3.2, 0.03, 3.6, 0.05), M(0xd8b98a, {roughness: 1}), 0, 0.02, 0);
   for (const sz of [-1.2, 1.2]) {const a = add(PG, rb(0.08, 2.2, 0.08, 0.02), M(0x2f6fb0), -0.4, 1.0, sz); a.rotation.x = sz * 0.12; const b = add(PG, rb(0.08, 2.2, 0.08, 0.02), M(0x2f6fb0), 0.4, 1.0, sz); b.rotation.x = sz * 0.12;}
   add(PG, rb(0.08, 0.08, 2.5, 0.02), M(0x2f6fb0), 0, 2.08, 0); for (const sz of [-0.5, 0.5]) {add(PG, rb(0.4, 0.05, 0.25, 0.02), M(0xd9a33a), 0, 0.5, sz); add(PG, new THREE.CylinderGeometry(0.01, 0.01, 1.55, 4), darkM, 0, 1.3, sz - 0.1, false); add(PG, new THREE.CylinderGeometry(0.01, 0.01, 1.55, 4), darkM, 0, 1.3, sz + 0.1, false);}
   human(PG, 0.9, 1.1, -PI / 2, {shirt: 0xe07aa0, pants: 0x3a4a6a, hair: 0xd9a441, skin: SKIN[0]}).G.scale.setScalar(0.62);}
 // hospital: an ambulance in front of the entrance side, at the plate edge
-{const A = grp(WORLD, 18.3, 0.02, -31.0, PI / 2); add(A, rb(5.0, 2.2, 2.0, 0.12), M(0xf6f6f4, {roughness: 0.4}), 0, 1.45, 0); add(A, rb(5.02, 0.35, 2.02, 0.05), M(0xf2a23a), 0, 1.1, 0);
+{const A = grp(WORLD, 18.3, 0.02, -33.6, PI / 2); add(A, rb(5.0, 2.2, 2.0, 0.12), M(0xf6f6f4, {roughness: 0.4}), 0, 1.45, 0); add(A, rb(5.02, 0.35, 2.02, 0.05), M(0xf2a23a), 0, 1.1, 0);
   add(A, rb(1.0, 0.7, 1.9, 0.05), M(0x1b2129, {roughness: 0.1, metalness: 0.5}), 2.1, 1.95, 0, false); add(A, rb(0.6, 0.18, 1.0, 0.05), emitM(0x3aa0ff, 0.6, 2.2), 0.8, 2.64, 0, false);
   for (const wx of [-1.6, 1.6]) for (const wz of [-1, 1]) add(A, new THREE.CylinderGeometry(0.42, 0.42, 0.3, 20).rotateX(PI / 2), M(0x1b1c20, {roughness: 0.85}), wx, 0.42, wz * 0.95);}
 // road works next to the railway bridge: a small excavator and workers in orange
@@ -376,14 +377,15 @@ const TUN = {front: {z0: 23.5, z1: 29.0, open: -1}, back: {z0: -45.0, z1: -38.0,
 for (const [k, t] of Object.entries(TUN)) {const G = grp(WORLD, 0, 0, 0), zc = (t.z0 + t.z1) / 2, d = t.z1 - t.z0, hillM = M(LOOK.grass, {roughness: 0.95, bumpMap: NZF, bumpScale: 1.2});
   const zo = t.open < 0 ? t.z0 : t.z1;   // the side with the portal
   const zEnd = t.open < 0 ? t.z1 : t.z0, inner = M(0x121316, {roughness: 1, side: THREE.DoubleSide});
-  for (const sx of [-1, 1]) {add(G, rb(2.0, 3.0, d, 0.3), hillM, sx * 4.8, 1.5, zc); add(G, new THREE.PlaneGeometry(d, 2.6).rotateY(PI / 2), inner, sx * 3.79, 1.32, zc, false);}
-  add(G, rb(7.8, 0.45, d, 0.15), hillM, 0, 2.83, zc); add(G, new THREE.PlaneGeometry(7.6, d).rotateX(PI / 2), inner, 0, 2.6, zc, false);
+  for (const sx of [-1, 1]) {add(G, rb(2.0, 2.7, d, 0.2), hillM, sx * 4.8, 1.35, zc); add(G, new THREE.PlaneGeometry(d, 2.6).rotateY(PI / 2), inner, sx * 3.79, 1.32, zc, false);}
+  add(G, rb(12.4, 0.56, d + 0.1, 0.22), hillM, 0, 2.86, zc); add(G, new THREE.PlaneGeometry(7.6, d).rotateX(PI / 2), inner, 0, 2.56, zc, false);   // one continuous top
+  if (k === 'back') add(G, new THREE.PlaneGeometry(7.6, 2.6), inner, 0, 1.32, -40.2, false);   // a dark curtain: the cars wrap around behind it, out of sight
   add(G, rb(7.6, 2.62, 0.3, 0.05), hillM, 0, 1.31, zEnd + t.open * 0.15); add(G, new THREE.PlaneGeometry(7.6, 2.6), inner, 0, 1.32, zEnd + t.open * 0.31, false);
-  add(G, new THREE.PlaneGeometry(7.6, d), M(0x1a1b1f, {roughness: 1}), 0, 0.03, zc, false).rotation.x = -PI / 2;   // dark road inside
+  add(G, new THREE.PlaneGeometry(7.6, d), M(0x1a1b1f, {roughness: 1}), 0, 0.045, zc, false).rotation.x = -PI / 2;   // dark road inside (above the road, no markings there)
   const port = grp(G, 0, 0, zo + t.open * 0.08); const pc = M(0xb9b4aa, {roughness: 0.85, bumpMap: NZ, bumpScale: 0.4});
   add(port, rb(1.2, 3.4, 0.4, 0.04), pc, -4.4, 1.7, 0); add(port, rb(1.2, 3.4, 0.4, 0.04), pc, 4.4, 1.7, 0); add(port, rb(10.0, 0.8, 0.4, 0.04), pc, 0, 3.0, 0);   // opening 7.6 wide, 2.6 high
   {const nT = tex(512, 80, (g, w, h) => {g.fillStyle = '#b9b4aa'; g.fillRect(0, 0, w, h); T2(g, k === 'front' ? 'TUNNEL NORD' : 'TUNNEL SÜD', w / 2, h / 2 + 3, '800 44px "Inter Tight"', '#4a4d55');});
-    add(port, new THREE.PlaneGeometry(4.0, 0.62), M(0xffffff, {map: nT, roughness: 0.8}), 0, 3.0, t.open * 0.21, false).rotation.y = t.open > 0 ? 0 : PI;}
+    const np = add(port, new THREE.PlaneGeometry(4.0, 0.62), M(0xffffff, {map: nT, roughness: 0.8}), 0, 3.0, t.open * 0.21, false); np.rotation.y = t.open > 0 ? 0 : PI; SIGNS.push(np);}
   for (const [x, s] of [[-4.6, 0.7], [-1.4, 0.85], [2.2, 0.7], [4.8, 0.8]]) tree(G, x, zc + (R() - 0.5) * 1.5, s).position.y = 3.0;
   bush(G, -5.2, zc, 0.8).position.y = 2.6; bush(G, 5.2, zc + 0.8, 0.8).position.y = 2.6;}
 
@@ -398,11 +400,13 @@ const zebraU = []; for (const zc of ZEBRA) {zebraU.push({zc, lane: -1, u: ZA0 - 
 const WX = 4.6, PZ0 = ZEBRA[0], PZ1 = ZEBRA[1], PL1 = PZ0 - PZ1, PL2 = 2 * WX, PLOOP = 2 * PL1 + 2 * PL2, PSPD = 1.3;
 const pedAt = q => {q = ((q % PLOOP) + PLOOP) % PLOOP; if (q < PL1) return {x: -WX, z: PZ0 - q, ry: PI}; q -= PL1; if (q < PL2) return {x: -WX + q, z: PZ1, ry: PI / 2}; q -= PL2;
   if (q < PL1) return {x: WX, z: PZ1 + q, ry: 0}; q -= PL1; return {x: WX - q, z: PZ0, ry: -PI / 2};};
-const PEDS = [[0, 0x8a5a7a, 0x34363d, 0x6b4a2c, 1], [11, 0x37506b, 0x2b2f38, 0x2a1d16, 2], [25, 0xd9a33a, 0x3a4a6a, 0x8a5a3a, 0], [38, 0x5f7f6d, 0x3a3a40, 0x1e1612, 1], [52, 0xe07aa0, 0x2b2f38, 0x3b2a20, 0], [66, 0x9b7a4a, 0x3a3a40, 0xd9a441, 2]]
+// two small groups (three and two people, one behind the other): fewer crossings, so the traffic still flows and the cars wait only now and then
+const PEDS = [[0, 0x8a5a7a, 0x34363d, 0x6b4a2c, 1], [-1.1, 0x37506b, 0x2b2f38, 0x2a1d16, 2], [-2.2, 0xd9a33a, 0x3a4a6a, 0x8a5a3a, 0], [41.6, 0x5f7f6d, 0x3a3a40, 0x1e1612, 1], [40.5, 0xe07aa0, 0x2b2f38, 0x3b2a20, 0]]
   .map(([q0, sh, pa, ha, sk], i) => ({q0, h: human(WORLD, 0, 0, 0, {shirt: sh, pants: pa, hair: ha, skin: SKIN[sk], short: i % 2 === 0})}));
 const pedPos = (p, t) => pedAt(p.q0 + PSPD * t);
 // is anybody on (or about to step on) the zebra at zc in the x range of a lane during [t, t + look]?
-const zebraBusy = (zc, lane, t, look = 2.6) => {for (const p of PEDS) for (let k = 0; k <= 10; k++) {const q = pedPos(p, t + look * k / 10); if (Math.abs(q.z - zc) < 0.6 && q.x * lane > -1.2 && q.x * lane < RW + 1.2) return true;} return false;};
+// somebody is anywhere on the crossing (both lanes, as the law wants) or will step on it within `look` seconds
+const zebraBusy = (zc, lane, t, look = 2.6) => {for (const p of PEDS) for (let k = 0; k <= 14; k++) {const q = pedPos(p, t + look * k / 14); if (Math.abs(q.z - zc) < 0.6 && Math.abs(q.x) < RW + 1.2) return true;} return false;};
 const CARS = [[0, 0x7e9bb8], [25, 0xc9c1b0], [52, 0x2f6fb0], [76, 0xd9d6cf], [101, 0x5f7f6d], [126, 0x41526b]].map(([u0, col], i) => ({u0, g: car(WORLD, 0, 0, 0, col, {plate: ['B·ST ' + (100 + i), 'K·HH 2' + i, 'M·AX 3' + i][i % 3], lightsOn: false})}));
 const SIM_T0 = -40, SIM_T1 = END_V + 2, SIM_DT = 1 / 60, SIM_N = Math.ceil((SIM_T1 - SIM_T0) / SIM_DT) + 1;
 {const st = CARS.map(c => ({u: c.u0, v: 6.5})); CARS.forEach(c => c.U = new Float32Array(SIM_N));
@@ -413,8 +417,12 @@ const SIM_T0 = -40, SIM_T1 = END_V + 2, SIM_DT = 1 / 60, SIM_N = Math.ceil((SIM_
       let gap = 1e9, vl = 0; st.forEach((o, j) => {if (j === i) return; let d = ((o.u - s.u) % LOOP + LOOP) % LOOP; if (d > 0 && d < gap) {gap = d; vl = o.v;}});
       if (gap < 14) vd = Math.min(vd, Math.max(0, (gap - 6.5) * 1.1), vl + Math.max(0, gap - 8.0) * 0.6);
       // stop before a zebra crossing if somebody is on it or about to step on it (front of the car 1 m before the stripes)
-      for (const zb of zebraU) {const stopU = zb.u - 1.5 - 1.0 - 2.2, d = ((stopU - uu) % LOOP + LOOP) % LOOP - (((stopU - uu) % LOOP + LOOP) % LOOP > LOOP - 1 ? LOOP : 0); if (d > -0.05 && d < 18 && zebraBusy(zb.zc, zb.lane, t)) vd = Math.min(vd, d < 0.05 ? 0 : Math.sqrt(2 * 3.0 * d));}
-      const a = clamp((vd - s.v) * 2.2, -6, 2.5); const v = Math.max(0, s.v + a * SIM_DT); return {u: s.u + v * SIM_DT, v};});
+      for (const zb of zebraU) {const stopU = zb.u - 1.5 - 1.0 - 2.2; let d = ((stopU - uu) % LOOP + LOOP) % LOOP; if (d > LOOP - 8) d -= LOOP;
+        if (d > -0.3 && d < 24 && zebraBusy(zb.zc, zb.lane, t, 3.5)) vd = Math.min(vd, d <= 0.02 ? 0 : Math.sqrt(2 * 2.5 * d));}
+      // safety net: nobody may be in the lane in front of the car within its braking distance in the next 1.5 s
+      {const p0 = onLoop(s.u); if (p0.vis) {const dir = p0.ry > 0 ? -1 : 1, front = p0.z + dir * 2.25;
+        for (const p of PEDS) for (let k = 0; k <= 6; k++) {const q = pedPos(p, t + k * 0.25), ahead = (q.z - front) * dir; if (Math.abs(q.x - p0.x) < 1.7 && ahead > -0.5 && ahead < s.v * s.v / 5 + 3) vd = 0;}}}
+      const a = vd < s.v ? Math.max(-8, (vd - s.v) / SIM_DT) : Math.min(2.5, (vd - s.v) * 2.2); const v = Math.max(0, s.v + a * SIM_DT); return {u: s.u + v * SIM_DT, v};});
     next.forEach((nn, i) => {st[i].u = nn.u; st[i].v = nn.v;});}}
 const carU = (c, t) => {const f = (t - SIM_T0) / SIM_DT, n = clamp(Math.floor(f), 0, SIM_N - 2), r = clamp(f - n, 0, 1); return lerp(c.U[n], c.U[n + 1], r);};
 function trafficAt(v) {
@@ -426,29 +434,29 @@ function trafficAt(v) {
     h.arms.forEach((A, i) => {A.S.rotation.x = -0.32 * Math.sin(ph + i * PI);}); h.HP.position.y = P.hip + Math.abs(Math.cos(ph)) * 0.025;}}
 
 // ------------------------------------------------------------------ the coins at the stations, the cards, the IOU and the red stamp
-const RAIN = {rente: [13.25, 0.045], bund: [17.75, 0.05], sozial: [20.15, 0.055], zins: [24.05, 0.07], bild: [30.0, 0.07], verk: [33.55, 0.08], rest: [35.85, 0.045]};
-const FALL = 0.55, HFALL = 16;
+const RAIN = {rente: [13.25, 0.045], bund: [17.6, 0.035], sozial: [20.15, 0.055], zins: [24.05, 0.07], bild: [30.0, 0.07], verk: [33.55, 0.08], rest: [35.85, 0.045]};
+const FALL = 0.42, HFALL = 2.8;
 function cardTex(name, amount) {return tex(512, 300, (g, w, h) => {g.clearRect(0, 0, w, h);
   g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(w / 2 - 26, h - 40); g.lineTo(w / 2 + 26, h - 40); g.lineTo(w / 2, h - 6); g.fill();
   T2(g, name, w / 2, 82, '600 44px Poppins', '#5b5e66'); T2(g, amount, w / 2, 176, '800 104px "Inter Tight"', '#17171c');});}
-const card = (name, amount, wdt = 5.6) => {const G = grp(WORLD, 0, 0, 0); const m = new THREE.MeshBasicMaterial({map: cardTex(name, amount), transparent: true, depthWrite: false, toneMapped: false});
+const OVL = new THREE.Scene();   // cards and tags: drawn after the ambient occlusion, on top of everything (no ghost shading, no lamp through a card)
+const card = (name, amount, wdt = 4.4) => {const G = grp(OVL, 0, 0, 0); const m = new THREE.MeshBasicMaterial({map: cardTex(name, amount), transparent: true, depthWrite: false, depthTest: false, toneMapped: false});
   const mesh = add(G, new THREE.PlaneGeometry(wdt, wdt * 300 / 512), m, 0, wdt * 300 / 512 / 2, 0, false); mesh.renderOrder = 10; return G;};
 for (const s of ST) {if (!s.n) continue; s.coins = []; const [t0, dt] = RAIN[s.k];
   for (let j = 0; j < s.n; j++) {const m = coin(WORLD); m.rotation.y = R() * 6; s.coins.push({m, t: t0 + j * dt, y: 0.2 + CH * (j + 0.5)});}
   s.landed = t0 + (s.n - 1) * dt + FALL; s.top = 0.2 + CH * (s.k === 'zins' ? 14 : s.n);
-  s.card = card(s.name, s.n + ' €'); s.card.position.set(s.xs - s.side * 2.8, s.top - 0.4, s.zs + 0.6);
-  if (s.k === 'rest') s.card.position.set(s.xs - s.side * 2.6, s.top - 2.2, s.zs + 2.6);
-  if (s.k === 'zins') s.card.position.set(s.xs - s.side * 4.6, s.top + 0.2, s.zs + 0.6);}   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
+  s.card = card(s.name, s.n + ' €'); s.card.position.set(s.xs, s.top + 0.3, s.zs);}   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
 const GHOST = []; for (let j = 0; j < 7; j++) {const m = coin(WORLD, GHOSTM); m.position.set(B.zins.xs, 0.2 + CH * (7 + j + 0.5), B.zins.zs); m.rotation.y = j; GHOST.push(m);}
-const GTAG = grp(WORLD, B.zins.xs + 2.4, 1.55, B.zins.zs + 1.2); {const t = tex(512, 140, (g, w, h) => {g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 34); g.fill(); T2(g, '2030: fast doppelt', w / 2, h / 2 + 3, '600 52px Poppins', '#26375a');});
-  const m = add(GTAG, new THREE.PlaneGeometry(4.4, 1.2), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, toneMapped: false}), 0, 0, 0, false); m.renderOrder = 10;}
+const GTAG = grp(OVL, B.zins.xs + 3.6, 2.1, B.zins.zs + 1.2); {const t = tex(512, 140, (g, w, h) => {g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 34); g.fill(); T2(g, '2030: fast doppelt', w / 2, h / 2 + 3, '600 52px Poppins', '#26375a');});
+  const m = add(GTAG, new THREE.PlaneGeometry(5.6, 1.53), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, depthTest: false, toneMapped: false}), 0, 0, 0, false); m.renderOrder = 10;}
 // the IOU: a big sheet on a stand where the coins of the Staatskasse were
-const IOU = grp(WORLD, -10.6, 0, B.kasse.z + 6.2, 0.5);
+// its two legs stand right in the middle of two coin pads (x -12.6 | z +7.9 and x -8.8 | z +6.0), not half in them
+const IOU = grp(WORLD, -10.7, 0, B.kasse.z + 6.95, Math.atan2(1, 2));
 const SHEETT = tex(600, 800, (g, w, h) => {g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9d3c4'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
   T2(g, 'SCHULDSCHEIN', w / 2, 110, '800 64px "Inter Tight"', '#3b3f4a'); g.fillStyle = '#d9d3c4'; g.fillRect(60, 160, w - 120, 6);
-  T2(g, '21 €', w / 2, 330, '800 210px "Inter Tight"', '#17171c'); T2(g, 'von 100 €', w / 2, 480, '500 48px Poppins', '#5b5e66');});
+  T2(g, '21 €', w / 2, 330, '800 210px "Inter Tight"', '#17171c'); T2(g, 'von 100 €', w / 2, 490, '600 66px Poppins', '#5b5e66');});
 const SHEET = grp(IOU, 0, 3.6, 0); add(SHEET, rb(4.6, 6.1, 0.14, 0.03), M(0xe8e2d4), 0, 0, -0.08); add(SHEET, new THREE.PlaneGeometry(4.5, 6.0), M(0xffffff, {map: SHEETT, roughness: 0.7, emissive: NIGHT ? 0xffffff : 0, emissiveMap: NIGHT ? SHEETT : null, emissiveIntensity: 0.35}), 0, 0, 0.0, false);
-for (const sx of [-1.6, 1.6]) add(IOU, rb(0.16, 1.2, 0.16, 0.03), darkM, sx, 0.6, -0.1);
+for (const sx of [-2.124, 2.124]) {add(IOU, rb(0.16, 1.04, 0.16, 0.03), darkM, sx, 0.68, -0.08); add(IOU, new THREE.CylinderGeometry(0.2, 0.22, 0.04, 20), darkM, sx, 0.18, -0.08);}
 const MARKT = tex(500, 170, (g, w, h) => {g.strokeStyle = '#E01E2B'; g.lineWidth = 12; g.beginPath(); g.roundRect(8, 8, w - 16, h - 16, 16); g.stroke(); T2(g, 'GELIEHEN', w / 2, h / 2 + 4, '800 104px "Inter Tight"', '#E01E2B');});
 const MARK = add(SHEET, new THREE.PlaneGeometry(3.6, 1.22), new THREE.MeshStandardMaterial({map: MARKT, transparent: true, roughness: 0.7, depthWrite: false, emissive: 0xffffff, emissiveMap: MARKT, emissiveIntensity: NIGHT ? 0.5 : 0.05}), 0, -1.75, 0.02, false);
 MARK.rotation.z = -0.1; MARK.material.opacity = 0;
@@ -484,30 +492,34 @@ const BX = (x0, x1, z0, z1, y1 = 4) => [V3(x0, 0, z0), V3(x1, 0, z0), V3(x0, 0, 
 const VK = (box, az, el, b = {}) => {const f = fit(box, az, el, FOV, b); return [f[0], f[1], f[2], f[3], az, el];};
 const EL = NIGHT ? 30 : 32;
 const stBox = s => {const x0 = s.side < 0 ? -17.2 : 3.0, x1 = s.side < 0 ? -3.0 : 17.2, top = Math.max(s.k === 'zins' ? 12.5 : 9.5, s.n ? s.top + 4.0 : 0); return BX(x0, x1, s.z - 6.4, s.z + 6.4, top);};
-const AZS = 30, KV = Object.fromEntries(ST.map(s => [s.k, VK(stBox(s), s.side < 0 ? AZS : -AZS, EL)]));
-KV.kasse = VK(BX(-17.4, -5.6, 12.4, 27.6, 10), AZS, EL);
-KV.zins = VK([...BX(-17.0, -3.2, B.zins.z - 5.6, B.zins.z + 6.6, 12.0), ...BX(-5.2, -2.0, B.zins.zs - 1, B.zins.zs + 1, 5)], AZS, 40);   // steeper: the Bundeswehr in front drops out of the picture
-KV.iou = VK(BX(-15.0, -6.5, 13.0, 27.0, 9.0), 26, 20);
+// camera per station: azimuth, elevation and zoom found by an automatic search (scratchpad camsearch.mjs, 01.12.2026): no sign is cut at the edge of the picture,
+// no sign lies under the big number or the title, the station with its stack and card stays fully in the picture, also at the end of the slow push-in (zoom × 0.96)
+const CAMP = {kasse: [52, 30, 0.95], rente: [-18, 50, 0.84], bund: [12, 42, 1.0], sozial: [-8, 40, 0.9], zins: [24, 30, 0.95], bild: [-22, 38, 1.0], verk: [34, 44, 0.84], rest: [-28, 36, 1.0], iou: [28, 40, 1.0]};
+const KV = Object.fromEntries(ST.filter(s => s.n).map(s => [s.k, VK(s.k === 'zins' ? [...stBox(s), ...BX(-5.2, -2.0, s.zs - 1, s.zs + 1, 5)] : stBox(s), CAMP[s.k][0], CAMP[s.k][1])]));
+KV.kasse = VK(BX(-17.4, -5.6, 12.4, 27.6, 10), CAMP.kasse[0], CAMP.kasse[1]);
+KV.iou = VK(BX(-15.0, -6.5, 13.0, 27.0, 9.0), CAMP.iou[0], CAMP.iou[1]);
 const KALL = VK(BX(X0, X1, Z0, Z1, 7), 8, 38, {x0: 30, x1: 1050, y0: 470, y1: 1420});
 const KK = (t, k, push = 1) => [t, k[0], k[1], k[2], k[3] * push, k[4], k[5]];
-const KEYS = [KK(0, KV.kasse, 0.88), KK(5.0, KV.kasse, 1.0), KK(12.2, KV.kasse, 1.02), KK(13.1, KV.rente), KK(16.9, KV.rente, 0.97), KK(17.75, KV.bund), KK(19.35, KV.bund, 0.97), KK(20.2, KV.sozial), KK(22.9, KV.sozial, 0.97),
-  KK(24.05, KV.zins), KK(29.25, KV.zins, 0.97), KK(30.05, KV.bild), KK(32.85, KV.bild, 0.97), KK(33.6, KV.verk), KK(34.95, KV.verk, 0.97), KK(35.85, KV.rest), KK(40.2, KV.rest, 0.96), KK(41.5, KV.iou),
-  KK(44.35, KV.iou, 0.94), KK(46.4, KALL), KK(OUT0, KALL, 0.97), KK(END_V + 1, KALL, 0.95)];
+const KS = (t, k, f = 1) => KK(t, KV[k], CAMP[k][2] * f);   // a station view at its zoom (f = 0.96: end of the slow push-in)
+const KEYS = [KS(0, 'kasse'), KS(12.2, 'kasse', 0.96), KS(13.1, 'rente'), KS(16.9, 'rente', 0.96), KS(17.75, 'bund'), KS(19.35, 'bund', 0.96), KS(20.2, 'sozial'), KS(22.9, 'sozial', 0.96),
+  KS(24.05, 'zins'), KS(29.25, 'zins', 0.96), KS(30.05, 'bild'), KS(32.85, 'bild', 0.96), KS(33.6, 'verk'), KS(34.95, 'verk', 0.96), KS(35.85, 'rest'), KS(40.2, 'rest', 0.96), KS(41.5, 'iou'),
+  KS(44.35, 'iou', 0.96), KK(46.4, KALL), KK(OUT0, KALL, 0.97), KK(END_V + 1, KALL, 0.95)];
 const smr = u => u * u * u * (u * (u * 6 - 15) + 10);
 let CAMD = 30;
 function camAt(v) {let k = 0; while (k < KEYS.length - 2 && v >= KEYS[k + 1][0]) k++;
   const a = KEYS[k], b = KEYS[k + 1], u = smr(seg(v, a[0], b[0])), q = a.map((x, i) => lerp(x, b[i], u));
   const [, tx, ty, tz, d, az0, el] = q, az = az0 + 0.5 * Math.sin(v * 0.17); CAMD = d; setCam([tx, ty, tz], d, az, el);}
 // which station is in front of the camera (its card stays; the others hide, so no card is cut off at the edge); in the overview all cards show
-const HOLD = {rente: [13.1, 16.9], bund: [17.75, 19.35], sozial: [20.2, 22.9], zins: [24.05, 29.25], bild: [30.05, 32.85], verk: [33.6, 34.95], rest: [35.85, 40.2]};
+const HOLD = {rente: [13.1, 16.9], bund: [17.75, 19.6], sozial: [20.2, 22.9], zins: [24.05, 29.25], bild: [30.05, 32.85], verk: [33.6, 34.95], rest: [35.85, 40.2]};
 
 // ------------------------------------------------------------------ post-processing
 const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4});
 const composer = new EffectComposer(renderer, rt); composer.setSize(W, H); composer.addPass(new RenderPass(scene, cam));
 let bokeh = null;
-const AOHIDE = () => [...ST.filter(s => s.card).map(s => s.card), GTAG, ...GHOST, FLAKES, MARK].filter(Boolean);
+const AOHIDE = () => [...GHOST, FLAKES, MARK].filter(Boolean);
 if (!NIGHT) {const ao = new GTAOPass(scene, cam, W, H); ao.updateGtaoMaterial({radius: 1.2, distanceExponent: 1.4, thickness: 2.0, scale: 1.0, samples: 16}); ao.blendIntensity = 0.7; composer.addPass(ao);
   const r0 = ao.render.bind(ao); ao.render = (...a) => {const hid = AOHIDE().map(o => [o, o.visible]); hid.forEach(([o]) => o.visible = false); r0(...a); hid.forEach(([o, vv]) => o.visible = vv);};}
+{const op = new RenderPass(OVL, cam); op.clear = false; composer.addPass(op);}
 if (NIGHT) {bokeh = new BokehPass(scene, cam, {focus: 40, aperture: 0.00012, maxblur: 0.005}); composer.addPass(bokeh);}
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), NIGHT ? 0.7 : 0.12, 0.6, NIGHT ? 0.8 : 0.95));
 composer.addPass(new OutputPass());
@@ -529,7 +541,7 @@ const SUBG = ['Wohin geht eigentlich dein Steuergeld?', 'Der größte Brocken ü
   'Gut sieben Euro zahlt der Bund nur für Zinsen,', 'und bis 2030 soll sich das fast verdoppeln.', 'Knapp sieben Euro gehen in Bildung,', 'Familie und Forschung,', 'knapp fünf in Straßen und Schienen.',
   'Die restlichen 25 Euro verteilen sich auf alles andere,', 'von der Polizei bis zur Gesundheit.', 'Und mehr als jeder fünfte dieser 100 Euro ist geliehen.', 'Wofür sollte der Staat mehr ausgeben?', 'Schreib’s in die Kommentare.'];
 const SUBS = []; {let i = 0; SUBG.forEach(s => {const n = s.split(' ').length; SUBS.push([wordsN[i].start - 0.05, wordsN[i + n - 1].end + 0.25, s]); i += n;}); for (let k = 0; k < SUBS.length - 1; k++) SUBS[k][1] = Math.min(SUBS[k][1], SUBS[k + 1][0]);}
-const TITLES = [[-1, 5.3, 'Wohin geht dein<br>Steuergeld?'], [44.75, OUT0, 'Wofür sollte der Staat<br>mehr ausgeben?']];
+const TITLES = [[-1, 5.3, 'Wohin geht dein<br>Steuergeld?'], [46.2, OUT0, 'Wofür sollte der Staat<br>mehr ausgeben?']];
 const NUMS = [[5.45, 10.0, '≈ 560 Mrd. €', 'gibt der Bund 2027 aus'], [10.05, 12.6, '100 €', 'eine Münze = 1 €'], [13.6, 17.3, '23 €', 'Zuschuss zur Rente'], [17.65, 19.75, '20 €', 'Bundeswehr'],
   [19.85, 23.8, '13 €', 'Bürgergeld, Grundsicherung und Arbeitsmarkt'], [23.95, 27.0, '7 €', 'Zinsen für die Schulden des Bundes'], [27.0, 29.7, '≈ 81 Mrd. €', 'Zinsen im Jahr 2030 (2027: 42 Mrd. €)', 'cont'],
   [29.75, 33.05, '7 €', 'Bildung, Familie und Forschung'], [33.1, 35.3, '5 €', 'Straßen und Schienen'], [35.9, 40.55, '25 €', 'alles andere, von Polizei bis Gesundheit'], [41.0, 44.6, '21 €', 'von den 100 € sind geliehen']];
@@ -565,10 +577,10 @@ function setT(v) {camAt(v);   // camera first: the cards copy its rotation
   trafficAt(v);
   // Staatskasse: the stacks hop on „hundert Euro“, then all coins fly up out of the picture
   for (const c of KC) {const k = c.r + c.c * 5, hop = Math.sin(PI * seg(v, 11.1 + k * 0.03, 11.45 + k * 0.03)) * 0.35, t0 = 12.15 + (9 - c.j) * 0.03 + k * 0.012, u = seg(v, t0, t0 + 0.6);
-    c.m.visible = u < 1; c.m.position.y = c.y + hop + ei(u) * 30; c.m.rotation.x = ei(u) * 2.0;}
+    c.m.visible = u < 1; c.m.position.y = c.y + hop + ei(u) * 60; c.m.rotation.x = ei(u) * 2.0;}
   // rain: every coin falls from HFALL above its place (so it never passes through the one below) and settles with a tiny bounce
   for (const s of ST) {if (!s.n) continue;
-    for (const c of s.coins) {const u = seg(v, c.t, c.t + FALL), b = Math.sin(PI * seg(v, c.t + FALL, c.t + FALL + 0.12)) * 0.05; c.m.visible = u > 0; c.m.position.set(s.xs, c.y + HFALL * (1 - u * u) + b, s.zs);}
+    for (const c of s.coins) {const u = seg(v, c.t, c.t + FALL), g = sm(clamp(u / 0.3)); c.m.visible = u > 0; c.m.position.set(s.xs, c.y + HFALL * (1 - u * u), s.zs); c.m.scale.setScalar(Math.max(1e-3, g));}
     const h = HOLD[s.k], here = popIn(v, s.landed + 0.02, 0.35) * (1 - sm(seg(v, h[1] - 0.1, h[1] + 0.2))), all = popIn(v, 46.3 + ST.indexOf(s) * 0.08, 0.35) * (1 - sm(seg(v, OUT0 - 0.1, OUT0 + 0.25)));
     const p = Math.max(here, all); s.card.visible = p > 0.01; s.card.scale.setScalar(Math.max(1e-3, p)); s.card.quaternion.copy(cam.quaternion);}
   GHOST.forEach((m, j) => {const p = popIn(v, 27.1 + j * 0.2, 0.3); m.visible = p > 0.01; m.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p));});
@@ -585,6 +597,7 @@ function setT(v) {camAt(v);   // camera first: the cards copy its rotation
   GRADE.uniforms.t.value = v; outro(v);}
 window.setT = setT;
 // for the checks (agent): the moving things and the stations
+window.DBG2 = {SIGNS, stBox, VK, BX, setCam, KV, B, ST, OVL};
 window.DBG = {CARS, PEDS, ST, KC, GHOST, WORLD, scene, cam, onLoop, pedPos, carU, RW, SW, LANE, ZEBRA, TUN, CH, CR, OUT0, END_V, VO};
 window.CHECK = () => {const out = []; for (const s of ST) if (s.n) for (let j = 1; j < s.n; j++) if (s.coins[j].t < s.coins[j - 1].t) out.push([s.k, j]); return out;};
 window.TOTAL = Math.round((END_V + VO) * 30);
