@@ -296,6 +296,21 @@ MOTIFS.jahr2027 = () => {   // tear-off calendar on 1 January 2027, circled with
   VIEW = {az: -0.3, el: 0.36, fov: 24};
 };
 
+MOTIFS.steuern = () => {   // Wohin geht dein Steuergeld? Die Staatskasse, davor sieben Münzstapel wie im Video (Rente, Bundeswehr, Bürgergeld, Zinsen, Bildung, Verkehr, alles andere), vorn der Schuldschein mit dem roten Stempel „GELIEHEN“ (roter Faden)
+  plinth(3.3, 2.25, [[-1, -1], [1, -1], [1, 1]]);
+  bank(S, -0.45, -0.52, 'STAATSKASSE');
+  const C = grp(S, 0.46, 0, 0.64); C.scale.setScalar(1.25);
+  [12, 10, 7, 4, 4, 3, 13].forEach((n, i) => coins(C, -0.62 + i * 0.205, (i % 2) * 0.05, n));
+  const P = grp(S, -1.02, 0.012, 0.5, 0.32);
+  add(P, rbox(0.62, 0.02, 0.8, 0.008), clay(0xfbf8f1, {bumpScale: 0.6}), 0, 0, 0);
+  decal(P, 0.58, 0.76, tex(580, 760, (g, w, h) => {g.strokeStyle = '#d9d3c4'; g.lineWidth = 12; g.strokeRect(10, 10, w - 20, h - 20);
+    T2(g, 'SCHULDSCHEIN', w / 2, 92, '800 56px "Inter Tight"', '#3b3f4a'); g.fillStyle = '#d9d3c4'; g.fillRect(60, 142, w - 120, 6);
+    T2(g, '21 €', w / 2, 300, '800 190px "Inter Tight"', '#17171c');
+    g.save(); g.translate(w / 2, 560); g.rotate(-0.12); g.strokeStyle = '#E01E2B'; g.lineWidth = 14; g.beginPath(); g.roundRect(-220, -78, 440, 156, 18); g.stroke();
+    T2(g, 'GELIEHEN', 0, 6, '800 92px "Inter Tight"', '#E01E2B'); g.restore();}), 0, 0.012, 0, {rx: -PI / 2});
+  tree(S, -1.38, -0.3, 0.9);
+  VIEW = {az: -0.28, el: 0.5, fov: 24};
+};
 function bank(par, x, z, label = 'B A N K') {const B = grp(par, x, 0, z);
   add(B, rbox(1.9, 0.07, 1.12, 0.03), clay(0xe2d9c8), 0, 0.035, 0); add(B, rbox(1.78, 0.07, 1.0, 0.03), clay(0xece5d8), 0, 0.105, 0);
   add(B, rbox(1.6, 0.95, 0.72, 0.05), clay(0xf1ece2), 0, 0.615, -0.08);

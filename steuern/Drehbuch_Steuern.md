@@ -63,6 +63,12 @@ Knapp sieben Euro gehen in Bildung, Familie und Forschung, knapp fünf in Straß
 
 Three.js ohne Knete, Seite `steuern/stadt.html?s=1`, Code `steuern/src/stadt.js` (Werkzeuge aus `auto/src/strasse.js`). Die Fahrzeuge werden beim Laden einmal simuliert (Abstand halten, vor Zebrastreifen anhalten), deshalb ist jedes Bild nur von der Zeit abhängig. Eine lange Platte mit einem Weg und acht Stationen in einer Reihe, alle mit derselben Blickrichtung zur Kamera, damit sich nichts verdeckt. Jede Station hat ein Gebäude oder Symbol und davor einen freien Platz für ihren Münzstapel. Die Münzstapel werden so hoch wie der Betrag (eine Münze pro Euro), große Stapel stehen in zwei oder drei Säulen nebeneinander, damit sie nicht zu hoch werden. Über jedem Stapel erscheint eine kleine Karte mit dem Namen und dem Betrag. Die Looks unterscheiden sich nur in Material, Licht und Hintergrund, die Geometrie bleibt gleich.
 
+### Fehlerprüfung (01.12.2026)
+
+Ein eigener Prüf-Agent hat jedes Bild des Videos bei 30 und bei 45 Bildern pro Sekunde mit Messskripten geprüft: Fahrbahn, Spur, Sprünge, Abstände zwischen Autos, Fußgängern und Gebäuden, Zebrastreifen, Überschneidungen aller festen Objekte, Karten über den Stapeln, angeschnittene Schilder und das Ein- und Ausblenden der Autos in den Tunneln. Er hat vor allem gefunden, dass Autos durch Fußgänger fuhren, weil sie über die Haltelinie rollten und die Regel danach nicht mehr galt, dass Karten die Stapel verdeckten, dass Nachbarschilder am Bildrand angeschnitten waren, dass Münzen hoch im Bild aus dem Nichts auftauchten und beim Abprallen in die Münze darunter sanken und dass die Beine des Schuldscheins in den Münzflächen steckten.
+
+Behoben ist das so: Die Autos bremsen jetzt exakt, halten vor jedem Zebrastreifen, sobald jemand ihn betritt oder in den nächsten 3,5 Sekunden betreten wird, und haben zusätzlich ein Sicherheitsnetz; die Fußgänger gehen in zwei kleinen Gruppen, damit der Verkehr trotzdem fließt (die Autos stehen in 16 Prozent der sichtbaren Bilder). Der kleinste Abstand zwischen Auto und Fußgänger beträgt 1,5 Meter, kein Auto berührt einen Gehweg. Im hinteren Tunnel hängt ein dunkler Vorhang, hinter dem die Autos wenden. Die Karten stehen über den Stapeln in einer eigenen Ebene, die Kamera jeder Station wurde automatisch so gesucht, dass kein Schild angeschnitten ist oder unter der großen Zahl liegt, die Dachschilder stehen am hinteren Dachende. Die Münzen erscheinen 2,8 Meter über ihrem Platz, wachsen dabei ein und landen ohne Abprall, und der Schuldschein steht mit beiden Beinen mittig auf zwei Münzflächen. Alle Bewegungsprüfungen ergeben danach null Fehler.
+
 ## F. Higgsfield-Prompts
 
 Komplett in Three.js gebaut, Higgsfield wird nicht gebraucht. Falls Referenzbilder nötig werden:
@@ -80,7 +86,7 @@ Musik „Radar Focus“, leise unter der Stimme. Ein einzelnes Münzklimpern bei
 
 ## I. TikTok-Titel, Beschreibung und Hashtags
 
-Die Texte je Kanal kommen nach der Wahl des Looks in `social/Texte.md`.
+Die Texte je Kanal stehen in `social/Texte.md` (TikTok, Instagram und Facebook ohne Titel, YouTube mit Titel, dazu der angepinnte Kommentar). Das Thumbnail im Stil „Galerie A“ mit eigenem Knetmodell (Staatskasse, sieben Münzstapel, Schuldschein mit rotem Stempel) liegt in `social/Thumbnail_Steuern_9x16.png`.
 
 ## Faktencheck (Stand 30.11.2026)
 
