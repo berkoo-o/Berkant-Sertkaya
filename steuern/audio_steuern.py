@@ -3,13 +3,13 @@
 # Weniger ist mehr: ein leises Stadt-Klangbett (man sieht Verkehr und Leute), Münzgeräusche nur, wo Münzen sichtbar fallen, keine Klickserien.
 import sys, os, subprocess; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
 from mix import Mix, snd, cut, rate, SR, VO
-OUT, END_V = 48.75, 52.4
+OUT, END_V = 58.59, 62.24   # +9.84 s for the Ukraine sentence (inserted at voice 40.64 s)
 m = Mix(OUT, END_V)
 rf = lambda n: snd('rundfunk/sfx/epidemic/' + n + '.48k.wav'); br = lambda n: snd('bankrun/sfx/epidemic/' + n + '.48k.wav'); st = lambda n: snd('steuern/sfx/epidemic/' + n + '.48k.wav')
 # the town: a quiet city bed under everything (traffic and people are always in the picture)
 amb = br('ambience_city'); m.add(cut(amb, 2.0, min(len(amb) / SR - 2.0, OUT + 0.6), 1.0, 1.2), -0.15, 0.045)
 # the big numbers that open the story and the twist get one click each
-m.click(5.45, 0.06, 0); m.click(41.0, 0.06, 1)
+m.click(5.45, 0.06, 0); m.click(43.6, 0.055, 2); m.click(50.84, 0.06, 1)   # 560 Mrd., 101 Mrd. (Ukraine), 21 € geliehen
 # the 100 coins hop on „hundert Euro“, then fly up out of the picture
 m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 11.1, 0.05); m.whoosh(12.45, 0.06, 0)
 # the coins rain onto the stacks (first coin lands at RAIN + 0.42 s, see stadt.js): each sound starts so that its first hit sits on the first coin
@@ -21,10 +21,12 @@ m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 24.86, 0.045)       # Zinse
 m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 30.81, 0.045)       # Bildung, last coin 30.84
 m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 34.26, 0.045)       # Verkehr, last coin 34.29
 m.add(cut(rf('coins_stack_slow'), 2.10, 3.30, 0.005, 0.3), 36.22, 0.06)    # alles andere, 25 coins land 36.27–37.35
-# the IOU pops up, the red stamp comes down on „geliehen“ (it touches the sheet at 43.70)
-m.pop(41.6, 0.055, 0.95); m.add(cut(st('stamp'), 0.0, 0.22, 0.001, 0.08), 43.69, 0.16)
+# two of them fly over the road to the Ukraine depot: one soft clink each where they land (42.70 and 42.92)
+m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 42.67, 0.045); m.add(cut(rf('coin_single'), 0.0, 0.6, 0.002, 0.25), 42.89, 0.04)
+# the IOU pops up, the red stamp comes down on „geliehen“ (it touches the sheet at 53.54)
+m.pop(51.44, 0.055, 0.95); m.add(cut(st('stamp'), 0.0, 0.22, 0.001, 0.08), 53.53, 0.16)
 # the camera pulls back over the whole street, the cards come back (one soft pop)
-m.whoosh(44.7, 0.05, 1); m.pop(46.4, 0.04, 1.05)
+m.whoosh(54.54, 0.05, 1); m.pop(56.24, 0.04, 1.05)
 m.outro()
 m.write('steuern')
 # a little louder, like the last videos: +1.4 dB into a limiter (true peak about -1.4 dBFS)

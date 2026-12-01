@@ -24,7 +24,8 @@ await Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '
 let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const NIGHT = STYLE === 2, SNOW = STYLE === 3, DUSK = STYLE === 4;   // 4 = Abendsonne: low warm sun, first lit windows and street lamps
-const VO = 0.15, OUT0 = 48.75, END_V = 52.4;
+const VO = 0.15, OUT0 = 58.59, END_V = 62.24;   // +9.84 s: the Ukraine sentence (voice 40.64 s, words_ukraine.json)
+const UKT0 = 41.75, UKF = 0.95;   // the two coins leave „alles andere“ for the Ukraine (lift-off of the first coin, flight time)
 const WORDS = (await (await fetch('voice/words.json')).json()).words;
 
 // ------------------------------------------------------------------ renderer and helpers
@@ -225,12 +226,14 @@ const padM = concreteM;
 
 // stations along the road, alternating left (side -1) and right (+1), from the front to the back
 const ST = [{k: 'kasse', side: -1, z: 19}, {k: 'rente', side: 1, z: 11, n: 23, name: 'Rente'}, {k: 'bund', side: -1, z: 3, n: 20, name: 'Bundeswehr'}, {k: 'sozial', side: 1, z: -5, n: 13, name: 'Bürgergeld & Co.'},
-  {k: 'zins', side: -1, z: -13, n: 7, name: 'Zinsen'}, {k: 'bild', side: 1, z: -21, n: 7, name: 'Bildung & Forschung'}, {k: 'verk', side: -1, z: -29, n: 5, name: 'Straßen & Schienen'}, {k: 'rest', side: 1, z: -37, n: 25, name: 'Alles andere'}];
+  {k: 'zins', side: -1, z: -13, n: 7, name: 'Zinsen'}, {k: 'bild', side: 1, z: -21, n: 7, name: 'Bildung & Forschung'}, {k: 'verk', side: -1, z: -29, n: 5, name: 'Straßen & Schienen'}, {k: 'rest', side: 1, z: -37, n: 25, name: 'Alles andere'},
+  {k: 'ukr', side: -1, z: -43.8, n: 2, name: 'Ukraine'}];   // „gut zwei Euro davon“: two of the 25 coins fly over to the Ukraine aid depot (left, beside the back tunnel)
 const B = Object.fromEntries(ST.map(s => [s.k, s]));
 const XB = 13.2, XS = 8.0, ZS = 5.2;   // building centre |x|, coin stack |x| and its z offset (beside the front end of the building, near the road)
 // the buildings face the road (their front +z turns to the road), so the camera looks across the road at each station and no station stands in front of another
 for (const s of ST) {s.xb = s.side * XB; s.xs = s.side * XS; s.zs = s.z + ZS; s.G = grp(WORLD, s.xb, 0, s.z - 1.2, s.side < 0 ? PI / 2 : -PI / 2);
-  plane(WORLD, s.side < 0 ? -RW - SW - 13.8 : RW + SW, s.side < 0 ? -RW - SW : RW + SW + 13.8, s.z - 6.6, s.z + (s.k === 'kasse' ? 9.0 : 6.6), lotM, 0.04);   // the lot of the station
+  if (s.k === 'ukr') {s.xs = -10.5; s.zs = -38.6; s.G.position.set(-15.9, 0, -40.9);}   // the stack 4.3 m away from the back tunnel hill, so the hill never hides it
+  plane(WORLD, s.side < 0 ? -RW - SW - 13.8 : RW + SW, s.side < 0 ? -RW - SW : RW + SW + 13.8, s.k === 'ukr' ? -44.6 : s.z - 6.6, s.k === 'ukr' ? -35.8 : s.z + (s.k === 'kasse' ? 9.0 : 6.6), lotM, 0.04);   // the lot of the station
   if (s.n) add(WORLD, new THREE.CylinderGeometry(CR + 0.35, CR + 0.45, 0.16, 40), padM, s.xs, 0.12, s.zs);}
 
 // Staatskasse: podium, six columns, frieze with the name, pediment; the 100 coins on the forecourt
@@ -343,7 +346,7 @@ const hedge = (x, z, len, alongZ = true) => add(WORLD, rb(alongZ ? 0.6 : len, 0.
 // grass strips between the lots: trees, bushes, benches
 for (const [x, z] of [[-12, 11.0], [12, 2.9], [-12, -5.0], [12, -13.0], [-12, -21.0], [12, -29.0]]) {tree(WORLD, Math.sign(x) * 17.8, z, 0.75 + R() * 0.2, R() < 0.35 ? 'fir' : 'round'); bush(WORLD, Math.sign(x) * 10.5, z, 0.8);}
 for (const [x, z] of [[-18.6, 26.5], [18.6, 26.6], [-18.6, -8.6], [18.7, -40.2], [-18.6, -40.4]]) {const t = tree(WORLD, x, z, 0.7 + R() * 0.3, R() < 0.3 ? 'fir' : 'round');
-  if (x < 0 && z > 20) WORLD.remove(t);}   // no tree at the front left corner any more (the coins of the Staatskasse stand there now); built and removed so the random sequence stays the same
+  if (x < 0 && (z > 20 || z < -40)) WORLD.remove(t);}   // no tree at the left corners any more (front: the coins of the Staatskasse, back: the Ukraine aid depot); built and removed so the random sequence stays the same
 // bus stop with a shelter in the grass strip between Jobcenter and Rentenkasse, people waiting
 {const BS = grp(WORLD, 6.6, 0.12, 3.0, PI); const gl = new THREE.MeshStandardMaterial({color: 0xcfe2ee, transparent: true, opacity: 0.35, roughness: 0.05, depthWrite: false});
   add(BS, rb(1.3, 0.1, 2.6, 0.03), darkM, 0, 2.5, 0); for (const z of [-1.25, 1.25]) add(BS, rb(0.08, 2.5, 0.08, 0.02), darkM, -0.55, 1.25, z);
@@ -435,7 +438,7 @@ function trafficAt(v) {
     h.arms.forEach((A, i) => {A.S.rotation.x = -0.32 * Math.sin(ph + i * PI);}); h.HP.position.y = P.hip + Math.abs(Math.cos(ph)) * 0.025;}}
 
 // ------------------------------------------------------------------ the coins at the stations, the cards, the IOU and the red stamp
-const RAIN = {rente: [13.25, 0.045], bund: [17.6, 0.035], sozial: [20.15, 0.055], zins: [24.05, 0.07], bild: [30.0, 0.07], verk: [33.55, 0.08], rest: [35.85, 0.045]};
+const RAIN = {ukr: [UKT0, 0.22], rente: [13.25, 0.045], bund: [17.6, 0.035], sozial: [20.15, 0.055], zins: [24.05, 0.07], bild: [30.0, 0.07], verk: [33.55, 0.08], rest: [35.85, 0.045]};
 const FALL = 0.42, HFALL = 2.8;
 function cardTex(name, amount, tail = 0) {return tex(512, 300, (g, w, h) => {g.clearRect(0, 0, w, h); const tx = w / 2 + tail;   // tail: the tip sits off-centre (overview: the card body moves toward the road)
   g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 46, 40); g.fill(); g.beginPath(); g.moveTo(tx - 26, h - 40); g.lineTo(tx + 26, h - 40); g.lineTo(tx, h - 6); g.fill();
@@ -447,9 +450,10 @@ const card = (name, amount, wdt = 4.4, tail = 0) => {const G = grp(OVL, 0, 0, 0)
   if (tail) {const o = add(G, new THREE.PlaneGeometry(wdt, wdt * 300 / 512), mk(tail), -tail / 512 * wdt, wdt * 300 / 512 / 2, 0, false); o.renderOrder = 10; o.visible = false; G.userData.o = o;}
   return G;};
 for (const s of ST) {if (!s.n) continue; s.coins = []; const [t0, dt] = RAIN[s.k];
-  for (let j = 0; j < s.n; j++) {const m = coin(WORLD); m.rotation.y = R() * 6; s.coins.push({m, t: t0 + j * dt, y: 0.2 + CH * (j + 0.5)});}
-  s.landed = t0 + (s.n - 1) * dt + FALL; s.top = 0.2 + CH * (s.k === 'zins' ? 14 : s.n);
-  s.card = card(s.name, s.n + ' €', 4.4, s.side > 0 ? 180 : 0); s.card.position.set(s.xs, s.top + 0.3, s.zs);}   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
+  for (let j = 0; j < s.n; j++) {const m = coin(WORLD); m.rotation.y = s.k === 'ukr' ? B.rest.coins[B.rest.n - 1 - j].m.rotation.y : R() * 6; s.coins.push({m, t: t0 + j * dt, y: 0.2 + CH * (j + 0.5)});}   // no random number for the Ukraine coins (keeps the town the same); same turn as the rest coin they replace
+  s.landed = t0 + (s.n - 1) * dt + (s.k === 'ukr' ? UKF : FALL); s.top = 0.2 + CH * (s.k === 'zins' ? 14 : s.n);
+  s.card = card(s.name, s.n + ' €', 4.4, s.side > 0 ? 180 : 0); s.card.position.set(s.xs, s.top + 0.3, s.zs);}
+{const s = B.rest; s.card.userData.t = [[s.card.userData.c.material.map, cardTex('Alles andere', '23 €')], [s.card.userData.o.material.map, cardTex('Alles andere', '23 €', 180)]];}   // 25 € → 23 € when two coins leave for the Ukraine   // clear of the see-through 2030 coins   // lower and further to the front: the police sign behind stays free
 const GHOST = []; for (let j = 0; j < 7; j++) {const m = coin(WORLD, GHOSTM); m.position.set(B.zins.xs, 0.2 + CH * (7 + j + 0.5), B.zins.zs); m.rotation.y = j; GHOST.push(m);}
 const GTAG = grp(OVL, B.zins.xs + 3.6, 2.1, B.zins.zs + 1.2); {const t = tex(512, 140, (g, w, h) => {g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 34); g.fill(); T2(g, '2030: fast doppelt', w / 2, h / 2 + 3, '600 52px Poppins', '#26375a');});
   const m = add(GTAG, new THREE.PlaneGeometry(5.6, 1.53), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, depthTest: false, toneMapped: false}), 0, 0, 0, false); m.renderOrder = 10;}
@@ -481,6 +485,24 @@ if (SNOW) {const n = 3000, pos = new Float32Array(n * 3); for (let i = 0; i < n;
   const sp = tex(64, 64, (c) => {const gr = c.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64);});
   FLAKES = new THREE.Points(g, new THREE.PointsMaterial({size: 0.38, map: sp, transparent: true, depthWrite: false, opacity: 0.9, sizeAttenuation: true})); FLAKES.userData.base = pos.slice(); scene.add(FLAKES);}
 
+// Ukraine-Hilfe: a depot hall with two roll-up doors and a loading ramp, aid pallets in front, a flag pole with the Ukrainian flag (blue and yellow, no red)
+// (built after everything that uses random numbers, so the rest of the town stays exactly the same)
+{const s = B.ukr, G = s.G, WD = 7.0, DP = 5.0, HH = 3.4;
+  add(G, rb(WD, HH, DP, 0.08), M(0xdde2e8, {roughness: 0.8}), 0, HH / 2, 0);
+  add(G, rb(WD + 0.3, 0.32, DP + 0.3, 0.06), M(0x5d6672, {roughness: 0.6}), 0, HH + 0.16, 0); snowCap(G, WD + 0.3, DP + 0.3, 0, HH + 0.32, 0);
+  for (const dx of [-1.6, 1.6]) {add(G, rb(2.3, 2.6, 0.08, 0.02), M(0x7d8794, {roughness: 0.5, metalness: 0.25}), dx, 1.3, DP / 2 + 0.02);
+    for (let i = 1; i < 9; i++) add(G, rb(2.3, 0.025, 0.03, 0.005), M(0x646d78), dx, i * 0.29, DP / 2 + 0.075);}
+  add(G, rb(WD, 0.12, 0.9, 0.03), concreteM, 0, 0.06, DP / 2 + 0.45);
+  roofSign(G, 1.0, HH + 0.32, 0.2, s.side * PI / 3, 'UKRAINE-HILFE', '#0057b7', '#ffd500', 6.8);
+  const FP = grp(WORLD, -11.9, 0.04, -44.0); add(FP, new THREE.CylinderGeometry(0.35, 0.45, 0.2, 16), concreteM, 0, 0.1, 0);
+  add(FP, new THREE.CylinderGeometry(0.06, 0.08, 6.6, 12), metalM, 0, 3.3, 0); add(FP, new THREE.SphereGeometry(0.11, 12, 8), metalM, 0, 6.66, 0);
+  const fT = tex(256, 172, g => {g.fillStyle = '#0057b7'; g.fillRect(0, 0, 256, 86); g.fillStyle = '#ffd500'; g.fillRect(0, 86, 256, 86);});
+  const fg = new THREE.PlaneGeometry(2.1, 1.4, 14, 1); {const a = fg.attributes.position; for (let i = 0; i < a.count; i++) {const x = a.getX(i) + 1.05; a.setZ(i, 0.12 * Math.sin(x * 2.6) * (x / 2.1));} fg.computeVertexNormals();}
+  const FG = grp(FP, 0, 5.85, 0, 0.4); add(FG, fg, M(0xffffff, {map: fT, side: THREE.DoubleSide, roughness: 0.8}), 1.12, 0, 0, false);
+  for (const [x, z, n] of [[-11.9, -40.4, 2], [-11.9, -41.9, 1]]) {const P = grp(WORLD, x, 0.04, z); add(P, rb(1.0, 0.14, 1.2, 0.02), M(0xc49a63, {roughness: 0.9}), 0, 0.07, 0);
+    for (let k = 0; k < n; k++) {add(P, rb(0.9, 0.55, 1.1, 0.03), M(0xc8a06e, {roughness: 0.85}), 0, 0.14 + 0.275 + k * 0.56, 0); add(P, rb(0.92, 0.05, 0.12, 0.01), M(0xe9e2d2), 0, 0.14 + 0.55 + k * 0.56, 0);}}
+  human(WORLD, -11.0, -41.5, -PI / 2, {shirt: 0xf2c230, pants: 0x34363d, hair: 0x2a1d16, skin: SKIN[0]});}
+
 // ------------------------------------------------------------------ camera
 function fit(pts, az, el, fov, band = {}) {const Bd = {x0: 60, x1: 1020, y0: 560, y1: 1400, ...band}, c = new THREE.PerspectiveCamera(fov, W / H, 0.5, 400);
   const A = az * PI / 180, E = el * PI / 180, dir = V3(Math.cos(E) * Math.sin(A), Math.sin(E), Math.cos(E) * Math.cos(A));
@@ -498,23 +520,25 @@ const EL = NIGHT ? 30 : 32;
 const stBox = s => {const x0 = s.side < 0 ? -17.2 : 3.0, x1 = s.side < 0 ? -3.0 : 17.2, top = Math.max(s.k === 'zins' ? 12.5 : 9.5, s.n ? s.top + 4.0 : 0); return BX(x0, x1, s.z - 6.4, s.z + 6.4, top);};
 // camera per station: azimuth, elevation and zoom found by an automatic search (scratchpad camsearch.mjs, 01.12.2026): no sign is cut at the edge of the picture,
 // no sign lies under the big number or the title, the station with its stack and card stays fully in the picture, also at the end of the slow push-in (zoom × 0.96)
-const CAMP = {kasse: [52, 34, 0.9], rente: [-18, 50, 0.84], bund: [12, 42, 1.0], sozial: [-4, 38, 0.9], zins: [24, 30, 0.95], bild: [-22, 38, 1.0], verk: [34, 44, 0.84], rest: [-28, 36, 1.0], iou: [28, 42, 1.0]};   // kasse, iou and sozial searched again with camsearch2/3.mjs: also no coin stack and no part of the IOU hidden (tunnel hill, bus shelter)
+const CAMP = {kasse: [52, 34, 0.9], rente: [-18, 50, 0.84], bund: [12, 42, 1.0], sozial: [-4, 38, 0.9], zins: [24, 30, 0.95], bild: [-22, 38, 1.0], verk: [34, 44, 0.84], rest: [-28, 36, 1.0], iou: [28, 42, 1.0], ukr: [52, 36, 0.95], tr: [20, 50, 0.95]};   // ukr and tr (the two coins fly over the road): camsearch4/5.mjs, also no sign cut and nothing in front of the stacks, the doors or the flag   // kasse, iou and sozial searched again with camsearch2/3.mjs: also no coin stack and no part of the IOU hidden (tunnel hill, bus shelter)
 const KV = Object.fromEntries(ST.filter(s => s.n).map(s => [s.k, VK(s.k === 'zins' ? [...stBox(s), ...BX(-5.2, -2.0, s.zs - 1, s.zs + 1, 5)] : stBox(s), CAMP[s.k][0], CAMP[s.k][1])]));
 KV.kasse = VK(BX(-19.2, -5.6, 12.4, 28.0, 10), CAMP.kasse[0], CAMP.kasse[1]);
 KV.iou = VK(BX(-15.6, -6.5, 13.0, 27.4, 9.0), CAMP.iou[0], CAMP.iou[1]);
+KV.ukr = VK(BX(-19.3, -6.0, -44.8, -36.0, 7.6), CAMP.ukr[0], CAMP.ukr[1]);   // the depot with its flag and the two coins
+const KTR = VK(BX(-17.0, 15.5, -44.5, -30.5, 9.0), CAMP.tr[0], CAMP.tr[1]);   // both stacks and the arc of the two coins over the road
 const KALL = VK(BX(X0, X1, Z0, Z1, 7), 8, 38, {x0: 30, x1: 1050, y0: 470, y1: 1420});
 const KK = (t, k, push = 1) => [t, k[0], k[1], k[2], k[3] * push, k[4], k[5]];
 const KS = (t, k, f = 1) => KK(t, KV[k], CAMP[k][2] * f);   // a station view at its zoom (f = 0.96: end of the slow push-in)
 const KEYS = [KS(0, 'kasse'), KS(12.2, 'kasse', 0.96), KS(13.1, 'rente'), KS(16.9, 'rente', 0.96), KS(17.75, 'bund'), KS(19.35, 'bund', 0.96), KS(20.2, 'sozial'), KS(22.9, 'sozial', 0.96),
-  KS(24.05, 'zins'), KS(29.25, 'zins', 0.96), KS(30.05, 'bild'), KS(32.85, 'bild', 0.96), KS(33.6, 'verk'), KS(34.95, 'verk', 0.96), KS(35.85, 'rest'), KS(40.2, 'rest', 0.96), KS(41.5, 'iou'),
-  KS(44.35, 'iou', 0.96), KK(46.4, KALL), KK(OUT0, KALL, 0.97), KK(END_V + 1, KALL, 0.95)];
+  KS(24.05, 'zins'), KS(29.25, 'zins', 0.96), KS(30.05, 'bild'), KS(32.85, 'bild', 0.96), KS(33.6, 'verk'), KS(34.95, 'verk', 0.96), KS(35.85, 'rest'), KS(40.2, 'rest', 0.96),
+  KK(40.95, KTR, CAMP.tr[2]), KK(43.45, KTR, CAMP.tr[2] * 0.97), KS(44.25, 'ukr'), KS(50.3, 'ukr', 0.96), KS(51.34, 'iou'), KS(54.19, 'iou', 0.96), KK(56.24, KALL), KK(OUT0, KALL, 0.97), KK(END_V + 1, KALL, 0.95)];
 const smr = u => u * u * u * (u * (u * 6 - 15) + 10);
 let CAMD = 30;
 function camAt(v) {let k = 0; while (k < KEYS.length - 2 && v >= KEYS[k + 1][0]) k++;
   const a = KEYS[k], b = KEYS[k + 1], u = smr(seg(v, a[0], b[0])), q = a.map((x, i) => lerp(x, b[i], u));
   const [, tx, ty, tz, d, az0, el] = q, az = az0 + 0.5 * Math.sin(v * 0.17); CAMD = d; setCam([tx, ty, tz], d, az, el);}
 // which station is in front of the camera (its card stays; the others hide, so no card is cut off at the edge); in the overview all cards show
-const HOLD = {rente: [13.1, 16.9], bund: [17.75, 19.6], sozial: [20.2, 22.9], zins: [24.05, 29.25], bild: [30.05, 32.85], verk: [33.6, 34.95], rest: [35.85, 40.2]};
+const HOLD = {rente: [13.1, 16.9], bund: [17.75, 19.6], sozial: [20.2, 22.9], zins: [24.05, 29.25], bild: [30.05, 32.85], verk: [33.6, 34.95], rest: [35.85, 40.2], ukr: [44.25, 50.3]};
 
 // ------------------------------------------------------------------ post-processing
 const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4});
@@ -543,13 +567,16 @@ const wordsN = WORDS.filter(w => !w.text.startsWith('[') && !w.text.endsWith(']'
 const SUBG = ['Wohin geht eigentlich dein Steuergeld?', 'Der größte Brocken überrascht fast jeden.', 'Der Bund gibt nächstes Jahr', 'rund 560 Milliarden Euro aus.', 'Stell dir vor, das wären 100 Euro.',
   'Fast ein Viertel, 23 Euro,', 'geht in die Rente.', 'Das ist der größte Posten.', 'Knapp 20 Euro bekommt die Bundeswehr.', 'Dreizehn Euro fließen in Bürgergeld,', 'Grundsicherung und Arbeitsmarkt.',
   'Gut sieben Euro zahlt der Bund nur für Zinsen,', 'und bis 2030 soll sich das fast verdoppeln.', 'Knapp sieben Euro gehen in Bildung,', 'Familie und Forschung,', 'knapp fünf in Straßen und Schienen.',
-  'Die restlichen 25 Euro verteilen sich auf alles andere,', 'von der Polizei bis zur Gesundheit.', 'Und mehr als jeder fünfte dieser 100 Euro ist geliehen.', 'Wofür sollte der Staat mehr ausgeben?', 'Schreib’s in die Kommentare.'];
+  'Die restlichen 25 Euro verteilen sich auf alles andere,', 'von der Polizei bis zur Gesundheit.', 'Gut zwei Euro davon gehen an die Ukraine.', 'Seit Kriegsbeginn sind es laut Bundesregierung', 'rund 100 Milliarden Euro,', 'die Hilfe für Geflüchtete eingerechnet.',
+  'Und mehr als jeder fünfte dieser 100 Euro ist geliehen.', 'Wofür sollte der Staat mehr ausgeben?', 'Schreib’s in die Kommentare.'];
 const SUBS = []; {let i = 0; SUBG.forEach(s => {const n = s.split(' ').length; SUBS.push([wordsN[i].start - 0.05, wordsN[i + n - 1].end + 0.25, s]); i += n;}); for (let k = 0; k < SUBS.length - 1; k++) SUBS[k][1] = Math.min(SUBS[k][1], SUBS[k + 1][0]);}
-const TITLES = [[-1, 5.3, 'Wohin geht dein<br>Steuergeld?'], [46.2, OUT0, 'Wofür sollte der Staat<br>mehr ausgeben?']];
+const TITLES = [[-1, 5.3, 'Wohin geht dein<br>Steuergeld?'], [56.04, OUT0, 'Wofür sollte der Staat<br>mehr ausgeben?']];
 const NUMS = [[5.45, 10.0, '≈ 560 Mrd. €', 'gibt der Bund 2027 aus'], [10.05, 12.6, '100 €', 'eine Münze = 1 €'], [13.6, 17.3, '23 €', 'Zuschuss zur Rente'], [17.65, 19.75, '20 €', 'Bundeswehr'],
   [19.85, 23.8, '13 €', 'Bürgergeld, Grundsicherung und Arbeitsmarkt'], [23.95, 27.0, '7 €', 'Zinsen für die Schulden des Bundes'], [27.0, 29.7, '≈ 81 Mrd. €', 'Zinsen im Jahr 2030 (2027: 42 Mrd. €)', 'cont'],
-  [29.75, 33.05, '7 €', 'Bildung, Familie und Forschung'], [33.1, 35.3, '5 €', 'Straßen und Schienen'], [35.9, 40.55, '25 €', 'alles andere, von Polizei bis Gesundheit'], [41.0, 44.6, '21 €', 'von den 100 € sind geliehen']];
-const SRCS = [[-1, OUT0, 'Quelle: Bundeshaushalt 2027 (Kernhaushalt, Beschluss des Haushaltsausschusses), Finanzplan bis 2030 · nur Bund, ohne Länder und Gemeinden · Modell vereinfacht']];
+  [29.75, 33.05, '7 €', 'Bildung, Familie und Forschung'], [33.1, 35.3, '5 €', 'Straßen und Schienen'], [35.9, 40.55, '25 €', 'alles andere, von Polizei bis Gesundheit'],
+  [40.95, 43.6, '2 €', 'davon an die Ukraine (2027: 11,6 Mrd. €)'], [43.6, 50.45, '≈ 101 Mrd. €', 'seit Kriegsbeginn, inkl. Hilfe für Geflüchtete', 'cont'], [50.84, 54.44, '21 €', 'von den 100 € sind geliehen']];
+const SRC0 = 'Quelle: Bundeshaushalt 2027 (Kernhaushalt, Beschluss des Haushaltsausschusses), Finanzplan bis 2030 · nur Bund, ohne Länder und Gemeinden · Modell vereinfacht';
+const SRCS = [[-1, 40.75, SRC0], [40.75, 50.5, 'Quellen: Bundeshaushalt 2027, Kapitel 6002 (11,6 Mrd. € Ukraine-Hilfe) · Bundesregierung, Stand 30.06.2026: 100,9 Mrd. € seit Kriegsbeginn, militärisch und zivil inkl. Geflüchtete · Modell vereinfacht'], [50.5, OUT0, SRC0]];
 const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 let lastNum = '', lastTitle = '', lastSrc = '', lastSub = '';
 function overlays(v) {const ti = TITLES.find(q => v >= q[0] && v < q[1]); const tt = ti ? ti[2] : ''; if (tt !== lastTitle) {$('title').innerHTML = tt; lastTitle = tt;}
@@ -584,15 +611,18 @@ function setT(v) {camAt(v);   // camera first: the cards copy its rotation
     c.m.visible = u < 1; c.m.position.y = c.y + hop + ei(u) * 60; c.m.rotation.x = ei(u) * 2.0;}
   // rain: every coin falls from HFALL above its place (so it never passes through the one below) and settles with a tiny bounce
   for (const s of ST) {if (!s.n) continue;
-    for (const c of s.coins) {const u = seg(v, c.t, c.t + FALL), g = sm(clamp(u / 0.3)); c.m.visible = u > 0; c.m.position.set(s.xs, c.y + HFALL * (1 - u * u), s.zs); c.m.scale.setScalar(Math.max(1e-3, g));}
-    const h = HOLD[s.k], here = popIn(v, s.landed + 0.02, 0.35) * (1 - sm(seg(v, h[1] - 0.1, h[1] + 0.2))), all = popIn(v, 46.3 + ST.indexOf(s) * 0.08, 0.35) * (1 - sm(seg(v, OUT0 - 0.1, OUT0 + 0.25)));
-    const p = Math.max(here, all); s.card.visible = p > 0.01; s.card.scale.setScalar(Math.max(1e-3, p)); s.card.quaternion.copy(cam.quaternion);
+    if (s.k === 'ukr') {const Rs = B.rest; s.coins.forEach((c, k) => {const src = Rs.coins[Rs.n - 1 - k], u = seg(v, c.t, c.t + UKF), e = eio(u);   // the top coins of „alles andere“ fly over the road in a high arc (clear of the lamps), flip twice and land flat
+        c.m.visible = u > 0; c.m.position.set(Rs.xs + (s.xs - Rs.xs) * e, src.y + (c.y - src.y) * e + 5.5 * Math.sin(PI * e), Rs.zs + (s.zs - Rs.zs) * e); c.m.rotation.x = e * PI * 4; c.m.scale.setScalar(1);});}
+    else s.coins.forEach((c, j) => {const u = seg(v, c.t, c.t + FALL), g = sm(clamp(u / 0.3)); c.m.visible = u > 0 && !(s.k === 'rest' && j >= s.n - 2 && v >= B.ukr.coins[s.n - 1 - j].t); c.m.position.set(s.xs, c.y + HFALL * (1 - u * u), s.zs); c.m.scale.setScalar(Math.max(1e-3, g));});
+    const h = HOLD[s.k], all = popIn(v, 56.14 + ST.indexOf(s) * 0.08, 0.35) * (1 - sm(seg(v, OUT0 - 0.1, OUT0 + 0.25))); let here = popIn(v, s.landed + 0.02, 0.35) * (1 - sm(seg(v, h[1] - 0.1, h[1] + 0.2))), bump = 1;
+    if (s.k === 'rest') {here = Math.max(here, popIn(v, 40.95, 0.35) * (1 - sm(seg(v, 43.35, 43.65)))); const k = v >= UKT0 ? 1 : 0; s.card.userData.t.forEach(([a, b], i) => {(i ? s.card.userData.o : s.card.userData.c).material.map = k ? b : a;}); bump = 1 + 0.1 * Math.sin(PI * seg(v, UKT0, UKT0 + 0.3));}
+    const p = Math.max(here, all) * bump; s.card.visible = p > 0.01; s.card.scale.setScalar(Math.max(1e-3, p)); s.card.quaternion.copy(cam.quaternion);
     if (s.card.userData.o) {const ov = all > here; s.card.userData.o.visible = ov; s.card.userData.c.visible = !ov;}}
   GHOST.forEach((m, j) => {const p = popIn(v, 27.1 + j * 0.2, 0.3); m.visible = p > 0.01; m.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p));});
   {const p = popIn(v, 28.6, 0.35) * (1 - sm(seg(v, 29.15, 29.45))); GTAG.visible = p > 0.01; GTAG.scale.setScalar(Math.max(1e-3, p)); GTAG.quaternion.copy(cam.quaternion);}
   // the IOU pops up where the coins were; the stamp comes down on „geliehen“ (its rubber face touches the sheet at local z 0.28)
-  {const p = popIn(v, 41.6, 0.45); IOU.visible = p > 0.01; IOU.scale.setScalar(Math.max(1e-3, p));
-    const T0 = 43.35, down = sm(seg(v, T0, T0 + 0.35)), up = sm(seg(v, T0 + 0.55, T0 + 0.95));
+  {const p = popIn(v, 51.44, 0.45); IOU.visible = p > 0.01; IOU.scale.setScalar(Math.max(1e-3, p));
+    const T0 = 53.19, down = sm(seg(v, T0, T0 + 0.35)), up = sm(seg(v, T0 + 0.55, T0 + 0.95));
     STAMP.visible = v > T0 - 0.3 && v < T0 + 1.4; STAMP.position.set(1.2 * (1 - down) + 1.8 * up, -1.75 + 1.0 * (1 - down) + 1.6 * up, 0.28 + 3.0 * (1 - down) + 3.2 * up);
     STAMP.rotation.set(PI / 2, -0.1, 0); STAMP.scale.setScalar(Math.max(1e-3, sm(seg(v, T0 - 0.3, T0)) * (1 - sm(seg(v, T0 + 1.1, T0 + 1.4)))));
     MARK.material.opacity = sm(seg(v, T0 + 0.33, T0 + 0.4));}

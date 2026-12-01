@@ -34,10 +34,11 @@ Ein durchgehender One-Take entlang einer Reihe von Stationen.
 | 21–27 s | Station Zinsen (Bank mit Prozentzeichen) | 7 Münzen fallen in einen Schlitz und verschwinden. „7 €“, Zeile „bis 2030 fast doppelt so viel“. |
 | 27–30 s | Station Bildung und Forschung (Schule und Sternwarte) | 7 Münzen. „7 €“. |
 | 30–33 s | Station Straßen und Schienen (Brücke mit Zug) | 5 Münzen. „5 €“. |
-| 33–37 s | Station Alles andere (Polizei, Krankenhaus, Rathaus) | 25 Münzen. „25 €“. |
-| 37–42 s | Die Kamera fährt zurück und zeigt alle Stapel | Wendung: roter Stempel „21 € geliehen“ an der Staatskasse. Große Zahl „21 €“. |
-| 42–46 s | Ganze Platte | Frage „Wofür sollte der Staat mehr ausgeben?“ |
-| 46–49 s | Outro | Schlichte 2D-Outro mit dem roten Punkt. |
+| 36–41 s | Station Alles andere (Polizei, Krankenhaus) | 25 Münzen. „25 €“. |
+| 41–51 s | Station Ukraine-Hilfe (Lagerhalle mit Rolltoren, Hilfsgüter-Paletten, ukrainische Flagge, hinten links neben dem Tunnel) | Zwei der 25 Münzen fliegen im Bogen über die Straße zur Halle, die Karte „Alles andere“ zählt von 25 € auf 23 €. Große Zahl „2 €“ (2027: 11,6 Mrd. €), dann „≈ 101 Mrd. €“ seit Kriegsbeginn, inklusive Hilfe für Geflüchtete. |
+| 51–55 s | Staatskasse | Wendung: roter Stempel „GELIEHEN“ auf dem Schuldschein über 21 €. Große Zahl „21 €“. |
+| 55–58 s | Ganze Platte | Frage „Wofür sollte der Staat mehr ausgeben?“ |
+| 58–62 s | Outro | Schlichte 2D-Outro mit dem roten Punkt. |
 
 ## D. Sprechertext für Tom (eleven_v4, Audio-Tags)
 
@@ -52,12 +53,14 @@ Gut sieben Euro zahlt der Bund nur für Zinsen, und bis zweitausenddreißig soll
 
 Knapp sieben Euro gehen in Bildung, Familie und Forschung, knapp fünf in Straßen und Schienen. Die restlichen fünfundzwanzig Euro verteilen sich auf alles andere, von der Polizei bis zur Gesundheit.
 
+[explaining] Gut zwei Euro davon gehen an die Ukraine. Seit Kriegsbeginn sind es laut Bundesregierung rund hundert Milliarden Euro, die Hilfe für Geflüchtete eingerechnet.
+
 [serious] Und mehr als jeder fünfte dieser hundert Euro ist geliehen.
 
 [curious] Wofür sollte der Staat mehr ausgeben? [short pause] [warm] Schreib's in die Kommentare.
 ```
 
-(etwa 125 Wörter, mit Outro voraussichtlich 50 bis 55 Sekunden)
+(etwa 150 Wörter, mit Outro 62 Sekunden. Der Ukraine-Satz kam am 01.12.2026 auf Wunsch des Nutzers dazu: Take 1 von zwei Varianten, bei 40,64 s in Take 2 eingeschnitten, alles danach 9,84 s später; Dateien `voice/ukr_take1.mp3`, `voice/words_ukraine.json`, die Stimme ohne den Satz liegt als `voice/voice_ohne_ukraine.mp3`.)
 
 ## E. Szenenplan (Technik)
 
@@ -99,8 +102,10 @@ Die Texte je Kanal stehen in `social/Texte.md` (TikTok, Instagram und Facebook o
 - **Zinsen, gut 7 €:** Die Zinsausgaben des Bundes liegen 2027 bei rund 41,4 bis 41,9 Mrd. € (7,4 bis 7,5 Prozent). Laut Finanzplan steigen sie bis 2030 auf 80,7 Mrd. €, also fast auf das Doppelte.
 - **Bildung, Familie und Forschung, knapp 7 €:** Einzelplan 17 (Bildung, Familie, Senioren, Frauen und Jugend) rund 15,9 Mrd. € und Einzelplan 30 (Forschung, Technologie und Raumfahrt) rund 22,0 Mrd. €, zusammen rund 37,9 Mrd. € (6,8 Prozent).
 - **Straßen und Schienen, knapp 5 €:** Einzelplan 12 (Verkehr) rund 25,4 Mrd. € im Kernhaushalt (4,5 Prozent), Regierungsentwurf 26,4 Mrd. €. Dazu kommen rund 17,7 Mrd. € aus dem Sondervermögen Infrastruktur, die nicht im Kernhaushalt stehen.
+- **Ukraine, gut 2 € davon:** Im Bundeshaushalt 2027 stehen im Kapitel 6002 (Allgemeine Finanzverwaltung) 11,61 Mrd. € zur Unterstützung der Ukraine, vom Haushaltsausschuss unverändert beschlossen (hib 959/2026, 18.11.2026). Das sind 2,07 Prozent von 560,92 Mrd. €, also gut zwei der 100 Euro, und sie gehören zum Posten „alles andere“. Für 2028 sind in der Finanzplanung nur noch 8,5 Mrd. € vorgesehen.
+- **Seit Kriegsbeginn rund 100 Milliarden:** Die Bundesregierung beziffert die Unterstützung seit Februar 2022 bis zum Stichtag 30.06.2026 auf rund 100,9 Mrd. € (Antwort auf eine Anfrage im Bundestag): rund 57,6 Mrd. € militärisch (geleistet oder für die kommenden Jahre bereitgestellt) und über 43,3 Mrd. € zivil, darin auch Leistungen für ukrainische Geflüchtete in Deutschland. Deshalb sagt das Video „die Hilfe für Geflüchtete eingerechnet“. Das Kiel-Institut zählt mit anderer Methode deutlich weniger direkte Hilfe an die Ukraine (rund 30 bis 42 Mrd. €); diese Zahl nennt das Video nicht, sie steht aber im angepinnten Kommentar.
 - **Alles andere, 25 €:** der Rest, unter anderem Gesundheit (rund 15 Mrd. €, vor allem der Zuschuss an die Krankenkassen), Inneres und Polizei, Wirtschaft, Entwicklung, Auswärtiges, Justiz und die allgemeine Finanzverwaltung.
 - **„Mehr als jeder fünfte Euro ist geliehen“:** Die Nettokreditaufnahme im Kernhaushalt 2027 liegt bei rund 119 bis 123 Mrd. €, das sind 21 bis 22 Prozent der Ausgaben. Mit den Sondervermögen kommt der Bund auf über 210 Mrd. € neue Schulden.
 - **Einschränkung:** Das Video zeigt nur den Bund. Länder und Gemeinden bekommen einen großen Teil der Steuern ebenfalls (zum Beispiel die Umsatzsteuer 2025: Bund 48,3 %, Länder 48,9 %, Gemeinden 2,9 %) und bezahlen davon unter anderem Schulen, Polizei der Länder und Kitas. Das steht in der Quellenzeile („nur Bundeshaushalt, Modell vereinfacht“).
 
-Quellen: Deutscher Bundestag, hib 939/2026 (Haushaltsausschuss beschließt Bundeshaushalt 2027, 13.11.2026) und weitere hib-Meldungen zu den Einzelplänen 14, 32 und 60 sowie zu den Zinsausgaben; BMVg, Haushaltsausschuss beschließt Verteidigungshaushalt 2027; Deutsche Rentenversicherung, Stellungnahme zum Bundeshaushalt 2027 (13.11.2026); ZDFheute, Bundeshaushalt 2027: Verteilung der Gelder pro Ministerium; Bundestag Drucksache 21/6860 (Umsatzsteuerverteilung 2025). Vor dem Hochladen prüfe ich die Beträge noch einmal gegen die endgültige Drucksache.
+Quellen: Deutscher Bundestag, hib 959/2026 (Allgemeine Finanzverwaltung, Ukraine-Hilfe 11,61 Mrd. €) und hib 469/2026 (Antwort der Bundesregierung zur Ukraine-Unterstützung); Bundesregierung, „So unterstützt Deutschland die Ukraine“ (Stand 30.06.2026); Deutscher Bundestag, hib 939/2026 (Haushaltsausschuss beschließt Bundeshaushalt 2027, 13.11.2026) und weitere hib-Meldungen zu den Einzelplänen 14, 32 und 60 sowie zu den Zinsausgaben; BMVg, Haushaltsausschuss beschließt Verteidigungshaushalt 2027; Deutsche Rentenversicherung, Stellungnahme zum Bundeshaushalt 2027 (13.11.2026); ZDFheute, Bundeshaushalt 2027: Verteilung der Gelder pro Ministerium; Bundestag Drucksache 21/6860 (Umsatzsteuerverteilung 2025). Vor dem Hochladen prüfe ich die Beträge noch einmal gegen die endgültige Drucksache.

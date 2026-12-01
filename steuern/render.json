@@ -7,7 +7,7 @@
     {
       "name": "Steuergeld",
       "query": "?s=1&fps=45",
-      "frames": 2365,
+      "frames": 2808,
       "audio": [
         {"file": "mix_steuern_music.flac", "suffix": "_mit_Musik"},
         {"file": "mix_steuern_fx.flac", "suffix": "_nur_Effekte"}
