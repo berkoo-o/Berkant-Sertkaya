@@ -74,6 +74,8 @@ Behoben ist das so: Die Autos bremsen jetzt exakt, halten vor jedem Zebrastreife
 
 Beim Durchsehen der Kontaktbögen kam eine zusätzliche Prüfung dazu: Von jedem Münzstapel aus gehen Sichtstrahlen zur Kamera, und gemeldet wird alles, was davorsteht. Dabei fiel auf, dass der grüne Tunnelhügel im Einstieg zwei der hundert Münzstapel verdeckte und dass an der Station „Bürgergeld“ das Dach der Bushaltestelle vor den Fuß des Stapels ragte. Die Münzen der Staatskasse stehen deshalb jetzt drei Meter weiter von der Straße entfernt, der Schuldschein steht wieder genau auf zwei ihrer Flächen, und die Kameras für den Einstieg, den Schuldschein und die Station „Bürgergeld“ wurden mit dieser Bedingung neu gesucht. Danach ist an keiner Station mehr etwas vor einem Stapel.
 
+Für den Ukraine-Teil (01.12.2026) kamen zwei weitere Prüfungen dazu: Die Flugbahn der zwei Münzen hält mindestens 0,67 Meter Abstand zu allem (am knappsten zur Laterne am Tunnel), und von jedem sichtbaren Schild gehen Sichtstrahlen von mehreren Punkten der Schrift zur Kamera. Dabei fiel auf, dass in der Zins-Station der Zug auf der Brücke den Anfang des Dachschilds verdeckte („AINE-HILFE“). Das Schild „UKRAINE-HILFE“ wächst deshalb erst aus dem Dach, wenn Tom „Ukraine“ sagt; vorher steht dort nur eine neutrale Halle mit Flagge. Danach ist im ganzen Video kein Schild mehr teilweise verdeckt, angeschnitten oder unter einem Text.
+
 ## F. Higgsfield-Prompts
 
 Komplett in Three.js gebaut, Higgsfield wird nicht gebraucht. Falls Referenzbilder nötig werden:
