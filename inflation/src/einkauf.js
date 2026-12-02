@@ -13,7 +13,7 @@ await Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '
 const VO = 0.15, OUT0 = 57.2, END_V = 60.85;
 const WORDS = (await (await fetch('voice/words.json')).json()).words;
 const $ = id => document.getElementById(id);
-document.body.className = 'light'; {const st = document.body.style, bg = '242,204,91'; st.setProperty('--bg', `rgba(${bg},.96)`); st.setProperty('--bg8', `rgba(${bg},.82)`); st.setProperty('--bg3', `rgba(${bg},.34)`); st.setProperty('--bg4', `rgba(${bg},.44)`);}
+document.body.className = 'light'; {const st = document.body.style, bg = '242,204,91'; st.setProperty('--bg', `rgba(${bg},.72)`); st.setProperty('--bg8', `rgba(${bg},.48)`); st.setProperty('--bg3', `rgba(${bg},.2)`); st.setProperty('--bg4', `rgba(${bg},.28)`);}
 
 // ------------------------------------------------------------------ Renderer, Licht, Papier
 const renderer = new THREE.WebGLRenderer({canvas: $('gl'), antialias: true, preserveDrawingBuffer: true});
@@ -33,7 +33,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), M(0xffffff, {map: 
 function ghost(w, d, x, z, shape = 'rect', ry = 0) {
   const pad = shape === 'circle' ? 0.002 : 0.014, pw = w + pad * 2, pd = d + pad * 2, S = shape === 'circle' ? 4200 : 1400;
   const t = canvasTex(Math.round(S * pw), Math.round(S * pd), (g, cw, ch) => {g.strokeStyle = REDS; g.lineCap = 'round'; g.lineJoin = 'round';
-    if (shape === 'circle') {g.lineWidth = 8; g.setLineDash([14, 11]); g.beginPath(); g.arc(cw / 2, ch / 2, cw / 2 - 6, 0, PI * 2); g.stroke(); return;}
+    if (shape === 'circle') {g.lineWidth = 13; g.setLineDash([17, 11]); g.beginPath(); g.arc(cw / 2, ch / 2, cw / 2 - 6, 0, PI * 2); g.stroke(); return;}
     g.lineWidth = 7; g.setLineDash([22, 14]); const p = 8; g.beginPath(); if (shape === 'tri') {g.moveTo(p, ch / 2); g.lineTo(cw - p, p); g.lineTo(cw - p, ch - p); g.closePath();} else g.roundRect(p, p, cw - p * 2, ch - p * 2, 16); g.stroke();});
   const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), new THREE.MeshStandardMaterial({map: t, transparent: true, roughness: 0.9, opacity: 0, depthWrite: false}));
   m.rotation.x = -PI / 2; m.rotation.z = ry; m.position.set(x, 0.0008, z); m.receiveShadow = true; m.renderOrder = 1; scene.add(m); return m;
@@ -64,7 +64,7 @@ const bon = new THREE.Mesh(new THREE.BoxGeometry(BON.w, 0.0012, BON.d), [M(0xfbf
 bon.position.set(BON.x, 0.0006, BON.z); bon.castShadow = bon.receiveShadow = true; scene.add(bon);
 
 // ------------------------------------------------------------------ Stationen B, C, D: je 100 Münzen
-const GZ = 1.5, SP = 0.03, CR = 0.01163, CH = 0.00233;
+const GZ = 0.98, SP = 0.03, CR = 0.01163, CH = 0.00233, TRAY = 0.32, TH = 0.006;   // GZ = Mitte der Münzfelder; Zählbrett 32 × 32 cm, 6 mm hoch
 const coinTex = red => canvasTex(256, 256, (g, w, h) => {const c = w / 2;
   if (red) {g.fillStyle = '#b3121d'; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill(); g.fillStyle = REDS; g.beginPath(); g.arc(c, c, c * 0.92, 0, 7); g.fill(); g.fillStyle = '#c9161f'; g.beginPath(); g.arc(c, c, c * 0.66, 0, 7); g.fill();
     T(g, '1', c, c + 6, '800 120px "Inter Tight"', '#f6d2d4'); return;}
@@ -73,32 +73,52 @@ const coinTex = red => canvasTex(256, 256, (g, w, h) => {const c = w / 2;
   T(g, '1', c, c + 8, '800 140px "Inter Tight"', '#9c7424'); g.fillStyle = 'rgba(80,80,90,0.5)'; for (let i = 0; i < 12; i++) {const a = i * PI / 6; g.beginPath(); g.arc(c + Math.cos(a) * c * 0.81, c + Math.sin(a) * c * 0.81, 5, 0, 7); g.fill();}});
 const CT = coinTex(false), CTR = coinTex(true), coinGeo = new THREE.CylinderGeometry(CR, CR, CH, 48);
 const STN = [
-  {x: -0.42, lost: 18, tr: 22.2, tg: 23.0, dt: 0.028, card: 20.75, res: 23.65, l1: '2 % pro Jahr', l2: 'nach 10 Jahren', r: '82 €'},
-  {x: 0.0, lost: 23, tr: 35.45, tg: 36.3, dt: 0.026, card: 26.75, res: 37.05, l1: 'Deutschland', l2: '2015 bis 2025', r: '77 €'},
-  {x: 0.42, lost: 49, tr: 45.35, tg: 46.45, dt: 0.018, card: 39.75, res: 47.5, l1: '6,9 % pro Jahr', l2: 'nach 10 Jahren', r: '51 €'}];
+  // steps: [Zeit, verlorene Münzen bis dahin (ganze Euro, die fehlen), Zeile 2 der Karte]; dt = Versatz der Münzen innerhalb eines Schritts, tg/dtg = Wegschrumpfen, res = Ergebnis auf der Karte
+  // 1) 2 % über zehn Jahre in einer Welle: 100 / 1,02^10 = 82,03 €
+  {x: -0.42, l1: '2 % pro Jahr', l20: 'nach 10 Jahren', steps: [[22.2, 18, 'nach 10 Jahren']], dt: 0.028, tg: 23.0, dtg: 0.028, card: 20.75, res: 23.65, r: '82 €'},
+  // 2) Deutschland Jahr für Jahr (Verbraucherpreisindex 2020 = 100: 2015 94,5 · 2016 95,0 · 2017 96,4 · 2018 98,1 · 2019 99,5 · 2020 100 · 2021 103,1 · 2022 110,2 · 2023 116,7 · 2024 119,3 · 2025 121,9);
+  //    übrig sind die ganzen Euro von 100 · 94,5 / Index, 2022 fehlen auf einen Schlag sechs Münzen (auf „neunundzwanzig Prozent“)
+  {x: 0.0, l1: 'Deutschland', l20: '2015', steps: [1, 2, 4, 6, 6, 9, 15, 20, 21, 23].map((n, i) => [27.9 + i * 0.6, n, '2015 bis ' + (2016 + i)]), dt: 0.05, tg: 35.3, dtg: 0.026, card: 26.75, res: 36.0, r: '77 €'},
+  // 3) 6,9 % pro Jahr, zehn schnelle Schritte auf „Bliebe sie zehn Jahre so hoch“: übrig die ganzen Euro von 100 / 1,069^n (93, 87, 81, 76, 71, 67, 62, 58, 54, 51)
+  {x: 0.42, l1: '6,9 % pro Jahr', l20: 'heute', steps: [7, 13, 19, 24, 29, 33, 38, 42, 46, 49].map((n, i) => [43.0 + i * 0.3, n, 'nach ' + (i + 1) + (i ? ' Jahren' : ' Jahr')]), dt: 0.035, tg: 45.95, dtg: 0.012, card: 39.75, res: 46.45, r: '51 €'}];
+for (const S of STN) S.lost = S.steps[S.steps.length - 1][1];
+// dunkles Zählbrett mit 100 runden Mulden (gibt den silbernen und goldenen Münzen Kontrast auf dem gelben Papier)
+const trayTex = canvasTex(1024, 1024, (g, w, h) => {g.fillStyle = '#2f3b54'; g.fillRect(0, 0, w, h); const s = w / TRAY;
+  for (let i = 0; i < 100; i++) {const x = w / 2 + ((i % 10) - 4.5) * SP * s, y = h / 2 + (Math.floor(i / 10) - 4.5) * SP * s, r = CR * 1.1 * s;
+    g.fillStyle = '#232d42'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.13)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0.2 * PI, 0.8 * PI); g.stroke();}});
+const trayGeo = (() => {const sh = new THREE.Shape(), a = TRAY / 2, rr = 0.012; sh.moveTo(-a + rr, -a); sh.lineTo(a - rr, -a); sh.quadraticCurveTo(a, -a, a, -a + rr); sh.lineTo(a, a - rr); sh.quadraticCurveTo(a, a, a - rr, a); sh.lineTo(-a + rr, a); sh.quadraticCurveTo(-a, a, -a, a - rr); sh.lineTo(-a, -a + rr); sh.quadraticCurveTo(-a, -a, -a + rr, -a);
+  const g = new THREE.ExtrudeGeometry(sh, {depth: TH, bevelEnabled: false, curveSegments: 6}); g.rotateX(-PI / 2);
+  const uv = g.attributes.uv, pos = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / TRAY + 0.5, 0.5 - pos.getZ(i) / TRAY); return g;})();
 const cardTex = (l1, l2, r, done) => canvasTex(1160, 340, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h);
   T(g, l1, 52, 120, '800 80px "Inter Tight"', '#222', 'left'); T(g, l2, 52, 228, '500 60px Poppins', '#555', 'left');
   g.fillStyle = '#d8d2c4'; g.fillRect(640, 46, 4, h - 92); T(g, r, w - 52, h / 2 + 6, fit(g, r, 440, 900, 190), done ? '#222' : '#888', 'right');});
+// Bretter und Münzen kommen erst auf den Tisch, wenn die Kamera am Kassenbon ist (vorher lägen sie unter Quellenzeile und Logo); man sieht das nie, sie liegen dann außerhalb des Bildes
+const BOARD = new THREE.Group(), BOARD_ON = 12.0; scene.add(BOARD);
 for (const S of STN) {
   S.coins = [];
+  const tray = new THREE.Mesh(trayGeo, [M(0xffffff, {map: trayTex, rough: 0.85}), M(0x27324a, {rough: 0.8})]); tray.position.set(S.x, 0, GZ); tray.castShadow = tray.receiveShadow = true; BOARD.add(tray); S.tray = tray;
   for (let i = 0; i < 100; i++) {const r = Math.floor(i / 10), c = i % 10, x = S.x + (c - 4.5) * SP, z = GZ + (r - 4.5) * SP;
     const mat = [M(0xb9bdc4, {metal: 0.85, rough: 0.35}), M(0xffffff, {map: CT, metal: 0.55, rough: 0.32}), M(0xb9bdc4, {metal: 0.85, rough: 0.35})];
-    const m = new THREE.Mesh(coinGeo, mat); m.position.set(x, CH / 2, z); m.rotation.y = PI / 2 + (R() - 0.5) * 0.35; m.castShadow = m.receiveShadow = true; scene.add(m);
-    const k = 99 - i, lost = k < S.lost;   // k = 0 ist die letzte Münze; die Welle läuft vom Ende her
-    S.coins.push({m, mat, k, lost, x, z, g: lost ? ghost(CR * 2, CR * 2, x, z, 'circle') : null});}
-  S.T0 = cardTex(S.l1, S.l2, '100 €', false); S.T1 = cardTex(S.l1, S.l2, S.r, true);
-  S.cm = M(0xffffff, {map: S.T0, rough: 0.9});
+    const m = new THREE.Mesh(coinGeo, mat); m.position.set(x, TH + CH / 2, z); m.rotation.y = PI / 2 + (R() - 0.5) * 0.35; m.castShadow = m.receiveShadow = true; BOARD.add(m);
+    const k = i, lost = k < S.lost; let a = 0;
+    if (lost) {const j = S.steps.findIndex(q => q[1] > k), p0 = j > 0 ? S.steps[j - 1][1] : 0; a = S.steps[j][0] + (k - p0) * S.dt;}   // Zeitpunkt, an dem die Münze rot wird   // k = 0 ist die Münze oben links; die Welle läuft Reihe für Reihe von oben, übrig bleibt ein Füllstand von unten
+    const g = lost ? ghost(CR * 2, CR * 2, x, z, 'circle') : null; if (g) {g.position.y = TH + 0.0004; BOARD.add(g);}
+    S.coins.push({m, mat, k, lost, x, z, g, a});}
+  S.TS = [S.l20, ...S.steps.map(q => q[2])].map(l2 => cardTex(S.l1, l2, '100 €', false)); S.T1 = cardTex(S.l1, S.steps[S.steps.length - 1][2], S.r, true);
+  S.cm = M(0xffffff, {map: S.TS[0], rough: 0.9});
   S.cardM = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.0012, 0.085), [M(0xfbfaf6), M(0xfbfaf6), S.cm, M(0xfbfaf6), M(0xfbfaf6), M(0xfbfaf6)]);
-  S.cardM.position.set(S.x, 0.0006, GZ + 0.205); S.cardM.castShadow = S.cardM.receiveShadow = true; scene.add(S.cardM);
+  S.cardM.position.set(S.x, 0.0006, GZ + TRAY / 2 + 0.06); S.cardM.castShadow = S.cardM.receiveShadow = true; scene.add(S.cardM);
 }
 const REDMAT = M(0xffffff, {map: CTR, metal: 0.15, rough: 0.45});
 
 // ------------------------------------------------------------------ Kamera (von oben, x/z = Mitte des Bildes, h = Höhe, rot = Drehung um die Senkrechte)
-const KEYS = [[0, 0.0, 0.1, 5.65, 0], [6.0, 0.0, 0.1, 5.35, 0], [6.85, 0.0, 0.1, 5.35, 0], [9.2, BON.x, BON.z + 0.01, 1.62, 0.07], [14.8, BON.x, BON.z + 0.01, 1.52, 0.06], [18.95, BON.x, BON.z + 0.01, 1.48, 0.055],
-  [20.9, -0.42, GZ + 0.06, 2.1, -0.04], [24.8, -0.42, GZ + 0.06, 2.0, -0.04], [26.55, 0.0, GZ + 0.06, 2.1, 0.03], [37.95, 0.0, GZ + 0.06, 1.95, 0.03],
-  [39.65, 0.42, GZ + 0.06, 2.1, -0.03], [48.35, 0.42, GZ + 0.06, 1.97, -0.03], [51.4, 0.0, GZ + 0.03, 6.0, 0], [END_V + 0.2, 0.0, GZ + 0.03, 5.75, 0]];
+const SZ = GZ + 0.062, PULL = 48.35, CARD_B = GZ + TRAY / 2 + 0.06 + 0.0425;   // PULL: Rückfahrt auf den ganzen Tisch, CARD_B: Unterkante der Karten   // Bildmitte an den Münzfeldern: Brett oben bei 22 %, Karte unten bei 75 % des Bildes, der Kassenbon liegt knapp über dem Bildrand
+const KEYS = [[0, 0.0, 0.1, 5.65, 0], [6.0, 0.0, 0.1, 5.35, 0], [6.85, 0.0, 0.1, 5.35, 0], [9.2, BON.x, BON.z + 0.0216, 1.5, 0.07], [18.95, BON.x, BON.z + 0.0136, 1.42, 0.055],
+  [20.9, -0.42, SZ, 2.15, -0.035], [24.8, -0.42, SZ, 2.09, -0.035], [26.55, 0.0, SZ, 2.15, 0.03], [37.95, 0.0, SZ, 2.08, 0.03],
+  [39.65, 0.42, SZ, 2.15, -0.03], [48.35, 0.42, SZ, 2.08, -0.03], [51.4, 0.0, 0.42, 8.5, 0], [END_V + 0.2, 0.0, 0.42, 8.85, 0]];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], u = eio(seg(v, a[0], b[0]));
-  const x = lerp(a[1], b[1], u), z = lerp(a[2], b[2], u), lh = lerp(Math.log(a[3]), Math.log(b[3]), u), h = Math.exp(lh), r = lerp(a[4], b[4], u);
+  const x = lerp(a[1], b[1], u), lh = lerp(Math.log(a[3]), Math.log(b[3]), u), h = Math.exp(lh), r = lerp(a[4], b[4], u); let z = lerp(a[2], b[2], u);
+  if (a[0] === PULL) {const Vh = 2 * Math.tan(11 * PI / 180), pin = hh => CARD_B - 0.25 * Vh * hh; z = pin(h) + lerp(a[2] - pin(a[3]), b[2] - pin(b[3]), u);}
   cam.position.set(x, h, z + 0.0001); cam.up.set(Math.sin(r), 0, -Math.cos(r)); cam.lookAt(x, 0, z);}
 
 // ------------------------------------------------------------------ Texte im Bild
@@ -132,33 +152,34 @@ const LWID = endG.measureText('function').width, DW = endG.measureText('.').widt
 const LX = W / 2 - (LWID + DW) / 2, DOTX = LX + LWID + (DOT.actualBoundingBoxRight - DOT.actualBoundingBoxLeft) / 2, DOTR = (DOT.actualBoundingBoxAscent + DOT.actualBoundingBoxDescent) / 2, DOTY = LOGO_Y - DOT.actualBoundingBoxAscent + DOTR;
 const LETX = []; {let x = LX; for (const ch of 'function') {LETX.push(x); x = LX + endG.measureText('function'.slice(0, LETX.length)).width;}}
 function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) return;
-  const f = sm(seg(u, 0, 0.45)); const bg = endG.createRadialGradient(W / 2, 980, 60, W / 2, 980, 1250); bg.addColorStop(0, '#2c2247'); bg.addColorStop(0.55, '#1a1430'); bg.addColorStop(1, '#07070b');
+  const f = sm(seg(u, 0, 0.45)); const bg = endG.createRadialGradient(W / 2, 980, 60, W / 2, 980, 1250); bg.addColorStop(0, '#2e2718'); bg.addColorStop(0.55, '#1d180e'); bg.addColorStop(1, '#080705');   // warmes Dunkel statt Violett, sonst wird das gelbe Papier schlammig
   endG.globalAlpha = 0.72 * f; endG.fillStyle = bg; endG.fillRect(0, 0, W, H); endG.globalAlpha = 1;
-  {const g = endG.createRadialGradient(W / 2, LOGO_Y - 55, 40, W / 2, LOGO_Y - 55, 560); g.addColorStop(0, `rgba(10,8,20,${0.4 * f})`); g.addColorStop(1, 'rgba(10,8,20,0)'); endG.fillStyle = g; endG.fillRect(0, 0, W, H);}
+  {const g = endG.createRadialGradient(W / 2, LOGO_Y - 55, 40, W / 2, LOGO_Y - 55, 560); g.addColorStop(0, `rgba(14,11,6,${0.4 * f})`); g.addColorStop(1, 'rgba(14,11,6,0)'); endG.fillStyle = g; endG.fillRect(0, 0, W, H);}
   const dp = back(seg(u, 1.28, 1.62)), land = seg(u, 1.28, 1.62), sq = land > 0 && land < 1 ? Math.sin(PI * land) * 0.18 : 0;
   if (dp > 0) {endG.save(); endG.fillStyle = REDS; endG.beginPath(); endG.ellipse(DOTX, DOTY, DOTR * dp * (1 + sq), DOTR * dp * (1 - sq), 0, 0, PI * 2); endG.fill(); endG.restore();}
   endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px'; endG.fillStyle = REDS; endG.textAlign = 'left'; endG.textBaseline = 'alphabetic';
   'function'.split('').forEach((ch, i) => {const a = sm(seg(u, 0.4 + i * 0.07, 0.85 + i * 0.07)); if (a <= 0) return; endG.save(); endG.globalAlpha = a; endG.fillText(ch, LETX[i], LOGO_Y + (1 - a) * 34); endG.restore();});}
 
 // ------------------------------------------------------------------ das Bild zur Stimm-Zeit v
+const TICKS = [11.75, ...[...Array(9).keys()].map(i => 15.0 + i * 0.33)];   // Jahr 2027 auf „pro Jahr“, 2028 bis 2036 ab „nach zehn Jahren“ (2036 bei 17,64 s)
 const OUTT = 5.55;   // Kaffee, Wein und Käse werden auf „nur noch das hier“ nach rechts aus dem Bild gezogen
-function setT(v) {camAt(v);
+function setT(v) {camAt(v); BOARD.visible = v >= BOARD_ON;
   for (const G of GONE) {const t0 = OUTT + G.k * 0.12, lift = sm(seg(v, t0, t0 + 0.16)), u = eio(seg(v, t0 + 0.1, t0 + 0.72));
     G.P.position.set(G.x + u * 0.75, lift * 0.1, G.z); G.P.visible = u < 1; G.g.material.opacity = sm(seg(v, t0 + 0.3, t0 + 0.6));}
-  {const k = clamp(Math.floor((v - 15.0) / 0.33) + 1, 0, 10); if (bonTop.map !== BONT[k]) {bonTop.map = BONT[k]; bonTop.needsUpdate = true;}
-    const tk = 15.0 + (k - 1) * 0.33, b = k > 0 ? Math.sin(PI * seg(v, tk, tk + 0.18)) * 0.025 : 0; bon.scale.set(1 + b, 1, 1 + b);}
+  {const k = TICKS.filter(t => v >= t).length; if (bonTop.map !== BONT[k]) {bonTop.map = BONT[k]; bonTop.needsUpdate = true;}
+    const tk = TICKS[k - 1], b = k > 0 ? Math.sin(PI * seg(v, tk, tk + 0.18)) * 0.025 : 0; bon.scale.set(1 + b, 1, 1 + b);}
   for (const S of STN) {
     const cp = popIn(v, S.card, 0.4), rb = Math.sin(PI * seg(v, S.res, S.res + 0.3)) * 0.08; S.cardM.visible = cp > 0.01; S.cardM.scale.set(Math.max(1e-3, cp) * (1 + rb), 1, Math.max(1e-3, cp) * (1 + rb));
-    const want = v >= S.res + 0.15 ? S.T1 : S.T0; if (S.cm.map !== want) {S.cm.map = want; S.cm.needsUpdate = true;}
+    const want = v >= S.res + 0.15 ? S.T1 : S.TS[S.steps.filter(q => v >= q[0]).length]; if (S.cm.map !== want) {S.cm.map = want; S.cm.needsUpdate = true;}
     for (const c of S.coins) {if (!c.lost) continue;
-      const a = S.tr + c.k * S.dt, p = seg(v, a, a + 0.24), g0 = S.tg + c.k * S.dt, u = seg(v, g0, g0 + 0.3);
+      const a = c.a, p = seg(v, a, a + 0.24), g0 = S.tg + c.k * S.dtg, u = seg(v, g0, g0 + 0.3);
       c.m.material[1] = p >= 0.5 ? REDMAT : c.mat[1];
-      const s = (1 + 0.2 * Math.sin(PI * p)) * (1 - ei(u)); c.m.visible = u < 1; c.m.scale.set(Math.max(1e-3, s), 1, Math.max(1e-3, s)); c.m.position.y = CH / 2 + 0.012 * Math.sin(PI * p) + 0.02 * sm(u);
+      const s = (1 + 0.2 * Math.sin(PI * p)) * (1 - ei(u)); c.m.visible = u < 1; c.m.scale.set(Math.max(1e-3, s), 1, Math.max(1e-3, s)); c.m.position.y = TH + CH / 2 + 0.012 * Math.sin(PI * p) + 0.02 * sm(u);
       c.g.material.opacity = sm(seg(v, g0 + 0.12, g0 + 0.38));}}
   overlays(v); outro(v);}
 window.setT = setT;
 // Prüfung: Grundflächen der Artikel dürfen sich nicht überschneiden (Abstand in m, negativ = Überschneidung)
-window.CHECK = () => {const bx = [...ITEMS, bon].map(o => {o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o);}), out = [];
+window.CHECK = () => {const bx = [...ITEMS, bon, ...STN.flatMap(S => [S.tray, S.cardM])].map(o => {o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o);}), out = [];
   for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {const a = bx[i], b = bx[j], dx = Math.max(a.min.x - b.max.x, b.min.x - a.max.x), dz = Math.max(a.min.z - b.max.z, b.min.z - a.max.z), d = Math.max(dx, dz); if (d < 0.02) out.push([i, j, +d.toFixed(3)]);}
   return out;};
 window.TOTAL = Math.round((END_V + VO) * 30);
