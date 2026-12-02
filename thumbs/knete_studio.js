@@ -648,6 +648,34 @@ MOTIFS.auto = () => {   // Was kostet dein Auto wirklich im Monat? Das Auto fäh
   VIEW = {az: -0.3, el: 0.46, fov: 24};
 };
 
+MOTIFS.inflation = () => {   // So viel ist dein Geld in 10 Jahren noch wert: links die volle Einkaufstüte, rechts das dunkle Zählbrett mit 25 Münzen wie im Video; die hintere Reihe ist rot (roter Faden: das, was die Inflation wegnimmt), zwei rote Münzen heben schon ab
+  plinth(3.05, 2.05, [[1, -1], [-1, 1]]);
+  // Einkaufstüte aus Packpapier mit gefaltetem Rand und zwei gedrehten Henkeln außen, oben schauen Baguette, Milch, Lauch, Bananen und ein grüner Apfel heraus
+  const B = grp(S, -0.7, 0, -0.1, 0.22), kraft = clay(0xd9ae74, {bumpScale: 1.6}), BH = 0.56;
+  add(B, rbox(0.7, BH, 0.42, 0.04), kraft, 0, BH / 2, 0); add(B, rbox(0.72, 0.07, 0.44, 0.02), clay(0xc99a5e, {bumpScale: 1.6}), 0, BH - 0.02, 0);
+  for (const x of [-0.2, 0.2]) add(B, rbox(0.012, BH - 0.12, 0.012, 0.004), clay(0xc99a5e), x, BH / 2 - 0.02, 0.212);   // Falzkanten vorn
+  for (const sz of [-1, 1]) add(B, new THREE.TorusGeometry(0.13, 0.016, 8, 28, PI), clay(0xb8874e), 0, BH - 0.07, sz * 0.228);
+  {const bg = add(B, new THREE.CapsuleGeometry(0.065, 0.66, 6, 16), clay(0xdc9c55), -0.2, BH + 0.24, -0.05); bg.rotation.set(0.1, 0, 0.42);
+    for (let i = 0; i < 3; i++) {const c = add(B, new THREE.SphereGeometry(0.05, 12, 8), clay(0xf0cf95), -0.2 - Math.sin(0.42) * (i - 1) * 0.16, BH + 0.24 + Math.cos(0.42) * (i - 1) * 0.16, 0.01); c.scale.set(0.55, 0.25, 1.1); c.rotation.z = 0.42;}}
+  {const M = grp(B, 0.08, BH - 0.12, -0.04, -0.25); add(M, rbox(0.19, 0.42, 0.19, 0.02), clay(PAL.white), 0, 0.21, 0);
+    const rf = new THREE.Shape(); rf.moveTo(-0.095, 0); rf.lineTo(0.095, 0); rf.lineTo(0, 0.09); rf.closePath();
+    add(M, new THREE.ExtrudeGeometry(rf, {depth: 0.19, bevelEnabled: false}).translate(0, 0, -0.095), clay(PAL.sky), 0, 0.42, 0);
+    add(M, rbox(0.192, 0.11, 0.192, 0.015), clay(PAL.sky), 0, 0.27, 0);}
+  {const L = grp(B, 0.24, BH - 0.1, -0.1, 0); const st = add(L, new THREE.CylinderGeometry(0.04, 0.045, 0.46, 14), clay(0xf2f6e8), 0.02, 0.22, 0); st.rotation.z = -0.2;
+    for (let k = 0; k < 3; k++) {const lf = add(L, rbox(0.055, 0.32, 0.022, 0.01), clay(PAL.tree[k]), 0.09 + k * 0.03, 0.52 + k * 0.02, (k - 1) * 0.04); lf.rotation.z = -0.3 - k * 0.15;}}
+  {const Bn = grp(B, 0.1, BH + 0.03, 0.15, 0); for (let k = 0; k < 3; k++) {const bn = add(Bn, new THREE.TorusGeometry(0.15, 0.033, 10, 24, 1.5), clay(PAL.yellow), 0, 0, -k * 0.055); bn.rotation.set(0.15, 0, 3.6 + k * 0.08);}}
+  add(B, new THREE.SphereGeometry(0.085, 20, 14), clay(0x9bd35a), -0.22, BH + 0.03, 0.12);
+  // das Zählbrett: 5 × 5 Mulden, 25 Münzen; in der hinteren Reihe sind drei Münzen rot, zwei sind schon weg und haben nur ihren roten Kreis hinterlassen (wie im Video)
+  const T = grp(S, 0.66, 0, 0.12, -0.12), SP = 0.215, trayM = clay(0x34405e, {bumpScale: 1.2}); T.scale.setScalar(1.12);
+  add(T, rbox(1.18, 0.06, 1.18, 0.05), trayM, 0, 0.03, 0);
+  const red = redClay();
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {const x = (c - 2) * SP, z = (r - 2) * SP;
+    add(T, new THREE.CylinderGeometry(CR + 0.012, CR + 0.012, 0.006, 32), clay(0x283149, {bumpScale: 0.6}), x, 0.061, z).castShadow = false;
+    if (r === 0 && c >= 3) {const ring = add(T, new THREE.TorusGeometry(CR - 0.004, 0.011, 8, 40), red, x, 0.068, z); ring.rotation.x = PI / 2; ring.castShadow = false; continue;}
+    const m = add(T, coinGeo, r === 0 ? red : [coinSideM, coinTopM, coinTopM], x, 0.062 + CH / 2, z); m.rotation.y = R() * 6;}
+  VIEW = {az: -0.3, el: 0.6, fov: 24};
+};
+
 // ------------------------------------------------------------------ Foto-Beiträge (Slides, 22.11.2026): Hauptmotive, kleine Symbole und Deko
 const extr = (shape, d = 0.08) => {const g = new THREE.ExtrudeGeometry(shape, {depth: d, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 16}); g.center(); return g;};
 const tubeM = (pts, r, m) => add(S, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 80, r, 14, false), m);
