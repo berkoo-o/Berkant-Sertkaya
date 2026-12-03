@@ -676,6 +676,44 @@ MOTIFS.inflation = () => {   // So viel ist dein Geld in 10 Jahren noch wert: li
   VIEW = {az: -0.3, el: 0.6, fov: 24};
 };
 
+MOTIFS.gluehwein = () => {   // Wo landen deine 5 € für den Glühwein? Die verschneite Glühweinbude mit grünem Schild, Lichterkette und Topf, vorn der große Becher mit Dampf und das rote Preisschild „5 €“ (roter Faden wie die rote Plakette im Video), daneben ein kleiner Münzstapel
+  plinth(2.9, 1.95, [[-1, -1], [1, -1]]);
+  const snow = clay(0xf7f9ff, {bumpScale: 1.2, roughness: 0.8}), wood = clay(0xb8794a, {bumpScale: 1.8}), dwood = clay(0x8f5a36, {bumpScale: 1.8});
+  const B = grp(S, 0, 0, -0.42);
+  add(B, rbox(1.5, 0.5, 0.62, 0.04), wood, 0, 0.25, 0);                       // Theke
+  for (let k = 0; k < 7; k++) add(B, rbox(0.012, 0.42, 0.012, 0.004), dwood, -0.6 + k * 0.2, 0.25, 0.315);
+  add(B, rbox(1.6, 0.05, 0.72, 0.02), dwood, 0, 0.52, 0.03);                  // Thekenbrett
+  add(B, rbox(1.5, 0.62, 0.06, 0.03), dwood, 0, 0.85, -0.29);                 // Rückwand
+  for (const sx of [-1, 1]) add(B, rbox(0.08, 0.9, 0.08, 0.03), wood, sx * 0.76, 0.98, 0.3);
+  const rf = new THREE.Shape(); rf.moveTo(-0.95, 0); rf.lineTo(0.95, 0); rf.lineTo(0, 0.42); rf.closePath();
+  const rg = new THREE.ExtrudeGeometry(rf, {depth: 0.86, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3}); rg.translate(0, 0, -0.43);
+  add(B, rg, dwood, 0, 1.42, 0.02);
+  const sr = new THREE.Shape(); sr.moveTo(-0.9, 0.02); sr.lineTo(0.9, 0.02); sr.lineTo(0, 0.4); sr.closePath();
+  add(B, new THREE.ExtrudeGeometry(sr, {depth: 0.9, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.03, bevelSegments: 3}).translate(0, 0, -0.45), snow, 0, 1.45, 0.02);
+  add(B, rbox(1.36, 0.24, 0.05, 0.03), clay(0x2f6a4a), 0, 1.3, 0.36);          // grünes Schild
+  decal(B, 1.3, 0.22, tex(1300, 220, (g, w, h) => T2(g, 'Glühwein', w / 2, h / 2 + 6, '800 160px "Inter Tight"', '#fff6e0')), 0, 1.3, 0.388, {bump: 0.2, glow: 0.25});
+  for (let i = 0; i < 13; i++) {const x = -0.72 + i * 0.12, y = 1.14 - Math.sin(i / 12 * PI) * 0.06;
+    add(B, new THREE.SphereGeometry(0.024, 10, 8), new THREE.MeshStandardMaterial({color: 0xffe3a0, emissive: 0xffd27a, emissiveIntensity: 1.0}), x, y, 0.34).castShadow = false;}
+  {const P = grp(B, -0.35, 0.545, -0.05); add(P, new THREE.CylinderGeometry(0.2, 0.18, 0.3, 32), clay(0xc9ccd6, {roughness: 0.45, metalness: 0.35, bumpScale: 0.5}), 0, 0.15, 0);
+    add(P, new THREE.CylinderGeometry(0.185, 0.185, 0.01, 32), clay(0x6e1a28, {bumpScale: 0.4}), 0, 0.29, 0);
+    const k = add(P, new THREE.CylinderGeometry(0.012, 0.012, 0.45, 8), clay(0x9aa0ad, {metalness: 0.3}), 0.08, 0.38, 0); k.rotation.z = -0.3;}
+  [[0.2, 0], [0.33, 0.05], [0.46, -0.02]].forEach(([x, z], i) => {const c = grp(B, x, 0.545, z); add(c, new THREE.CylinderGeometry(0.055, 0.048, 0.12, 20), clay([0xf6f4f8, 0x9cc8f2, 0xf2a7c3][i]), 0, 0.06, 0);});
+  person(B, 0.02, -0.12, {body: 0x58b48c, s: 1.15, y: 0.2, hair: 0x3b2a20});
+  // vorn der große Becher mit Glühwein und Dampf
+  const M = grp(S, -0.42, 0, 0.42, 0.35); M.scale.setScalar(1.25);
+  add(M, new THREE.CylinderGeometry(0.2, 0.17, 0.4, 36), clay(0xf6f4f8), 0, 0.2, 0);
+  add(M, new THREE.CylinderGeometry(0.205, 0.205, 0.03, 36), clay(0xf6f4f8), 0, 0.4, 0); add(M, new THREE.CylinderGeometry(0.17, 0.17, 0.012, 36), clay(0x7a1a2c, {roughness: 0.3, bumpScale: 0.3}), 0, 0.414, 0);
+  {const h = add(M, new THREE.TorusGeometry(0.09, 0.03, 12, 24, PI), clay(0xf6f4f8), 0.18, 0.21, 0); h.rotation.z = -PI / 2;}
+  add(M, new THREE.TorusGeometry(0.2, 0.018, 10, 40).rotateX(PI / 2), clay(PAL.sky), 0, 0.3, 0);
+  for (const [dx, k] of [[-0.06, 0], [0.05, 1]]) {const P = []; for (let i = 0; i <= 8; i++) P.push(new THREE.Vector3(dx + Math.sin(i * 0.9 + k * 2) * 0.035, 0.46 + i * 0.04, 0)); const st = add(M, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 40, 0.016, 8), clay(0xffffff, {transparent: true, opacity: 0.8})); st.castShadow = false;}
+  // das rote Preisschild „5 €“ lehnt am Becher
+  const Tg = grp(S, 0.18, 0, 0.58, -0.25); const tg = add(Tg, rbox(0.42, 0.3, 0.05, 0.04), redClay(), 0, 0.17, 0); tg.rotation.x = -0.18;
+  {const d = decal(Tg, 0.38, 0.24, tex(380, 240, (g, w, h) => T2(g, '5 €', w / 2, h / 2 + 6, '800 170px "Inter Tight"', '#ffffff')), 0, 0.175, 0.03, {bump: 0.2}); d.rotation.x = -0.18;}
+  coins(S, 0.75, 0.45, 6); coins(S, 0.98, 0.5, 3);
+  for (const [x, z, r] of [[-1.2, 0.7, 0.12], [1.25, 0.72, 0.1], [-1.15, -0.1, 0.09], [1.2, -0.2, 0.08]]) {const b = add(S, new THREE.SphereGeometry(r, 18, 12), snow, x, 0.0, z); b.scale.y = 0.45;}
+  VIEW = {az: -0.28, el: 0.4, fov: 24};
+};
+
 // ------------------------------------------------------------------ Foto-Beiträge (Slides, 22.11.2026): Hauptmotive, kleine Symbole und Deko
 const extr = (shape, d = 0.08) => {const g = new THREE.ExtrudeGeometry(shape, {depth: d, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 16}); g.center(); return g;};
 const tubeM = (pts, r, m) => add(S, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 80, r, 14, false), m);
