@@ -7,7 +7,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 await overlay('dark');
 const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
-renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(q.get('ex') || 1.2);
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(q.get('ex') || 1.0);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = bokehBg('#070b18', '#16203a', 70, ['255,190,110', '140,170,255', '255,215,150']);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.18;
@@ -35,12 +35,12 @@ const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.04, 96), [M
 for (let i = 0; i < 30; i++) {const a = i / 30 * PI * 2 + R() * 0.1; const s = new THREE.Mesh(new THREE.SphereGeometry(0.1 + R() * 0.07, 16, 10), M(0xe6ebf4, {rough: 0.95})); s.scale.y = 0.45; s.position.set(Math.cos(a) * 0.8, 0.02, Math.sin(a) * 0.8); s.receiveShadow = true; C.add(s);}
 const warm = (x, y, z, i = 0.8, d = 0.6) => {const l = new THREE.PointLight(0xffb060, i, d, 1.6); l.position.set(x, y, z); C.add(l);};
 // Glühweinbude vorn, zwei Buden schräg dahinter, Baum in der Mitte hinten
-const main = stall(M, {snow: true, bulbs: true, glow: true, wood: 0x7a4c2c, roof: 0x2c4636, bulbI: 4, badge: false}); main.scale.setScalar(0.42); main.position.set(0, 0.02, 0.12); C.add(main);
+const main = stall(M, {snow: true, bulbs: true, glow: true, wood: 0x7a4c2c, roof: 0x2c4636, bulbI: 2.6, badge: false}); main.scale.setScalar(0.42); main.position.set(0, 0.02, 0.12); C.add(main);
 warm(0, 0.42, 0.06, 0.9, 0.55); warm(0, 0.35, 0.45, 0.5, 0.55);
-const side = (x, z, ry, sign, roof, wood) => {const s = stall(M, {snow: true, bulbs: true, glow: true, sign, roof, wood, signBg: '#3a2a20', badge: false, bulbI: 4}); s.position.set(x, 0.02, z); s.rotation.y = ry; s.scale.setScalar(0.34); C.add(s); warm(x, 0.35, z + 0.05, 0.6, 0.5);};
+const side = (x, z, ry, sign, roof, wood) => {const s = stall(M, {snow: true, bulbs: true, glow: true, sign, roof, wood, signBg: '#3a2a20', badge: false, bulbI: 2.6}); s.position.set(x, 0.02, z); s.rotation.y = ry; s.scale.setScalar(0.34); C.add(s); warm(x, 0.35, z + 0.05, 0.6, 0.5);};
 side(-0.5, -0.28, 0.6, 'Gebrannte Mandeln', 0x5a3040, 0x8a6040); side(0.5, -0.28, -0.6, 'Crêpes', 0x2e3f5e, 0x86603e);
 const big = tree(M, 1.12, 0x234a35, true); big.position.set(0, 0.02, -0.46); C.add(big);
-const lb = M(0xffd890, {emi: 0xffc060, emiI: 5});
+const lb = M(0xffd890, {emi: 0xffc060, emiI: 3});
 for (let i = 0; i < 46; i++) {const t = R(), y = 0.2 + t * 0.85, r = (1 - t) * 0.37 + 0.03, a = R() * PI * 2; const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), lb); b.position.set(Math.cos(a) * r, y, -0.46 + Math.sin(a) * r); C.add(b);}
 warm(0, 0.55, -0.3, 0.6, 0.6);
 const chain = (a, b, sag) => {for (let i = 0; i <= 14; i++) {const t = i / 14, p = a.clone().lerp(b, t); p.y -= Math.sin(t * PI) * sag; const m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), lb); m.position.copy(p); C.add(m);}};
@@ -58,11 +58,11 @@ const snowOut = snowfall(1700, [-4, 4, -0.5, 4.5, -5, 1.6], {size: 0.065, opacit
 const snowNear = snowfall(70, [-1.6, 1.6, 0.6, 3.6, 3.5, 7.5], {size: 0.16, opacity: 0.55}); scene.add(snowNear);
 for (const p of [snowOut, snowNear]) {const a = p.geometry.attributes.position; for (let i = 0; i < a.count; i++) {const x = a.getX(i), y = a.getY(i) - 1.04, z = a.getZ(i); if (x * x + y * y + z * z < 1.15 * 1.15) a.setY(i, -10);}}
 // warmer Lichtschein hinter der Kugel und Glanz von oben
-const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, map: canvasTex(512, 512, (g, w, h) => {const gr = g.createRadialGradient(256, 256, 60, 256, 256, 256); gr.addColorStop(0, 'rgba(255,170,80,0.42)'); gr.addColorStop(0.45, 'rgba(255,140,60,0.22)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);})}));
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, map: canvasTex(512, 512, (g, w, h) => {const gr = g.createRadialGradient(256, 256, 60, 256, 256, 256); gr.addColorStop(0, 'rgba(255,170,80,0.26)'); gr.addColorStop(0.45, 'rgba(255,140,60,0.22)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);})}));
 halo.position.set(0, 1.25, -1.4); scene.add(halo);
-const top = new THREE.SpotLight(0xfff2e0, 6, 12, 0.32, 0.5, 1.2); top.position.set(0.6, 6, 2); top.target.position.set(0, 1.0, 0); scene.add(top, top.target);
-const glowIn = new THREE.PointLight(0xffb060, 0.5, 1.6, 1.6); glowIn.position.set(0, 1.4, 0.3); scene.add(glowIn);
-const under = new THREE.PointLight(0xffb060, 0.8, 2.5, 1.5); under.position.set(0, 0.35, 1.6); scene.add(under);
+const top = new THREE.SpotLight(0xfff2e0, 3.5, 12, 0.32, 0.5, 1.2); top.position.set(0.6, 6, 2); top.target.position.set(0, 1.0, 0); scene.add(top, top.target);
+const glowIn = new THREE.PointLight(0xffb060, 0.25, 1.6, 1.6); glowIn.position.set(0, 1.4, 0.3); scene.add(glowIn);
+const under = new THREE.PointLight(0xffb060, 0.5, 2.5, 1.5); under.position.set(0, 0.35, 1.6); scene.add(under);
 // Glas
 const glass = new THREE.MeshPhysicalMaterial({color: 0xffffff, transmission: 1, roughness: 0.03, thickness: 0.15, ior: 1.2, specularIntensity: 1, envMapIntensity: 5, transparent: true, depthWrite: false});
 const globe = new THREE.Mesh(new THREE.SphereGeometry(1.0, 96, 64, 0, PI * 2, 0, PI * 0.86), glass); globe.position.y = 1.04; scene.add(globe);
@@ -70,5 +70,5 @@ const globe = new THREE.Mesh(new THREE.SphereGeometry(1.0, 96, 64, 0, PI * 2, 0,
 const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 22), W / H, 0.1, 80);
 cam.position.set(0, +(q.get('cy') || 3.6), +(q.get('cz') || 10.2)); cam.lookAt(0, +(q.get('ly') || 0.72), 0);
 const comp = new EffectComposer(renderer); comp.setSize(W, H);
-comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), +(q.get('bl') || 0.95), 0.55, 0.78)); comp.addPass(new OutputPass());
+comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), +(q.get('bl') || 0.55), 0.5, 0.85)); comp.addPass(new OutputPass());
 comp.render(); done();
