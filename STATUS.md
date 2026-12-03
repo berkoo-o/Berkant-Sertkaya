@@ -1,6 +1,39 @@
-# STATUS – function. (Stand 02.12.2026)
+# STATUS – function. (Stand 03.12.2026)
 
 > **Für jede neue Sitzung:** Zuerst diese Datei und `CLAUDE.md` lesen. Dort stehen alle festen Regeln (Stimme, Musik, Look, Thumbnails, Outro, Texte, Rendern). Nichts davon neu erfragen. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Das ausführliche Protokoll aller früheren Schritte steht in `STATUS_Verlauf.md`, die Checkliste für einen neuen Claude-Account in `UEBERGABE.md`.
+
+## Neustart hier (Übergabe vom 03.12.2026)
+
+Der Nutzer hat am 03.12.2026 einen neuen Chat begonnen, damit weniger Nutzungsguthaben verbraucht wird. Der alte Chat hat zuletzt das Inflationsvideo fertig gemacht, alles ist auf dem Branch `claude/nice-galileo-neyrpn` gepusht, und es läuft kein Auftrag mehr.
+
+- **Zuletzt fertig:** „So viel ist dein Geld in 10 Jahren noch wert“ (`inflation/`), vom PC gerendert, geprüft und mit Thumbnail und Texten geschickt. Upload-Paket `upload/Inflation/`. Der Nutzer lädt selbst hoch.
+- **Davor fertig:** Steuergeld (`steuern/`, Upload-Paket `upload/Steuergeld/`) und Autokosten (`auto/`).
+- **Wartet auf den Nutzer:** Feld-Video „Gleiche Farbe“ (`schatten/`) braucht noch ein „Go“ zum Rendern; alles andere unter „Offene Punkte“.
+- **Nächstes Video:** Der Nutzer wählt aus der Ideenliste unten. Nichts davon ist angefangen.
+
+### Ideenliste (vorgeschlagen am 02.12.2026, noch offen)
+
+Nummer 8 (Inflation) ist gemacht. Offen sind:
+
+1. **Rente:** „Deine Rentenbeiträge werden gar nicht gespart.“ Umlageverfahren, früher etwa sechs Beitragszahler pro Rentner, heute etwa zwei. Frage: „Glaubst du, dass du später noch Rente bekommst?“ (Empfehlung des alten Chats, knüpft ans Steuergeld-Video an.)
+2. **Kartenzahlung:** Was in den zwei Sekunden passiert, wenn du mit Karte zahlst (Terminal, Netzwerk, Bank, Freigabe, Gebühr für den Laden). Frage: „Bar oder Karte?“
+3. **GPS:** „In deinem Handy steckt Einstein.“ Ohne Relativitätstheorie läge die Position nach einem Tag rund zehn Kilometer daneben. Gut zum Teilen.
+4. **Blitzer:** Wie Laser und Radar messen, Toleranz bis 100 km/h 3 km/h, darüber 3 Prozent. Die Straße aus Auto- und Steuer-Video lässt sich wiederverwenden (günstig).
+5. **Ampel:** Grüne Welle, Kontaktschleifen, warum man immer Rot hat. Miniatur-Stadt wiederverwendbar (günstig).
+6. **Kühlschrank:** „Dein Kühlschrank macht gar nicht kalt“, er pumpt Wärme nach hinten raus. Zeitlos, gut in Knete.
+7. **Steuerzahlergedenktag:** „Ab welchem Tag arbeitest du für dich selbst?“ (Bund der Steuerzahler, meist Mitte Juli), passt zum Abreißkalender aus `jahr2027/`.
+
+Zeitlich gebunden: **„So viel gibt eine Familie für Weihnachten aus“** (bis Mitte Dezember online) und **„So viel Geld verballert Deutschland an Silvester“** (zwischen 27. und 30. Dezember).
+
+### Sparsam arbeiten (Wunsch des Nutzers)
+
+- Zuerst nur `CLAUDE.md` und diese Datei lesen, große Dateien (Szenen-Code, Drehbücher alter Videos) nur gezielt mit `grep` oder Zeilenbereichen öffnen.
+- Neue Szene: als Vorlage den Code des ähnlichsten Videos nehmen (Knolling `inflation/src/einkauf.js`, Miniatur-Stadt `steuern/src/` und `auto/src/`, Knete `brutto/src/brutto.js`), nicht neu erfinden.
+- Prüfen mit wenigen Standbildern (`node kit/shot.mjs <seite> <prefix> t…`), erst am Ende das ganze Video mit `node kit/sample.mjs <seite> <ordner> 0.3 4` und `bash kit/kontaktbogen.sh <ordner> <präfix>` (8 × 3 Bilder je Bogen).
+- Vorschau für den Nutzer: `STEP=2 node kit/preview.mjs <seite> <datei.mp4> 4` (15 fps), danach mit ffmpeg die Mischung `mix_*_music.flac` dazulegen und auf 720 × 1280 verkleinern.
+- Server vorher starten: `bash kit/server.sh` (Port 8780).
+- Fertige Videos rendert der PC des Nutzers, nicht die Cloud. Die letzten drei Videos liefen mit 45 Bildern pro Sekunde (`"fps": 45`, `"query": "?fps=45"`, die Seite muss `&fps=` auswerten, siehe `inflation/src/einkauf.js` → `FPSQ`).
+- Nach dem Render: `git fetch`, Commit „PC-Render: …“ abwarten (Warte-Schleife im Hintergrund), dann Länge, Bildzahl, Lautheit (`ffmpeg -af ebur128`) und Kontaktbogen prüfen, Handy-Fassung mit CRF 19 und „nur Effekte“ bauen, Upload-Paket `upload/<Name>/` mit Video, Thumbnail und `Texte.md`.
 
 ## Kanal in Kürze
 
@@ -62,7 +95,7 @@ Alle Thumbnails im System „Galerie A“ mit Knete-Motiv liegen in `thumbs/fina
 6. Rendern erst nach dem „Go“ des Nutzers: `<ordner>/render.json` anlegen und `pc-auftrag.json` darauf zeigen lassen (mehrere Videos nacheinander mit `"queue"`). Der Nutzer klickt doppelt auf „function. rendern“, der PC lädt das Video hoch (Commit „PC-Render: …“). Claude holt es mit `git fetch`, prüft es und schickt es per SendUserFile.
 7. Thumbnail im System „Galerie A“ (eigenes Knete-Motiv) und Texte je Kanal liefern, jeden Text in einem eigenen Codeblock.
 
-Lokaler Server für alle Seiten: `python3 -m http.server 8780` im Hauptordner.
+Lokaler Server für alle Seiten: `bash kit/server.sh` (startet `python3 -m http.server 8780` im Hauptordner, falls er noch nicht läuft). Kontaktbögen: `bash kit/kontaktbogen.sh <bilderordner> <präfix>`.
 
 ## Letzte Änderungen (22.11.2026)
 

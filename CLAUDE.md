@@ -51,6 +51,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 - Ohne Diorama: dunkler Abreißkalender im Cover-Look mit rotem Filzstift als rotem Faden (`jahr2027/kalender.html`).
 - Modernes Podest in Violett (`gesetze/podest.html`), Tilt-Shift-Miniatur und isometrische Spielbrett-Welt (`bankrun/modell.html?s=1|2`).
+- Realistische „Morgen-Miniatur“ mit Verkehr, Fußgängern und vielen Details (`auto/strasse.html?s=1`, `steuern/stadt.html?s=1`), Kartenspiel „Noir“ (`karten/`) und „Knolling“: alles streng von oben auf gelbem Papier mit harten Sonnenschatten, rote gestrichelte Umrisse für das, was fehlt (`inflation/einkauf.html`, gewählt am 02.12.2026). Wenn der Nutzer „ganz verschiedene Styles“ möchte, zuerst drei Stiltests als Standbilder zeigen (Beispiel `inflation/stiltest.html?s=1|2|3`).
 
 ## Schrift und Text im Video
 
