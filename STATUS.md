@@ -9,7 +9,7 @@ Der Nutzer hat am 03.12.2026 einen neuen Chat begonnen, damit weniger Nutzungsgu
 - **Zuletzt fertig:** „So viel ist dein Geld in 10 Jahren noch wert“ (`inflation/`), vom PC gerendert, geprüft und mit Thumbnail und Texten geschickt. Upload-Paket `upload/Inflation/`. Der Nutzer lädt selbst hoch.
 - **Davor fertig:** Steuergeld (`steuern/`, Upload-Paket `upload/Steuergeld/`) und Autokosten (`auto/`).
 - **Wartet auf den Nutzer:** Feld-Video „Gleiche Farbe“ (`schatten/`) braucht noch ein „Go“ zum Rendern; alles andere unter „Offene Punkte“.
-- **Nächstes Video:** Der Nutzer wählt aus der Ideenliste unten. Nichts davon ist angefangen.
+- **In Arbeit (03.12.2026): Glühwein-Video** (`gluehwein/`), Thema „Wie viel von deinen 5 € für den Glühwein bleibt beim Standbetreiber?“ (Preis zerlegt in Wein, Gewürze, Becher, Standmiete, Personal, Steuer). Der Nutzer wollte ausdrücklich **keinen Knete-Look**. Gezeigt wurden fünf Stiltests (`gluehwein/stiltest.html?s=1…5`, Übersicht `gluehwein/stiltest_uebersicht.jpg`). Gewählt hat er **Stil 1 (nächtlicher Weihnachtsmarkt als Miniatur) in einer Schneekugel**, umgesetzt als `?s=6` (`gluehwein/src/s6.js`, Standbild `gluehwein/stiltest_6_kugel.jpg`). Als Nächstes kommen Drehbuch mit Faktencheck und danach Testbilder. Server: `npm install --no-save three@0.170.0 @fontsource/poppins@5.3.0 @fontsource/inter-tight@5.3.0`, Symlink `gluehwein/node_modules → ../node_modules`, Standbild mit `cd gluehwein && node shot.mjs "s=6" out.jpg`.
 
 ### Ideenliste (vorgeschlagen am 02.12.2026, noch offen)
 
