@@ -7,7 +7,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 await overlay('dark');
 const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
-renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(q.get('ex') || 1.1);
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(q.get('ex') || 1.2);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = bokehBg('#070b18', '#16203a', 70, ['255,190,110', '140,170,255', '255,215,150']);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.18;
@@ -70,5 +70,5 @@ const globe = new THREE.Mesh(new THREE.SphereGeometry(1.0, 96, 64, 0, PI * 2, 0,
 const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 22), W / H, 0.1, 80);
 cam.position.set(0, +(q.get('cy') || 3.6), +(q.get('cz') || 10.2)); cam.lookAt(0, +(q.get('ly') || 0.72), 0);
 const comp = new EffectComposer(renderer); comp.setSize(W, H);
-comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), +(q.get('bl') || 0.8), 0.55, 0.8)); comp.addPass(new OutputPass());
+comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), +(q.get('bl') || 0.95), 0.55, 0.78)); comp.addPass(new OutputPass());
 comp.render(); done();
