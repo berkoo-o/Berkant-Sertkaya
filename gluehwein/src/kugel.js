@@ -80,12 +80,12 @@ const KAN = new THREE.Group(); KAN.position.set(-0.45, 0.615, -0.2); main.add(KA
   const LAD = new THREE.Group(); LAD.position.set(-0.25 + 0.035, 0.787, -0.2 + 0.02); LAD.rotation.z = -0.2; main.add(LAD); const st = M(0xc8ccd2, {metal: 0.85, rough: 0.3});
   addTo(LAD, new THREE.CylinderGeometry(0.007, 0.007, 0.2, 10), st, 0, 0.06, 0); const hk = addTo(LAD, new THREE.TorusGeometry(0.014, 0.004, 8, 16, PI), st, -0.014, 0.16, 0);}
 // Becherstapel, Spülschüssel und Kartenterminal auf der Theke
-const STACK = new THREE.Group(); STACK.position.set(-0.53, 0.513, 0.34); main.add(STACK);
+const STACK = new THREE.Group(); STACK.position.set(-0.53, 0.513, 0.34); STACK.scale.setScalar(1.3); main.add(STACK);
 for (let i = 0; i < 4; i++) {const pts2 = [[0, 0], [0.024, 0], [0.028, 0.05], [0.026, 0.05], [0.022, 0.004], [0, 0.004]].map(p => new THREE.Vector2(p[0], p[1])); addTo(STACK, new THREE.LatheGeometry(pts2, 24), M(0xf3efe6, {rough: 0.35}), 0, i * 0.022, 0);}
-const BOWL = new THREE.Group(); BOWL.position.set(-0.2, 0.513, 0.34); main.add(BOWL);
+const BOWL = new THREE.Group(); BOWL.position.set(-0.2, 0.513, 0.34); BOWL.scale.setScalar(1.25); main.add(BOWL);
 {const bp = [[0, 0], [0.04, 0], [0.065, 0.045], [0.06, 0.045], [0.036, 0.006], [0, 0.006]].map(p => new THREE.Vector2(p[0], p[1])); addTo(BOWL, new THREE.LatheGeometry(bp, 32), M(0xb8bcc2, {metal: 0.8, rough: 0.3}), 0, 0, 0);
   const wt = addTo(BOWL, new THREE.CircleGeometry(0.058, 32), M(0x9fc4d8, {rough: 0.05, metal: 0.1, transparent: true, opacity: 0.8}), 0, 0.035, 0); wt.rotation.x = -PI / 2;}
-const TERM = new THREE.Group(); TERM.position.set(0.1, 0.513, 0.36); TERM.rotation.y = -0.2; main.add(TERM);
+const TERM = new THREE.Group(); TERM.position.set(0.1, 0.513, 0.36); TERM.rotation.y = -0.2; TERM.scale.setScalar(1.4); main.add(TERM);
 {const dk = M(0x2b2d31, {rough: 0.45}); addTo(TERM, new THREE.BoxGeometry(0.05, 0.012, 0.09), dk, 0, 0.006, 0); const tb = addTo(TERM, new THREE.BoxGeometry(0.046, 0.008, 0.07), dk, 0, 0.02, -0.005); tb.rotation.x = -0.35;
   const scr = addTo(TERM, new THREE.PlaneGeometry(0.034, 0.03), M(0x7fb6ff, {emi: 0x5a90ff, emiI: 0.8}), 0, 0.026, -0.016); scr.rotation.x = -PI / 2 - 0.35;}
 // Klapptafeln auf dem Dach: „19 %“ auf der Glühweinbude, „7 %“ auf der Crêpes-Bude (klappen um die waagerechte Achse hoch)
@@ -137,11 +137,11 @@ const KEYS = [
   [0.0, 0, 3.6, 10.2, 0, 0.72, 0, 22], [0.5, 0, 3.6, 10.2, 0, 0.72, 0, 22],
   [3.3, 0.0, 1.0, 2.45, 0, 0.9, 0.2, 22], [7.5, 0.1, 0.99, 2.35, 0, 0.9, 0.2, 22],              // Haken: Glühweinbude mit dampfendem Becher
   [9.2, 1.1, 1.6, 4.3, 0.25, 1.06, -0.05, 28], [15.7, 1.2, 1.55, 4.15, 0.25, 1.06, -0.05, 28],     // Steuer: Glühwein- und Crêpes-Bude mit den Klapptafeln
-  [17.3, -0.24, 0.86, 1.95, -0.16, 0.83, 0.0, 17], [23.0, -0.12, 0.86, 1.9, -0.16, 0.83, 0.0, 17],   // Wein: Topf und Kanister, unter der Lichterkette durch
-  [24.8, 0.9, 3.4, 3.2, 0, 0.62, 0.05, 26], [35.3, 0.7, 3.3, 3.0, 0, 0.62, 0.05, 26],          // Platz: Markt von schräg oben, Linie um die Bude
-  [36.9, 0.26, 1.0, 2.3, 0.1, 0.85, 0.1, 23], [41.3, 0.2, 1.0, 2.25, 0.1, 0.85, 0.1, 23],         // Personal: zwei Verkäufer
-  [42.5, -0.2, 0.95, 2.05, -0.09, 0.87, 0.26, 27], [46.2, 0.02, 0.95, 2.0, -0.09, 0.87, 0.26, 27],  // Nebenkosten: Becherstapel, Spülschüssel, Kartenterminal
-  [47.4, 0.02, 0.95, 2.0, -0.09, 0.87, 0.26, 27], [50.9, 0, 3.6, 10.2, 0, 0.72, 0, 22], [END_V + 0.2, 0, 3.4, 9.6, 0, 0.72, 0, 22]];   // zurück in die Totale
+  [17.3, -0.24, 0.86, 1.95, -0.15, 0.79, 0.0, 14], [23.0, -0.12, 0.86, 1.9, -0.15, 0.79, 0.0, 14],   // Wein: Topf und Kanister, unter der Lichterkette durch
+  [24.8, 0.75, 3.4, 3.3, -0.02, 0.83, -0.13, 31], [35.3, 0.6, 3.3, 3.1, -0.02, 0.83, -0.13, 31],          // Platz: Markt von schräg oben, Linie um die Bude
+  [36.9, 0.12, 1.0, 2.3, 0.0, 0.86, 0.1, 28], [41.3, 0.06, 1.0, 2.25, 0.0, 0.86, 0.1, 28],         // Personal: zwei Verkäufer
+  [42.5, 0.0, 0.95, 2.15, 0.0, 0.86, 0.15, 31], [46.2, 0.08, 0.95, 2.12, 0.05, 0.86, 0.15, 31],  // Nebenkosten: Becherstapel, Spülschüssel, Kartenterminal
+  [47.4, 0.08, 0.95, 2.12, 0.05, 0.86, 0.15, 31], [50.9, 0, 3.6, 10.2, 0, 0.72, 0, 22], [END_V + 0.2, 0, 3.4, 9.6, 0, 0.72, 0, 22]];   // zurück in die Totale
 const LOOK = new THREE.Vector3();
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], u = eio(seg(v, a[0], b[0]));
   cam.position.set(lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)); LOOK.set(lerp(a[4], b[4], u), lerp(a[5], b[5], u), lerp(a[6], b[6], u)); cam.lookAt(LOOK);
@@ -193,7 +193,7 @@ function bar(v) {hud.clearRect(0, 0, W, H); const show = seg(v, BAR_ON, BAR_ON +
     const isP = k === segs.length - 1, pulse = isP ? Math.sin(PI * seg(v, PROFIT_T, PROFIT_T + 0.6)) * 0.25 : 0;
     hud.fillStyle = isP ? REDS : mix(REDS, col, u); hud.beginPath(); hud.roundRect(x + 2, BY + dip - pulse * 8, w - 4, BH + pulse * 16, 8); hud.fill();
     const la = isP ? seg(v, PROFIT_T - 0.2, PROFIT_T + 0.3) : u;
-    if (la > 0) {hud.globalAlpha = show * la; hud.shadowColor = 'rgba(0,0,0,0.7)'; hud.shadowBlur = 10;
+    if (la > 0) {hud.globalAlpha = show * la; hud.shadowColor = 'rgba(0,0,0,0.95)'; hud.shadowBlur = 14;
       T(hud, isP ? '≈ 1 €' : eur(val), x + w / 2, BY + BH + 34, '800 28px "Inter Tight"', '#fff', 'center', 'alphabetic');
       T(hud, name, x + w / 2, BY + BH + 62, '500 22px Poppins', 'rgba(255,255,255,0.85)', 'center', 'alphabetic'); hud.shadowBlur = 0; hud.globalAlpha = show;}
     x += w;});
@@ -224,8 +224,8 @@ function setT(v) {camAt(v);
   // Punktgröße so, dass Flocken in Totale und Nahaufnahme gleich groß wirken
   const visH = 2 * cam.position.distanceTo(LOOK) * Math.tan(cam.fov * PI / 360), k = visH / 3.9;
   const zf = clamp((visH - 0.6) / 2.6); bloom.strength = lerp(0.2, 0.55, zf); EMI.forEach(([m, b]) => {m.emissiveIntensity = b * lerp(0.4, 1, zf);});
-  snowAt(SNOW_IN, v, k); snowAt(GLIT, v, k); snowAt(SNOW_OUT, v, k); snowAt(SNOW_NEAR, v, 1);
-  for (const S of STEAM) {const u = ((v * 0.35 + S.ph) % 1 + 1) % 1; S.sp.position.set(S.x + Math.sin(u * 5 + S.ph * 9) * 0.01, S.y + u * S.s * 1.6, S.z); S.sp.scale.setScalar(S.s * (0.5 + u)); S.sp.material.opacity = Math.sin(PI * u) * 0.32;}
+  snowAt(SNOW_IN, v, k); snowAt(GLIT, v, k); snowAt(SNOW_OUT, v, k); snowAt(SNOW_NEAR, v, 1); SNOW_NEAR.p.material.opacity = 0.55 * sm(seg(cam.position.z, 7.5, 9.5)); SNOW_NEAR.p.visible = SNOW_NEAR.p.material.opacity > 0.001;
+  for (const S of STEAM) {const u = ((v * 0.35 + S.ph) % 1 + 1) % 1; S.sp.position.set(S.x + Math.sin(u * 5 + S.ph * 9) * 0.01, S.y + u * S.s * 1.6, S.z); S.sp.scale.set(S.s * (0.4 + 0.6 * u), S.s * (0.9 + 1.2 * u), 1); S.sp.material.opacity = Math.sin(PI * u) * 0.22;}
   TAF19.rotation.x = PI / 2 * (1 - eo(seg(v, 11.0, 11.55))); TAF7.rotation.x = PI / 2 * (1 - eo(seg(v, 14.9, 15.45)));
   {const d = sm(seg(v, 23.3, 24.6)) * (1 - sm(seg(v, 35.4, 36.2))); OUTL.material.opacity = d * (0.75 + 0.25 * Math.sin(v * 3)); OUTL.visible = d > 0.001; OUTL.material.map.offset.x = 0;}
   {const f = FOCUS.reduce((m, [a, b]) => Math.max(m, Math.min(sm(seg(v, a, a + 0.6)), 1 - sm(seg(v, b - 0.4, b)))), 0); focus.intensity = 0.15 * f; tmpV.copy(cam.position).sub(LOOK).normalize().multiplyScalar(0.25); focus.position.copy(LOOK).add(tmpV);}
