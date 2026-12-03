@@ -75,6 +75,10 @@ const kanT = canvasTex(256, 320, (g, w, h) => {g.fillStyle = '#f1ede4'; g.fillRe
 const KAN = new THREE.Group(); KAN.position.set(-0.45, 0.615, -0.2); main.add(KAN);
 {const km = M(0xf1ede4, {rough: 0.45}); addTo(KAN, new THREE.BoxGeometry(0.13, 0.17, 0.09), [km, km, km, km, M(0xffffff, {map: kanT, rough: 0.45}), km], 0, 0.085, 0);
   addTo(KAN, new THREE.TorusGeometry(0.03, 0.009, 8, 16, PI), km, 0, 0.17, 0); addTo(KAN, new THREE.CylinderGeometry(0.016, 0.016, 0.02, 12), M(0x2f4a3a, {rough: 0.5}), 0.04, 0.18, 0.02);}
+// Glühwein im Topf und eine Schöpfkelle, die am Rand lehnt (bleibt stehen, steckt nur im Wein)
+{const wine = addTo(main, new THREE.CircleGeometry(0.1, 40), M(0x4a0f18, {rough: 0.15}), -0.25, 0.787, -0.2); wine.rotation.x = -PI / 2;
+  const LAD = new THREE.Group(); LAD.position.set(-0.25 + 0.035, 0.787, -0.2 + 0.02); LAD.rotation.z = -0.2; main.add(LAD); const st = M(0xc8ccd2, {metal: 0.85, rough: 0.3});
+  addTo(LAD, new THREE.CylinderGeometry(0.007, 0.007, 0.2, 10), st, 0, 0.06, 0); const hk = addTo(LAD, new THREE.TorusGeometry(0.014, 0.004, 8, 16, PI), st, -0.014, 0.16, 0);}
 // Becherstapel, Spülschüssel und Kartenterminal auf der Theke
 const STACK = new THREE.Group(); STACK.position.set(-0.53, 0.513, 0.34); main.add(STACK);
 for (let i = 0; i < 4; i++) {const pts2 = [[0, 0], [0.024, 0], [0.028, 0.05], [0.026, 0.05], [0.022, 0.004], [0, 0.004]].map(p => new THREE.Vector2(p[0], p[1])); addTo(STACK, new THREE.LatheGeometry(pts2, 24), M(0xf3efe6, {rough: 0.35}), 0, i * 0.022, 0);}
@@ -156,7 +160,7 @@ const SUBS = []; {let i = 0; SUBG.forEach(([s, n]) => {SUBS.push([wordsN[i].star
 const TITLES = [[-1, 2.75, 'Wo landen deine 5 €<br>für den Glühwein?'], [51.3, OUT0, 'Ist dir ein Glühwein<br>5 € wert?']];
 const NUMS = [[2.8, 5.95, '50 Cent', 'Wein stecken oft in einem Glühwein für 5 €'], [6.0, 7.78, '5,00 €', 'kostet der Becher (0,2 l) in unserer Rechnung'],
   [7.8, 15.95, '0,80 €', 'Mehrwertsteuer: 19 % auf Getränke, 7 % auf Essen'], [19.2, 23.15, '0,50 €', 'Glühwein, Gewürze und Zucker pro Becher'],
-  [24.85, 31.65, '10.000 €', 'und mehr kostet eine Bude pro Saison auf großen Märkten'], [31.68, 35.72, '1,00 €', 'Standgebühr, Strom und Wasser pro Becher'],
+  [24.85, 31.65, '10.000 €', 'und mehr kann eine Bude pro Saison auf großen Märkten kosten'], [31.68, 35.72, '1,00 €', 'Standgebühr, Strom und Wasser pro Becher'],
   [35.74, 41.55, '1,10 €', 'Personal pro Becher, Mindestlohn seit Januar: 13,90 €'], [41.57, 46.15, '0,60 €', 'Becher, Spülen, Bude, Versicherung, Kartengebühren'],
   [46.3, 51.25, '≈ 1 €', 'bleibt dem Betreiber pro Becher, vor Einkommensteuer', true]];
 const SRC = 'Quellen: IHK (Mehrwertsteuer), Bundesregierung (Mindestlohn), hessenschau (Standgebühren), Coupons.de (Preise 2026), für-gründer.de (Wareneinsatz) · Beispielrechnung · Modell vereinfacht';
