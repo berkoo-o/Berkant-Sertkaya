@@ -1,0 +1,19 @@
+{
+  "page": "kugel.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Gluehwein",
+      "query": "?fps=45",
+      "frames": 2630,
+      "audio": [
+        {"file": "mix_gluehwein_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_gluehwein_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Wo landen deine 5 € für den Glühwein? (Nachtmarkt in der Schneekugel, 45 fps)",
+  "upload": ["_mit_Musik"]
+}
