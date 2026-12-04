@@ -212,12 +212,12 @@ const STG = grp(S, 0, 0, 0); STG.rotation.y = STAMP.ry;
 {add(STG, new THREE.BoxGeometry(0.124, 0.004, 0.042), M(0x2c2c32, {roughness: 0.8}), 0, 0.002, 0); add(STG, rb(0.13, 0.022, 0.048, 0.004), M(0xc89a64, {roughness: 0.6, bumpMap: NZ, bumpScale: 0.2}), 0, 0.015, 0);
   add(STG, new THREE.CylinderGeometry(0.011, 0.014, 0.045, 32), M(0x7a4a2a, {roughness: 0.5}), 0, 0.048, 0); add(STG, new THREE.SphereGeometry(0.019, 32, 20), M(0x7a4a2a, {roughness: 0.45}), 0, 0.078, 0).scale.set(1, 0.8, 1);}
 const STY0 = 0.0028, STHI = 0.13;   // Unterkante beim Abdruck (Oberseite des Gutscheins), Flughöhe
-function stampAt(v) {let x = 0.5, y = STHI; const hit = 22.93;
+function stampAt(v) {let x = 0.5, y = STHI; const hit = 22.93; IMP.visible = v >= hit;   // Abdruck unabhängig vom vorher gezeigten Bild
   if (v < 21.75 || v > 23.8) {STG.visible = false; return;} STG.visible = true;
   if (v < 22.5) x = lerp(0.5, STAMP.x, eio(seg(v, 21.75, 22.5)));
   else if (v < 23.3) {x = STAMP.x; y = v < hit ? lerp(STHI, STY0, ei(seg(v, 22.72, hit))) : v < 23.08 ? STY0 : lerp(STY0, STHI, eo(seg(v, 23.08, 23.3)));}
   else x = lerp(STAMP.x, 0.5, ei(seg(v, 23.3, 23.8)));
-  STG.position.set(x, y, STAMP.z); IMP.visible = v >= hit;}
+  STG.position.set(x, y, STAMP.z);}
 
 // ------------------------------------------------------------------ Ende: 17 vergessene Gutscheine rund um den Umschlag
 const CARDS = [];
