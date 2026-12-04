@@ -1,0 +1,19 @@
+{
+  "page": "knolling.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Gutschein",
+      "query": "?fps=45",
+      "frames": 1350,
+      "audio": [
+        {"file": "mix_gutschein_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_gutschein_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Dein Gutschein läuft ab (Knolling auf Mint-Papier, 45 fps, 30 s)",
+  "upload": ["_mit_Musik"]
+}
