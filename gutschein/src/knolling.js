@@ -173,7 +173,7 @@ const D26 = mkSheet(2026, 11, 0, 5);
 for (let r = 1; r <= 6; r++) for (let c = 0; c < 6; c++) mkSheet(2027 + Math.floor((r - 1) / 2), ((r - 1) % 2) * 6 + c, r, c);
 const D29 = SHEETS[SHEETS.length - 1], D29S = [13.1, 13.55], D29DZ = 0.095;   // der Dezember 2029 rutscht vor dem Heranzoomen aus dem Raster nach unten (frei liegend, nichts darüber)
 // Auftauchen: Dezember 2026 zuerst, dann alle 36 Monate als Welle bis „drei Jahre“
-D26.pop = 3.9; SHEETS.slice(1).forEach((s, i) => {s.pop = 4.3 + i * 0.033;});
+D26.pop = 3.5; SHEETS.slice(1).forEach((s, i) => {s.pop = 3.8 + i * 0.036;});   // schon während der Fahrt, damit das Bild nie leer ist
 // Welle: 35 Monate werden umgedreht und sind abgehakt, der Dezember 2029 bleibt liegen
 const FLIP0 = 11.95; SHEETS.slice(1, -1).forEach((s, i) => {s.flip = FLIP0 + i * 0.032;});
 // Kreis um den 31.12.2026, Aufkleber auf dem 24.12.2026, Kreis um den 31.12.2029
@@ -239,10 +239,11 @@ const CARDS = [];
     m.castShadow = m.receiveShadow = true; m.rotation.y = rot ? (i % 2 ? PI / 2 : -PI / 2) : 0; m.position.set(x, 0, z); m.visible = false; S.add(m); CARDS.push({m, x, z, d: Math.hypot(x - cx, z - cz)});});
   [...CARDS].sort((a, b) => a.d - b.d).forEach((c, i) => {c.t0 = 24.15 + i * 0.062;});}
 
+// Start so hoch, dass der Titel auf freiem Papier steht und nicht auf dem Geschenk
 // ------------------------------------------------------------------ Kamera (von oben; x/z = Bildmitte, h = Höhe, rot = Drehung, hop = Bogen nach oben während der Fahrt)
 const BO = [0, 1.121, 3.0];
-const KEYS = [[0, -0.01, -0.002, 1.3, 0.015], [2.4, 0, 0.02, 2.15, 0], [3.2, 0, 0.025, 2.13, 0], [4.35, ...BO, 0, 0.22], [5.95, 0, 1.119, 2.94, 0],
-  [6.95, D26.x, D26.z + 0.003, 0.46, 0], [11.1, D26.x, D26.z + 0.003, 0.44, 0], [11.85, ...BO, 0], [13.1, 0, 1.119, 2.94, 0],
+const KEYS = [[0, -0.01, -0.095, 1.35, 0.015], [2.4, 0, 0.018, 2.2, 0], [3.2, 0, 0.022, 2.17, 0], [4.35, ...BO, 0, 0.1], [5.95, 0, 1.119, 2.94, 0],
+  [6.95, D26.x, D26.z + 0.003, 0.46, 0], [11.1, D26.x, D26.z + 0.003, 0.4, 0], [11.85, ...BO, 0], [13.1, 0, 1.119, 2.94, 0],
   [13.8, D29.x, D29.z + D29DZ + 0.002, 0.46, 0], [15.15, D29.x, D29.z + D29DZ + 0.002, 0.44, 0], [16.15, C.x, C.z, 1.6, 0, 0.3], [20.85, C.x, C.z, 1.55, 0],
   [21.85, -0.01, -0.03, 1.45, 0, 0.45], [23.45, -0.01, -0.03, 1.4, 0], [24.45, -0.01, 0.03, 2.6, 0], [END_V + 0.2, -0.01, 0.03, 2.72, 0]];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], u = eio(seg(v, a[0], b[0]));

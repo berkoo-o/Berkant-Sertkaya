@@ -31,29 +31,34 @@ Variante 1. Sie klingt nach Verlust, und dazu sieht man den Gutschein. Jeder hat
 
 Das sind 66 Wörter, gesprochen etwa 28 bis 30 Sekunden, mit Outro rund 32 Sekunden.
 
-## E – Szenenplan
+## E – Szenenplan (Knolling auf Mint-Papier, gewählt am 04.12.2026)
 
-Eine Knetplatte mit drei Stationen nebeneinander, damit nichts verdeckt wird: links das Geschenk unter dem Baum, in der Mitte die vier Kalenderblöcke als Zeitstrahl mit der roten Linie davor auf dem Boden, rechts das Podest mit dem Gutschein „1 Jahr gültig“ und dem Richterhammer. Kleine Büsche an den Ecken, ein paar Schneehäufchen. Eine Knetfigur läuft auf einer geschlossenen Runde hinten um die Platte, nie vor den Stationen.
+Alles liegt streng von oben auf hellem Mint-Papier mit harten Sonnenschatten, wie im Inflation-Video. Die Kamera fährt ruhig zwischen drei Stationen, die nebeneinander liegen und sich nie verdecken.
+
+- **A, der Geschenktisch:** Ein Umschlag, aus dem der Gutschein über 50 € rutscht, daneben ein Abreißkalender auf Heiligabend 2026, ein Geschenk mit Schleife, Klebeband, Schere, Zimtsterne und der rote Stift. Im Einstieg fliegen die Kalenderblätter bis Silvester weg.
+- **B, die Monatsblätter:** 37 Kalenderblätter von Dezember 2026 bis Dezember 2029, jedes Jahr in eigener Farbe. Der rote Stift kreist den 31.12.2026 ein, ein grüner Aufkleber markiert den 24., dann werden 35 Monate in einer Welle umgedreht und abgestrichen. Der Dezember 2029 rutscht heraus, und der Stift kreist den 31. ein.
+- **C, das Urteil:** Ein zweiter Gutschein mit „gültig: 1 Jahr“, daneben ein Richterhammer auf dem Klangholz. Der Hammer schlägt zu, der Stift streicht „1 Jahr“ durch.
+- **Zurück an A:** Der Weihnachtstisch ist abgeräumt, nur der vergessene Gutschein liegt noch da. Ein Stempel drückt „ABGELAUFEN“ darauf, dann landen 17 vergessene Gutscheine und Geschenkkarten rund um den Umschlag.
 
 ## F – Higgsfield-Prompts (nur falls Referenzbilder gewünscht, sonst nicht nötig)
 
 Das Video wird komplett in Three.js gebaut. Falls du Referenzbilder möchtest, kostet jedes etwa 0,25 Credits.
 
-- Startbild: `Claymation diorama on a purple clay plate with cream top, pastel colors, a gift box with a paper gift voucher tucked in the ribbon next to a small snowy fir tree, four clay calendar blocks 2026 2027 2028 2029 in a row, a thin red line on the ground, soft studio light, dark violet background, fingerprints and dents in the clay, 9:16`
-- Bewegung: `Slow smooth camera truck from the gift box along the calendar blocks, the red line grows along the ground, gentle, no cuts`
+- Startbild: `Knolling flat lay photographed straight from above on mint green paper, hard sunlight shadows, a kraft paper envelope with a gift voucher sliding out, a tear-off calendar showing December 24, a navy gift box with cream ribbon, tape, scissors, star cookies, a red marker, clean and minimal, 9:16`
+- Bewegung: `Top-down camera slowly pulls back while the voucher slides out of the envelope and calendar pages fly off one by one, stop-motion feel, no cuts`
 
 ## G – Animation und Kamera
 
-- Ruhige Fahrt von links nach rechts über die drei Stationen, am Ende zurück in die Totale. Fokuslicht folgt der Kamera.
-- Die rote Linie wächst über den Boden und folgt der Platte. Der Sprung zum Jahresende wird als kleiner Bogen gezeigt, damit klar ist, dass die ersten Tage nicht zählen.
-- Die Tafel „1 Jahr“ → „zu kurz“ kippt als Klapptafel über die waagerechte Achse (wie bei `blackfriday/src/bf.js`). Der Hammer schwingt nur über dem Podest und berührt nichts außer der Unterlage.
-- Der Stempel „verjährt“ kommt von oben und setzt sauber auf dem Gutschein auf, ohne einzudringen.
-- Überlagerungen wie gewohnt: große Zahl mit Erklärzeile oben links, weiße Untertitelzeile, Quellenzeile mit „Modell vereinfacht“, Logo „function.“ unten links.
+- Kamera immer senkrecht von oben, weiche Fahrten mit kleinem Bogen nach oben bei den langen Wegen, starkes Heranzoomen auf die beiden Dezemberblätter, damit man die Tage lesen kann.
+- Der rote Stift ist der rote Faden: Er gleitet mit der Kamera mit, richtet sich zum Schreiben auf (nur die Spitze berührt das Papier) und legt sich danach wieder flach hin.
+- Die Monatsblätter drehen sich über die waagerechte Achse und heben sich dabei so weit an, dass keine Kante ins Papier oder ins Nachbarblatt schwenkt.
+- Der Hammer dreht sich um sein Griffende und landet mit dem Kopf genau auf dem Klangholz. Der Stempel kommt von der Seite, senkt sich senkrecht und setzt auf dem Gutschein auf, ohne einzudringen.
+- Überlagerungen wie gewohnt: große Zahl mit Erklärzeile oben links, Untertitelzeile, Quellenzeile mit „Modell vereinfacht“, Logo „function.“ unten links, am Ende die schlichte 2D-Outro.
 
 ## H – Übergänge und Sounddesign
 
 - Musik „Radar Focus“ wie eingestellt, −14 LUFS.
-- Ein leiser Whoosh bei jeder Kamerafahrt (drei Stück), ein Papierrascheln beim Gutschein am Anfang, ein Holzklopfen beim Hammer, ein dumpfer Stempel bei „verjährt“, Pop und Glocke in der Outro. Sonst nichts.
+- Papiergeräusch beim Gutschein und bei den Kalenderblättern, Karten beim Auftauchen der Jahre und der vergessenen Gutscheine, Filzstift bei den Kreisen und beim Strich, Holzschlag beim Hammer, Stempel bei „ablehnen“, leise Whooshes bei den drei großen Fahrten, Pop und Glocke in der Outro. Die Liste mit IDs steht in `SOUNDS.md`.
 
 ## I – TikTok-Titel, Beschreibung und Hashtags
 

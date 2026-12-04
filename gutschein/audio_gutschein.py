@@ -14,8 +14,8 @@ m.add(cut(g('pages_flip'), 0.0, 1.75, 0.002, 0.2), 1.08, 0.12)
 for i, c in enumerate([3.8, 15.65, 21.35]): m.whoosh(c, 0.09, i)
 m.whoosh(23.95, 0.06, 1)
 # Monatsblätter: Dezember 2026 ploppt auf, dann landen die Jahre 2027, 2028, 2029
-m.pop(3.93, 0.05, 1.05)
-for k, t in enumerate([4.3, 4.7, 5.1]): m.add(card(k), t, 0.08)
+m.pop(3.53, 0.05, 1.05)
+for k, t in enumerate([3.8, 4.23, 4.66]): m.add(card(k), t, 0.08)
 # roter Stift: Kreis um den 31.12.2026, Aufkleber auf dem 24., Welle über 35 Monate, Kreis um den 31.12.2029
 m.add(cut(g('marker_circle'), 0.05, 0.68, 0.01, 0.12), 7.55, 0.1)
 m.pop(9.62, 0.05, 1.25)
