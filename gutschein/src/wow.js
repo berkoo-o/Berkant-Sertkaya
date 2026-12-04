@@ -90,7 +90,7 @@ if (SN === 1) {
   const A = new Float32Array(N), M4 = new THREE.Matrix4(), qY = new THREE.Quaternion(), qX = new THREE.Quaternion(), UP = V3(0, 1, 0), XA = V3(1, 0, 0), ONE = V3(1, 1, 1);
   const tV = T_START + (N - 1) * DT + 0.5 * D;
   // Kamera: von oben (ganze Spirale) hinunter bis knapp hinter den Gutschein, Kugelkoordinaten um ein wanderndes Ziel
-  const az0 = Math.atan2(OUT.x, OUT.z) + 0.25, dir1 = LT.clone().multiplyScalar(-0.8).addScaledVector(OUT, 0.45).normalize();
+  const az0 = Math.atan2(OUT.x, OUT.z) + 0.25, dir1 = LT.clone().multiplyScalar(-0.75).addScaledVector(OUT, 0.65).normalize();
   let az1 = Math.atan2(dir1.x, dir1.z); while (az1 - az0 > PI) az1 -= 2 * PI; while (az1 - az0 < -PI) az1 += 2 * PI;
   const TG0 = V3(0, 0, 0).addScaledVector(OUT, 0.15), TG1 = LP.clone().addScaledVector(LT, 0.24).add(V3(0, 0.06, 0));
   cam.fov = 34; cam.updateProjectionMatrix();
@@ -100,7 +100,7 @@ if (SN === 1) {
       if (i === N - 1) a = Math.min(Math.max(a, 0), lim(vb, VD + VT, VT), Math.acos(0.016 / HH)); else a = Math.min(a, lim(A[i + 1], SP, TH)); A[i] = Math.max(0, a);
       qY.setFromAxisAngle(UP, YAW[i]); qX.setFromAxisAngle(XA, A[i]); M4.compose(POS[i], qY.multiply(qX), ONE); DOM.setMatrixAt(i, M4);}
     DOM.instanceMatrix.needsUpdate = true;
-    const u = eio(seg(t, 0.3, 5.1)), dist = 9.5 * Math.pow(1.55 / 9.5, u), el = lerp(1.02, 0.34, u), az = lerp(az0, az1, u), tg = TG0.clone().lerp(TG1, u);
+    const u = eio(seg(t, 0.1, 4.3)), dist = 7.5 * Math.pow(1.9 / 7.5, u), el = lerp(0.95, 0.42, u), az = lerp(az0, az1, u), tg = TG0.clone().lerp(TG1, u);
     cam.position.set(tg.x + dist * Math.cos(el) * Math.sin(az), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(el) * Math.cos(az)); cam.lookAt(tg);
     bokeh.uniforms.focus.value = dist; bokeh.uniforms.aperture.value = 0.012 / dist;
   };
@@ -146,12 +146,12 @@ if (SN === 2) {
   cam.fov = 32; cam.updateProjectionMatrix();
   setT = t => {
     LS.forEach((m, k) => {const u = eio(seg(t, 0.5 + k * 0.75, 1.2 + k * 0.75)); m.scale.z = Math.max(1e-3, u * m.userData.len); m.visible = u > 0.003;});
-    SL.forEach((s, j) => {const hit = sm(seg(t, 1.15 + j * 0.75, 1.4 + j * 0.75)); s.pl.intensity = 0.2 + 1.2 * hit; s.txt.material.opacity = 0.3 + 0.7 * hit; s.em.color.copy(s.c).multiplyScalar(0.45 + 0.9 * hit);});
+    SL.forEach((s, j) => {const th = 1.2 + j * 0.75, hit = sm(seg(t, th - 0.05, th + 0.2)), pu = Math.exp(-Math.pow((t - th - 0.05) / 0.14, 2)); s.pl.intensity = 0.2 + 1.2 * hit + 2.5 * pu; s.txt.material.opacity = 0.3 + 0.7 * hit; s.em.color.copy(s.c).multiplyScalar(0.45 + 0.9 * hit + 1.6 * pu); s.G.scale.setScalar(1 + 0.04 * pu);});
     const r = sm(seg(t, 3.0, 3.3)), fl = t > 3.0 && t < 3.45 ? (Math.sin(t * 95) > -0.3 ? 1 : 0.3) : 1;
     END.txt.material.opacity *= 1 - r; endTxt.material.opacity = r * fl; END.em.color.lerp(new THREE.Color(RED).multiplyScalar(1.5), r); END.pl.color.setHex(YC[2]).lerp(new THREE.Color(RED), r); END.pl.intensity += r;
     VC.rotation.set(Math.sin(t * 0.9) * 0.03, 0.12 + Math.sin(t * 0.5) * 0.05, Math.sin(t * 0.7) * 0.02); VC.position.y = YS[0] + Math.sin(t * 1.3) * 0.012;
     SL.forEach((s, j) => {s.G.position.y = YS[j + 1] + Math.sin(t * 1.1 + j) * 0.01;});
-    cam.position.set(0.3 - t * 0.03, 1.0 + t * 0.01, 5.2 - t * 0.09); cam.lookAt(0, 0.8, -0.6);
+    {const u = eio(seg(t, 0.0, 3.4)); cam.position.set(lerp(0.3, 0.22, u), lerp(0.66, 1.02, u), lerp(2.55, 4.95, u)); cam.lookAt(lerp(-0.04, 0, u), lerp(0.55, 0.8, u), lerp(0.0, -0.6, u));}
   };
   bloom.strength = 0.55; bloom.radius = 0.45; bloom.threshold = 0.75; T0 = 0; DUR = 4.2; STILL = 3.9;
 }
@@ -206,7 +206,7 @@ if (SN === 3) {
     MK.forEach(k => {const on = sm(seg(hB, k.y - 0.03, k.y)); k.m.color.setHex(k.hx).multiplyScalar(k.hx === RED ? 0.8 + 2.2 * on : 0.5 + 0.6 * on);});
     CARD.rotation.set(0.05, 0.35 + Math.sin(t * 0.8) * 0.06, 0.12 + Math.sin(t * 1.1) * 0.02);
     DUST.rotation.y = t * 0.05; DUST.position.y = Math.sin(t * 0.4) * 0.03;
-    cam.position.set(0.2 - t * 0.04, 1.0 + t * 0.015, 6.6 - t * 0.12); cam.lookAt(-0.02, 0.93, 0);
+    {const u = eio(seg(t, 0.15, 3.2)); cam.position.set(lerp(0.12, 0.08, u), lerp(0.95, 1.05, u), 2.8 * Math.pow(6.3 / 2.8, u)); cam.lookAt(lerp(0, -0.02, u), lerp(0.95, 0.93, u), 0);}
     bokeh.uniforms.focus.value = cam.position.distanceTo(V3(0, 0.9, 0));
   };
   useBokeh({aperture: 0.0012, maxblur: 0.005}); bloom.strength = 0.3; bloom.threshold = 0.85; bloom.radius = 0.5; T0 = 0; DUR = 4.2; STILL = 3.8;
