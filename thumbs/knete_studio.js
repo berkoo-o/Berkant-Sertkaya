@@ -795,6 +795,42 @@ MOTIFS.d_flower = () => {for (let i = 0; i < 5; i++) {const a = i * 2 * PI / 5; 
 MOTIFS.d_blob = () => {add(S, new THREE.SphereGeometry(0.2, 24, 16), clay(PAL.mint)); VIEW = {az: -0.3, el: 0.3, fov: 24};};
 MOTIFS.d_wave = () => {const P = []; for (let i = 0; i <= 20; i++) P.push([-0.5 + i * 0.05, Math.sin(i / 20 * PI * 2) * 0.1, 0]); tubeM(P, 0.04, clay(PAL.yellow)); VIEW = {az: -0.2, el: 0.2, fov: 24};};
 
+MOTIFS.gutschein = () => {   // Dein Gutschein läuft ab: der 50-€-Gutschein lehnt vor seinem Umschlag und trägt den roten Abdruck „ABGELAUFEN“ (roter Faden wie der Stempel im Video), rechts der Holzstempel und der Abreißkalender mit dem 31. Dezember, links das Geschenk
+  plinth(2.7, 1.8, [[-1, 1], [1, -1]]);
+  const lean = (x, z, ry, rx) => {const G = grp(S, x, 0, z, ry); const L = new THREE.Group(); L.rotation.x = rx; G.add(L); return L;};
+  // Umschlag aus Packpapier, leicht nach hinten gelehnt, mit aufgemalter Lasche
+  {const E = lean(-0.2, -0.16, 0.08, -0.16), kraft = clay(0xf0b777, {bumpScale: 1.4});
+    add(E, rbox(1.12, 0.66, 0.07, 0.03), kraft, 0, 0.33, 0);
+    decal(E, 1.08, 0.62, tex(1080, 620, (g, w, h) => {g.fillStyle = 'rgba(176,112,52,0.35)'; g.beginPath(); g.moveTo(6, 6); g.lineTo(w - 6, 6); g.lineTo(w / 2, h * 0.58); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(150,92,40,0.55)'; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); g.beginPath(); g.moveTo(6, h - 6); g.lineTo(w * 0.4, h * 0.45); g.moveTo(w - 6, h - 6); g.lineTo(w * 0.6, h * 0.45); g.stroke();}), 0, 0.33, 0.037, {bump: 0.3});}
+  // der Gutschein: türkiser Abschnitt mit Geschenk-Symbol, cremefarbene Karte mit „GUTSCHEIN 50 €“, darüber der rote Stempelabdruck
+  {const V = lean(-0.02, 0.24, -0.06, -0.2), VW = 1.22, VH = 0.62;
+    add(V, rbox(VW, VH, 0.035, 0.03), clay(0xfbf3e2, {bumpScale: 0.9}), 0, VH / 2 + 0.01, 0);
+    add(V, rbox(0.3, VH + 0.004, 0.04, 0.03), clay(0x2f8a7c, {bumpScale: 0.9}), -VW / 2 + 0.15, VH / 2 + 0.01, 0);
+    decal(V, 0.22, 0.22, tex(400, 400, (g, w, h) => {g.fillStyle = '#fbf3e2'; g.fillRect(70, 150, 260, 190); g.fillRect(50, 100, 300, 60);
+      g.fillStyle = '#2f8a7c'; g.fillRect(185, 100, 30, 240); g.strokeStyle = '#fbf3e2'; g.lineWidth = 26; for (const sx of [-1, 1]) {g.beginPath(); g.ellipse(200 + sx * 52, 70, 50, 32, sx * 0.4, 0, 7); g.stroke();}}), -VW / 2 + 0.15, VH / 2 + 0.01, 0.022, {bump: 0.3});
+    decal(V, 0.86, 0.58, tex(1720, 1160, (g, w, h) => {T2(g, 'GUTSCHEIN', w / 2, 200, '800 170px "Inter Tight"', '#2f8a7c'); T2(g, '50 €', w / 2, 520, '800 400px "Inter Tight"', '#2b2b38');}), 0.15, VH / 2 + 0.01, 0.019, {bump: 0.3});
+    decal(V, 0.56, 0.205, tex(1320, 480, (g, w, h) => {g.translate(w / 2, h / 2); g.rotate(-0.08); g.strokeStyle = '#E01E2B'; g.lineWidth = 30; g.strokeRect(-600, -190, 1200, 380); g.lineWidth = 12; g.strokeRect(-560, -150, 1120, 300);
+      T2(g, 'ABGELAUFEN', 0, 10, '800 168px "Inter Tight"', '#E01E2B'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 1800; i++) {g.fillStyle = `rgba(0,0,0,${0.3 + R() * 0.6})`; g.beginPath(); g.arc(R() * w, R() * h, 1 + R() * 5, 0, 7); g.fill();}}), 0.16, 0.14, 0.021, {bump: 0.2, glow: 0.08});}
+  // Holzstempel rechts vorn: Gummiplatte, Holzblock, Griff mit Knauf
+  {const T = grp(S, 0.9, 0, 0.45, -0.4), wood = clay(0xc89a64, {bumpScale: 1.6}), dw = clay(0x8a5636, {bumpScale: 1.2});
+    add(T, rbox(0.38, 0.03, 0.17, 0.012), clay(0x3e3f5a), 0, 0.015, 0); add(T, rbox(0.4, 0.1, 0.19, 0.03), wood, 0, 0.08, 0);
+    add(T, new THREE.CylinderGeometry(0.04, 0.05, 0.2, 20), dw, 0, 0.23, 0); add(T, new THREE.SphereGeometry(0.085, 24, 16), dw, 0, 0.37, 0).scale.y = 0.8;}
+  // Abreißkalender rechts hinten: türkise Leiste „DEZ“, großes „31“
+  {const C = lean(0.98, -0.36, -0.35, -0.12);
+    add(C, rbox(0.42, 0.46, 0.12, 0.03), clay(0xfbf3e2, {bumpScale: 0.9}), 0, 0.23, 0); add(C, rbox(0.43, 0.12, 0.13, 0.03), clay(0x2f8a7c, {bumpScale: 0.9}), 0, 0.42, 0);
+    decal(C, 0.36, 0.1, tex(720, 200, (g, w, h) => T2(g, 'DEZEMBER', w / 2, h / 2 + 4, '800 110px "Inter Tight"', '#fbf3e2')), 0, 0.42, 0.068, {bump: 0.2});
+    decal(C, 0.34, 0.3, tex(680, 600, (g, w, h) => T2(g, '31', w / 2, h / 2 + 10, '800 460px "Inter Tight"', '#2b2b38')), 0, 0.2, 0.062, {bump: 0.2});}
+  // Geschenk links: dunkelblau mit cremefarbenem Band und Schleife
+  {const B = grp(S, -0.98, 0, 0.32, 0.35), band = clay(0xf6e6bf, {bumpScale: 0.9}), bs = 0.44;
+    add(B, rbox(bs, 0.4, bs, 0.04), clay(0x34508f, {bumpScale: 1.2}), 0, 0.2, 0);
+    add(B, rbox(0.08, 0.41, bs + 0.01, 0.02), band, 0, 0.2, 0); add(B, rbox(bs + 0.01, 0.41, 0.08, 0.02), band, 0, 0.2, 0);
+    for (const sx of [-1, 1]) {const l = add(B, new THREE.TorusGeometry(0.075, 0.026, 10, 24), band, sx * 0.075, 0.45, 0); l.rotation.set(0, sx * 0.5, sx * 0.5); l.scale.y = 0.75;}
+    add(B, new THREE.SphereGeometry(0.035, 14, 10), band, 0, 0.42, 0);}
+  VIEW = {az: -0.3, el: 0.42, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
