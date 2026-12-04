@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „Dein Gutschein läuft ab“
 
-Stand: 04.12.2026 · Video: `gutschein/renders/Gutschein_mit_Musik.mp4` (Look „Knolling“ auf Mint-Papier, 45 Bilder pro Sekunde, 30 s, wird auf dem PC gerendert) · Thumbnail: `Thumbnail_gutschein.png` (Galerie A, Knete-Motiv)
+Stand: 04.12.2026 · Video: `Gutschein_mit_Musik.mp4` (Look „Knolling“ auf Mint-Papier, 45 Bilder pro Sekunde, 30 s) · Thumbnail: `Thumbnail_gutschein.png` (Galerie A, Knete-Motiv)
 
 TikTok, Instagram und Facebook bekommen wie bei den letzten Videos keinen eigenen Titel, nur YouTube. Die Regel mit den drei Jahren ist die gesetzliche Verjährung (§§ 195, 199 BGB); bei Gutscheinen für eine bestimmte Leistung oder einen Termin können kürzere Fristen zulässig sein, deshalb heißt es im Video „Gerichte haben so kurze Fristen schon gekippt“.
 
