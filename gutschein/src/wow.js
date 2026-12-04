@@ -151,7 +151,7 @@ if (SN === 2) {
     END.txt.material.opacity *= 1 - r; endTxt.material.opacity = r * fl; END.em.color.lerp(new THREE.Color(RED).multiplyScalar(1.5), r); END.pl.color.setHex(YC[2]).lerp(new THREE.Color(RED), r); END.pl.intensity += r;
     VC.rotation.set(Math.sin(t * 0.9) * 0.03, 0.12 + Math.sin(t * 0.5) * 0.05, Math.sin(t * 0.7) * 0.02); VC.position.y = YS[0] + Math.sin(t * 1.3) * 0.012;
     SL.forEach((s, j) => {s.G.position.y = YS[j + 1] + Math.sin(t * 1.1 + j) * 0.01;});
-    {const u = eio(seg(t, 0.0, 3.4)); cam.position.set(lerp(0.3, 0.22, u), lerp(0.66, 1.02, u), lerp(2.55, 4.95, u)); cam.lookAt(lerp(-0.04, 0, u), lerp(0.55, 0.8, u), lerp(0.0, -0.6, u));}
+    {const u = eio(seg(t, 0.0, 3.4)); cam.position.set(lerp(0.12, 0.22, u), lerp(0.66, 1.02, u), lerp(2.7, 4.95, u)); cam.lookAt(lerp(-0.08, 0, u), lerp(0.55, 0.8, u), lerp(0.0, -0.6, u));}
   };
   bloom.strength = 0.55; bloom.radius = 0.45; bloom.threshold = 0.75; T0 = 0; DUR = 4.2; STILL = 3.9;
 }
