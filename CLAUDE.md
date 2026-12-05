@@ -14,7 +14,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 - Alles, was Claude schreibt (Chat, Skripte, Sprechertexte, Beschreibungen), ist flüssiges, natürliches und korrektes Deutsch in ganzen Sätzen, die gut ineinander übergehen. Nichts Abgehacktes, keine Stichwort-Fragmente, keine aneinandergereihten Gedankenstriche.
 - Social-Texte je Kanal (TikTok-Titel und -Text, Instagram, YouTube-Titel und -Beschreibung, angepinnter Kommentar), jeden Text in einem eigenen Codeblock zum Kopieren, mit Quellen, „Stand: TT.MM.JJJJ“ und #function. Ablage `<ordner>/social/Texte.md`.
-- Der Nutzer lädt selbst hoch. Kein Metricool mehr (frühere Daten: Marke „functionty“, blogId 8128301, nur auf ausdrücklichen Wunsch).
+- Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
 
 ## Ablauf und Freigaben
 
