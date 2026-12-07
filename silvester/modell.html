@@ -472,17 +472,17 @@ const TL={s2:5.6,s3:12.3,s4:17.3,s5:22.1,s6:26.0,s7:32.4,O:34.6};
 const O=TL.O,END=O+3.3,VO=0.15,LBURST=1.5;
 // ---- the show
 {const AMB=Object.keys(SP).filter(k=>k[0]==='s'&&k[1]!=='q');
- const amb=(t0,t1,rate,spots,o={})=>{let t=t0+rf()*0.5/rate;while(t<t1){const s=SP[spots[Math.floor(rf()*spots.length)]];const q=rf();const ty=q<0.5?'peony':q<0.72?'willow':q<0.81?'ring':'chrys';
+ const amb=(t0,t1,rate,spots,o={})=>{let t=t0+rf()*0.5/rate;while(t<t1){const s=SP[spots[Math.floor(rf()*spots.length)]];const q=rf();const ty=q<0.55?'peony':q<0.8?'willow':'chrys';
    const cols=['gold','white','blue','green','violet','silver','gold','orange'];const c=ty==='willow'?(rf()<0.7?'gold':'silver'):cols[Math.floor(rf()*cols.length)];const h=o.h||[5.0,7.0],Rr=o.R||[1.1,1.6],sp=o.sp||0.9;
    rocket(t,[s[0],PAVE_H+0.07,s[1]],[s[0]+(rf()-0.5)*sp,lerp(h[0],h[1],rf()),s[1]+(rf()-0.5)*sp],ty==='chrys'?'peony':ty,c,{R:lerp(Rr[0],Rr[1],rf()),n:ty==='ring'?90:Math.round(lerp(130,180,rf())),crackle:ty==='chrys',tr:lerp(1.05,1.4,rf()),br:o.br||1,ps:o.ps||0.05});
    t+=(0.45+1.1*rf())/rate;}};
  // hook: the red rocket from the square, then a volley over the whole town
  rocket(-0.12,[SP.sq3[0],PAVE_H+0.07,SP.sq3[1]],[SP.sq3[0]+0.15,6.6,SP.sq3[1]-0.1],'peony','red',{R:2.2,n:300,big:true,tr:1.2,life:2.6,br:1.2,ps:0.055});
- [[0.8,'s2','gold','willow',6.0],[1.05,'s5','blue','peony',6.6],[1.3,'g1','white','ring',5.6],[1.55,'s10','green','peony',6.2],[1.8,'s7','gold','peony',7.0],[2.05,'s13','violet','peony',5.8],[2.3,'s8','silver','willow',6.4],[2.55,'s12','gold','peony',6.8]].forEach(([t,k,c,ty,h])=>{const s=SP[k];
+ [[0.8,'s2','gold','willow',6.0],[1.05,'s5','blue','peony',6.6],[1.3,'g1','white','peony',5.6],[1.55,'s10','green','peony',6.2],[1.8,'s7','gold','peony',7.0],[2.05,'s13','violet','peony',5.8],[2.3,'s8','silver','willow',6.4],[2.55,'s12','gold','peony',6.8]].forEach(([t,k,c,ty,h])=>{const s=SP[k];
    rocket(t,[s[0],PAVE_H+0.07,s[1]],[s[0]+(rf()-0.5)*0.6,h,s[1]+(rf()-0.5)*0.6],ty,c,{R:lerp(1.3,1.7,rf()),n:ty==='ring'?100:190,tr:lerp(1.05,1.3,rf())});});
  amb(3.0,TL.s2+2.0,1.15,AMB);
  // while the camera is close to the square: lower, smaller bursts
- amb(TL.s2+2.0,TL.s3-1.0,1.1,AMB,{h:[2.6,3.6],R:[0.6,0.95],ps:0.035});
+ amb(TL.s2+2.0,TL.s3-1.0,1.2,['sq1','sq2','sq3','g1','g2','g3','s2','s4'],{h:[1.5,2.1],R:[0.4,0.62],ps:0.03,sp:0.5});
  // family: neighbours launch from the garden next door, more bursts far behind
  amb(TL.s3-1.0,TL.s4-2.6,0.9,['s13','s2','s8','s3'],{h:[2.4,3.4],R:[0.6,0.9],ps:0.035});
  // chart: three rockets burst at heights proportional to 180, 197 and 192 million euros (axis starts at the ground)
@@ -560,6 +560,9 @@ window.CHECK=()=>{const ST2=STAT.concat([['Brunnen',FOUNT[0],FOUNT[1],0.24],['Ba
   const hits=[];const seen=new Set();for(let t=-0.2;t<END+0.2;t+=0.05){AG.forEach((a,ai)=>{const Lp=a.path.L;const s=((a.s0+a.v*t)%Lp+Lp)%Lp;const p=a.path.at(s);const r=a.legs?0.012:a.half>0.05?0.06:0.03;
     for(const [n,x,z,rr] of ST2){const d=Math.hypot(p[0]-x,p[2]-z);if(d<r+rr){const k=ai+n;if(!seen.has(k)){seen.add(k);hits.push([+t.toFixed(2),a.legs?'Fussgaenger':a.half>0.05?'Auto':'Rad',n,+p[0].toFixed(2),+p[2].toFixed(2),+d.toFixed(3)]);}}}});}
   return {n:hits.length,hits:hits.slice(0,40)};};
+// camera check: distance from the camera to every house, the church and the warehouse along the whole flight (inside = negative)
+window.CAMCHK=()=>{const B=BLD.map(b=>[b.x,b.z,b.w/2,b.d/2,b.h+(b.roof==='flat'?0.08:0.4),'Haus'+b.i]).concat([[CH[0],CH[1],0.53,0.9,1.4,'Kirche'],[TWR[0],TWR[1],0.26,0.26,TH+0.9,'Turm'],[WH[0],WH[1],HW/2,HD/2,HHt+0.15,'Lager']]);const out=[];let min=9;
+  for(let t=0;t<END;t+=0.02){setCam(t);const p=cam.position;let best=9,who='';for(const [x,z,hw,hd,h,n] of B){const dx=Math.abs(p.x-x)-hw,dz=Math.abs(p.z-z)-hd,dy=p.y-h;const o=Math.max(dx,dz,dy);const d=o<0?o:Math.hypot(Math.max(dx,0),Math.max(dz,0),Math.max(dy,0));if(d<best){best=d;who=n;}}if(best<0.25)out.push([+t.toFixed(2),who,+best.toFixed(3)]);min=Math.min(min,best);}return {min:+min.toFixed(3),close:out};};
 const FPSQ=+(QS.get('fps')||30);
 window.TOTAL=Math.round((END+VO)*30);window.SIL={TL,O,END,N:RK.length};
 window.setT=v=>{setTime(v);composer.render();drawOutro(v);};
