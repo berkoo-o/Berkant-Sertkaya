@@ -35,6 +35,8 @@ Zeitlich gebunden: **„So viel gibt eine Familie für Weihnachten aus“** (bis
 4. **Handwerker-Rechnung noch 2026 bezahlen:** § 35a EStG, 20 Prozent der Arbeitskosten, höchstens 1.200 Euro im Jahr, zählt im Jahr der Überweisung (vor Veröffentlichung auf Änderungen prüfen).
 5. **Umtausch ist kein Recht:** im Laden nur Kulanz, online 14 Tage Widerruf, bei Mängeln zwei Jahre Gewährleistung. Am 26./27.12. online.
 
+Rätsel-Ideen (07.12.2026, Lösungen geprüft): Wichteln (mindestens eine Person zieht sich selbst: etwa 63 Prozent, fast egal wie groß die Gruppe), Glühwein und Pfand kosten 5,50 €, der Glühwein 5 € mehr (Pfand 25 Cent, nicht 50), drei Geschenke mit Wechseln (Ziegenproblem, Wechseln gewinnt zu zwei Dritteln), Papier 42-mal falten bis zum Mond (0,1 mm · 2^42 ≈ 440.000 km), Seil um die Erde 1 m länger (überall knapp 16 cm Abstand), Geburtstage (23 Personen: über 50 Prozent, 30 Personen: rund 70 Prozent).
+
 Aus der Liste vom 04.12.2026 noch offen: Heiligabend ist kein Feiertag, Böller nur drei Tage im Jahr, 1-Cent-Stück, Lichterkette, Pfandbons.
 
 ### Sparsam arbeiten (Wunsch des Nutzers)
