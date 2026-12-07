@@ -60,9 +60,9 @@ const GLS = GL.map(([x, y], i) => {const G = new THREE.Group(); G.position.set(x
   const wbot = add(G, new THREE.CircleGeometry(RIN - 0.0008, 48).rotateX(PI / 2), waterM, 0, GB + 0.0004, 0, false); wbot.renderOrder = 1;
   const surf = add(G, new THREE.CircleGeometry(RIN - 0.0008, 48).rotateX(-PI / 2), surfM, 0, GB, 0, false); surf.renderOrder = 2;
   // Regalbrett mit Nummernschild vorn, Halterung zur Wand
-  const sh = add(S, rb(0.25, 0.026, 0.26, 0.006), wood, x, y - 0.013, WALLZ + 0.13); const ap = add(S, rb(0.12, 0.085, 0.014, 0.008), M(0xfbf6ee, {roughness: 0.5}), x, y - 0.06, WALLZ + 0.262);
+  const sh = add(S, rb(0.25, 0.026, 0.26, 0.006), wood, x, y - 0.013, WALLZ + 0.13); const ap = add(S, rb(0.105, 0.085, 0.014, 0.008), M(0xfbf6ee, {roughness: 0.5}), x, y - 0.06, WALLZ + 0.262);
   const lab = tex(240, 170, (g, w, h) => T2(g, String(i + 1), w / 2, h / 2 + 6, '800 150px "Inter Tight"', '#23232b'));
-  add(S, new THREE.PlaneGeometry(0.11, 0.078), new THREE.MeshStandardMaterial({map: lab, transparent: true, roughness: 0.6}), x, y - 0.06, WALLZ + 0.2695, false);
+  add(S, new THREE.PlaneGeometry(0.097, 0.069), new THREE.MeshStandardMaterial({map: lab, transparent: true, roughness: 0.6}), x, y - 0.06, WALLZ + 0.2695, false);
   add(S, rb(0.018, 0.06, 0.12, 0.004), woodD, x - 0.085, y - 0.056, WALLZ + 0.06); add(S, rb(0.018, 0.06, 0.12, 0.004), woodD, x + 0.085, y - 0.056, WALLZ + 0.06);
   return {G, x, y, water, wbot, surf, L: 0};});
 
@@ -152,15 +152,15 @@ function waterAt(v) {
   HANDLE.rotation.y = -(0.8 * eio(seg(v, T_ON - 0.35, T_ON)) + 0.7 * eio(seg(v, TR0, TR1))) * (1 - eio(seg(v, T_OFF - 0.3, T_OFF)));}
 
 // ------------------------------------------------------------------ Kamera [t, x, y, Abstand]
-const CY = 0.555, CD = 6.75;   // ganzes Bild: alle Gläser, Hahn und Nummern im Bereich zwischen Titel und Untertitel
+const CY = 0.596, CD = 6.75;   // ganzes Bild: alle Gläser, Hahn und Nummern im Bereich zwischen Titel und Untertitel
 // nah an Glas 5 bei „Glas fünf ist als erstes voll“, zurück aufs ganze Regal bei „die Gläser drei, vier und sechs bleiben leer“
-const KEYS = [[0, 0, CY, CD + 0.15], [5.2, 0, CY, CD], [T_ON + 0.5, 0, CY, CD], [21.4, 0, CY - 0.02, CD - 0.25], [22.8, 0, 0.17, 3.1], [23.9, 0, 0.17, 3.04], [25.1, 0, CY, CD], [END_V + 0.2, 0, CY, CD + 0.2]];
+const KEYS = [[0, 0, CY, CD + 0.15], [5.2, 0, CY, CD], [T_ON + 0.5, 0, CY, CD], [21.4, 0, CY - 0.02, CD - 0.25], [22.8, 0, 0.115, 3.1], [23.9, 0, 0.115, 3.08], [25.1, 0, CY, CD], [END_V + 0.2, 0, CY, CD + 0.2]];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], u = eio(seg(v, a[0], b[0]));
   const x = lerp(a[1], b[1], u), y = lerp(a[2], b[2], u), d = lerp(a[3], b[3], u); cam.position.set(x, y + d * 0.12, d); cam.lookAt(x, y, 0);}
 
 // ------------------------------------------------------------------ Texte im Bild
 const wordsN = WORDS.filter(w => !w.text.startsWith('[') && !w.text.endsWith(']'));
-const SUBG = [['', 5], ['Schreib deine Zahl in die Kommentare.', 6], ['', 3], ['Wasser fließt immer durch das tiefste Rohr,', 7], ['das offen ist.', 3],
+const SUBG = [['', 5], ['Schreib deine Zahl in die Kommentare.', 6], ['', 3], ['Wasser fließt immer durch', 4], ['das tiefste Rohr, das offen ist.', 6],
   ['Aus Glas 1 läuft es deshalb', 6], ['nach links in Glas 2.', 5], ['Dort ist das untere Rohr aber verstopft.', 7], ['Also steigt das Wasser,', 4], ['bis es das obere Rohr erreicht,', 6],
   ['und fließt in Glas 5.', 5], ['Glas 5 ist als erstes voll,', 6], ['und die Gläser 3, 4 und 6', 6], ['bleiben leer.', 3], ['', 4]];
 const SUBS = []; if (wordsN.length) {let i = 0; SUBG.forEach(([s, n]) => {SUBS.push([wordsN[i].start - 0.05, wordsN[i + n - 1].end + 0.25, s]); i += n;});}
