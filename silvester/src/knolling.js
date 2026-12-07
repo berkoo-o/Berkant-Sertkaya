@@ -148,7 +148,7 @@ function mkFig(x, hgt, col, kind) {const G = grp(S, x, 0, FEET), m = M(col, {rou
   if (kind === 'oma') {part(circS(0, by + bh + 2 * hr + 0.03 * k, 0.055 * k), M(0xc9c9cf), 0.0004); part(rrS(bw / 2 + 0.11 * k, 0, 0.03 * k, by + 0.22 * k, 0.015 * k), M(0x7a5a3e), 0);}
   if (kind === 'mum') part(rrS(-hr - 0.02 * k, by + bh + 0.02 * k, 2 * hr + 0.04 * k, hr * 1.4, hr), M(0x6b4a2e), -0.0003);
   G.userData.w = bw + 0.18 * k; return G;}
-const FIGS = [[0.08, 0.085, 0xf3c6d3, 'baby'], [0.172, 0.13, 0x9fd3c7, 'kid'], [0.266, 0.185, 0xf2b880, 'mum'], [0.366, 0.205, 0x8fb3e8, 'dad'], [0.462, 0.18, 0xc9b6e4, 'oma']].map(([x, h, c, k], i) => ({G: mkFig(x, h, c, k), x, t0: TL.s3 + 0.35 + i * 0.16}));
+const FIGS = [[0.08, 0.085, 0xf3c6d3, 'baby'], [0.172, 0.13, 0x9fd3c7, 'kid'], [0.266, 0.185, 0xf2b880, 'mum'], [0.366, 0.205, 0x8fb3e8, 'dad'], [0.462, 0.18, 0xc9b6e4, 'oma']].map(([x, h, c, k], i) => ({G: mkFig(x, h, c, k), x, t0: TL.s3 + 0.05 + i * 0.16}));
 const coinTex = (outer, inner, txt, sub) => tex(256, 256, (g, w, h) => {g.fillStyle = outer; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); if (inner) {g.fillStyle = inner; g.beginPath(); g.arc(128, 128, 92, 0, 7); g.fill();}
   g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.stroke(); g.fillStyle = 'rgba(60,40,10,0.45)'; for (let i = 0; i < 12; i++) {const a = i / 12 * PI * 2; star(g, 128 + Math.cos(a) * (inner ? 108 : 104), 128 + Math.sin(a) * (inner ? 108 : 104), 7, 3);}
   T2(g, txt, 128, 118, '800 96px "Inter Tight"', 'rgba(60,40,10,0.7)'); T2(g, sub, 128, 186, '700 28px Poppins', 'rgba(60,40,10,0.6)');});
@@ -210,20 +210,20 @@ function hook(v) {const P = HERO; let th = 0, pos = V3(HERO0.x, 0, HERO0.z);
   // Explosion: Kugel aus Sternen, von oben gesehen ein voller Kreis, mit kurzen Schweifen
   {const a = BURST.geometry.attributes, tau = v - L3; for (let i = 0; i < NB; i++) for (let k = 0; k < NTR; k++) {const j = i * NTR + k, tt = tau - k * 0.022, d = DIRS[i];
       if (tau <= 0 || tt <= 0 || tt > 2.0) {a.psize.setX(j, 0); a.pcol.setXYZ(j, 0, 0, 0); continue;}
-      const rr = 0.16 * d[3] * (1 - Math.exp(-6.5 * tt)), x = BP.x + d[0] * rr, y = BP.y + d[1] * rr - 0.09 * tt * tt, z = BP.z + d[2] * rr;
-      const life = 1.25 + 0.6 * d[4], f = Math.pow(clamp(1 - tt / life), 1.3) * Math.pow(1 - k / NTR, 1.6) * Math.min(1, 0.15 + tt / 0.05) * 1.25, hot = Math.exp(-tt * 11);
-      a.position.setXYZ(j, x, y, z); a.pcol.setXYZ(j, f, f * (0.2 + 0.8 * hot), f * (0.08 + 0.75 * hot)); a.psize.setX(j, (k ? 0.0055 * (1 - 0.5 * k / NTR) : 0.0085) * (tt < life ? 1 : 0));}
+      const rr = 0.16 * d[3] * (1 - Math.exp(-9 * tt)), x = BP.x + d[0] * rr, y = BP.y + d[1] * rr - 0.09 * tt * tt, z = BP.z + d[2] * rr;
+      const life = 1.25 + 0.6 * d[4], f = Math.pow(clamp(1 - tt / life), 1.3) * Math.pow(1 - k / NTR, 1.6) * Math.min(1, 0.1 + tt / 0.08) * 1.25, hot = Math.exp(-tt * 11);
+      a.position.setXYZ(j, x, y, z); a.pcol.setXYZ(j, f, f * (0.2 + 0.45 * hot), f * (0.08 + 0.3 * hot)); a.psize.setX(j, (k ? 0.0055 * (1 - 0.5 * k / NTR) : 0.0085) * (tt < life ? 1 : 0));}
     a.position.needsUpdate = a.pcol.needsUpdate = a.psize.needsUpdate = true; FLASH.intensity = tau > 0 ? 9 * Math.exp(-tau * 3.2) * Math.min(1, tau / 0.04) : 0;}
   HEROGONE.material.opacity = sm(seg(v, 2.4, 2.8));}
 
 // ------------------------------------------------------------------ Ende: Rauch (Feinstaub) zieht über den Tisch
 const SMOKET = tex(256, 256, (g, w, h) => {for (let i = 0; i < 26; i++) {const x = 128 + (R() - 0.5) * 110, y = 128 + (R() - 0.5) * 110, r = 40 + R() * 50, gr = g.createRadialGradient(x, y, 0, x, y, r);
   gr.addColorStop(0, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);}});
-const SMOKE = [...Array(20)].map((_, i) => {const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({map: SMOKET, color: 0xb4bccd, transparent: true, opacity: 0, depthWrite: false}));
+const SMOKE = [...Array(20)].map((_, i) => {const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({map: SMOKET, color: 0x9aa2b4, transparent: true, opacity: 0, depthWrite: false}));
   const o = {m, x: -0.62 + (i % 5) * 0.27 + R() * 0.1, z: -0.6 + Math.floor(i / 5) * 0.36 + R() * 0.12, y: 0.12 + R() * 0.2, s: 0.38 + R() * 0.22, t0: TL.s6 + 0.6 + R() * 2.2, rot: R() * 6}; m.rotation.y = o.rot; m.renderOrder = 5; S.add(m); return o;});
 const M4 = new THREE.Matrix4(), QI = new THREE.Quaternion(), VS = new THREE.Vector3();
 function smoke(v) {for (const o of SMOKE) {const u = v - o.t0, f = sm(seg(v, o.t0, o.t0 + 1.4)) * (1 - 0.6 * sm(seg(v, TL.s7 - 0.2, TL.s7 + 1.6)));
-    o.m.material.opacity = 0.62 * f; o.m.visible = f > 0.003; const s = o.s * (1 + 0.06 * Math.max(0, u)); o.m.scale.set(s, 1, s); o.m.position.set(o.x + 0.022 * Math.max(0, u), o.y, o.z - 0.006 * Math.max(0, u)); o.m.rotation.y = o.rot + 0.03 * u;}}
+    o.m.material.opacity = 0.52 * f; o.m.visible = f > 0.003; const s = o.s * (1 + 0.06 * Math.max(0, u)); o.m.scale.set(s, 1, s); o.m.position.set(o.x + 0.022 * Math.max(0, u), o.y, o.z - 0.006 * Math.max(0, u)); o.m.rotation.y = o.rot + 0.03 * u;}}
 
 // ------------------------------------------------------------------ Kamera (von oben; x/z = Bildmitte, h = Höhe, hop = Bogen nach oben während der Fahrt)
 const KEYS = [[0, A.x, A.z, 2.75, 0], [TL.s2 + 2.4, A.x, A.z, 2.62, 0], [TL.s2 + 3.7, RC.x, -0.405, 1.12, 0], [TL.s3 - 0.45, RC.x, -0.405, 1.04, 0], [TL.s3 + 0.6, B.x, B.z, 2.3, 0, 0.12], [TL.s4 - 0.3, B.x, B.z - 0.005, 2.2, 0],
@@ -280,8 +280,8 @@ function setT(v) {camAt(v); hook(v);
   for (const c of COINS) {const p = popIn(v, c.t, 0.3); c.m.visible = p > 0.01; c.m.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p)); c.m.position.y = c.m.geometry.parameters.height / 2 + 0.01 * (1 - Math.min(1, p));}
   // Balken-Raketen
   for (const b of BARS) {const p = popIn(v, b.t0, 0.4), s = b.v / 197 * 1.1; b.G.visible = p > 0.01; b.G.scale.setScalar(Math.max(1e-3, p) * s); b.G.position.y = 0.012 * (1 - Math.min(1, p));
-    pop(b.tag, popIn(v, b.t0 + 0.25, 0.3), 0.0004); pop(b.yt, popIn(v, b.t0 + 0.1, 0.3), 0.0004);}
-  {const p = popIn(v, TL.s4 + 0.2, 0.4); BASEL.visible = p > 0.01; BASEL.scale.x = Math.max(1e-3, p);}
+    pop(b.tag, popIn(v, b.t0 + 0.25, 0.3), 0.0004); pop(b.yt, popIn(v, Math.min(b.t0, TL.s4) + 0.05, 0.3), 0.0004);}
+  {const p = popIn(v, TL.s4 - 0.05, 0.4); BASEL.visible = p > 0.01; BASEL.scale.x = Math.max(1e-3, p);}
   pop(RECORD, popIn(v, RECT0, 0.35), 0.0008);
   // Karton mit Böllern
   {const p = popIn(v, TL.s5 + 0.05, 0.4); BOXG.visible = p > 0.01; BOXG.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p));}
