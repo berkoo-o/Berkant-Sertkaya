@@ -2,7 +2,7 @@
 
 Der Nutzer hat aus drei Themen das Silvester-Video gewählt („3“). Es passt in den Kanal (Geld und Alltag in Deutschland), ist zeitlich ideal (Upload kurz vor dem 31.12.) und sorgt für Kommentare, weil fast jeder eine Meinung zu Böllern hat. Das Video bleibt neutral: Es zeigt Zahlen und urteilt nicht.
 
-Look: Nacht-Diorama (wie strom/v4 und rundfunk/a3), diesmal mit einer neuen Anordnung der Kleinstadt. Eine dicke dunkle Platte mit LED-Kante in einem dunklen Zimmer, warme Fenster, kühles Licht von rechts. Über der Stadt steigt ein kleines Feuerwerk auf, mit Glühen (Bloom), Funkenregen und Rauch. Der rote Faden ist die rote Rakete des letzten Jahreswechsels: Sie öffnet das Video und ist im Diagramm der Balken für 2025/26. Sonst ist das Feuerwerk gold, weiß, blau, grün und violett, ohne kräftiges Rot.
+Look: Knolling auf dunkelblauem Papier (Wunsch des Nutzers am 07.12.2026: „Knollig, aber muss nicht gelb sein“ und „Mach dunkelblau so wie der Himmel in der Silvesternacht“). Alles wird streng von oben gezeigt, ordentlich ausgelegt, mit harten Schatten wie im Inflation- und Gutschein-Video. Der rote Faden ist die rote Rakete: Sie startet im Hook, platzt direkt vor der Kamera und hinterlässt auf dem Papier einen roten gestrichelten Umriss, später ist sie im Diagramm die Rakete für 2025/26. Alles andere ist gold, blau, grün, violett und silber. Das erste Nacht-Diorama (`silvester/modell.html`) hat dem Nutzer nicht gefallen und bleibt nur als Referenz.
 
 ## A – Drei Hook-Varianten
 
@@ -18,14 +18,14 @@ Variante 1. Sie verbindet die große Zahl sofort mit dem Bild (Raketen steigen a
 
 | Zeit (ca.) | Bild | Ton und Text |
 |---|---|---|
-| 0–4 s | Die ganze Kleinstadt bei Nacht. Eine rote Rakete steigt vom Marktplatz auf und platzt, gleich danach eine Salve in Gold und Weiß. Oben steht zuerst der Titel „So viel Geld verballern wir“, dann zählt die große Zahl „192 Mio. €“ hoch, darunter „Umsatz mit Feuerwerk zum Jahreswechsel 2025/26“. | „In einer einzigen Nacht schießt Deutschland 192 Millionen Euro in den Himmel.“ |
-| 4–11 s | Die Kamera fährt langsam auf den Marktplatz zu, dort stehen Leute und zünden Raketen aus Flaschen, über ihnen platzt Feuerwerk. Die Zahl „192 Mio. €“ bleibt stehen. | „So viel haben wir zum letzten Jahreswechsel für Böller und Raketen ausgegeben, sagt der Verband der pyrotechnischen Industrie.“ |
-| 11–15 s | Nahaufnahme im Vorgarten des Hauses mit dem Giebeldach: Oma mit Stock, Vater, Mutter, ein Kind mit Wunderkerze und das Baby im Kinderwagen, das Feuerwerk färbt sie bunt. Große Zahl „2,30 €“ mit „pro Kopf, vom Baby bis zur Oma“. | „Das sind rund 2 Euro 30 für jeden Menschen im Land, vom Baby bis zur Oma.“ |
-| 15–20 s | Drei Raketen steigen nebeneinander vom Marktplatz auf und platzen auf unterschiedlicher Höhe wie Balken: 180 Mio. (2023/24), 197 Mio. (2024/25, Rekord) und 192 Mio. (2025/26, rot). Über jedem Balken stehen der Betrag und das Jahr, die Kamera schaut schräg von oben, damit kein Haus die Balken verdeckt. Große Zahl „197 Mio. €“ mit „Rekord zum Jahreswechsel 2024/25“. | „Ein Jahr davor waren es sogar 197 Millionen, so viel wie noch nie.“ |
-| 20–24 s | Am Stadtrand steht ein Lager mit offenem, hell erleuchtetem Rolltor, davor ein Lieferwagen mit offener Schiebetür, Kartons auf Paletten und zwei Leute, die Kartons tragen. Hinter der Halle platzt Feuerwerk. Große Zahl „99 %“ mit „der importierten Böller und Raketen kamen 2024 aus China“. | „Und die Raketen, die Deutschland einführt, kommen fast alle aus China.“ |
-| 24–30 s | Rauch zieht über die Stadt, die Lichter werden diesig. Die Kamera fährt dabei zurück auf die ganze Stadt, das Feuerwerk wird zum Finale. Große Zahl „2.050 t“ mit „Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester“. | „Mit dem Geld gehen übrigens auch rund 2000 Tonnen Feinstaub in die Luft, das meiste davon in der Silvesternacht.“ |
-| 30–34 s | Die ganze Stadt im Dunst, das Feuerwerk geht weiter. Titel „Wie viel gibst du für Silvester aus?“. | „Wie viel gibst du für Silvester aus?“ |
-| 34–38 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
+| 0–5 s | Von oben auf dunkelblauem Papier liegt ein ordentlich ausgelegter Silvester-Einkauf: eine Batterie mit 25 Schuss, eine Packung Böller, ein Feuerzeug, Wunderkerzen, fünf Raketen, eine Sektflasche und zwei Geldscheine. Oben steht der Titel „So viel Geld verballern wir“. Die rote Rakete in der Mitte richtet sich auf, steigt zur Kamera hoch und platzt direkt davor in einem roten Funkenregen. Danach zählt die große Zahl „192 Mio. €“ hoch, und dort, wo die Rakete lag, bleibt ein roter gestrichelter Umriss. | „In einer einzigen Nacht schießt Deutschland 192 Millionen Euro in den Himmel.“ |
+| 5–12 s | Rechts neben dem Einkauf rollt sich ein Kassenbon aus („Silvester, Jahreswechsel 2025/26“, die Posten Raketen, Batterien, Böller, Fontänen, Wunderkerzen und Knallerbsen), die Kamera fährt heran, bis man die Summe „192.000.000,00 €“ lesen kann. | „So viel haben wir zum letzten Jahreswechsel für Böller und Raketen ausgegeben, sagt der Verband der pyrotechnischen Industrie.“ |
+| 12–17 s | Die Kamera gleitet nach rechts zu fünf Papierfiguren: Baby, Kind, Mutter, Vater und Oma mit Stock. Sie erscheinen nacheinander, dann legen sich vor jede Figur eine 2-Euro-Münze, 20 Cent und 10 Cent. Große Zahl „2,30 €“ mit „pro Kopf, vom Baby bis zur Oma“. | „Das sind rund 2 Euro 30 für jeden Menschen im Land, vom Baby bis zur Oma.“ |
+| 17–22 s | Unten links wachsen drei Raketen als Balken aus einer Grundlinie: 180 Mio. € (2023/24) und 197 Mio. € (2024/25) in Gold, 192 Mio. € (2025/26) in Rot. Die Länge passt zum Umsatz, über jeder Rakete liegt ein Kärtchen mit dem Betrag, darunter das Jahr. Auf den Rekord 197 klebt ein goldener Stern. Große Zahl „197 Mio. €“ mit „Rekord zum Jahreswechsel 2024/25“. | „Ein Jahr davor waren es sogar 197 Millionen, so viel wie noch nie.“ |
+| 22–26 s | Unten rechts steht ein offener Karton. In einer Welle füllen sich 99 von 100 Plätzen mit bunten Böllern, der letzte Platz bleibt leer und ist rot gestrichelt umrandet, der hundertste Böller liegt mit dem Kärtchen „1 %“ neben dem Karton. Unter dem Karton liegt das Etikett „Herkunft: China“. Große Zahl „99 %“ mit „der importierten Böller und Raketen kamen 2024 aus China“. | „Und die Raketen, die Deutschland einführt, kommen fast alle aus China.“ |
+| 26–32 s | Die Kamera fährt zurück und zeigt den ganzen Tisch mit allen vier Stationen. Grauer Rauch zieht langsam von links über das Papier. Große Zahl „2.050 t“ mit „Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester“. | „Mit dem Geld gehen übrigens auch rund 2000 Tonnen Feinstaub in die Luft, das meiste davon in der Silvesternacht.“ |
+| 32–35 s | Der Rauch lichtet sich etwas, oben steht der Titel „Wie viel gibst du für Silvester aus?“. | „Wie viel gibst du für Silvester aus?“ |
+| 35–38 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % in Nachtblau abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
 
 ## D – Sprechertext für Tom (Tom Magic, eleven_v4, natürliches Tempo)
 
@@ -37,32 +37,37 @@ Variante 1. Sie verbindet die große Zahl sofort mit dem Bild (Raketen steigen a
 [curious] Wie viel gibst du für Silvester aus?
 ```
 
-## E – Szenenplan (Nacht-Diorama „Silvester in der Kleinstadt“)
+## E – Szenenplan (Knolling auf dunkelblauem Papier, `silvester/knolling.html`)
 
-- **Die Stadt:** Eine neue Anordnung auf der Platte. In der Mitte ein großer Marktplatz mit Brunnen und Weihnachtsbaum, darum Häuser in gedeckten Farben mit warmen Fenstern und verschiedenen Dächern, Straßen mit Gehwegen und Zebrastreifen, vorne links ein kleiner Park, hinten rechts der Stadtrand mit einem Lieferwagen und Kisten.
-- **Leute:** Auf dem Marktplatz stehen Grüppchen, einige zünden Raketen aus Flaschen, eine Familie (Kind, Eltern, Oma) vor einem Haus mit Giebeldach. Autos fahren mit Licht auf einer geschlossenen Runde, die nicht über den Marktplatz führt.
-- **Feuerwerk:** Raketen steigen mit einer Funkenspur auf und platzen in Kugeln, Weiden (Goldregen) und Ringen. Jede Rakete hat feste Startzeit, Startpunkt und Farbe, alles wird aus der Zeit berechnet, damit jedes Bild gleich aussieht, egal in welcher Reihenfolge es gerendert wird.
-- **Balkendiagramm:** Drei Raketen platzen auf drei Höhen, die zu 180, 197 und 192 Millionen passen (die Höhe über dem Platz ist proportional zum Umsatz, die Achse beginnt bei null, damit die Unterschiede nicht übertrieben wirken). Die Explosion bleibt als stehender Glanzpunkt kurz in der Luft, darunter steht die Zahl.
-- **Rauch:** Nach dem Feuerwerk legt sich ein leichter Dunst über die Stadt, Lichter bekommen weiche Höfe.
+- **Papier:** Nachtblau (#1b2a5c) mit feiner Körnung und ganz wenigen blassen Pünktchen wie Sterne. Text im Bild ist weiß, die dunklen Verläufe oben und unten sind ebenfalls nachtblau.
+- **Station A, oben links (Silvester-Einkauf):** Batterie, Böller-Packung, Feuerzeug, Wunderkerzen, fünf Raketen (blau, gold, rot, grün, violett), Sektflasche und zwei Geldscheine (20 € und 50 €), alles im Raster ausgelegt. Rechts daneben der Kassenbon, der sich nach unten ausrollt.
+- **Station B, oben rechts:** fünf flache Papierfiguren in Pastellfarben vom Baby bis zur Oma, davor je 2 €, 20 Cent und 10 Cent.
+- **Station C, unten links:** drei Raketen als Balken, die Länge proportional zum Umsatz (die Achse beginnt bei null, damit die Unterschiede nicht übertrieben wirken), Betragskärtchen, Jahreskärtchen, Grundlinie und ein goldener Rekordstern.
+- **Station D, unten rechts:** Karton mit 10 × 10 Plätzen, 99 Böller in Gelb, Blau, Weiß und Grün, ein leerer Platz mit rotem gestricheltem Umriss, der hundertste Böller mit Kärtchen „1 %“ daneben, Etikett „Herkunft: China“.
+- **Feuerwerk:** Nur eine Explosion, die rote Rakete im Hook. Sie platzt etwa auf halber Höhe zwischen Tisch und Kamera, deshalb sieht man von oben einen vollen Kreis aus roten Funken mit kurzen Schweifen, der kurz weiß glüht und das Papier rot anleuchtet. Alles wird aus der Zeit berechnet, damit jedes Bild gleich aussieht, egal in welcher Reihenfolge es gerendert wird.
+- **Rauch:** Weiche graue Schwaden ziehen am Ende über den Tisch und lichten sich zur Schlussfrage wieder etwas.
 
 ## F – Higgsfield-Prompts (nicht nötig, alles wird in Three.js gebaut)
 
 Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen):
 
-- Startbild: „Miniature diorama of a small German town at night on a thick dark plinth with a cool LED edge, warm lit windows, a market square with a fountain and a Christmas tree, tiny fireworks bursting above the roofs in gold, white and blue, one red rocket, soft haze, dark room with a blurred bookshelf, cinematic tilt-shift, vertical 9:16“
-- Bewegung: „Slow push-in towards the market square while tiny rockets rise and burst above the town, gentle smoke drifting, calm cinematic camera“
+- Startbild: „Knolling flat lay of New Year's Eve fireworks shot straight from above on deep midnight-blue paper: a firework cake box, a pack of firecrackers, sparklers, five rockets in a row with one red rocket in the middle, a bottle of sparkling wine and euro banknotes, neatly arranged at right angles, hard sunlight shadows, minimal, vertical 9:16“
+- Bewegung: „The red rocket stands up, rises straight towards the camera and bursts into a full circle of red sparks right in front of the lens, everything else stays perfectly still, top-down camera“
 
 ## G – Animation und Kamera
 
-- Ruhige Kamera ohne Schnitte: Gesamtansicht, langsame Fahrt zum Marktplatz, kurzer Blick auf die Familie, seitlicher Blick auf die drei Diagramm-Raketen, kurzer Schwenk zum Lieferwagen, Rückfahrt auf die ganze Stadt.
-- Das Fokuslicht folgt der Kamera, damit die gezeigte Stelle gut beleuchtet ist. Explosionen beleuchten die Dächer kurz in ihrer Farbe.
-- Texte: Titel oben links, große Zahlen mit kurzer Erklärzeile, Untertitel unten als weiße Zeile, Quellenzeile „Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt · Modell vereinfacht“, Logo „function.“ unten links in Rot.
+- Die Kamera schaut immer streng von oben und gleitet ohne Schnitte von Station zu Station (A, Kassenbon, B, C, D), zwischen den Stationen hebt sie sich leicht an. Am Ende fährt sie zurück und zeigt den ganzen Tisch.
+- Dinge erscheinen mit einem kurzen „Pop“ (wachsen mit leichtem Nachfedern aus ihrer Mitte), die Balken-Raketen wachsen von ihrem Stabende aus nach oben, die Böller füllen den Karton als diagonale Welle.
+- Die rote Rakete dreht sich um ihr Stabende nach oben, steigt beschleunigt mit einer goldenen Funkenspur auf und verschwindet im Moment der Explosion. Der gestrichelte Umriss blendet erst ein, wenn die Funken verglüht sind.
+- Texte: Titel oben links, große Zahlen mit kurzer Erklärzeile (die 192 zählt hoch), Untertitel unten als weiße Zeile, Quellenzeile „Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt · Stand 07.12.2026 · Modell vereinfacht“, Logo „function.“ unten links in Rot.
+- Prüfung vor dem Rendern: `window.CHECK(v)` vergleicht die Grundflächen aller festen Dinge zu jeder Zeit (keine Überschneidungen), dazu Kontaktbögen alle 0,3 s.
 
 ## H – Übergänge und Sounddesign
 
-- Raketen: ein leises Pfeifen beim Aufsteigen und ein weicher Knall beim Platzen, nur bei den großen Momenten (Hook, die drei Diagramm-Raketen, das Finale), dazwischen leises Knistern in der Ferne. Effekte klar unter der Stimme.
-- Ein weicher Whoosh (Nutzer-Sound `whoosh.mp3`) bei den Kamerafahrten zum Lieferwagen und zurück auf die ganze Stadt.
-- Musik „Radar Focus“ wie immer leise unter der Stimme.
+- Hook: ein kurzes Zischen, wenn sich die Rakete aufrichtet, ein Pfeifen beim Aufsteigen und ein kräftiger, aber nicht zu lauter Knall mit Knistern bei der Explosion.
+- Kassenbon: leises Papierrascheln beim Ausrollen. Münzen: ein paar leise Münzklänge, nicht bei jeder Münze. Balken: ein weiches „Plopp“ pro Rakete, beim Rekordstern ein kleiner Glanzton. Karton: ein einziges leises Rascheln für die ganze Welle.
+- Rauch: ein leises, tiefes Rauschen. Übergänge zwischen den Stationen mit dem Nutzer-Sound `whoosh.mp3`, nur bei den größeren Fahrten.
+- Musik „Radar Focus“ wie immer leise unter der Stimme, Effekte klar unter der Stimme.
 
 ## I – TikTok-Titel, Beschreibung und Hashtags
 
@@ -75,4 +80,4 @@ Die Texte für alle Kanäle kommen nach der Freigabe nach `silvester/social/Text
 - **Rund 2,30 € pro Kopf:** 192 Mio. € geteilt durch rund 83,5 Mio. Einwohner (Destatis) ergibt 2,30 €. Das ist ein Durchschnitt über alle, nicht das, was ein Käufer ausgibt.
 - **Fast alles aus China:** Nach Destatis kamen 2024 (Januar bis September) 99 % der importierten Feuerwerkskörper aus China, der Anteil liegt seit rund zwei Jahrzehnten über 90 %. Gesagt wird deshalb „die Raketen, die Deutschland einführt“, nicht „alle Raketen“.
 - **Rund 2.050 Tonnen Feinstaub:** Umweltbundesamt, „Feinstaub durch Silvesterfeuerwerk“: Durch Feuerwerk werden in Deutschland jährlich rund 2.050 Tonnen Feinstaub (PM10) freigesetzt, der größte Teil davon in der Silvesternacht. Die Zahl stammt aus der Zeit vor den Corona-Verkaufsverboten.
-- Modell vereinfacht: Die Stadt, die Leute und das Feuerwerk sind symbolisch, die Höhen der drei Diagramm-Raketen sind maßstabsgetreu zum Umsatz.
+- Modell vereinfacht: Der ausgelegte Einkauf, die Figuren und die Böller im Karton sind symbolisch, die Längen der drei Diagramm-Raketen sind maßstabsgetreu zum Umsatz.

@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „So viel Geld verballert Deutschland an Silvester“
 
-Stand: 07.12.2026 · Video: `Silvester_mit_Musik.mp4` (Nacht-Diorama, etwa 38 s) · Thumbnail: `Thumbnail_silvester.png` (Galerie A, Knete-Motiv)
+Stand: 07.12.2026 · Video: `Silvester_mit_Musik.mp4` (Knolling auf dunkelblauem Papier, etwa 38 s) · Thumbnail: `Thumbnail_silvester.png` (Galerie A, Knete-Motiv)
 
 Am besten zwischen dem 27. und 30.12.2026 hochladen, dann suchen besonders viele Leute nach Silvester. TikTok, Instagram und Facebook bekommen wie bei den letzten Videos keinen eigenen Titel, nur YouTube.
 
