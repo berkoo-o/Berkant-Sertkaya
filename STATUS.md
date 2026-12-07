@@ -27,6 +27,16 @@ Nummer 8 (Inflation) ist gemacht. Offen sind:
 
 Zeitlich gebunden: **„So viel gibt eine Familie für Weihnachten aus“** (bis Mitte Dezember online) und **„So viel Geld verballert Deutschland an Silvester“** (zwischen 27. und 30. Dezember).
 
+### Kurzvideo-Ideen (30–35 s, vorgeschlagen am 07.12.2026, noch offen)
+
+1. **Frühester Sonnenuntergang** nicht am kürzesten Tag (21.12.), sondern um den 12.–15.12., spätester Sonnenaufgang erst um Silvester (selbst berechnet: Berlin 14.12. 15:52 Uhr, München 12.12. 16:20 Uhr, Aufgang Berlin 31.12. 8:17 Uhr). Spätestens am 11.12. online.
+2. **Thermostat:** Stufe 5 heizt nicht schneller, Stufe 3 entspricht etwa 20 Grad, ein Grad weniger spart rund 6 Prozent Heizenergie.
+3. **Weihnachtsbaum:** Eine Nordmanntanne wächst rund zehn Jahre, bis sie im Wohnzimmer steht (Zahlen im Faktencheck prüfen). Frage „Echter Baum oder Plastik?“
+4. **Handwerker-Rechnung noch 2026 bezahlen:** § 35a EStG, 20 Prozent der Arbeitskosten, höchstens 1.200 Euro im Jahr, zählt im Jahr der Überweisung (vor Veröffentlichung auf Änderungen prüfen).
+5. **Umtausch ist kein Recht:** im Laden nur Kulanz, online 14 Tage Widerruf, bei Mängeln zwei Jahre Gewährleistung. Am 26./27.12. online.
+
+Aus der Liste vom 04.12.2026 noch offen: Heiligabend ist kein Feiertag, Böller nur drei Tage im Jahr, 1-Cent-Stück, Lichterkette, Pfandbons.
+
 ### Sparsam arbeiten (Wunsch des Nutzers)
 
 - Zuerst nur `CLAUDE.md` und diese Datei lesen, große Dateien (Szenen-Code, Drehbücher alter Videos) nur gezielt mit `grep` oder Zeilenbereichen öffnen.
