@@ -341,7 +341,12 @@ const CLOVER = grp(S, 0.205, 0, 1.275, 0.4);
   add(CLOVER, flat(rrS(-0.0008, -0.022, 0.0016, 0.02, 0.0007), 0.001), M(0x6fb98a), 0, 0, 0);}
 
 // ------------------------------------------------------------------ Hook: Start der roten Rakete und Explosion direkt vor der Kamera
-const L0 = 0.05, L1 = 0.42, L2 = 0.45, L3 = 1.2, BY = 1.55, BP = V3(HERO0.x, BY, A.z);
+// Die Rakete fliegt schräg nach oben (etwa 57°) in ihrer eigenen Spalte zwischen den Nachbarraketen und platzt oberhalb der Bildmitte, damit man den Flug im Raum sieht und sie über keine andere Rakete zieht
+const L0 = 0.05, L1 = 0.42, L2 = 0.45, L3 = 1.2, BY = 0.5, BP = V3(HERO0.x, BY, HERO0.z - 0.324);
+const P0 = V3(HERO0.x, 0, HERO0.z), DIR1 = BP.clone().sub(P0).normalize(), OEND = BP.clone().addScaledVector(DIR1, -0.285), HN = new THREE.Vector3().crossVectors(DIR1, V3(0, 1, 0)).normalize();
+const EL1 = Math.asin(DIR1.y), PSI1 = Math.atan2(DIR1.x, -DIR1.z), BR = 0.13, YUP = V3(0, 1, 0), RM = new THREE.Matrix4();
+const aim = (P, d) => {const zA = d.clone().negate(), xA = new THREE.Vector3().crossVectors(YUP, zA).normalize(), yA = new THREE.Vector3().crossVectors(zA, xA); RM.makeBasis(xA, yA, zA); P.quaternion.setFromRotationMatrix(RM);};
+const hrand = i => {const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x);};   // eigener Zufall, damit Konfetti und Rauch unverändert bleiben
 const PTS = (n) => {const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('pcol', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('psize', new THREE.BufferAttribute(new Float32Array(n), 1));
   const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {scale: {value: H / (2 * Math.tan(11 * PI / 180)) * PR}},
     vertexShader: 'attribute vec3 pcol;attribute float psize;varying vec3 vC;uniform float scale;void main(){vC=pcol;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=psize*scale/-mv.z;gl_Position=projectionMatrix*mv;}',
@@ -350,15 +355,21 @@ const PTS = (n) => {const g = new THREE.BufferGeometry(); g.setAttribute('positi
 const NB = 380, NTR = 9, BURST = PTS(NB * NTR), DIRS = [...Array(NB)].map(() => {const u = R() * 2 - 1, a = R() * PI * 2, s = Math.sqrt(1 - u * u); return [Math.cos(a) * s, u * 0.35, Math.sin(a) * s, 0.78 + 0.22 * R(), R()];});
 const NT = 170, TRAIL = PTS(NT), TRD = [...Array(NT)].map((_, i) => ({te: L2 - 0.15 + i * (L3 - L2 + 0.15) / NT, vx: (R() - 0.5) * 0.12, vz: (R() - 0.5) * 0.12, vy: -0.15 - R() * 0.2, k: R()}));
 const FLASH = new THREE.PointLight(0xff6a50, 0, 0, 2); FLASH.position.copy(BP); S.add(FLASH);
+// heller Rauchstreifen hinter der Rakete: zeigt die schräge Flugbahn im Raum
+const SMOKET0 = tex(128, 128, (g, w, h) => {for (let i = 0; i < 14; i++) {const x = 64 + (hrand(i + 200) - 0.5) * 40, y = 64 + (hrand(i + 300) - 0.5) * 40, r = 22 + hrand(i + 400) * 22, gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);}});
+const NTS = 18, TSMK = [...Array(NTS)].map((_, i) => {const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({map: SMOKET0, color: 0xd9dcea, transparent: true, opacity: 0, depthWrite: false}));
+  m.rotation.y = hrand(i) * 6; m.renderOrder = 4; m.visible = false; S.add(m); return {m, te: L2 + 0.04 + (i + 0.5) / NTS * (L3 - L2 - 0.06), dx: (hrand(i + 40) - 0.5) * 0.006, dz: (hrand(i + 80) - 0.5) * 0.006};});
 // brennende Zündschnur ab dem ersten Bild: kleine Funken und ein warmes Flackern
 const NF = 80, FUSE = PTS(NF), FD = [...Array(NF)].map(() => {const a = R() * PI * 2, sp = 0.05 + R() * 0.09; return {ph: R(), vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 0.04 + R() * 0.08, k: R()};});
 const FUSEL = new THREE.PointLight(0xffb060, 0, 0, 2); S.add(FUSEL); const FT = V3(0, 0.011, -0.146);
-const heroPath = u => V3(lerp(HERO0.x, BP.x, u), lerp(0, BY, u), lerp(HERO0.z, BP.z, u));
-function hook(v) {const P = HERO; let th = 0, pos = V3(HERO0.x, 0, HERO0.z);
-  const tilt = Math.atan2(HERO0.z - BP.z, BY), up = PI / 2 - tilt;
-  if (v >= L0) th = up * eio(seg(v, L0, L1)) + 0.03 * Math.sin(PI * seg(v, L1, L2));
-  const ur = ei(seg(v, L2, L3)); if (v >= L2) pos = heroPath(ur);
-  P.position.copy(pos); P.rotation.set(th, 0, 0); P.visible = v < L3;
+const heroPath = u => P0.clone().lerp(OEND, u).addScaledVector(HN, 0.01 * Math.sin(PI * u) ** 2);
+function hook(v) {const P = HERO; let pos = P0.clone(), dir;
+  if (v < L2) {const u = eio(seg(v, L0, L1)), el = EL1 * u + 0.035 * Math.sin(PI * seg(v, L1, L2)), ps = PSI1 * eio(seg(u, 0.35, 1));   // erst anheben, dann zur Seite drehen (sonst stößt der Kopf an die Nachbarrakete)
+    dir = V3(Math.cos(el) * Math.sin(ps), Math.sin(el), -Math.cos(el) * Math.cos(ps));}
+  else {const s0 = ei(seg(v, L2, L3)), s1 = Math.min(1, s0 + 0.002); pos = heroPath(s0); dir = heroPath(s1).sub(heroPath(Math.max(0, s1 - 0.004))).normalize();
+    dir.lerp(DIR1, 1 - sm(seg(v, L2, L2 + 0.12))).normalize();}
+  P.position.copy(pos); aim(P, dir); P.visible = v < L3;
   {P.updateMatrixWorld(true); const tip = P.localToWorld(FT.clone()), on = v < L2 + 0.04, a = FUSE.geometry.attributes;
     for (let i = 0; i < NF; i++) {const d = FD[i], age = ((v + 0.3 + d.ph * 0.28) % 0.28), f = on ? Math.pow(1 - age / 0.28, 1.4) : 0;
       a.position.setXYZ(i, tip.x + d.vx * age, Math.max(0.002, tip.y + d.vy * age - 0.6 * age * age), tip.z + d.vz * age); a.pcol.setXYZ(i, 1.0 * f, 0.78 * f, 0.42 * f); a.psize.setX(i, on ? 0.0026 + 0.0026 * d.k : 0);}
@@ -371,10 +382,12 @@ function hook(v) {const P = HERO; let th = 0, pos = V3(HERO0.x, 0, HERO0.z);
   // Explosion: Kugel aus Sternen, von oben gesehen ein voller Kreis, mit kurzen Schweifen
   {const a = BURST.geometry.attributes, tau = v - L3; for (let i = 0; i < NB; i++) for (let k = 0; k < NTR; k++) {const j = i * NTR + k, tt = tau - k * 0.022, d = DIRS[i];
       if (tau <= 0 || tt <= 0 || tt > 2.0) {a.psize.setX(j, 0); a.pcol.setXYZ(j, 0, 0, 0); continue;}
-      const rr = 0.16 * d[3] * (1 - Math.exp(-9 * tt)), x = BP.x + d[0] * rr, y = BP.y + d[1] * rr - 0.09 * tt * tt, z = BP.z + d[2] * rr;
+      const rr = BR * d[3] * (1 - Math.exp(-9 * tt)), x = BP.x + d[0] * rr, y = BP.y + d[1] * rr - 0.09 * tt * tt, z = BP.z + d[2] * rr;
       const life = 1.25 + 0.6 * d[4], f = Math.pow(clamp(1 - tt / life), 1.3) * Math.pow(1 - k / NTR, 1.6) * Math.min(1, 0.1 + tt / 0.08) * 1.25, hot = Math.exp(-tt * 11);
       a.position.setXYZ(j, x, y, z); a.pcol.setXYZ(j, f, f * (0.2 + 0.45 * hot), f * (0.08 + 0.3 * hot)); a.psize.setX(j, (k ? 0.0055 * (1 - 0.5 * k / NTR) : 0.0085) * (tt < life ? 1 : 0));}
-    a.position.needsUpdate = a.pcol.needsUpdate = a.psize.needsUpdate = true; FLASH.intensity = tau > 0 ? 14 * Math.exp(-tau * 3.2) * Math.min(1, tau / 0.04) : 0;}
+    a.position.needsUpdate = a.pcol.needsUpdate = a.psize.needsUpdate = true; FLASH.intensity = tau > 0 ? 2.2 * Math.exp(-tau * 3.2) * Math.min(1, tau / 0.04) : 0;}
+  for (const o of TSMK) {const age = v - o.te; if (age <= 0 || age > 2.6) {o.m.visible = false; continue;} const p = heroPath(ei(seg(o.te, L2, L3))), sz = 0.016 + 0.04 * eo(clamp(age / 1.4));
+    o.m.visible = true; o.m.material.opacity = 0.5 * Math.min(1, age / 0.08) * (1 - sm(clamp(age / 2.6))); o.m.scale.set(sz, 1, sz); o.m.position.set(p.x + o.dx * age * 10, Math.max(0.003, p.y - 0.012 * age), p.z + o.dz * age * 10);}
   HEROGONE.material.opacity = sm(seg(v, 2.0, 2.4));}
 
 // ------------------------------------------------------------------ Ende: Rauch (Feinstaub) zieht über den Tisch
