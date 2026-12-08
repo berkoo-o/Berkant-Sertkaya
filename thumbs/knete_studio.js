@@ -831,6 +831,49 @@ MOTIFS.gutschein = () => {   // Dein Gutschein läuft ab: der 50-€-Gutschein l
   VIEW = {az: -0.3, el: 0.42, fov: 24};
 };
 
+MOTIFS.silvester = () => {   // So viel Geld verballern wir: die rote Rakete (roter Faden wie im Video) steckt in der Sektflasche und startet aus einem Stapel Geldscheinen, darüber ein pastelliger Funkenstern; rechts die Batterie, links Münzen und Böller
+  plinth(2.7, 1.8, [[-1, -1], [1, 1]]);
+  // Stapel 50-€-Scheine, leicht verdreht
+  const note = (par, x, y, z, ry) => {const N = grp(par, x, y, z, ry); add(N, rbox(0.62, 0.016, 0.33, 0.006), clay(0xf2b880, {bumpScale: 0.7}), 0, 0.008, 0);
+    decal(N, 0.6, 0.31, tex(1200, 620, (g, w, h) => {g.strokeStyle = 'rgba(150,90,40,0.55)'; g.lineWidth = 14; g.strokeRect(24, 24, w - 48, h - 48); T2(g, '50', 170, 150, '800 170px "Inter Tight"', 'rgba(120,70,30,0.75)');
+      T2(g, '50', w - 150, h - 140, '800 120px "Inter Tight"', 'rgba(120,70,30,0.6)'); g.fillStyle = 'rgba(255,240,220,0.7)'; g.beginPath(); g.arc(w * 0.62, h * 0.48, 150, 0, 7); g.fill(); T2(g, 'EURO', w * 0.62, h * 0.5, '800 64px "Inter Tight"', 'rgba(120,70,30,0.55)');}), 0, 0.0165, 0, {rx: -PI / 2, bump: 0.25});};
+  for (let i = 0; i < 6; i++) note(S, -0.12 + (R() - 0.5) * 0.05, i * 0.017, 0.2 + (R() - 0.5) * 0.04, -0.15 + (R() - 0.5) * 0.22);
+  // Sektflasche auf dem Geldstapel, darin die rote Rakete
+  const B = grp(S, -0.12, 0.102, 0.2), bot = clay(0x5f9e7a, {roughness: 0.55, bumpScale: 0.6});
+  add(B, new THREE.CylinderGeometry(0.13, 0.135, 0.5, 32), bot, 0, 0.25, 0); add(B, new THREE.CylinderGeometry(0.05, 0.13, 0.2, 32), bot, 0, 0.6, 0); add(B, new THREE.CylinderGeometry(0.048, 0.05, 0.16, 24), bot, 0, 0.78, 0);
+  add(B, new THREE.CylinderGeometry(0.056, 0.05, 0.12, 24), clay(0xe8c86a, {bumpScale: 0.8}), 0, 0.8, 0);
+  add(B, new THREE.CylinderGeometry(0.137, 0.137, 0.2, 32, 1, true), clay(0xf6efe0, {bumpScale: 0.7}), 0, 0.28, 0);
+  decal(B, 0.16, 0.1, tex(400, 250, (g, w, h) => {T2(g, 'SEKT', w / 2, h / 2 + 6, '800 120px "Inter Tight"', '#3e5a48');}), 0, 0.28, 0.139, {bump: 0.2});
+  {const K = grp(B, 0, 0.86, 0, 0); K.rotation.z = -0.1; const st = clay(0xd9b57a, {bumpScale: 1.4});
+    add(K, new THREE.CylinderGeometry(0.017, 0.017, 0.62, 10), st, 0, 0.06, 0);   // Stab steckt mittig im Flaschenhals, die Rakete sitzt seitlich daran
+    const RX = -0.093; add(K, new THREE.CylinderGeometry(0.075, 0.075, 0.48, 28), redClay(), RX, 0.4, 0); add(K, new THREE.ConeGeometry(0.085, 0.2, 28), redClay(), RX, 0.74, 0);
+    for (const y of [0.24, 0.56]) add(K, new THREE.CylinderGeometry(0.078, 0.078, 0.035, 28), clay(0xf6efe0, {bumpScale: 0.6}), RX, y, 0);
+    for (let i = 0; i < 4; i++) {if (i === 0) continue; const f = add(K, new THREE.ConeGeometry(0.04, 0.12, 4), redClay(), RX + Math.cos(i * PI / 2) * 0.08, 0.2, Math.sin(i * PI / 2) * 0.08); f.rotation.y = -i * PI / 2; f.scale.z = 0.25;}
+    // Funkenstern über der Spitze: Kugeln auf dünnen Spuren in Gold, Rosa, Mint und Himmelblau
+    const cols = [0xf7dd7c, 0xf2a7c3, 0x9fe0c6, 0x9cc8f2, 0xffd2a6, 0xc4a8f0], C0 = new THREE.Vector3(RX, 1.24, 0);
+    for (let i = 0; i < 26; i++) {const u = (i + 0.5) / 26, th = Math.acos(1 - 2 * u), ph = i * 2.39996, d = new THREE.Vector3(Math.sin(th) * Math.cos(ph), Math.cos(th) * 0.8, Math.sin(th) * Math.sin(ph) * 0.55).normalize();
+      const L = 0.4 + R() * 0.1, c = clay(cols[i % cols.length], {bumpScale: 0.8, emissive: cols[i % cols.length], emissiveIntensity: 0.12});
+      const tr = add(K, new THREE.CylinderGeometry(0.008, 0.014, L * 0.72, 8), c, 0, 0, 0); tr.position.copy(C0).addScaledVector(d, L * 0.42); tr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      add(K, new THREE.SphereGeometry(0.036, 14, 10), c).position.copy(C0).addScaledVector(d, L * 0.84);}
+    add(K, new THREE.SphereGeometry(0.06, 18, 12), clay(0xfff2c8, {emissive: 0xffe9a8, emissiveIntensity: 0.35})).position.copy(C0);
+    for (let i = 0; i < 5; i++) add(K, new THREE.SphereGeometry(0.016 - i * 0.002, 10, 8), clay(0xf7dd7c, {emissive: 0xf7dd7c, emissiveIntensity: 0.2}), RX + (R() - 0.5) * 0.03, 0.88 + i * 0.05, (R() - 0.5) * 0.03);}
+  // Batterie rechts: Kartonwürfel mit 5×5 Rohren, Zündschnur
+  {const T = grp(S, 0.78, 0, 0.05, -0.35); add(T, rbox(0.56, 0.42, 0.56, 0.04), clay(0x8fb3e8, {bumpScale: 1.1}), 0, 0.21, 0);
+    add(T, rbox(0.57, 0.08, 0.57, 0.03), clay(0xf7dd7c, {bumpScale: 1.0}), 0, 0.3, 0);
+    for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) {add(T, new THREE.CylinderGeometry(0.038, 0.038, 0.03, 16), clay(0xf6efe0, {bumpScale: 0.6}), -0.2 + i * 0.1, 0.43, -0.2 + k * 0.1); add(T, new THREE.CylinderGeometry(0.024, 0.024, 0.032, 14), clay(0x3e3f5a), -0.2 + i * 0.1, 0.434, -0.2 + k * 0.1);}
+    tubeM([[0.98, 0.05, 0.25], [1.08, 0.03, 0.36], [1.12, 0.012, 0.5]].map(([x, y, z]) => [x, y, z]), 0.008, clay(0x8a5636));
+    decal(T, 0.4, 0.12, tex(800, 240, (g, w, h) => {T2(g, 'BATTERIE', w / 2, h / 2 + 6, '800 120px "Inter Tight"', '#2b3a64');}), 0, 0.15, 0.282, {bump: 0.2});}
+  // Münzen und zwei Böller links vorn
+  coins(S, -0.82, 0.5, 6); coins(S, -0.6, 0.62, 3); coins(S, -0.95, 0.22, 2);
+  for (const [x, z, ry, c] of [[-0.86, -0.25, 0.5, 0xf2a7c3], [-0.62, -0.38, -0.3, 0x9fe0c6]]) {const G = grp(S, x, 0.045, z, ry);
+    add(G, new THREE.CylinderGeometry(0.045, 0.045, 0.26, 20).rotateZ(PI / 2), clay(c, {bumpScale: 0.9}), 0, 0, 0); add(G, new THREE.CylinderGeometry(0.047, 0.047, 0.05, 20).rotateZ(PI / 2), clay(0xf6efe0), 0.05, 0, 0);
+    add(G, new THREE.CylinderGeometry(0.007, 0.007, 0.08, 8).rotateZ(PI / 2), clay(0x8a5636), 0.17, 0, 0);}
+  // Konfetti auf der Platte
+  for (let i = 0; i < 60; i++) {const x = (R() - 0.5) * 2.3, z = (R() - 0.5) * 1.4; if (Math.hypot(x + 0.12, z - 0.2) < 0.42 || (Math.abs(x - 0.78) < 0.42 && Math.abs(z - 0.05) < 0.42) || Math.hypot(x + 0.8, z - 0.45) < 0.3) continue;
+    const c = add(S, rbox(0.05, 0.012, 0.025, 0.004), clay([0xf7dd7c, 0xf2a7c3, 0x9fe0c6, 0x9cc8f2, 0xc4a8f0][i % 5], {bumpScale: 0.5}), x, 0.006, z); c.rotation.y = R() * PI;}
+  VIEW = {az: -0.28, el: 0.3, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
