@@ -34,12 +34,16 @@ const grid = () => tex(512, 512, (g, w, h) => {g.fillStyle = '#000'; g.fillRect(
 const std = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: 0.85, ...o});
 const glow = (c, k = 1.5) => new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: k, roughness: 0.5});
 const S = {
-  1: {light: true, bloom: 0, exp: 0.92, env: 0.4,
-    bg: (g, w, h) => {const r = g.createRadialGradient(w / 2, h * 0.47, 80, w / 2, h * 0.47, h * 0.75); r.addColorStop(0, '#f7f4ef'); r.addColorStop(0.6, '#e8e3da'); r.addColorStop(1, '#d3ccc0'); g.fillStyle = r; g.fillRect(0, 0, w, h);},
-    floor: std(0xffffff, {map: wood('#e9d7b4', '#b48a55')}), base: std(0xddc79e, {map: wood('#dcc59c', '#a87d4a')}), wall: std(0xf2efe9), trim: std(0xe2ddd4), tier: std(0xe9e5de), desk: std(0xfbfaf7),
-    seat: std(0xf3f1ed), seatOn: std(0x3a3b45, {roughness: 0.6}), fig: () => std(0xf8f7f4), skin: () => std(0xf8f7f4), pres: std(0xf3f0ea), glass: std(0xcfe2ee, {transparent: true, opacity: 0.45, roughness: 0.1}),
-    win: std(0xdfeaf2, {roughness: 0.2}), board: ['#fbfaf7', '#1b1b22', '#8a8478'], plant: std(0xb9cdb0), pot: std(0xd9d3c8), beaconOff: std(0x7a2a2e),
-    lights() {scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.7)); const k = new THREE.DirectionalLight(0xfff0dc, 3.2); k.position.set(-3.6, 5.2, 3.0); return k;}, alarmK: 9},
+  1: {light: true, bloom: 0, exp: 0.95, env: 0.45,
+    bg: (g, w, h) => {const r = g.createRadialGradient(w / 2, h * 0.47, 80, w / 2, h * 0.47, h * 0.75); r.addColorStop(0, '#f7f4ef'); r.addColorStop(0.6, '#e9e4db'); r.addColorStop(1, '#d6cfc3'); g.fillStyle = r; g.fillRect(0, 0, w, h);},
+    floor: std(0xffffff, {map: wood('#e9d7b4', '#b48a55')}), base: std(0xddc79e, {map: wood('#dcc59c', '#a87d4a')}), wall: std(0xf4f1ec), trim: std(0xe2ddd4), tier: std(0xedeae4), desk: std(0xffffff, {map: wood('#eedcbb', '#c09868')}),
+    carpet: std(0x93a7dc, {roughness: 0.95}), wains: std(0xffffff, {map: wood('#e3cba0', '#a87d4a')}),
+    seat: std(0x5f7cc4, {roughness: 0.7}), seatOn: std(0xf4b42e, {roughness: 0.55, emissive: 0xf4b42e, emissiveIntensity: 0.22}),
+    fig: () => std([0x6f8fd8, 0xf29a76, 0x8fcaa6, 0xbf9be6, 0xf1cf5e, 0x56688f, 0xe9a8c2, 0x6cc0c6, 0x9a8f7c][Math.floor(R() * 9)], {roughness: 0.75}),
+    skin: () => std([0xf3d2b4, 0xe5b892, 0xc99a72, 0x9c6c4c][Math.floor(R() * 4)], {roughness: 0.7}), pres: std(0xffffff, {map: wood('#e2c79a', '#a87d4a')}), presFront: std(0x6a86cf, {roughness: 0.7}),
+    glass: std(0xcfe2ee, {transparent: true, opacity: 0.45, roughness: 0.1}), win: std(0xa9d2f0, {roughness: 0.15, emissive: 0x9fd0ff, emissiveIntensity: 0.25}), board: ['#ffffff', '#1b1b22', '#8a8478'],
+    plant: std(0x6fb36c), pot: std(0xd9946c), beaconOff: std(0x7a2a2e), folders: [0x6f8fd8, 0xf1cf5e, 0x8fcaa6, 0xf29a76, 0xbf9be6, 0xffffff],
+    lights() {scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.75)); const k = new THREE.DirectionalLight(0xfff0dc, 3.1); k.position.set(-3.6, 5.2, 3.0); return k;}, alarmK: 16},
   2: {light: false, bloom: 0.95, exp: 1.05, env: 0.35,
     bg: (g, w, h) => {const r = g.createRadialGradient(w / 2, h * 0.5, 60, w / 2, h * 0.5, h * 0.8); r.addColorStop(0, '#13214a'); r.addColorStop(0.5, '#0a1230'); r.addColorStop(1, '#03050d'); g.fillStyle = r; g.fillRect(0, 0, w, h);
       g.globalAlpha = 0.5; for (let i = 0; i < 120; i++) {g.fillStyle = '#6fd2ff'; g.fillRect(R() * w, R() * h, 2, 2);} g.globalAlpha = 1;},
@@ -86,11 +90,13 @@ add(G, rbox(X1 - X0, 0.05, 0.13, 0.015), S.trim, 0, WH + 0.02, Z0 + 0.05); add(G
 for (const x of [-1.85, 1.85]) {add(G, rbox(0.34, 0.95, 0.02, 0.01), S.win, x, 0.68, Z0 + 0.11, false); add(G, rbox(0.4, 0.04, 0.05, 0.01), S.trim, x, 0.19, Z0 + 0.12);}
 for (const z of [0.25, 0.75]) {add(G, rbox(0.02, 0.95, 0.3, 0.01), S.win, X0 + 0.11, 0.68, z, false); add(G, rbox(0.05, 0.04, 0.36, 0.01), S.trim, X0 + 0.12, 0.19, z);}
 // steps for the rows (annulus sectors), desks and chairs: 83 seats in five rows (10/13/17/20/23)
+if (S.wains) {add(G, rbox(X1 - X0 - 0.12, 0.3, 0.02, 0.008), S.wains, 0.06, 0.15, Z0 + 0.11); add(G, rbox(0.02, 0.3, Z1 - Z0 - 0.12, 0.008), S.wains, X0 + 0.11, 0.15, (Z0 + Z1) / 2 + 0.06);}
 const CC = V3(0, 0, -1.05), A = 80 * PI / 180, RAD = [0.78, 1.04, 1.3, 1.56, 1.82], CNT = [10, 13, 17, 20, 23];
 function arcSlab(r0, r1, a0, a1, h, seg = 48) {const pts = []; for (let i = 0; i <= seg; i++) {const t = a0 + (a1 - a0) * i / seg; pts.push(new THREE.Vector2(r1 * Math.sin(t), -r1 * Math.cos(t)));}
   for (let i = seg; i >= 0; i--) {const t = a0 + (a1 - a0) * i / seg; pts.push(new THREE.Vector2(r0 * Math.sin(t), -r0 * Math.cos(t)));}
   const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), {depth: h, bevelEnabled: false, curveSegments: 1}); g.rotateX(-PI / 2); return g;}
 const SEATS = [];
+if (S.carpet) add(G, arcSlab(0.42, 2.02, -A - 0.12, A + 0.12, 0.006, 64), S.carpet, CC.x, 0, CC.z);
 RAD.forEach((r, i) => {const hT = 0.035 * (i + 1); add(G, arcSlab(r - 0.18, r + 0.12, -A - 0.06, A + 0.06, hT), S.tier, CC.x, 0, CC.z);
   add(G, arcSlab(r - 0.19, r - 0.12, -A - 0.04, A + 0.04, 0.1), S.desk, CC.x, hT, CC.z);
   for (let k = 0; k < CNT[i]; k++) {const th = -A + 2 * A * (k + 0.5) / CNT[i], C = grp(G, CC.x + r * Math.sin(th), hT, CC.z + r * Math.cos(th), th + PI);
@@ -100,7 +106,10 @@ const byTh = [...SEATS].sort((a, b) => b.th - a.th); byTh.slice(0, 39).forEach(s
 for (const s of [SEATS.find(q => q.row === 1 && q.k === 2), SEATS.find(q => q.row === 3 && q.k === 6)]) s.extra = true;
 // chairs and seated figures
 const figGeo = {body: new THREE.CapsuleGeometry(0.046, 0.065, 4, 10), head: new THREE.SphereGeometry(0.036, 14, 10), leg: new THREE.CylinderGeometry(0.018, 0.017, 0.1, 8), arm: new THREE.CapsuleGeometry(0.012, 0.07, 3, 6)};
-function chair(s, on) {const m = on ? S.seatOn : S.seat; add(s.C, rbox(0.1, 0.03, 0.09, 0.01), m, 0, 0.055, 0); add(s.C, rbox(0.1, 0.1, 0.022, 0.01), m, 0, 0.11, -0.045); add(s.C, new THREE.CylinderGeometry(0.008, 0.008, 0.05, 6), S.trim, 0, 0.025, 0);}
+const micM = std(0x2b2c33, {roughness: 0.5}), micGeo = new THREE.CylinderGeometry(0.0025, 0.0025, 0.07, 5), micHead = new THREE.SphereGeometry(0.007, 8, 6), foldGeo = new THREE.BoxGeometry(0.06, 0.006, 0.045);
+function chair(s, on) {const m = on ? S.seatOn : S.seat;
+  {const dy = 0.1 - s.hT * 0 + 0.0; const f = add(s.C, foldGeo, S.folders ? std(S.folders[Math.floor(R() * S.folders.length)], {roughness: 0.8}) : S.desk, 0.015, 0.103, 0.125); f.rotation.y = (R() - 0.5) * 0.4;
+    const mc = add(s.C, micGeo, micM, -0.035, 0.125, 0.115, false); mc.rotation.x = 0.5; add(s.C, micHead, micM, -0.035, 0.155, 0.13, false);} add(s.C, rbox(0.1, 0.03, 0.09, 0.01), m, 0, 0.055, 0); add(s.C, rbox(0.1, 0.1, 0.022, 0.01), m, 0, 0.11, -0.045); add(s.C, new THREE.CylinderGeometry(0.008, 0.008, 0.05, 6), S.trim, 0, 0.025, 0);}
 function seated(par, x, y, z) {const P = grp(par, x, y, z); add(P, figGeo.body, S.fig(), 0, 0.125, 0.005); add(P, figGeo.head, S.skin(), 0, 0.22, 0.01); return P;}
 function standing(par, x, z, ry, o = {}) {const P = grp(par, x, 0, z, ry), body = S.fig(), skin = S.skin(); P.scale.setScalar(o.s || 1.25);
   for (const sx of [-1, 1]) {const L = add(P, figGeo.leg, ST === 2 ? body : S.trim, sx * 0.019, 0.05, 0); if (o.walk) L.rotation.x = sx * 0.35;}
@@ -110,7 +119,7 @@ function standing(par, x, z, ry, o = {}) {const P = grp(par, x, 0, z, ry), body 
 SEATS.forEach(s => {const on = MO === 1 && (s.afd || s.extra); chair(s, on); if (MO === 1 || s.afd) seated(s.C, 0, 0, 0.0);});
 
 // Präsidium (raised desk), the speaker's desk, the ballot box
-const PZ = -1.78; add(G, rbox(2.0, 0.16, 0.6, 0.02), S.tier, 0, 0.08, PZ); add(G, rbox(1.8, 0.2, 0.09, 0.02), S.pres, 0, 0.26, PZ + 0.24);
+const PZ = -1.78; add(G, rbox(2.0, 0.16, 0.6, 0.02), S.tier, 0, 0.08, PZ); add(G, rbox(1.8, 0.2, 0.09, 0.02), S.pres, 0, 0.26, PZ + 0.24); if (S.presFront) add(G, rbox(1.4, 0.1, 0.01, 0.004), S.presFront, 0, 0.26, PZ + 0.29);
 for (const x of [-0.45, 0, 0.45]) {const c = grp(G, x, 0.16, PZ - 0.04, 0); add(c, rbox(0.11, 0.14, 0.03, 0.01), S.seat, 0, 0.1, -0.05); seated(G, x, 0.16, PZ - 0.04);}
 add(G, rbox(0.22, 0.2, 0.12, 0.02), S.pres, 0, 0.1, -0.98); add(G, rbox(0.26, 0.022, 0.15, 0.01), S.desk, 0, 0.205, -0.98).rotation.x = 0.2;
 add(G, new THREE.CylinderGeometry(0.004, 0.004, 0.09, 6), S.trim, 0.06, 0.25, -0.98).rotation.x = -0.4;
@@ -151,6 +160,19 @@ if (ALARM) {const L = new THREE.PointLight(0xff2a2a, S.alarmK, 3.6, 1.6); L.posi
 // plants in the corners
 for (const [x, z] of [[2.15, -1.95], [2.2, 0.9], [-2.12, -1.95]]) {const P = grp(G, x, 0, z); add(P, new THREE.CylinderGeometry(0.07, 0.055, 0.12, 12), S.pot, 0, 0.06, 0);
   for (let i = 0; i < 4; i++) {const b = add(P, new THREE.IcosahedronGeometry(0.075, ST === 3 ? 0 : 1), S.plant, (R() - 0.5) * 0.08, 0.17 + i * 0.05, (R() - 0.5) * 0.08); b.scale.y = 1.2;}}
+
+// wall clock, press cameras on tripods with their operators (front right)
+{const C = grp(G, -1.2, 1.08, Z0 + 0.11); add(C, new THREE.CylinderGeometry(0.1, 0.1, 0.025, 32).rotateX(PI / 2), S.trim, 0, 0, 0);
+  const face = tex(256, 256, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.strokeStyle = '#2b2b33'; g.lineCap = 'round';
+    for (let i = 0; i < 12; i++) {const a = i * PI / 6; g.lineWidth = i % 3 ? 5 : 9; g.beginPath(); g.moveTo(128 + Math.sin(a) * 96, 128 - Math.cos(a) * 96); g.lineTo(128 + Math.sin(a) * 112, 128 - Math.cos(a) * 112); g.stroke();}
+    const hand = (a, l, wd) => {g.lineWidth = wd; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(a) * l, 128 - Math.cos(a) * l); g.stroke();}; hand((13 + 50 / 60) / 12 * 2 * PI, 60, 10); hand(50 / 60 * 2 * PI, 92, 7);});
+  add(C, new THREE.CircleGeometry(0.09, 32), new THREE.MeshStandardMaterial({map: face, roughness: 0.6}), 0, 0, 0.014, false);}
+const camM = std(0x34363f, {roughness: 0.45, metalness: 0.3});
+for (const [x, z, ry] of [[1.98, 0.55, -2.3], [2.16, -0.2, -1.75]]) {const T = grp(G, x, 0, z, ry);
+  for (let i = 0; i < 3; i++) {const a = i * 2 * PI / 3, L = add(T, new THREE.CylinderGeometry(0.005, 0.005, 0.3, 5), camM, Math.sin(a) * 0.05, 0.14, Math.cos(a) * 0.05, false); L.rotation.set(Math.cos(a) * 0.32, 0, -Math.sin(a) * 0.32);}
+  add(T, rbox(0.07, 0.07, 0.13, 0.012), camM, 0, 0.32, 0.01); add(T, new THREE.CylinderGeometry(0.022, 0.026, 0.06, 14).rotateX(PI / 2), camM, 0, 0.325, 0.1);
+  if (S.folders) add(T, rbox(0.072, 0.012, 0.09, 0.004), std(0x6cc0c6), 0, 0.36, 0.0);
+  standing(T, 0, -0.14, 0, {s: 1.2});}
 
 // ------------------------------------------------------------------ camera: fit the hall into the free band between the top text and the subtitles
 function fit(pts, az, el, band = {}) {const B = {x0: 70, x1: 1010, y0: 560, y1: 1380, ...band}, c = new THREE.PerspectiveCamera(26, W / H, 0.05, 80);
