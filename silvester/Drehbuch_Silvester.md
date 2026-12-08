@@ -23,9 +23,10 @@ Variante 1. Sie verbindet die große Zahl sofort mit dem Bild (Raketen steigen a
 | 12–17 s | Die Kamera gleitet nach rechts zu fünf Papierfiguren: Baby, Kind, Mutter, Vater und Oma mit Stock. Sie erscheinen nacheinander, dann legen sich vor jede Figur eine 2-Euro-Münze, 20 Cent und 10 Cent. Große Zahl „2,30 €“ mit „pro Kopf, vom Baby bis zur Oma“. | „Das sind rund 2 Euro 30 für jeden Menschen im Land, vom Baby bis zur Oma.“ |
 | 17–22 s | Unten links wachsen drei Raketen als Balken aus einer Grundlinie: 180 Mio. € (2023/24) und 197 Mio. € (2024/25) in Gold, 192 Mio. € (2025/26) in Rot. Die Länge passt zum Umsatz, über jeder Rakete liegt ein Kärtchen mit dem Betrag, darunter das Jahr. Auf den Rekord 197 klebt ein goldener Stern. Große Zahl „197 Mio. €“ mit „Rekord zum Jahreswechsel 2024/25“. | „Ein Jahr davor waren es sogar 197 Millionen, so viel wie noch nie.“ |
 | 22–26 s | Unten rechts steht ein offener Karton. In einer Welle füllen sich 99 von 100 Plätzen mit bunten Böllern, der letzte Platz bleibt leer und ist rot gestrichelt umrandet, der hundertste Böller liegt mit dem Kärtchen „1 %“ neben dem Karton. Unter dem Karton liegt das Etikett „Herkunft: China“. Große Zahl „99 %“ mit „der importierten Böller und Raketen kamen 2024 aus China“. | „Und die Raketen, die Deutschland einführt, kommen fast alle aus China.“ |
-| 26–32 s | Die Kamera fährt zurück und zeigt den ganzen Tisch mit allen vier Stationen. Grauer Rauch zieht langsam von links über das Papier. Große Zahl „2.050 t“ mit „Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester“. | „Mit dem Geld gehen übrigens auch rund 2000 Tonnen Feinstaub in die Luft, das meiste davon in der Silvesternacht.“ |
-| 32–35 s | Der Rauch lichtet sich etwas, oben steht der Titel „Wie viel gibst du für Silvester aus?“. | „Wie viel gibst du für Silvester aus?“ |
-| 35–38 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % in Nachtblau abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
+| 26–33 s | Die Kamera fährt zurück und zeigt den ganzen Tisch mit allen Stationen. Grauer Rauch zieht langsam über das Papier. Große Zahl „2.050 t“ mit „Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester“. | „Mit dem Geld gehen übrigens auch rund 2000 Tonnen Feinstaub in die Luft, das meiste davon in der Silvesternacht.“ |
+| 33–38 s | Der Rauch verzieht sich, die Kamera gleitet nach unten zu Station E. Ein Klemmbrett mit der Petition „Bundesweites Böllerverbot, jetzt!“ (über 3,4 Mio. Unterschriften) erscheint, daneben setzt sich ein Tortendiagramm Stück für Stück zusammen: 69 % dafür in Gold, 24 % dagegen in Blau, 7 % weiß nicht in Hellgrau, darunter die Legende mit der Quelle. Große Zahl „69 %“ mit „für ein Böllerverbot für Privatleute (Umfrage, November 2026)“. | „In einer neuen Umfrage sind 69 Prozent für ein Böllerverbot für Privatleute.“ |
+| 38–44 s | Die Kamera zieht etwas auf, darunter erscheint eine Abstimmungskarte „Kontrolliertes Böllern?“ mit zwei leeren Kästchen („Ja, nur an festen Plätzen“ und „Nein, jeder darf selbst zünden“), daneben legt sich ein grüner Stift ab. Titel „Bist du für kontrolliertes Böllern?“. | „Und du? Bist du für kontrolliertes Böllern an festen Plätzen, oder soll jeder selbst zünden dürfen?“ |
+| 44–47 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % in Nachtblau abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
 
 ## D – Sprechertext für Tom (Tom Magic, eleven_v4, natürliches Tempo)
 
@@ -46,6 +47,8 @@ Ergänzt am 08.12.2026 auf Wunsch des Nutzers („Erwähne noch, ob ihr für ein
 - **Station B, oben rechts:** fünf flache Papierfiguren in Pastellfarben vom Baby bis zur Oma, davor je 2 €, 20 Cent und 10 Cent.
 - **Station C, unten links:** drei Raketen als Balken, die Länge proportional zum Umsatz (die Achse beginnt bei null, damit die Unterschiede nicht übertrieben wirken), Betragskärtchen, Jahreskärtchen, Grundlinie und ein goldener Rekordstern.
 - **Station D, unten rechts:** Karton mit 10 × 10 Plätzen, 99 Böller in Gelb, Blau, Weiß und Grün, ein leerer Platz mit rotem gestricheltem Umriss, der hundertste Böller mit Kärtchen „1 %“ daneben, Etikett „Herkunft: China“.
+- **Station E, ganz unten (Umfrage):** Tortendiagramm 69/24/7 aus drei flachen Papierstücken mit Legende und Quellenzeile, Klemmbrett mit Petition und dunkelblauem Kugelschreiber, Abstimmungskarte für die Schlussfrage und ein grüner Stift. Die Kästchen bleiben leer, die Antwort kommt in die Kommentare.
+- **Details überall:** Gesichter, Haare und Accessoires an den Figuren (Schnuller, Partyhut, Ohrringe, Krawatte, Brille), Preisaufkleber auf Batterie, Böllern und Wunderkerzen, gestricheltes Raster mit Werten unter den Balken-Raketen, Trennstege und Klebeband im Karton, Etikett „Herkunft: China · Ningbo → Hamburg · Feuerwerk Kat. F2“ mit Strichcode, dazu Konfetti, Pailletten, kleine Sterne und Luftschlangen auf dem freien Papier (nie unter oder auf einem Gegenstand).
 - **Feuerwerk:** Nur eine Explosion, die rote Rakete im Hook. Sie platzt etwa auf halber Höhe zwischen Tisch und Kamera, deshalb sieht man von oben einen vollen Kreis aus roten Funken mit kurzen Schweifen, der kurz weiß glüht und das Papier rot anleuchtet. Alles wird aus der Zeit berechnet, damit jedes Bild gleich aussieht, egal in welcher Reihenfolge es gerendert wird.
 - **Rauch:** Weiche graue Schwaden ziehen am Ende über den Tisch und lichten sich zur Schlussfrage wieder etwas.
 
@@ -58,17 +61,18 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen):
 
 ## G – Animation und Kamera
 
-- Die Kamera schaut immer streng von oben und gleitet ohne Schnitte von Station zu Station (A, Kassenbon, B, C, D), zwischen den Stationen hebt sie sich leicht an. Am Ende fährt sie zurück und zeigt den ganzen Tisch.
+- Die Kamera schaut immer streng von oben und gleitet ohne Schnitte von Station zu Station (A, Kassenbon, B, C, D), zwischen den Stationen hebt sie sich leicht an. Dann fährt sie zurück und zeigt den ganzen Tisch im Rauch, gleitet danach zu Station E und am Ende noch einmal zurück auf den ganzen Tisch.
 - Dinge erscheinen mit einem kurzen „Pop“ (wachsen mit leichtem Nachfedern aus ihrer Mitte), die Balken-Raketen wachsen von ihrem Stabende aus nach oben, die Böller füllen den Karton als diagonale Welle.
 - Die rote Rakete dreht sich um ihr Stabende nach oben, steigt beschleunigt mit einer goldenen Funkenspur auf und verschwindet im Moment der Explosion. Der gestrichelte Umriss blendet erst ein, wenn die Funken verglüht sind.
-- Texte: Titel oben links, große Zahlen mit kurzer Erklärzeile (die 192 zählt hoch), Untertitel unten als weiße Zeile, Quellenzeile „Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt · Stand 07.12.2026 · Modell vereinfacht“, Logo „function.“ unten links in Rot.
+- Texte: Titel oben links, große Zahlen mit kurzer Erklärzeile (die 192 zählt hoch), Untertitel unten als weiße Zeile, Quellenzeile „Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt, YouGov im Auftrag von GdP Berlin und innn.it (11/2026) · Stand 08.12.2026 · Modell vereinfacht“, Logo „function.“ unten links in Rot.
 - Prüfung vor dem Rendern: `window.CHECK(v)` vergleicht die Grundflächen aller festen Dinge zu jeder Zeit (keine Überschneidungen), dazu Kontaktbögen alle 0,3 s.
 
 ## H – Übergänge und Sounddesign
 
 - Hook: ein kurzes Zischen, wenn sich die Rakete aufrichtet, ein Pfeifen beim Aufsteigen und ein kräftiger, aber nicht zu lauter Knall mit Knistern bei der Explosion.
 - Kassenbon: leises Papierrascheln beim Ausrollen. Münzen: ein paar leise Münzklänge, nicht bei jeder Münze. Balken: ein weiches „Plopp“ pro Rakete, beim Rekordstern ein kleiner Glanzton. Karton: ein einziges leises Rascheln für die ganze Welle.
-- Rauch: ein leises, tiefes Rauschen. Übergänge zwischen den Stationen mit dem Nutzer-Sound `whoosh.mp3`, nur bei den größeren Fahrten.
+- Rauch: ein leises, weiches Windrauschen. Übergänge zwischen den Stationen mit dem Nutzer-Sound `whoosh.mp3`, nur bei den Fahrten zu B, C, D und E.
+- Station E: leises Papiergeräusch für Klemmbrett und Abstimmungskarte, ein weiches „Plopp“ je Tortenstück, ein kurzes Klacken, wenn der Stift liegt. Die genaue Liste mit Zeiten steht in `SOUNDS.md`.
 - Musik „Radar Focus“ wie immer leise unter der Stimme, Effekte klar unter der Stimme.
 
 ## I – TikTok-Titel, Beschreibung und Hashtags
