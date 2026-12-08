@@ -29,12 +29,14 @@ Variante 1. Sie verbindet die große Zahl sofort mit dem Bild (Raketen steigen a
 
 ## D – Sprechertext für Tom (Tom Magic, eleven_v4, natürliches Tempo)
 
+Ergänzt am 08.12.2026 auf Wunsch des Nutzers („Erwähne noch, ob ihr für ein kontrolliertes Böllern seid“): Die Schlussfrage fragt jetzt nach kontrolliertem Böllern, davor steht die neue Umfrage. Die Frage nach den eigenen Ausgaben steht im angepinnten Kommentar.
+
 ```
 [curious] In einer einzigen Nacht schießt Deutschland hundertzweiundneunzig Millionen Euro in den Himmel. [short pause] [explaining] So viel haben wir zum letzten Jahreswechsel für Böller und Raketen ausgegeben, sagt der Verband der pyrotechnischen Industrie. Das sind rund zwei Euro dreißig für jeden Menschen im Land, vom Baby bis zur Oma.
 
 [short pause] Ein Jahr davor waren es sogar hundertsiebenundneunzig Millionen, so viel wie noch nie. Und die Raketen, die Deutschland einführt, kommen fast alle aus China. [short pause] Mit dem Geld gehen übrigens auch rund zweitausend Tonnen Feinstaub in die Luft, das meiste davon in der Silvesternacht.
 
-[curious] Wie viel gibst du für Silvester aus?
+[short pause] In einer neuen Umfrage sind neunundsechzig Prozent für ein Böllerverbot für Privatleute. [curious] Und du? Bist du für kontrolliertes Böllern an festen Plätzen, oder soll jeder selbst zünden dürfen?
 ```
 
 ## E – Szenenplan (Knolling auf dunkelblauem Papier, `silvester/knolling.html`)
@@ -74,6 +76,8 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen):
 Die Texte für alle Kanäle kommen nach der Freigabe nach `silvester/social/Texte.md`.
 
 ## Faktencheck
+
+- **Umfrage Böllerverbot (neu, 08.12.2026):** YouGov im Auftrag der Gewerkschaft der Polizei Berlin und der Plattform innn.it, online vom 13. bis 16. November 2026, 2.329 Menschen ab 18 Jahren. 69 Prozent sind für ein bundesweites Böllerverbot für Privatleute, 24 Prozent dagegen, 7 Prozent unentschieden. Die Petition „Bundesweites Böllerverbot, jetzt!“ hat mehr als 3,4 Millionen Unterschriften. Im Video wird der Auftraggeber in der Quellenzeile genannt, weil die Umfrage von Befürwortern eines Verbots beauftragt wurde. Quellen: Stuttgarter Zeitung („Umfrage vor Silvester: 69 Prozent für Böllerverbot“, 01.12.2026), Berliner Zeitung, ZDFheute, Pressemitteilung der GdP Berlin vom 01.12.2026.
 
 - **192 Millionen Euro (Jahreswechsel 2025/26):** Pressemitteilung des Verbands der pyrotechnischen Industrie (VPI), „Silvesterfeuerwerk: Umsatz auf hohem Niveau“: „Unterm Strich steht damit ein Gesamtumsatz von 192 Millionen Euro zum Jahreswechsel 2025/26.“ Es ist eine Angabe der Branche selbst.
 - **197 Millionen Euro (2024/25) als Rekord, 180 Millionen (2023/24):** VPI, berichtet unter anderem von Lebensmittel Praxis („Pyrotechnik-Branche schaffte 2024 einen Rekordumsatz“).

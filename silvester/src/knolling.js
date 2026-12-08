@@ -7,7 +7,8 @@
 // Station C: drei Raketen als Balken (180, 197 und 192 Mio. €), Rekordstern auf 197.
 // Station D: Karton mit 99 Böllern, ein Platz leer (rot gestrichelt), der hundertste liegt daneben, Etikett „Herkunft: China“.
 // Ende: Die Kamera zeigt alles, Rauch zieht über den Tisch.
-// Zeiten in TL sind vorläufig und werden an Toms Wortzeiten angepasst; im Video beginnt die Stimme bei 0,15 s.
+// Station E (seit 08.12.2026): Umfrage als Tortendiagramm (69 % für ein Böllerverbot für Privatleute), Petition auf dem Klemmbrett, Abstimmungskarte „Kontrolliertes Böllern?“.
+// Zeiten in TL sind Stimm-Zeiten aus voice/words.json (Tom, Take 2); im Video beginnt die Stimme bei 0,15 s.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -22,7 +23,7 @@ let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const $ = id => document.getElementById(id);
 // vorläufige Stimm-Zeiten der Sätze (s2 „So viel haben wir …“, s3 „Das sind rund 2,30 Euro …“, s4 „Ein Jahr davor …“, s5 „Und die Raketen …“, s6 „Mit dem Geld …“, s7 Frage, O Outro)
-const TL = {s2: 5.6, s3: 12.3, s4: 17.3, s5: 22.1, s6: 26.0, s7: 32.4, O: 34.6}; const VO = 0.15, OUT0 = TL.O, END_V = TL.O + 3.3; window.TL = TL;
+const TL = {s2: 5.63, s3: 12.5, s4: 17.66, s5: 22.68, s6: 26.6, s7: 33.1, s8: 38.1, O: 43.85}; const VO = 0.15, OUT0 = TL.O, END_V = TL.O + 3.3; window.TL = TL;
 
 const tex = (w, h, draw, rep) => {const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; if (rep) {t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]);} return t;};
@@ -38,6 +39,7 @@ const flat = (sh, th) => new THREE.ExtrudeGeometry(sh, {depth: th, bevelEnabled:
 const rrS = (x, y, w, h, r, s = new THREE.Shape()) => {r = Math.min(r, w / 2, h / 2); s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
   s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;};
 const circS = (x, y, r) => {const s = new THREE.Shape(); s.absarc(x, y, r, 0, PI * 2, false); return s;};
+const NZ_ = (() => {const t = tex(512, 512, g => {g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 30000; i++) {const v = R() < 0.5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},0.3)`; g.fillRect(R() * 512, R() * 512, 1 + R() * 2, 1 + R() * 2);}}, [1, 1]); t.colorSpace = THREE.NoColorSpace; return t;})();
 // Papierkarte mit Text (liegt flach, Dicke 0.8 mm)
 const card = (par, w, d, draw, x, z, ry = 0, px = 3200) => {const t = tex(Math.round(w * px), Math.round(d * px), draw); const s = M(0xf3efe6, {roughness: 0.8});
   const m = add(par, new THREE.BoxGeometry(w, 0.0008, d), [s, s, M(0xffffff, {map: t, roughness: 0.75}), s, s, s], x, 0.0004, z); m.rotation.y = ry; return m;};
@@ -50,9 +52,9 @@ const PAPER = '#1b2a5c';
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.32; scene.background = new THREE.Color(0x111a3a);
 const cam = new THREE.PerspectiveCamera(22, W / H, 0.05, 30);
 scene.add(new THREE.HemisphereLight(0xe4e9ff, 0x1b2a5c, 1.15));
-const sun = new THREE.DirectionalLight(0xfff2de, 3.0); sun.position.set(-1.3, 3.3, -1.0); sun.target.position.set(0, 0, 0); sun.castShadow = true;
+const sun = new THREE.DirectionalLight(0xfff2de, 3.0); sun.position.set(-1.3, 3.3, -0.75); sun.target.position.set(0, 0, 0.25); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 1.5; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.004;
-Object.assign(sun.shadow.camera, {left: -0.85, right: 0.85, top: 0.85, bottom: -0.85, near: 1, far: 7}); scene.add(sun, sun.target);
+Object.assign(sun.shadow.camera, {left: -1.25, right: 1.25, top: 1.25, bottom: -1.25, near: 1, far: 7}); scene.add(sun, sun.target);
 {const paper = tex(1024, 1024, (g, w, h) => {g.fillStyle = PAPER; g.fillRect(0, 0, w, h); for (let i = 0; i < 40000; i++) {g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,20,0.08)'; g.fillRect(R() * w, R() * h, 1 + R() * 2.5, 1 + R() * 2.5);}
     for (let i = 0; i < 60; i++) {g.fillStyle = `rgba(235,240,255,${0.08 + R() * 0.12})`; g.beginPath(); g.arc(R() * w, R() * h, 0.8 + R() * 1.4, 0, 7); g.fill();}}, [5, 5]);
   add(scene, new THREE.PlaneGeometry(6, 6).rotateX(-PI / 2), M(0xffffff, {map: paper, roughness: 0.95}), 0, 0, 0, false);}
@@ -137,7 +139,8 @@ const SKIN = M(0xf0d3b8, {roughness: 0.8});
 function mkFig(x, hgt, col, kind) {const G = grp(S, x, 0, FEET), m = M(col, {roughness: 0.85}), th = 0.0018, k = hgt, hr = 0.11 * k;
   const part = (sh, mat, y = 0) => add(G, flat(sh, th), mat, 0, y, 0);
   if (kind === 'baby') {part(rrS(-0.2 * k, 0, 0.4 * k, 0.62 * k, 0.16 * k), m); part(rrS(-0.34 * k, 0.22 * k, 0.68 * k, 0.12 * k, 0.06 * k), m, 0.0005);
-    part(circS(0, 0.74 * k, 0.16 * k), SKIN, 0.0003); part(circS(0, 0.66 * k, 0.035 * k), M(0x9fd3c7), 0.0022); G.userData.w = 0.68 * k; return G;}
+    part(circS(0, 0.74 * k, 0.16 * k), SKIN, 0.0003); part(circS(0, 0.66 * k, 0.035 * k), M(0x9fd3c7), 0.0022); add(G, flat(circS(0, 0.66 * k, 0.018 * k), 0.0004), M(0xf4f1e8), 0, 0.0041, 0, false);
+  face(G, 0, 0.74 * k, 0.16 * k, 'baby'); part(circS(0, 0.9 * k, 0.045 * k), M(0xb07a4a), 0.0001); G.userData.w = 0.68 * k; return G;}
   const dress = kind === 'mum' || kind === 'oma', bw = 0.26 * k, by = 0.4 * k, bh = 0.36 * k;
   if (dress) {const s = new THREE.Shape(); s.moveTo(-bw / 2, by + bh); s.lineTo(bw / 2, by + bh); s.lineTo(bw * 0.78, by - 0.08 * k); s.lineTo(-bw * 0.78, by - 0.08 * k); s.closePath(); part(s, m);}
   else part(rrS(-bw / 2, by, bw, bh, 0.05 * k), m);
@@ -147,7 +150,22 @@ function mkFig(x, hgt, col, kind) {const G = grp(S, x, 0, FEET), m = M(col, {rou
   part(circS(0, by + bh + hr + 0.015 * k, hr), SKIN, 0.0002);
   if (kind === 'oma') {part(circS(0, by + bh + 2 * hr + 0.03 * k, 0.055 * k), M(0xc9c9cf), 0.0004); part(rrS(bw / 2 + 0.11 * k, 0, 0.03 * k, by + 0.22 * k, 0.015 * k), M(0x7a5a3e), 0);}
   if (kind === 'mum') part(rrS(-hr - 0.02 * k, by + bh + 0.02 * k, 2 * hr + 0.04 * k, hr * 1.4, hr), M(0x6b4a2e), -0.0003);
+  const hy = by + bh + hr + 0.015 * k; face(G, 0, hy, hr, kind);
+  if (kind === 'dad') {part(circS(0, hy + 0.028 * k, hr * 1.03), M(0x4a3426), -0.0004); const t = new THREE.Shape(); t.moveTo(-0.014 * k, by + bh - 0.004 * k); t.lineTo(0.014 * k, by + bh - 0.004 * k); t.lineTo(0.008 * k, by + bh * 0.45); t.lineTo(0, by + bh * 0.38); t.lineTo(-0.008 * k, by + bh * 0.45); t.closePath(); part(t, M(0x23365e), 0.0003);}
+  if (kind === 'kid') {const t = new THREE.Shape(), b0 = hy + hr * 0.62; t.moveTo(-0.07 * k, b0); t.lineTo(0.07 * k, b0); t.lineTo(0.01 * k, b0 + 0.19 * k); t.closePath(); part(t, M(0xf2c94c), 0.0004);
+    for (const u of [0.3, 0.6]) {const st = new THREE.Shape(), y0 = b0 + u * 0.19 * k, hw = 0.07 * k * (1 - u); st.moveTo(-hw - 0.006 * k, y0); st.lineTo(hw + 0.006 * k, y0); st.lineTo(hw - 0.004 * k, y0 + 0.025 * k); st.lineTo(-hw + 0.004 * k, y0 + 0.025 * k); st.closePath(); add(G, flat(st, 0.0003), M(0x3d7bd9), 0, 0.0022, 0, false);}
+    add(G, flat(circS(0.01 * k, b0 + 0.19 * k, 0.025 * k), 0.0018), M(0xf4f1e8), 0, 0.0005, 0);}
+  if (kind === 'mum') for (const sx of [-1, 1]) add(G, flat(circS(sx * hr * 0.98, hy - hr * 0.25, 0.012 * k), 0.0004), M(0xe2b84a, {metalness: 0.6, roughness: 0.3}), 0, 0.0021, 0, false);
   G.userData.w = bw + 0.18 * k; return G;}
+// Gesicht aus winzigen Papierpunkten: Augen, Lächeln, rote Wangen fehlen bewusst (Rot nur für den roten Faden), Oma mit Brille
+function face(G, x, hy, r, kind) {const dk = M(0x2a2733, {roughness: 0.6}), y = 0.0021, th = 0.0003;
+  const dot = (dx, dy, rr, m = dk) => add(G, flat(circS(x + dx, hy + dy, rr), th), m, 0, y, 0, false);
+  const ey = kind === 'baby' ? 0.18 * r : 0.14 * r, ex = kind === 'baby' ? 0.36 * r : 0.34 * r;
+  dot(-ex, ey, 0.1 * r); dot(ex, ey, 0.1 * r);
+  if (kind !== 'baby') {const m = new THREE.Shape(), cy = hy - 0.02 * r; m.absarc(x, cy, 0.44 * r, -PI * 0.8, -PI * 0.2, false); m.absarc(x, cy, 0.32 * r, -PI * 0.2, -PI * 0.8, true); add(G, flat(m, th), dk, 0, y, 0, false);}
+  const blush = M(0xf0b9a8, {roughness: 0.8}); dot(-0.56 * r, -0.12 * r, 0.12 * r, blush); dot(0.56 * r, -0.12 * r, 0.12 * r, blush);
+  if (kind === 'oma') {const gl = M(0x4a4a55, {roughness: 0.4, metalness: 0.4}); for (const sx of [-1, 1]) {const ring = circS(x + sx * ex, hy + ey, 0.26 * r); ring.holes.push(new THREE.Path().absarc(x + sx * ex, hy + ey, 0.19 * r, 0, PI * 2, true)); add(G, flat(ring, th), gl, 0, y + 0.0001, 0, false);}
+    add(G, flat(rrS(x - ex + 0.24 * r, hy + ey - 0.02 * r, 2 * ex - 0.48 * r, 0.05 * r, 0.02 * r), th), gl, 0, y + 0.0001, 0, false);}}
 const FIGS = [[0.08, 0.085, 0xf3c6d3, 'baby'], [0.172, 0.13, 0x9fd3c7, 'kid'], [0.266, 0.185, 0xf2b880, 'mum'], [0.366, 0.205, 0x8fb3e8, 'dad'], [0.462, 0.18, 0xc9b6e4, 'oma']].map(([x, h, c, k], i) => ({G: mkFig(x, h, c, k), x, t0: TL.s3 + 0.05 + i * 0.16}));
 const coinTex = (outer, inner, txt, sub) => tex(256, 256, (g, w, h) => {g.fillStyle = outer; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); if (inner) {g.fillStyle = inner; g.beginPath(); g.arc(128, 128, 92, 0, 7); g.fill();}
   g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.stroke(); g.fillStyle = 'rgba(60,40,10,0.45)'; for (let i = 0; i < 12; i++) {const a = i / 12 * PI * 2; star(g, 128 + Math.cos(a) * (inner ? 108 : 104), 128 + Math.sin(a) * (inner ? 108 : 104), 7, 3);}
@@ -186,6 +204,61 @@ const LABEL = card(S, 0.17, 0.036, (g, w, h) => {g.fillStyle = '#f7f5ef'; g.fill
   T2(g, 'HERKUNFT: CHINA', w / 2, h * 0.64, '800 54px "Inter Tight"', '#1d2a44');}, D.x, 0.497);
 const ONE = card(S, 0.044, 0.02, (g, w, h) => {g.fillStyle = '#f7f5ef'; g.fillRect(0, 0, w, h); T2(g, '1 %', w / 2, h / 2 + 2, '800 44px "Inter Tight"', '#1d2a44');}, 0.457, 0.412);
 
+// ------------------------------------------------------------------ mehr Details (Wunsch 08.12.2026: „brauche viel mehr Details“)
+// Preis-Aufkleber auf dem Einkauf
+const sticker = (par, txt, x, y, z, ry = 0, col = '#f6c445', w = 0.036, d = 0.018) => {const t = tex(288, 144, (g, cw, ch) => {g.fillStyle = col; g.beginPath(); g.roundRect(2, 2, cw - 4, ch - 4, 30); g.fill();
+    g.strokeStyle = 'rgba(29,42,68,0.35)'; g.lineWidth = 3; g.setLineDash([8, 6]); g.beginPath(); g.roundRect(11, 11, cw - 22, ch - 22, 22); g.stroke(); g.setLineDash([]); T2(g, txt, cw / 2, ch / 2 + 4, '800 64px "Inter Tight"', '#1d2a44');});
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-PI / 2), new THREE.MeshStandardMaterial({map: t, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2})); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; par.add(m); return m;};
+sticker(CAKE, '24,99 €', 0.03, 0.0706, 0.04, 0.12); sticker(BPACK, '6,99 €', 0.028, 0.0143, -0.016, -0.1); sticker(SPARK, '1,99 €', 0.0, 0.0062, 0.075, PI / 2, '#f6c445', 0.032, 0.016);
+// Station C: gestricheltes Raster mit Werten (aufs Papier gedruckt, die Raketen liegen darüber)
+const GRID = (() => {const x0 = -0.5, x1 = -0.06, z0 = BASE - 0.33, z1 = BASE + 0.005, w = x1 - x0, d = z1 - z0, px = 3000;
+  const t = tex(Math.round(w * px), Math.round(d * px), (g, cw, ch) => {const Z = z => (z - z0) / d * ch, X = x => (x - x0) / w * cw;
+    for (const val of [50, 100, 150, 200]) {const z = BASE - ROCKET_L * val / 197 * 1.1; g.strokeStyle = 'rgba(214,224,255,0.36)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(X(-0.452), Z(z)); g.lineTo(X(x1), Z(z)); g.stroke(); g.setLineDash([]);
+      T2(g, String(val), X(-0.459), Z(z) + 2, '600 34px Poppins', 'rgba(214,224,255,0.72)', 'right');}});
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-PI / 2), new THREE.MeshStandardMaterial({map: t, transparent: true, opacity: 0, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1}));
+  m.position.set((x0 + x1) / 2, 0.0002, (z0 + z1) / 2); m.receiveShadow = true; S.add(m); return m;})();
+// Station D: Pappgitter im Karton (zwischen den Böllern) und Versandetikett statt schlichtem Schild
+{const dv = M(0xa9794e, {roughness: 0.9}); for (let k = 1; k < 10; k++) {const off = (k - 5) * SLOT; add(BOXG, new THREE.BoxGeometry(0.0012, 0.02, 2 * NIN), dv, off, 0.013, 0); add(BOXG, new THREE.BoxGeometry(2 * NIN, 0.02, 0.0012), dv, 0, 0.013, off);}
+  for (const [x, z, w, d] of [[0, -NIN - 0.003, 0.05, 0.0068], [0, NIN + 0.003, 0.05, 0.0068]]) add(BOXG, new THREE.BoxGeometry(w, 0.0005, d), M(0xd9c7a0, {roughness: 0.35, transparent: true, opacity: 0.85}), x, 0.0453, z, false);}
+LABEL.material[2].map = tex(Math.round(0.17 * 3200), Math.round(0.036 * 3200), (g, w, h) => {g.fillStyle = '#f7f5ef'; g.fillRect(0, 0, w, h); g.fillStyle = '#3d7bd9'; g.fillRect(0, 0, w, 12);
+  T2(g, 'HERKUNFT: CHINA', 18, h * 0.42, '800 42px "Inter Tight"', '#1d2a44', 'left'); T2(g, 'Ningbo  →  Hamburg  ·  Feuerwerk Kat. F2', 20, h * 0.78, '500 18px Poppins', '#5a5a66', 'left');
+  for (let i = 0; i < 34; i++) {g.fillStyle = '#1d2a44'; g.fillRect(w - 150 + i * 4, 24, (i * 7) % 3 + 1, h - 44);}}); LABEL.material[2].map.colorSpace = THREE.SRGBColorSpace;
+
+// ------------------------------------------------------------------ Station E: Umfrage (Tortendiagramm), Petition, Abstimmungskarte
+const E = {x: 0, z: 0.86};
+const PIE = {x: -0.12, z: 0.8, r: 0.088}, PIEF = [[0.69, '#f2c94c', '69 %', '#1d2a44'], [0.24, '#5b8bd9', '24 %', '#ffffff'], [0.07, '#c9ccd6', '7 %', '#1d2a44']];
+const WEDGES = []; {let a = PI / 2; PIEF.forEach(([f, col, txt, tc], i) => {const a1 = a - f * 2 * PI, mid = (a + a1) / 2, sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(Math.cos(a) * PIE.r, Math.sin(a) * PIE.r); sh.absarc(0, 0, PIE.r, a, a1, true); sh.lineTo(0, 0);
+  const G = grp(S, PIE.x, 0, PIE.z); add(G, flat(sh, 0.003), M(new THREE.Color(col), {roughness: 0.6}));
+  const lr = f > 0.2 ? PIE.r * 0.56 : PIE.r * 0.76, lx = Math.cos(mid) * lr, lz = -Math.sin(mid) * lr, lw = f > 0.2 ? 0.05 : 0.026;
+  const lt = tex(400, 200, (g, w, h) => T2(g, txt, w / 2, h / 2 + 6, `800 ${f > 0.2 ? 120 : 110}px "Inter Tight"`, tc));
+  const L = new THREE.Mesh(new THREE.PlaneGeometry(lw, lw / 2).rotateX(-PI / 2), new THREE.MeshStandardMaterial({map: lt, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2})); L.position.set(lx, 0.0031, lz); G.add(L);
+  WEDGES.push({G, dx: Math.cos(mid), dz: -Math.sin(mid), t0: [34.45, 34.95, 35.3][i]}); a = a1;});}
+// Legende: Breiten werden gemessen, damit nichts über den Kartenrand läuft
+const fitF = (g, txt, wt, size, max) => {let s = size; do {g.font = `${wt} ${s}px Poppins`; if (g.measureText(txt).width <= max) break; s--;} while (s > 10); return `${wt} ${s}px Poppins`;};
+const LEGEND = card(S, 0.22, 0.066, (g, w, h) => {g.fillStyle = '#f7f5ef'; g.fillRect(0, 0, w, h); const items = ['69 % dafür', '24 % dagegen', '7 % weiß nicht'], pad = 26, sq = 28, gap = 10;
+  const f = fitF(g, items.join(''), 600, 28, w - 2 * pad - 3 * (sq + gap) - 2 * 22); g.font = f; const ws = items.map(t => g.measureText(t).width), sp = (w - 2 * pad - ws.reduce((a, b) => a + b, 0) - 3 * (sq + gap)) / 2;
+  let x = pad; items.forEach((t, i) => {g.fillStyle = PIEF[i][1]; g.beginPath(); g.roundRect(x, 34, sq, sq, 6); g.fill(); g.font = f; g.fillStyle = '#1d2a44'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + sq + gap, 50); x += sq + gap + ws[i] + sp;});
+  g.fillStyle = '#d8d4ca'; g.fillRect(pad, 86, w - 2 * pad, 2); const l1 = 'Frage: Böllerverbot für Privatleute? YouGov, 13.–16.11.2026', l2 = '2.329 Befragte, im Auftrag von GdP Berlin und innn.it', f2 = fitF(g, l1, 500, 20, w - 2 * pad);
+  g.fillStyle = '#6a6a72'; g.font = f2; g.fillText(l1, pad, 128); g.fillText(l2, pad, 162);}, PIE.x, 0.94);
+// Klemmbrett mit der Petition und ein Kugelschreiber
+const CLIP = grp(S, 0.13, 0, 0.83);
+{add(CLIP, rb(0.15, 0.004, 0.2, 0.006), M(0x9b6b3e, {roughness: 0.7, bumpMap: NZ_, bumpScale: 0.3}), 0, 0.002, 0);
+  const pap = tex(Math.round(0.136 * 3200), Math.round(0.18 * 3200), (g, w, h) => {g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); T2(g, 'PETITION', 24, 92, '800 40px "Inter Tight"', '#1d2a44', 'left');
+    T2(g, 'Bundesweites Böllerverbot, jetzt!', 24, 136, '600 24px Poppins', '#1d2a44', 'left'); g.strokeStyle = '#c9c6bd'; g.lineWidth = 2;
+    for (let i = 0; i < 9; i++) {const y = 196 + i * 40; g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); g.strokeStyle = '#2f4a8a'; g.lineWidth = 2.4; g.beginPath(); let x = 40 + R() * 30; g.moveTo(x, y - 6);
+      for (let k = 0; k < 14; k++) {x += 7 + R() * 9; g.lineTo(x, y - 6 - Math.sin(k * 1.7 + i) * (5 + R() * 9));} g.stroke(); g.strokeStyle = '#c9c6bd'; g.lineWidth = 2;}
+    g.fillStyle = '#1d2a44'; g.fillRect(24, h - 92, w - 48, 3); T2(g, 'über 3,4 Mio. Unterschriften', 24, h - 54, '800 27px "Inter Tight"', '#1d2a44', 'left');});
+  const s_ = M(0xf3efe6); add(CLIP, new THREE.BoxGeometry(0.136, 0.0008, 0.18), [s_, s_, M(0xffffff, {map: pap, roughness: 0.8}), s_, s_, s_], 0, 0.0044, 0.008);
+  const met = M(0xc9ced6, {roughness: 0.25, metalness: 0.9}); add(CLIP, rb(0.07, 0.008, 0.02, 0.003), met, 0, 0.0085, -0.088); add(CLIP, new THREE.TorusGeometry(0.009, 0.0016, 10, 24).rotateX(PI / 2), met, 0, 0.0125, -0.094);
+  const pen = grp(CLIP, 0.0, 0.0055, 0.035, 0.6); add(pen, new THREE.CylinderGeometry(0.0042, 0.0042, 0.11, 24).rotateZ(PI / 2), M(0x1d2a5c, {roughness: 0.35}), 0, 0.0042, 0);
+  add(pen, new THREE.ConeGeometry(0.0042, 0.014, 24).rotateZ(PI / 2), M(0xc9ced6, {metalness: 0.8, roughness: 0.3}), 0.062, 0.0042, 0); add(pen, new THREE.BoxGeometry(0.035, 0.002, 0.003), M(0xc9ced6, {metalness: 0.8, roughness: 0.3}), -0.03, 0.0088, 0);}
+// Abstimmungskarte für die Schlussfrage (Kästchen bleiben leer, die Antwort kommt in die Kommentare)
+const VOTE = card(S, 0.3, 0.108, (g, w, h) => {g.fillStyle = '#f7f5ef'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2c94c'; g.fillRect(0, 0, w, 16);
+  T2(g, 'Kontrolliertes Böllern?', w / 2, 76, '800 50px "Inter Tight"', '#1d2a44');
+  [['Ja, nur an festen Plätzen', 160], ['Nein, jeder darf selbst zünden', 240]].forEach(([t, y]) => {g.strokeStyle = '#1d2a44'; g.lineWidth = 5; g.strokeRect(150, y - 22, 44, 44); T2(g, t, 222, y + 2, '600 34px Poppins', '#1d2a44', 'left');});}, 0, 1.068);
+const VOTEPEN = grp(S, 0.2, 0.0, 1.074, 1.95);
+{add(VOTEPEN, new THREE.CylinderGeometry(0.0042, 0.0042, 0.11, 24).rotateZ(PI / 2), M(0x2f8f6a, {roughness: 0.35}), 0, 0.0042, 0); add(VOTEPEN, new THREE.ConeGeometry(0.0042, 0.014, 24).rotateZ(PI / 2), M(0xc9ced6, {metalness: 0.8, roughness: 0.3}), 0.062, 0.0042, 0);}
+
 // ------------------------------------------------------------------ Hook: Start der roten Rakete und Explosion direkt vor der Kamera
 const L0 = 0.3, L1 = 0.85, L2 = 0.9, L3 = 1.7, BY = 1.55, BP = V3(HERO0.x, BY, A.z);
 const PTS = (n) => {const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('pcol', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('psize', new THREE.BufferAttribute(new Float32Array(n), 1));
@@ -222,27 +295,29 @@ const SMOKET = tex(256, 256, (g, w, h) => {for (let i = 0; i < 26; i++) {const x
 const SMOKE = [...Array(20)].map((_, i) => {const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({map: SMOKET, color: 0x9aa2b4, transparent: true, opacity: 0, depthWrite: false}));
   const o = {m, x: -0.62 + (i % 5) * 0.27 + R() * 0.1, z: -0.6 + Math.floor(i / 5) * 0.36 + R() * 0.12, y: 0.12 + R() * 0.2, s: 0.38 + R() * 0.22, t0: TL.s6 + 0.6 + R() * 2.2, rot: R() * 6}; m.rotation.y = o.rot; m.renderOrder = 5; S.add(m); return o;});
 const M4 = new THREE.Matrix4(), QI = new THREE.Quaternion(), VS = new THREE.Vector3();
-function smoke(v) {for (const o of SMOKE) {const u = v - o.t0, f = sm(seg(v, o.t0, o.t0 + 1.4)) * (1 - 0.6 * sm(seg(v, TL.s7 - 0.2, TL.s7 + 1.6)));
+function smoke(v) {for (const o of SMOKE) {const u = v - o.t0, f = sm(seg(v, o.t0, o.t0 + 1.4)) * (1 - sm(seg(v, TL.s7 - 0.4, TL.s7 + 0.9)));
     o.m.material.opacity = 0.52 * f; o.m.visible = f > 0.003; const s = o.s * (1 + 0.06 * Math.max(0, u)); o.m.scale.set(s, 1, s); o.m.position.set(o.x + 0.022 * Math.max(0, u), o.y, o.z - 0.006 * Math.max(0, u)); o.m.rotation.y = o.rot + 0.03 * u;}}
 
 // ------------------------------------------------------------------ Kamera (von oben; x/z = Bildmitte, h = Höhe, hop = Bogen nach oben während der Fahrt)
 const KEYS = [[0, A.x, A.z, 2.75, 0], [TL.s2 + 2.4, A.x, A.z, 2.62, 0], [TL.s2 + 3.7, RC.x, -0.405, 1.12, 0], [TL.s3 - 0.45, RC.x, -0.405, 1.04, 0], [TL.s3 + 0.6, B.x, B.z, 2.3, 0, 0.12], [TL.s4 - 0.3, B.x, B.z - 0.005, 2.2, 0],
   [TL.s4 + 0.55, C.x + 0.005, C.z + 0.05, 2.15, 0, 0.12], [TL.s5 - 0.3, C.x + 0.005, C.z + 0.05, 2.05, 0], [TL.s5 + 0.55, D.x + 0.035, D.z + 0.02, 1.98, 0, 0.12], [TL.s6 - 0.15, D.x + 0.035, D.z + 0.02, 1.9, 0],
-  [TL.s6 + 1.5, 0, 0.0, 5.0, 0], [END_V + 0.2, 0, 0.0, 5.3, 0]];
+  [TL.s6 + 1.5, 0, 0.0, 5.0, 0], [TL.s7 - 0.1, 0, 0.0, 5.25, 0], [TL.s7 + 1.1, E.x, E.z, 2.3, 0], [TL.s8 - 0.1, E.x, E.z, 2.2, 0], [TL.s8 + 0.9, E.x, 0.945, 2.5, 0], [OUT0, E.x, 0.945, 2.44, 0], [END_V + 0.2, 0, 0.3, 4.6, 0]];
 let CAMH = 3;
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], u = eio(seg(v, a[0], b[0]));
   const x = lerp(a[1], b[1], u), z = lerp(a[2], b[2], u), h = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u) + (b[5] || 0) * Math.sin(PI * u)), r = lerp(a[4], b[4], u);
   cam.position.set(x, h, z + 0.0001); cam.up.set(Math.sin(r), 0, -Math.cos(r)); cam.lookAt(x, 0, z); CAMH = h;}
 
 // ------------------------------------------------------------------ Texte im Bild
-const SUBS = [[0.2, 2.6, 'In einer einzigen Nacht schießt Deutschland'], [2.6, 5.0, '192 Millionen Euro in den Himmel.'], [5.6, 8.0, 'So viel haben wir zum letzten Jahreswechsel'], [8.0, 9.9, 'für Böller und Raketen ausgegeben,'], [9.9, 12.0, 'sagt der Verband der pyrotechnischen Industrie.'],
-  [12.3, 15.2, 'Das sind rund 2,30 Euro für jeden Menschen im Land,'], [15.2, 16.9, 'vom Baby bis zur Oma.'], [17.3, 20.3, 'Ein Jahr davor waren es sogar 197 Millionen,'], [20.3, 21.9, 'so viel wie noch nie.'],
-  [22.1, 24.2, 'Und die Raketen, die Deutschland einführt,'], [24.2, 25.7, 'kommen fast alle aus China.'], [26.0, 27.9, 'Mit dem Geld gehen übrigens auch'], [27.9, 30.0, 'rund 2.000 Tonnen Feinstaub in die Luft,'], [30.0, 32.1, 'das meiste davon in der Silvesternacht.'], [32.4, 34.5, 'Wie viel gibst du für Silvester aus?']];
-const TITLES = [[-1, 1.95, 'So viel Geld<br>verballern wir'], [TL.s7 - 0.1, OUT0, 'Wie viel gibst du<br>für Silvester aus?']];
-const CNT = [2.05, 3.2];   // 192 Mio. € zählt hoch
+const SUBS = [[0.1, 2.3, 'In einer einzigen Nacht schießt Deutschland'], [2.3, 5.4, '192 Millionen Euro in den Himmel.'], [5.63, 7.67, 'So viel haben wir zum letzten Jahreswechsel'], [7.67, 9.67, 'für Böller und Raketen ausgegeben,'],
+  [9.67, 12.4, 'sagt der Verband der pyrotechnischen Industrie.'], [12.43, 15.63, 'Das sind rund 2,30 Euro für jeden Menschen im Land,'], [15.63, 17.6, 'vom Baby bis zur Oma.'], [17.63, 21.07, 'Ein Jahr davor waren es sogar 197 Millionen,'],
+  [21.07, 22.63, 'so viel wie noch nie.'], [22.63, 24.71, 'Und die Raketen, die Deutschland einführt,'], [24.71, 26.4, 'kommen fast alle aus China.'], [26.62, 28.11, 'Mit dem Geld gehen übrigens auch'],
+  [28.11, 30.75, 'rund 2.000 Tonnen Feinstaub in die Luft,'], [30.75, 32.9, 'das meiste davon in der Silvesternacht.'], [33.07, 35.71, 'In einer neuen Umfrage sind 69 Prozent'], [35.71, 37.95, 'für ein Böllerverbot für Privatleute.'],
+  [38.08, 38.75, 'Und du?'], [38.75, 41.67, 'Bist du für kontrolliertes Böllern an festen Plätzen,'], [41.67, 43.8, 'oder soll jeder selbst zünden dürfen?']];
+const TITLES = [[-1, 2.25, 'So viel Geld<br>verballern wir'], [TL.s8, OUT0, 'Bist du für<br>kontrolliertes Böllern?']];
+const CNT = [2.3, 3.5];   // 192 Mio. € zählt hoch
 const NUMS = [[CNT[0], TL.s3 - 0.15, '192 Mio. €', 'Umsatz mit Feuerwerk zum Jahreswechsel 2025/26'], [TL.s3 + 0.2, TL.s4 - 0.3, '2,30 €', 'pro Kopf, vom Baby bis zur Oma'], [TL.s4 + 0.4, TL.s5 - 0.25, '197 Mio. €', 'Rekord zum Jahreswechsel 2024/25'],
-  [TL.s5 + 0.5, TL.s6 - 0.2, '99 %', 'der importierten Böller und Raketen kamen 2024 aus China'], [TL.s6 + 1.2, TL.s7 - 0.2, '2.050 t', 'Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester']];
-const SRC = 'Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt · Stand 07.12.2026 · Modell vereinfacht';
+  [TL.s5 + 0.5, TL.s6 - 0.2, '99 %', 'der importierten Böller und Raketen kamen 2024 aus China'], [TL.s6 + 1.2, TL.s7 - 0.2, '2.050 t', 'Feinstaub im Jahr durch Feuerwerk, das meiste an Silvester'], [34.45, TL.s8 - 0.15, '69 %', 'für ein Böllerverbot für Privatleute (Umfrage, November 2026)']];
+const SRC = 'Quellen: VPI (Jahreswechsel 2025/26), Destatis, Umweltbundesamt, YouGov im Auftrag von GdP Berlin und innn.it (11/2026) · Stand 08.12.2026 · Modell vereinfacht';
 const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 let lastNum = '', lastTitle = '', lastSub = '';
 $('src').textContent = SRC;
@@ -289,18 +364,42 @@ function setT(v) {camAt(v); hook(v);
     M4.compose(V3(b.x, y, b.z), QI, VS.set(s, s, s)); BOL.body.setMatrixAt(i, M4); M4.compose(V3(b.x + 0.0115 * s, y, b.z), QI, VS.set(s, s, s)); BOL.fuse.setMatrixAt(i, M4); M4.compose(V3(b.x - 0.004 * s, y, b.z), QI, VS.set(s, s, s)); BOL.band.setMatrixAt(i, M4);});
   for (const m of [BOL.body, BOL.fuse, BOL.band]) m.instanceMatrix.needsUpdate = true;
   SLOTGONE.material.opacity = sm(seg(v, TL.s5 + 1.5, TL.s5 + 1.8)); pop(LABEL, popIn(v, TL.s5 + 2.3, 0.3), 0.0004); pop(ONE, popIn(v, TL.s5 + 2.05, 0.3), 0.0004);
+  // Station E
+  GRID.material.opacity = sm(seg(v, TL.s4, TL.s4 + 0.5));
+  for (const w of WEDGES) {const p = popIn(v, w.t0, 0.4), o = 0.05 * (1 - eo(seg(v, w.t0, w.t0 + 0.45))); w.G.visible = p > 0.01; w.G.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p)); w.G.position.set(PIE.x + w.dx * o, 0.008 * (1 - Math.min(1, p)), PIE.z + w.dz * o);}
+  pop(LEGEND, popIn(v, 35.6, 0.3), 0.0004);
+  for (const [G, t] of [[CLIP, TL.s7 + 0.75], [VOTEPEN, TL.s8 + 0.6]]) {const p = popIn(v, t, 0.4); G.visible = p > 0.01; G.scale.set(Math.max(1e-3, p), 1, Math.max(1e-3, p)); G.position.y = 0.012 * (1 - Math.min(1, p));}
+  pop(VOTE, popIn(v, TL.s8 + 0.35, 0.35), 0.0004);
   smoke(v); overlays(v); outro(v);}
 window.setT = setT;
 // Prüfung: Grundflächen fester Dinge dürfen sich nicht überschneiden (Abstand in m, negativ = Überschneidung); CHECK(v) prüft den Zustand zur Zeit v
 const SOLID = [...ROCKETS.map((G, i) => ['Rakete' + i, G]), ['Batterie', CAKE], ['Böllerpackung', BPACK], ['Feuerzeug', LIGHT], ['Wunderkerzen', SPARK], ['Sekt', BOTTLE], ['Geldscheine', NOTES], ['Bon', RCM], ['Bonrolle', ROLL],
-  ...FIGS.map((f, i) => ['Figur' + i, f.G]), ...COINS.map((c, i) => ['Münze' + i, c.m]), ...BARS.map((b, i) => ['Balken' + i, b.G]), ...BARS.map((b, i) => ['Wert' + i, b.tag]), ...BARS.map((b, i) => ['Jahr' + i, b.yt]), ['Stern', RECORD], ['Karton', BOXG], ['Etikett', LABEL], ['Schild 1 %', ONE]];
-const OK = new Set(['Stern|Wert1', 'Bon|Bonrolle']);
+  ...FIGS.map((f, i) => ['Figur' + i, f.G]), ...COINS.map((c, i) => ['Münze' + i, c.m]), ...BARS.map((b, i) => ['Balken' + i, b.G]), ...BARS.map((b, i) => ['Wert' + i, b.tag]), ...BARS.map((b, i) => ['Jahr' + i, b.yt]), ['Stern', RECORD], ['Karton', BOXG], ['Etikett', LABEL], ['Schild 1 %', ONE], ...WEDGES.map((w, i) => ['Torte' + i, w.G]), ['Legende', LEGEND], ['Klemmbrett', CLIP], ['Abstimmung', VOTE], ['Stift', VOTEPEN]];
+const OK = new Set(['Stern|Wert1', 'Bon|Bonrolle', 'Torte0|Torte1', 'Torte0|Torte2', 'Torte1|Torte2']);
 window.CHECK = (v, thr = 0.003) => {setT(v); const vis = SOLID.filter(([, o]) => {let p = o; while (p) {if (!p.visible) return false; p = p.parent;} return true;});
   const bx = vis.map(([n, o]) => {o.updateMatrixWorld(true); return [n, new THREE.Box3().setFromObject(o)];}), out = [];
   for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {if (OK.has(bx[i][0] + '|' + bx[j][0]) || OK.has(bx[j][0] + '|' + bx[i][0])) continue; const a = bx[i][1], b = bx[j][1], dx = Math.max(a.min.x - b.max.x, b.min.x - a.max.x), dz = Math.max(a.min.z - b.max.z, b.min.z - a.max.z), d = Math.max(dx, dz); if (d < thr) out.push([bx[i][0], bx[j][0], +d.toFixed(4)]);}
   // der hundertste Böller liegt außerhalb des Kartons
   const ob = BOL.list.find(b => b.out); if (ob.x - 0.0115 < D.x + NIN + 0.006 + thr) out.push(['Böller außen', 'Karton', +(ob.x - 0.0115 - D.x - NIN - 0.006).toFixed(4)]);
   return out;};
+// ------------------------------------------------------------------ Konfetti, Pailletten und Luftschlangen auf dem freien Papier (nie unter oder in einem Gegenstand)
+{setT(TL.s8 + 1.6); const occ = SOLID.map(([, o]) => {o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o);}).filter(b => isFinite(b.min.x));
+  occ.push(new THREE.Box3(V3(HERO0.x - 0.02, 0, HERO0.z - 0.3), V3(HERO0.x + 0.02, 0.1, HERO0.z + 0.01)), new THREE.Box3(V3(0.42, 0, 0.43), V3(0.465, 0.1, 0.46)), new THREE.Box3(V3(-0.5, 0, 0.2), V3(-0.06, 0.1, 0.54)));
+  const free = (x, z, m) => !occ.some(b => x > b.min.x - m && x < b.max.x + m && z > b.min.z - m && z < b.max.z + m);
+  const COLS = ['#f2c94c', '#d5dae3', '#9fd3c7', '#f3c6d3', '#8fb3e8', '#c9b6e4', '#f4f1e8', '#f2c94c'].map(c => new THREE.Color(c));
+  const starS = (ro, ri) => {const sh = new THREE.Shape(); for (let k = 0; k < 10; k++) {const r = k % 2 ? ri : ro, a = k * PI / 5 + PI / 2; k ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r);} sh.closePath(); return sh;};
+  const kinds = [[new THREE.BoxGeometry(0.0075, 0.0004, 0.0036), 360, 0.45, 0.1], [flat(circS(0, 0, 0.0029), 0.0004), 260, 0.3, 0.5], [flat(starS(0.0048, 0.002), 0.0005), 110, 0.3, 0.7]];
+  for (const [geo, n, rough, metal] of kinds) {const m = new THREE.InstancedMesh(geo, M(0xffffff, {roughness: rough, metalness: metal}), n); m.receiveShadow = true; m.castShadow = false; let k = 0, tries = 0;
+    while (k < n && tries < 40000) {tries++; const x = (R() - 0.5) * 1.14, z = -0.64 + R() * 1.82; if (!free(x, z, 0.008)) continue;
+      M4.compose(V3(x, 0.0003 + R() * 0.0003, z), QI.clone().setFromEuler(new THREE.Euler(0, R() * PI * 2, 0)), VS.set(1, 1, 1)); m.setMatrixAt(k, M4); m.setColorAt(k, COLS[Math.floor(R() * COLS.length)]); k++;}
+    m.count = k; S.add(m);}
+  // Luftschlangen: lockere Locken als flaches Band
+  const ribbon = (pts, w, col) => {const n = pts.length, pos = new Float32Array(n * 6), idx = []; for (let i = 0; i < n; i++) {const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+      pos.set([pts[i][0] - tz * w / 2, pts[i][2], pts[i][1] + tx * w / 2, pts[i][0] + tz * w / 2, pts[i][2], pts[i][1] - tx * w / 2], i * 6);} for (let i = 0; i < n - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const mesh = new THREE.Mesh(g, M(col, {roughness: 0.5, side: THREE.DoubleSide})); mesh.castShadow = true; mesh.receiveShadow = true; S.add(mesh);};
+  let made = 0; for (let tr = 0; tr < 400 && made < 16; tr++) {const x0 = (R() - 0.5) * 1.1, z0 = -0.62 + R() * 1.78, a = R() * PI * 2, L = 0.07 + R() * 0.08, rr = 0.007 + R() * 0.006, turns = 2.5 + R() * 2.5, ph = R() * 6;
+    const pts = [...Array(140)].map((_, i) => {const u = i / 139, w = u * turns * 2 * PI + ph; return [x0 + Math.cos(a) * u * L + Math.cos(w) * rr, z0 + Math.sin(a) * u * L + Math.sin(w) * rr, 0.0006 + 0.0018 * (0.5 + 0.5 * Math.sin(w))];});
+    if (!pts.every(([x, z]) => free(x, z, 0.007))) continue; ribbon(pts, 0.0032, COLS[made % 6]); made++;}}
 window.TOTAL = Math.round((END_V + VO) * 30);
 const FPSQ = +(Q.get('fps') || 30);
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
