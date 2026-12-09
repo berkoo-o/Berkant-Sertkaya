@@ -121,7 +121,7 @@ const BLU = []; {const G = POL.obj, blue = std(0x1d3c8c, {roughness: 0.45, metal
   for (const s of [-1, 1]) {const m = new THREE.MeshStandardMaterial({color: 0x182a66, roughness: 0.2, emissive: 0x3d7bff, emissiveIntensity: 0.1}); add(G, rbox(0.44, 0.13, 0.26, 0.05), m, s * 0.34, 1.79, -0.62, false);
     const g = glowSprite('70,130,255', 1.6, 1); g.position.set(s * 0.34, 1.82, -0.62); g.material.opacity = 0; G.add(g); BLU.push({m, g});}
   BLU.L = new THREE.PointLight(0x4f86ff, 0, 12, 1.6); BLU.L.position.set(0, 2.4, 0.6); G.add(BLU.L);}
-const COP = S.mensch({name: 'Polizist', h: 1.84, jacke: 0x24365a, hose: 0x1c2333, weste: 0xd5e04a, schirm: 0x1e2a44, item: 'kelle', arms: [[0.04, 0.12], [-2.35, 0.06]], y: 0, dyn: true, noclaim: true}, 2.6, -148.6, 0, 0.001);
+const COP = S.mensch({name: 'Polizist', h: 1.84, jacke: 0x24365a, hose: 0x1c2333, weste: 0xd5e04a, schirm: 0x1e2a44, item: 'kelle', arms: [[0.04, 0.12], [-1.9, 0.08]], y: 0, dyn: true, noclaim: true}, 2.6, -148.6, 0, 0.001);
 const COPP = [[2.6, -148.6], [0.3, -146.1], [0.3, -143.6]], COP_T0 = 55.3, COP_SP = 1.3;
 function copAt(v) {const d = Math.max(0, (v - COP_T0) * COP_SP), [A, B_, C_] = COPP, l1 = Math.hypot(B_[0] - A[0], B_[1] - A[1]), l2 = C_[1] - B_[1], y1 = Math.atan2(B_[0] - A[0], B_[1] - A[1]);
   let x, z; if (d < l1) {x = lerp(A[0], B_[0], d / l1); z = lerp(A[1], B_[1], d / l1);} else {const e = Math.min(d - l1, l2); x = B_[0]; z = B_[1] + e;}
@@ -227,7 +227,7 @@ const TITLES = [[-1, 5.15, 'Teurer als<br>der Blitzer?<small>Deine Blitzer-App i
   [22.2, 27.05, 'Ein einziger<br>Blitzer<small>Bielefelder Berg, A2</small>'],
   [29.8, 34.2, v => 'Und was kostet<br>es dich?' + (v > 31.2 ? '<small>Bußgeld innerorts</small>' : '')],
   [46.4, 49.9, 'Blitzer-App<br>am Steuer'],
-  [60.5, 67.05, v => 'Allgemeiner<br>Haushalt<small>' + (v < 64.0 ? 'Dorthin fließen die Bußgelder' : 'nicht fest für mehr Verkehrssicherheit vorgesehen') + '</small>'],
+  [62.0, 67.05, v => 'Allgemeiner<br>Haushalt<small>' + (v < 64.0 ? 'Dorthin fließen die Bußgelder' : 'nicht fest für mehr Verkehrssicherheit vorgesehen') + '</small>'],
   [67.1, OUT0, 'Abzocke oder<br>Sicherheit?']];
 const NUMS = [[6.85, 12.65, () => '4.756', v => 'fest installierte Blitzer in Deutschland' + (v > 10.4 ? ', dazu 937 mobile Geräte' : '') + (v > 11.4 ? ' und 479 Anhänger' : '')],
   [16.55, 19.6, v => cnt(v, 16.6, 17.7, 41.8) + ' Mio. €', () => 'Blitzer-Einnahmen in Hamburg 2025, Platz 1 der Umfrage'],
