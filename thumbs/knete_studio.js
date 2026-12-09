@@ -901,17 +901,17 @@ MOTIFS.landtag = () => {   // Feueralarm beim Amtseid: am Rednerpult hebt eine F
   person(S, PX, PZ - 0.2, {up: [1], body: 0x6f8fb0, hair: 0x6b4a2a, s: 1.45, ry: 0});
   {const P = grp(S, PX, 0, PZ); add(P, rbox(0.42, 0.46, 0.26, 0.05), clay(PAL.sky, {bumpScale: 1.6}), 0, 0.23, 0); add(P, rbox(0.46, 0.05, 0.3, 0.02), clay(PAL.cream), 0, 0.48, -0.01);
     add(P, rbox(0.43, 0.06, 0.012, 0.005), clay(PAL.yellow), 0, 0.33, 0.131);
-    add(P, new THREE.CylinderGeometry(0.008, 0.008, 0.16, 8), clay(PAL.dark), 0.09, 0.56, 0.05).rotation.x = -0.4; add(P, new THREE.SphereGeometry(0.022, 12, 10), clay(PAL.dark), 0.09, 0.63, 0.08);}
+    add(P, new THREE.CylinderGeometry(0.008, 0.008, 0.16, 8), clay(PAL.dark), -0.12, 0.56, 0.05).rotation.x = -0.4; add(P, new THREE.SphereGeometry(0.022, 12, 10), clay(PAL.dark), -0.12, 0.63, 0.08);}
   // halbrunde Sitzreihen vor dem Pult, alle Plätze leer, auf zwei Tischen Laptop und Mappe
   const cols = [PAL.mint, PAL.lilac, PAL.yellow, PAL.pink, PAL.sky, PAL.apricot];
-  [[0.72, 7], [0.98, 9]].forEach(([r, n], ri) => {for (let k = 0; k < n; k++) {const a = -1.05 + 2.1 * k / (n - 1), x = PX + Math.sin(a) * r, z = PZ + Math.cos(a) * r;
+  [[0.66, 6], [1.02, 8]].forEach(([r, n], ri) => {for (let k = 0; k < n; k++) {const a = -1.05 + 2.1 * k / (n - 1), x = PX + Math.sin(a) * r, z = PZ + Math.cos(a) * r;
       if (x < -0.98 || x > 1.25) continue; const G = grp(S, x, 0, z, a + PI);
       add(G, rbox(0.17, 0.1, 0.09, 0.025), clay(0xfaf6ee), 0, 0.05 + ri * 0.0, -0.06); add(G, rbox(0.19, 0.025, 0.11, 0.01), clay(PAL.cream), 0, 0.115, -0.06);
       const c = clay(cols[(k + ri * 2) % cols.length]); add(G, rbox(0.11, 0.05, 0.1, 0.02), c, 0, 0.05, 0.06); add(G, rbox(0.11, 0.13, 0.03, 0.015), c, 0, 0.13, 0.11);
       if ((k + ri) % 3 === 0) add(G, rbox(0.07, 0.008, 0.05, 0.003), clay(PAL.deep), 0.02, 0.132, -0.06);}});
   // zwei Abgeordnete gehen zum Notausgang
-  person(S, -1.02, -0.32, {body: PAL.pink, hair: PAL.hair[2], ry: face(-1.02, -0.32, DX, WZ + 0.3), s: 1.1});
-  person(S, -1.12, 0.12, {body: PAL.mint, hair: PAL.hair[0], ry: face(-1.12, 0.12, DX - 0.1, WZ + 0.3), s: 1.1});
+  person(S, -1.0, -0.28, {body: PAL.pink, hair: PAL.hair[2], ry: face(-1.0, -0.28, DX, WZ + 0.2), s: 1.1});
+  person(S, -0.42, -0.5, {body: PAL.mint, hair: PAL.hair[0], ry: face(-0.42, -0.5, DX + 0.1, WZ + 0.25), s: 1.1});
   // Koffer mit blauen Schallwellen rechts vorn
   {const K = grp(S, 1.08, 0, 0.55, -0.5); add(K, rbox(0.22, 0.3, 0.11, 0.04), clay(PAL.apricot, {bumpScale: 1.6}), 0, 0.17, 0);
     add(K, rbox(0.1, 0.025, 0.025, 0.01), clay(PAL.dark), 0, 0.335, 0); for (const sx of [-1, 1]) add(K, rbox(0.016, 0.04, 0.016, 0.006), clay(PAL.dark), sx * 0.05, 0.32, 0);
