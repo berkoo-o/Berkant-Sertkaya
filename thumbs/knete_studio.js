@@ -921,6 +921,48 @@ MOTIFS.landtag = () => {   // Feueralarm beim Amtseid: am Rednerpult hebt eine F
   VIEW = {az: -0.3, el: 0.34, fov: 24};
 };
 
+MOTIFS.blitzer = () => {   // Teurer als der Blitzer: Straße mit Blitzersäule, deren rote Linse blitzt (roter Faden wie im Video), ein Auto fährt vorbei, vorn links das Handy mit der Blitzer-App-Warnung, rechts der Münzstapel mit dem Bußgeld
+  plinth(2.9, 2.0, [[1, -1], [-1, 1]]);
+  // Straße mit Mittelstreifen und Bordsteinen, dahinter ein Gehweg
+  add(S, rbox(2.7, 0.03, 0.64, 0.012), clay(PAL.street, {bumpScale: 1.4}), 0, 0.015, 0.08);
+  for (let k = 0; k < 7; k++) add(S, rbox(0.17, 0.006, 0.035, 0.003), clay(0xf7f1e6), -1.15 + k * 0.38, 0.033, 0.08);
+  for (const z of [-0.255, 0.415]) add(S, rbox(2.7, 0.045, 0.04, 0.015), clay(0xfaf6ee), 0, 0.022, z);
+  add(S, rbox(2.7, 0.02, 0.34, 0.01), clay(PAL.walk, {bumpScale: 1.6}), 0, 0.01, -0.45);
+  // Blitzersäule hinter der Straße: helle Säule, dunkles Fenster mit zwei Linsen, oben die rote Blitzlinse mit Strahlen
+  {const BX = 0.58, BZ = -0.47, B = grp(S, BX, 0, BZ);
+    add(B, rbox(0.28, 0.06, 0.28, 0.02), clay(PAL.dark), 0, 0.03, 0);
+    add(B, rbox(0.22, 1.0, 0.22, 0.07), clay(0xeceaf2, {bumpScale: 1.5}), 0, 0.55, 0);
+    add(B, rbox(0.235, 0.05, 0.235, 0.02), clay(PAL.lilac), 0, 0.22, 0);
+    add(B, rbox(0.17, 0.36, 0.03, 0.02), clay(PAL.dark), 0, 0.68, 0.105);
+    for (const y of [0.6, 0.73]) {add(B, new THREE.CylinderGeometry(0.04, 0.04, 0.02, 24).rotateX(PI / 2), clay(0x6f86b8, {roughness: 0.35, bumpScale: 0.3}), 0, y, 0.122);
+      add(B, new THREE.TorusGeometry(0.042, 0.008, 8, 24), clay(0x9aa3c0, {bumpScale: 0.4}), 0, y, 0.124);}
+    add(B, new THREE.CylinderGeometry(0.052, 0.052, 0.02, 28).rotateX(PI / 2), clay(PAL.dark), 0, 0.92, 0.112);
+    add(B, new THREE.SphereGeometry(0.046, 24, 14, 0, PI * 2, 0, PI / 2).rotateX(PI / 2), clay(RED, {bumpScale: 0.8, emissive: RED, emissiveIntensity: 0.6}), 0, 0.92, 0.122);
+    for (let i = 0; i < 8; i++) {const a = PI * (-0.15 + 1.3 * i / 7), r = add(B, new THREE.CapsuleGeometry(0.013, 0.075, 4, 10), redClay(), Math.cos(a) * 0.15, 0.92 + Math.sin(a) * 0.15, 0.13); r.rotation.z = a - PI / 2;}}
+  // Bäume auf dem Gehweg
+  tree(S, -0.55, -0.48, 1.25); tree(S, 1.15, -0.5, 1.1); tree(S, -1.1, -0.5, 0.95);
+  // Auto auf der Straße, links von der Säule, damit nichts verdeckt wird
+  {const C = car(S, -0.12, 0.08, PAL.sky, 0, 1.9);
+    for (const sz of [-1, 1]) add(C, new THREE.SphereGeometry(0.018, 12, 10), clay(0xfff4c8, {emissive: 0xfff0b0, emissiveIntensity: 0.5, bumpScale: 0.3}), 0.171, 0.07, sz * 0.05);}
+  // Handy vorn links auf einem kleinen Ständer, Bildschirm mit der Warnung der Blitzer-App
+  {const P = grp(S, -0.86, 0, 0.62, 0.42);
+    add(P, rbox(0.3, 0.05, 0.2, 0.025), clay(PAL.deep, {bumpScale: 1.2}), 0, 0.025, -0.02);
+    const ph = grp(P, 0, 0.05, 0); ph.rotation.x = -0.2;
+    add(ph, rbox(0.4, 0.74, 0.045, 0.06), clay(PAL.dark, {bumpScale: 0.8}), 0, 0.37, 0);
+    decal(ph, 0.36, 0.69, tex(520, 1000, (g, w, h) => {g.fillStyle = '#f7c948'; g.beginPath(); g.roundRect(0, 0, w, h, 60); g.fill();
+      g.fillStyle = '#3e3f5a'; g.beginPath(); g.arc(w / 2, 330, 150, 0, 7); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(w / 2 - 92, 270, 184, 130, 26); g.fill(); g.beginPath(); g.roundRect(w / 2 - 40, 246, 80, 40, 12); g.fill();
+      g.fillStyle = '#3e3f5a'; g.beginPath(); g.arc(w / 2, 336, 44, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w / 2, 336, 24, 0, 7); g.fill();
+      T2(g, 'Blitzer', w / 2, 600, '800 104px "Inter Tight"', '#2b2b38'); T2(g, 'in 300 m', w / 2, 730, '800 92px "Inter Tight"', '#2b2b38');
+      g.fillStyle = 'rgba(43,43,56,0.16)'; g.beginPath(); g.roundRect(w / 2 - 70, 900, 140, 16, 8); g.fill();}), 0, 0.37, 0.024, {bump: 0.15, glow: 0.3});}
+  // Münzstapel rechts vorn und ein Bußgeldzettel
+  coins(S, 1.0, 0.6, 8); coins(S, 1.22, 0.5, 5); coins(S, 1.2, 0.76, 3);
+  {const Z = grp(S, 0.6, 0, 0.74, -0.3); const pp = grp(Z, 0, 0.0, 0); pp.rotation.x = -1.25;
+    add(pp, rbox(0.3, 0.2, 0.012, 0.01), clay(0xfbfaf6, {bumpScale: 0.8}), 0, 0.1, 0);
+    decal(pp, 0.28, 0.18, tex(560, 360, (g, w, h) => {T2(g, 'Bußgeld', w / 2, 90, '800 64px "Inter Tight"', '#6a6a80'); T2(g, '75 €', w / 2, 230, '800 150px "Inter Tight"', '#2b2b38');}), 0, 0.1, 0.008, {bump: 0.15});}
+  VIEW = {az: -0.3, el: 0.34, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
