@@ -37,19 +37,18 @@ Jetzt zur App. Wer während der Fahrt eine Blitzer-App nutzt, zahlt 75 Euro und 
 [curious] Und was meinst du? Sind Blitzer Abzocke, oder machen sie unsere Straßen sicherer? Schreib A für Abzocke oder B für Sicherheit.
 ```
 
-## E Szenenplan
+## E Szenenplan (umgesetzt als Cockpit-Fahrt, Stil 6 in hell, vom Nutzer am 09.12.2026 freigegeben)
 
-Für die Stile 1 bis 4 gilt dieselbe Straße (`src/street.js`): Straße von links nach rechts, hinten Gehweg mit Blitzersäule, Häuser, Rathaus mit Uhrturm und Münzhaufen, vorne Gehweg, Passantin, Fahrradständer und Wiese. Für das Video wird sie zu mehreren Stationen in einer Reihe ausgebaut, zwischen denen die Kamera ruhig fährt:
+Das ganze Video ist eine einzige ruhige Fahrt aus der Sicht des Fahrers durch eine weihnachtliche Innenstadt zur blauen Stunde (`blitzer/fahrt.html`, `src/fahrt.js`, 78,3 s). Links und rechts stehen moderne, abgerundete Häuser mit Balkonen, Läden und begrünten Dächern, über der Straße hängen Lichterketten mit Sternen. Im Head-up-Display stehen Tempo und das 50er-Schild, rechts steckt das Handy mit der Blitzer-App in der Halterung. Es gibt keine Schnitte, die Stationen kommen nacheinander am Straßenrand vorbei:
 
-1. Säule mit dem roten Blitz und dem geblitzten Auto (Hook)
-2. Straße mit mehreren Säulen und einer Zählertafel (4.756)
-3. Rathaus mit wachsendem Münzberg (Hamburg, Berlin)
-4. Autobahnstück mit Brücke und der Bielefelder Säule (67 Millionen)
-5. Riesiger Tacho mit Preisstufen (Bußgeldtabelle)
-6. Handy in der Halterung, das zum Bußgeldbescheid wird (App)
-7. Am Ende eine Totale über alle Stationen
-
-Beim Stil 5 (Pixel-Arcade) scrollt die Straße wie in einem Rennspiel nach oben. Die Stationen kommen nacheinander ins Bild, und die Anzeigen „TEMPO“ und „LIMIT“ zählen mit. Beim Stil 6 (Cockpit) fährt die Kamera die ganze Zeit durch eine nächtliche Stadt, und die Zahlen erscheinen im Head-up-Display. Am Rand tauchen nacheinander Säulen, das Rathaus und eine Autobahnauffahrt auf.
+1. **Hook (0–5 s):** Die Blitzersäule rechts blitzt rot bei 63 km/h, Münzen springen aus ihr nach oben, das Handy warnt „Blitzer in … m“.
+2. **4.756 Blitzer (5–12,7 s):** Das Auto fährt langsamer, rechts blitzen nacheinander ein Blitzer auf dem Stativ und ein Blitzer-Anhänger, dann alle drei zusammen. Die Zahl wird um 937 mobile Geräte und 479 Anhänger ergänzt.
+3. **Hamburg und Berlin (12,7–22,2 s):** Ein Strom aus Münzen fliegt hoch über der Straße in die Stadt, die große Zahl zählt bis 41,8 und dann bis 37,9 Millionen Euro. Gegenverkehr mit Transporter und Bus.
+4. **Bielefelder Berg (22,2–29,7 s):** „Ein einziger Blitzer“, der Münzstrom wird dichter, die Zahl zählt bis 67 Millionen Euro.
+5. **Bußgelder (29,8–46,3 s):** Das Handy warnt vor der zweiten Säule, das Auto wird schneller (60, 65, 74 km/h), und die Säule blitzt dreimal: 30 Euro, 50 Euro, 115 Euro und ein Punkt. Danach „−3 km/h“ für die Toleranz.
+6. **Blitzer-App (46,4–60,5 s):** Das Handy warnt „Blitzer in 300 m“ und wird dann zum Bußgeld „75 € + 1 Punkt“. Danach „75 € > 50 €“.
+7. **Allgemeiner Haushalt (60,5–67 s):** Der Münzstrom fliegt noch einmal über die Straße in die Stadt.
+8. **Frage (67–75,3 s):** Die Karte „A Abzocke / B Sicherheit“ erscheint, das Auto rollt langsam aus. Danach die schlichte 2D-Outro mit dem roten Punkt.
 
 ## F Higgsfield-Prompts (nur für Referenzbilder, Kosten vorher nennen)
 
@@ -58,19 +57,20 @@ Beim Stil 5 (Pixel-Arcade) scrollt die Straße wie in einem Rennspiel nach oben.
 
 ## G Animations- und Kameraanweisungen
 
-- Der rote Blitz ist der rote Faden: Er leuchtet bei jeder neuen Station kurz auf, und am Ende wird er zum roten Punkt im Logo „function.“.
-- Münzen fliegen auf Bögen von der Säule zum Rathaus und landen auf dem Stapel, ohne durch etwas hindurchzugehen.
-- Der Tacho zählt sichtbar hoch, die Preisstufen klappen als Tafeln über die waagerechte Achse um (wie das Schild im Black-Friday-Video).
-- Die Autos fahren nur auf ihren Spuren, die Passantin geht eine geschlossene Runde auf dem Gehweg.
-- Die Säule steht nie vor einem Ziel, das man gerade sehen muss.
+- Die Kamera sitzt fest auf dem Fahrersitz und schaut geradeaus, das Tempo folgt einem ruhigen Geschwindigkeitsprofil ohne Ruckler. Die Säulen stehen so, dass sie nie hinter der A-Säule verschwinden, solange sie blitzen.
+- Der rote Blitz ist der rote Faden: Säulen, Stativ und Anhänger blitzen rot, sonst ist nur der Ring des 50er-Schilds rot.
+- Münzen fliegen oberhalb der Lichterketten und Laternen und gehen nirgends durch Fassaden, Bäume oder Sterne hindurch (Prüfung mit `window.CHECK`).
+- Gegenverkehr fährt nur auf seiner Spur, Fußgänger laufen geschlossene Wege auf den Gehwegen und gehen nie durch Säulen, Stativ oder Anhänger.
+- Das Head-up-Display zeigt immer das Tempo, das zur Geschichte passt (63 km/h im Hook, 74 km/h bei 115 Euro), und das Handy wechselt zwischen Sperrbildschirm, Warnung und Bußgeld.
+- Titel, große Zahlen, Untertitel und Quellenzeile wie im Kanal-Standard, die Frage-Karte ist deckend weiß.
 
 ## H Übergänge und Sounddesign
 
-- Übergänge mit den Epidemic-Sounds `paket-test/sfx_epidemic/whoosh.mp3` und `clicks.mp3`.
-- Blitz: kurzes, helles Kamera-Auslösegeräusch nur beim ersten Blitz und bei der Bielefelder Säule.
-- Münzen: einmal ein leises Münzklimpern, wenn der Stapel wächst, nicht bei jeder Münze.
-- Handy: kurzer Warnton der App und dann ein dumpfer Stempel beim Bußgeldbescheid.
-- Musik „Radar Focus“ nach `kit/mix.py`, alles −14 LUFS.
+- Es gibt keine Schnitte und deshalb keine Übergangs-Whooshes. Unter dem ganzen Video liegt leise das Innengeräusch eines fahrenden Autos.
+- Jeder rote Blitz bekommt ein kurzes Blitzgeräusch mit leisem Auslöser, Münzschauer ein Münzklimpern, große Summen ein volleres Klimpern.
+- Das Handy macht bei jeder Warnung einen kurzen Hinweiston, vorbeifahrende Autos ein leises, gefiltertes Vorbeifahrgeräusch.
+- Frage-Karte mit Pop, Markieren von A und B mit den Klicks des Nutzers, Outro mit Whoosh und Glocke.
+- Musik „Radar Focus“ nach `kit/mix.py`, beide Fassungen −14 LUFS. Die genaue Liste steht in `SOUNDS.md`.
 
 ## I TikTok-Titel, Beschreibung und Hashtags (Entwurf)
 
