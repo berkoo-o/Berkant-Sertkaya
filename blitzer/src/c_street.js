@@ -61,7 +61,7 @@ export function buildStreet(ctx, o = {}) {
   const VC = mk({vertexColors: true, roughness: 0.86}), LACK = mk({vertexColors: true, roughness: 0.36, metalness: 0.3}), CHROM = mk({vertexColors: true, roughness: 0.24, metalness: 0.85});
   const GLAS = mk({color: 0xd8e8f2, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.2, depthWrite: false}, true, true);
   const SCHEIBE = mk({color: 0x1b2330, roughness: 0.07, metalness: 0.55});
-  const WARM = mk({color: 0xfff0d2, emissive: 0xffc77e, emissiveIntensity: 3.6}, true, true), LED = mk({color: 0xffffff, emissive: 0xfff1de, emissiveIntensity: 3.0}, true, true);
+  const WARM = mk({color: 0xfff0d2, emissive: 0xffc77e, emissiveIntensity: 2.0}, true, true), LED = mk({color: 0xffffff, emissive: 0xfff1de, emissiveIntensity: 3.0}, true, true);
   const INNEN = mk({color: 0xffe2b0, emissive: 0xffbe72, emissiveIntensity: 1.25}, true, true), GRUEN = mk({color: 0xc8ffe4, emissive: 0x1fff86, emissiveIntensity: 3.2}, true, true);
   const CURB = std(0xc9c9cf, {roughness: 0.7}), LINE = std(0xf2f2ec, {roughness: 0.55});
   const pave = canvasTex(512, 512, (g, w, h) => {g.fillStyle = '#9a9aa0'; g.fillRect(0, 0, w, h); const s = 64; for (let y = 0; y < h; y += s / 2) for (let x = 0; x < w; x += s) {const v = 150 + R() * 22; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(x + ((y / (s / 2)) % 2 ? s / 2 : 0) + 1, y + 1, s - 2, s / 2 - 2);}
@@ -132,7 +132,7 @@ export function buildStreet(ctx, o = {}) {
     for (let i = 0; i <= 10; i++) {const r = i / 10; q.addColorStop(r, `rgba(255,255,255,${(Math.exp(-r * r * 9) * 0.8 + Math.exp(-r * r * 60) * 0.2 - Math.exp(-9) * (1 - r)).toFixed(4)})`);} g.fillStyle = q; g.fillRect(0, 0, w, h);}, {data: true});
   const fog = scene.fog || {near: 60, far: 230};
   const glowM = new THREE.ShaderMaterial({uniforms: {map: {value: gT}, scale: {value: 1321}, fn: {value: fog.near}, ff: {value: fog.far}}, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: 'attribute float size; attribute vec3 tint; uniform float scale, fn, ff; varying vec3 vT;\nvoid main(){vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; float d = -mv.z;\n gl_PointSize = clamp(size * scale / max(d, 0.1), 1.0, 1000.0); vT = tint * (1.0 - 0.85 * smoothstep(fn, ff, d));}',
+    vertexShader: 'attribute float size; attribute vec3 tint; uniform float scale, fn, ff; varying vec3 vT;\nvoid main(){vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; float d = -mv.z;\n float ps = size * scale / max(d, 0.1), k = 1.0; if (ps < 3.0) {k = ps * ps / 9.0; ps = 3.0;}\n gl_PointSize = min(ps, 1000.0); vT = tint * k * (1.0 - 0.85 * smoothstep(fn, ff, d));}',
     fragmentShader: 'uniform sampler2D map; varying vec3 vT;\nvoid main(){gl_FragColor = vec4(vT * texture2D(map, gl_PointCoord).r, 1.0);}'});
   const GW = [1, 0.66, 0.32], GL = [1, 0.84, 0.62], GH = [0.85, 0.9, 1], GG = [0.12, 0.9, 0.45];   // Farben: Lämpchen, Laterne, Scheinwerfer, Ampelgrün
   function glowPts(list) {const n = list.length, p = new Float32Array(n * 3), s = new Float32Array(n), t = new Float32Array(n * 3);
@@ -177,15 +177,15 @@ export function buildStreet(ctx, o = {}) {
   function kette(z, motiv) {const xa = -4.24, xb = 4.24, y0 = Y + 7.2, sag = 0.34, pts = [], n = 30;
     for (let i = 0; i <= n; i++) {const t = i / n; pts.push(V(xa + (xb - xa) * t, y0 - sag * 4 * t * (1 - t), z));}
     put(ST, VC, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.008, 3), I4, DK);
-    const bulb = p => {put(ST, WARM, oct(0.032), M4(p.x, p.y - 0.03, p.z)); glow(V(p.x, p.y - 0.03, p.z), 0.22, GW, 0.55);};
-    pts.slice(1, -1).forEach(bulb);
+    const bulb = p => {put(ST, WARM, oct(0.032), M4(p.x, p.y - 0.03, p.z)); glow(V(p.x, p.y - 0.03, p.z), 0.22, GW, 0.42);};
+    pts.slice(1, -1).filter((_, k) => k % 2 === 1).forEach(bulb);   // Fassung 3: nur jedes zweite Lämpchen
     const cy = y0 - sag - 0.02;
-    if (motiv === 'stern') {const r1 = 0.62, r2 = 0.27, sp = starShape(r1, r2).getSpacedPoints(44);   // Stern aus Lämpchen auf einem goldenen Rahmen
+    if (motiv === 'stern') {const r1 = 0.62, r2 = 0.27, sp = starShape(r1, r2).getSpacedPoints(30);   // Stern aus Lämpchen auf einem goldenen Rahmen
       put(ST, CHROM, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp.map(p => V(p.x, p.y + cy, z)), true, 'catmullrom', 0.01), 60, 0.012, 3, true), I4, 0xd8b45f);
       sp.forEach(p => bulb(V(p.x, p.y + cy + 0.03, z)));}
     else for (let x = -2.4; x <= 2.41; x += 0.6) {const t = (x - xa) / (xb - xa), yt = y0 - sag * 4 * t * (1 - t), L = 0.25 + 0.45 * (1 - Math.abs(x) / 2.6);   // Eisregen-Strähnen
       put(ST, VC, cyl(0.005, 0.005, L, 3).translate(x, yt - L / 2, z), I4, DK); for (let y = yt - 0.14; y > yt - L; y -= 0.14) bulb(V(x, y + 0.03, z));}}
-  ZL.forEach((z, i) => {laterne(-4.3, z, i % 2 === 0); laterne(4.3, z, i % 2 === 1); kette(z, i % 2 ? 'regen' : 'stern');});
+  ZL.forEach((z, i) => {laterne(-4.3, z, i % 2 === 0); laterne(4.3, z, i % 2 === 1); if (i % 2 === 0) kette(z, 'stern');});   // Fassung 3: nur jede zweite Lichterkette (Wunsch: weniger Lichter)
 
   // ================================================================ Straßenbäume: kahle Linden mit Lichterketten oder immergrüne Kronen, Baumscheiben mit Gitter
   function baum(x, z, art, eckig = true) {claimR(x, z, 0.62, 'Baum', 8); const f = at(ST, x, Y, z, rnd(0, 6));

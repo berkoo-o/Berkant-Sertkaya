@@ -14,7 +14,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
 export {THREE, BGU};
 export const W = 1080, H = 1920, PI = Math.PI, RED = 0xE01E2B;
-export const ROAD = {half: 3.5, curb: 3.55, walk: 6.5, build: 7.5, z0: 5, z1: -260};
+export const ROAD = {half: 3.5, curb: 3.55, walk: 6.5, build: 7.5, z0: 16, z1: -260};   // z0 16 statt 5 (Fassung 3): Straße und Gehwege reichen hinter den Start, für den Blick von schräg hinten
 export const CROSS = [[-70, -58], [-140, -128]];
 export const KEEP = [{x: 4.15, z: -24, r: 2.2, what: 'Blitzersäule'}, {x: 4.1, z: -14, r: 1.2, what: 'Schild 50'}, {x: -1.8, z: -46, r: 3.2, what: 'Gegenverkehr'}];
 export const CAM = {pos: [1.38, 1.22, 0], look: [1.1, 0.95, -30], fov: 72};
@@ -61,7 +61,7 @@ export async function base(o = {}) {
   for (const [a, b] of CROSS) {const c = add(scene, new THREE.PlaneGeometry(80, b - a), std(0xffffff, {map: asphalt, roughness: 0.72}), 0, 0.002, (a + b) / 2, false); c.rotation.x = -PI / 2;}
   const lineM = std(0xf2f2ec, {roughness: 0.55});
   const lines = [];
-  for (let z = 1; z > ROAD.z1; z -= 9) if (!inCross(z - 1.5, 1)) lines.push(new THREE.PlaneGeometry(0.14, 3).rotateX(-PI / 2).translate(0, 0.012, z - 1.5));
+  for (let z = 10; z > ROAD.z1; z -= 9) if (!inCross(z - 1.5, 1)) lines.push(new THREE.PlaneGeometry(0.14, 3).rotateX(-PI / 2).translate(0, 0.012, z - 1.5));
   const SEG = [[ROAD.z0, CROSS[0][1]], [CROSS[0][0], CROSS[1][1]], [CROSS[1][0], ROAD.z1]];                                                      // Straßenstücke zwischen den Kreuzungen
   for (const s of [-1, 1]) for (const [za, zb] of SEG) lines.push(new THREE.PlaneGeometry(0.15, za - zb - 2).rotateX(-PI / 2).translate(s * 3.3, 0.012, (za + zb) / 2));
   for (const [a, b] of CROSS) {for (let i = 0; i < 9; i++) lines.push(new THREE.PlaneGeometry(0.5, 3.2).rotateX(-PI / 2).translate(-3.0 + i * 0.75, 0.013, b + 2.2));      // Zebrastreifen vor der Kreuzung

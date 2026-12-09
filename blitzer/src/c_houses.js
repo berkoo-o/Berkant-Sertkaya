@@ -129,7 +129,7 @@ export function buildHouses(ctx, opt = {}) {
   mat('sbk', E(0xffffff, 0.95, {emissiveMap: SHOPT, ...dec}), false); mat('siw', E(0xf1d6b0, 0.6, dec), false); mat('sin', E(0xe6ecf0, 0.62, dec), false);
   mat('sce', E(0xfff0d8, 0.95), false); mat('scn', E(0xf6f9ff, 1.0), false); mat('sfl', E(0x8d6c4f, 0.5), false);
   mat('fur', E(0xa07a55, 0.6), false); mat('furW', E(0xe9e5dc, 0.62), false); mat('furD', E(0x45484f, 0.5), false); mat('lgl', E(0xffdcae, 0.8, dec), false);
-  mat('lamp', {color: 0xfff6e2, emissive: 0xfff0d2, emissiveIntensity: 2.6}, false); mat('bulb', {color: 0xffe7b8, emissive: 0xffd89c, emissiveIntensity: 5}, false);
+  mat('lamp', {color: 0xfff6e2, emissive: 0xfff0d2, emissiveIntensity: 2.6}, false); mat('bulb', {color: 0xffe7b8, emissive: 0xffd89c, emissiveIntensity: 2.2}, false);   // Fassung 3: ruhiger (vorher 5, funkelte mit dem Bloom)
   mat('sign', {map: SG, emissive: 0xfff2dc, emissiveMap: SGE, emissiveIntensity: 1.3, roughness: 0.5, alphaTest: 0.5, ...dec}, false); mat('sgb', {color: 0x2f3238, roughness: 0.5, metalness: 0.4}, false);
   mat('ico', {map: ICT, emissive: 0xffffff, emissiveMap: ICT, emissiveIntensity: 0.6, roughness: 0.5, ...dec}, false); mat('num', {map: NUM, emissive: 0xffffff, emissiveMap: NUM, emissiveIntensity: 0.7, ...dec}, false);
   mat('mail', {color: 0xc2c6cb, roughness: 0.35, metalness: 0.6}, false); mat('blk', {color: 0x1c1d21, roughness: 0.6}, false);
@@ -189,7 +189,8 @@ export function buildHouses(ctx, opt = {}) {
     fill(F, u0 + t, u1 - t, y0 + t, y1 - t, 0.025, gk);
     if (u1 - u0 > 1.9) {const m = (u0 + u1) / 2; bx(fk, F, m - 0.03, m + 0.03, y0 + t, y1 - t, 0.025, 0.08);}
     if (o.rail) {pl('rail', F, u0 + t, u1 - t, y0 + t, y0 + 1.0, fd - 0.04); bx('frA', F, u0 + t, u1 - t, y0 + 1.0, y0 + 1.04, fd - 0.06, fd - 0.02);}}
-  function bulbs(F, u0, u1, y, w) {const n = Math.max(1, Math.round((u1 - u0) / 1.6)), q = (u1 - u0) / n;   // Lichterkette, zwischen den Haltern durchhängend
+  let nBulbs = 0;
+  function bulbs(F, u0, u1, y, w) {if (nBulbs++ % 2) return; const n = Math.max(1, Math.round((u1 - u0) / 1.6)), q = (u1 - u0) / n;   // Lichterkette, zwischen den Haltern durchhängend (Fassung 3: nur jede zweite)
     for (let s = 0; s < n; s++) for (let j = 0; j < 7; j++) {const t = j / 7; geoAt('bulb', F, new THREE.OctahedronGeometry(0.028, 0), u0 + (s + t) * q, y - Math.sin(t * PI) * 0.12, w);}}
   const railRun = (F, u0, u1, y, w, lights) => {pl('rail', F, u0, u1, y, y + 1.0, w); bx('frA', F, u0, u1, y + 1.0, y + 1.05, w - 0.025, w + 0.025); if (lights) bulbs(F, u0, u1, y + 0.97, w + 0.05);};
   function plant(F, u, y, w, s = 1) {bx('frA', F, u - 0.22 * s, u + 0.22 * s, y, y + 0.42 * s, w - 0.2 * s, w + 0.2 * s); const g = new THREE.IcosahedronGeometry(0.34 * s, 1); g.scale(1, 1.2, 1); geoAt(pick(['pl1', 'pl2']), F, g, u, y + 0.72 * s, w);}

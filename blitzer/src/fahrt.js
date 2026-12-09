@@ -1,7 +1,9 @@
-// „Blitzer“ (09.12.2026, v2 „mehr Action“): Fahrt im Cockpit-Look zur blauen Stunde, erzählt zu Toms Stimme (voice/words.json, Take 1).
-// Hook: die Säule blitzt rot, das Blitzerfoto springt ins Bild. HUD-Karte mit 4.756 festen Blitzern, dann Messstativ und Blitzer-Anhänger.
-// Überholen eines Lieferwagens mit Warnblinker (Blinker im HUD, Gegenverkehr knapp danach). Bußgelder an der zweiten Säule: nach jedem Blitz fliegt ein Bußgeldbescheid ins Auto.
-// Blitzer-App: Polizeikontrolle mit Kelle, das Handy zeigt 75 € und 1 Punkt. „Allgemeiner Haushalt“: Durchfahrt unter dem Rathaus, Frage A/B, schlichtes 2D-Outro.
+// „Blitzer“ (Fassung 3 vom 09.12.2026, Wunsch des Nutzers: „jetzt passiert zu viel, geh mal auch aus dem Auto raus, die Lichter flackern“ und
+// „einfach weniger Lichter, etwas weniger Bewegung und alles etwas flüssiger“). Fahrt zur blauen Stunde, erzählt zu Toms Stimme (voice/words.json, Take 1).
+// Drei Außenblicke, zwischen denen die Kamera ohne Schnitt durchs offene Fahrerfenster hinaus- und wieder hineinschwebt (Kamera-Rig im Raum des Autos):
+// Hook von schräg hinten (die Säule blitzt, das Blitzerfoto springt ins Bild), Einnahmen von oben hinter dem Auto, Polizeikontrolle und Ende vor dem Rathaus.
+// Im Auto: HUD-Karte mit 4.756 festen Blitzern, Messstativ und Anhänger, Bußgelder an der zweiten Säule (ein Bußgeldbescheid), Blitzer-App am Handy.
+// Ruhiger als Fassung 2: kein Überholen, kein Warnblinker, kein Blinker, Blaulicht nur sanft, weichere Blitze, keine Kamera-Wackler.
 // Rot nur am Blitz, an den Ringen der Tempo-50-Schilder und an den Blitzer-Punkten der Karte.
 // Parameter: ?t=<Sekunde> zeigt ein Standbild, &fps= für den Render (preview.mjs nutzt window.TOTAL und window.renderFrame).
 import {base, THREE, PI} from './c_base.js';
@@ -10,6 +12,7 @@ import {buildHouses} from './c_houses.js';
 import {buildStreet} from './c_street.js';
 import {buildCockpit} from './c_cockpit.js';
 import {buildTunnel} from './c_tunnel.js';
+import {buildEgo} from './c_ego.js';
 
 const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), VO = 0.15, W = 1080, H = 1920;
 const WORDS = (await (await fetch('./voice/words.json')).json()).words;
@@ -21,13 +24,15 @@ let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647,
 const OUT0 = 75.3, END_V = 78.3;
 
 // ------------------------------------------------------------------ Szene
-const B = await base(); const {scene, cam, ctx} = B, {std, add, rbox, canvasTex, glowSprite} = ctx;
+const B = await base({bloom: 0.36});   // etwas weniger Bloom: kleine Lichter funkeln nicht
+const {scene, cam, ctx} = B, {std, add, rbox, canvasTex, glowSprite} = ctx;
 const TSK = [-158.9, -174];   // Rathaus über der Straße (Durchfahrt): Bereich ohne Häuser
 const HS = buildHouses(ctx, {skip: TSK});
-const S = buildStreet(ctx, {skip: [TSK[0] + 1.6, TSK[1] - 0.6], reserve: [[3.45, 6.35, -155.6, -150.4, 'Polizeiauto'], [3.55, 4.35, -48.2, -47.0, 'Paketbote']]});
+const S = buildStreet(ctx, {skip: [TSK[0] + 1.6, TSK[1] - 0.6], reserve: [[3.45, 6.35, -155.6, -150.4, 'Polizeiauto']]});
 const TU = buildTunnel(ctx, {za: TSK[0], zb: TSK[1], gaps: HS.gaps});
 const C = buildCockpit(ctx);
-const BL = buildBlitzer(ctx, {flash: 0});
+const BL = buildBlitzer(ctx, {flash: 0, light: 8});
+const EG = buildEgo(ctx, S);
 
 // ------------------------------------------------------------------ Fahrt: Geschwindigkeit (m/s) über der Stimm-Zeit, daraus die Position der Kamera (Fahrersitz) auf der Straße
 const SPK = [[0, 3.0], [2.6, 3.0], [4.6, 1.4], [10.4, 1.4], [13.0, 2.8], [29.8, 2.8], [33.5, 3.3], [39.6, 3.3], [44.0, 3.0], [52.0, 3.0], [55.2, 0], [58.6, 0], [61.6, 2.6], [69.5, 2.6], [73.5, 1.0], [END_V + 2, 0.6]];   // Halt bei der Polizei 55,2–58,6 s
@@ -35,17 +40,48 @@ const speedAt = v => {if (v <= SPK[0][0]) return SPK[0][1]; for (let i = 0; i < 
 const DT = 0.01, ZT = []; {let z = 4; for (let i = 0; i <= (END_V + 1.5) / DT; i++) {ZT.push(z); z -= speedAt(i * DT) * DT;}}
 const camZ = v => {if (v <= 0) return ZT[0] - SPK[0][1] * v; const f = Math.min(v, END_V + 1.4) / DT, i = Math.floor(f); return lerp(ZT[i], ZT[i + 1], f - i);};
 const tAtZ = z => {for (let i = 0; i < ZT.length; i++) if (ZT[i] <= z) return i * DT; return END_V;};
-// Spur: Überholen des Lieferwagens (17,0–19,8 nach links, 23,4–26,2 zurück), vor der Polizei etwas nach rechts (51,0–54,2) und zurück (59,6–61,8)
-const LANE = v => -2.75 * (sm(seg(v, 17.0, 19.8)) - sm(seg(v, 23.4, 26.2))) + 0.32 * (sm(seg(v, 51.0, 54.2)) - sm(seg(v, 59.6, 61.8)));
-function camAt(v) {const z = camZ(v), x = 1.38 + LANE(v), y = 1.22 + 0.004 * Math.sin(v * 7.3) + 0.003 * Math.sin(v * 11.7 + 1);
-  const dl = (LANE(v + 0.05) - LANE(v - 0.05)) / 0.1, yaw = 0.42 * dl / Math.max(speedAt(v), 0.6);   // Blick dreht etwa zu 40 % in die Fahrtrichtung
-  cam.position.set(x, y, z); cam.lookAt(x - 0.28 + 30 * yaw, 0.95 + 0.002 * Math.sin(v * 5.1), z - 30); cam.updateMatrixWorld();}
+// Spur: vor der Polizei etwas nach rechts (51,0–54,2) und zurück (59,6–61,8). Das Auto (Ursprung am Boden unter dem Fahrerauge) fährt immer in Fahrtrichtung.
+const LANE = v => 0.32 * (sm(seg(v, 51.0, 54.2)) - sm(seg(v, 59.6, 61.8)));
+const carX = v => 1.38 + LANE(v);
+const carYaw = v => {const dz = camZ(v + 0.05) - camZ(v - 0.05), dx = carX(v + 0.05) - carX(v - 0.05); return Math.abs(dz) < 1e-4 ? 0 : Math.atan2(-dx, -dz);};
+const toW = (v, p) => {const a = carYaw(v), c = Math.cos(a), s = Math.sin(a); return V3(carX(v) + p[0] * c + p[2] * s, p[1], camZ(v) - p[0] * s + p[2] * c);};
+// Auge im Auto: das Cockpit hängt daran (nicht mehr an der Kamera), Blick wie bisher knapp links an der Fahrbahnmitte vorbei
+const EYE = new THREE.Object3D(); scene.add(EYE); EYE.add(C.group); const UP = V3(0, 1, 0), M4_ = new THREE.Matrix4();
+const IN = {p: [0, 1.22, 0], l: [-0.28, 0.95, -30]};
+function carAt(v) {const a = carYaw(v); EG.G.position.set(carX(v), 0, camZ(v)); EG.G.rotation.set(0, a, 0); EG.G.updateMatrixWorld(true);
+  const e = toW(v, IN.p), l = toW(v, IN.l); EYE.position.copy(e); EYE.quaternion.setFromRotationMatrix(M4_.lookAt(e, l, UP)); EYE.updateMatrixWorld(true);}
+// Kamera-Rig: Stützpunkte [Zeit, Position, Blickpunkt] im Raum des Autos (x rechts, y über dem Boden, z nach hinten), kubische Hermite-Kurve.
+// Im Auto steht die Kamera genau im Auge (Tangente null); hinaus und hinein geht es durchs offene Fahrerfenster (x ≈ −0,5, y ≈ 1,25, z ≈ 0), Blick nach vorn,
+// so dass der Fahrer nie im Bild ist, wenn er ein- oder ausgeblendet wird.
+const RIG = [
+  [-0.2, [-1.3, 2.55, 5.6], [0.55, 0.75, -10]], [2.6, [-1.2, 2.4, 5.0], [0.6, 0.8, -10]], [4.6, [-1.3, 2.2, 4.0], [0.4, 0.85, -12]],
+  [5.35, [-1.35, 1.6, 1.4], [-0.1, 0.95, -20]], [5.95, [-0.55, 1.26, 0.08], IN.l], [6.45, IN.p, IN.l, 1], [13.0, IN.p, IN.l, 1],
+  [13.45, [-0.5, 1.25, -0.02], IN.l], [14.1, [-1.25, 1.5, 0.45], [-0.2, 0.95, -20]], [15.5, [-1.55, 3.0, 2.6], [0.3, 0.5, -16]], [17.4, [-1.2, 4.5, 4.3], [0.45, 0.2, -13]],
+  [21.5, [-0.95, 4.75, 4.7], [0.5, 0.2, -14]], [25.5, [-1.15, 4.6, 4.5], [0.4, 0.25, -13]], [27.3, [-1.55, 2.9, 2.5], [0.2, 0.6, -16]], [28.35, [-1.2, 1.5, 0.6], [-0.15, 0.95, -20]],
+  [28.9, [-0.5, 1.25, 0.06], IN.l], [29.35, IN.p, IN.l, 1], [52.6, IN.p, IN.l, 1],
+  [53.05, [-0.5, 1.25, -0.02], IN.l], [53.75, [-1.3, 1.55, 0.5], [-0.1, 0.95, -18]], [55.3, [-2.3, 2.8, 4.2], [1.6, 0.9, -9]], [58.6, [-2.15, 3.0, 4.9], [1.5, 0.95, -10]],
+  [62.0, [-1.6, 3.4, 6.2], [0.9, 1.3, -16]], [66.0, [-1.2, 3.8, 6.6], [0.8, 1.8, -18]], [END_V + 0.5, [-1.0, 4.4, 7.4], [0.8, 2.2, -20]]];
+const rigAt = v => {const K = RIG, n = K.length; if (v <= K[0][0]) return [K[0][1], K[0][2]]; if (v >= K[n - 1][0]) return [K[n - 1][1], K[n - 1][2]];
+  let i = 0; while (K[i + 1][0] < v) i++;
+  const out = [1, 2].map(c => [0, 1, 2].map(k => {const P = j => K[j][c][k], T = j => K[j][0];
+    const m = j => (K[j][3] || j === 0 || j === n - 1) ? 0 : (P(j + 1) - P(j - 1)) / (T(j + 1) - T(j - 1));
+    const dt = T(i + 1) - T(i), u = (v - T(i)) / dt, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * P(i) + (u3 - 2 * u2 + u) * dt * m(i) + (-2 * u3 + 3 * u2) * P(i + 1) + (u3 - u2) * dt * m(i + 1);}));
+  return out;};
+// Am Ende bleibt die Kamera stehen, während das Auto zum Rathaus weiterfährt: der Bezugspunkt im Auto wird ab 62 s sanft angehalten (bei 64 s Fahrzeit).
+const tauAt = v => {if (v <= 62) return v; const x = Math.min(1, (v - 62) / 4); return 62 + 4 * (x - x * x * x + 0.5 * x * x * x * x);};
+let camEyeD = 0;
+function camAt(v) {carAt(v); const [p, l] = rigAt(v), tv = tauAt(v), P = toW(tv, p), L = toW(tv, l);
+  cam.position.copy(P); cam.lookAt(L); cam.updateMatrixWorld(); camEyeD = P.distanceTo(EYE.position);
+  // Fahrer nur sichtbar, wenn die Kamera nicht auf seinem Platz ist; HUD (virtuelles Bild) nur vom Fahrersitz aus; die innere rechte A-Säule nur von innen
+  EG.setDriver(camEyeD > 0.62); C.hud.mesh.material.opacity = 0.96 * (1 - sm(seg(camEyeD, 0.02, 0.18))); C.hud.mesh.visible = camEyeD < 0.18;
+  for (const m of C.rightPillar) if (m) m.visible = camEyeD < 0.4;}
 
 // ------------------------------------------------------------------ weitere Blitzer: zweite Säule (Bußgelder), zweites Tempo-50-Schild, Messstativ, Blitzer-Anhänger
 const P2Z = Math.round((camZ(39.6) - 15) * 10) / 10;   // beim dritten Blitz 15 m vor der Kamera
 function clonePillar(x, z, ry) {const P = BL.pillar.clone(true); P.position.set(x, 0.14, z); P.rotation.y = ry; scene.add(P); let lensM, glow, L, lens;
   P.traverse(o => {if (o.isMesh && o.material === BL.lens.material) {o.material = o.material.clone(); lensM = o.material; lens = o;} if (o.isSprite) {o.material = o.material.clone(); glow = o;} if (o.isPointLight) L = o;});
-  return {P, lens, set(v) {lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * 14;}};}
+  return {P, lens, set(v) {lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * 8;}};}
 const P2 = clonePillar(4.6, P2Z, -0.3); P2.set(0);
 {const s2 = BL.sign.clone(true); s2.position.set(4.1, 0.14, P2Z + 12.6); scene.add(s2);}
 const MD = std(0x2b2f36, {roughness: 0.42, metalness: 0.3}), MG = std(0x8d929b, {metalness: 0.6, roughness: 0.35}), MB = std(0x15171b, {roughness: 0.55}), MW = std(0xd9dce2, {roughness: 0.5});
@@ -87,32 +123,26 @@ const TRL = (() => {const G = new THREE.Group(); G.position.set(4.8, 0.14, -37.2
   add(G, rbox(0.02, 0.26, 0.5, 0.02), glassM, -0.605, 1.35, 0.6, false);
   return {G, L, lensWorld: () => L.g.getWorldPosition(V3(0, 0, 0))};})();
 
-const FLASH = [['p1', 2.62], ['tri', 10.5], ['trl', 11.5], ['p1', 12.95], ['tri', 13.05], ['trl', 13.15], ['p2', 34.42], ['p2', 36.52], ['p2', 39.58]];
-const flashV = u => u < 0 ? 0 : u < 0.04 ? u / 0.04 : Math.exp(-(u - 0.04) / 0.12);
+// Blitze: je einer an jedem Gerät, weich (kurzer Anstieg, ruhiges Abklingen), kein Mehrfachblitz mehr
+const FLASH = [['p1', 2.62], ['tri', 10.5], ['trl', 11.5], ['p2', 34.42], ['p2', 36.52], ['p2', 39.58]];
+const flashV = u => u < 0 ? 0 : u < 0.06 ? sm(u / 0.06) : Math.exp(-(u - 0.06) / 0.16);
 
 // ------------------------------------------------------------------ Verkehr, Fußgänger, Radfahrer
 // Gegenverkehr: jedes Auto fährt mit eigener Geschwindigkeit und begegnet der Kamera zu einer festen Zeit; zwei Kopien verlängern den Verkehr bis etwa 44 s
 const CARS = []; {const byName = Object.fromEntries(S.cars.map(e => [e.name, e]));
-  const plan = [['Gegenverkehr 1', 6.0, 12], ['Transporter', 16.2, 11], ['Bus', 27.6, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // beim Überholen (17–26 s) ist die Gegenspur frei
+  const plan = [['Gegenverkehr 1', 8.5, 12], ['Transporter', 16.2, 11], ['Bus', 22.5, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // Bus und Transporter, während die Kamera hoch über dem Auto ist
   for (const [n, tp, sp] of plan) {const e = byName[n]; if (e) CARS.push({obj: e.obj, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n});}
   for (const [n, tp, sp] of [['Gegenverkehr 1', 37.5, 10], ['Gegenverkehr 2', 44.0, 9]]) {const e = byName[n]; if (!e) continue; const o = e.obj.clone(true); scene.add(o); CARS.push({obj: o, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n + ' (Kopie)'});}
   for (const e of S.cars) if (!plan.some(p => p[0] === e.name)) e.set(0);}   // Querverkehr wartet bei Rot
-const WALK = S.people.map(e => {const L = Math.floor(e.path.len / 0.72) * 0.72, sp = 1.0, zEnd = e.path.b.z, tEnd = Math.max(tAtZ(Math.max(zEnd, e.path.a.z) + 9), L / sp + 0.5);
+const WALK = S.people.filter(e => e.path).map(e => {   // ohne den Fahrer in unserem Auto (steht ohne Weg in der Liste)
+ const L = Math.floor(e.path.len / 0.72) * 0.72, sp = 1.0, zEnd = e.path.b.z, tEnd = Math.max(tAtZ(Math.max(zEnd, e.path.a.z) + 9), L / sp + 0.5);
   return {e, L, sp, t0: tEnd - L / sp};});
 const CYC = S.cyclists.map(e => ({e, t0: tAtZ(e.path.a.z + 35)}));
 function moversAt(v) {for (const c of CARS) c.obj.position.set(c.x, 0, c.zs + c.sp * v);
   for (const w of WALK) w.e.set(clamp((v - w.t0) * w.sp, 0, w.L));
   for (const c of CYC) c.e.set(Math.max(0, (v - c.t0) * 4.5));}
 
-// ------------------------------------------------------------------ Lieferwagen mit Warnblinker (wird überholt) und Paketbote auf dem Gehweg
-const VAN = S.verkehr('van', 0xeef0f2, 1.75, -45.7, PI, 0, undefined, 'Lieferwagen');
-const HZ = []; {const G = VAN.obj, dk = std(0x2a2c31, {roughness: 0.6});
-  add(G, new THREE.BoxGeometry(0.02, 1.55, 0.02), dk, 0, 1.25, -2.712, false);                                  // Fuge zwischen den Hecktüren
-  for (const sx of [-0.45, 0.45]) {add(G, rbox(0.62, 0.42, 0.02, 0.05), glassM, sx, 1.85, -2.712, false); add(G, rbox(0.16, 0.035, 0.03, 0.01), MG, sx * 0.25, 1.25, -2.725);}
-  for (const sx of [-0.78, 0.78]) {const m = new THREE.MeshStandardMaterial({color: 0x6a3d0c, roughness: 0.25, emissive: 0xffa024, emissiveIntensity: 0.05}); add(G, rbox(0.13, 0.28, 0.03, 0.02), m, sx, 1.0, -2.715, false);
-    const g = glowSprite('255,165,45', 1.0, 1); g.position.set(sx, 1.0, -2.82); g.material.opacity = 0; G.add(g); HZ.push({m, g});}}
-S.mensch({name: 'Paketbote', h: 1.8, jacke: 0x6a5238, hose: 0x2b2f36, muetze: 0x3a3f48, item: 'paket', arms: [[-0.95, 0.1], [-0.95, -0.1]], dyn: true, noclaim: true}, 3.95, -47.6, PI / 2, false);
-// Polizeiauto (silber mit blauen Streifen, Blaulicht) halb auf dem Gehweg vor dem Rathaus, Polizist mit Kelle auf der Fahrbahn
+// ------------------------------------------------------------------ Polizeiauto (silber mit blauen Streifen, Blaulicht) halb auf dem Gehweg vor dem Rathaus, Polizist mit Kelle auf der Fahrbahn
 const POL = S.verkehr('suv', 0xe4e7ec, 4.9, -153, -0.22, 0.9, undefined, 'Polizeiauto'); POL.obj.position.y = 0.14;
 const BLU = []; {const G = POL.obj, blue = std(0x1d3c8c, {roughness: 0.45, metalness: 0.2});
   for (const s of [-1, 1]) add(G, new THREE.BoxGeometry(0.012, 0.1, 3.0), blue, s * 0.935, 0.76, -0.1, false);
@@ -128,8 +158,8 @@ function copAt(v) {const d = Math.max(0, (v - COP_T0) * COP_SP), [A, B_, C_] = C
   const yaw = y1 * sm(seg(d, 0, 0.5)) * (1 - sm(seg(d, l1 - 0.4, l1 + 0.4)));
   COP.obj.position.set(x, 0, z); COP.obj.rotation.y = yaw; COP.walk(Math.min(d, l1 + l2) / 0.72 * PI);}
 
-// ------------------------------------------------------------------ Bußgeldbescheide: nach jedem Blitz der zweiten Säule fliegt ein Umschlag von rechts ins Auto, schwebt kurz lesbar und rutscht auf den Beifahrersitz
-const camRoot = C.group.parent, lerp3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+// ------------------------------------------------------------------ Bußgeldbescheid: nach dem dritten Blitz der zweiten Säule fliegt ein Umschlag von rechts ins Auto, schwebt kurz lesbar und rutscht auf den Beifahrersitz
+const camRoot = EYE, lerp3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
 function letterTex(amount, extra) {return canvasTex(880, 440, (g, w, h) => {g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, w, h);
   g.strokeStyle = 'rgba(120,110,95,0.35)'; g.lineWidth = 3; g.strokeRect(2, 2, w - 4, h - 4);
   g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = '#6b6f78'; g.font = '600 26px Poppins'; g.fillText('Stadt · Bußgeldstelle', 44, 62);
@@ -137,7 +167,7 @@ function letterTex(amount, extra) {return canvasTex(880, 440, (g, w, h) => {g.fi
   g.fillStyle = '#fdfdfb'; g.strokeStyle = '#d6d1c6'; g.lineWidth = 3; g.beginPath(); g.roundRect(44, 132, w - 88, 272, 14); g.fill(); g.stroke();
   g.textAlign = 'left'; g.fillStyle = '#1d1f26'; g.font = '800 46px "Inter Tight"'; g.fillText('Bußgeldbescheid', 76, 198);
   g.font = '800 128px "Inter Tight"'; g.fillText(amount, 72, 352); if (extra) {const aw = g.measureText(amount).width; g.font = '600 44px Poppins'; g.fillStyle = '#3a3d46'; g.fillText(extra, 72 + aw + 30, 346);}});}
-const LETTERS = [[34.55, 35.75, '30 €', ''], [36.65, 38.0, '50 €', ''], [39.72, 41.6, '115 €', '+ 1 Punkt']].map(([t0, t1, a, x]) => {const tx = letterTex(a, x); tx.anisotropy = 8;
+const LETTERS = [[39.72, 41.6, '115 €', '+ 1 Punkt']].map(([t0, t1, a, x]) => {const tx = letterTex(a, x); tx.anisotropy = 8;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.11), new THREE.MeshBasicMaterial({map: tx, color: 0xc9c7c2, fog: false}));
   m.visible = false; m.renderOrder = 30; m.frustumCulled = false; camRoot.add(m); return {m, t0, t1};});
 const LP = {s: [0.40, 0.07, -0.52], h: [0.07, 0.03, -0.58], e: [0.44, -0.13, -0.40]};
@@ -148,15 +178,14 @@ function lettersAt(v) {for (const L of LETTERS) {const vis = v > L.t0 && v < L.t
 
 // ------------------------------------------------------------------ Blitzerfoto: einmal beim Laden aus Sicht der ersten Säule gerendert (Auto von außen, Fahrer hinter der Scheibe), schwarz-weiß mit Datenleiste
 await document.fonts.load('600 26px "Inter Tight"'); await document.fonts.load('800 46px "Inter Tight"'); await document.fonts.load('600 26px Poppins');
-const FOTO = (() => {const v0 = 2.62, PW = 760, PH = 570, SS = 2; camAt(v0); moversAt(v0); const cz = cam.position.z, cx = cam.position.x;
-  const car = S.verkehr('auto', 0x56616f, cx + 0.4, cz - 0.45, PI, 0, undefined, 'Foto-Auto');
-  car.obj.traverse(o => {if (o.isMesh && o.material.color && o.material.color.getHex() === 0x1b2330) {o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.3; o.material.depthWrite = false;}});
-  const drv = S.mensch({name: 'Fahrer', h: 1.78, jacke: 0x3c4656, hose: 0x2b3442, pose: 'sit', y: -0.05, arms: [[-1.05, 0.16], [-1.05, -0.16]], dyn: true, noclaim: true}, cx, cz + 0.12, PI, false);
-  const pc = new THREE.PerspectiveCamera(9.0, PW / PH, 0.5, 900); pc.position.copy(BL.flashWorld()).add(V3(-0.1, -0.06, 0.25)); pc.lookAt(cx + 0.35, 0.82, cz - 1.5); pc.updateMatrixWorld();
-  const fl = new THREE.PointLight(0xffffff, 28, 60, 1.1); fl.position.copy(pc.position); scene.add(fl); C.group.visible = false;
+const FOTO = (() => {const v0 = 2.62, PW = 760, PH = 570, SS = 2; carAt(v0); moversAt(v0); const cz = EYE.position.z, cx = EYE.position.x;
+  // unser Auto (c_ego.js) mit Fahrer; Scheiben für das Foto heller, HUD und innere rechte A-Säule aus
+  EG.setDriver(true); EG.glass.opacity = 0.3; C.hud.mesh.visible = false; for (const m of C.rightPillar) if (m) m.visible = false;
+  const pc = new THREE.PerspectiveCamera(9.0, PW / PH, 0.5, 900); pc.position.copy(BL.flashWorld()).add(V3(-0.1, -0.06, 0.25)); pc.lookAt(cx + 0.38, 0.86, cz - 1.2); pc.updateMatrixWorld();
+  const fl = new THREE.PointLight(0xffffff, 28, 60, 1.1); fl.position.copy(pc.position); scene.add(fl);
   const rt = new THREE.WebGLRenderTarget(PW * SS, PH * SS), px = new Uint8Array(PW * SS * PH * SS * 4);
   B.renderer.setRenderTarget(rt); B.renderer.render(scene, pc); B.renderer.readRenderTargetPixels(rt, 0, 0, PW * SS, PH * SS, px); B.renderer.setRenderTarget(null); rt.dispose();
-  scene.remove(fl); C.group.visible = true; car.obj.visible = false; drv.obj.visible = false;
+  scene.remove(fl); EG.glass.opacity = 0.6; C.hud.mesh.visible = true; for (const m of C.rightPillar) if (m) m.visible = true;
   // schwarz-weiß, Belichtung, Kontrast, Vignette, Korn; Zeilen kommen von unten nach oben
   const big = document.createElement('canvas'); big.width = PW * SS; big.height = PH * SS; const bg = big.getContext('2d'), id = bg.createImageData(PW * SS, PH * SS);
   let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -194,16 +223,13 @@ function mapAt(v) {const a = Math.min(sm(seg(v, 6.55, 6.95)), 1 - sm(seg(v, 9.95
   const dr = sm(seg(v, 6.55, 7.3)); mapG.save(); mapG.lineJoin = 'round'; mapG.shadowColor = 'rgba(80,205,255,0.9)'; mapG.shadowBlur = 18; mapG.strokeStyle = '#bff1ff'; mapG.lineWidth = 4;
   mapG.fillStyle = 'rgba(30,60,90,0.28)'; mapG.beginPath(); const n = Math.max(2, Math.round(DE.length * dr)); DE.slice(0, n).forEach(([x, y], i) => i ? mapG.lineTo(x, y) : mapG.moveTo(x, y)); if (dr >= 1) {mapG.closePath(); mapG.fill();} mapG.stroke(); mapG.restore();
   mapG.fillStyle = '#ff3b47'; for (const [x, y, t] of DOTS) {const u = seg(v, t, t + 0.2); if (u <= 0) continue; mapG.globalAlpha = u; mapG.beginPath(); mapG.arc(x, y, 1.9 + 1.6 * (1 - u), 0, 2 * PI); mapG.fill();} mapG.globalAlpha = 1;}
-const BLINK = [['L', 16.5, 19.8], ['R', 22.9, 26.2], ['R', 50.6, 54.2], ['L', 59.2, 61.8]];
-const blinkAt = v => {for (const [k, a, b] of BLINK) if (v >= a && v < b) return ((v - a) * 1.5) % 1 < 0.5 ? k : ''; return '';};
-const pulse = (p, c, w) => Math.max(0, 1 - Math.abs(p - c) / w);
-function lightsAt(v) {const hz = sm(clamp(Math.sin(v * 2 * PI * 1.35) * 3 + 0.5)); for (const h of HZ) {h.m.emissiveIntensity = 0.05 + hz * 4; h.g.material.opacity = hz * 0.9;}
-  const p = (v * 1.6) % 1, l = Math.max(pulse(p, 0.05, 0.07), pulse(p, 0.21, 0.07)), r = Math.max(pulse(p, 0.55, 0.07), pulse(p, 0.71, 0.07));
-  [l, r].forEach((k, i) => {BLU[i].m.emissiveIntensity = 0.1 + k * 6; BLU[i].g.material.opacity = k; BLU[i].g.scale.setScalar(0.9 + k * 0.9);}); BLU.L.intensity = (l + r) * 10;
-  const z = camZ(v), tk = sm(clamp((TSK[0] + 2 - z) / 5)) * (1 - sm(clamp((TSK[1] + 3 - z) / 5))); B.hemi.intensity = 1.35 * (1 - 0.6 * tk); B.dusk.intensity = 1.1 * (1 - 0.85 * tk);}
+// Blaulicht: links und rechts weich im Wechsel (0,55 Hz), kein Blitzen; das blaue Licht auf der Straße bleibt gleichmäßig schwach
+function lightsAt(v) {const k = Math.sin(v * 2 * PI * 0.55);
+  [0.5 + 0.5 * k, 0.5 - 0.5 * k].forEach((q, i) => {BLU[i].m.emissiveIntensity = 0.5 + q * 2.2; BLU[i].g.material.opacity = 0.2 + 0.45 * q; BLU[i].g.scale.setScalar(1.0 + q * 0.3);}); BLU.L.intensity = 2.5;
+  const z = cam.position.z, tk = sm(clamp((TSK[0] + 2 - z) / 5)) * (1 - sm(clamp((TSK[1] + 3 - z) / 5))); B.hemi.intensity = 1.35 * (1 - 0.6 * tk); B.dusk.intensity = 1.1 * (1 - 0.85 * tk);}
 
 // ------------------------------------------------------------------ HUD und Handy
-const HSP = [[0, 63], [2.7, 63], [4.6, 48], [31.2, 48], [34.0, 60], [35.7, 60], [36.4, 65], [38.9, 65], [39.5, 74], [45.4, 74], [47.0, 48], [51.0, 48], [55.0, 0], [58.7, 0], [61.6, 40], [69.5, 40], [73.5, 20], [END_V + 1, 16]];
+const HSP = [[0, 63], [2.7, 63], [4.6, 48], [31.2, 48], [34.0, 60], [35.7, 60], [36.4, 65], [38.9, 65], [39.5, 74], [45.4, 74], [47.0, 48], [51.0, 48], [55.0, 0], [58.7, 0], [61.6, 40], [69.5, 40], [73.5, 20], [END_V + 1, 16]];   // Tempo im HUD und auf dem Handy
 const hudSpeed = v => {for (let i = 0; i < HSP.length - 1; i++) {const [a, sa] = HSP[i], [b, sb] = HSP[i + 1]; if (v <= b) return Math.round(lerp(sa, sb, sm(seg(v, a, b))));} return HSP[HSP.length - 1][1];};
 let lastHud = '';
 const dist10 = d => d < 15 ? '10 m' : Math.round(d / 10) * 10 + ' m';
@@ -273,7 +299,7 @@ function setT(v) {camAt(v); moversAt(v);
   const fl = {p1: 0, p2: 0, tri: 0, trl: 0}; for (const [k, t] of FLASH) fl[k] = Math.max(fl[k], flashV(v - t));
   BL.flash.set(fl.p1); P2.set(fl.p2); TRI.L.set(fl.tri); TRL.L.set(fl.trl);
   lightsAt(v); copAt(v); lettersAt(v); fotoAt(v); mapAt(v);
-  const sp = hudSpeed(v), bk = blinkAt(v), hk = sp + bk; if (hk !== lastHud) {C.hud.set(sp, 50, bk); lastHud = hk;} phoneAt(v);
+  const sp = hudSpeed(v); if (sp !== lastHud) {C.hud.set(sp, 50); lastHud = sp;} phoneAt(v);
   // Texte
   const ti = TITLES.find(q => v >= q[0] && v < q[1]); const th = ti ? (typeof ti[2] === 'function' ? ti[2](v) : ti[2]) : ''; if (th !== lastTitle) {titleEl.innerHTML = th; lastTitle = th;}
   titleEl.style.opacity = ti ? fadeIn(v, ti[0], ti[1]) : 0; titleEl.style.transform = ti ? `translateY(${(1 - eo(seg(v, ti[0], ti[0] + 0.4))) * 14}px)` : 'none';
@@ -293,17 +319,35 @@ function setT(v) {camAt(v); moversAt(v);
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT;
 window.renderFrame = f => {setT(f / FPSQ - VO); B.composer.render();};
-// Kollisionsprüfung: unser Auto gegen Lieferwagen, Polizeiauto, Polizist und Gegenverkehr; Fußgänger gegen Geräte und Fahrzeuge am Rand; Autos, die außerhalb der Straße sichtbar wären; Texte, die aus dem Bild ragen
-window.CHECK = (step = 0.1) => {const out = {hits: [], walkers: [], cars: [], text: [], info: {P2Z, camEnd: camZ(END_V).toFixed(1), gaps: HS.gaps, tunnel: [TSK[0], TSK[1], tAtZ(TSK[0]).toFixed(2), tAtZ(TSK[1]).toFixed(2)]}};
-  const BOX = [['Stativ', 4.2, 5.4, -31.1, -29.9], ['Anhänger', 4.1, 5.5, -39.4, -35.9], ['Säule 2', 4.1, 5.1, P2Z - 0.4, P2Z + 0.4], ['Schild 2', 3.9, 4.3, P2Z + 12.4, P2Z + 12.8],
-    ['Lieferwagen', 0.75, 2.75, -48.45, -42.95], ['Polizeiauto', 3.48, 6.32, -155.3, -150.7], ['Paketbote', 3.6, 4.3, -48.0, -47.2]];
-  for (let v = -0.15; v <= END_V; v += step) {setT(v); const cz = camZ(v), mx = cam.position.x + 0.4, me = [mx - 0.95, mx + 0.95, cz - 2.45, cz + 2.05];
+// Kollisionsprüfung: unser Auto gegen Polizeiauto, Polizist und Gegenverkehr; Kamera draußen gegen alles (eigenes Auto nur durch Innenraum und Fensteröffnung,
+// andere Fahrzeuge, Personen, Laternen, Lichterketten); Fahrer beim Ein- und Ausblenden nicht im Bild; Fußgänger gegen Geräte; Texte, die aus dem Bild ragen
+window.CHECK = (step = 0.1) => {const out = {hits: [], cam: [], driver: [], walkers: [], cars: [], text: [], info: {P2Z, camEnd: camZ(END_V).toFixed(1), gaps: HS.gaps, tunnel: [TSK[0], TSK[1], tAtZ(TSK[0]).toFixed(2), tAtZ(TSK[1]).toFixed(2)]}};
+  const BOX = [['Stativ', 4.2, 5.4, -31.1, -29.9], ['Anhänger', 4.1, 5.5, -39.4, -35.9], ['Säule 2', 4.1, 5.1, P2Z - 0.4, P2Z + 0.4], ['Schild 2', 3.9, 4.3, P2Z + 12.4, P2Z + 12.8], ['Polizeiauto', 3.48, 6.32, -155.3, -150.7]];
+  const proj = p => {const q = p.clone().project(cam); return Math.abs(q.x) < 1.04 && Math.abs(q.y) < 1.04 && q.z < 1;};
+  let lastDrv = null; const r3 = x => +x.toFixed(2);
+  for (let v = -0.15; v <= END_V; v += step) {setT(v); const cz = camZ(v), mx = carX(v) + 0.38, me = [mx - 0.95, mx + 0.95, cz - 2.26, cz + 2.1];
     const hit = (nm, b) => {if (me[0] < b[1] && me[1] > b[0] && me[2] < b[3] && me[3] > b[2]) out.hits.push([v.toFixed(2), nm]);};
-    for (const [nm, x0, x1, z0, z1] of BOX.slice(4)) hit(nm, [x0, x1, z0, z1]); const cp = COP.obj.position; hit('Polizist', [cp.x - 0.3, cp.x + 0.3, cp.z - 0.3, cp.z + 0.3]);
+    hit('Polizeiauto', [3.48, 6.32, -155.3, -150.7]); const cp = COP.obj.position; hit('Polizist', [cp.x - 0.3, cp.x + 0.3, cp.z - 0.3, cp.z + 0.3]);
     for (const c of CARS) {const L = c.name.startsWith('Bus') ? 12 : c.name.startsWith('Transporter') ? 5.5 : 4.6, z = c.obj.position.z; hit(c.name, [c.x - 1.3, c.x + 1.3, z - L / 2, z + L / 2]);
       if (z < -255 && cz - z < 175) out.cars.push([v.toFixed(2), c.name, z.toFixed(1), (cz - z).toFixed(1)]);}
+    // Kamera
+    const P = cam.position, lp = EG.G.worldToLocal(P.clone()), outside = camEyeD > 0.05, camHit = (nm) => out.cam.push([v.toFixed(2), nm, r3(P.x), r3(P.y), r3(P.z)]);
+    if (lp.x > -0.6 && lp.x < 1.36 && lp.y < 1.62 && lp.z > -2.3 && lp.z < 2.13 && !(lp.y > 1.0 && lp.y < 1.48 && lp.z > -0.68 && lp.z < 0.38 && lp.x > -0.8 && lp.x < 1.1)) camHit('eigenes Auto ' + [r3(lp.x), r3(lp.y), r3(lp.z)]);
+    if (outside) {if (Math.abs(P.x) > 3.2) camHit('Gehweg/Laternen'); if (P.y > 6.2) camHit('Lichterketten');
+      for (const c of CARS) {const L = c.name.startsWith('Bus') ? 12.4 : c.name.startsWith('Transporter') ? 5.9 : 5.0, Hc = c.name.startsWith('Bus') ? 3.5 : 2.6, z = c.obj.position.z;
+        if (Math.abs(P.x - c.x) < 1.6 && Math.abs(P.z - z) < L / 2 + 0.3 && P.y < Hc + 0.3) camHit(c.name);}
+      if (Math.hypot(P.x - cp.x, P.z - cp.z) < 0.7 && P.y < 2.3) camHit('Polizist');
+      if (P.x > 3.0 && P.z < -150.2 && P.z > -155.8 && P.y < 2.4) camHit('Polizeiauto');
+      for (const w of WALK) {const q = w.e.obj?.position; if (q && Math.hypot(P.x - q.x, P.z - q.z) < 0.7 && P.y < 2.3) camHit(w.e.name);}}
+    // Fahrer: beim Umschalten darf er nicht im Bild sein
+    const dv = EG.driver.obj.visible; if (lastDrv !== null && dv !== lastDrv) for (const y of [0.9, 1.25]) if (proj(EG.G.localToWorld(V3(0, y, 0.12)))) out.driver.push([v.toFixed(2), dv ? 'ein' : 'aus', y]); lastDrv = dv;
     for (const w of WALK) {const p = w.e.obj?.position; if (!p) continue; for (const [nm, x0, x1, z0, z1] of BOX) if (p.x > x0 - 0.35 && p.x < x1 + 0.35 && p.z > z0 - 0.35 && p.z < z1 + 0.35) out.walkers.push([v.toFixed(2), w.e.name, nm]);}
     for (const el of [titleEl, numEl, subEl, srcEl]) {if (+el.style.opacity < 0.05) continue; const r = el.getBoundingClientRect(); if (r.right > W - 40 || r.left < 40) out.text.push([v.toFixed(2), el.id, Math.round(r.left), Math.round(r.right)]);}}
   return out;};
+// Prüfansicht (kit/view.mjs): Zeit t, freie Kamera; Position und Blickpunkt im Raum des Autos, wenn rel, sonst in Weltkoordinaten
+window.EGO = EG;
+window.VIEW = (t, P, L, f) => {setT(t); const rel = P.length > 3 && P[3]; const p = rel ? toW(t, P) : V3(...P), l = rel ? toW(t, L) : V3(...L);
+  if (f) {cam.fov = f; cam.updateProjectionMatrix();} cam.position.copy(p); cam.lookAt(l); cam.updateMatrixWorld(); const d = p.distanceTo(EYE.position);
+  EG.setDriver(d > 0.62); C.hud.mesh.visible = d < 0.18; for (const m of C.rightPillar) if (m) m.visible = d < 0.4; ['title', 'num', 'sub', 'src', 'logo'].forEach(id => $(id).style.opacity = 0); B.composer.render();};
 setT(+(Q.get('t') ?? 2.7));
 B.render();

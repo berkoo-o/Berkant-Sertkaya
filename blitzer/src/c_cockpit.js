@@ -3,7 +3,9 @@
 // Bildaufteilung (1080 × 1920): Dachhimmel und Spiegel oben im Titelbereich, frei bis ≈ 1340 (Straße, Säule, Schild), HUD bei y ≈ 1150–1325,
 // Handy rechts daneben (x ≈ 755–930, y ≈ 1090–1450), Armaturenbrett ab ≈ 1340 bis unten (unter den Untertiteln dunkel).
 // Kein Rot außer dem Ring im Tempo-Symbol des HUD. Gleiche Materialien werden zusammengefasst, damit es wenige Draw Calls bleiben.
-// Rückgabe: {group, hud: {set(speed, limit), mesh}, phone: {set(state), mesh, screenPos()}, wheel}
+// Fassung 3 (09.12.2026): Das Cockpit sitzt jetzt in einem echten Auto (c_ego.js), deshalb reicht alles links nur bis x = −0,46 (Fahrertür, Fenster offen)
+// und rechts bis 1,15; die rechte A-Säule steht nur für den Blick vom Fahrersitz so weit innen und wird draußen ausgeblendet (rightPillar).
+// Rückgabe: {group, hud: {set(speed, limit), mesh}, phone: {set(state), mesh, screenPos()}, wheel, rightPillar}
 export function buildCockpit(ctx, o = {}) {
   const {THREE, BGU, cam, canvasTex, rbox, T, PI} = ctx;
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -32,6 +34,7 @@ export function buildCockpit(ctx, o = {}) {
     stitch: S(0xb9bcc2, {roughness: 0.8}),                                                 // Nähte hellgrau
     amb: new THREE.MeshBasicMaterial({color: new THREE.Color(0.42, 0.78, 1.3), toneMapped: false}),   // Ambientelicht kühl-blau
   };
+  MAT.fabR = MAT.fab;
   const parts = {};                                                                        // Materialname → Geometrien (am Ende zusammengefasst)
   const M4 = new THREE.Matrix4(), QQ = new THREE.Quaternion(), EE = new THREE.Euler();
   const put = (k, geo, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1]) => {geo = geo.index ? geo.toNonIndexed() : geo; geo.deleteAttribute('uv1');
@@ -49,20 +52,20 @@ export function buildCockpit(ctx, o = {}) {
   const topN = V(0, 1, -slope).normalize();                                                // Normale der Oberseite
   {const s = new THREE.Shape(); s.moveTo(...A); s.lineTo(...B); s.quadraticCurveTo(0.636, -0.222, 0.640, -0.262);
     s.lineTo(0.652, -0.34); s.lineTo(0.68, -0.55); s.lineTo(0.70, -0.80); s.lineTo(1.2, -0.80); s.lineTo(1.2, -0.36); s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, {depth: 1.7, steps: 34, bevelEnabled: false, curveSegments: 18}); g.rotateY(PI / 2); g.translate(-0.8, 0, 0);
+    const g = new THREE.ExtrudeGeometry(s, {depth: 1.61, steps: 32, bevelEnabled: false, curveSegments: 18}); g.rotateY(PI / 2); g.translate(-0.46, 0, 0);
     // leicht zum Fahrer hin gebogen, damit es nicht wie ein Brett wirkt
     const p = g.attributes.position; for (let i = 0; i < p.count; i++) {const x = p.getX(i) - 0.1; p.setZ(i, p.getZ(i) + 0.05 * x * x); p.setY(i, p.getY(i) - 0.03 * x * x);}
     g.computeVertexNormals(); put('lea', g);}
   const bend = (x, f) => [f - 0.05 * (x - 0.1) ** 2, -0.03 * (x - 0.1) ** 2];               // gleiche Biegung für Teile auf dem Brett
   const onTop = (x, f, lift = 0) => {const [ff, dy] = bend(x, f); return V(x, topY(f) + dy + lift, -ff);};
   // Lichtfuge mit Ambientelicht am Übergang Oberseite → Wulst
-  {const pts = []; for (let i = 0; i <= 40; i++) {const x = -0.8 + i * 1.7 / 40; pts.push(onTop(x, B[0] + 0.004, 0.0035));}
+  {const pts = []; for (let i = 0; i <= 40; i++) {const x = -0.46 + i * 1.61 / 40; pts.push(onTop(x, B[0] + 0.004, 0.0035));}
     put('amb', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.0032, 6));}
   // Doppelnaht auf dem Wulst
   {const q = t => {const u = 1 - t; return [u * u * B[0] + 2 * t * u * 0.636 + t * t * 0.640, u * u * B[1] + 2 * t * u * -0.222 + t * t * -0.262];};
     for (const t of [0.5, 0.78]) {const [f, y] = q(t), [f2, y2] = q(t + 0.01), tan = V(0, y2 - y, -(f2 - f)).normalize(), nrm = V(0, tan.z, -tan.y);
       if (nrm.z < 0) nrm.negate();
-      for (let x = -0.8; x < 0.9; x += 0.0075) {const [ff, dy] = bend(x, f); put('stitch', new THREE.BoxGeometry(0.0042, 0.0013, 0.0013), [x, y + dy + nrm.y * 0.0012, -ff + nrm.z * 0.0012]);}}}
+      for (let x = -0.455; x < 1.145; x += 0.0075) {const [ff, dy] = bend(x, f); put('stitch', new THREE.BoxGeometry(0.0042, 0.0013, 0.0013), [x, y + dy + nrm.y * 0.0012, -ff + nrm.z * 0.0012]);}}}
   // HUD-Projektorfenster vor dem Fahrer, Lautsprechergitter, Lüftungsschlitze an der Scheibe
   {const c = onTop(-0.15, 0.87, 0.0012), r = [-Math.atan(slope), 0, 0];
     put('soft', rbox(0.19, 0.11, 0.004, 0.012), [c.x, c.y - 0.001, c.z], [-PI / 2 + r[0], 0, 0]);
@@ -74,7 +77,7 @@ export function buildCockpit(ctx, o = {}) {
   // ---------------------------------------------------------------- Frontscheibe: Blendstreifen, Siebdruck-Punkte, Spiegelung des Armaturenbretts, wenige Tropfen
   const GA = V(0, A[1], -A[0]), GH = V(0, 0.235, -0.5), gDir = GH.clone().sub(GA), gLen = gDir.length(); gDir.normalize();
   const gIn = V(0, -gDir.z, gDir.y); if (gIn.z < 0) gIn.negate();                           // Innenseite der Scheibe (zum Fahrer)
-  const glassX = [-0.65, 0.75], mirX = 0.235;
+  const glassX = [-0.44, 0.75], mirX = 0.235;
   const glassT = tex(1024, 1024, (g, w, h) => {
     let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(30,60,110,0.42)'); gr.addColorStop(0.16, 'rgba(30,60,110,0.12)'); gr.addColorStop(0.3, 'rgba(30,60,110,0)');
     gr.addColorStop(0.78, 'rgba(200,210,230,0)'); gr.addColorStop(0.97, 'rgba(200,210,230,0.07)'); gr.addColorStop(1, 'rgba(200,210,230,0.09)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -93,21 +96,22 @@ export function buildCockpit(ctx, o = {}) {
   const spkT = tex(256, 256, (g, w, h) => {g.fillStyle = '#2b2d33'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.fillStyle = '#4a4d55'; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.fill();
     g.fillStyle = '#121316'; for (let y = 24; y < 236; y += 13) for (let x = 24 + ((y / 13) % 2) * 6.5; x < 236; x += 13) if ((x - 128) ** 2 + (y - 128) ** 2 < 100 * 100) {g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();}});
   const spkM = S(0xffffff, {map: spkT, roughness: 0.5, metalness: 0.3, alphaTest: 0.5, transparent: false});
+  const RP = [];
   for (const sd of [-1, 1]) {
     const base = at(sd < 0 ? 100 : 980, 1338, 1.05), top = at(sd < 0 ? -25 : 1105, 345, 0.47), ax = top.clone().sub(base), len = ax.length();
     const mid = base.clone().add(top).multiplyScalar(0.5), m = basis(ax, mid.clone().negate(), V());
     const X = V().setFromMatrixColumn(m, 0), Z = V().setFromMatrixColumn(m, 2), inward = X.x * sd < 0 ? X.clone() : X.clone().negate();
     const w = 0.095, t = 0.05, c = mid.clone().addScaledVector(inward, -w / 2).addScaledVector(Z, -t / 2).addScaledVector(ax.clone().normalize(), -0.02);
-    m.setPosition(c); putM('fab', rbox(w, len + 0.08, t, 0.022, 3), m);
+    m.setPosition(c); putM(sd < 0 ? 'fab' : 'fabR', rbox(w, len + 0.08, t, 0.022, 3), m);
     const sp = new THREE.Mesh(new THREE.CircleGeometry(0.022, 32), spkM); sp.matrixAutoUpdate = false;
-    sp.matrix.copy(basis(ax, Z, base.clone().addScaledVector(ax.clone().normalize(), 0.11).addScaledVector(inward, -w * 0.45).addScaledVector(Z, 0.0015))); G.add(sp);}
+    sp.matrix.copy(basis(ax, Z, base.clone().addScaledVector(ax.clone().normalize(), 0.11).addScaledVector(inward, -w * 0.45).addScaledVector(Z, 0.0015))); G.add(sp); if (sd > 0) RP.push(sp);}
 
   // ---------------------------------------------------------------- Dachhimmel, Dachkante, Sonnenblende, Innenspiegel mit Sensorfuß, Duftbaum
-  put('roof', new THREE.PlaneGeometry(1.5, 0.42), [0.05, 0.268, -0.31], [PI / 2 + 0.1, 0, 0]);
-  put('roof', rbox(1.5, 0.045, 0.07, 0.02), [0.05, 0.245, -0.495]);
-  put('roof', rbox(0.36, 0.022, 0.16, 0.01, 3), [-0.21, 0.236, -0.375], [0.08, 0, 0]);                // Sonnenblende Fahrer (hochgeklappt)
+  put('roof', new THREE.PlaneGeometry(1.4, 0.42), [0.40, 0.268, -0.31], [PI / 2 + 0.1, 0, 0]);
+  put('roof', rbox(1.4, 0.045, 0.07, 0.02), [0.40, 0.245, -0.495]);
+  put('roof', rbox(0.29, 0.022, 0.16, 0.01, 3), [-0.165, 0.236, -0.375], [0.08, 0, 0]);                // Sonnenblende Fahrer (hochgeklappt)
   put('soft', rbox(0.03, 0.014, 0.02, 0.005), [-0.02, 0.232, -0.44]);                                   // Clip der Sonnenblende
-  put('alu', new THREE.CylinderGeometry(0.004, 0.004, 0.06, 8), [-0.39, 0.236, -0.44], [0, 0, PI / 2]);  // Gelenkstange
+  put('alu', new THREE.CylinderGeometry(0.004, 0.004, 0.06, 8), [-0.29, 0.236, -0.44], [0, 0, PI / 2]);  // Gelenkstange
   const mirC = V(mirX, 0.2, -0.468), mirLook = V(-0.05, 0.02, 0.35);
   {const sens = GA.clone().addScaledVector(gDir, gLen - 0.03).add(V(mirX, 0, 0)).addScaledVector(gIn, 0.016);
     putM('rub', rbox(0.09, 0.055, 0.032, 0.012), basis(gDir, gIn, sens));                                // Sensor- und Kamerafuß an der Scheibe
@@ -144,8 +148,8 @@ export function buildCockpit(ctx, o = {}) {
   const faceF = y => y > -0.262 ? 0.640 : y > -0.34 ? 0.640 + (-0.262 - y) / 0.078 * 0.012 : 0.652 + (-0.34 - y) / 0.21 * 0.028;   // Abstand der Front bei Höhe y
   const onFace = (x, y, lift = 0) => {const [ff, dy] = bend(x, faceF(y)); return V(x, y + dy, -ff + lift);};
   {// Bänder, die der Front folgen: Zierleiste in Alu unter dem Wulst, darunter helles Sand-Leder
-    const band = (k, y0, y1, lift) => {const g = new THREE.PlaneGeometry(1.7, 1, 40, 3), p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) {const v = onFace(p.getX(i) + 0.05, y0 + (p.getY(i) + 0.5) * (y1 - y0), lift); p.setXYZ(i, v.x, v.y, v.z);}
+    const band = (k, y0, y1, lift) => {const g = new THREE.PlaneGeometry(1.61, 1, 40, 3), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {const v = onFace(p.getX(i) + 0.345, y0 + (p.getY(i) + 0.5) * (y1 - y0), lift); p.setXYZ(i, v.x, v.y, v.z);}
       g.computeVertexNormals(); put(k, g);};
     band('alu', -0.276, -0.27, 0.0015); band('sand', -0.42, -0.35, 0.0015);}
   // Lüftungen: Rahmen, schwarze Öffnung, Lamellen, Schieber
@@ -153,7 +157,7 @@ export function buildCockpit(ctx, o = {}) {
     put('gloss', rbox(w + 0.012, h + 0.012, 0.012, 0.005), [c.x, c.y, c.z]); put('rub', new THREE.BoxGeometry(w, h, 0.004), [c.x, c.y, c.z + 0.005]);
     for (let i = 1; i < 4; i++) put('alu', rbox(w - 0.004, 0.0028, 0.01, 0.0012), [c.x, c.y - h / 2 + i * h / 4, c.z + 0.006], [-0.25, 0, 0]);
     put('alu', rbox(0.008, 0.016, 0.01, 0.003), [c.x - w * 0.2, c.y, c.z + 0.012]); return c;};
-  vent(-0.62, -0.42, -0.30); const vC = vent(0.04, 0.33, -0.293, 0.026);
+  vent(-0.45, -0.29, -0.30); const vC = vent(0.04, 0.33, -0.293, 0.026);
   // Warnblinktaster in der Mitte der Lüftung: schwarz mit hellem Dreieck (nicht rot)
   {const hz = tex(128, 96, (g, w, h) => {g.fillStyle = '#121317'; rr(g, 0, 0, w, h, 18); g.fill(); g.strokeStyle = '#d8dde6'; g.lineWidth = 7; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(64, 18); g.lineTo(98, 76); g.lineTo(30, 76); g.closePath(); g.stroke(); g.lineWidth = 4; g.beginPath(); g.moveTo(64, 40); g.lineTo(80, 66); g.lineTo(48, 66); g.closePath(); g.stroke();});
@@ -313,5 +317,6 @@ export function buildCockpit(ctx, o = {}) {
       const xs = c.map(p => (p.x + 1) / 2 * W), ys = c.map(p => (1 - p.y) / 2 * H), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       return {x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, x0, y0, x1, y1};}};
   hud.set(o.speed ?? 63, o.limit ?? 50); ph.set(o.phone ?? 'warn');
-  return {group: G, hud, phone: ph, wheel};
+  RP.push(G.getObjectByName('cockpit_fabR'));
+  return {group: G, hud, phone: ph, wheel, rightPillar: RP};
 }
