@@ -122,8 +122,9 @@ export function buildCockpit(ctx, o = {}) {
       g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(200, 0); g.lineTo(90, h); g.lineTo(0, h); g.fill();});
     const mg = new THREE.Mesh(new THREE.PlaneGeometry(0.226, 0.058), new THREE.MeshStandardMaterial({color: 0x000000, emissive: 0xffffff, emissiveMap: mT, emissiveIntensity: 0.55, roughness: 0.05, metalness: 0.9}));
     mg.matrixAutoUpdate = false; mg.matrix.copy(mm.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.0165)).multiply(new THREE.Matrix4().makeRotationY(PI))); G.add(mg);
-    // Duftbaum an einer Schnur unter dem Spiegel (grün, ohne Marke)
-    const hang = V(0.07, -0.035, 0).applyMatrix4(mm), tTop = hang.clone().add(V(0, -0.03, 0));
+    // Duftbaum an einer Schnur unter dem Spiegel (grün, ohne Marke). Standardmäßig aus (Prüfung 09.12.2026): er hängt genau dort, wo Schild 50 und Säule
+    // bei der Fahrt nach rechts aus dem Bild wandern, und würde sie verdecken. Einschalten mit buildCockpit(ctx, {duftbaum: true}).
+    if (o.duftbaum) {const hang = V(0.07, -0.035, 0).applyMatrix4(mm), tTop = hang.clone().add(V(0, -0.03, 0));
     put('soft', new THREE.CylinderGeometry(0.0006, 0.0006, 0.032, 4), [hang.x, hang.y - 0.016, hang.z]);
     const treeT = tex(256, 352, (g, w, h) => {g.clearRect(0, 0, w, h); const tier = (y0, y1, hw, c) => {g.fillStyle = c; g.beginPath(); g.moveTo(w / 2, y0); g.lineTo(w / 2 + hw, y1); g.lineTo(w / 2 - hw, y1); g.closePath(); g.fill();};
       g.fillStyle = '#6b4b2a'; g.fillRect(w / 2 - 14, 300, 28, 44);
@@ -131,7 +132,7 @@ export function buildCockpit(ctx, o = {}) {
       g.strokeStyle = 'rgba(140,200,150,0.45)'; g.lineWidth = 5; for (const [y, hw] of [[150, 70], [230, 98], [310, 122]]) {g.beginPath(); g.moveTo(w / 2 - hw + 6, y - 4); g.lineTo(w / 2 + hw - 6, y - 4); g.stroke();}
       g.fillStyle = '#f4f2ee'; g.beginPath(); g.arc(w / 2, 34, 7, 0, 7); g.fill();});
     const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.044, 0.0605), new THREE.MeshStandardMaterial({map: treeT, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, color: 0x9aa59c}));
-    tr.position.set(tTop.x, tTop.y - 0.026, tTop.z); tr.rotation.set(0, -0.35, 0.03); G.add(tr);}
+    tr.position.set(tTop.x, tTop.y - 0.026, tTop.z); tr.rotation.set(0, -0.35, 0.03); G.add(tr);}}
 
   // ---------------------------------------------------------------- Scheibenwischer (außen am unteren Scheibenrand)
   for (const [x0, x1, y0] of [[-0.52, 0.06, -0.316], [0.02, 0.62, -0.318]]) {const a = V(x0, y0, -1.16), b = V(x1, y0 + 0.012, -1.15), d = b.clone().sub(a);
@@ -179,10 +180,9 @@ export function buildCockpit(ctx, o = {}) {
     g.fillStyle = '#e8eef8'; rr(g, 560, 236, 80, 100, 24); g.fill(); g.fillStyle = '#41506a'; rr(g, 572, 252, 56, 28, 8); g.fill();
     g.fillStyle = 'rgba(111,210,255,0.45)'; for (let i = 0; i < 3; i++) {rr(g, 575 - i * 4, 200 - i * 46, 50 + i * 8, 12, 6); g.fill();}
     // Tempolimit (grau statt rot) und Navigation
-    g.lineWidth = 12; g.strokeStyle = '#c9d2df'; g.fillStyle = '#0c1018'; g.beginPath(); g.arc(840, 140, 62, 0, 7); g.fill(); g.stroke(); T(g, String(limit), 840, 144, '800 62px "Inter Tight"', '#ffffff');
-    g.fillStyle = '#6fd2ff'; g.beginPath(); g.moveTo(1010, 100); g.lineTo(1050, 150); g.lineTo(1022, 150); g.lineTo(1022, 220); g.lineTo(998, 220); g.lineTo(998, 150); g.lineTo(970, 150); g.closePath(); g.fill();
-    T(g, '450 m', 1010, 270, '700 48px Poppins', '#ffffff'); T(g, 'Hauptstraße', 1010, 320, '500 32px Poppins', '#9fb4d8');
-    g.fillStyle = '#121a28'; g.fillRect(0, h - 46, w, 46); T(g, '17:42', 120, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '4 °C', 600, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '312 km', 1080, h - 23, '600 30px Poppins', '#c9d2df');};
+    g.lineWidth = 12; g.strokeStyle = '#c9d2df'; g.fillStyle = '#0c1018'; g.beginPath(); g.arc(790, 140, 62, 0, 7); g.fill(); g.stroke(); T(g, String(limit), 790, 144, '800 62px "Inter Tight"', '#ffffff');
+    // (Navigation steht nur auf dem Mittel-Touchscreen: rechts im Fahrerdisplay würde das Lenkrad die Schrift anschneiden, Prüfung 09.12.2026)
+    g.fillStyle = '#121a28'; g.fillRect(0, h - 46, w, 46); T(g, '17:42', 120, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '4 °C', 600, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '312 km', 830, h - 23, '600 30px Poppins', '#c9d2df');};
   const drv = screen(0.27, 0.09, 1200, 400, drvDraw, V(-0.12, -0.292, -0.615), 0.04, 0.12, 0.9);
   frame(drv, 0.27, 0.09); put('soft', new THREE.BoxGeometry(0.08, 0.05, 0.035), [-0.12, -0.3, -0.638]);
 
@@ -197,7 +197,7 @@ export function buildCockpit(ctx, o = {}) {
     g.fillStyle = '#ffa31a'; g.beginPath(); g.arc(446, 430, 22, 0, 7); g.fill(); g.fillStyle = '#1d1d24'; rr(g, 434, 422, 24, 16, 4); g.fill(); g.fillStyle = '#ffa31a'; g.beginPath(); g.arc(446, 430, 5, 0, 7); g.fill();
     g.fillStyle = '#ffffff'; g.beginPath(); g.arc(443, 540, 30, 0, 7); g.fill(); g.fillStyle = '#3a8dff'; g.beginPath(); g.moveTo(443, 515); g.lineTo(463, 560); g.lineTo(443, 550); g.lineTo(423, 560); g.closePath(); g.fill();
     g.fillStyle = 'rgba(14,18,26,0.92)'; rr(g, 24, 24, 330, 130, 22); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(60, 120); g.lineTo(60, 70); g.lineTo(90, 70); g.lineTo(90, 52); g.lineTo(120, 82); g.lineTo(90, 112); g.lineTo(90, 94); g.lineTo(82, 94); g.lineTo(82, 120); g.closePath(); g.fill();
-    T(g, '450 m', 150, 70, '700 44px Poppins', '#ffffff', 'left'); T(g, 'Hauptstraße', 150, 118, '500 30px Poppins', '#a9b6cc', 'left');
+    T(g, '450 m', 150, 89, '700 48px Poppins', '#ffffff', 'left');   // ohne Straßennamen: der stand genau in Höhe der Quellenzeile
     g.fillStyle = 'rgba(14,18,26,0.92)'; rr(g, 24, h - 96, w - 48, 72, 22); g.fill(); T(g, '17:58', 60, h - 60, '700 36px Poppins', '#ffffff', 'left'); T(g, '16 min · 7,4 km', 190, h - 60, '500 32px Poppins', '#a9b6cc', 'left');};
   const tch = screen(0.25, 0.153, 1024, 626, mapDraw, V(0.15, -0.396, -0.622), -0.1, 0.08, 1.2);
   frame(tch, 0.25, 0.153); put('soft', new THREE.BoxGeometry(0.1, 0.06, 0.03), [0.15, -0.4, -0.645]);
@@ -285,10 +285,9 @@ export function buildCockpit(ctx, o = {}) {
   const hudMesh = mesh(new THREE.PlaneGeometry(...hudSize), hudM, at(HUDP.u, HUDP.v, HUDP.d).toArray()); hudMesh.renderOrder = 20;
   const hudDraw = (speed, limit) => {const g = hg, w = 1560, h = 520; g.clearRect(0, 0, w, h);
     g.shadowColor = 'rgba(80,205,255,0.85)'; g.shadowBlur = 22;
-    // Navigation links: Pfeil geradeaus, Entfernung, Abstandsbalken
+    // Navigation links: Pfeil geradeaus und Entfernung (die drei Abstandsbalken darunter sind entfallen: unklares „≡“, das genau auf dem Parkschein saß)
     g.fillStyle = '#c8f2ff'; g.beginPath(); g.moveTo(150, 120); g.lineTo(205, 185); g.lineTo(170, 185); g.lineTo(170, 270); g.lineTo(130, 270); g.lineTo(130, 185); g.lineTo(95, 185); g.closePath(); g.fill();
     T(g, '450 m', 150, 320, '600 46px Poppins', '#c8f2ff');
-    for (let i = 0; i < 3; i++) {g.globalAlpha = 0.55 + i * 0.15; rr(g, 110 - i * 0 + i * 0, 430 - i * 28, 80, 12, 6); g.fill();} g.globalAlpha = 1;
     // Tempo groß
     g.fillStyle = '#effcff'; g.font = '800 310px "Inter Tight"'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillText(String(speed), 860, 370);
     T(g, 'km/h', 885, 340, '600 70px Poppins', '#bdeeff', 'left');

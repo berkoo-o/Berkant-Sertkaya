@@ -34,11 +34,11 @@ export function buildBlitzer(ctx, o = {}) {
   add(P, new THREE.BoxGeometry(0.005, 0.03, 0.05), dark, -0.26, 1.3, 0.09);
   // ---------------------------------------------------------------- Blitzlicht: Glühen, Licht auf Straße und Säule, roter Schimmer auf dem Asphalt
   const glow = glowSprite('255,30,45', 1.9, 1); glow.position.set(0, 2.02, 0.32); P.add(glow); glow.material.opacity = 0;
-  const L = new THREE.PointLight(0xff2038, 0, 32, 1.4); L.position.set(-1.6, 1.7, 3.4); P.add(L);
+  const L = new THREE.PointLight(0xff2038, 0, 8, 2); L.position.set(-0.6, 1.5, 1.5); P.add(L);   // nah an der Säule, Reichweite 8 m: färbt Säule, Gehweg und Fahrbahn daneben, nicht die Fassaden rosa (vorher 32 m)
   const poolT = canvasTex(256, 256, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,40,55,0.55)'); gr.addColorStop(1, 'rgba(255,40,55,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({map: poolT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0}));
-  pool.rotation.x = -PI / 2; pool.position.set(2.6, 0.02, -20.5); scene.add(pool);
-  const flash = {v: 0, set(v) {this.v = v; lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * (o.light ?? 36); pool.material.opacity = v * 0.6;}};
+  pool.rotation.x = -PI / 2; pool.position.set(3.4, 0.02, -23.2); pool.scale.set(0.5, 0.42, 1);   // kleiner roter Schein nur direkt vor der Säule scene.add(pool);
+  const flash = {v: 0, set(v) {this.v = v; lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * (o.light ?? 14); pool.material.opacity = v * 0.6;}};
   flash.set(o.flash ?? 0);
   return {sign, pillar: P, lens, flash, flashWorld: () => lens.getWorldPosition(new THREE.Vector3())};
 }

@@ -279,7 +279,7 @@ export function buildStreet(ctx, o = {}) {
   kuebel(-6.18, -54.0, 1.3, 'holz'); poller(-3.85, -53.4); poller(-3.85, -57.7);
   ampel(-3.95, -56.6, [{y: 2.75, ry: 0, lit: true}, {y: 2.75, ry: -PI / 2}, {y: 2.25, ry: PI / 2, fg: true}], {taster: PI / 2});
   // ---------------------------------------------------------------- rechter Gehweg bis zur ersten Kreuzung (bis z -30 nur Flaches unter 0,5 m)
-  kuebel(6.18, -8.5, 2.4, 'beton', true); kuebel(6.18, -16.5, 2.4, 'beton', true); kuebel(6.18, -27, 1.6, 'holz', true);
+  kuebel(6.18, -8.5, 2.4, 'beton', true); kuebel(6.18, -16.5, 2.4, 'beton', true); kuebel(6.18, -27, 1.6, 'beton', true);   // Beton statt Holz: direkt neben der Säule nichts Rotbraunes
   tannchen(6.12, -33.0); eimer(4.0, -40.0); kuebel(6.18, -43, 1.3, 'beton', true);
   ampel(3.95, -53.6, [{y: 2.75, ry: 0, lit: true}, {y: 2.25, ry: -PI / 2, fg: true}], {taster: -PI / 2, name: A.lin});
   schildmast(3.95, -56.95, 0, [{r: A.z350, w: 0.6, h: 0.6, y: 2.3}]);

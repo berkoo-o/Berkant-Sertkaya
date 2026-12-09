@@ -22,8 +22,8 @@ export function buildHouses(ctx, opt = {}) {
   const brick = (cols, mortar) => canvasTex(512, 512, (g, w, h) => {g.fillStyle = mortar; g.fillRect(0, 0, w, h); const rh = h / 12, cw = w / 4;
     for (let r = 0; r < 12; r++) for (let c = -1; c < 4; c++) {g.fillStyle = pick(cols); g.fillRect(c * cw + (r % 2) * cw / 2 + 3, r * rh + 3, cw - 6, rh - 6);} noise(g, w, h, 5000, 0.12);}, REP);
   const brickS = brick(['#cbb89c', '#c2ad90', '#d4c3a8', '#b9a385', '#c7b394'], '#ddd8cf'), brickA = brick(['#55545a', '#4b4a4f', '#5f5d62', '#47464b', '#68666a'], '#8d8c8c');
-  const woodT = canvasTex(512, 512, (g, w, h) => {for (let i = 0; i < 16; i++) {const v = rnd(); g.fillStyle = `rgb(${176 + v * 30},${132 + v * 26},${90 + v * 20})`; g.fillRect(i * 32, 0, 32, h);
-    for (let k = 0; k < 14; k++) {g.fillStyle = `rgba(90,60,35,${0.05 + rnd() * 0.08})`; g.fillRect(i * 32 + rnd() * 30, 0, 1 + rnd() * 2, h);} g.fillStyle = 'rgba(40,28,18,0.55)'; g.fillRect(i * 32, 0, 3, h);}}, REP);
+  const woodT = canvasTex(512, 512, (g, w, h) => {for (let i = 0; i < 16; i++) {const v = rnd(); g.fillStyle = `rgb(${150 + v * 26},${143 + v * 24},${132 + v * 22})`; g.fillRect(i * 32, 0, 32, h);   // vergrautes Holz (neutral, damit nur der Blitz rot wirkt)
+    for (let k = 0; k < 14; k++) {g.fillStyle = `rgba(72,66,60,${0.05 + rnd() * 0.08})`; g.fillRect(i * 32 + rnd() * 30, 0, 1 + rnd() * 2, h);} g.fillStyle = 'rgba(34,32,30,0.55)'; g.fillRect(i * 32, 0, 3, h);}}, REP);
   const seamT = canvasTex(256, 256, (g, w, h) => {g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) {g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(i * 64, 0, 3, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(i * 64 + 3, 0, 2, h);} noise(g, w, h, 2000, 0.05);}, REP);
   const blT = canvasTex(64, 256, (g, w, h) => {g.fillStyle = '#5d6168'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 21.33) {g.fillStyle = '#e4e6e8'; g.fillRect(0, y, w, 15); g.fillStyle = '#a9adb2'; g.fillRect(0, y + 12, w, 3);}}, REP);
   // Helle Fenster: 8 Motive × 4 Lichtfarben (Zellen 128 × 256)
@@ -213,8 +213,17 @@ export function buildHouses(ctx, opt = {}) {
     const n = Math.max(1, Math.round((u1 - u0) / 1.7)); for (let j = 0; j <= n; j++) {const u = u0 + (u1 - u0) * j / n; bx('frA', F, Math.max(u0, u - 0.03), Math.min(u1, u + 0.03), y0, y1, wg - 0.04, wg + 0.04);}
     bx('frA', F, u0, u1, y1 - 0.06, y1, wg - 0.04, wg + 0.04); bx('frA', F, u0, u1, y0, y0 + 0.07, wg - 0.04, wg + 0.04);
     const du = u0 + (u1 - u0) / n * 0.86; bx('frL', F, du - 0.02, du + 0.02, 0.95, 1.9, wg + 0.04, wg + 0.08);                 // Türgriff der Ladentür
-    sign(b, F, u0, u1, t); if (kind === 'main' && !b.lod && b.maxOut > 0.5 && ch(0.75)) blade(b, F, u1 + 0.21, t);}
+    sign(b, F, u0, u1, t); if (kind === 'main' && !b.lod && b.maxOut > 0.5 && ch(0.75)) {const u = [u1 + 0.21, u0 - 0.21].find(x => !bladeHidden(F, x, b)); if (u !== undefined) blade(b, F, u, t);}}
+  // Schrift nicht hinter Säule oder Schild 50: aus der Startpose (z = 0) und vom Ende der Fahrt (z = -14) aus gesehen (Prüfung 09.12.2026).
+  // Ein verdeckter Ausleger wandert ans andere Ende des Ladens (oder entfällt), ein verdecktes Ladenschild entfällt. Verbraucht keine Zufallszahlen.
+  const OCC = [[0, 4.15, -24, 0.32, 0.14, 3.6], [0, 4.1, -14, 0.44, 0.14, 3.1], [-14, 4.15, -24, 0.32, 0.14, 3.6]];   // [Kamera-z, x, z, Halbbreite, y unten, y oben]
+  const hidden = (F, ua, wa, ub, wb, y, rY) => {const P = [V3(ua, y, wa).applyMatrix4(F.M), V3(ub, y, wb).applyMatrix4(F.M)];
+    return OCC.some(([cz, ox, oz, r, y0, y1]) => {const d = cz - oz, A = P.map(p => [(p.x - 1.38) / (cz - p.z), (p.y - 1.22) / (cz - p.z), cz - p.z]);
+      if (d < 0.5 || A.some(a => a[2] < d)) return false; const lo = Math.min(A[0][0], A[1][0]), hi = Math.max(A[0][0], A[1][0]), e = (A[0][1] + A[1][1]) / 2, er = rY / Math.min(A[0][2], A[1][2]);
+      return hi > (ox - 1.38 - r) / d && lo < (ox - 1.38 + r) / d && e + er > (y0 - 1.22) / d && e - er < (y1 - 1.22) / d;});};
+  const bladeHidden = (F, u, b) => {const wm = Math.min(0.58, b.xg - 6.92); return hidden(F, u, 0, u, wm, 3.38, 0.3);};
   function sign(b, F, u0, u1, t) {const v = (t + b.id) % 2, st = STY[SHOPS[t][3][v]], yc = (3.1 + b.gfH) / 2 + 0.02, sw = Math.min(u1 - u0 - 0.3, 4.3, (b.gfH - 3.1 - 0.24) * 6.4), sh = sw / 6.4, um = (u0 + u1) / 2;
+    if (hidden(F, um - sw / 2, 0.06, um + sw / 2, 0.06, yc, sh / 2 + 0.03)) return;
     if (st.bg) bx('sgb', F, um - sw / 2 - 0.03, um + sw / 2 + 0.03, yc - sh / 2 - 0.03, yc + sh / 2 + 0.03, 0, 0.045);
     const c = t * 2 + v; pl('sign', F, um - sw / 2, um + sw / 2, yc - sh / 2, yc + sh / 2, st.bg ? 0.06 : 0.035, [(v * 1024 + 2) / 2048, 1 - (t * 160 + 158) / 1920, (v * 1024 + 1022) / 2048, 1 - (t * 160 + 2) / 1920]);}
   function blade(b, F, u, t) {const wm = Math.min(0.58, b.xg - 6.92), rad = 0.25, wc = wm - rad - 0.02, yc = 3.38;                  // Ausleger quer zur Fassade (ab 3,1 m Höhe)
