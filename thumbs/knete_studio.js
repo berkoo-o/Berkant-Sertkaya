@@ -874,6 +874,53 @@ MOTIFS.silvester = () => {   // So viel Geld verballern wir: die rote Rakete (ro
   VIEW = {az: -0.28, el: 0.3, fov: 24};
 };
 
+MOTIFS.landtag = () => {   // Feueralarm beim Amtseid: am Rednerpult hebt eine Figur die Hand zum Schwur, über dem Notausgang blinkt die rote Blitzleuchte (roter Faden wie im Video), zwei Abgeordnete gehen hinaus, rechts der Koffer mit blauen Schallwellen
+  plinth(2.9, 2.0, [[1, -1], [-1, 1]]);
+  // Rückwand mit Sockelleiste, Tür zum Notausgang, grünem Schild, Blitzleuchte, Uhr und Anzeigetafel
+  const WZ = -0.74;
+  add(S, rbox(2.5, 1.0, 0.1, 0.04), clay(0xe9def6, {bumpScale: 1.2}), 0, 0.5, WZ);
+  add(S, rbox(2.52, 0.12, 0.12, 0.03), clay(PAL.sage, {bumpScale: 1.2}), 0, 0.06, WZ + 0.01);
+  const DX = -0.78; add(S, rbox(0.42, 0.66, 0.05, 0.03), clay(0xfaf6ee), DX, 0.33, WZ + 0.06);
+  add(S, rbox(0.34, 0.6, 0.05, 0.025), clay(PAL.peach, {bumpScale: 1.4}), DX, 0.3, WZ + 0.085);
+  add(S, new THREE.SphereGeometry(0.022, 12, 10), clay(0xe8c86a), DX + 0.12, 0.3, WZ + 0.12);
+  add(S, rbox(0.34, 0.12, 0.04, 0.02), clay(0x58b48c, {bumpScale: 0.9}), DX, 0.76, WZ + 0.07);
+  decal(S, 0.3, 0.1, tex(600, 200, (g, w, h) => {g.fillStyle = '#ffffff'; g.lineCap = 'round'; g.strokeStyle = '#ffffff'; g.lineWidth = 16;
+    const x = 200, y = 100; g.beginPath(); g.arc(x, y - 52, 15, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 6, y - 30); g.lineTo(x - 18, y + 12); g.lineTo(x - 48, y + 52); g.moveTo(x - 18, y + 12); g.lineTo(x + 18, y + 30); g.lineTo(x + 12, y + 62);
+    g.moveTo(x - 30, y - 12); g.lineTo(x - 6, y - 30); g.lineTo(x + 22, y - 8); g.stroke(); g.beginPath(); g.moveTo(330, 100); g.lineTo(470, 100); g.moveTo(430, 58); g.lineTo(472, 100); g.lineTo(430, 142); g.stroke();}), DX, 0.76, WZ + 0.092, {bump: 0.2});
+  // Blitzleuchte: Sockel, rote Kuppel, rote Lichtstrahlen in der Wandebene
+  add(S, new THREE.CylinderGeometry(0.075, 0.085, 0.04, 24).rotateX(PI / 2), clay(PAL.dark), DX, 0.91, WZ + 0.07);
+  add(S, new THREE.SphereGeometry(0.085, 28, 16, 0, PI * 2, 0, PI / 2).rotateX(PI / 2), clay(RED, {bumpScale: 0.8, emissive: RED, emissiveIntensity: 0.55}), DX, 0.91, WZ + 0.09);
+  for (let i = 0; i < 7; i++) {const a = PI * (0.08 + 0.84 * i / 6), r = add(S, new THREE.CapsuleGeometry(0.014, 0.08, 4, 10), redClay(), DX + Math.cos(a) * 0.17, 0.91 + Math.sin(a) * 0.17, WZ + 0.1); r.rotation.z = a - PI / 2;}
+  // Uhr und Anzeigetafel „44“
+  {const C = grp(S, 0.0, 0.8, WZ + 0.06); add(C, new THREE.CylinderGeometry(0.1, 0.1, 0.03, 32).rotateX(PI / 2), clay(0xfaf6ee), 0, 0, 0); add(C, new THREE.TorusGeometry(0.1, 0.012, 10, 32), clay(PAL.deep), 0, 0, 0.012);
+    const h1 = add(C, rbox(0.012, 0.06, 0.01, 0.004), clay(PAL.dark), 0.02, 0.022, 0.02); h1.rotation.z = -0.8; const h2 = add(C, rbox(0.01, 0.085, 0.01, 0.004), clay(PAL.dark), -0.008, 0.04, 0.022); h2.rotation.z = 0.2;}
+  add(S, rbox(0.62, 0.4, 0.05, 0.03), clay(PAL.dark), 0.72, 0.58, WZ + 0.07);
+  decal(S, 0.56, 0.34, tex(560, 340, (g, w, h) => {T2(g, '44', w / 2, 150, '800 180px "Inter Tight"', '#f7dd7c'); T2(g, 'von 83 Stimmen', w / 2, 285, '800 54px "Inter Tight"', '#9fe0c6');}), 0.72, 0.58, WZ + 0.097, {bump: 0.15, glow: 0.35});
+  // Rednerpult mit Mikrofon, dahinter die Figur mit erhobener Schwurhand
+  const PX = 0.06, PZ = -0.22;
+  person(S, PX, PZ - 0.2, {up: [1], body: 0x6f8fb0, hair: 0x6b4a2a, s: 1.45, ry: 0});
+  {const P = grp(S, PX, 0, PZ); add(P, rbox(0.42, 0.46, 0.26, 0.05), clay(PAL.sky, {bumpScale: 1.6}), 0, 0.23, 0); add(P, rbox(0.46, 0.05, 0.3, 0.02), clay(PAL.cream), 0, 0.48, -0.01);
+    add(P, rbox(0.43, 0.06, 0.012, 0.005), clay(PAL.yellow), 0, 0.33, 0.131);
+    add(P, new THREE.CylinderGeometry(0.008, 0.008, 0.16, 8), clay(PAL.dark), 0.09, 0.56, 0.05).rotation.x = -0.4; add(P, new THREE.SphereGeometry(0.022, 12, 10), clay(PAL.dark), 0.09, 0.63, 0.08);}
+  // halbrunde Sitzreihen vor dem Pult, alle Plätze leer, auf zwei Tischen Laptop und Mappe
+  const cols = [PAL.mint, PAL.lilac, PAL.yellow, PAL.pink, PAL.sky, PAL.apricot];
+  [[0.72, 7], [0.98, 9]].forEach(([r, n], ri) => {for (let k = 0; k < n; k++) {const a = -1.05 + 2.1 * k / (n - 1), x = PX + Math.sin(a) * r, z = PZ + Math.cos(a) * r;
+      if (x < -0.98 || x > 1.25) continue; const G = grp(S, x, 0, z, a + PI);
+      add(G, rbox(0.17, 0.1, 0.09, 0.025), clay(0xfaf6ee), 0, 0.05 + ri * 0.0, -0.06); add(G, rbox(0.19, 0.025, 0.11, 0.01), clay(PAL.cream), 0, 0.115, -0.06);
+      const c = clay(cols[(k + ri * 2) % cols.length]); add(G, rbox(0.11, 0.05, 0.1, 0.02), c, 0, 0.05, 0.06); add(G, rbox(0.11, 0.13, 0.03, 0.015), c, 0, 0.13, 0.11);
+      if ((k + ri) % 3 === 0) add(G, rbox(0.07, 0.008, 0.05, 0.003), clay(PAL.deep), 0.02, 0.132, -0.06);}});
+  // zwei Abgeordnete gehen zum Notausgang
+  person(S, -1.02, -0.32, {body: PAL.pink, hair: PAL.hair[2], ry: face(-1.02, -0.32, DX, WZ + 0.3), s: 1.1});
+  person(S, -1.12, 0.12, {body: PAL.mint, hair: PAL.hair[0], ry: face(-1.12, 0.12, DX - 0.1, WZ + 0.3), s: 1.1});
+  // Koffer mit blauen Schallwellen rechts vorn
+  {const K = grp(S, 1.08, 0, 0.55, -0.5); add(K, rbox(0.22, 0.3, 0.11, 0.04), clay(PAL.apricot, {bumpScale: 1.6}), 0, 0.17, 0);
+    add(K, rbox(0.1, 0.025, 0.025, 0.01), clay(PAL.dark), 0, 0.335, 0); for (const sx of [-1, 1]) add(K, rbox(0.016, 0.04, 0.016, 0.006), clay(PAL.dark), sx * 0.05, 0.32, 0);
+    for (const sx of [-1, 1]) add(K, new THREE.CylinderGeometry(0.02, 0.02, 0.016, 14).rotateZ(PI / 2), clay(PAL.dark), sx * 0.07, 0.02, 0.0);
+    add(K, rbox(0.12, 0.12, 0.012, 0.01), clay(0xd9c3a5), 0, 0.17, 0.058);
+    for (let i = 0; i < 3; i++) {const t = add(K, new THREE.TorusGeometry(0.1 + i * 0.07, 0.012, 8, 28, 1.3), clay(0x5b8ef0, {bumpScale: 0.6, emissive: 0x5b8ef0, emissiveIntensity: 0.15}), 0.08, 0.2, 0.06); t.rotation.z = -0.65;}}
+  VIEW = {az: -0.3, el: 0.34, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());

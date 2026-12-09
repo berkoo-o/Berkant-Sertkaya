@@ -1,8 +1,8 @@
-# Feueralarm beim Amtseid: die Ministerpräsidentenwahl in Sachsen-Anhalt (Kurzvideo, ca. 42 s) – Drehbuch, Stand 08.12.2026
+# Feueralarm beim Amtseid: die Ministerpräsidentenwahl in Sachsen-Anhalt (ca. 67 s) – Drehbuch, Stand 08.12.2026
 
 Wunsch des Nutzers am 08.12.2026: ein Video über die Wahl von Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt. Der erste Wahlgang scheitert, der zweite gelingt, und während der Vereidigung geht der Feueralarm los. Am Ende fragt das Video, ob der Alarm absichtlich ausgelöst wurde. Das Video bleibt neutral: Es zeigt, was belegt ist, nennt die offizielle Erklärung und unterstellt niemandem etwas. Die Meinung kommt von den Zuschauern.
 
-Look: noch offen. Der Nutzer möchte keine Knete, deshalb gibt es drei Stiltests als Standbilder (`landtag/stiltest.html?s=1|2|3&m=1|2`, Übersicht `landtag/Stiltest_Landtag.jpg`): 1 weißes Architekturmodell auf Birkensperrholz, 2 Wahlabend-Grafik mit Glas und Neon, 3 Nachtmodell auf dunkler Platte mit LED-Kante. Der rote Faden ist in allen drei Fassungen die rote Blitzleuchte des Feueralarms, sonst gibt es kein kräftiges Rot im Bild.
+Look: Der Nutzer wollte keine Knete und hat aus drei Stiltests (`landtag/stiltest.html?s=1|2|3`, Übersicht `landtag/Stiltest_Landtag.jpg`) Stil 1 gewählt, ein helles Architekturmodell des Plenarsaals, dazu „mehr Farbe in den Animationen“. Umsetzung in `landtag/saal.html` mit `landtag/src/saal.js`: Pastellfarben für Figuren, Stühle und Wände, warmes Licht von links, der rote Faden ist die rote Blitzleuchte des Feueralarms, sonst gibt es kein kräftiges Rot im Bild. Am 08.12.2026 kam auf Wunsch des Nutzers der Vorfall mit den Aufnahmen von Margot Friedländer dazu (im Sprechertext) und vor der Schlussfrage der Satz „Das Video dazu findet ihr in meiner Bio.“
 
 ## A – Drei Hook-Varianten
 
@@ -16,62 +16,72 @@ Variante 1. Sie verbindet die große Nachricht (der erste AfD-Ministerpräsident
 
 ## C – Drehbuch
 
-| Zeit (ca.) | Bild | Ton und Text |
+Die Zeiten sind Stimm-Zeiten (die Stimme beginnt im Video bei 0,15 s), das Video ist 66,6 s lang.
+
+| Zeit | Bild | Ton und Text |
 |---|---|---|
-| 0–4 s | Der ganze Plenarsaal von schräg oben. Am Rednerpult hebt eine Figur die Hand zum Schwur, da beginnt die rote Blitzleuchte über dem Notausgang zu blinken und taucht den Saal in rotes Licht. Titel „Feueralarm mitten im Amtseid“. | „Bei der Vereidigung des ersten AfD-Ministerpräsidenten Deutschlands geht plötzlich der Feueralarm los.“ |
-| 4–6 s | Das Bild spult kurz zurück, das Licht wird wieder normal, die Plätze füllen sich. | „Aber von vorne.“ |
-| 6–14 s | Die Kamera fährt zur Wahlurne und zur Anzeigetafel. Die Tafel zählt bis 41 hoch, daneben steht „nötig 42“, und im Halbkreis leuchten 41 Plätze auf. Ein Platz bleibt gestrichelt leer. Große Zahl „41 Stimmen“ mit „im 1. Wahlgang, nötig waren 42 von 83“. | „Im Landtag von Sachsen-Anhalt braucht Ulrich Siegmund 42 von 83 Stimmen. Im ersten Wahlgang bekommt er 41, es fehlt genau eine.“ |
-| 14–22 s | Zweiter Wahlgang: Die Tafel springt auf 44. Im Halbkreis leuchten zuerst die 39 Plätze der AfD, dann fünf weitere Lichter, die nicht an einem bestimmten Platz hängen, sondern als Stimmzettel mit Fragezeichen über dem Saal schweben (die Wahl ist geheim). Große Zahl „44 Stimmen“ mit „im 2. Wahlgang, die AfD hat 39 Sitze“. | „Im zweiten Wahlgang sind es 44. Seine AfD hat nur 39 Sitze, mindestens fünf Stimmen kamen also aus anderen Fraktionen. Die Wahl ist geheim.“ |
-| 22–31 s | Die Kamera gleitet zum Rednerpult, die Figur hebt die Hand. Die rote Blitzleuchte springt an, das Licht im Saal wird rot, die Tür des Notausgangs öffnet sich, und Figuren gehen am linken Rand hinaus. Das Präsidium bleibt sitzen, die Vereidigung läuft weiter. Titel „Feueralarm mitten im Amtseid“. | „Dann soll er den Amtseid ablegen, und der Feueralarm schrillt. Der Landtagspräsident macht trotzdem weiter, viele Abgeordnete verlassen den Saal.“ |
-| 31–37 s | Nahaufnahme der Blitzleuchte und des Feuermelders. Ein Schild „Fehlalarm?“ klappt herunter, das Fragezeichen bleibt stehen. Große Zahl entfällt, stattdessen der Titel „Offiziell: Fehlalarm“. | „Offiziell heißt es: Fehlalarm. Was ihn ausgelöst hat, will der Landtag jetzt mit dem Landeskriminalamt auswerten.“ |
-| 37–42 s | Die Kamera zieht auf, vor dem Saal erscheint eine Abstimmungskarte mit A („technischer Fehler“) und B („Absicht“). Unten steht „Antworte mit A oder B in den Kommentaren“. Titel „Zufall oder Absicht?“. | „Was glaubst du? A, ein technischer Fehler, oder B, Absicht?“ |
-| 42–45 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
+| 0–6,5 s | Die linke Saalhälfte mit Anzeigetafel, der Feueralarm läuft schon im ersten Bild: Die rote Blitzleuchte über dem Notausgang pulsiert und taucht den Saal in rotes Licht, Abgeordnete gehen zur Tür. Titel „Feueralarm beim Amtseid“ mit „Landtag Sachsen-Anhalt · 08.12.2026“. Danach zieht die Kamera auf den ganzen Saal. | „Bei der Vereidigung des ersten AfD-Ministerpräsidenten Deutschlands geht plötzlich der Feueralarm los.“ |
+| 6,5–7,9 s | Das Bild spult zurück: Das rote Licht verschwindet, die Figuren laufen rückwärts auf ihre Plätze, die Uhr an der Wand dreht zurück. Titel mit Rückspul-Zeichen „Zurück zum Anfang“. | „Aber von vorne.“ |
+| 7,9–13 s | Totale des Saals, die Uhr läuft wieder vorwärts. Oben erscheint die Leiste mit 83 Sitzen und der Linie „Mehrheit: 42“, große Zahl „42 von 83“. | „Im Landtag von Sachsen-Anhalt braucht Ulrich Siegmund zweiundvierzig von dreiundachtzig Stimmen.“ |
+| 13–25,5 s | Die Kamera fährt von oben an die vordere Reihe. Auf einem Tisch steht ein kleiner Koffer, aus dem blaue Schallwellen kommen. Ein Saaldiener kommt durch die Tür an der linken Wand (den späteren Notausgang), hebt den Koffer auf und trägt ihn hinaus. Gleichzeitig gehen zwei Abgeordnete zur Wahlkabine und zur Urne. Titel „Stimme aus dem Koffer“ mit „Aufnahme von Margot Friedländer (1921–2025), Holocaust-Überlebende“. | „Schon während des ersten Wahlgangs ertönt aus einem Koffer plötzlich die Stimme der Holocaust-Überlebenden Margot Friedländer. Abgeordnete von Linken und Grünen haben die Aufnahme offenbar mitgebracht, ein Saaldiener trägt den Koffer hinaus.“ |
+| 25,5–31,7 s | Anzeigetafel, Wahlurne und Kabinen. Die Tafel zählt auf 41, in der Leiste fehlt genau der 42. Sitz (gestrichelt, pulsiert). Dann leert sich die Leiste und zählt im zweiten Wahlgang auf 44. Große Zahl „41 Stimmen“ und „44 Stimmen“. | „Siegmund bekommt einundvierzig Stimmen, es fehlt genau eine. Im zweiten Wahlgang sind es vierundvierzig.“ |
+| 31,7–38,6 s | Der ganze Halbkreis: Eine goldene Welle läuft über die 39 AfD-Plätze, in der Leiste steht die Klammer „39 AfD-Sitze“, über den fünf übrigen Stimmen ein Fragezeichen. Große Zahl „39 Sitze“, dann „+5“. Der Vorhang der Wahlkabine geht zu. | „Seine AfD hat nur neununddreißig Sitze, mindestens fünf Stimmen kamen also aus anderen Fraktionen. Die Wahl ist geheim.“ |
+| 38,6–47,5 s | Die Kamera fährt an Rednerpult und Präsidium. Siegmund geht nach vorn und hebt die Hand zum Schwur, da springt die Blitzleuchte an, der Saal wird rot, die Tür des Notausgangs öffnet sich, und viele Abgeordnete verlassen nacheinander den Saal. Der Präsident macht mit einer Geste weiter. Titel „Feueralarm beim Amtseid“. | „Dann soll er den Amtseid ablegen, und der Feueralarm schrillt. Der Landtagspräsident macht trotzdem weiter, viele Abgeordnete verlassen den Saal.“ |
+| 47,5–53,6 s | Nah am Notausgang mit Blitzleuchte und Feuermelder, eine Lupe schwebt vor dem Melder. Titel „Offiziell: Fehlalarm“ mit „Landtag: ‚havariebedingter Fehlalarm‘“ und „Auswertung mit dem LKA angekündigt“. | „Offiziell heißt es: Fehlalarm. Was ihn ausgelöst hat, will der Landtag jetzt mit dem Landeskriminalamt auswerten.“ |
+| 53,6–56,6 s | Die Kamera zieht auf den ganzen Saal. Titel „Das Video dazu“ mit „findet ihr in meiner Bio“. | „Das Video dazu findet ihr in meiner Bio.“ |
+| 56,6–63,4 s | Titel „Technischer Fehler oder Absicht?“, darunter die Karte mit A „Technischer Fehler“ und B „Absicht“, die gerade genannte Antwort wird hervorgehoben. Kleine Zeile „Ursache noch ungeklärt · Stand 08.12.2026“. | „Was glaubst du? A, ein technischer Fehler, oder B, Absicht?“ |
+| 63,4–66,6 s | Schlichte 2D-Outro: Das Bild wird auf etwa 72 % abgedunkelt, „function“ blendet Buchstabe für Buchstabe ein, dann ploppt der rote Punkt auf. | Musik klingt aus. |
 
 ## D – Sprechertext für Tom (Tom Magic, eleven_v4, natürliches Tempo)
 
 ```
 [curious] Bei der Vereidigung des ersten AfD-Ministerpräsidenten Deutschlands geht plötzlich der Feueralarm los. [short pause] Aber von vorne.
 
-[explaining] Im Landtag von Sachsen-Anhalt braucht Ulrich Siegmund zweiundvierzig von dreiundachtzig Stimmen. Im ersten Wahlgang bekommt er einundvierzig, es fehlt genau eine. [short pause] Im zweiten Wahlgang sind es vierundvierzig. Seine AfD hat nur neununddreißig Sitze, mindestens fünf Stimmen kamen also aus anderen Fraktionen. Die Wahl ist geheim.
+[explaining] Im Landtag von Sachsen-Anhalt braucht Ulrich Siegmund zweiundvierzig von dreiundachtzig Stimmen. Schon während des ersten Wahlgangs ertönt aus einem Koffer plötzlich die Stimme der Holocaust-Überlebenden Margot Friedländer. Abgeordnete von Linken und Grünen haben die Aufnahme offenbar mitgebracht, ein Saaldiener trägt den Koffer hinaus. [short pause] Siegmund bekommt einundvierzig Stimmen, es fehlt genau eine. Im zweiten Wahlgang sind es vierundvierzig. Seine AfD hat nur neununddreißig Sitze, mindestens fünf Stimmen kamen also aus anderen Fraktionen. Die Wahl ist geheim.
 
-[short pause] Dann soll er den Amtseid ablegen, und der Feueralarm schrillt. Der Landtagspräsident macht trotzdem weiter, viele Abgeordnete verlassen den Saal. [short pause] Offiziell heißt es: Fehlalarm. Was ihn ausgelöst hat, will der Landtag jetzt mit dem Landeskriminalamt auswerten.
+[short pause] Dann soll er den Amtseid ablegen, und der Feueralarm schrillt. Der Landtagspräsident macht trotzdem weiter, viele Abgeordnete verlassen den Saal. [short pause] Offiziell heißt es: Fehlalarm. Was ihn ausgelöst hat, will der Landtag jetzt mit dem Landeskriminalamt auswerten. [warm] Das Video dazu findet ihr in meiner Bio.
 
 [curious] Was glaubst du? A, ein technischer Fehler, oder B, Absicht?
 ```
 
+Die Stimme liegt in `landtag/voice/voice.mp3` (zwei Takes, der Satz mit der Bio aus einem Zusatz-Take eingesetzt), die Wortzeiten in `voice/words.json`.
+
 ## E – Szenenplan
 
-- **Ein Raum, mehrere Stationen:** ein vereinfachter Plenarsaal, vorne und rechts offen wie ein Puppenhaus. Station 1 Wahlurne und Anzeigetafel (Wahlgänge), Station 2 Halbkreis mit 83 Plätzen in fünf Reihen (10, 13, 17, 20, 23), Station 3 Rednerpult und Präsidium (Amtseid), Station 4 Notausgang links mit grünem Schild, rotem Druckknopfmelder und roter Blitzleuchte (Feueralarm). Am Ende zeigt die Kamera den ganzen Saal mit der Abstimmungskarte davor.
-- **Keine echten Gesichter und keine Logos:** Alle Figuren sind schlichte Modellfiguren, die Sitzordnung ist vereinfacht und nicht die echte des Landtags. Das steht in der Quellenzeile („Modell vereinfacht“).
-- **Stimmen:** Die 39 AfD-Plätze leuchten als Block, die zusätzlichen Stimmen bleiben ohne Platz (schwebende Stimmzettel mit Fragezeichen), weil niemand weiß, wer sie abgegeben hat.
-- **Feueralarm:** Die Blitzleuchte blinkt im Takt (etwa zweimal pro Sekunde), der Saal wird im Takt rot angeleuchtet, die Figuren verlassen den Saal auf einem freien Gang an der linken Wand, ohne durch Bänke oder Tische zu gehen.
-- Der Look wird nach der Wahl des Nutzers ergänzt (Materialien, Licht, Hintergrund).
+- **Ein Raum, mehrere Stationen:** ein vereinfachter Plenarsaal als helles Architekturmodell, vorne und rechts offen wie ein Puppenhaus. Links die Wand mit Fenstern, Uhr und der Tür zum Notausgang (grünes Schild, roter Druckknopfmelder, rote Blitzleuchte), hinten die Anzeigetafel, Fahnen und das Präsidium, in der Mitte das Rednerpult, rechts Wahlkabinen und Urne, dazu Pressekameras und Pflanzen. Die Kamera fährt ruhig zwischen den Stationen und zeigt am Ende den ganzen Saal.
+- **Sitze:** 83 Plätze in fünf Reihen (8, 12, 17, 21, 25), jeder mit Stuhl, Mikrofon und Laptop, Mappe oder Glas. Die 39 Plätze ganz rechts gehören in der vereinfachten Sitzordnung der AfD.
+- **Koffer:** ein kleiner Rollkoffer auf dem Tisch der vorderen Reihe mit blauen Schallwellen. Der Saaldiener kommt durch die Tür des Notausgangs, nimmt ihn mit der linken Hand und geht denselben Weg zurück. Es läuft keine echte Stimme, nur ein leises Knistern.
+- **Keine echten Gesichter und keine Logos:** Alle Figuren sind schlichte Modellfiguren, die Sitzordnung ist vereinfacht und nicht die echte des Landtags. Das steht in der Quellenzeile („Modell vereinfacht, Sitzordnung nicht original“).
+- **Stimmen:** Die Leiste mit 83 Sitzen zeigt die Mehrheit von 42, im ersten Wahlgang fehlt genau ein Sitz, im zweiten liegen fünf Stimmen über den 39 AfD-Sitzen, mit Fragezeichen, weil niemand weiß, wer sie abgegeben hat.
+- **Feueralarm:** Die Blitzleuchte pulsiert zweimal pro Sekunde, der Saal wird rot angeleuchtet, das übrige Licht wird schwächer. 38 Abgeordnete stehen nacheinander auf und gehen über die Rampen und den Gang an der linken Wand zum Notausgang, mit genug Abstand, ohne durch Tische, Stühle oder andere Figuren zu gehen (geprüft mit `window.CHECK`).
 
 ## F – Higgsfield-Prompts (nicht nötig, alles wird in Three.js gebaut)
 
 Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen):
 
-- Startbild: „Isometric cutaway model of a German state parliament plenary hall, 83 seats in a semicircle, speaker's desk and raised presidium, emergency exit with a flashing red beacon, miniature figures leaving the room, soft studio light, vertical 9:16“
+- Startbild: „Isometric cutaway architectural model of a German state parliament plenary hall, light pastel colors, 83 seats in a semicircle, speaker's desk and raised presidium, emergency exit with a flashing red beacon, miniature figures leaving the room, soft studio light, vertical 9:16“
 - Bewegungs-Prompt: „slow camera push-in towards the speaker's desk while the red beacon starts flashing and tints the room red, figures walk out through the emergency exit“
 
 ## G – Animations- und Kameraanweisungen
 
-- Ruhige Kamera ohne Schnitte: Totale (Hook) → Wahlurne und Tafel → Halbkreis → Rednerpult → Notausgang → Totale mit Abstimmungskarte.
-- Zahlen auf der Tafel zählen hoch, die Plätze leuchten in einer Welle auf, nichts springt mitten in einer Bewegung um.
-- Die Tür des Notausgangs schwenkt in den Raum ohne Hindernis, die Figuren gehen erst los, wenn die Tür offen ist.
-- Das Rückspulen nach dem Hook ist ein kurzer, weicher Rücklauf (Licht wird wieder normal, Figuren setzen sich), kein harter Schnitt.
+- Ruhige Kamera ohne Schnitte: linke Saalhälfte im Alarm (Hook) → Totale → Koffer von oben → Tür bis Koffer → Tafel, Urne und Kabinen → Halbkreis → Rednerpult und Präsidium → linke Hälfte im Alarm → Notausgang nah → Totale → leicht steilere Totale im Outro.
+- Das Rückspulen ist ein weicher Rücklauf der Story-Zeit (Licht wird normal, Figuren laufen rückwärts auf ihre Plätze), kein harter Schnitt.
+- Zahlen auf Tafel und Leiste zählen im Tempo der Stimme hoch, die AfD-Plätze leuchten in einer Welle auf, nichts springt mitten in einer Bewegung um.
+- Die Türen schwingen nur, wenn niemand im Weg steht, die Figuren gehen erst los, wenn die Tür offen ist. Der Vorhang der Wahlkabine ist gerafft, solange gewählt wird, und geht danach zu.
+- Vor dem Rendern alle 0,3 s ein Bild als Kontaktbogen (`node kit/sample.mjs landtag/saal.html …`) und die Kollisionsprüfung `window.CHECK(0.05)`.
 
 ## H – Übergänge und Sounddesign
 
-- Musik „Radar Focus“ wie immer, gemischt nach `kit/mix.py`.
-- Feueralarm: ein echter Brandmelder-Ton aus Epidemic Sound, aber leise und kurz unter der Stimme (im Hook etwa 1,5 s, beim Amtseid etwa 2 s), damit er nicht nervt und die Stimme verständlich bleibt.
-- Wahlurne: Papierrascheln beim Einwerfen, Zählen der Tafel mit leisen Klicks nur bei 41 und 44, ein dumpfer Ton bei „es fehlt genau eine“.
-- Rückspulen: kurzer Rewind-Effekt, Übergänge mit `paket-test/sfx_epidemic/whoosh.mp3` und `clicks.mp3`.
-- Tür: leises Aufschwingen, Schritte nur sehr dezent.
+- Musik „Radar Focus“ wie immer, gemischt nach `kit/mix.py` (Skript `landtag/audio_landtag.py`, Liste in `landtag/SOUNDS.md`), Lautheit −14 LUFS.
+- Feueralarm: Alarmglocke aus Epidemic Sound, im Hook und beim Amtseid kurz deutlich und dann leise unter der Stimme, sie endet mit dem Warnlicht.
+- Rückspulen: Kassettendeck-Rewind mit Taste und Stopp-Klick.
+- Koffer: nur ein leises, gefiltertes Lautsprecher-Knistern, keine echte Stimme von Margot Friedländer.
+- Türen, zwei Stimmzettel in der Urne, Vorhang der Wahlkabine, je ein Klick, wenn 41 und 44 Stimmen stehen, ein Pop bei „+5“, bei der Lupe und bei der A/B-Karte, Klicks auf A und B.
+- Whooshes (`paket-test/sfx_epidemic/whoosh.mp3`) nur bei vier Kamerafahrten: zum Koffer, zur Auszählung, zum Rednerpult und zur Schlussansicht. Kein Effekt auf „AfD“ und kein Jubel.
 
 ## I – TikTok-Titel, Beschreibung und Hashtags
 
-Folgen in `landtag/social/Texte.md`, sobald Stil und Text freigegeben sind.
+Alle Texte je Kanal stehen in `landtag/social/Texte.md`.
 
 ## Faktencheck (Stand 08.12.2026, Abend)
 
@@ -82,4 +92,6 @@ Folgen in `landtag/social/Texte.md`, sobald Stil und Text freigegeben sind.
 - **Wahl geheim:** Art. 65 der Landesverfassung (Wahl ohne Aussprache in geheimer Abstimmung). Weil die AfD höchstens 39 Stimmen hat, kamen im zweiten Wahlgang mindestens fünf Stimmen von anderen Abgeordneten.
 - **Feueralarm:** Kurz vor beziehungsweise während der Vereidigung schrillt der Feueralarm, eine Durchsage fordert zur Räumung auf. Landtagspräsident Tobias Rausch (AfD) besteht darauf, die Vereidigung durchzuführen, Siegmund legt den Amtseid vor einem halb leeren Saal ab. Grüne, Linke und SPD verlassen den Saal, die CDU folgt. Quellen: Tagesspiegel, t-online, Stuttgarter Zeitung, Wirtschaftswoche-Liveblog, ORF.
 - **Ursache:** Der Landtag spricht laut ORF von einem „havariebedingten Fehlalarm“ ohne Gefahr für Personen und Sachwerte, eine Landtagsmitarbeiterin laut einer dpa-Meldung von der „fehlerhaften Betätigung“ eines Brandmelders. Rausch kündigt an, den Vorfall „gemeinsam mit dem Landeskriminalamt auswerten“ zu wollen (Tagesspiegel). Was den Alarm tatsächlich ausgelöst hat, ist am Abend des 8. Dezember noch nicht geklärt. Das Video stellt deshalb keine Behauptung auf, sondern fragt die Zuschauer.
-- **Vorsicht:** Die Berichte stammen vom Tag der Wahl. Vor dem Rendern prüfe ich noch einmal, ob es neue Erkenntnisse zur Ursache gibt, und passe den Text an.
+- **Aufnahmen von Margot Friedländer:** Während des ersten Wahlgangs wurden im Plenarsaal aus mitgebrachten Koffern Tonaufnahmen der 2025 gestorbenen Holocaust-Überlebenden Margot Friedländer abgespielt, unter anderem ihr Satz „Seid Menschen“. Laut Tagesspiegel (dpa) hatten Abgeordnete von Linken und Grünen die Aufnahmen offenbar mitgebracht, ein Saaldiener trug einen Koffer hinaus, danach meldete sich die Stimme aus einem weiteren Koffer, und Landtagspräsident Rausch erteilte Ordnungsrufe. Quellen: Tagesspiegel (dpa), echo24, myheimat.de, ad-hoc-news, alle 08.12.2026. Weil die Zuordnung zu den Fraktionen auf Presseberichten beruht, sagt der Sprechertext „offenbar“, und die echte Stimme wird im Video nicht abgespielt.
+- **Margot Friedländer:** geboren 1921 in Berlin, überlebte das Ghetto Theresienstadt, gestorben am 9. Mai 2025 in Berlin. Quelle: Margot Friedländer Stiftung.
+- **Vorsicht:** Die Berichte stammen vom Tag der Wahl. Vor dem Hochladen prüfe ich noch einmal, ob es neue Erkenntnisse zur Ursache des Alarms gibt, und passe Text und Beschreibung an.
