@@ -44,10 +44,11 @@ const P2 = clonePillar(4.6, P2Z, -0.3); P2.set(0);
 {const s2 = BL.sign.clone(true); s2.position.set(4.1, 0.14, P2Z + 12.6); scene.add(s2);}
 const MD = std(0x2b2f36, {roughness: 0.42, metalness: 0.3}), MG = std(0x8d929b, {metalness: 0.6, roughness: 0.35}), MB = std(0x15171b, {roughness: 0.55}), MW = std(0xd9dce2, {roughness: 0.5});
 const glassM = new THREE.MeshStandardMaterial({color: 0x10151f, roughness: 0.08, metalness: 0.6});
+const winM = new THREE.MeshBasicMaterial({map: canvasTex(64, 64, (g, w, h) => {const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#4a5a78'); gr.addColorStop(0.45, '#1a2232'); gr.addColorStop(0.6, '#2a3448'); gr.addColorStop(1, '#0e121a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);})});
 const rod = (par, a, b, r, m) => {const d = b.clone().sub(a), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); o.castShadow = true; par.add(o); return o;};
-function redLens(par, w, h, x, y, z) {const m = new THREE.MeshStandardMaterial({color: 0x3a0a0e, roughness: 0.15, emissive: 0xE01E2B, emissiveIntensity: 0.25}); add(par, rbox(w, h, 0.02, 0.02), m, x, y, z, false);
+function redLens(par, w, h, x, y, z) {const m = new THREE.MeshStandardMaterial({color: 0x2a0d10, roughness: 0.15, emissive: 0xE01E2B, emissiveIntensity: 0.06}); add(par, rbox(w, h, 0.02, 0.02), m, x, y, z, false);
   const g = glowSprite('255,30,45', 1.6, 1); g.position.set(x, y, z + 0.08); g.material.opacity = 0; par.add(g);
-  return {m, g, set(v) {m.emissiveIntensity = 0.25 + v * 7; g.material.opacity = v; g.scale.setScalar(0.4 + v * 0.65);}};}
+  return {m, g, set(v) {m.emissiveIntensity = 0.06 + v * 7; g.material.opacity = v; g.scale.setScalar(0.4 + v * 0.65);}};}
 // Messstativ: drei Beine, Kamerakopf mit Objektiv, darüber das Blitzgerät, Kabel zum Koffer
 const TRI = (() => {const G = new THREE.Group(); G.position.set(4.8, 0.14, -30.5); G.rotation.y = -0.4; scene.add(G); const head = V3(0, 1.12, 0);
   for (let i = 0; i < 3; i++) {const a = i * 2 * PI / 3 + PI / 2, ft = V3(Math.cos(a) * 0.46, 0.02, Math.sin(a) * 0.46); rod(G, ft, head, 0.02, MG); add(G, new THREE.CylinderGeometry(0.035, 0.04, 0.03, 10), MB, ft.x, 0.015, ft.z);}
@@ -73,8 +74,9 @@ const TRL = (() => {const G = new THREE.Group(); G.position.set(4.8, 0.14, -37.2
   rod(G, V3(-0.45, 0.45, -1.15), V3(0, 0.42, -2.05), 0.035, MD); rod(G, V3(0.45, 0.45, -1.15), V3(0, 0.42, -2.05), 0.035, MD);           // Deichsel
   add(G, rbox(0.12, 0.1, 0.18, 0.03), MB, 0, 0.42, -2.1); add(G, new THREE.CylinderGeometry(0.03, 0.03, 0.36, 8), MG, 0, 0.22, -1.8); add(G, new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12).rotateZ(PI / 2), MB, 0, 0.06, -1.8);
   // Front (+z, zum Verkehr): zwei Kamerafenster, darunter der Blitz; seitlich zur Fahrbahn ein Fenster
-  add(G, rbox(1.0, 0.92, 0.03, 0.05), MB, 0, 1.15, 1.152);
-  for (const x of [-0.24, 0.24]) {add(G, rbox(0.34, 0.24, 0.02, 0.03), glassM, x, 1.4, 1.17, false); add(G, new THREE.CircleGeometry(0.05, 20), MB, x - 0.05, 1.4, 1.181, false);}
+  add(G, rbox(1.0, 0.92, 0.03, 0.05), std(0x6c727c, {roughness: 0.4, metalness: 0.4}), 0, 1.15, 1.152);
+  for (const x of [-0.24, 0.24]) {add(G, rbox(0.36, 0.26, 0.02, 0.03), MB, x, 1.4, 1.166, false); add(G, rbox(0.32, 0.22, 0.02, 0.03), winM, x, 1.4, 1.172, false);
+    add(G, new THREE.TorusGeometry(0.055, 0.012, 8, 24), MG, x - 0.06, 1.4, 1.186, false); add(G, new THREE.CircleGeometry(0.05, 20), glassM, x - 0.06, 1.4, 1.184, false);}
   const L = redLens(G, 0.5, 0.2, 0, 1.0, 1.17);
   add(G, rbox(0.02, 0.26, 0.5, 0.02), glassM, -0.605, 1.35, 0.6, false);
   return {G, L, lensWorld: () => L.g.getWorldPosition(V3(0, 0, 0))};})();
@@ -91,7 +93,7 @@ const SRC = {p1: () => BL.flashWorld(), p2: () => P2.lens.getWorldPosition(V3(0,
 const FLASH = [['p1', 2.62], ['tri', 10.5], ['trl', 11.5], ['p1', 12.95], ['tri', 13.05], ['trl', 13.15], ['p2', 34.42], ['p2', 36.52], ['p2', 39.58]];
 const BURST = [['p1', 2.66, 4], ['p1', 12.99, 5], ['tri', 13.09, 4], ['trl', 13.19, 6], ['p2', 34.46, 3], ['p2', 36.56, 5], ['p2', 39.62, 12]];
 const BC = []; for (const [src, t, n] of BURST) for (let k = 0; k < n; k++) BC.push({src, t: t + k * 0.075, o: V3(rr(-0.12, 0.12), rr(-0.05, 0.1), rr(0, 0.1)), vx: rr(-0.55, 0.05), vz: rr(-0.7, -0.25), vy: rr(2.4, 3.4), ay: rr(1.9, 2.6), sp: rr(5, 8), ph: rr(0, 6)});
-const STREAM = []; for (const [a, b, rate] of [[12.95, 22.15, 3], [22.2, 29.6, 6.5], [60.6, 67.0, 3]]) for (let t = a; t < b; t += 1 / rate) STREAM.push({t: t + rr(0, 0.6 / rate), x: rr(-2.0, 3.2), y: rr(9.3, 12.4), vz: rr(14, 18), sp: rr(3, 6), ph: rr(0, 6), bob: rr(0, 6)});
+const STREAM = []; for (const [a, b, rate] of [[12.95, 22.15, 3], [22.2, 29.6, 6.5], [60.6, 67.0, 3]]) for (let t = a; t < b; t += 1 / rate) STREAM.push({t: t + rr(0, 0.6 / rate), x: rr(-1.8, 3.0), y: rr(8.7, 11.0), vz: rr(14, 18), sp: rr(3, 6), ph: rr(0, 6), bob: rr(0, 6)});
 const flashV = u => u < 0 ? 0 : u < 0.04 ? u / 0.04 : Math.exp(-(u - 0.04) / 0.12);
 const srcPos = {};
 function coinsAt(v) {let i = 0; for (const k in SRC) srcPos[k] = SRC[k]();
@@ -102,7 +104,7 @@ function coinsAt(v) {let i = 0; for (const k in SRC) srcPos[k] = SRC[k]();
   for (const c of STREAM) {const a = v - c.t; if (a < 0) continue; const z = camZ(c.t) + 3 - c.vz * a; if (z < cz - 150) continue;
     out.push([c.x + 0.3 * Math.sin(a * 1.3 + c.bob), c.y + 0.25 * Math.sin(a * 2 + c.bob), z, c.ph + c.sp * a, 'stream', a]);}
   for (const m of COINS) m.visible = false;
-  for (const [x, y, z, rot] of out) {const m = COINS[i++]; if (!m) break; m.visible = true; m.position.set(x, y, z); m.rotation.set(0.15 * Math.sin(rot * 0.7), rot, 0);}
+  for (const [x, y, z, rot, what] of out) {const m = COINS[i++]; if (!m) break; m.visible = true; m.position.set(x, y, z); m.rotation.set(0.15 * Math.sin(rot * 0.7), rot, 0); m.scale.setScalar(what === 'stream' ? 1.6 : 1.25);}
   return out;}
 
 // ------------------------------------------------------------------ Verkehr, Fußgänger, Radfahrer
@@ -140,7 +142,7 @@ const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src')
 const fadeIn = (v, a, b, f = 0.25) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 const cnt = (v, a, b, to) => (to * sm(seg(v, a, b))).toFixed(1).replace('.', ',');
 const TITLES = [[-1, 5.15, 'Teurer als<br>der Blitzer?<small>Deine Blitzer-App im Auto</small>'], [5.2, 6.85, 'Blitzer in<br>Deutschland'],
-  [12.7, 14.25, 'Für die Städte<br>lohnt sich das'], [14.3, 16.55, 'Hamburg<small>Einnahmen 2025</small>'],
+  [12.7, 14.25, 'Einnahmen<br>der Städte'], [14.3, 16.55, 'Hamburg<small>Einnahmen 2025</small>'],
   [22.2, 27.05, 'Ein einziger<br>Blitzer<small>Bielefelder Berg, A2</small>'],
   [29.8, 34.2, v => 'Und was kostet<br>es dich?' + (v > 31.2 ? '<small>Bußgeld innerorts</small>' : '')],
   [46.4, 49.9, 'Blitzer-App<br>am Steuer'],
