@@ -290,8 +290,8 @@ const F = {
   K: fit([V3(-1.1, 0, -0.45), V3(0.2, 0, -1.25), V3(-0.38, 0.3, -0.93), V3(-0.65, 0.35, -0.6), V3(-0.2, 0.35, -0.5)], 8, 56, {y0: 620, y1: 1390}),
   S: fit([V3(X0, 0, -1.0), V3(X0, 0.8, -0.62), V3(-0.3, 0.25, -0.93), V3(-0.4, 0, -1.2), V3(-1.4, 0.32, -0.45)], 22, 40, {y0: 600, y1: 1380}),
   U: fit([V3(-0.9, 0.55, Z0 + 0.15), V3(0.9, 1.29, Z0 + 0.15), V3(1.85, 0, -1.3), V3(0.95, 0.32, -1.2), V3(-0.2, 0, -0.9), V3(-0.95, 0.3, -1.6)], 16, 30, {y0: 690, y1: 1390}),
-  P: fit([V3(-0.75, 0, -0.75), V3(0.75, 0, -1.35), V3(0, 0.48, -1.15), V3(-0.5, 0.35, -1.65), V3(0.5, 0.35, -1.65)], 18, 30, {y0: 600, y1: 1390}),
-  A: fit([V3(X0, 0, -1.25), V3(X0, 1.0, -0.4), V3(0.2, 0.3, -0.9), V3(-1.0, 0.3, -1.8), V3(-1.6, 0.3, 0.2)], 30, 40, {y0: 580, y1: 1380}),
+  P: fit([V3(-0.75, 0, -0.75), V3(0.75, 0, -1.35), V3(0, 0.48, -1.15), V3(-0.5, 0.35, -1.65), V3(0.5, 0.35, -1.65), V3(-0.92, 1.3, Z0 + 0.15), V3(0.92, 1.3, Z0 + 0.15)], 18, 30, {y0: 600, y1: 1390}),
+  A: fit([V3(X0, 0, -1.25), V3(X0, 1.0, -0.4), V3(0.2, 0.3, -0.9), V3(-1.0, 0.3, -1.8), V3(-1.6, 0.3, 0.2), V3(0.92, 1.3, Z0 + 0.15), V3(0.92, 0.62, Z0 + 0.15)], 30, 40, {y0: 580, y1: 1380}),
   D: fit([V3(X0, 0, -1.2), V3(X0, 0.98, -0.3), V3(-1.75, 0, -1.2), V3(-1.8, 0.3, -0.25)], 55, 24, {y0: 600, y1: 1380}),
   Q: fit(ALL, 28, 46, {x0: 50, x1: 1030, y0: 560, y1: 1075}),
   Q2: fit(ALL, 30, 50, {x0: 140, x1: 940, y0: 650, y1: 1150})};
@@ -312,8 +312,8 @@ const TITLES = [[-1, 6.5, 'Feueralarm<br>beim Amtseid<small>Landtag Sachsen-Anha
   [47.55, 53.55, v => 'Offiziell:<br>Fehlalarm' + (v > 48.8 ? '<small>Landtag: „havariebedingter Fehlalarm“' + (v > 52.0 ? '<br>Auswertung mit dem LKA angekündigt' : '') + '</small>' : '')],
   [53.6, 56.6, 'Das Video dazu<small>findet ihr in meiner Bio</small>'], [56.65, OUT0, 'Technischer Fehler<br>oder Absicht?']];
 const c1 = s => s < 25.2 ? 0 : Math.min(41, Math.floor((s - 25.2) / (1.15 / 40)) + 1), c2 = s => s < 29.75 ? 0 : Math.min(44, Math.floor((s - 29.75) / (1.2 / 43)) + 1);
-const NUMS = [[10.5, 12.99, () => '42 von 83', 'Stimmen braucht Siegmund für die Mehrheit'], [25.55, 29.25, v => c1(v) + ' Stimmen', 'im 1. Wahlgang, es fehlt genau eine'],
-  [29.25, 31.7, v => c2(v) + ' Stimmen', 'im 2. Wahlgang, nötig waren 42'], [31.7, 34.3, () => '39 Sitze', 'hat die AfD im Landtag'], [34.3, 38.55, () => '+5', 'Stimmen mindestens aus anderen Fraktionen, die Wahl ist geheim']];
+const NUMS = [[10.5, 12.99, () => '42 von 83', 'Stimmen braucht Siegmund für die Mehrheit'], [25.55, 29.75, v => c1(v) + ' Stimmen', 'im 1. Wahlgang, es fehlt genau eine'],
+  [29.75, 31.7, v => c2(v) + (c2(v) === 1 ? ' Stimme' : ' Stimmen'), 'im 2. Wahlgang, nötig waren 42'], [31.7, 34.3, () => '39 Sitze', 'hat die AfD im Landtag'], [34.3, 38.55, () => '+5', 'Stimmen mindestens aus anderen Fraktionen, die Wahl ist geheim']];
 const SRC_A = 'Quelle: Landtag Sachsen-Anhalt, 08.12.2026 · Modell vereinfacht, Sitzordnung nicht original', SRC_B = 'Quellen: Landtag Sachsen-Anhalt, t-online, ORF (08.12.2026) · Ursache noch nicht geklärt';
 const SRCS = [[-1, 7.9, SRC_B], [7.9, 13.0, SRC_A], [13.0, 25.5, 'Quellen: Tagesspiegel (dpa), echo24, 08.12.2026 · Modell vereinfacht'], [25.5, 38.6, SRC_A], [38.6, OUT0, SRC_B]];
 const SUBS = (() => {const groups = ['Bei der Vereidigung des ersten AfD-Ministerpräsidenten Deutschlands', 'geht plötzlich der Feueralarm los.', 'Aber von vorne.', 'Im Landtag von Sachsen-Anhalt braucht Ulrich Siegmund', '42 von 83 Stimmen.',
