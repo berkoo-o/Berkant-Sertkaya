@@ -1,8 +1,8 @@
 # Texte zum Hochladen – „Feueralarm beim Amtseid“
 
-Stand: 08.12.2026 · Video: `Feueralarm_Amtseid_mit_Musik.mp4` (Architekturmodell des Plenarsaals, 67 s) · Thumbnail: `Thumbnail_landtag.png` (Galerie A, Knete-Motiv)
+Stand: 09.12.2026 · Video: `Feueralarm_Amtseid_mit_Musik.mp4` (Architekturmodell des Plenarsaals, 67 s) · Thumbnail: `Thumbnail_landtag.png` (Galerie A, Knete-Motiv)
 
-Am besten so schnell wie möglich hochladen, solange das Thema in den Nachrichten ist. Vorher kurz prüfen, ob der Landtag oder das Landeskriminalamt die Ursache des Alarms inzwischen geklärt hat; dann passe ich Video und Texte an. Im Video sagt Tom „Das Video dazu findet ihr in meiner Bio“. Den Link zu diesem Video musst du selbst in deine Bio setzen (bei TikTok und Instagram im Profil, bei YouTube im Kanal-Link). Das Video endet mit der Frage, ob der Alarm ein technischer Fehler war (A) oder Absicht (B). Deshalb steht dieselbe Abstimmung auch im Text und im angepinnten Kommentar. Die Texte bleiben neutral und unterstellen niemandem etwas.
+Am besten so schnell wie möglich hochladen, solange das Thema in den Nachrichten ist. Am 09.12.2026 geprüft: Die Ursache ist weiter nicht geklärt, ein Ergebnis der Auswertung mit dem LKA gibt es noch nicht. Vor einem späteren Upload noch einmal prüfen, ob der Landtag oder das Landeskriminalamt die Ursache des Alarms inzwischen geklärt hat; dann passe ich Video und Texte an. Im Video sagt Tom „Das Video dazu findet ihr in meiner Bio“. Den Link zu diesem Video musst du selbst in deine Bio setzen (bei TikTok und Instagram im Profil, bei YouTube im Kanal-Link). Das Video endet mit der Frage, ob der Alarm ein technischer Fehler war (A) oder Absicht (B). Deshalb steht dieselbe Abstimmung auch im Text und im angepinnten Kommentar. Die Texte bleiben neutral und unterstellen niemandem etwas.
 
 ## TikTok – Text
 
@@ -10,7 +10,7 @@ Am besten so schnell wie möglich hochladen, solange das Thema in den Nachrichte
 Mitten im Amtseid des ersten AfD-Ministerpräsidenten geht im Landtag von Sachsen-Anhalt der Feueralarm los 🚨 Offiziell ein Fehlalarm, jetzt soll das LKA mit auswerten. Was glaubst du: A, technischer Fehler, oder B, Absicht? Schreib A oder B in die Kommentare 👇
 
 Quellen: Landtag Sachsen-Anhalt, Tagesspiegel (dpa), t-online, ORF (08.12.2026)
-Stand: 08.12.2026
+Stand: 09.12.2026
 
 #function #sachsenanhalt #landtag #feueralarm #politik #nachrichten
 ```
@@ -29,7 +29,7 @@ Feueralarm beim Amtseid 🚨 So lief die Wahl von Ulrich Siegmund (AfD) zum Mini
 Was glaubst du? A: ein technischer Fehler. B: Absicht. Schreib A oder B in die Kommentare 👇
 
 Quellen: Landtag Sachsen-Anhalt, Tagesspiegel (dpa), t-online, ORF, echo24 (alle 08.12.2026), Landeswahlleiterin Sachsen-Anhalt
-Stand: 08.12.2026 · Modell vereinfacht, Ursache des Alarms noch nicht geklärt
+Stand: 09.12.2026 · Modell vereinfacht, Ursache des Alarms noch nicht geklärt
 
 #function #sachsenanhalt #landtag #feueralarm #ministerpräsident #politik #nachrichten
 ```
@@ -44,7 +44,7 @@ Schon während des ersten Wahlgangs liefen aus mitgebrachten Koffern Aufnahmen d
 Was glaubst du? A, ein technischer Fehler, oder B, Absicht?
 
 Quellen: Landtag Sachsen-Anhalt, Tagesspiegel (dpa), t-online, ORF, echo24 (alle 08.12.2026)
-Stand: 08.12.2026 · Modell vereinfacht
+Stand: 09.12.2026 · Modell vereinfacht
 
 #function #sachsenanhalt #landtag #feueralarm
 ```
@@ -65,7 +65,7 @@ Schon während des ersten Wahlgangs wurden im Plenarsaal aus mitgebrachten Koffe
 Was glaubst du? A: ein technischer Fehler. B: Absicht. Schreib A oder B in die Kommentare.
 
 Quellen: Landtag Sachsen-Anhalt (Pressemitteilung zur Wahl, 08.12.2026), Tagesspiegel (dpa), t-online, ORF, echo24, myheimat.de (alle 08.12.2026), Landeswahlleiterin Sachsen-Anhalt (endgültiges Ergebnis der Landtagswahl vom 06.09.2026)
-Stand: 08.12.2026 · Modell vereinfacht, Sitzordnung nicht original.
+Stand: 09.12.2026 · Modell vereinfacht, Sitzordnung nicht original.
 
 #function #sachsenanhalt #landtag #feueralarm #politik #nachrichten
 ```
