@@ -14,8 +14,10 @@ export function buildStreet(ctx, o = {}) {
   const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = V(), _s = V(), _c = new THREE.Color(), UP = V(0, 1, 0), I4 = new THREE.Matrix4();
   const M4 = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => new THREE.Matrix4().compose(_v.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), Array.isArray(s) ? _s.set(...s) : _s.set(s, s, s));
   const sink = () => new Map();
+  const SKIP = o.skip, skipP = (x, y, z) => SKIP && z < SKIP[0] && z > SKIP[1] && (Math.abs(x) > 3.4 || y > 5.2);   // Tunnel (o.skip = [z oben, z unten]): dort steht nichts auf den Gehwegen
   function put(sk, mat, geo, m, col) {
     const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(m);
+    if (SKIP && sk === ST) {g.computeBoundingBox(); const c = g.boundingBox.getCenter(V()); if (skipP(c.x, c.y, c.z)) return;}
     const keep = col == null && mat.vertexColors && g.attributes.color; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', keep ? 'color' : ''].includes(k)) g.deleteAttribute(k);
     const n = g.attributes.position.count; if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
     if (mat.vertexColors && !keep) {_c.set(col ?? 0xffffff); const a = new Float32Array(n * 3); for (let i = 0; i < n * 3; i += 3) {a[i] = _c.r; a[i + 1] = _c.g; a[i + 2] = _c.b;} g.setAttribute('color', new THREE.BufferAttribute(a, 3));}
@@ -52,6 +54,7 @@ export function buildStreet(ctx, o = {}) {
     if ((x0 < -7.5 || x1 > 7.5) && !inCross(z0, -0.01) && !inCross(z1, -0.01)) console.warn('Häuserzone:', what);
     const q = {x0, x1, z0, z1, what}; occ.push(q); return q;}
   const claimR = (x, z, r, what, h) => claim(x - r, x + r, z - r, z + r, what, h);
+  for (const [x0, x1, z0, z1, what] of o.reserve ?? []) claim(x0, x1, z0, z1, what, 0);   // Flächen, die fahrt.js später belegt (Lieferwagen, Polizei)
 
   // ================================================================ Materialien (wenige, mit Vertex-Farben)
   const mk = (p, nc, nr) => {const m = new THREE.MeshStandardMaterial(p); m.userData.nc = !!nc; m.userData.nr = !!nr; return m;};
@@ -136,7 +139,7 @@ export function buildStreet(ctx, o = {}) {
     list.forEach((q, i) => {p.set([q[0], q[1], q[2]], i * 3); s[i] = q[3]; t.set(q[4], i * 3);});
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('size', new THREE.BufferAttribute(s, 1)); g.setAttribute('tint', new THREE.BufferAttribute(t, 3));
     const P = new THREE.Points(g, glowM); P.frustumCulled = false; P.onBeforeRender = (r, sc, cam) => {glowM.uniforms.scale.value = 960 / Math.tan(cam.fov * PI / 360);}; return P;}
-  const GLOWS = [], glow = (p, size, tint, k = 1) => GLOWS.push([p.x, p.y, p.z, size, tint.map(v => v * k)]);
+  const GLOWS = [], glow = (p, size, tint, k = 1) => {if (!skipP(p.x, p.y, p.z)) GLOWS.push([p.x, p.y, p.z, size, tint.map(v => v * k)]);};
   const pT = canvasTex(128, 128, (g, w, h) => {const q = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); q.addColorStop(0, '#fff'); q.addColorStop(0.45, 'rgba(255,255,255,0.5)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h);}, {data: true});
   const POOL = new THREE.MeshBasicMaterial({map: pT, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
   POOL.onBeforeCompile = s => {s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n gl_FragColor.rgb *= 1.0 - smoothstep(fogNear, fogFar, vFogDepth);\n#endif');};
@@ -360,6 +363,14 @@ export function buildStreet(ctx, o = {}) {
       af.p(VC, cyl(0.062 * k, 0.05 * k, 0.54 * k, 8), 0, -0.27 * k, 0, jacke).p(VC, sph(0.046 * k, 8, 6), 0, -0.575 * k, 0, sp.handschuh ?? skin); af.done?.();
       hands.push(swing ? null : af.pt(0, -0.575 * k, 0));}
     const it = sp.item, hR = hands[1], hL = hands[0];
+    if (sp.weste) {B.p(VC, cyl(0.2 * k, sp.lang ? 0.24 * k : 0.19 * k, th * 0.8, 12), 0, hem + th * 0.5, 0, sp.weste, 0, 0, 0, [1, 1, 0.68]);   // Warnweste mit zwei silbernen Streifen
+      for (const f of [0.3, 0.62]) B.p(VC, cyl(0.203 * k, 0.203 * k, 0.035 * k, 12), 0, hem + th * f, 0, 0xd5d9de, 0, 0, 0, [1, 1, 0.69]);}
+    if (sp.schirm) B.p(VC, cyl(0.108 * k, 0.104 * k, 0.07 * k, 14), 0, hd + 0.07 * k, 0, sp.schirm).p(VC, cyl(0.126 * k, 0.124 * k, 0.03 * k, 16), 0, hd + 0.12 * k, 0.01 * k, sp.schirm)
+      .p(VC, cyl(0.109 * k, 0.109 * k, 0.022 * k, 14), 0, hd + 0.05 * k, 0, 0xe9ebee).p(VC, rb(0.17 * k, 0.014 * k, 0.08 * k, 0.006, 1), 0, hd + 0.04 * k, 0.11 * k, 0x15161a, -0.25);   // Schirmmütze
+    if (it === 'kelle') {const top = hR.clone().add(V(0, 0.2, 0.03)); B.rod(VC, hR.clone().add(V(0, -0.04, 0)), top, 0.012, 0.012, 0xf2f2ee, 6)   // Anhaltekelle: weißer Griff, rote Scheibe mit weißem Rand
+      .p(VC, cyl(0.1, 0.1, 0.012, 24), top.x, top.y + 0.08, top.z, 0xb3262f, PI / 2).p(VC, tor(0.096, 0.01, 4, 24), top.x, top.y + 0.08, top.z + 0.004, 0xf4f4f0)
+      .p(VC, box(0.12, 0.026, 0.004), top.x, top.y + 0.08, top.z + 0.008, 0xf4f4f0);}
+    if (it === 'paket') {const p = hL.clone().lerp(hR, 0.5); B.p(VC, rb(0.42, 0.3, 0.32, 0.02, 1), p.x, p.y + 0.1, p.z + 0.1, 0xb98a55).p(VC, box(0.425, 0.05, 0.325), p.x, p.y + 0.1, p.z + 0.1, 0xd9c39a);}   // Paket mit Klebeband
     if (it === 'tueten') hands.forEach((h, i) => {const c = [0xc9a57a, 0xeeeae2][i]; B.p(VC, rb(0.13 * k, 0.32 * k, 0.28 * k, 0.01, 1), h.x + (i ? 0.03 : -0.03), h.y - 0.22 * k, h.z, c).p(VC, tor(0.055 * k, 0.008 * k, 4, 10), h.x, h.y - 0.05 * k, h.z, c, 0, PI / 2);});
     if (it === 'handy' || it === 'foto') {const p = it === 'foto' ? hL.clone().lerp(hR, 0.5) : hR; B.p(VC, rb(0.075, 0.15, 0.012, 0.006, 1), p.x, p.y + 0.06, p.z + 0.02, 0x15161a, it === 'foto' ? 0 : -0.5);}
     if (it === 'becher') B.p(VC, cyl(0.04, 0.035, 0.1, 10), hR.x, hR.y + 0.04, hR.z + 0.03, 0xf4efe4);
@@ -379,7 +390,7 @@ export function buildStreet(ctx, o = {}) {
     return {G, legs, arms, h: sp.h};
   }
   const people = [], standing = [];
-  function mensch(sp, x, z, yaw, walk) {const stat = !walk && o.mergeStanding !== false, P = person({...sp, walk: !!walk, staticM: stat ? M4(x, sp.y ?? Y, z, 0, yaw, 0) : null});
+  function mensch(sp, x, z, yaw, walk) {const stat = !walk && !sp.dyn && o.mergeStanding !== false, P = person({...sp, walk: !!walk, staticM: stat ? M4(x, sp.y ?? Y, z, 0, yaw, 0) : null});
     P.G.position.set(x, sp.y ?? Y, z); P.G.rotation.y = yaw; if (!stat) root.add(P.G);
     const fx = Math.sin(yaw), fz = Math.cos(yaw), reach = sp.item === 'hund' ? 1.35 : sp.item === 'wagen' ? 1.5 : 0.3;
     if (!sp.noclaim) claim(x - 0.28 + Math.min(0, fx * reach), x + 0.28 + Math.max(0, fx * reach), z - 0.28 + Math.min(0, fz * reach), z + 0.28 + Math.max(0, fz * reach), 'Person ' + (sp.name || ''), sp.h);
@@ -473,5 +484,5 @@ export function buildStreet(ctx, o = {}) {
   // ================================================================ zusammenfassen
   build(ST, root); root.add(glowPts(GLOWS));
   AT.needsUpdate = true;
-  return {root, cars, people, standing, cyclists, occ};
+  return {root, cars, people, standing, cyclists, occ, mensch, verkehr, J, auto, glowPts, GH};
 }

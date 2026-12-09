@@ -327,7 +327,8 @@ export function buildHouses(ctx, opt = {}) {
     if (conifer) {const hc = h * 0.85, y0 = 0.12 + h * 0.15, c = new THREE.ConeGeometry(cr, hc, 10); c.translate(x, y0 + hc / 2, z); put('con', c);
       if (O.xmas) for (let j = 0; j < 46; j++) {const t = j / 46, a = t * PI * 9, q = cr * (1 - t) + 0.04, g = new THREE.OctahedronGeometry(0.035, 0); g.translate(x + Math.cos(a) * q, y0 + t * hc * 0.95, z + Math.sin(a) * q); put('bulb', g);}}
     else for (let j = 0; j < 3; j++) {const g = new THREE.IcosahedronGeometry(cr * (j ? 0.68 : 1), 1); g.scale(1, 1.12, 1); g.translate(x + (j ? (j - 1.5) * cr * 0.7 : 0), 0.12 + h * (j ? 0.78 : 0.62), z + (j ? rr(-0.3, 0.3) * cr : 0)); put(pick(['pl1', 'pl2']), g);}}
-  function gap(s, z0, z1) {const b = {o: [0, 0], dA: [s, 0], dB: [0, 1], zn: z0, zf: z1, r: [0, 0, 0, 0]}, F = fMain(b, 7.5), L = F.L, g0 = L / 2 - 0.6, g1 = L / 2 + 0.6;
+  const SK = O.skip, gaps = {}, inSkip = (zn, zf) => SK && zf < SK[0] && zn > SK[1];   // Tunnel-Lücke (Rathaus über der Straße): dort keine Häuser
+  function gap(s, z0, z1) {if (inSkip(Math.max(z0, z1), Math.min(z0, z1))) return;const b = {o: [0, 0], dA: [s, 0], dB: [0, 1], zn: z0, zf: z1, r: [0, 0, 0, 0]}, F = fMain(b, 7.5), L = F.L, g0 = L / 2 - 0.6, g1 = L / 2 + 0.6;
     for (const [a, c] of [[0, g0], [g1, L]]) {bx('conc', F, a, c, 0.12, 0.62, -0.22, 0); bx('pl1', F, a + 0.1, c - 0.1, 0.12, 1.25, -0.95, -0.3, 0.2);}
     for (let u = g0 + 0.08; u < g1 - 0.04; u += 0.11) bx('frA', F, u - 0.012, u + 0.012, 0.2, 1.26, -0.12, -0.096);
     bx('frA', F, g0, g1, 1.26, 1.32, -0.13, -0.09); bx('frA', F, g0, g1, 0.15, 0.2, -0.13, -0.09); bx('stL', F, g0, g1, 0.12, 0.145, -9, -0.22);
@@ -376,6 +377,8 @@ export function buildHouses(ctx, opt = {}) {
     for (const [s, a0, z0, w, d, n] of [[1, 12, -300, 20, 18, 17], [-1, 13, -335, 22, 20, 23], [1, 30, -360, 22, 22, 26], [-1, 34, -290, 18, 18, 14]]) {
       const r = Math.min(w, d) * 0.28, b = newHouse(s, z0, z0 - w, 'free', 'free', {typ: 'T1', gf: 'none', nUp: n, fh: 3.4, xf: a0, xg: a0, xb: a0 + d, solo: true, staffel: false, lod: true, litF: 0.8});
       b.r = [r, r, r, r]; b.bh = 1.1; b.pitch = 1.8; all.push(b);}}
+  if (SK) for (let i = all.length - 1; i >= 0; i--) {const h = all[i]; if (Math.abs(h.s) !== 1 || !inSkip(h.zn, h.zf)) continue;
+    const g = gaps[h.s] ||= [h.zn, h.zf]; g[0] = Math.max(g[0], h.zn); g[1] = Math.min(g[1], h.zf); all.splice(i, 1);}
   all.forEach(house);
 
   // ================================================================ je Material zusammenfassen
@@ -389,5 +392,5 @@ export function buildHouses(ctx, opt = {}) {
   for (const k in BK) {const D = MS[k]; if (!D) throw new Error('Material fehlt: ' + k); const gs = BK[k].map(prep); if (D.uv) gs.forEach(g => wuv(g, D.uv));
     const g = BGU.mergeGeometries(gs); tris += g.attributes.position.count / 3; const m = new THREE.Mesh(g, D.m); m.castShadow = O.shadows && D.sh; m.receiveShadow = !D.m.transparent; m.name = 'houses_' + k; group.add(m);}
   scene.add(group);
-  return {group, houses: all, meshes: group.children.length, tris: Math.round(tris)};
+  return {group, houses: all, gaps, meshes: group.children.length, tris: Math.round(tris)};
 }

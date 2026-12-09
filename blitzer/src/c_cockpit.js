@@ -283,7 +283,10 @@ export function buildCockpit(ctx, o = {}) {
   const hudSize = [HUDP.w / W * 2 * TX * HUDP.d, HUDP.w / 3 / H * 2 * TY * HUDP.d];
   const hudM = new THREE.MeshBasicMaterial({map: hudT, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false, opacity: 0.96});
   const hudMesh = mesh(new THREE.PlaneGeometry(...hudSize), hudM, at(HUDP.u, HUDP.v, HUDP.d).toArray()); hudMesh.renderOrder = 20;
-  const hudDraw = (speed, limit) => {const g = hg, w = 1560, h = 520; g.clearRect(0, 0, w, h);
+  const hudDraw = (speed, limit, blink = '') => {const g = hg, w = 1560, h = 520; g.clearRect(0, 0, w, h);
+    // Blinker über dem Tempo (grüne Pfeile wie im Kombiinstrument), nur im Ein-Takt
+    for (const [k, cx, d] of [['L', 600, -1], ['R', 830, 1]]) {const on = blink === k; g.shadowColor = on ? 'rgba(90,240,140,0.9)' : 'rgba(0,0,0,0)'; g.shadowBlur = on ? 20 : 0; g.fillStyle = on ? '#6cf0a0' : 'rgba(200,242,255,0.16)';
+      g.beginPath(); g.moveTo(cx + d * 48, 82); g.lineTo(cx + d * 4, 40); g.lineTo(cx + d * 4, 64); g.lineTo(cx - d * 44, 64); g.lineTo(cx - d * 44, 100); g.lineTo(cx + d * 4, 100); g.lineTo(cx + d * 4, 124); g.closePath(); g.fill();}
     g.shadowColor = 'rgba(80,205,255,0.85)'; g.shadowBlur = 22;
     // Navigation links: Pfeil geradeaus und Entfernung (die drei Abstandsbalken darunter sind entfallen: unklares „≡“, das genau auf dem Parkschein saß)
     g.fillStyle = '#c8f2ff'; g.beginPath(); g.moveTo(150, 120); g.lineTo(205, 185); g.lineTo(170, 185); g.lineTo(170, 270); g.lineTo(130, 270); g.lineTo(130, 185); g.lineTo(95, 185); g.closePath(); g.fill();
@@ -304,7 +307,7 @@ export function buildCockpit(ctx, o = {}) {
   for (const k in parts) {const m = new THREE.Mesh(BGU.mergeGeometries(parts[k]), MAT[k]); m.receiveShadow = true; m.name = 'cockpit_' + k; G.add(m);}
   G.traverse(m => {if (m.isMesh) {m.castShadow = false; m.frustumCulled = false;}});
 
-  const hud = {mesh: hudMesh, set(speed = 63, limit = 50) {cur = {speed, limit}; hudDraw(speed, limit); drvDraw(drv.t.image.getContext('2d'), 1200, 400); drv.t.needsUpdate = true;}};
+  const hud = {mesh: hudMesh, set(speed = 63, limit = 50, blink = '') {cur = {speed, limit}; hudDraw(speed, limit, blink); drvDraw(drv.t.image.getContext('2d'), 1200, 400); drv.t.needsUpdate = true;}};
   const ph = {mesh: phS, state: 'warn', set(state = 'warn', op = {}) {const k = state + JSON.stringify(op); if (k === this.key) return; this.key = k; this.state = state; phoneDraw(state, op);},
     screenPos() {cam.updateMatrixWorld(); phS.updateWorldMatrix(true, false); const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => V(a * PH.sw / 2, b * PH.sh / 2, 0).applyMatrix4(phS.matrixWorld).project(cam));
       const xs = c.map(p => (p.x + 1) / 2 * W), ys = c.map(p => (1 - p.y) / 2 * H), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
