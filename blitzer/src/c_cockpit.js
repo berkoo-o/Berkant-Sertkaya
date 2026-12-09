@@ -20,17 +20,17 @@ export function buildCockpit(ctx, o = {}) {
     for (let i = 0; i < n; i++) {const v = (r() - 0.5) * amp; g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`; g.fillRect(r() * w, r() * h, 1 + r() * 2.5, 1 + r() * 2.5);}}, rep);
   const S = (c, x = {}) => new THREE.MeshStandardMaterial({color: c, roughness: 0.7, ...x});
   const MAT = {
-    lea: S(0x34363d, {map: noise('#9a9a9a', 0.22, 9000, [10, 3]), roughness: 0.62}),       // Leder Anthrazit (Armaturenbrett oben)
+    lea: S(0x3d4048, {map: noise('#9a9a9a', 0.22, 9000, [10, 3]), roughness: 0.62}),       // Leder Anthrazit (Armaturenbrett oben)
     soft: S(0x2a2c32, {roughness: 0.78}),                                                 // weicher Kunststoff Graphit
     sand: S(0xb7ab96, {map: noise('#b0b0b0', 0.16, 7000, [8, 2]), roughness: 0.8}),         // helles Leder in Sand
     alu: S(0xc4c8cf, {metalness: 0.85, roughness: 0.3}),                                   // gebürstetes Aluminium
     gloss: S(0x0b0c0f, {roughness: 0.12, metalness: 0.2}),                                 // Klavierlack
-    fab: S(0x6c6e74, {map: noise('#a0a0a0', 0.26, 12000, [4, 8]), roughness: 0.95}),        // Stoff A-Säule
+    fab: S(0x8a8c93, {map: noise('#a0a0a0', 0.26, 12000, [4, 8]), roughness: 0.95}),        // Stoff A-Säule
     roof: S(0x9c9ca0, {map: noise('#a8a8a8', 0.2, 12000, [6, 6]), roughness: 0.97}),        // Dachhimmel hellgrau
-    rub: S(0x16171a, {roughness: 0.55}),                                                   // schwarzer Kunststoff, Wischer
+    rub: S(0x1b1c20, {roughness: 0.5}),                                                   // schwarzer Kunststoff, Wischer
     wlea: S(0x23252a, {map: noise('#a0a0a0', 0.25, 9000, [12, 1]), roughness: 0.5}),        // Lenkradleder
     stitch: S(0xb9bcc2, {roughness: 0.8}),                                                 // Nähte hellgrau
-    amb: new THREE.MeshBasicMaterial({color: new THREE.Color(0.55, 0.85, 1.25), toneMapped: false}),   // Ambientelicht kühl-blau
+    amb: new THREE.MeshBasicMaterial({color: new THREE.Color(0.42, 0.78, 1.3), toneMapped: false}),   // Ambientelicht kühl-blau
   };
   const parts = {};                                                                        // Materialname → Geometrien (am Ende zusammengefasst)
   const M4 = new THREE.Matrix4(), QQ = new THREE.Quaternion(), EE = new THREE.Euler();
@@ -49,7 +49,7 @@ export function buildCockpit(ctx, o = {}) {
   const topN = V(0, 1, -slope).normalize();                                                // Normale der Oberseite
   {const s = new THREE.Shape(); s.moveTo(...A); s.lineTo(...B); s.quadraticCurveTo(0.636, -0.222, 0.640, -0.262);
     s.lineTo(0.652, -0.34); s.lineTo(0.68, -0.55); s.lineTo(0.70, -0.80); s.lineTo(1.2, -0.80); s.lineTo(1.2, -0.36); s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, {depth: 1.7, bevelEnabled: false, curveSegments: 18}); g.rotateY(PI / 2); g.translate(-0.8, 0, 0);
+    const g = new THREE.ExtrudeGeometry(s, {depth: 1.7, steps: 34, bevelEnabled: false, curveSegments: 18}); g.rotateY(PI / 2); g.translate(-0.8, 0, 0);
     // leicht zum Fahrer hin gebogen, damit es nicht wie ein Brett wirkt
     const p = g.attributes.position; for (let i = 0; i < p.count; i++) {const x = p.getX(i) - 0.1; p.setZ(i, p.getZ(i) + 0.05 * x * x); p.setY(i, p.getY(i) - 0.03 * x * x);}
     g.computeVertexNormals(); put('lea', g);}
@@ -64,12 +64,12 @@ export function buildCockpit(ctx, o = {}) {
       if (nrm.z < 0) nrm.negate();
       for (let x = -0.8; x < 0.9; x += 0.0075) {const [ff, dy] = bend(x, f); put('stitch', new THREE.BoxGeometry(0.0042, 0.0013, 0.0013), [x, y + dy + nrm.y * 0.0012, -ff + nrm.z * 0.0012]);}}}
   // HUD-Projektorfenster vor dem Fahrer, Lautsprechergitter, Lüftungsschlitze an der Scheibe
-  {const c = onTop(-0.15, 0.86, 0.0012), r = [Math.atan(slope), 0, 0];
-    put('soft', rbox(0.23, 0.15, 0.004, 0.012), [c.x, c.y - 0.001, c.z], [-PI / 2 + r[0], 0, 0]);
-    put('gloss', new THREE.PlaneGeometry(0.21, 0.13), [c.x, c.y + 0.0012, c.z], [-PI / 2 + r[0], 0, 0]);}
+  {const c = onTop(-0.15, 0.87, 0.0012), r = [-Math.atan(slope), 0, 0];
+    put('soft', rbox(0.19, 0.11, 0.004, 0.012), [c.x, c.y - 0.001, c.z], [-PI / 2 + r[0], 0, 0]);
+    put('gloss', new THREE.PlaneGeometry(0.175, 0.095), [c.x, c.y + 0.0012, c.z], [-PI / 2 + r[0], 0, 0]);}
   const grilleT = tex(512, 64, (g, w, h) => {g.fillStyle = '#1a1b1f'; g.fillRect(0, 0, w, h); g.fillStyle = '#050506'; for (let x = 6; x < w; x += 12) g.fillRect(x, 10, 6, h - 20);});
   const grilleM = S(0xffffff, {map: grilleT, roughness: 0.8});
-  {const c = onTop(0.02, 1.065, 0.001); mesh(new THREE.PlaneGeometry(0.7, 0.03), grilleM, [c.x, c.y, c.z], [-PI / 2 + Math.atan(slope), 0, 0]);}
+  {const c = onTop(0.02, 1.065, 0.001); mesh(new THREE.PlaneGeometry(0.7, 0.03), grilleM, [c.x, c.y, c.z], [-PI / 2 - Math.atan(slope), 0, 0]);}
 
   // ---------------------------------------------------------------- Frontscheibe: Blendstreifen, Siebdruck-Punkte, Spiegelung des Armaturenbretts, wenige Tropfen
   const GA = V(0, A[1], -A[0]), GH = V(0, 0.235, -0.5), gDir = GH.clone().sub(GA), gLen = gDir.length(); gDir.normalize();
@@ -82,7 +82,7 @@ export function buildCockpit(ctx, o = {}) {
     g.fillStyle = '#060607'; g.fillRect(0, 0, w, 18);                                       // Siebdruckrand oben
     for (let r = 0; r < 4; r++) for (let x = 4 + (r % 2) * 7; x < w; x += 14) {g.beginPath(); g.arc(x, 24 + r * 9, 3.6 - r * 0.8, 0, 7); g.fill();}
     const mx = (mirX - glassX[0]) / (glassX[1] - glassX[0]) * w;                           // Siebdruckfeld hinter dem Spiegelfuß
-    rr(g, mx - 70, 0, 140, 96, 14); g.fill(); for (let r = 0; r < 4; r++) for (let x = mx - 80 + (r % 2) * 7; x < mx + 82; x += 14) {g.beginPath(); g.arc(x, 104 + r * 9, 3.4 - r * 0.75, 0, 7); g.fill();}
+    rr(g, mx - 64, 0, 128, 70, 14); g.fill();
     let s = 3; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 34; i++) {const x = R() * w, y = 120 + R() * (h - 260), r = 1.5 + R() * 3.2;                 // feine Tropfen
       g.fillStyle = 'rgba(220,235,255,0.16)'; g.beginPath(); g.ellipse(x, y, r, r * 1.1, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.32)'; g.fillRect(x - r * 0.4, y - r * 0.5, 1.2, 1.2);}});
@@ -109,8 +109,8 @@ export function buildCockpit(ctx, o = {}) {
   put('soft', rbox(0.03, 0.014, 0.02, 0.005), [-0.02, 0.232, -0.44]);                                   // Clip der Sonnenblende
   put('alu', new THREE.CylinderGeometry(0.004, 0.004, 0.06, 8), [-0.39, 0.236, -0.44], [0, 0, PI / 2]);  // Gelenkstange
   const mirC = V(mirX, 0.2, -0.468), mirLook = V(-0.05, 0.02, 0.35);
-  {const sens = GA.clone().addScaledVector(gDir, gLen - 0.05).add(V(mirX, 0, 0)).addScaledVector(gIn, 0.02);
-    putM('rub', rbox(0.11, 0.08, 0.04, 0.012), basis(gDir, gIn, sens));                                // Sensor- und Kamerafuß an der Scheibe
+  {const sens = GA.clone().addScaledVector(gDir, gLen - 0.03).add(V(mirX, 0, 0)).addScaledVector(gIn, 0.016);
+    putM('rub', rbox(0.09, 0.055, 0.032, 0.012), basis(gDir, gIn, sens));                                // Sensor- und Kamerafuß an der Scheibe
     const mm = new THREE.Matrix4().lookAt(mirC, mirLook, V(0, 1, 0)).setPosition(mirC);
     const back = V(0, 0, 0.018).applyMatrix4(mm);
     putM('rub', rbox(0.24, 0.07, 0.032, 0.03, 4), mm.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.0)));
@@ -123,14 +123,14 @@ export function buildCockpit(ctx, o = {}) {
     const mg = new THREE.Mesh(new THREE.PlaneGeometry(0.226, 0.058), new THREE.MeshStandardMaterial({color: 0x000000, emissive: 0xffffff, emissiveMap: mT, emissiveIntensity: 0.55, roughness: 0.05, metalness: 0.9}));
     mg.matrixAutoUpdate = false; mg.matrix.copy(mm.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.0165)).multiply(new THREE.Matrix4().makeRotationY(PI))); G.add(mg);
     // Duftbaum an einer Schnur unter dem Spiegel (grün, ohne Marke)
-    const hang = V(-0.075, -0.035, 0).applyMatrix4(mm), tTop = hang.clone().add(V(0, -0.03, 0));
-    put('stitch', new THREE.CylinderGeometry(0.0007, 0.0007, 0.032, 4), [hang.x, hang.y - 0.016, hang.z]);
+    const hang = V(0.07, -0.035, 0).applyMatrix4(mm), tTop = hang.clone().add(V(0, -0.03, 0));
+    put('soft', new THREE.CylinderGeometry(0.0006, 0.0006, 0.032, 4), [hang.x, hang.y - 0.016, hang.z]);
     const treeT = tex(256, 352, (g, w, h) => {g.clearRect(0, 0, w, h); const tier = (y0, y1, hw, c) => {g.fillStyle = c; g.beginPath(); g.moveTo(w / 2, y0); g.lineTo(w / 2 + hw, y1); g.lineTo(w / 2 - hw, y1); g.closePath(); g.fill();};
       g.fillStyle = '#6b4b2a'; g.fillRect(w / 2 - 14, 300, 28, 44);
-      tier(20, 150, 70, '#2f8a4c'); tier(80, 230, 98, '#2a7d45'); tier(150, 310, 122, '#25723f');
-      g.strokeStyle = 'rgba(190,240,200,0.55)'; g.lineWidth = 5; for (const [y, hw] of [[150, 70], [230, 98], [310, 122]]) {g.beginPath(); g.moveTo(w / 2 - hw + 6, y - 4); g.lineTo(w / 2 + hw - 6, y - 4); g.stroke();}
+      tier(20, 150, 70, '#1f6e3a'); tier(80, 230, 98, '#1b6334'); tier(150, 310, 122, '#17582e');
+      g.strokeStyle = 'rgba(140,200,150,0.45)'; g.lineWidth = 5; for (const [y, hw] of [[150, 70], [230, 98], [310, 122]]) {g.beginPath(); g.moveTo(w / 2 - hw + 6, y - 4); g.lineTo(w / 2 + hw - 6, y - 4); g.stroke();}
       g.fillStyle = '#f4f2ee'; g.beginPath(); g.arc(w / 2, 34, 7, 0, 7); g.fill();});
-    const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.044, 0.0605), new THREE.MeshStandardMaterial({map: treeT, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9}));
+    const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.044, 0.0605), new THREE.MeshStandardMaterial({map: treeT, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, color: 0x9aa59c}));
     tr.position.set(tTop.x, tTop.y - 0.026, tTop.z); tr.rotation.set(0, -0.35, 0.03); G.add(tr);}
 
   // ---------------------------------------------------------------- Scheibenwischer (außen am unteren Scheibenrand)
@@ -142,13 +142,11 @@ export function buildCockpit(ctx, o = {}) {
   // ---------------------------------------------------------------- Armaturenbrett vorne: Zierleiste, Lüftungen, Fahrerdisplay, Touchscreen, Klimaleiste, Warnblinker
   const faceF = y => y > -0.262 ? 0.640 : y > -0.34 ? 0.640 + (-0.262 - y) / 0.078 * 0.012 : 0.652 + (-0.34 - y) / 0.21 * 0.028;   // Abstand der Front bei Höhe y
   const onFace = (x, y, lift = 0) => {const [ff, dy] = bend(x, faceF(y)); return V(x, y + dy, -ff + lift);};
-  {for (let i = 0; i <= 0; i++) {}
-    // Zierleiste in Alu über die ganze Breite unter dem Wulst, darunter Sand-Leder
-    const strip = (k, y, h, d, lift) => {const pts = []; for (let i = 0; i <= 34; i++) {const x = -0.8 + i * 1.7 / 34; pts.push(onFace(x, y, lift));}
-      const crv = new THREE.CatmullRomCurve3(pts); const g = new THREE.TubeGeometry(crv, 68, 1, 4, false); const p = g.attributes.position;   // flaches Band aus Rohr skaliert
-      for (let i = 0; i < p.count; i++) {const t = Math.floor(i / 5) / 68; const c = crv.getPointAt(Math.min(1, t)); p.setY(i, c.y + (p.getY(i) - c.y) * h); p.setZ(i, c.z + (p.getZ(i) - c.z) * d);}
+  {// Bänder, die der Front folgen: Zierleiste in Alu unter dem Wulst, darunter helles Sand-Leder
+    const band = (k, y0, y1, lift) => {const g = new THREE.PlaneGeometry(1.7, 1, 40, 3), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {const v = onFace(p.getX(i) + 0.05, y0 + (p.getY(i) + 0.5) * (y1 - y0), lift); p.setXYZ(i, v.x, v.y, v.z);}
       g.computeVertexNormals(); put(k, g);};
-    strip('alu', -0.272, 0.006, 0.004, 0.004); strip('sand', -0.375, 0.05, 0.012, 0.006);}
+    band('alu', -0.276, -0.27, 0.0015); band('sand', -0.42, -0.35, 0.0015);}
   // Lüftungen: Rahmen, schwarze Öffnung, Lamellen, Schieber
   const vent = (x0, x1, yc, h = 0.03) => {const xc = (x0 + x1) / 2, c = onFace(xc, yc, 0.004), w = x1 - x0;
     put('gloss', rbox(w + 0.012, h + 0.012, 0.012, 0.005), [c.x, c.y, c.z]); put('rub', new THREE.BoxGeometry(w, h, 0.004), [c.x, c.y, c.z + 0.005]);
@@ -164,7 +162,6 @@ export function buildCockpit(ctx, o = {}) {
   // Bildschirme: dunkles Glas mit Leuchttextur (emissive), Rahmen in Klavierlack, Halter hinter dem Glas
   const screen = (w, h, cw, ch, draw, p, rotY = 0, rotX = 0, glow = 1.15) => {const t = tex(cw, ch, draw);
     const g = new THREE.Group(); g.position.copy(p); g.rotation.set(rotX, rotY, 0); G.add(g);
-    put('gloss', rbox(w + 0.012, h + 0.012, 0.01, 0.006), [0, 0, 0]).applyMatrix4(new THREE.Matrix4().compose(p, QQ.setFromEuler(EE.set(rotX, rotY, 0)), V(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0)).clone().multiply(new THREE.Matrix4().identity())) && 0;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({color: 0x050608, roughness: 0.16, metalness: 0.1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: glow}));
     m.position.z = 0.0052; g.add(m); return {g, m, t, draw};};
   // Rahmen der Bildschirme separat setzen (Matrix aus Gruppe)
@@ -176,18 +173,18 @@ export function buildCockpit(ctx, o = {}) {
     const gr = g.createRadialGradient(w * 0.5, h * 0.55, 10, w * 0.5, h * 0.55, w * 0.5); gr.addColorStop(0, '#16233a'); gr.addColorStop(1, '#06080c'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.lineCap = 'round'; g.strokeStyle = '#26354d'; g.lineWidth = 14; g.beginPath(); g.arc(250, 250, 165, PI * 0.8, PI * 2.2); g.stroke();
     g.strokeStyle = '#6fd2ff'; g.beginPath(); g.arc(250, 250, 165, PI * 0.8, PI * 0.8 + Math.min(1, speed / 200) * PI * 1.4); g.stroke();
-    T(g, String(speed), 250, 240, '800 150px "Inter Tight"', '#ffffff'); T(g, 'km/h', 250, 340, '600 40px Poppins', '#9fb4d8');
+    T(g, String(speed), 250, 215, '800 140px "Inter Tight"', '#ffffff'); T(g, 'km/h', 250, 296, '600 38px Poppins', '#9fb4d8');
     // Spurassistent: zwei Linien in Perspektive, eigenes Auto
-    g.strokeStyle = '#7f93b5'; g.lineWidth = 8; for (const s of [-1, 1]) {g.beginPath(); g.moveTo(600 + s * 60, 90); g.lineTo(600 + s * 170, 380); g.stroke();}
-    g.fillStyle = '#e8eef8'; rr(g, 560, 250, 80, 110, 24); g.fill(); g.fillStyle = '#41506a'; rr(g, 572, 268, 56, 30, 8); g.fill();
+    g.strokeStyle = '#7f93b5'; g.lineWidth = 8; for (const s of [-1, 1]) {g.beginPath(); g.moveTo(600 + s * 60, 80); g.lineTo(600 + s * 160, 340); g.stroke();}
+    g.fillStyle = '#e8eef8'; rr(g, 560, 236, 80, 100, 24); g.fill(); g.fillStyle = '#41506a'; rr(g, 572, 252, 56, 28, 8); g.fill();
     g.fillStyle = 'rgba(111,210,255,0.45)'; for (let i = 0; i < 3; i++) {rr(g, 575 - i * 4, 200 - i * 46, 50 + i * 8, 12, 6); g.fill();}
     // Tempolimit (grau statt rot) und Navigation
     g.lineWidth = 12; g.strokeStyle = '#c9d2df'; g.fillStyle = '#0c1018'; g.beginPath(); g.arc(840, 140, 62, 0, 7); g.fill(); g.stroke(); T(g, String(limit), 840, 144, '800 62px "Inter Tight"', '#ffffff');
     g.fillStyle = '#6fd2ff'; g.beginPath(); g.moveTo(1010, 100); g.lineTo(1050, 150); g.lineTo(1022, 150); g.lineTo(1022, 220); g.lineTo(998, 220); g.lineTo(998, 150); g.lineTo(970, 150); g.closePath(); g.fill();
     T(g, '450 m', 1010, 270, '700 48px Poppins', '#ffffff'); T(g, 'Hauptstraße', 1010, 320, '500 32px Poppins', '#9fb4d8');
-    g.fillStyle = '#1a2232'; g.fillRect(0, h - 60, w, 60); T(g, '17:42', 120, h - 30, '600 34px Poppins', '#c9d2df'); T(g, '4 °C', 600, h - 30, '600 34px Poppins', '#c9d2df'); T(g, '312 km', 1080, h - 30, '600 34px Poppins', '#c9d2df');};
-  const drv = screen(0.30, 0.1, 1200, 400, drvDraw, V(-0.13, -0.292, -0.615), 0.05, 0.12);
-  frame(drv, 0.30, 0.1); put('soft', new THREE.BoxGeometry(0.08, 0.05, 0.035), [-0.13, -0.3, -0.638]);
+    g.fillStyle = '#121a28'; g.fillRect(0, h - 46, w, 46); T(g, '17:42', 120, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '4 °C', 600, h - 23, '600 30px Poppins', '#c9d2df'); T(g, '312 km', 1080, h - 23, '600 30px Poppins', '#c9d2df');};
+  const drv = screen(0.27, 0.09, 1200, 400, drvDraw, V(-0.12, -0.292, -0.615), 0.04, 0.12, 0.9);
+  frame(drv, 0.27, 0.09); put('soft', new THREE.BoxGeometry(0.08, 0.05, 0.035), [-0.12, -0.3, -0.638]);
 
   // Mittel-Touchscreen mit Navigationskarte
   const mapDraw = (g, w, h) => {g.fillStyle = '#1b212c'; g.fillRect(0, 0, w, h); let s = 5; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -202,19 +199,19 @@ export function buildCockpit(ctx, o = {}) {
     g.fillStyle = 'rgba(14,18,26,0.92)'; rr(g, 24, 24, 330, 130, 22); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(60, 120); g.lineTo(60, 70); g.lineTo(90, 70); g.lineTo(90, 52); g.lineTo(120, 82); g.lineTo(90, 112); g.lineTo(90, 94); g.lineTo(82, 94); g.lineTo(82, 120); g.closePath(); g.fill();
     T(g, '450 m', 150, 70, '700 44px Poppins', '#ffffff', 'left'); T(g, 'Hauptstraße', 150, 118, '500 30px Poppins', '#a9b6cc', 'left');
     g.fillStyle = 'rgba(14,18,26,0.92)'; rr(g, 24, h - 96, w - 48, 72, 22); g.fill(); T(g, '17:58', 60, h - 60, '700 36px Poppins', '#ffffff', 'left'); T(g, '16 min · 7,4 km', 190, h - 60, '500 32px Poppins', '#a9b6cc', 'left');};
-  const tch = screen(0.27, 0.165, 1024, 626, mapDraw, V(0.2, -0.385, -0.648), -0.12, 0.1, 1.2);
-  frame(tch, 0.27, 0.165);
+  const tch = screen(0.25, 0.153, 1024, 626, mapDraw, V(0.15, -0.396, -0.622), -0.1, 0.08, 1.2);
+  frame(tch, 0.25, 0.153); put('soft', new THREE.BoxGeometry(0.1, 0.06, 0.03), [0.15, -0.4, -0.645]);
   const climT = tex(1024, 96, (g, w, h) => {g.fillStyle = '#07080b'; g.fillRect(0, 0, w, h); T(g, '21,5°', 90, 50, '600 46px Poppins', '#ffffff'); T(g, '21,5°', w - 90, 50, '600 46px Poppins', '#ffffff');
     T(g, 'AUTO', w / 2, 50, '700 34px Poppins', '#6fd2ff'); g.strokeStyle = '#9fb4d8'; g.lineWidth = 4; for (const x of [260, 360, 664, 764]) {g.beginPath(); g.arc(x, 48, 18, 0, 7); g.stroke();}});
-  {const c = V(0.2, -0.49, -0.665); put('gloss', rbox(0.28, 0.035, 0.012, 0.006), [c.x, c.y, c.z], [0.12, -0.12, 0]);
-    mesh(new THREE.PlaneGeometry(0.27, 0.025), S(0x050608, {emissive: 0xffffff, emissiveMap: climT, emissiveIntensity: 1, roughness: 0.2}), [c.x + 0.0007, c.y + 0.0008, c.z + 0.0064], [0.12, -0.12, 0]);}
+  {const c = V(0.15, -0.5, -0.655); put('gloss', rbox(0.26, 0.032, 0.012, 0.006), [c.x, c.y, c.z], [0.1, -0.1, 0]);
+    mesh(new THREE.PlaneGeometry(0.25, 0.023), S(0x050608, {emissive: 0xffffff, emissiveMap: climT, emissiveIntensity: 1, roughness: 0.2}), [c.x - 0.0006, c.y + 0.0006, c.z + 0.0064], [0.1, -0.1, 0]);}
 
   // ---------------------------------------------------------------- Sonnenbrille und Parkschein auf dem Armaturenbrett
-  {const c = onTop(0.03, 0.79), sg = new THREE.Group(); sg.position.copy(c); sg.rotation.set(-0.02, 0.25, 0); G.add(sg);
+  {const c = onTop(0.0, 0.75, 0.002), sg = new THREE.Group(); sg.position.copy(c); sg.rotation.set(-1.0 - Math.atan(slope), 0.3, 0, 'YXZ'); sg.scale.setScalar(0.82); G.add(sg);
     const lensM = S(0x141a24, {roughness: 0.04, metalness: 0.75});
-    for (const s of [-1, 1]) {const l = new THREE.Mesh(new THREE.CircleGeometry(0.026, 32), lensM); l.scale.set(1.18, 0.82, 1); l.position.set(s * 0.034, 0.027, 0); l.rotation.x = -0.12; sg.add(l);
-      const r = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0022, 6, 40), MAT.rub); r.scale.set(1.18, 0.82, 1); r.position.copy(l.position); r.rotation.x = -0.12; sg.add(r);
-      const tmp = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.004, 0.12), MAT.rub); tmp.position.set(s * 0.058, 0.004, -0.058); tmp.rotation.y = -s * 0.5; sg.add(tmp);}
+    for (const s of [-1, 1]) {const l = new THREE.Mesh(new THREE.CircleGeometry(0.026, 32), lensM); l.scale.set(1.18, 0.82, 1); l.position.set(s * 0.034, 0.027, 0); sg.add(l);
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0022, 6, 40), MAT.rub); r.scale.set(1.18, 0.82, 1); r.position.copy(l.position); sg.add(r);
+      const tmp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.003, 0.003), MAT.rub); tmp.position.set(s * 0.012, 0.02 + s * 0.004, -0.008); sg.add(tmp);}   // Bügel eingeklappt
     const br = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.0018, 6, 16, PI), MAT.rub); br.position.set(0, 0.04, 0.001); sg.add(br);}
   {const pT = tex(256, 160, (g, w, h) => {g.fillStyle = '#f3f1ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#5f86c4'; g.fillRect(0, 0, w, 26); g.fillStyle = 'rgba(70,70,80,0.35)';
       for (let i = 0; i < 6; i++) g.fillRect(18, 44 + i * 16, 120 + (i * 37) % 90, 6); for (let x = 170; x < 240; x += 5) g.fillRect(x, 60, (x * 7) % 3 + 1, 70);});
@@ -225,7 +222,7 @@ export function buildCockpit(ctx, o = {}) {
   const wheel = new THREE.Group(); wheelG.add(wheel);
   {const rim = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.021, 16, 72), MAT.wlea); wheel.add(rim);
     const spM = S(0x3c3f46, {metalness: 0.6, roughness: 0.35});
-    const spk = BGU.mergeGeometries([rbox(0.13, 0.05, 0.022, 0.012).translate(-0.095, -0.01, 0.006), rbox(0.13, 0.05, 0.022, 0.012).translate(0.095, -0.01, 0.006), rbox(0.05, 0.13, 0.02, 0.012).translate(0, -0.11, 0.004)].map(g => g.toNonIndexed()));
+    const spk = BGU.mergeGeometries([rbox(0.13, 0.05, 0.022, 0.012).translate(-0.095, -0.01, 0.006), rbox(0.13, 0.05, 0.022, 0.012).translate(0.095, -0.01, 0.006), rbox(0.05, 0.13, 0.02, 0.012).translate(0, -0.11, 0.004)].map(g => g.index ? g.toNonIndexed() : g));
     wheel.add(new THREE.Mesh(spk, spM));
     const hub = new THREE.Mesh(rbox(0.12, 0.1, 0.04, 0.03, 4), MAT.wlea); hub.position.set(0, -0.012, 0.02); wheel.add(hub);
     const emb = new THREE.Mesh(new THREE.CircleGeometry(0.018, 32), MAT.alu); emb.position.set(0, -0.012, 0.0405); emb.scale.set(1.4, 1, 1); wheel.add(emb);   // Emblemfläche ohne Marke
@@ -256,7 +253,7 @@ export function buildCockpit(ctx, o = {}) {
     const bar = (col) => {T(g, '17:42', 64, 52, '600 34px Poppins', col, 'left'); g.fillStyle = col; for (let i = 0; i < 4; i++) g.fillRect(392 + i * 12, 62 - i * 7, 8, 8 + i * 7);
       g.strokeStyle = col; g.lineWidth = 3; rr(g, 448, 38, 48, 26, 7); g.stroke(); g.fillRect(452, 42, 32, 18);};
     if (state === 'off') {g.fillStyle = '#000'; g.fillRect(0, 0, w, h); phM.emissiveIntensity = 0; phT.needsUpdate = true; return;}
-    phM.emissiveIntensity = 1.05;
+    phM.emissiveIntensity = state === 'fine' ? 0.6 : 1.0;
     if (state === 'lock') {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1d2b4a'); gr.addColorStop(1, '#3d3550'); g.fillStyle = gr; g.fillRect(0, 0, w, h); bar('#ffffff');
       T(g, '17:42', w / 2, 300, '800 170px "Inter Tight"', '#ffffff'); T(g, 'Mittwoch, 9. Dezember', w / 2, 420, '500 36px Poppins', '#dfe6f3');}
     else if (state === 'warn') {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#151922'); gr.addColorStop(1, '#0d1016'); g.fillStyle = gr; g.fillRect(0, 0, w, h); bar('#ffffff');
@@ -267,11 +264,11 @@ export function buildCockpit(ctx, o = {}) {
       g.fillStyle = '#1d1d24'; rr(g, w / 2 - 82, 325, 164, 112, 22); g.fill(); rr(g, w / 2 - 34, 300, 68, 34, 10); g.fill();
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w / 2, 381, 38, 0, 7); g.fill(); g.fillStyle = '#1d1d24'; g.beginPath(); g.arc(w / 2, 381, 24, 0, 7); g.fill();
       g.fillStyle = '#ffb52e'; g.beginPath(); g.arc(w / 2 + 56, 345, 9, 0, 7); g.fill();
-      T(g, 'Blitzer', w / 2, 590, '700 92px Poppins', '#1d1d24'); T(g, 'in 300 m', w / 2, 730, '800 118px "Inter Tight"', '#1d1d24');
+      T(g, 'Blitzer', w / 2, 585, '700 86px Poppins', '#1d1d24'); T(g, 'in 300 m', w / 2, 722, '800 100px "Inter Tight"', '#1d1d24');
       T(g, 'fest installiert', w / 2, 858, '500 38px Poppins', 'rgba(29,29,36,0.78)');
       g.fillStyle = '#2a303c'; rr(g, 60, 990, w - 120, 22, 11); g.fill(); g.fillStyle = '#ffb52e'; rr(g, 60, 990, (w - 120) * 0.68, 22, 11); g.fill();
       T(g, '63 km/h', 64, 1080, '800 54px "Inter Tight"', '#ffffff', 'left'); T(g, 'max. 50', w - 64, 1080, '700 44px Poppins', '#ffb52e', 'right');}
-    else if (state === 'fine') {g.fillStyle = '#f4f2ee'; g.fillRect(0, 0, w, h); bar('#2a2a33');
+    else if (state === 'fine') {g.fillStyle = '#dcd8d0'; g.fillRect(0, 0, w, h); bar('#2a2a33');
       g.fillStyle = '#ffffff'; rr(g, 26, 110, w - 52, 1000, 44); g.fill(); g.fillStyle = '#ff9a1a'; rr(g, 26, 110, w - 52, 26, [44, 44, 0, 0]); g.fill();
       T(g, 'Bußgeld', w / 2, 220, '700 58px Poppins', '#2a2a33');
       T(g, '75 €', w / 2, 420, '800 196px "Inter Tight"', '#1d1d24');
@@ -282,7 +279,7 @@ export function buildCockpit(ctx, o = {}) {
 
   // ---------------------------------------------------------------- Head-up-Display (virtuelles Bild, immer obenauf, unverzerrt parallel zur Bildebene)
   const hudT = canvasTex(1560, 520, () => {}); hudT.anisotropy = 16; const hg = hudT.image.getContext('2d');
-  const HUDP = {u: 420, v: 1236, w: 520, d: 2.4};
+  const HUDP = {u: 420, v: 1234, w: 560, d: 2.4};
   const hudSize = [HUDP.w / W * 2 * TX * HUDP.d, HUDP.w / 3 / H * 2 * TY * HUDP.d];
   const hudM = new THREE.MeshBasicMaterial({map: hudT, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false, opacity: 0.96});
   const hudMesh = mesh(new THREE.PlaneGeometry(...hudSize), hudM, at(HUDP.u, HUDP.v, HUDP.d).toArray()); hudMesh.renderOrder = 20;
@@ -302,7 +299,7 @@ export function buildCockpit(ctx, o = {}) {
     T(g, String(limit), cx, cy + 8, '800 128px "Inter Tight"', '#1d1d24'); hudT.needsUpdate = true;};
 
   // ---------------------------------------------------------------- Licht: kühles Fülllicht von oben aus Richtung Scheibe (eines der höchstens zwei eigenen Lichter)
-  const fill = new THREE.PointLight(0xdce8ff, o.fill ?? 0.9, 2.6, 1.6); fill.position.set(0.05, 0.12, -0.35); G.add(fill);
+  const fill = new THREE.PointLight(0xdce8ff, o.fill ?? 1.6, 2.6, 1.5); fill.position.set(0.05, 0.12, -0.35); G.add(fill);
 
   // ---------------------------------------------------------------- zusammenfassen
   for (const k in parts) {const m = new THREE.Mesh(BGU.mergeGeometries(parts[k]), MAT[k]); m.receiveShadow = true; m.name = 'cockpit_' + k; G.add(m);}
