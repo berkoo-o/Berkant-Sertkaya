@@ -4,7 +4,7 @@ Alle Effekte stammen aus der Epidemic-Sound-Bibliothek (Connector, Lizenz über 
 
 | Datei | Epidemic-Titel | ID | Einsatz (Stimm-Zeit) |
 |---|---|---|---|
-| alarm | Alarms, Bell, Dartmouth Fire Alarm Bell | 3b6d1ed7-fe0f-47fa-a19e-ff1daf99a350 | Einstieg 0–6,6 s und Amtseid 41,55–50,2 s, jeweils kurz deutlich, dann leise unter der Stimme |
+| alarm | Alarms, Bell, Dartmouth Fire Alarm Bell | 3b6d1ed7-fe0f-47fa-a19e-ff1daf99a350 | Einstieg 0–6,6 s und Amtseid 41,55–50,2 s, jeweils kurz deutlich, dann leise unter der Stimme (am 09.12.2026 auf Wunsch des Nutzers um rund 4 dB leiser) |
 | rewind | Communications, Audio Visual, Hifi, Tape, Cassette, Deck, Rewind | 643b24da-bf99-430d-b769-f0c2632b577d | Rückspulen 6,55–7,9 s |
 | crackle | Communications, Static, Car Radio, Medium Burst, By Speaker | b92b0a07-8242-4338-9b5f-3d64705a4ca5 | Koffer-Lautsprecher ab 14,55 s, gefiltert und leise. Die echte Stimme von Margot Friedländer wird nicht verwendet. |
 | door | Doors, Wood, Open, Close 02 | 9b2659e5-d153-4a48-b1d8-12f260e1418c | Seitentür 18,0 s und 27,7 s, Notausgang 44,0 s |

@@ -23,9 +23,10 @@ def env(t, pts):
     """Lautstärkekurve aus (Zeit, Pegel)-Punkten, linear dazwischen."""
     return np.interp(t, [p[0] for p in pts], [p[1] for p in pts])
 
+# Alarm am 09.12.2026 auf Wunsch des Nutzers um rund 4 dB leiser („etwas zu laut“)
 # Einstieg: der Alarm läuft schon im ersten Bild (Warnlicht pulsiert), kurz deutlich, dann leise unter der Stimme bis zum Rückspulen
 d = 6.62; t = np.arange(int(d * SR)) / SR
-m.add(bell(d) * env(t, [(0, 0.36), (0.12, 0.36), (0.5, 0.16), (6.3, 0.16), (6.62, 0)]), 0.0, 1.0)
+m.add(bell(d) * env(t, [(0, 0.23), (0.12, 0.23), (0.5, 0.1), (6.3, 0.1), (6.62, 0)]), 0.0, 1.0)
 # Rückspulen (6,55–7,9 s): Taste, schnelles Spulen, Stopp-Klick
 rw = g('rewind')
 m.add(cut(rw, 0.05, 0.25, 0.002, 0.08), 6.55 - 0.03, 0.22)
@@ -48,7 +49,7 @@ m.click(26.35, 0.08, 0); m.click(30.95, 0.08, 1); m.pop(34.3, 0.05, 1.0)
 m.add(cut(g('curtain'), 1.9, 0.85, 0.01, 0.25), 37.45, 0.08)
 # Feueralarm beim Amtseid: kurz deutlich auf „Feueralarm schrillt“, dann leise unter der Stimme, aus mit dem Warnlicht
 d = AL1 - AL0 + 0.5; t = np.arange(int(d * SR)) / SR
-m.add(bell(d) * env(t, [(0, 0.0), (0.04, 0.34), (0.6, 0.34), (1.3, 0.22), (1.45, 0.16), (d - 0.6, 0.14), (d, 0.0)]), AL0, 1.0)
+m.add(bell(d) * env(t, [(0, 0.0), (0.04, 0.21), (0.6, 0.21), (1.3, 0.14), (1.45, 0.1), (d - 0.6, 0.09), (d, 0.0)]), AL0, 1.0)
 # Lupe (Auswertung mit dem LKA), Frage-Karte mit A und B
 m.pop(49.85, 0.04, 0.9); m.pop(56.95, 0.045, 1.0); m.click(57.94, 0.08, 2); m.click(60.10, 0.08, 0)
 m.outro()
