@@ -16,9 +16,9 @@ export function buildStreet(ctx, o = {}) {
   const sink = () => new Map();
   function put(sk, mat, geo, m, col) {
     const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(m);
-    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    const keep = col == null && mat.vertexColors && g.attributes.color; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', keep ? 'color' : ''].includes(k)) g.deleteAttribute(k);
     const n = g.attributes.position.count; if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
-    if (mat.vertexColors) {_c.set(col ?? 0xffffff); const a = new Float32Array(n * 3); for (let i = 0; i < n * 3; i += 3) {a[i] = _c.r; a[i + 1] = _c.g; a[i + 2] = _c.b;} g.setAttribute('color', new THREE.BufferAttribute(a, 3));}
+    if (mat.vertexColors && !keep) {_c.set(col ?? 0xffffff); const a = new Float32Array(n * 3); for (let i = 0; i < n * 3; i += 3) {a[i] = _c.r; a[i + 1] = _c.g; a[i + 2] = _c.b;} g.setAttribute('color', new THREE.BufferAttribute(a, 3));}
     g.clearGroups(); (sk.get(mat) || sk.set(mat, []).get(mat)).push(g);
   }
   const frame = (sk, m) => ({sk, m,
@@ -125,8 +125,8 @@ export function buildStreet(ctx, o = {}) {
   const decal = (r, w, d, x, y, z, ry = 0) => put(ST, DEC, remap(new THREE.PlaneGeometry(w, d), r).rotateX(-PI / 2), M4(x, y, z, 0, ry, 0));
 
   // ================================================================ Glühpunkte (ein Points-Objekt, Größe in Metern, mit Nebel) und Lichtflecken am Boden
-  const gT = canvasTex(128, 128, (g, w, h) => {const q = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); q.addColorStop(0, '#fff'); q.addColorStop(0.1, 'rgba(255,255,255,0.7)');
-    q.addColorStop(0.32, 'rgba(255,255,255,0.2)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h);}, {data: true});
+  const gT = canvasTex(128, 128, (g, w, h) => {const q = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    for (let i = 0; i <= 10; i++) {const r = i / 10; q.addColorStop(r, `rgba(255,255,255,${(Math.exp(-r * r * 9) * 0.8 + Math.exp(-r * r * 60) * 0.2 - Math.exp(-9) * (1 - r)).toFixed(4)})`);} g.fillStyle = q; g.fillRect(0, 0, w, h);}, {data: true});
   const fog = scene.fog || {near: 60, far: 230};
   const glowM = new THREE.ShaderMaterial({uniforms: {map: {value: gT}, scale: {value: 1321}, fn: {value: fog.near}, ff: {value: fog.far}}, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'attribute float size; attribute vec3 tint; uniform float scale, fn, ff; varying vec3 vT;\nvoid main(){vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; float d = -mv.z;\n gl_PointSize = clamp(size * scale / max(d, 0.1), 1.0, 1000.0); vT = tint * (1.0 - 0.85 * smoothstep(fn, ff, d));}',
@@ -168,18 +168,18 @@ export function buildStreet(ctx, o = {}) {
       .p(LACK, box(0.012, 0.3, 0.09), 0.083, 1.0, 0, 0x4a4e57).p(VC, cyl(0.088, 0.088, 0.1, 12), 0, 2.6, 0, 0xd9d9d4)            // Wartungsklappe, heller Ring
       .p(LACK, box(1.02, 0.055, 0.06), 0.5, 7.78, 0, AN, 0, 0, 0.07).p(LACK, rb(0.82, 0.09, 0.32, 0.035, 1), 1.18, 7.84, 0, AN, 0, 0, 0.05)
       .p(LED, box(0.64, 0.012, 0.22), 1.18, 7.79, 0, 0, 0, 0, 0.05);
-    glow(f.pt(1.18, 7.7, 0), 1.6, GL, 0.85); pools(x - s * 1.1, z, 4.3, 6.2, 0xffb873, 0.34);
-    if (stern) {const sx = x - s * 0.54; at(ST, sx, Y + 4.9, z).p(WARM, starGeo(0.42, 0.04), 0, 0, 0).p(LACK, box(0.14, 0.03, 0.03), s * 0.48, 0, 0, AN); glow(V(sx, Y + 4.9, z), 1.5, GW, 0.42);
-      for (let i = 0; i < 5; i++) {const a = PI / 2 + i * PI * 0.4; glow(V(sx + Math.cos(a) * 0.4, Y + 4.9 + Math.sin(a) * 0.4, z + 0.03), 0.35, GW, 0.8);}}}
+    glow(f.pt(1.18, 7.73, 0), 0.55, GL, 0.26); pools(x - s * 1.1, z, 4.3, 6.2, 0xffb873, 0.34);
+    if (stern) {const sx = x - s * 0.54; at(ST, sx, Y + 4.9, z).p(WARM, starGeo(0.42, 0.04), 0, 0, 0).p(LACK, box(0.14, 0.03, 0.03), s * 0.48, 0, 0, AN); 
+      for (let i = 0; i < 5; i++) {const a = PI / 2 + i * PI * 0.4; glow(V(sx + Math.cos(a) * 0.4, Y + 4.9 + Math.sin(a) * 0.4, z + 0.03), 0.3, GW, 0.45);}}}
   function kette(z, motiv) {const xa = -4.24, xb = 4.24, y0 = Y + 7.2, sag = 0.34, pts = [], n = 30;
     for (let i = 0; i <= n; i++) {const t = i / n; pts.push(V(xa + (xb - xa) * t, y0 - sag * 4 * t * (1 - t), z));}
     put(ST, VC, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.008, 3), I4, DK);
-    const bulb = p => {put(ST, WARM, oct(0.032), M4(p.x, p.y - 0.03, p.z)); glow(V(p.x, p.y - 0.03, p.z), 0.3, GW, 0.9);};
+    const bulb = p => {put(ST, WARM, oct(0.032), M4(p.x, p.y - 0.03, p.z)); glow(V(p.x, p.y - 0.03, p.z), 0.22, GW, 0.55);};
     pts.slice(1, -1).forEach(bulb);
     const cy = y0 - sag - 0.02;
     if (motiv === 'stern') {const r1 = 0.62, r2 = 0.27, sp = starShape(r1, r2).getSpacedPoints(44);   // Stern aus Lämpchen auf einem goldenen Rahmen
       put(ST, CHROM, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp.map(p => V(p.x, p.y + cy, z)), true, 'catmullrom', 0.01), 60, 0.012, 3, true), I4, 0xd8b45f);
-      sp.forEach(p => bulb(V(p.x, p.y + cy + 0.03, z))); glow(V(0, cy, z), 2.2, GW, 0.3);}
+      sp.forEach(p => bulb(V(p.x, p.y + cy + 0.03, z)));}
     else for (let x = -2.4; x <= 2.41; x += 0.6) {const t = (x - xa) / (xb - xa), yt = y0 - sag * 4 * t * (1 - t), L = 0.25 + 0.45 * (1 - Math.abs(x) / 2.6);   // Eisregen-Strähnen
       put(ST, VC, cyl(0.005, 0.005, L, 3).translate(x, yt - L / 2, z), I4, DK); for (let y = yt - 0.14; y > yt - L; y -= 0.14) bulb(V(x, y + 0.03, z));}}
   ZL.forEach((z, i) => {laterne(-4.3, z, i % 2 === 0); laterne(4.3, z, i % 2 === 1); kette(z, i % 2 ? 'regen' : 'stern');});
@@ -191,11 +191,11 @@ export function buildStreet(ctx, o = {}) {
     const bark = pick([0x4a3d33, 0x55473b, 0x5d5044]);
     if (art === 'kahl') {const bulbs = [];
       const ast = (p, d, L, r, lv) => {const e = p.clone().addScaledVector(d, L); f.rod(VC, p, e, r, r * 0.68, bark, lv < 2 ? 7 : 4);
-        if (lv >= 2) for (let i = 0; i < 3; i++) if (R() < 0.8) bulbs.push(p.clone().lerp(e, 0.3 + R() * 0.7));
+        if (lv >= 3) for (let i = 0; i < 2; i++) if (R() < 0.7) bulbs.push(p.clone().lerp(e, 0.3 + R() * 0.7));
         if (lv < 4) {const k = lv === 0 ? 4 : R() < 0.5 ? 2 : 3; for (let i = 0; i < k; i++) {const a = (i / k) * PI * 2 + rnd(-0.5, 0.5), tilt = lv === 0 ? rnd(0.55, 0.8) : rnd(0.3, 0.6);
-          const nd = d.clone().applyAxisAngle(V(Math.cos(a), 0, Math.sin(a)), tilt); nd.y = Math.max(nd.y, 0.25); nd.normalize(); ast(e, nd, L * rnd(0.62, 0.78), r * 0.62, lv + 1);}}};
+          const nd = d.clone().applyAxisAngle(V(Math.cos(a), 0, Math.sin(a)), tilt); nd.y = Math.max(nd.y, 0.25); nd.normalize(); ast(e, nd, lv === 0 ? 1.55 : L * rnd(0.6, 0.74), r * 0.62, lv + 1);}}};
       ast(V(0, 0, 0), V(0, 1, 0), 2.7, 0.14, 0);
-      for (const b of bulbs) {const w = b.clone().applyMatrix4(f.m); if (Math.abs(w.x) > 7.2) continue; put(ST, WARM, oct(0.03), M4(w.x, w.y, w.z)); glow(w, 0.28, GW, 0.85);}}
+      for (const b of bulbs) {const w = b.clone().applyMatrix4(f.m); if (Math.abs(w.x) > 7.2) continue; put(ST, WARM, oct(0.026), M4(w.x, w.y, w.z)); glow(w, 0.17, GW, 0.5);}}
     else {f.rod(VC, V(0, 0, 0), V(0, 2.6, 0), 0.13, 0.1, bark, 8); const g = pick([0x3c5f3f, 0x33553a, 0x456b47]);
       for (let i = 0; i < 8; i++) {const a = i * 2.4, r = i ? rnd(0.45, 0.85) : 0; f.p(VC, ico(rnd(0.7, 1.0)), Math.cos(a) * r, i ? rnd(3.0, 4.6) : 3.9, Math.sin(a) * r, i % 3 ? g : 0x2f4f35);}}}
   [[-4.55, -21, 'kahl', 1], [4.55, -45, 'kahl', 0], [-4.55, -88, 'kahl', 0], [4.55, -88, 'grün', 1], [-4.55, -112, 'grün', 1], [4.55, -112, 'kahl', 0],
@@ -203,7 +203,7 @@ export function buildStreet(ctx, o = {}) {
     .forEach(([x, z, a, e]) => baum(x, z, a, !!e));
 
   // ================================================================ Möbel und Kleinkram
-  function bank(x, z, ry) {const f = at(ST, x, Y, z, ry); claim(x - 0.45, x + 0.45, z - 0.95, z + 0.95, 'Bank', 0.9);   // Sitzrichtung lokal +x, Länge entlang z
+  function bank(x, z, ry) {const f = at(ST, x, Y, z, ry); claim(x - 0.3, x + 0.3, z - 0.95, z + 0.95, 'Bank', 0.9);   // Sitzrichtung lokal +x, Länge entlang z
     for (const dz of [-0.75, 0.75]) f.p(LACK, box(0.5, 0.06, 0.06), 0, 0.42, dz, AN).p(LACK, box(0.06, 0.42, 0.06), 0.18, 0.21, dz, AN).p(LACK, box(0.06, 0.82, 0.06), -0.22, 0.41, dz, AN).p(LACK, box(0.42, 0.04, 0.06), 0, 0.66, dz, AN);
     for (let i = 0; i < 4; i++) f.p(VC, box(0.1, 0.035, 1.82), -0.17 + i * 0.115, 0.465, 0, i % 2 ? WOOD : 0xa8774c);
     for (let i = 0; i < 3; i++) f.p(VC, box(0.03, 0.09, 1.82), -0.245, 0.6 + i * 0.12, 0, i % 2 ? WOOD : 0xa8774c, 0, 0, 0.12);}
@@ -215,7 +215,7 @@ export function buildStreet(ctx, o = {}) {
     const n = Math.round(w / 0.36); for (let i = 0; i < n; i++) {const r = low ? 0.1 : rnd(0.16, 0.21); f.p(VC, ico(r, 0.25), rnd(-0.05, 0.05), h + r * 0.55, -w / 2 + (i + 0.5) * w / n, pick([0x3f6b45, 0x35603d, 0x4a7650]));}}
   function tannchen(x, z) {const f = at(ST, x, Y, z); claimR(x, z, 0.36, 'Tännchen im Kübel', 1.6); f.p(VC, cyl(0.26, 0.21, 0.42, 14), 0, 0.21, 0, 0x5f6369).p(VC, cyl(0.03, 0.03, 0.2, 6), 0, 0.5, 0, 0x4a3b2e);
     for (let i = 0; i < 4; i++) f.p(VC, new THREE.ConeGeometry(0.42 - i * 0.09, 0.5, 9), 0, 0.72 + i * 0.26, 0, 0x2d5236, 0, i);
-    for (let i = 0; i < 16; i++) {const t = i / 16, y = 0.6 + t * 1.0, r = (0.42 - t * 0.36) * 0.95, a = i * 2.3; const p = f.pt(Math.cos(a) * r, y, Math.sin(a) * r); put(ST, WARM, oct(0.025), M4(p.x, p.y, p.z)); glow(p, 0.24, GW, 0.85);}}
+    for (let i = 0; i < 16; i++) {const t = i / 16, y = 0.6 + t * 1.0, r = (0.42 - t * 0.36) * 0.95, a = i * 2.3; const p = f.pt(Math.cos(a) * r, y, Math.sin(a) * r); put(ST, WARM, oct(0.02), M4(p.x, p.y, p.z)); glow(p, 0.12, GW, 0.45);}}
   function hydrant(x, z) {claimR(x, z, 0.16, 'Hydrant', 0.8); at(ST, x, Y, z, PI / 2).p(LACK, cyl(0.13, 0.13, 0.06, 14), 0, 0.03, 0, 0x8d9299).p(LACK, cyl(0.1, 0.11, 0.6, 14), 0, 0.36, 0, 0xb2b6bd)
     .p(LACK, cyl(0.125, 0.105, 0.08, 14), 0, 0.68, 0, 0xe2b323).p(LACK, sph(0.08, 12, 6, 0, PI * 2, 0, PI / 2), 0, 0.72, 0, 0xe2b323)
     .p(LACK, cyl(0.045, 0.045, 0.3, 10), 0, 0.46, 0, 0xb2b6bd, 0, 0, PI / 2).p(LACK, cyl(0.055, 0.055, 0.04, 10), 0.16, 0.46, 0, 0xe2b323, 0, 0, PI / 2).p(LACK, cyl(0.055, 0.055, 0.04, 10), -0.16, 0.46, 0, 0xe2b323, 0, 0, PI / 2);}
@@ -229,7 +229,7 @@ export function buildStreet(ctx, o = {}) {
     rr([0, 0.95, 0.4], [0, W, 0.52], 0.018); rr([0, 0.9, 0.38], [0, 1.02, 0.36], 0.02);
     f.p(VC, cyl(0.016, 0.016, 0.56, 6), 0, 1.03, 0.34, 0x1d1e21, 0, 0, PI / 2).p(VC, rb(0.13, 0.05, 0.26, 0.02, 1), 0, 1.0, -0.16, 0x1d1e21).p(VC, cyl(0.06, 0.06, 0.03, 10), 0.03, 0.3, 0.02, 0x2a2b2f, 0, 0, PI / 2)
       .p(VC, tor(W + 0.02, 0.02, 4, 16, PI * 0.5), 0, W, -0.52, 0x2a2b2f, 0, PI / 2, PI * 0.25).p(VC, cyl(0.035, 0.035, 0.05, 8), 0, 0.86, 0.47, 0xe8e8e2, PI / 2);}
-  function scooter(x, z, ry, col) {const f = at(ST, x, Y, z, ry); claimR(x, z, 0.45, 'E-Scooter', 1.2);
+  function scooter(x, z, ry, col) {const f = at(ST, x, Y, z, ry); claim(x - 0.2, x + 0.2, z - 0.5, z + 0.5, 'E-Scooter', 1.2);
     f.p(LACK, rb(0.16, 0.06, 0.86, 0.02, 1), 0, 0.12, 0, col).p(VC, box(0.13, 0.01, 0.6), 0, 0.155, -0.04, 0x1d1e21).p(VC, cyl(0.1, 0.1, 0.05, 14), 0, 0.1, 0.46, 0x1d1e21, 0, 0, PI / 2).p(VC, cyl(0.1, 0.1, 0.05, 14), 0, 0.1, -0.46, 0x1d1e21, 0, 0, PI / 2)
       .rod(LACK, V(0, 0.1, 0.46), V(0, 1.08, 0.3), 0.022, 0.022, col).p(VC, cyl(0.014, 0.014, 0.48, 6), 0, 1.08, 0.3, 0x1d1e21, 0, 0, PI / 2).rod(VC, V(0.05, 0.1, -0.1), V(0.2, 0.0, -0.18), 0.008, 0.008, 0x1d1e21);}
   function schildmast(x, z, ry, plates, top = 2.9) {claimR(x, z, 0.08, 'Schild', 3); const f = at(ST, x, Y, z, ry); f.p(CHROM, cyl(0.035, 0.035, top, 8), 0, top / 2, 0, STEEL);   // Schilder blicken nach lokal +z
@@ -242,9 +242,9 @@ export function buildStreet(ctx, o = {}) {
       if (!fg) k.p(VC, box(0.54, hh + 0.2, 0.015), 0, 0, -0.105, 0xeeeeea).p(VC, box(0.48, hh + 0.14, 0.02), 0, 0, -0.1, 0x15161a);
       for (let i = 0; i < n; i++) {const y = (n === 3 ? 0.29 : 0.15) * (1 - i * (n === 3 ? 1 : 2)), on = hd.lit && i === n - 1;
         k.p(on ? GRUEN : VC, cyl(0.1, 0.1, 0.02, 16), 0, y, 0.1, [0x2c2626, 0x2e2b22, 0x1f2a25][n === 3 ? i : i + 1], PI / 2).p(LACK, box(0.27, 0.018, 0.16), 0, y + 0.13, 0.17, AN, -0.15);
-        if (on) glow(k.pt(0, y, 0.16), 0.7, GG, 0.9);}}
+        if (on) glow(k.pt(0, y, 0.16), 0.55, GG, 0.6);}}
     if (extra.taster) f.f(0, 1.05, 0, extra.taster).p(LACK, rb(0.13, 0.22, 0.09, 0.02, 1), 0, 0, 0.1, 0xf2c22e).p(ATL, card(A.taster, 0.11, 0.18), 0, 0, 0.147);
-    if (extra.name) for (const ry of [0, PI]) f.f(0, 4.05, 0, (extra.nameRy ?? 0) + ry).p(ATL, card(extra.name, 0.9, 0.2), 0, 0, 0.04).p(LACK, box(0.92, 0.22, 0.02), 0, 0, 0.02, 0x9aa0a8);}
+    if (extra.name) for (const ry of [0, PI]) f.f(0, 4.0, 0, (extra.nameRy ?? 0) + ry).p(ATL, card(extra.name, 0.9, 0.2), 0, 0, 0.1).p(LACK, box(0.92, 0.22, 0.02), 0, 0, 0.08, 0x9aa0a8).p(LACK, box(0.04, 0.04, 0.1), 0, 0, 0.04, 0x9aa0a8);}
   const kanal = (x, z) => decal(A.kanal, 0.64, 0.64, x, 0.012, z, rnd(0, 3)), gully = (s, z) => decal(A.gully, 0.3, 0.55, s * 3.18, 0.014, z);
 
   // ---------------------------------------------------------------- Fahrbahn: Kanaldeckel und Gullys
@@ -252,26 +252,26 @@ export function buildStreet(ctx, o = {}) {
   for (let z = -9; z > -255; z -= 19) for (const s of [-1, 1]) if (!inCross(z, 3)) gully(s, z + s * 3);
 
   // ---------------------------------------------------------------- linker Gehweg bis zur ersten Kreuzung
-  hydrant(-3.92, -16.5); tannchen(-6.12, -17.5); eimer(-6.2, -22.6); bank(-6.08, -25.2, 0);
+  hydrant(-3.92, -16.5); tannchen(-6.15, -17.5); eimer(-6.2, -22.6); bank(-6.08, -25.2, 0);
   {const f = at(ST, 0, Y, 0); for (const [i, z] of [-28, -29.1, -30.2].entries()) {buegel(f, -5.75, z); claim(-6.45, -4.75, z - 0.12, z + 0.12, 'Fahrradbügel', 1.1);}
     [[-28.25, 0x2f7f86], [-29.35, 0xd0a23a], [-30.45, 0x2c3e66]].forEach(([z, c], i) => rad(at(ST, -5.6 + i * 0.05, Y, z, PI / 2 + (i - 1) * 0.04), c));}
   // Haltestelle: gläsernes Wartehäuschen (offen zur Fahrbahn), Werbevitrine nach +z, Bank, Fahrplan; Haltestellenschild an der Bordsteinkante
   {const x0 = -6.4, x1 = -5.0, zA = -36.1, zB = -40.3, f = at(ST, 0, Y, 0), L = zA - zB; claim(x0, x1, zB, zA, 'Wartehäuschen', 2.6);
     for (const [x, z] of [[x0 + 0.04, zA], [x0 + 0.04, zB], [x1 - 0.04, zA], [x1 - 0.04, zB], [x0 + 0.04, (zA + zB) / 2]]) f.p(LACK, box(0.07, 2.42, 0.07), x, 1.21, z, AN);
-    f.p(LACK, rb(1.72, 0.1, L + 0.3, 0.03, 1), (x0 + x1) / 2, 2.47, (zA + zB) / 2, AN).p(LED, box(1.3, 0.01, L - 0.4), (x0 + x1) / 2, 2.415, (zA + zB) / 2);
+    f.p(LACK, rb(1.72, 0.1, L + 0.3, 0.03, 1), (x0 + x1) / 2, 2.47, (zA + zB) / 2, AN).p(INNEN, box(1.3, 0.01, L - 0.4), (x0 + x1) / 2, 2.415, (zA + zB) / 2);
     f.p(GLAS, box(0.02, 2.2, L - 0.08), x0 + 0.04, 1.2, (zA + zB) / 2).p(GLAS, box(x1 - x0 - 0.1, 2.2, 0.02), (x0 + x1) / 2, 1.2, zB);
     for (const y of [1.0, 1.55]) f.p(VC, box(0.025, 0.05, L - 0.1), x0 + 0.04, y, (zA + zB) / 2, 0xc8ccd2);                       // Markierungsstreifen auf dem Glas
     f.p(LACK, rb(1.3, 1.9, 0.12, 0.03, 1), (x0 + x1) / 2 - 0.02, 1.2, zA, AN).p(ATLL, card(A.werbung, 1.12, 1.76), (x0 + x1) / 2 - 0.02, 1.2, zA + 0.061)
       .p(ATLL, card(A.werbung, 1.12, 1.76), (x0 + x1) / 2 - 0.02, 1.2, zA - 0.061, undefined, 0, PI);
-    glow(V((x0 + x1) / 2, 1.3, zA + 0.4), 1.6, [0.55, 0.65, 0.9], 0.25);
+    
     for (let i = 0; i < 3; i++) f.p(VC, box(0.11, 0.035, 1.9), x0 + 0.18 + i * 0.12, 0.47, (zA + zB) / 2 - 0.4, WOOD);
     for (const dz of [-1.2, 0.4]) f.p(LACK, box(0.36, 0.45, 0.05), x0 + 0.29, 0.225, (zA + zB) / 2 + dz, AN);
     f.p(VC, box(0.04, 0.6, 0.45), x0 + 0.07, 1.45, zB + 0.5, 0xeeeeea).p(ATL, card(A.fahrplan, 0.4, 0.54), x0 + 0.095, 1.45, zB + 0.5, undefined, 0, PI / 2);
     pool((x0 + x1) / 2 + 0.3, zA + 0.6, 1.5, 1.2, -6.5, -3.7, Y + 0.012, 0x9fb4e6, 0.22);
     schildmast(-3.92, -35.3, 0, [{r: A.hz, w: 0.46, y: 2.62, round: true}, {r: A.hname, w: 0.56, h: 0.13, y: 2.29}, {r: A.linien, w: 0.46, h: 0.13, y: 2.13}], 2.85);
     at(ST, -3.92, Y, -35.3).p(VC, rb(0.4, 0.55, 0.07, 0.02, 1), 0, 1.45, 0.07, 0xe8e8e4).p(ATL, card(A.fahrplan, 0.34, 0.46), 0, 1.45, 0.107);
-    for (let z = -35.6; z > -42.6; z -= 0.7) put(ST, LINE, new THREE.PlaneGeometry(0.12, 0.85).rotateX(-PI / 2).rotateY(((z * 10) | 0) % 2 ? 0.6 : -0.6).translate(-3.02, 0.013, z), I4);}   // Zickzacklinie
-  scooter(-6.1, -42.6, 0.15, 0x4fb3a0); briefkasten(-6.22, -44.8, PI / 2); eimer(-4.0, -33.0);
+    for (let z = -35.6; z > -42.6; z -= 0.7) put(ST, LINE, new THREE.PlaneGeometry(0.12, 0.85).rotateX(-PI / 2).rotateY(((z * 10) | 0) % 2 ? 0.6 : -0.6).translate(-2.86, 0.013, z), I4);}   // Zickzacklinie
+  scooter(-6.1, -42.6, 0.15, 0x4fb3a0); briefkasten(-6.22, -44.8, 0); eimer(-4.0, -33.0);
   // Litfaßsäule mit Plakaten
   {const x = -5.5, z = -48.0, f = at(ST, x, Y, z, -0.5); claimR(x, z, 0.72, 'Litfaßsäule', 3.2);
     f.p(LACK, cyl(0.68, 0.72, 0.28, 32), 0, 0.14, 0, 0x2c4a3c).p(ATL, remap(cyl(0.6, 0.6, 2.4, 40, true), A.litfass), 0, 1.48, 0).p(LACK, cyl(0.7, 0.64, 0.14, 32), 0, 2.75, 0, 0x2c4a3c)
@@ -294,10 +294,10 @@ export function buildStreet(ctx, o = {}) {
     f.p(VC, tor(1.56, 0.025, 4, 48).rotateX(PI / 2), 0, 0.4, 0, 0xe8e2d6).p(VC, cyl(0.16, 0.22, 1.4, 10), 0, 0.9, 0, 0x4d3a2a);
     const L = [[1.0, 1.45, 1.7], [2.05, 1.3, 1.6], [3.0, 1.12, 1.5], [3.9, 0.94, 1.4], [4.75, 0.76, 1.3], [5.55, 0.58, 1.2], [6.3, 0.42, 1.1], [7.0, 0.27, 1.0]];
     L.forEach(([y, r, h], i) => {f.p(VC, new THREE.ConeGeometry(r, h, 14), 0, y + h / 2, 0, [0x24452f, 0x2a5236, 0x214029][i % 3], 0, i * 0.7);
-      const n = Math.round(r * 18); for (let j = 0; j < n; j++) {const a = j / n * PI * 2 + i, yy = y + 0.18 + (j % 2) * 0.22, rr = r * (1 - (yy - y) / h) + 0.04, p = f.pt(Math.cos(a) * rr, yy, Math.sin(a) * rr);
-        put(ST, WARM, oct(0.035), M4(p.x, p.y, p.z)); glow(p, 0.34, GW, 0.95);}
-      for (let j = 0; j < Math.round(r * 6); j++) {const a = j * 2.1 + i, yy = y + 0.3, rr = r * (1 - 0.3 / h) + 0.03; f.p(CHROM, sph(0.075, 8, 6), Math.cos(a) * rr, yy, Math.sin(a) * rr, pick([0xd9b15a, 0xcfd3da, 0x3f6fb8, 0xe8d2a0]));}});
-    f.p(WARM, starGeo(0.42, 0.08, false), 0, hT, 0, undefined, 0, -0.3); glow(f.pt(0, hT, 0), 2.4, GW, 0.7);
+      const n = Math.round(r * 24); for (let j = 0; j < n; j++) {const a = j / n * PI * 2 + i, yy = y + 0.14 + (j % 3) * 0.17, rr = r * (1 - (yy - y) / h) + 0.04, p = f.pt(Math.cos(a) * rr, yy, Math.sin(a) * rr);
+        put(ST, WARM, oct(0.022), M4(p.x, p.y, p.z)); glow(p, 0.15, GW, 0.5);}
+      for (let j = 0; j < Math.round(r * 8); j++) {const a = j * 2.1 + i, yy = y + 0.2 + (j % 2) * 0.25, rr = r * (1 - 0.3 / h) + 0.03; f.p(CHROM, sph(0.075, 8, 6), Math.cos(a) * rr, yy, Math.sin(a) * rr, pick([0xd9b15a, 0xcfd3da, 0x3f6fb8, 0xe8d2a0]));}});
+    f.p(WARM, starGeo(0.46, 0.08, false), 0, 8.34, 0, undefined, 0, -0.3); glow(f.pt(0, 8.34, 0.05), 1.3, GW, 0.55);
     pool(x, z, 3.2, 3.2, -ROAD.walk, -ROAD.curb - 0.12, Y + 0.012, 0xffb35c, 0.3);}
   {const cx = 5.55, cz = -72.05, W = 2.6, D = 1.7, H = 2.3, f = at(ST, cx, Y, cz); claim(cx - W / 2 - 0.25, cx + W / 2 + 0.25, cz - D / 2 - 0.3, cz + D / 2 + 0.45, 'Glühweinstand', 3.2);
     f.p(VC, box(W + 0.1, 0.12, D + 0.1), 0, 0.06, 0, WOODD).p(VC, box(W, H, 0.08), 0, 0.12 + H / 2, -D / 2 + 0.04, 0x7b5638);
@@ -311,20 +311,20 @@ export function buildStreet(ctx, o = {}) {
     for (const s of [-1, 1]) f.p(VC, box(W + 0.5, 0.08, Ls), 0, yr - Ls / 2 * Math.sin(th), s * Ls / 2 * Math.cos(th), 0x434951, s * th);
     const gb = new THREE.Shape(); gb.moveTo(-W / 2, 0); gb.lineTo(W / 2, 0); gb.lineTo(0, 0.58); gb.closePath();
     f.p(VC, new THREE.ExtrudeGeometry(gb, {depth: 0.08, bevelEnabled: false}), 0, 0.12 + H, D / 2 - 0.1, 0x6c4a30).p(VC, new THREE.ExtrudeGeometry(gb, {depth: 0.08, bevelEnabled: false}), 0, 0.12 + H, -D / 2 + 0.02, 0x6c4a30);
-    f.p(ATLL, card(A.gluehwein, 1.3, 0.32), 0, 0.12 + H + 0.2, D / 2 + 0.02);
+    f.p(ATLL, card(A.gluehwein, 1.5, 0.38), 0, yr + 0.3, 0.035).p(VC, box(1.58, 0.44, 0.05), 0, yr + 0.3, 0, 0x4b3121).p(VC, box(0.05, 0.3, 0.05), -0.55, yr + 0.02, 0, 0x4b3121).p(VC, box(0.05, 0.3, 0.05), 0.55, yr + 0.02, 0, 0x4b3121);
     for (let i = 0; i <= 24; i++) {const t = i / 24, p = f.pt(-W / 2 - 0.15 + t * (W + 0.3), yr - 1.2 * Math.tan(th) - 0.08 - 0.12 * Math.sin(t * PI * 4) ** 2, 1.2); put(ST, VC, ico(0.07, 0.3), M4(p.x, p.y + 0.04, p.z), 0x2e5537);
-      if (i % 2 === 0) {put(ST, WARM, oct(0.03), M4(p.x, p.y - 0.03, p.z + 0.02)); glow(V(p.x, p.y - 0.03, p.z + 0.02), 0.3, GW, 0.95);}}
-    for (const dx of [-0.7, 0.7]) {const p = f.pt(dx, 2.05, D / 2 - 0.3); put(ST, WARM, starGeo(0.12, 0.02, false), M4(p.x, p.y, p.z)); glow(p, 0.6, GW, 0.5);}
-    glow(f.pt(0, 1.7, -0.2), 2.6, GW, 0.22); pool(cx, cz + 1.8, 2.4, 1.6, 3.7, 6.5, Y + 0.012, 0xffb35c, 0.32);
+      if (i % 2 === 0) {put(ST, WARM, oct(0.03), M4(p.x, p.y - 0.03, p.z + 0.02)); glow(V(p.x, p.y - 0.03, p.z + 0.02), 0.22, GW, 0.6);}}
+    for (const dx of [-0.7, 0.7]) {const p = f.pt(dx, 2.05, D / 2 - 0.3); put(ST, WARM, starGeo(0.12, 0.02, false), M4(p.x, p.y, p.z)); glow(p, 0.4, GW, 0.35);}
+    glow(f.pt(0, 1.7, -0.2), 1.8, GW, 0.14); pool(cx, cz + 1.8, 2.4, 1.6, 3.7, 6.5, Y + 0.012, 0xffb35c, 0.32);
     at(ST, cx - 0.1, Y, cz + 2.95).p(LACK, cyl(0.25, 0.28, 0.03, 16), 0, 0.015, 0, AN).p(LACK, cyl(0.035, 0.035, 1.05, 8), 0, 0.53, 0, AN).p(VC, cyl(0.36, 0.36, 0.04, 20), 0, 1.07, 0, WOODD)
       .p(VC, cyl(0.04, 0.035, 0.1, 10), 0.12, 1.14, 0.05, 0xf4efe4).p(VC, cyl(0.04, 0.035, 0.1, 10), -0.14, 1.14, -0.04, 0x3f6fb8);
     claimR(cx - 0.1, cz + 2.95, 0.36, 'Stehtisch', 1.1);}
   // ---------------------------------------------------------------- hinter der ersten Kreuzung und weiter
-  bank(-6.08, -92, 0); eimer(-6.2, -94.4); kuebel(-6.18, -82, 1.4, 'beton'); tannchen(-6.12, -104); briefkasten(6.22, -80.5, -PI / 2); bank(6.08, -95, PI); eimer(6.2, -97.4);
+  bank(-6.08, -92, 0); eimer(-6.2, -94.4); kuebel(-6.18, -82, 1.4, 'beton'); tannchen(-6.12, -104); briefkasten(6.22, -80.5, PI); bank(6.08, -95, PI); eimer(6.2, -97.4);
   {const f = at(ST, 0, Y, 0); for (const z of [-104, -105.1, -106.2]) {buegel(f, 5.75, z); claim(4.75, 6.45, z - 0.12, z + 0.12, 'Fahrradbügel', 1.1);}
     [[-104.25, 0xe9e9e4], [-105.35, 0x7f9c86]].forEach(([z, c]) => rad(at(ST, 5.65, Y, z, -PI / 2), c));}
-  scooter(6.1, -84.5, -0.2, 0x4fb3a0); kuebel(6.18, -114.5, 1.3, 'holz'); schildmast(-3.95, -96, 0, [{r: A.p, w: 0.5, h: 0.5, y: 2.35}, {r: A.pz, w: 0.5, h: 0.19, y: 1.98}]);
-  poller(-3.85, -123.4); poller(3.85, -123.4);
+  scooter(6.2, -84.5, -0.12, 0x4fb3a0); kuebel(6.18, -114.5, 1.3, 'holz'); schildmast(-3.95, -96, 0, [{r: A.p, w: 0.5, h: 0.5, y: 2.35}, {r: A.pz, w: 0.5, h: 0.19, y: 1.98}]);
+  poller(-3.85, -124.5); poller(3.85, -124.5);
   ampel(3.95, -123.6, [{y: 2.75, ry: 0, lit: true}, {y: 2.25, ry: -PI / 2, fg: true}], {taster: -PI / 2, name: A.gar});
   ampel(-3.95, -126.6, [{y: 2.75, ry: 0, lit: true}, {y: 2.75, ry: -PI / 2}, {y: 2.25, ry: PI / 2, fg: true}]);
   ampel(-3.95, -140.8, [{y: 2.75, ry: PI}, {y: 2.75, ry: PI / 2}]); ampel(3.95, -140.8, [{y: 2.75, ry: PI}, {y: 2.75, ry: -PI / 2}]);
@@ -344,7 +344,7 @@ export function buildStreet(ctx, o = {}) {
         .p(VC, rb(0.105 * k, 0.085 * k, 0.27 * k, 0.03, 1), 0, -hy + 0.045, T + 0.05 * k, schuh);}
       lf.done?.();}
     const hem = sp.lang ? hy - 0.42 * k : hy - 0.1 * k, th = sy - hem;
-    B.p(VC, rb(0.3 * k, 0.17 * k, 0.21 * k, 0.05, 1), 0, hy, 0, sp.lang ? jacke : hose).p(VC, cyl(0.19 * k, sp.lang ? 0.235 * k : 0.18 * k, th, 12), 0, hem + th / 2, 0, jacke, 0, 0, 0, [1, 1, 0.64])
+    B.p(VC, cyl(0.165 * k, 0.165 * k, 0.17 * k, 12), 0, hy, 0, sp.lang ? jacke : hose, 0, 0, 0, [1, 1, 0.68]).p(VC, cyl(0.19 * k, sp.lang ? 0.235 * k : 0.18 * k, th, 12), 0, hem + th / 2, 0, jacke, 0, 0, 0, [1, 1, 0.64])
       .p(VC, cap(0.085 * k, 0.27 * k), 0, sy - 0.03 * k, 0, jacke, 0, 0, PI / 2, [1, 1, 0.8]).p(VC, cyl(0.048 * k, 0.052 * k, 0.12 * k, 8), 0, sy + 0.06 * k, 0, skin);
     if (!sp.lang) B.p(VC, box(0.02 * k, th * 0.85, 0.01), 0, hem + th * 0.48, 0.117 * k, new THREE.Color(jacke).multiplyScalar(0.7));                // Reißverschluss
     if (sp.schal) B.p(VC, tor(0.07 * k, 0.042 * k, 6, 14), 0, sy + 0.035 * k, 0, sp.schal, PI / 2, 0, 0, [1, 0.85, 1]).p(VC, rb(0.085 * k, 0.26 * k, 0.03 * k, 0.01, 1), 0.05 * k, sy - 0.12 * k, 0.12 * k, sp.schal, -0.08);
@@ -352,7 +352,7 @@ export function buildStreet(ctx, o = {}) {
     for (const ex of [-1, 1]) B.p(VC, sph(0.012 * k, 6, 4), ex * 0.036 * k, hd + 0.012 * k, 0.094 * k, 0x1c1c22).p(VC, sph(0.022 * k, 6, 5), ex * 0.094 * k, hd, 0, skin, 0, 0, 0, [0.5, 1, 1]);
     if (sp.muetze) B.p(VC, sph(0.113 * k, 14, 8, 0, PI * 2, 0, PI * 0.37), 0, hd + 0.004 * k, 0, sp.muetze).p(VC, cyl(0.106 * k, 0.108 * k, 0.05 * k, 14), 0, hd + 0.045 * k, 0, sp.muetze2 ?? sp.muetze)
       .p(VC, sph(0.036 * k, 8, 6), 0, hd + 0.125 * k, 0, sp.bommel ?? 0xf0ece2);
-    else B.p(VC, sph(0.11 * k, 14, 8, 0, PI * 2, 0, PI * 0.56), 0, hd + 0.008 * k, -0.008 * k, hair, -0.35, 0, 0, [0.95, 1.06, 1.03]);
+    B.p(VC, sph(0.11 * k, 14, 8, 0, PI * 2, 0, PI * 0.56), 0, hd + 0.008 * k, -0.008 * k, hair, -0.35, 0, 0, [0.95, 1.06, 1.03]);
     if (sp.langhaar) B.p(VC, rb(0.19 * k, 0.26 * k, 0.07 * k, 0.03, 1), 0, hd - 0.12 * k, -0.075 * k, hair);
     const pose = sp.arms ?? [[0, 0.1], [0, 0.1]], hands = [];
     for (const [i, sx] of [[0, -1], [1, 1]]) {const [rx, rz] = pose[i], swing = sp.walk && sp.swing, ax = sx * 0.235 * k, ay = sy - 0.04 * k;
@@ -365,50 +365,52 @@ export function buildStreet(ctx, o = {}) {
     if (it === 'becher') B.p(VC, cyl(0.04, 0.035, 0.1, 10), hR.x, hR.y + 0.04, hR.z + 0.03, 0xf4efe4);
     if (it === 'rucksack') B.p(VC, rb(0.3 * k, 0.4 * k, 0.15 * k, 0.05, 1), 0, sy - 0.25 * k, -0.19 * k, sp.tasche ?? 0x3d4a5c);
     if (it === 'tasche') B.p(VC, rb(0.09 * k, 0.26 * k, 0.32 * k, 0.03, 1), -0.27 * k, hy + 0.06 * k, 0, sp.tasche ?? 0x6b4e36).rod(VC, V(-0.27 * k, hy + 0.18 * k, 0), V(0.16 * k, sy, 0.04 * k), 0.012, 0.012, sp.tasche ?? 0x6b4e36, 4);
-    if (it === 'hund') {const d = B.f(0.42 * k, 0, 1.0); const c = sp.hund ?? 0xb98d5c;
+    if (it === 'hund') {const hs = sp.hundSeite ?? 1, d = B.f(hs * 0.38 * k, 0, 1.0), c = sp.hund ?? 0xb98d5c;
       d.p(VC, cap(0.1, 0.34, 8), 0, 0.36, 0, c, PI / 2).p(VC, sph(0.085, 10, 8), 0, 0.52, 0.3, c).p(VC, rb(0.07, 0.06, 0.11, 0.02, 1), 0, 0.49, 0.39, c).p(VC, sph(0.018, 6, 4), 0, 0.5, 0.45, 0x1a1a1a)
         .p(VC, box(0.04, 0.08, 0.03), -0.055, 0.58, 0.27, 0x6e4f33, 0, 0, 0.4).p(VC, box(0.04, 0.08, 0.03), 0.055, 0.58, 0.27, 0x6e4f33, 0, 0, -0.4).p(VC, tor(0.062, 0.014, 4, 12), 0, 0.47, 0.24, 0x2f7f86, 1.1);
       for (const [lx, lz] of [[-0.06, 0.16], [0.06, 0.16], [-0.06, -0.16], [0.06, -0.16]]) d.p(VC, cyl(0.03, 0.025, 0.3, 6), lx, 0.15, lz, c);
-      d.p(VC, cyl(0.02, 0.012, 0.22, 6), 0, 0.46, -0.3, c, -0.7); B.rod(VC, hR, B.pt(0.42 * k, 0.47, 1.24), 0.006, 0.006, 0x2f7f86, 3);}
+      d.p(VC, cyl(0.02, 0.012, 0.22, 6), 0, 0.46, -0.3, c, -0.7); B.rod(VC, hs > 0 ? hR : hL, B.pt(hs * 0.38 * k, 0.47, 1.24), 0.006, 0.006, 0x2f7f86, 3);}
     if (it === 'wagen') {const w = B.f(0, 0, 0.74), c = sp.wagen ?? 0x6f8f86;
       for (const [x, z, r] of [[-0.25, -0.12, 0.14], [0.25, -0.12, 0.14], [-0.25, 0.56, 0.11], [0.25, 0.56, 0.11]]) w.p(VC, tor(r - 0.015, 0.02, 4, 16), x, r, z, 0x1d1e21, 0, PI / 2).p(CHROM, cyl(0.03, 0.03, 0.04, 8), x, r, z, STEEL, 0, 0, PI / 2);
       for (const s of [-1, 1]) w.rod(CHROM, V(s * 0.25, 0.14, -0.12), V(s * 0.2, 0.52, 0.22), 0.014, 0.014, STEEL).rod(CHROM, V(s * 0.25, 0.11, 0.56), V(s * 0.2, 0.52, 0.22), 0.014, 0.014, STEEL).rod(CHROM, V(s * 0.2, 0.52, 0.22), V(s * 0.21, 1.0, -0.32), 0.014, 0.014, STEEL);
-      w.p(VC, cyl(0.022, 0.022, 0.5, 8), 0, 1.0, -0.32, 0x1d1e21, 0, 0, PI / 2).p(VC, rb(0.42, 0.28, 0.72, 0.1, 1), 0, 0.66, 0.22, c).p(VC, sph(0.25, 14, 8, PI / 2, PI, 0, PI / 2), 0, 0.78, 0.0, new THREE.Color(c).multiplyScalar(0.75), 0, 0, 0, [0.85, 0.95, 1.1]);}
-    build(BS, G); G.traverse(m => {if (m.isMesh) m.castShadow = true;});
+      w.p(VC, cyl(0.022, 0.022, 0.5, 8), 0, 1.0, -0.32, 0x1d1e21, 0, 0, PI / 2).p(VC, rb(0.42, 0.28, 0.72, 0.1, 1), 0, 0.66, 0.22, c).p(VC, sph(0.25, 14, 8, PI, PI, 0, PI / 2), 0, 0.78, 0.02, new THREE.Color(c).multiplyScalar(0.75), 0, 0, 0, [0.85, 0.95, 1.1]);}
+    if (sp.staticM) {for (const [mat, list] of BS) for (const g of list) put(ST, mat, g, sp.staticM); BS.clear();}   // Stehende kommen in die statische Geometrie
+    else build(BS, G);
     return {G, legs, arms, h: sp.h};
   }
-  const people = [];
-  function mensch(sp, x, z, yaw, walk) {const P = person({...sp, walk: !!walk}); P.G.position.set(x, sp.y ?? Y, z); P.G.rotation.y = yaw; root.add(P.G);
+  const people = [], standing = [];
+  function mensch(sp, x, z, yaw, walk) {const stat = !walk && o.mergeStanding !== false, P = person({...sp, walk: !!walk, staticM: stat ? M4(x, sp.y ?? Y, z, 0, yaw, 0) : null});
+    P.G.position.set(x, sp.y ?? Y, z); P.G.rotation.y = yaw; if (!stat) root.add(P.G);
     const fx = Math.sin(yaw), fz = Math.cos(yaw), reach = sp.item === 'hund' ? 1.35 : sp.item === 'wagen' ? 1.5 : 0.3;
-    claim(x - 0.3 + Math.min(0, fx * reach), x + 0.3 + Math.max(0, fx * reach), z - 0.3 + Math.min(0, fz * reach), z + 0.3 + Math.max(0, fz * reach), 'Person ' + (sp.name || ''), sp.h);
-    const e = {obj: P.G, kind: walk ? 'geht' : 'steht', name: sp.name};
+    if (!sp.noclaim) claim(x - 0.28 + Math.min(0, fx * reach), x + 0.28 + Math.max(0, fx * reach), z - 0.28 + Math.min(0, fz * reach), z + 0.28 + Math.max(0, fz * reach), 'Person ' + (sp.name || ''), sp.h);
+    const e = {obj: stat ? null : P.G, kind: walk ? 'geht' : 'steht', name: sp.name, pos: V(x, sp.y ?? Y, z)};
     if (walk) {let d = 0; const free = dd => {const px = x + fx * (dd + reach), pz = z + fz * (dd + reach);   // freier Weg geradeaus (Gehweg, keine Hindernisse)
         if (inCross(pz, 0.3) || Math.abs(px) < 3.8 || Math.abs(px) > 6.4 || pz > 4 || pz < -258) return false;
-        return !occ.some(q => q.what !== 'Person ' + (sp.name || '') && px > q.x0 - 0.38 && px < q.x1 + 0.38 && pz > q.z0 - 0.38 && pz < q.z1 + 0.38);};
+        return !occ.some(q => q.what !== 'Person ' + (sp.name || '') && px > q.x0 - 0.3 && px < q.x1 + 0.3 && pz > q.z0 - 0.3 && pz < q.z1 + 0.3);};
       while (d < 40 && free(d + 0.25)) d += 0.25;
       e.path = {a: V(x, P.G.position.y, z), b: V(x + fx * d, P.G.position.y, z + fz * d), len: d}; e.speed = sp.speed ?? 1.25; e.u0 = 0;
       e.set = dd => {const t = Math.max(0, Math.min(dd, d)); P.G.position.set(x + fx * t, P.G.position.y, z + fz * t); e.walk(t / 0.72 * PI);};
       e.walk = ph => {const s = Math.sin(ph); P.legs[0].rotation.x = s * 0.42; P.legs[1].rotation.x = -s * 0.42; if (P.arms.length) {P.arms[0].rotation.x = -s * 0.32; P.arms[1].rotation.x = s * 0.32;}};
       e.walk(walk);}
-    people.push(e); return e;}
+    (stat ? standing : people).push(e); return e;}
   const J = {navy: 0x2e3d5c, oliv: 0x56663f, camel: 0xb08a5a, grau: 0x6f7680, petrol: 0x2f6f6d, senf: 0xc9a13a, creme: 0xe6dfd0, tanne: 0x34513f, braun: 0x5a4636, schiefer: 0x46506a, hellblau: 0x8ea2bd, pflaume: 0x6e5a78};
   mensch({name: 'Tüten', h: 1.68, jacke: J.camel, lang: true, hose: 0x2a2a2e, langhaar: true, hair: 0x6b4a33, schal: 0xe3d7c2, item: 'tueten', arms: [[0.05, 0.16], [0.05, 0.16]]}, -5.45, -19.2, 0, 1.2);
-  mensch({name: 'Hund', h: 1.82, jacke: J.oliv, hose: 0x3d5577, muetze: 0x2f4f6f, schal: 0x8fb3c9, item: 'hund', arms: [[0, 0.1], [-0.45, 0.05]]}, -5.6, -26.2, PI, 0.4);
-  mensch({name: 'sitzt', h: 1.7, jacke: J.petrol, hose: 0x2b3442, pose: 'sit', langhaar: true, hair: 0x2a211c, item: 'handy', arms: [[-0.35, 0.12], [-1.05, -0.2]], y: Y}, -5.9, -38.4, PI / 2);
+  mensch({name: 'Hund', h: 1.82, jacke: J.oliv, hose: 0x3d5577, muetze: 0x2f4f6f, schal: 0x8fb3c9, item: 'hund', hundSeite: -1, arms: [[-0.45, 0.05], [0, 0.1]]}, -5.32, -22.0, PI, 0.4);
+  mensch({name: 'sitzt', h: 1.7, jacke: J.petrol, hose: 0x2b3442, pose: 'sit', langhaar: true, hair: 0x2a211c, item: 'handy', arms: [[-0.35, 0.12], [-1.05, -0.2]], y: Y, noclaim: true}, -5.9, -38.4, PI / 2);
   mensch({name: 'wartet', h: 1.76, jacke: J.grau, hose: 0x2a2a2e, muetze: 0xd8cfbf, schal: 0x5b6b8c, item: 'rucksack', tasche: 0x46506a}, -4.55, -39.2, PI * 0.92);
-  mensch({name: 'Wagen', h: 1.7, jacke: J.creme, lang: true, hose: 0x3d5577, hair: 0xc9a66b, langhaar: true, item: 'wagen', arms: [[-0.8, -0.05], [-0.8, -0.05]]}, -5.55, -52.6, 0, 0.9);
+  mensch({name: 'Wagen', h: 1.7, jacke: J.creme, lang: true, hose: 0x3d5577, hair: 0xc9a66b, langhaar: true, item: 'wagen', arms: [[-0.8, -0.05], [-0.8, -0.05]]}, -5.4, -50.4, PI, 0.9);
   mensch({name: 'Zebra1', h: 1.78, jacke: J.navy, hose: 0x5b5f66, hair: 0x1a1a1e, item: 'tasche', tasche: 0x6b4e36}, -4.3, -55.3, PI / 2);
   mensch({name: 'Zebra2', h: 1.64, jacke: J.senf, hose: 0x2b3442, muetze: 0x3a5a4a, bommel: 0xe8e2d6, schal: 0x3a5a4a}, -4.85, -56.45, PI / 2 - 0.25);
   mensch({name: 'Zebra3', h: 1.8, jacke: J.schiefer, lang: true, hose: 0x2a2a2e, hair: 0x9a9a9a, item: 'handy', arms: [[0, 0.1], [-1.05, -0.2]]}, 4.3, -55.7, -PI / 2);
   mensch({name: 'Gespräch1', h: 1.74, jacke: J.tanne, hose: 0x8b7a62, hair: 0x4a3426, schal: 0xe3b26a, item: 'becher', arms: [[0, 0.1], [-0.95, -0.1]]}, 5.5, -48.9, -2.2);
   mensch({name: 'Gespräch2', h: 1.66, jacke: J.pflaume, lang: true, hose: 0x2a2a2e, langhaar: true, hair: 0x2a211c, muetze: 0xe6dfd0, item: 'tasche', tasche: 0x2a2b30}, 6.0, -49.9, 0.75);
-  mensch({name: 'Glühwein1', h: 1.8, jacke: J.braun, hose: 0x3d5577, muetze: 0x8a8f99, item: 'becher', arms: [[0, 0.1], [-0.9, -0.15]]}, 4.85, -69.0, PI * 0.62);
-  mensch({name: 'Glühwein2', h: 1.68, jacke: J.hellblau, lang: true, hose: 0x2a2a2e, langhaar: true, hair: 0x8a6a44, schal: 0xf0ece2, item: 'becher', arms: [[0, 0.1], [-0.9, -0.15]]}, 6.15, -68.65, -PI * 0.55);
+  mensch({name: 'Glühwein1', h: 1.8, jacke: J.braun, hose: 0x3d5577, muetze: 0x8a8f99, item: 'becher', arms: [[0, 0.1], [-0.9, -0.15]], noclaim: true}, 4.85, -69.0, PI * 0.62);
+  mensch({name: 'Glühwein2', h: 1.68, jacke: J.hellblau, lang: true, hose: 0x2a2a2e, langhaar: true, hair: 0x8a6a44, schal: 0xf0ece2, item: 'becher', arms: [[0, 0.1], [-0.9, -0.15]], noclaim: true}, 6.15, -68.65, -PI * 0.55);
   mensch({name: 'Foto', h: 1.75, jacke: J.senf, hose: 0x2b3442, hair: 0x2a211c, item: 'foto', arms: [[-1.35, -0.32], [-1.35, -0.32]]}, -3.95, -68.9, PI + 0.45);
-  mensch({name: 'Kind', h: 1.12, jacke: J.petrol, hose: 0x3d5577, muetze: 0xc9a13a, bommel: 0xf4efe4}, -4.55, -69.45, PI + 0.7);
-  mensch({name: 'rechts weit', h: 1.77, jacke: J.navy, hose: 0x2a2a2e, hair: 0x3a2a20, item: 'rucksack', tasche: 0x56663f, swing: true}, 5.35, -86.5, PI, 2.1);
+  mensch({name: 'Kind', h: 1.12, jacke: J.petrol, hose: 0x3d5577, muetze: 0xc9a13a, bommel: 0xf4efe4}, -4.8, -69.55, PI + 0.7);
+  mensch({name: 'rechts weit', h: 1.77, jacke: J.navy, hose: 0x2a2a2e, hair: 0x3a2a20, item: 'rucksack', tasche: 0x56663f, swing: true}, 5.55, -86.5, PI, 2.1);
   mensch({name: 'links weit', h: 1.7, jacke: J.creme, lang: true, hose: 0x2a2a2e, muetze: 0x2f4f6f, swing: true}, -5.4, -100.5, 0, 0.3);
-  mensch({name: 'links Mitte', h: 1.84, jacke: J.grau, hose: 0x3d5577, hair: 0x1a1a1e, schal: 0xc9a13a, swing: true}, -5.45, -81.5, PI, 1.4);
+  mensch({name: 'links Mitte', h: 1.84, jacke: J.grau, hose: 0x3d5577, hair: 0x1a1a1e, schal: 0xc9a13a, swing: true}, -5.45, -81.5, 0, 1.4);
 
   // ================================================================ Radfahrer in der Querstraße (fährt nach +x, weg von der Kreuzung)
   const cyclists = [];
@@ -421,13 +423,13 @@ export function buildStreet(ctx, o = {}) {
       f.rod(VC, S, Gp, 0.055, 0.045, jk, 8).p(VC, sph(0.045, 8, 6), Gp.x, Gp.y, Gp.z, 0x2a2b30).rod(VC, Hp, K, 0.075, 0.062, hs, 8).rod(VC, K, pd, 0.058, 0.05, hs, 8).p(VC, sph(0.062, 8, 6), K.x, K.y, K.z, hs)
         .p(VC, rb(0.1, 0.08, 0.25, 0.03, 1), pd.x, pd.y - 0.02, pd.z + 0.05, 0x26272b);}
     build(sk, G); G.position.set(x, Y - 0.14, z); G.rotation.y = PI / 2; root.add(G); claim(x - 0.9, x + 0.9, z - 0.35, z + 0.35, 'Radfahrer', 1.8);
-    const gp = glowPts([[0, 0.86, 0.5, 0.45, GH]]); G.add(gp);
+    const gp = glowPts([[0, 0.86, 0.5, 0.35, GH.map(v => v * 0.6)]]); G.add(gp);
     const e = {obj: G, kind: 'rad', path: {a: V(x, 0, z), b: V(34, 0, z), len: 34 - x}, speed: 4.5}; e.set = d => G.position.x = x + Math.min(d, e.path.len); cyclists.push(e);}
 
   // ================================================================ Autos: abgerundete moderne Formen; Gegenverkehr mit Scheinwerfern, Autos in den Querstraßen
   const prof = (pts, w) => {const s = new THREE.Shape(); pts.forEach(([a, b], i) => i ? s.lineTo(a, b) : s.moveTo(a, b)); s.closePath();
     return new THREE.ExtrudeGeometry(s, {depth: w, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2}).translate(0, 0, -w / 2).rotateY(-PI / 2);};   // Profil (z nach vorn, y hoch) quer extrudiert
-  function auto(sk, f, t, col) {const dk = 0x1e2024, chrome = 0xb9bec6;
+  function auto(sk, f, t, col) {const dk = 0x1e2024, chrome = 0xb9bec6, VC = LACK, CHROM = LACK, ATL = LACK;
     let L, W, Hh, hl = [];
     if (t === 'bus') {L = 12; W = 2.55; f.p(LACK, rb(W, 2.75, L, 0.22, 2), 0, 1.72, 0, col).p(SCHEIBE, rb(W + 0.02, 1.1, L - 1.6, 0.08, 1), 0, 2.15, -0.5).p(SCHEIBE, rb(W - 0.2, 1.75, 0.08, 0.05, 1), 0, 1.95, L / 2 - 0.02)
       .p(LACK, box(W + 0.03, 0.2, L - 0.6), 0, 1.05, 0, 0x2f8f8a).p(LACK, rb(1.6, 0.3, 3.2, 0.06, 1), 0, 3.2, -1.5, 0xdfe2e6).p(ATLL, card(A.display, 1.7, 0.3), 0, 2.93, L / 2 + 0.03)
@@ -440,33 +442,36 @@ export function buildStreet(ctx, o = {}) {
       for (const z of [1.85, -1.95]) for (const s of [-1, 1]) f.p(VC, cyl(0.36, 0.36, 0.25, 16), s * (W / 2 - 0.12), 0.36, z, dk, 0, 0, PI / 2).p(CHROM, cyl(0.22, 0.22, 0.26, 12), s * (W / 2 - 0.12), 0.36, z, chrome, 0, 0, PI / 2);
       for (const s of [-1, 1]) {f.p(VC, rb(0.12, 0.2, 0.1, 0.03, 1), s * (W / 2 + 0.08), 1.6, 1.0, dk); hl.push([s * 0.68, 0.9, L / 2 + 0.01]);}}
     else {L = t === 'suv' ? 4.6 : 4.35; W = 1.85; Hh = t === 'suv' ? 0.14 : 0;
-      f.p(LACK, prof([[-L / 2, 0.24], [L / 2 - 0.05, 0.24], [L / 2, 0.55], [L / 2 - 0.15, 0.78 + Hh], [L * 0.2, 0.86 + Hh], [-L / 2 + 0.05, 0.9 + Hh], [-L / 2, 0.6]], W - 0.1), 0, 0, 0, col)
+      const fz = L / 2 - 0.05; f.p(LACK, prof([[-fz, 0.29], [fz, 0.29], [fz, 0.72], [fz - 0.3, 0.83 + Hh], [L * 0.2, 0.86 + Hh], [-fz + 0.08, 0.9 + Hh], [-fz, 0.64]], W - 0.1), 0, 0, 0, col)
         .p(SCHEIBE, prof([[L * 0.2, 0.84 + Hh], [-L * 0.36, 0.86 + Hh], [-L * 0.32, 1.32 + Hh], [-L * 0.08, 1.4 + Hh]], W - 0.3), 0, 0, 0)
-        .p(LACK, rb(W - 0.32, 0.06, L * 0.36, 0.03, 1), 0, 1.4 + Hh, -L * 0.21, col);
+        .p(LACK, rb(W - 0.26, 0.06, L * 0.36, 0.03, 1), 0, 1.47 + Hh, -L * 0.2, col);
       for (const z of [L * 0.32, -L * 0.31]) for (const s of [-1, 1]) f.p(VC, cyl(0.34, 0.34, 0.24, 16), s * (W / 2 - 0.1), 0.34, z, dk, 0, 0, PI / 2).p(CHROM, cyl(0.21, 0.21, 0.25, 12), s * (W / 2 - 0.1), 0.34, z, chrome, 0, 0, PI / 2);
-      f.p(VC, rb(W * 0.46, 0.12, 0.06, 0.03, 1), 0, 0.5, L / 2 + 0.02, dk).p(VC, rb(W * 0.7, 0.08, 0.06, 0.03, 1), 0, 0.32, L / 2, dk).p(VC, rb(W, 0.1, L * 0.5, 0.04, 1), 0, 0.3, 0, 0x2a2c30)
-        .p(VC, rb(0.38, 0.06, 0.04, 0.02, 1), 0.55, 0.78, -L / 2 - 0.02, 0x34363b).p(VC, rb(0.38, 0.06, 0.04, 0.02, 1), -0.55, 0.78, -L / 2 - 0.02, 0x34363b);
-      for (const s of [-1, 1]) {f.p(LACK, rb(0.16, 0.09, 0.08, 0.03, 1), s * (W / 2 + 0.06), 1.0 + Hh, L * 0.18, col); hl.push([s * W * 0.33, 0.7, L / 2 - 0.01]);}
-      f.p(ATL, card(A.kz, 0.52, 0.11), 0, 0.45, L / 2 + 0.065).p(ATL, card(A.kz, 0.52, 0.11), 0, 0.62, -L / 2 - 0.075, undefined, 0, PI);}
+      f.p(VC, rb(W * 0.46, 0.12, 0.06, 0.03, 1), 0, 0.57, L / 2 + 0.01, dk).p(VC, rb(W * 0.7, 0.08, 0.06, 0.03, 1), 0, 0.33, L / 2 + 0.01, dk).p(VC, rb(W, 0.1, L * 0.5, 0.04, 1), 0, 0.3, 0, 0x2a2c30)
+        .p(VC, rb(0.38, 0.07, 0.04, 0.02, 1), 0.55, 0.56, -L / 2 - 0.005, 0x34363b).p(VC, rb(0.38, 0.07, 0.04, 0.02, 1), -0.55, 0.56, -L / 2 - 0.005, 0x34363b);
+      for (const s of [-1, 1]) {f.p(LACK, rb(0.16, 0.09, 0.08, 0.03, 1), s * (W / 2 + 0.06), 1.0 + Hh, L * 0.18, col); hl.push([s * W * 0.33, 0.65, L / 2 + 0.005]);}
+      f.p(LACK, box(0.52, 0.11, 0.02), 0, 0.42, L / 2 + 0.045, 0xf2f2ee).p(LACK, box(0.52, 0.11, 0.02), 0, 0.42, -L / 2 - 0.045, 0xf2f2ee);}
     for (const [x, y, z] of hl) f.p(LED, rb(t === 'bus' ? 0.4 : 0.36, 0.07, 0.04, 0.02, 1), x, y, z);
     return {L, W, hl};}
   const cars = [];
-  function verkehr(t, col, x, z, yaw, glowK, b, name) {const G = new THREE.Group(), sk = sink(), a = auto(sk, frame(sk, new THREE.Matrix4()), t, col); build(sk, G); G.position.set(x, 0, z); G.rotation.y = yaw; root.add(G);
+  function verkehr(t, col, x, z, yaw, glowK, b, name) {const G = new THREE.Group(), stat = b === null, sk = stat ? ST : sink(), a = auto(sk, stat ? at(ST, x, 0, z, yaw) : frame(sk, new THREE.Matrix4()), t, col);
+    if (!stat) {build(sk, G); G.position.set(x, 0, z); G.rotation.y = yaw; root.add(G);}
     const fx = Math.sin(yaw), fz = Math.cos(yaw), hx = Math.abs(fx) * a.L / 2 + Math.abs(fz) * a.W / 2, hz = Math.abs(fz) * a.L / 2 + Math.abs(fx) * a.W / 2; claim(x - hx, x + hx, z - hz, z + hz, name, 2);
-    if (glowK) G.add(glowPts(a.hl.map(([hx2, hy, hz2]) => [hx2, hy, hz2 + 0.12, t === 'bus' ? 1.4 : 1.15, GH.map(v => v * glowK)])));
+    const gl = a.hl.map(([hx2, hy, hz2]) => [hx2, hy, hz2 + 0.1, (t === 'bus' ? 0.6 : 0.5) * (glowK < 0.6 ? 0.6 : 1), GH.map(v => v * glowK * 0.5)]);
+    if (stat) gl.forEach(q => glow(V(q[0], q[1], q[2]).applyMatrix4(M4(x, 0, z, 0, yaw, 0)), q[3], q[4])); else if (glowK) G.add(glowPts(gl));
+    if (stat) return;
     const e = {obj: G, kind: t, name, path: {a: V(x, 0, z), b: b ?? V(x, 0, z), len: b ? b.distanceTo(V(x, 0, z)) : 0}, speed: t === 'bus' ? 9 : 12};
     e.set = d => {const p = e.path.a.clone().lerp(e.path.b, e.path.len ? Math.min(d / e.path.len, 1) : 0); G.position.copy(p);}; cars.push(e); return e;}
   verkehr('suv', 0xe9eaec, -1.75, -79, 0, 0.9, V(-1.75, 0, 8), 'Gegenverkehr 1');
   verkehr('bus', 0xf1f1ee, -1.8, -106, 0, 0.9, V(-1.8, 0, 12), 'Bus');
   verkehr('van', 0xd9dcdf, -1.75, -152, 0, 0.8, V(-1.75, 0, 8), 'Transporter');
   verkehr('auto', 0x2c3e66, -1.75, -184, 0, 0.8, V(-1.75, 0, 8), 'Gegenverkehr 2');
-  verkehr('auto', 0x9fb0c0, -6.75, CROSS[0][1] - 4.3, PI / 2, 0.45, V(40, 0, CROSS[0][1] - 4.3), 'wartet Querstraße 1');
+  verkehr('auto', 0x9fb0c0, -7.0, CROSS[0][1] - 4.3, PI / 2, 0.45, V(40, 0, CROSS[0][1] - 4.3), 'wartet Querstraße 1');
   verkehr('suv', 0x3e5a48, 7.0, CROSS[1][0] + 4.3, -PI / 2, 0.45, null, 'wartet Querstraße 2 rechts');
-  verkehr('auto', 0xe6e2d8, -7.0, CROSS[1][1] - 2.3 - 1.0, PI / 2, 0.45, null, 'wartet Querstraße 2 links');
+  verkehr('auto', 0xe6e2d8, -7.0, CROSS[1][1] - 3.7, PI / 2, 0.45, null, 'wartet Querstraße 2 links');
   {const f = at(ST, 9.4, 0, CROSS[0][0] + 3.6, PI / 2); auto(ST, f, 'auto', 0xc8ccd2); claim(7.2, 11.6, CROSS[0][0] + 2.7, CROSS[0][0] + 4.5, 'parkt Querstraße 1');}   // geparkt
 
   // ================================================================ zusammenfassen
   build(ST, root); root.add(glowPts(GLOWS));
   AT.needsUpdate = true;
-  return {root, cars, people, cyclists, occ};
+  return {root, cars, people, standing, cyclists, occ};
 }
