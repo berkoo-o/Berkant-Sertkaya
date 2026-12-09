@@ -249,7 +249,7 @@ export function buildCockpit(ctx, o = {}) {
     for (const [a, b, r] of [[ball, knee, 0.0055], [knee, clip, 0.0055]]) {const d = b.clone().sub(a); putM('rub', new THREE.CylinderGeometry(r, r, d.length(), 10), basis(d, V(0, 0, 1), a.clone().add(b).multiplyScalar(0.5)));}
     putM('rub', new THREE.SphereGeometry(0.0062, 10, 8), new THREE.Matrix4().makeTranslation(knee.x, knee.y, knee.z));
     put('rub', rbox(0.02, 0.012, 0.022, 0.003), [clip.x, clip.y, clip.z - 0.006]);}
-  const phoneDraw = state => {const g = pg, w = 540, h = 1166; g.clearRect(0, 0, w, h);
+  const phoneDraw = (state, op = {}) => {const g = pg, w = 540, h = 1166; g.clearRect(0, 0, w, h);
     const bar = (col) => {T(g, '17:42', 64, 52, '600 34px Poppins', col, 'left'); g.fillStyle = col; for (let i = 0; i < 4; i++) g.fillRect(392 + i * 12, 62 - i * 7, 8, 8 + i * 7);
       g.strokeStyle = col; g.lineWidth = 3; rr(g, 448, 38, 48, 26, 7); g.stroke(); g.fillRect(452, 42, 32, 18);};
     if (state === 'off') {g.fillStyle = '#000'; g.fillRect(0, 0, w, h); phM.emissiveIntensity = 0; phT.needsUpdate = true; return;}
@@ -264,10 +264,10 @@ export function buildCockpit(ctx, o = {}) {
       g.fillStyle = '#1d1d24'; rr(g, w / 2 - 82, 325, 164, 112, 22); g.fill(); rr(g, w / 2 - 34, 300, 68, 34, 10); g.fill();
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w / 2, 381, 38, 0, 7); g.fill(); g.fillStyle = '#1d1d24'; g.beginPath(); g.arc(w / 2, 381, 24, 0, 7); g.fill();
       g.fillStyle = '#ffb52e'; g.beginPath(); g.arc(w / 2 + 56, 345, 9, 0, 7); g.fill();
-      T(g, 'Blitzer', w / 2, 585, '700 86px Poppins', '#1d1d24'); T(g, 'in 300 m', w / 2, 722, '800 100px "Inter Tight"', '#1d1d24');
+      T(g, 'Blitzer', w / 2, 585, '700 86px Poppins', '#1d1d24'); T(g, 'in ' + (op.dist ?? '300 m'), w / 2, 722, '800 100px "Inter Tight"', '#1d1d24');
       T(g, 'fest installiert', w / 2, 858, '500 38px Poppins', 'rgba(29,29,36,0.78)');
       g.fillStyle = '#2a303c'; rr(g, 60, 990, w - 120, 22, 11); g.fill(); g.fillStyle = '#ffb52e'; rr(g, 60, 990, (w - 120) * 0.68, 22, 11); g.fill();
-      T(g, '63 km/h', 64, 1080, '800 54px "Inter Tight"', '#ffffff', 'left'); T(g, 'max. 50', w - 64, 1080, '700 44px Poppins', '#ffb52e', 'right');}
+      T(g, (op.speed ?? 63) + ' km/h', 64, 1080, '800 54px "Inter Tight"', '#ffffff', 'left'); T(g, 'max. 50', w - 64, 1080, '700 44px Poppins', '#ffb52e', 'right');}
     else if (state === 'fine') {g.fillStyle = '#dcd8d0'; g.fillRect(0, 0, w, h); bar('#2a2a33');
       g.fillStyle = '#ffffff'; rr(g, 26, 110, w - 52, 1000, 44); g.fill(); g.fillStyle = '#ff9a1a'; rr(g, 26, 110, w - 52, 26, [44, 44, 0, 0]); g.fill();
       T(g, 'Bußgeld', w / 2, 220, '700 58px Poppins', '#2a2a33');
@@ -305,7 +305,7 @@ export function buildCockpit(ctx, o = {}) {
   G.traverse(m => {if (m.isMesh) {m.castShadow = false; m.frustumCulled = false;}});
 
   const hud = {mesh: hudMesh, set(speed = 63, limit = 50) {cur = {speed, limit}; hudDraw(speed, limit); drvDraw(drv.t.image.getContext('2d'), 1200, 400); drv.t.needsUpdate = true;}};
-  const ph = {mesh: phS, state: 'warn', set(state = 'warn') {this.state = state; phoneDraw(state);},
+  const ph = {mesh: phS, state: 'warn', set(state = 'warn', op = {}) {const k = state + JSON.stringify(op); if (k === this.key) return; this.key = k; this.state = state; phoneDraw(state, op);},
     screenPos() {cam.updateMatrixWorld(); phS.updateWorldMatrix(true, false); const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => V(a * PH.sw / 2, b * PH.sh / 2, 0).applyMatrix4(phS.matrixWorld).project(cam));
       const xs = c.map(p => (p.x + 1) / 2 * W), ys = c.map(p => (1 - p.y) / 2 * H), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       return {x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, x0, y0, x1, y1};}};
