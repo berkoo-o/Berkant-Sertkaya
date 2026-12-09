@@ -299,7 +299,7 @@ export function buildHouses(ctx, opt = {}) {
         slice(b.slabM, b, y, y + 0.22, xf, b.bd, b.bd); slice(b.wallM, b, y + 0.22, y1, xf);
         for (const S of segs(b, xf)) {grid(b, S, i, y + 0.08); railRun(S, 0, S.L, y + 0.22, b.bd - 0.05, lights && S.kind === 'main');
           if (S.kind === 'main') for (const e of ['N', 'F']) if (b['end' + e] === 'party') plU('frost', S, clamp(S.uOf(e === 'N' ? b.zn : b.zf), 0.03, S.L - 0.03), S.uOf(e === 'N' ? b.zn : b.zf) > S.L / 2 ? -1 : 1, 0.03, b.bd - 0.08, y + 0.22, y + 2.0);
-          if (S.kind === 'cross') plU('rail', S, S.L - 0.03, -1, 0.03, b.bd - 0.08, y + 0.22, y + 1.2);}
+          if (S.kind === 'cross') {const ub = S.uOf(b.xb); plU('rail', S, clamp(ub, 0.03, S.L - 0.03), ub > S.L / 2 ? -1 : 1, 0.03, b.bd - 0.08, y + 0.22, y + 1.2);}}
         for (const C of chords(b, xf, 0)) {fill(C, 0.05, C.L - 0.05, y + 0.36, y + 2.66, 0.025, b.glM); bx('frA', C, -0.03, 0.03, y + 0.22, y + 2.72, 0, 0.06);}
         for (const C of chords(b, xf, b.bd - 0.05)) railRun(C, 0, C.L, y + 0.22, 0, false);}
       slice(b.slabM, b, yTop, yTop + 0.55, xf);
@@ -333,7 +333,7 @@ export function buildHouses(ctx, opt = {}) {
   function newHouse(s, zn, zf, endN, endF, x = {}) {const corner = endN === 'cross' || endF === 'cross';
     let typ = x.typ || (corner ? (ch(0.5) ? 'T1' : 'T1b') : pick(['T1', 'T2', 'T2', 'T3', 'T3', 'T4', 'T5', 'T5'])); if (!corner && !x.typ && typ === lastTyp) typ = pick(['T2', 'T3', 'T5']); lastTyp = typ;
     const b = {id: id++, o: [0, 0], dA: [s, 0], dB: [0, 1], s, zn, zf, endN, endF, typ, gf: 'shop', gfH: pick([4.1, 4.2, 4.35]), fh: 3.2, xg: 7.5, xf: 7.5, xb: 7.5 + rr(11.5, 14), litF: rr(0.6, 1.4),
-      lod: zn < -150, maxOut: 0.6, r: [0, 0, 0, 0], nUp: corner ? ri(4, 5) : pick([2, 3, 3, 4, 4, 4, 5, 5]), doorEnd: ch(0.5), no: no[s], ...x};
+      lod: zn < -150, maxOut: 0.6, r: [0, 0, 0, 0], nUp: x.nUp || (corner ? ri(4, 5) : pick([2, 3, 3, 4, 4, 4, 5, 5])), doorEnd: ch(0.5), no: no[s]};
     no[s] += 2; b.wallM = pick(WM[typ]); b.glM = pick(['gl1', 'gl2']); b.frM = pick(['frA', 'frA', 'frB', 'frW', 'frL']); b.gfM = pick(['stD', 'stD', 'stL', 'metA']); b.capM = pick(['frL', 'frA']);
     b.slabM = pick(['plW', 'conc']); b.finM = b.wallM === 'metA' ? pick(['wood', 'frW']) : pick(['wood', 'frW', 'frB']); b.erkM = pick(['wood', 'metA', 'frB', 'plW']); b.doorM = pick(['wood', 'frA', 'frB']); b.canM = pick(['frA', 'frW']);
     b.ledgeM = b.wallM.startsWith('brick') ? 'conc' : 'frW'; b.ledge = typ === 'T2' && ch(0.5); b.staffel = typ !== 'T4' && ch(corner ? 0.6 : 0.5);
@@ -346,7 +346,7 @@ export function buildHouses(ctx, opt = {}) {
     if (typ === 'T1b') {b.win = {ww: 1.15, p: rr(2.1, 2.5), tall: true, stag: false, fd: 0.06}; b.bd = rr(1.3, 1.6); b.xf = b.xg = 6.93 + b.bd;
       if (endN === 'cross') b.zn -= b.bd; if (endF === 'cross') b.zf += b.bd;}
     if (corner) {const r = rr(3.8, 4.8); if (endN === 'cross') b.r[0] = r; if (endF === 'cross') b.r[1] = r; b.rG = [...b.r]; b.xb = 7.5 + rr(14.5, 16);}
-    return b;}
+    return Object.assign(b, x);}
   // Blöcke zwischen den Kreuzungen (1 m Abstand zur Querstraße, dazu 0,3 m für Vorsprünge)
   const BLOCKS = [[-6, -56.7, 'free', 'cross'], [-71.3, -126.7, 'cross', 'cross'], [-141.3, -258, 'cross', 'free']], all = [];
   for (const s of [1, -1]) for (const [za, zb, eN, eF] of BLOCKS) {
