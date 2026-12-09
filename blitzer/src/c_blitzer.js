@@ -5,7 +5,7 @@ import {signDraw} from './common.js';
 export function buildBlitzer(ctx, o = {}) {
   const {THREE, scene, rbox, add, std, canvasTex, glowSprite, RED, PI} = ctx;
   // ---------------------------------------------------------------- Schild 50 am Mast
-  const sign = new THREE.Group(); sign.position.set(4.1, 0.14, -12); sign.rotation.y = -0.12; scene.add(sign);
+  const sign = new THREE.Group(); sign.position.set(4.1, 0.14, -14); sign.rotation.y = -0.12; scene.add(sign);
   add(sign, new THREE.CylinderGeometry(0.045, 0.05, 2.75, 14), std(0xa9adb5, {metalness: 0.6, roughness: 0.4}), 0, 1.375, -0.03);
   add(sign, new THREE.CylinderGeometry(0.085, 0.085, 0.06, 16), std(0x8d9198, {metalness: 0.5}), 0, 0.03, -0.03);
   for (const y of [2.32, 2.78]) add(sign, new THREE.BoxGeometry(0.12, 0.05, 0.05), std(0x8d9198, {metalness: 0.5}), 0, y, 0.0);    // Schellen
@@ -38,7 +38,7 @@ export function buildBlitzer(ctx, o = {}) {
   const poolT = canvasTex(256, 256, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,40,55,0.55)'); gr.addColorStop(1, 'rgba(255,40,55,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({map: poolT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0}));
   pool.rotation.x = -PI / 2; pool.position.set(2.6, 0.02, -20.5); scene.add(pool);
-  const flash = {v: 0, set(v) {this.v = v; lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * (o.light ?? 70); pool.material.opacity = v * 0.9;}};
+  const flash = {v: 0, set(v) {this.v = v; lensM.emissiveIntensity = 0.25 + v * 7; glow.material.opacity = v; glow.scale.setScalar(0.5 + v * 0.75); L.intensity = v * (o.light ?? 36); pool.material.opacity = v * 0.6;}};
   flash.set(o.flash ?? 0);
   return {sign, pillar: P, lens, flash, flashWorld: () => lens.getWorldPosition(new THREE.Vector3())};
 }

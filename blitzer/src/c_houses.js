@@ -116,15 +116,15 @@ export function buildHouses(ctx, opt = {}) {
   const MS = {}, mat = (k, p, sh = true, uv = 0) => {MS[k] = {m: new THREE.MeshStandardMaterial({roughness: 0.85, ...p}), sh, uv};};
   const dec = {polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4};                          // Flächen kurz vor einer Wand: kein Flimmern
   const E = (c, i, x = {}) => ({color: 0x000000, emissive: c, emissiveIntensity: i, roughness: 0.9, ...x});
-  [['plW', 0xf3f0ea], ['plC', 0xece2cb], ['plG', 0xd6d6d2], ['plS', 0xdcc9a8], ['plSage', 0xb8c6ac], ['plBlue', 0xafbac7]].forEach(([k, c]) => mat(k, {color: c, map: grain, envMapIntensity: 1.3}, true, 3));
-  mat('conc', {color: 0xd3d1cc, map: concT, envMapIntensity: 1.3}, true, 2.4); mat('brickS', {map: brickS}, true, 1); mat('brickA', {map: brickA}, true, 1); mat('wood', {map: woodT, roughness: 0.75}, true, 2);
+  [['plW', 0xf3f0ea], ['plC', 0xece2cb], ['plG', 0xd6d6d2], ['plS', 0xdcc9a8], ['plSage', 0xb8c6ac], ['plBlue', 0xafbac7]].forEach(([k, c]) => mat(k, {color: c, map: grain, envMapIntensity: 2.1}, true, 3));
+  mat('conc', {color: 0xd3d1cc, map: concT, envMapIntensity: 2.1}, true, 2.4); mat('brickS', {map: brickS, envMapIntensity: 1.5}, true, 1); mat('brickA', {map: brickA, envMapIntensity: 1.5}, true, 1); mat('wood', {map: woodT, roughness: 0.75}, true, 2);
   mat('metA', {color: 0x5a5d65, map: seamT, roughness: 0.55, metalness: 0.45}, true, 2); mat('stD', {color: 0x616469, map: grain, roughness: 0.6}, true, 2); mat('stL', {color: 0xd2cab9, map: grain, roughness: 0.7}, true, 2);
   mat('frA', {color: 0x35383f, roughness: 0.5, metalness: 0.5}); mat('frW', {color: 0xefefeb, roughness: 0.5}); mat('frB', {color: 0x80705c, roughness: 0.45, metalness: 0.6}); mat('frL', {color: 0xbcbfc4, roughness: 0.4, metalness: 0.6});
-  mat('gl1', {color: 0x1b2433, roughness: 0.05, metalness: 0.25, envMapIntensity: 2.4, ...dec}, false); mat('gl2', {color: 0x262d3a, roughness: 0.1, metalness: 0.35, envMapIntensity: 2.2, ...dec}, false);
-  mat('rail', {color: 0xd2e2ec, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.6}, false);
+  mat('gl1', {color: 0x1b2433, roughness: 0.36, metalness: 0.2, envMapIntensity: 2.4, ...dec}, false); mat('gl2', {color: 0x262d3a, roughness: 0.38, metalness: 0.3, envMapIntensity: 2.2, ...dec}, false);
+  mat('rail', {color: 0xdde9f0, roughness: 0.32, metalness: 0.1, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.6}, false);
   mat('frost', {color: 0xe2e8ec, roughness: 0.4, transparent: true, opacity: 0.82, side: THREE.DoubleSide}, false);
-  mat('sgl', {color: 0xb6c6d4, roughness: 0.03, transparent: true, opacity: 0.14, depthWrite: false, envMapIntensity: 2.5}, false);
-  mat('lit', {color: 0x101214, emissive: 0xffffff, emissiveMap: LIT, emissiveIntensity: 1.05, roughness: 0.18, ...dec}, false);
+  mat('sgl', {color: 0xb6c6d4, roughness: 0.26, transparent: true, opacity: 0.14, depthWrite: false, envMapIntensity: 2.5}, false);
+  mat('lit', {}, false); MS.lit.m = new THREE.MeshLambertMaterial({color: 0x101214, emissive: 0xffffff, emissiveMap: LIT, emissiveIntensity: 1.05, ...dec});   // ohne Glanz: kein Sonnenreflex mit Bloom
   mat('bl', {color: 0xc4c8cc, map: blT, roughness: 0.55, metalness: 0.3, ...dec}, false);
   mat('sbk', E(0xffffff, 0.95, {emissiveMap: SHOPT, ...dec}), false); mat('siw', E(0xf1d6b0, 0.6, dec), false); mat('sin', E(0xe6ecf0, 0.62, dec), false);
   mat('sce', E(0xfff0d8, 0.95), false); mat('scn', E(0xf6f9ff, 1.0), false); mat('sfl', E(0x8d6c4f, 0.5), false);
@@ -147,7 +147,7 @@ export function buildHouses(ctx, opt = {}) {
     geoAt(k, F, r ? rbox(u1 - u0, y1 - y0, w1 - w0, r) : new THREE.BoxGeometry(u1 - u0, y1 - y0, w1 - w0), (u0 + u1) / 2, (y0 + y1) / 2, (w0 + w1) / 2);};
   const setUV = (g, q) => {const a = g.attributes.uv; for (let i = 0; i < a.count; i++) a.setXY(i, q[0] + a.getX(i) * (q[2] - q[0]), q[1] + a.getY(i) * (q[3] - q[1]));};
   const pl = (k, F, u0, u1, y0, y1, w, q) => {if (u1 - u0 < 0.01) return; const g = new THREE.PlaneGeometry(u1 - u0, y1 - y0); if (q) setUV(g, q); geoAt(k, F, g, (u0 + u1) / 2, (y0 + y1) / 2, w);};
-  const plU = (k, F, u, d, w0, w1, y0, y1) => {const g = new THREE.PlaneGeometry(w1 - w0, y1 - y0); g.rotateY(d * PI / 2); geoAt(k, F, g, u, (y0 + y1) / 2, (w0 + w1) / 2);};   // Normale ±u
+  const plU = (k, F, u, d, w0, w1, y0, y1, q) => {const g = new THREE.PlaneGeometry(w1 - w0, y1 - y0); if (q) setUV(g, q); g.rotateY(d * PI / 2); geoAt(k, F, g, u, (y0 + y1) / 2, (w0 + w1) / 2);};   // Normale ±u
   const plY = (k, F, u0, u1, w0, w1, y, d) => {const g = new THREE.PlaneGeometry(u1 - u0, w1 - w0); g.rotateX(-d * PI / 2); geoAt(k, F, g, (u0 + u1) / 2, y, (w0 + w1) / 2);};  // Normale ±y
   const W2 = (b, a, v) => [b.o[0] + a * b.dA[0] + v * b.dB[0], b.o[1] + a * b.dA[1] + v * b.dB[1]];
   const kOf = r => Math.max(2, Math.min(16, Math.round(r * 3.2)));
@@ -229,7 +229,7 @@ export function buildHouses(ctx, opt = {}) {
     bx('mail', F, u0, u0 + 0.1, 0.95, 1.5, wn + 0.12, wn + 0.62); for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) bx('blk', F, u0 + 0.1, u0 + 0.108, 1.38 - r * 0.15, 1.395 - r * 0.15, wn + 0.17 + c * 0.24, wn + 0.33 + c * 0.24);
     bx('mail', F, u1 - 0.04, u1, 1.15, 1.55, wn + 0.12, wn + 0.3); for (let r = 0; r < 4; r++) bx('lamp', F, u1 - 0.05, u1 - 0.04, 1.47 - r * 0.08, 1.49 - r * 0.08, wn + 0.2, wn + 0.22);
     const cw = Math.min(0.58, b.xg - 6.92, b.maxOut); bx(b.canM, F, u0 - 0.2, u1 + 0.2, 2.62, 2.72, 0, cw, 0.03); for (const d of [-0.45, 0.45]) plY('lamp', F, um + d - 0.06, um + d + 0.06, cw / 2 - 0.06, cw / 2 + 0.06, 2.615, -1);
-    bx('frA', F, u1 + 0.06, u1 + 0.36, 2.05, 2.28, 0, 0.025); pl('num', F, u1 + 0.07, u1 + 0.35, 2.06, 2.27, 0.03, numUV(b.no));}
+    bx('frA', F, u1 - 0.025, u1, 1.92, 2.15, -0.52, -0.22); plU('num', F, u1 - 0.03, -1, -0.51, -0.23, 1.93, 2.14, numUV(b.no));}   // Hausnummer innen an der Nische
   function furnish(F, u0, u1, t) {const W = u1 - u0, n = Math.max(1, Math.round(W / 1.5));                                                // angedeutete Einrichtung
     for (let j = 0; j < n; j++) {const u = u0 + (j + 0.5) * W / n; bx('frA', F, u - 0.006, u + 0.006, 2.58, 3.08, -1.06, -1.04); geoAt('lamp', F, new THREE.SphereGeometry(0.11, 12, 8), u, 2.48, -1.05);}
     const cyl = (k, u, y, w, r, h) => geoAt(k, F, new THREE.CylinderGeometry(r, r, h, 12), u, y + h / 2, w);
@@ -326,7 +326,7 @@ export function buildHouses(ctx, opt = {}) {
     tree(s * rr(12, 14), zc, rr(6.5, 8.5), cr, xmasTree); tree(s * rr(17, 20), zc + rr(-0.5, 0.5), rr(7, 9.5), cr, false);}
 
   // ================================================================ Bebauung der Hauptstraße
-  const WM = {T1: ['plW', 'plC', 'conc', 'plG'], T1b: ['plW', 'plC', 'plSage', 'conc'], T2: ['brickS', 'brickA', 'plC', 'plSage', 'plBlue', 'plS'], T3: ['plW', 'plC', 'plG', 'plS', 'wood'], T4: ['metA', 'plG', 'plBlue'], T5: ['plC', 'plS', 'plSage', 'brickS', 'plW']};
+  const WM = {T1: ['plW', 'plC', 'conc', 'plG'], T1b: ['plW', 'plC', 'plSage', 'conc'], T2: ['brickS', 'brickS', 'plC', 'plSage', 'plBlue', 'plS', 'brickA'], T3: ['plW', 'plC', 'plG', 'plS', 'wood'], T4: ['metA', 'plG', 'plBlue', 'conc'], T5: ['plC', 'plS', 'plSage', 'brickS', 'plW']};
   const no = {1: 1, '-1': 2}, prefShop = {1: [0, 1, 2, 9], '-1': [4, 5, 6, 3]}, recent = {1: [], '-1': []};
   const nextShop = s => {let t = prefShop[s].shift(); while (t === undefined || recent[s].includes(t)) {t = Math.floor(rnd() * 12); if (!recent[s].includes(t)) break;} recent[s].push(t); if (recent[s].length > 5) recent[s].shift(); return t;};
   let id = 0, lastTyp = '';
@@ -334,7 +334,7 @@ export function buildHouses(ctx, opt = {}) {
     let typ = x.typ || (corner ? (ch(0.5) ? 'T1' : 'T1b') : pick(['T1', 'T2', 'T2', 'T3', 'T3', 'T4', 'T5', 'T5'])); if (!corner && !x.typ && typ === lastTyp) typ = pick(['T2', 'T3', 'T5']); lastTyp = typ;
     const b = {id: id++, o: [0, 0], dA: [s, 0], dB: [0, 1], s, zn, zf, endN, endF, typ, gf: 'shop', gfH: pick([4.1, 4.2, 4.35]), fh: 3.2, xg: 7.5, xf: 7.5, xb: 7.5 + rr(11.5, 14), litF: rr(0.6, 1.4),
       lod: zn < -150, maxOut: 0.6, r: [0, 0, 0, 0], nUp: x.nUp || (corner ? ri(4, 5) : pick([2, 3, 3, 4, 4, 4, 5, 5])), doorEnd: ch(0.5), no: no[s]};
-    no[s] += 2; b.wallM = pick(WM[typ]); b.glM = pick(['gl1', 'gl2']); b.frM = pick(['frA', 'frA', 'frB', 'frW', 'frL']); b.gfM = pick(['stD', 'stD', 'stL', 'metA']); b.capM = pick(['frL', 'frA']);
+    no[s] += 2; b.wallM = pick(WM[typ]); b.glM = pick(['gl1', 'gl2']); b.frM = pick(['frA', 'frA', 'frB', 'frW', 'frL']); b.gfM = pick(['stL', 'stL', 'stD', 'metA', typ === 'T2' || typ === 'T5' ? b.wallM : 'stL']); b.capM = pick(['frL', 'frA']);
     b.slabM = pick(['plW', 'conc']); b.finM = b.wallM === 'metA' ? pick(['wood', 'frW']) : pick(['wood', 'frW', 'frB']); b.erkM = pick(['wood', 'metA', 'frB', 'plW']); b.doorM = pick(['wood', 'frA', 'frB']); b.canM = pick(['frA', 'frW']);
     b.ledgeM = b.wallM.startsWith('brick') ? 'conc' : 'frW'; b.ledge = typ === 'T2' && ch(0.5); b.staffel = typ !== 'T4' && ch(corner ? 0.6 : 0.5);
     b.shops = [nextShop(s), nextShop(s)]; b.shopX = pick([1, 9, 11, 8, 6]);

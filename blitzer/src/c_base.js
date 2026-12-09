@@ -4,7 +4,7 @@
 //
 // Koordinaten in Metern: die Straße läuft von z = +5 nach z = -260 (Fahrtrichtung -z). Fahrbahn x -3.5 … 3.5 (Mittellinie x = 0),
 // Bordstein bei |x| = 3.55, Gehweg bis |x| = 6.5, Bauflucht ab |x| = 7.5. Querstraßen bei z -58 … -70 und -128 … -140.
-// Frei halten (Szene in s6.js): Blitzersäule bei (4.15, -24), Schild „50“ bei (4.1, -12), Gegenverkehr auf der linken Spur bei z -46.
+// Frei halten (Szene in s6.js): Blitzersäule bei (4.15, -24), Schild „50“ bei (4.1, -14), Gegenverkehr auf der linken Spur bei z -46.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -16,7 +16,7 @@ export {THREE, BGU};
 export const W = 1080, H = 1920, PI = Math.PI, RED = 0xE01E2B;
 export const ROAD = {half: 3.5, curb: 3.55, walk: 6.5, build: 7.5, z0: 5, z1: -260};
 export const CROSS = [[-70, -58], [-140, -128]];
-export const KEEP = [{x: 4.15, z: -24, r: 2.2, what: 'Blitzersäule'}, {x: 4.1, z: -12, r: 1.2, what: 'Schild 50'}, {x: -1.8, z: -46, r: 3.2, what: 'Gegenverkehr'}];
+export const KEEP = [{x: 4.15, z: -24, r: 2.2, what: 'Blitzersäule'}, {x: 4.1, z: -14, r: 1.2, what: 'Schild 50'}, {x: -1.8, z: -46, r: 3.2, what: 'Gegenverkehr'}];
 export const CAM = {pos: [1.38, 1.22, 0], look: [1.1, 0.95, -30], fov: 72};
 export const inCross = (z, m = 0) => CROSS.some(([a, b]) => z > a - m && z < b + m);
 
@@ -71,7 +71,8 @@ export async function base(o = {}) {
     for (let i = 0; i < 3000; i++) {g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(R() * w, R() * h, 2, 2);}}, {rep: [2, 90]});
   for (const s of [-1, 1]) {
     for (const [za, zb] of SEG) {const len = za - zb, zc = (za + zb) / 2;
-      const wk = add(scene, new THREE.BoxGeometry(ROAD.walk - ROAD.curb, 0.14, len), std(0xffffff, {map: pave, roughness: 0.9}), s * (ROAD.curb + ROAD.walk) / 2, 0.07, zc, false); wk.material.map.repeat.set(2, len / 3);
+      const PW = ROAD.build + 0.05;                                                                                                                       // Pflaster bis an die Hauswand
+      const wk = add(scene, new THREE.BoxGeometry(PW - ROAD.curb, 0.14, len), std(0xffffff, {map: pave, roughness: 0.9}), s * (ROAD.curb + PW) / 2, 0.07, zc, false); wk.material.map.repeat.set(2, len / 3);
       add(scene, rbox(0.24, 0.16, len, 0.04), std(0xc9c9cf, {roughness: 0.7}), s * ROAD.curb, 0.08, zc, false);
       add(scene, new THREE.BoxGeometry(40, 0.12, len), std(0x6f7a6a), s * (ROAD.walk + 20), 0.06, zc, false);}}
   // ---------------------------------------------------------------- Rendern mit leichtem Bloom
