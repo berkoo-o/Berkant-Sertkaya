@@ -18,7 +18,7 @@ def smooth_bed(x):
         return np.sqrt((c[hi] - c[lo]) / np.maximum(hi - lo, 1)) + 1e-9
     fast, slow = rms(0.04), rms(1.5); return x * np.minimum(1.0, 1.41 * slow / fast)
 d = END_V + 0.4; bed = smooth_bed(lp(cut(g('interior'), 117.0, d, 0.3, 0.8), 1600)); bed /= np.max(np.abs(bed)); t = np.arange(len(bed)) / SR
-m.add(bed * env(t, [(0, 0), (0.4, 0.5), (5.4, 0.5), (6.2, 1), (13.1, 1), (13.9, 0.5), (28.2, 0.5), (29.0, 1), (52.8, 1), (53.8, 0.5), (55.3, 0.3), (58.7, 0.3), (61.7, 0.5), (66.4, 0.5), (67.4, 0.62), (72.4, 0.62), (73.6, 0.42), (d, 0.35)]), -0.15, 0.09)   # beim Halt an der Polizei am leisesten, im Rathaus-Durchgang etwas voller
+m.add(bed * env(t, [(0, 0), (0.4, 0.5), (5.4, 0.5), (6.2, 1), (13.1, 1), (13.9, 0.5), (28.2, 0.5), (29.0, 1), (52.8, 1), (53.8, 0.5), (55.3, 0.3), (59.1, 0.3), (62.0, 0.5), (66.7, 0.5), (67.7, 0.62), (73.2, 0.62), (74.3, 0.42), (d, 0.35)]), -0.15, 0.09)   # beim Halt an der Polizei am leisesten, im Rathaus-Durchgang etwas voller
 # Handy: Warnton der Blitzer-App, wenn die Warnung erscheint, und beim Bußgeld-Bildschirm (im Hook nicht, da ist die Kamera draußen und das Handy nicht zu sehen)
 nt = g('notify')
 for tt, gg, r in [(30.5, 0.08, 1.0), (46.4, 0.09, 1.0), (49.95, 0.1, 0.89)]: m.add(rate(nt, r), tt, gg)
@@ -33,11 +33,11 @@ for tt, i in [(13.3, 1), (28.5, 0), (53.0, 1)]: m.whoosh(tt, 0.032, i)
 # Bußgeldbescheid (nur beim dritten Blitz mit Punkt): Papier gleitet ins Auto
 m.add(g('letter'), 39.72 - 0.12, 0.08)
 # Einfahrt unter das Rathaus
-m.whoosh(66.3, 0.03, 0)
+m.whoosh(66.6, 0.03, 0)
 # Gegenverkehr: Vorbeifahren mit der Spitze genau dann, wenn das Auto die Kamera passiert (Zeiten wie der Plan in src/fahrt.js);
-# drinnen gedämpft durch die Scheiben, draußen (Transporter, Bus) offener; der Bus tiefer
+# drinnen gedämpft durch die Scheiben, draußen (Transporter) offener; der Bus tiefer
 pb, pbo = lp(g('passby'), 2400), lp(g('passby'), 5500)
-for tt, gg, r, x in [(8.5, 0.07, 1.0, pb), (18.8, 0.05, 1.05, pbo), (24.0, 0.06, 0.82, pbo), (31.0, 0.06, 1.0, pb), (37.5, 0.055, 0.95, pb), (44.0, 0.05, 1.02, pb)]:
+for tt, gg, r, x in [(8.5, 0.07, 1.0, pb), (18.8, 0.05, 1.05, pbo), (48.0, 0.06, 0.82, pb), (31.0, 0.06, 1.0, pb), (37.5, 0.055, 0.95, pb), (44.0, 0.05, 1.02, pb)]:
     m.add(rate(x, r), tt - 1.55 / r, gg)
 # Frage-Karte mit A und B
 m.pop(67.5, 0.045, 1.0); m.click(72.05, 0.08, 2); m.click(73.65, 0.08, 0)

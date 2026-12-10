@@ -37,20 +37,19 @@ Jetzt zur App. Wer während der Fahrt eine Blitzer-App nutzt, zahlt 75 Euro und 
 [curious] Und was meinst du? Sind Blitzer Abzocke, oder machen sie unsere Straßen sicherer? Schreib A für Abzocke oder B für Sicherheit.
 ```
 
-## E Szenenplan (umgesetzt als Cockpit-Fahrt, Stil 6 in hell, vom Nutzer am 09.12.2026 freigegeben)
+## E Szenenplan (Cockpit-Fahrt, Stil 6 in hell, Fassung 3 vom 10.12.2026)
 
-Das ganze Video ist eine einzige ruhige Fahrt aus der Sicht des Fahrers durch eine weihnachtliche Innenstadt zur blauen Stunde (`blitzer/fahrt.html`, `src/fahrt.js`, 78,3 s). Links und rechts stehen moderne, abgerundete Häuser mit Balkonen, Läden und begrünten Dächern, über der Straße hängen Lichterketten mit Sternen. Im Head-up-Display stehen Tempo und das 50er-Schild, rechts steckt das Handy mit der Blitzer-App in der Halterung. Es gibt keine Schnitte, die Stationen kommen nacheinander am Straßenrand vorbei:
+Das ganze Video ist eine einzige ruhige Fahrt ohne Schnitte durch eine weihnachtliche Innenstadt zur blauen Stunde (`blitzer/fahrt.html`, `src/fahrt.js`, 78,3 s). Links und rechts stehen moderne, abgerundete Häuser mit Balkonen, Läden und begrünten Dächern, über der Straße hängen Lichterketten mit Sternen. Im Head-up-Display stehen Tempo und das 50er-Schild, rechts steckt das Handy mit der Blitzer-App in der Halterung.
 
-Fassung 2 (09.12.2026, Wunsch des Nutzers „viel zu eintönig, da passiert nichts“ und „die Münzen sehen nicht gut aus“): Die Sicht bleibt im Cockpit, aber an jeder Station passiert etwas. Die Münzen sind ganz entfallen.
+Fassung 1 war dem Nutzer zu eintönig, Fassung 2 (mehr Action im Cockpit) zu voll und zu unruhig („Jetzt passiert zu viel, geh mal auch aus dem Auto raus, die Lichter flackern“). Fassung 3 ist ruhiger: weniger Lichter, kein Flackern, weniger Bewegung, und die Kamera verlässt das Auto ohne Schnitt, indem sie durch das offene Fahrerfenster hinaus- und wieder hineinschwebt (Wahl des Nutzers). Überholen, Warnblinker, Paketbote, Blinker, Sirene und zwei der drei Bußgeldbescheide sind entfallen.
 
-1. **Hook (0–5 s):** Die Blitzersäule rechts blitzt rot bei 63 km/h, und sofort springt das Blitzerfoto ins Bild: unser Auto von vorn mit dem Fahrer hinter der Scheibe, schwarz-weiß, mit Datenleiste „09.12.2026 17:42:08, 63 km/h, zul. 50 km/h“. Das Handy warnt „Blitzer in … m“.
-2. **4.756 Blitzer (5–12,7 s):** Im Head-up-Display zeichnet sich der Umriss Deutschlands, darin erscheinen 4.756 rote Punkte. Danach blitzen rechts nacheinander ein Blitzer auf dem Stativ und ein Blitzer-Anhänger, dann alle drei zusammen.
-3. **Hamburg und Berlin (12,7–22,2 s):** Vor uns steht ein Lieferwagen mit Warnblinker in zweiter Reihe, ein Paketbote steht mit einem Paket auf dem Gehweg. Der Blinker tickt, und wir überholen, kurz nachdem ein Transporter entgegengekommen ist. Die große Zahl zählt bis 41,8 und dann bis 37,9 Millionen Euro.
-4. **Bielefelder Berg (22,2–29,7 s):** Wir ordnen uns wieder rechts ein, gleich danach kommt der Bus entgegen. Die Zahl zählt bis 67 Millionen Euro.
-5. **Bußgelder (29,8–46,3 s):** Das Handy warnt vor der zweiten Säule, das Auto wird schneller (60, 65, 74 km/h), und nach jedem der drei Blitze fliegt ein Bußgeldbescheid von rechts ins Auto (30 €, 50 €, 115 € + 1 Punkt), schwebt kurz lesbar und rutscht auf den Beifahrersitz. Am Ende der Straße erscheint das Rathaus mit Uhr.
-6. **Blitzer-App (46,4–60,5 s):** Vor dem Rathaus steht ein Polizeiauto mit Blaulicht, ein Polizist hält die Kelle hoch. Wir blinken, fahren rechts ran und halten. Der Polizist geht vor dem Auto zur Fahrerseite, das Handy zeigt „75 € + 1 Punkt“, danach „75 € > 50 €“.
-7. **Allgemeiner Haushalt (60,5–67 s):** Wir fahren weiter, direkt auf den Schriftzug „RATHAUS“ zu und unter dem Rathaus hindurch.
-8. **Frage (67–75,3 s):** Während wir aus der Durchfahrt kommen, erscheint die Karte „A Abzocke / B Sicherheit“, das Auto rollt langsam aus. Danach die schlichte 2D-Outro mit dem roten Punkt.
+1. **Hook (0–6,5 s), draußen:** Die Kamera steht schräg hinter unserem Auto. Die Blitzersäule rechts blitzt rot bei 63 km/h, und das Blitzerfoto springt ins Bild: unser Auto von vorn mit dem Fahrer hinter der Scheibe, schwarz-weiß, mit Datenleiste „09.12.2026 17:42:08, 63 km/h, zul. 50 km/h“. Dann schwebt die Kamera durch das offene Fahrerfenster auf den Fahrersitz.
+2. **4.756 Blitzer (6,5–13 s), im Cockpit:** Im Head-up-Display zeichnet sich der Umriss Deutschlands, darin erscheinen 4.756 rote Punkte. Danach blitzen rechts nacheinander ein Blitzer auf dem Stativ und ein Blitzer-Anhänger.
+3. **Hamburg, Berlin und Bielefelder Berg (13–29,4 s), draußen:** Die Kamera schwebt durch das Fenster hinaus und steigt hinter dem Auto auf gut 4,5 m. Man sieht das Auto von schräg oben in der Straße, ein Transporter kommt entgegen, die großen Zahlen zählen bis 41,8, 37,9 und 67 Millionen Euro. Danach senkt sich die Kamera und schwebt wieder hinein.
+4. **Bußgelder (29,4–46,3 s), im Cockpit:** Das Handy warnt vor der zweiten Säule, das Auto wird schneller (60, 65, 74 km/h), und die Säule blitzt bei 30, 50 und 115 Euro. Nur beim dritten Blitz fliegt der Bußgeldbescheid „115 € + 1 Punkt“ ins Auto. Am Ende der Straße erscheint das Rathaus mit Uhr.
+5. **Blitzer-App (46,4–60,5 s):** Ein Bus kommt entgegen, das Handy warnt „Blitzer in 300 m“. Vor dem Rathaus steht ein Polizeiauto mit sanft leuchtendem Blaulicht, ein Polizist hält die Kelle hoch. Die Kamera schwebt hinaus und zieht sich hinter das Auto zurück, sodass Auto, Polizist, Polizeiauto und Rathaus zusammen im Bild sind. Das Auto fährt rechts ran und hält, der Polizist geht über den Bordstein zur Beifahrerseite und bleibt dort auf dem Gehweg stehen, als wir weiterfahren.
+6. **Allgemeiner Haushalt (60,5–67 s), draußen:** Das Auto fährt weiter, direkt auf den Schriftzug „RATHAUS“ zu und in die beleuchtete Durchfahrt unter dem Rathaus.
+7. **Frage (67–75,3 s):** Die Kamera bleibt ruhig stehen, das Auto rollt durch die Durchfahrt davon, und die Karte „A Abzocke / B Sicherheit“ erscheint. Danach die schlichte 2D-Outro mit dem roten Punkt.
 
 ## F Higgsfield-Prompts (nur für Referenzbilder, Kosten vorher nennen)
 
@@ -59,19 +58,21 @@ Fassung 2 (09.12.2026, Wunsch des Nutzers „viel zu eintönig, da passiert nich
 
 ## G Animations- und Kameraanweisungen
 
-- Die Kamera sitzt fest auf dem Fahrersitz. Beim Überholen und beim Ranfahren an die Polizei wechselt das Auto ruhig die Spur, und der Blick dreht dabei leicht in die Fahrtrichtung. Das Tempo folgt einem ruhigen Profil ohne Ruckler, bei der Polizei steht das Auto gut drei Sekunden still.
-- Der rote Blitz ist der rote Faden: Säulen, Stativ und Anhänger blitzen rot, dazu sind der Ring des 50er-Schilds und die Blitzer-Punkte der HUD-Karte rot.
-- Das Blitzerfoto wird beim Laden einmal aus Sicht der Säule gerendert (Auto von außen mit Fahrer), die Bußgeldbescheide sind Teil des Innenraums und kommen nie durch Armaturenbrett, Handy oder A-Säule.
-- Gegenverkehr fährt nur auf seiner Spur und ist frei, solange wir überholen. Lieferwagen, Polizeiauto, Polizist und Paketbote stehen so, dass unser Auto sie nie berührt, Fußgänger laufen nie durch sie hindurch (Prüfung mit `window.CHECK`). Die Kelle verdeckt den Schriftzug „RATHAUS“ nicht.
-- Das Head-up-Display zeigt das Tempo, das zur Geschichte passt (63 km/h im Hook, 74 km/h bei 115 Euro, 0 km/h beim Halt), und die grünen Blinkerpfeile. Das Handy wechselt zwischen Sperrbildschirm, Warnung und Bußgeld.
-- Titel, große Zahlen, Untertitel und Quellenzeile wie im Kanal-Standard. Der Titel „Allgemeiner Haushalt“ kommt erst, wenn der Schriftzug „RATHAUS“ aus dem Bild ist. Die Frage-Karte ist deckend weiß.
+- Die Kamera folgt einer weichen Bahn im Bezugssystem des Autos (Hermite-Kurve durch Schlüsselpunkte, an den Haltepunkten ohne Ruck). Im Cockpit sitzt sie fest auf dem Fahrersitz, draußen schwebt sie schräg hinter und über dem Auto. Hinaus und hinein geht es immer durch das offene Fahrerfenster, nie durch Säulen, Dach oder Scheiben. Am Ende bleibt die Kamera sanft stehen, und das Auto fährt allein weiter.
+- Unser Auto ist von außen vollständig gebaut (`src/c_ego.js`): moderne Limousine mit Glasdach, LED-Scheinwerfern, dunkel getönten Rückleuchten, Fahrer am Lenkrad und offenem Fahrerfenster. Kein Rot außer dem roten Faden.
+- Der rote Blitz ist der rote Faden: Säulen, Stativ und Anhänger blitzen rot, dazu sind der Ring des 50er-Schilds und die Blitzer-Punkte der HUD-Karte rot. Die Blitze sind weich und kurz, das Blaulicht leuchtet nur sanft im Wechsel.
+- Lichter flackern nicht: Leuchtpunkte werden nie kleiner als 3 Pixel gezeichnet (sonst funkeln sie zwischen zwei Bildern), nur jede zweite Lichterkette und jede zweite Birne leuchtet, das Glühen ist schwächer.
+- Das Blitzerfoto wird beim Laden einmal aus Sicht der Säule gerendert (Auto von außen mit Fahrer), der Bußgeldbescheid kommt nie durch Armaturenbrett, Handy oder A-Säule.
+- Gegenverkehr fährt nur auf seiner Spur, Polizeiauto und Polizist stehen so, dass unser Auto sie nie berührt, Fußgänger laufen nie durch etwas hindurch, und die Kamera steckt nie in einem Auto, einer Person oder unserer Karosserie (Prüfung mit `window.CHECK`). Die Kelle verdeckt den Schriftzug „RATHAUS“ nicht.
+- Das Head-up-Display zeigt das Tempo, das zur Geschichte passt (63 km/h im Hook, 74 km/h bei 115 Euro), es ist nur von innen zu sehen. Das Handy wechselt zwischen Sperrbildschirm, Warnung und Bußgeld.
+- Titel, große Zahlen, Untertitel und Quellenzeile wie im Kanal-Standard. Der Titel „Allgemeiner Haushalt“ kommt erst, wenn der Schriftzug „RATHAUS“ frei ist. Die Frage-Karte ist deckend weiß.
 
 ## H Übergänge und Sounddesign
 
-- Es gibt keine Schnitte. Unter dem ganzen Video liegt leise das Innengeräusch eines fahrenden Autos, beim Halt an der Polizei leiser und in der Rathaus-Durchfahrt etwas voller.
-- Jeder rote Blitz bekommt ein kurzes Blitzgeräusch mit leisem Auslöser, das Blitzerfoto einen kleinen Pop beim Erscheinen und einen leisen Whoosh beim Hinausgleiten, die HUD-Karte einen hellen Klick.
-- Das Blinkerrelais tickt im Takt der grünen Pfeile, die Bußgeldbescheide gleiten mit einem Papiergeräusch ins Auto, beim Ranfahren an die Polizei gibt es einen kurzen, gedämpften Sirenen-Stoß.
-- Das Handy macht bei jeder Warnung einen kurzen Hinweiston, vorbeifahrende Autos ein leises, gefiltertes Vorbeifahrgeräusch.
+- Es gibt keine Schnitte. Unter dem ganzen Video liegt leise das Innengeräusch eines fahrenden Autos, draußen nur halb so laut, beim Halt an der Polizei am leisesten und in der Rathaus-Durchfahrt etwas voller.
+- Jeder rote Blitz bekommt ein kurzes Blitzgeräusch mit leisem Auslöser, das Blitzerfoto einen kleinen Pop, die HUD-Karte einen hellen Klick.
+- Wenn die Kamera durchs Fenster hinaus- oder hineinschwebt, gibt es jeweils einen sehr leisen Whoosh des Nutzers (5,2 s, 13,3 s, 28,5 s, 53,0 s), dazu einen bei der Einfahrt unter das Rathaus.
+- Der Bußgeldbescheid gleitet mit einem Papiergeräusch ins Auto. Das Handy macht bei jeder Warnung einen kurzen Hinweiston (nur wenn es zu sehen ist), vorbeifahrende Autos ein leises Vorbeifahrgeräusch, drinnen gedämpft und draußen offener.
 - Frage-Karte mit Pop, Markieren von A und B mit den Klicks des Nutzers, Outro mit Whoosh und Glocke.
 - Musik „Radar Focus“ nach `kit/mix.py`, beide Fassungen −14 LUFS. Die genaue Liste steht in `SOUNDS.md`.
 

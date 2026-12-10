@@ -71,7 +71,9 @@ export function buildEgo(ctx, S, o = {}) {
     const mx = s < 0 ? XL - 0.13 : XR + 0.13; mk(rbox(0.2, 0.12, 0.11, 0.035), paint, mx, 1.03, -0.93);
     mk(new THREE.PlaneGeometry(0.17, 0.09), smoke, mx, 1.03, -0.874); mk(rbox(0.12, 0.035, 0.05, 0.012), dark, mx - s * 0.08, 0.985, -0.95);}
   mk(rbox(1.5, 0.045, 1.88, 0.022), paint, XC, ROOF + 0.0225, 0.37);              // Dach von z −0,56 bis 1,30
-  mk(rbox(1.36, 0.006, 1.2, 0.003), dark, XC, ROOF + 0.046, 0.45);                                       // Glasdach-Fläche dunkel
+  mk(rbox(1.36, 0.006, 1.2, 0.003), dark, XC, ROOF + 0.046, 0.45);                                       // Rahmen des Glasdachs
+  {const rg = new THREE.MeshStandardMaterial({color: 0x2a3a52, map: glT, emissive: 0xffffff, emissiveMap: glT, emissiveIntensity: 0.2, roughness: 0.12, metalness: 0.3});
+   const q = mk(new THREE.PlaneGeometry(1.28, 1.12), rg, XC, ROOF + 0.0495, 0.45); q.rotation.x = -PI / 2;}   // Glasdach mit Spiegelungen (sonst wirkt es von oben wie ein schwarzes Loch)
   face([V(-0.42, 0.885, -1.12), V(2 * XC + 0.42, 0.885, -1.12), V(2 * XC + 0.29, 1.535, -0.56), V(-0.29, 1.535, -0.56)], glass, V(0, 0.6, -1));   // Frontscheibe
   face([V(-0.32, ROOF + 0.005, 1.30), V(2 * XC + 0.32, ROOF + 0.005, 1.30), V(2 * XC + 0.43, BELT + 0.01, 1.88), V(-0.43, BELT + 0.01, 1.88)], glass, V(0, 0.6, 1), [[0, 1], [1, 1], [1, 0], [0, 0]]);    // Heckscheibe
   for (const [a, b] of [[V(-0.33, ROOF, 1.30), V(-0.44, BELT + 0.01, 1.88)], [V(2 * XC + 0.33, ROOF, 1.30), V(2 * XC + 0.44, BELT + 0.01, 1.88)]]) seg(a, b, 0.05, 0.03, dark, 0.012);   // Rahmen der Heckscheibe

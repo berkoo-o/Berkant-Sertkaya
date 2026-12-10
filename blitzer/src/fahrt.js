@@ -35,7 +35,7 @@ const BL = buildBlitzer(ctx, {flash: 0, light: 8});
 const EG = buildEgo(ctx, S);
 
 // ------------------------------------------------------------------ Fahrt: Geschwindigkeit (m/s) über der Stimm-Zeit, daraus die Position der Kamera (Fahrersitz) auf der Straße
-const SPK = [[0, 3.0], [2.6, 3.0], [4.6, 1.4], [10.4, 1.4], [13.0, 2.8], [29.8, 2.8], [33.5, 3.3], [39.6, 3.3], [44.0, 3.0], [52.0, 3.0], [55.2, 0], [58.6, 0], [61.6, 2.6], [69.5, 2.6], [73.5, 1.0], [END_V + 2, 0.6]];   // Halt bei der Polizei 55,2–58,6 s
+const SPK = [[0, 3.0], [2.6, 3.0], [4.6, 1.4], [10.4, 1.4], [13.0, 2.8], [29.8, 2.8], [33.5, 3.3], [39.6, 3.3], [44.0, 3.0], [52.0, 3.0], [55.2, 0], [59.0, 0], [61.8, 2.6], [69.5, 2.6], [73.5, 1.0], [END_V + 2, 0.6]];   // Halt bei der Polizei 55,2–59,0 s
 const speedAt = v => {if (v <= SPK[0][0]) return SPK[0][1]; for (let i = 0; i < SPK.length - 1; i++) {const [a, sa] = SPK[i], [b, sb] = SPK[i + 1]; if (v <= b) return lerp(sa, sb, sm(seg(v, a, b)));} return SPK[SPK.length - 1][1];};
 const DT = 0.01, ZT = []; {let z = 4; for (let i = 0; i <= (END_V + 1.5) / DT; i++) {ZT.push(z); z -= speedAt(i * DT) * DT;}}
 const camZ = v => {if (v <= 0) return ZT[0] - SPK[0][1] * v; const f = Math.min(v, END_V + 1.4) / DT, i = Math.floor(f); return lerp(ZT[i], ZT[i + 1], f - i);};
@@ -59,8 +59,8 @@ const RIG = [
   [13.45, [-0.5, 1.25, -0.02], IN.l], [14.1, [-1.25, 1.5, 0.45], [-0.2, 0.95, -20]], [15.5, [-1.55, 3.0, 2.6], [0.3, 0.5, -12]], [17.4, [-0.75, 4.5, 4.3], [0.4, 0.0, -7]],
   [21.5, [-0.6, 4.7, 4.6], [0.4, 0.0, -7.5]], [25.5, [-0.8, 4.55, 4.4], [0.4, 0.05, -7]], [27.3, [-1.55, 2.9, 2.5], [0.2, 0.6, -14]], [28.35, [-1.2, 1.5, 0.6], [-0.15, 0.95, -20]],
   [28.9, [-0.5, 1.25, 0.06], IN.l], [29.35, IN.p, IN.l, 1], [52.6, IN.p, IN.l, 1],
-  [53.05, [-0.5, 1.25, -0.02], IN.l], [53.75, [-1.3, 1.55, 0.5], [-0.1, 0.95, -18]], [55.3, [-2.3, 2.8, 4.2], [1.0, 0.9, -9]], [58.6, [-2.3, 3.6, 5.0], [1.0, 0.95, -10]],
-  [62.0, [-1.8, 4.2, 6.4], [0.9, 1.3, -16]], [66.0, [-1.3, 4.3, 6.8], [0.8, 1.8, -18]], [END_V + 0.5, [-1.1, 4.7, 7.5], [0.8, 2.2, -20]]];
+  [53.05, [-0.5, 1.25, -0.02], IN.l], [53.75, [-1.3, 1.55, 0.5], [-0.1, 0.95, -18]], [55.3, [-1.1, 3.4, 5.8], [0.3, 0.9, -10]], [58.6, [-0.2, 5.0, 10.0], [0.6, 0.5, -8]],
+  [62.0, [-0.6, 4.8, 9.0], [0.6, 1.3, -16]], [66.0, [-1.3, 4.3, 6.8], [0.8, 1.8, -18]], [END_V + 0.5, [-1.1, 4.7, 7.5], [0.8, 2.2, -20]]];
 const rigAt = v => {const K = RIG, n = K.length; if (v <= K[0][0]) return [K[0][1], K[0][2]]; if (v >= K[n - 1][0]) return [K[n - 1][1], K[n - 1][2]];
   let i = 0; while (K[i + 1][0] < v) i++;
   const out = [1, 2].map(c => [0, 1, 2].map(k => {const P = j => K[j][c][k], T = j => K[j][0];
@@ -130,7 +130,7 @@ const flashV = u => u < 0 ? 0 : u < 0.06 ? sm(u / 0.06) : Math.exp(-(u - 0.06) /
 // ------------------------------------------------------------------ Verkehr, Fußgänger, Radfahrer
 // Gegenverkehr: jedes Auto fährt mit eigener Geschwindigkeit und begegnet der Kamera zu einer festen Zeit; zwei Kopien verlängern den Verkehr bis etwa 44 s
 const CARS = []; {const byName = Object.fromEntries(S.cars.map(e => [e.name, e]));
-  const plan = [['Gegenverkehr 1', 8.5, 12], ['Transporter', 18.8, 11], ['Bus', 24.0, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // Bus und Transporter, während die Kamera hoch über dem Auto ist
+  const plan = [['Gegenverkehr 1', 8.5, 12], ['Transporter', 18.8, 11], ['Bus', 48.0, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // der Transporter, während die Kamera über dem Auto ist; der Bus erst später (sonst ist es oben zu voll)
   for (const [n, tp, sp] of plan) {const e = byName[n]; if (e) CARS.push({obj: e.obj, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n});}
   for (const [n, tp, sp] of [['Gegenverkehr 1', 37.5, 10], ['Gegenverkehr 2', 44.0, 9]]) {const e = byName[n]; if (!e) continue; const o = e.obj.clone(true); scene.add(o); CARS.push({obj: o, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n + ' (Kopie)'});}
   for (const e of S.cars) if (!plan.some(p => p[0] === e.name)) e.set(0);}   // Querverkehr wartet bei Rot
@@ -152,11 +152,12 @@ const BLU = []; {const G = POL.obj, blue = std(0x1d3c8c, {roughness: 0.45, metal
     const g = glowSprite('70,130,255', 1.6, 1); g.position.set(s * 0.34, 1.82, -0.62); g.material.opacity = 0; G.add(g); BLU.push({m, g});}
   BLU.L = new THREE.PointLight(0x4f86ff, 0, 12, 1.6); BLU.L.position.set(0, 2.4, 0.6); G.add(BLU.L);}
 const COP = S.mensch({name: 'Polizist', h: 1.84, jacke: 0x24365a, hose: 0x1c2333, weste: 0xd5e04a, schirm: 0x1e2a44, item: 'kelle', arms: [[0.04, 0.12], [-1.9, 0.08]], y: 0, dyn: true, noclaim: true}, 2.6, -148.6, 0, 0.001);
-const COPP = [[2.6, -148.6], [0.3, -146.1], [0.3, -143.6]], COP_T0 = 55.3, COP_SP = 1.3;
+// Der Polizist geht über den Bordstein auf den Gehweg zur Beifahrerseite und dreht sich zum Auto; dort steht er, wenn wir weiterfahren (nicht im Weg der Kamera)
+const COPP = [[3.0, -148.4], [3.95, -146.6], [3.95, -143.9]], COP_T0 = 55.0, COP_SP = 1.4;
 function copAt(v) {const d = Math.max(0, (v - COP_T0) * COP_SP), [A, B_, C_] = COPP, l1 = Math.hypot(B_[0] - A[0], B_[1] - A[1]), l2 = C_[1] - B_[1], y1 = Math.atan2(B_[0] - A[0], B_[1] - A[1]);
   let x, z; if (d < l1) {x = lerp(A[0], B_[0], d / l1); z = lerp(A[1], B_[1], d / l1);} else {const e = Math.min(d - l1, l2); x = B_[0]; z = B_[1] + e;}
-  const yaw = y1 * sm(seg(d, 0, 0.5)) * (1 - sm(seg(d, l1 - 0.4, l1 + 0.4)));
-  COP.obj.position.set(x, 0, z); COP.obj.rotation.y = yaw; COP.walk(Math.min(d, l1 + l2) / 0.72 * PI);}
+  const yaw = y1 * sm(seg(d, 0, 0.5)) * (1 - sm(seg(d, l1 - 0.4, l1 + 0.4))) - PI / 2 * sm(seg(d, l1 + l2 - 0.2, l1 + l2 + 0.6));
+  COP.obj.position.set(x, 0.14 * sm(seg(x, 3.45, 3.75)), z); COP.obj.rotation.y = yaw; const L = l1 + l2, st = L / Math.round(L / 0.72); COP.walk(Math.min(d, L) / st * PI);}   // Schrittlänge so, dass er mit geschlossenen Füßen ankommt
 
 // ------------------------------------------------------------------ Bußgeldbescheid: nach dem dritten Blitz der zweiten Säule fliegt ein Umschlag von rechts ins Auto, schwebt kurz lesbar und rutscht auf den Beifahrersitz
 const camRoot = EYE, lerp3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
