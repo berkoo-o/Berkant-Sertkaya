@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „Siegmunds 100-Tage-Plan“
 
-Stand: 10.12.2026 · Video: Knete-Landtag mit fünf Stationen (etwa 85 s) · Thumbnail folgt
+Stand: 10.12.2026 · Video: weißes Architekturmodell mit Fraktionsfarben und vier Stationen (93,6 s) · Thumbnail folgt
 
 Das Video endet mit der Frage, ob Siegmund bis Mitte März mehr als die Hälfte seiner zehn Punkte schafft (A ja, B nein). Deshalb steht dieselbe Abstimmung auch im Text und im angepinnten Kommentar. Politisches Thema: Die Texte erklären nur die Regeln und bewerten die Inhalte des Programms nicht.
 
