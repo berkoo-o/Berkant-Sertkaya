@@ -963,6 +963,48 @@ MOTIFS.blitzer = () => {   // Teurer als der Blitzer: Straße mit Blitzersäule,
   VIEW = {az: -0.3, el: 0.34, fov: 24};
 };
 
+MOTIFS.hunderttage = () => {   // Siegmunds 100-Tage-Plan: Halbrund mit Sitzen in Fraktionsfarben (AfD blau rechts), dahinter die Tafel „100-Tage-Programm“, auf der der rote Stift zwei Punkte abhakt (roter Faden wie im Video), links der Kalender „100 Tage“
+  plinth(2.9, 2.0, [[1, -1], [-1, 1]]);
+  const WZ = -0.66, CX = 0.0, CZ = 0.62;
+  // Tafel „100-Tage-Programm“ auf zwei Beinen, zehn Punkte, zwei davon rot abgehakt
+  {const B = grp(S, 0.32, 0, WZ);
+    for (const sx of [-1, 1]) add(B, rbox(0.06, 0.42, 0.06, 0.02), clay(PAL.deep, {bumpScale: 1.2}), sx * 0.36, 0.21, 0);
+    add(B, rbox(0.98, 0.98, 0.07, 0.05), clay(0xfaf6ee, {bumpScale: 1.3}), 0, 0.86, 0);
+    add(B, rbox(1.0, 0.05, 0.12, 0.02), clay(PAL.lilac, {bumpScale: 1.2}), 0, 0.37, 0.03);
+    decal(B, 0.9, 0.9, tex(900, 900, (g, w, h) => {T2(g, '100-Tage-Programm', 70, 92, '800 70px "Inter Tight"', '#2b2b38', 'left');
+      g.fillStyle = 'rgba(43,43,56,0.25)'; g.fillRect(70, 140, 760, 6);
+      const L = [560, 470, 610, 420, 640, 500, 450, 580, 520, 380];
+      for (let i = 0; i < 10; i++) {const y = 200 + i * 66; g.lineWidth = 7; g.strokeStyle = '#3e3f5a'; g.strokeRect(74, y - 20, 40, 40);
+        g.fillStyle = i === 5 || i === 6 ? 'rgba(43,43,56,0.55)' : 'rgba(43,43,56,0.28)'; g.beginPath(); g.roundRect(144, y - 10, L[i], 20, 10); g.fill();}
+      g.strokeStyle = '#E01E2B'; g.lineWidth = 15; g.lineCap = 'round'; g.lineJoin = 'round';
+      for (const i of [5, 6]) {const y = 200 + i * 66; g.beginPath(); g.moveTo(66, y - 2); g.lineTo(92, y + 24); g.lineTo(138, y - 34); g.stroke();}}), 0, 0.86, 0.037, {bump: 0.2});
+    // roter Stift lehnt rechts unten an der Tafel, die Spitze zeigt auf den zweiten Haken
+    const P = grp(B, 0, 0, 0); P.rotation.set(0, 0, -2.18);
+    add(P, new THREE.CapsuleGeometry(0.035, 0.42, 6, 16), redClay(), 0, 0.0, 0);
+    add(P, new THREE.CylinderGeometry(0.037, 0.037, 0.1, 16), clay(PAL.dark), 0, -0.16, 0);
+    add(P, new THREE.ConeGeometry(0.028, 0.07, 16).rotateX(PI), clay(PAL.dark), 0, -0.27, 0);
+    P.position.set(-0.05, 0.565, 0.09);}
+  // Kalender „100 Tage“ links neben der Tafel
+  {add(S, rbox(0.56, 0.3, 0.34, 0.06), clay(PAL.lilac, {bumpScale: 1.3}), -0.72, 0.15, WZ + 0.1);
+    const K = grp(S, -0.72, 0.3, WZ + 0.1, 0.18);
+    add(K, rbox(0.44, 0.52, 0.14, 0.05), clay(0xfaf6ee, {bumpScale: 1.3}), 0, 0.26, 0);
+    add(K, rbox(0.45, 0.14, 0.15, 0.04), clay(0x4fa3e0, {bumpScale: 1.1}), 0, 0.46, 0);
+    for (const sx of [-1, 1]) add(K, new THREE.TorusGeometry(0.03, 0.01, 8, 16), clay(PAL.dark), sx * 0.12, 0.54, 0);
+    decal(K, 0.4, 0.12, tex(400, 120, (g, w, h) => T2(g, 'TAGE', w / 2, h / 2 + 4, '800 72px "Inter Tight"', '#ffffff')), 0, 0.46, 0.077, {bump: 0.15});
+    decal(K, 0.4, 0.3, tex(400, 300, (g, w, h) => T2(g, '100', w / 2, h / 2 + 8, '800 190px "Inter Tight"', '#2b2b38')), 0, 0.22, 0.072, {bump: 0.15});}
+  // Halbrund mit drei Stufen: 33 Sitze, anteilig wie im Landtag (AfD 16, CDU 6, BSW 2, SPD 3, Grüne 3, Linke 3)
+  const seats = []; [[0.5, 9], [0.76, 11], [1.02, 13]].forEach(([r, n], ri) => {for (let k = 0; k < n; k++) {const a = -1.2 + 2.4 * k / (n - 1); seats.push({a, ri, x: CX + Math.sin(a) * r, z: CZ - Math.cos(a) * r});}});
+  const COL = [[16, 0x4fa3e0], [6, 0x4a4a58], [2, 0x8e4a7e], [3, 0xd9675f], [3, 0x6cbf55], [3, 0xd65a9c]].flatMap(([n, c]) => Array(n).fill(c));
+  seats.sort((p, q) => q.a - p.a).forEach((s_, i) => {const G = grp(S, s_.x, 0, s_.z, PI - s_.a), h = 0.02 + s_.ri * 0.07;
+    add(G, rbox(0.24, h, 0.3, 0.02), clay(PAL.cream, {bumpScale: 1.2}), 0, h / 2, 0);
+    add(G, rbox(0.19, 0.025, 0.08, 0.01), clay(0xfaf6ee), 0, h + 0.1, -0.09); add(G, rbox(0.17, 0.09, 0.03, 0.012), clay(0xfaf6ee), 0, h + 0.045, -0.11);
+    const c = clay(COL[i], {bumpScale: 1.2}); add(G, rbox(0.12, 0.05, 0.1, 0.02), c, 0, h + 0.035, 0.03); add(G, rbox(0.12, 0.13, 0.03, 0.015), c, 0, h + 0.1, 0.085);});
+  // Rednerpult in der Mitte vorn
+  {const P = grp(S, CX, 0, CZ + 0.12, PI); add(P, rbox(0.24, 0.26, 0.16, 0.04), clay(0xfaf6ee, {bumpScale: 1.4}), 0, 0.13, 0); add(P, rbox(0.27, 0.03, 0.19, 0.012), clay(PAL.lilac), 0, 0.27, 0);}
+  tree(S, 1.22, -0.62, 0.95); tree(S, -1.2, -0.2, 0.8);
+  VIEW = {az: -0.25, el: 0.42, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
