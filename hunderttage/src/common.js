@@ -52,11 +52,13 @@ export function glowSprite(col = '255,40,50', size = 0.6, op = 1) {const t = can
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); s.scale.set(size, size, 1); return s;}
 export const fontsReady = () => Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '600 40px "Inter Tight"', '800 100px "Inter Tight"'].map(f => document.fonts.load(f)));
 // Texte im Bild für alle vier Stiltests gleich, damit man die Looks direkt vergleichen kann.
+// ?b=1: Variante in Blau und Rot (Blau nur für die 39 AfD-Sitze, Rot nur für den Stift)
+export const BLUE = new URLSearchParams(location.search).has('b');
 export async function overlay(theme = '', bg = '255,255,255', o = {}) {
   await Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '600 40px "Inter Tight"', '800 100px "Inter Tight"'].map(f => document.fonts.load(f)));
   document.body.className = theme + (o.layout ? ' ' + o.layout : ''); if (o.kick) document.getElementById('kick').textContent = o.kick; if (o.col) document.getElementById('ov').style.color = o.col;
   const st = document.body.style; st.setProperty('--bg', `rgba(${bg},.96)`); st.setProperty('--bg8', `rgba(${bg},.82)`); st.setProperty('--bg3', `rgba(${bg},.34)`); st.setProperty('--bg4', `rgba(${bg},.44)`);
-  document.getElementById('num').innerHTML = '39 von 83<small>Sitzen hat die AfD im Landtag von Sachsen-Anhalt. Für eine Mehrheit braucht man 42.</small>';
+  document.getElementById('num').innerHTML = (o.hl ? `<span style="color:${o.hl}">39</span>` : '39') + ' von 83<small>Sitzen hat die AfD im Landtag von Sachsen-Anhalt. Für eine Mehrheit braucht man 42.</small>';
   document.getElementById('sub').textContent = 'Kann der erste AfD-Ministerpräsident seinen Plan überhaupt umsetzen?';
   document.getElementById('src').textContent = 'Landtag Sachsen-Anhalt · Modell vereinfacht';
 }
