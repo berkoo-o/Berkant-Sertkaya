@@ -13,6 +13,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 ## Texte
 
 - Alles, was Claude schreibt (Chat, Skripte, Sprechertexte, Beschreibungen), ist flüssiges, natürliches und korrektes Deutsch in ganzen Sätzen, die gut ineinander übergehen. Nichts Abgehacktes, keine Stichwort-Fragmente, keine aneinandergereihten Gedankenstriche.
+- Ausnahme (Wunsch vom 10.12.2026): Im Drehbuch stehen Drehbuch-Tabelle, Szenenplan, Animation und Sounddesign (Abschnitte B, C, E, G, H) stichwortartig in knappen Stichpunkten. Sprechertext, Social-Texte und Chat bleiben in ganzen Sätzen.
 - Social-Texte je Kanal (TikTok-Titel und -Text, Instagram, YouTube-Titel und -Beschreibung, angepinnter Kommentar), jeden Text in einem eigenen Codeblock zum Kopieren, mit Quellen, „Stand: TT.MM.JJJJ“ und #function. Ablage `<ordner>/social/Texte.md`.
 - Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
 
