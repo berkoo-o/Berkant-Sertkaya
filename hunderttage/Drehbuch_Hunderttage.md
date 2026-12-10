@@ -46,12 +46,12 @@ Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam w
 - Farben: Blau nur für die 39 AfD-Sitze, die „39“ in der Überschrift und die 39 Spielsteine; Rot nur für den Stift (roter Faden); sonst Weiß, Birke, Salbeigrün
 - Kein Logo „function.“ im Bild (Wunsch vom 10.12.2026), Untertitel und Quellenzeile bleiben
 - Keine Figur, die einer echten Person ähnelt; nur weiße Maßstabsfiguren ohne Gesicht
-- Fünf Stationen in einer Reihe, dazwischen Rasen aus Filz, Bäume, vorne ein heller Weg mit Bodenschildern
+- Vier Stationen in einer Reihe, dazwischen Rasen aus Filz, Bäume, vorne ein heller Weg mit Bodenschildern
 - Station 1, Landtag: aufgeschnittenes Gebäude (Pfeiler mit Acrylglas), Halbrund mit 83 Sitzen (39 blau rechts), Präsidium, Rednerpult mit Figur, Regierungsbank, Besuchertribüne
-- Station 2, Programm: Tafel mit den zehn Punkten, roter Stift auf der Leiste; hakt später nur zwei Punkte ab
-- Station 3, Staatskanzlei und Ausschuss: Gebäude mit Säulen, davor acht Ministeriumsblöcke (einer sinkt weich in die Platte), Ausschusstisch mit Lupe
-- Station 4, Haushalt: Balkenwaage 39 blaue gegen 44 weiße Spielsteine (neigt sich nach rechts), Koffer mit Schloss „2027“, Führerschein-Karte
-- Station 5, Rundfunk und Bund: Funkturm mit Schild „MDR“ (Schriftzug, kein Logo), Kalender „frühestens 2028“, Wegweiser „Bundesgesetz“
+- Punkteplan direkt hinter dem Landtag (Wunsch vom 10.12.2026): Tafel „100-Tage-Programm“ mit den zehn Punkten, roter Stift auf der Leiste (hakt später nur zwei Punkte ab), daneben Kalender „100 Tage“ auf einem Sockel; beide ragen über die Rückwand
+- Station 2, Staatskanzlei und Ausschuss: Gebäude mit Säulen, davor acht Ministeriumsblöcke (einer sinkt weich in die Platte), Ausschusstisch mit Lupe
+- Station 3, Haushalt: Balkenwaage 39 blaue gegen 44 weiße Spielsteine (neigt sich nach rechts), Koffer mit Schloss „2027“, Führerschein-Karte
+- Station 4, Rundfunk und Bund: Funkturm mit Schild „MDR“ (Schriftzug, kein Logo), Kalender „frühestens 2028“, Wegweiser „Bundesgesetz“
 - Kamera fährt ruhig von Station zu Station, am Ende Blick über das ganze Modell; Funkturm ganz rechts außen, nichts Hohes vor einem Ziel
 
 ## F Higgsfield-Prompts (nur für Referenzbilder, Kosten vorher nennen)

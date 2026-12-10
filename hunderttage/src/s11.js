@@ -23,10 +23,10 @@ const birch = canvasTex(1024, 1024, (g, w, h) => {g.fillStyle = '#dcc49c'; g.fil
   for (let i = 0; i < 260; i++) {g.strokeStyle = `rgba(${150 + R() * 40},${110 + R() * 30},${70 + R() * 20},${0.05 + R() * 0.09})`; g.lineWidth = 1 + R() * 3; const y = R() * h; g.beginPath(); g.moveTo(0, y);
     for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 6 + (R() - 0.5) * 3); g.stroke();}}, {rep: [4, 1.2]});
 const ply = canvasTex(256, 64, (g, w, h) => {for (let i = 0; i < 8; i++) {g.fillStyle = i % 2 ? '#d9c39c' : '#c9ae82'; g.fillRect(0, i * h / 8, w, h / 8);}}, {rep: [30, 1]});
-const PX0 = -3.1, PX1 = 15.9, PZ0 = -3.15, PZ1 = 1.75, side = new THREE.MeshStandardMaterial({map: ply, roughness: 0.8}), top = new THREE.MeshStandardMaterial({map: birch, roughness: 0.75});
+const PX0 = -3.1, PX1 = 13.4, PZ0 = -4.0, PZ1 = 1.75, side = new THREE.MeshStandardMaterial({map: ply, roughness: 0.8}), top = new THREE.MeshStandardMaterial({map: birch, roughness: 0.75});
 add(new THREE.BoxGeometry(PX1 - PX0, 0.18, PZ1 - PZ0), [side, side, top, side, side, side], (PX0 + PX1) / 2, -0.09, (PZ0 + PZ1) / 2);
 // Rasenflächen aus Filz zwischen den Stationen und ein heller Weg vorne
-for (const [x0, x1, z0, z1] of [[2.95, 4.0, -2.95, 0.75], [5.65, 6.75, -2.95, 0.75], [12.9, 13.6, -2.95, 0.75], [-2.95, 2.95, -3.08, -2.9]]) add(rbox(x1 - x0, 0.014, z1 - z0, 0.006), plaster(0xc6d1b6, 1), (x0 + x1) / 2, 0.007, (z0 + z1) / 2);
+for (const [x0, x1, z0, z1] of [[2.95, 4.1, -3.8, 0.75], [6.65, 7.3, -3.8, 0.75], [10.1, 10.85, -3.8, 0.75]]) add(rbox(x1 - x0, 0.014, z1 - z0, 0.006), plaster(0xc6d1b6, 1), (x0 + x1) / 2, 0.007, (z0 + z1) / 2);
 add(rbox(PX1 - PX0 - 0.3, 0.01, 0.62, 0.004), plaster(0xf5f2ec, 0.95), (PX0 + PX1) / 2, 0.005, 1.38);
 const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({opacity: 0.18})); sh.rotation.x = -PI / 2; sh.position.y = -0.18; sh.receiveShadow = true; scene.add(sh);
 const floorLabel = (s, x, z = 1.38, wd = 1.6) => {const l = label(s, '#4a4640', wd, {ar: 9}); l.rotation.x = -PI / 2; l.position.set(x, 0.012, z); scene.add(l); return l;};
@@ -55,23 +55,25 @@ for (let i = 0; i < 9; i++) {const f = person(-2.1 + i * 0.52 + (R() - 0.5) * 0.
 add(rbox(0.95, 0.06, 0.22, 0.015), W1, -1.45, 0.03, 0.5); add(rbox(0.95, 0.03, 0.1, 0.008), plaster(0xffffff, 0.85), -1.45, 0.1, 0.42);
 for (let i = 0; i < 8; i++) {const x = -1.85 + i * 0.115; add(rbox(0.085, 0.028, 0.075, 0.01), W0, x, 0.095, 0.52); add(rbox(0.085, 0.085, 0.02, 0.008), W0, x, 0.135, 0.565);}
 // Figur am Rednerpult, ein paar Besucher vor dem Saal
-person(0, 0.4, PI, 0.42); person(-2.3, 1.45, 0.4); person(-2.05, 1.55, -0.5); person(2.4, 1.5, 0.2); person(3.5, 1.3, 1.4); person(6.3, 1.5, -1.2); person(6.5, 1.35, 1.9); person(9.8, 1.45, 1.3); person(13.3, 1.5, -0.4);
+person(0, 0.4, PI, 0.42); person(-2.3, 1.45, 0.4); person(-2.05, 1.55, -0.5); person(2.4, 1.5, 0.2); person(3.5, 1.3, 1.4); person(6.9, 1.5, -1.2); person(7.1, 1.35, 1.9); person(9.9, 1.45, 1.3); person(10.6, 1.5, -0.4);
 floorLabel('Andere Fraktionen · 44', -1.25, 1.3, 2.0); const la = label('AfD · 39', AFDS, 1.4, {ar: 7}); la.rotation.x = -PI / 2; la.position.set(1.45, 0.012, 1.3); scene.add(la);
 
 // ---------- Station 2: Programmtafel ----------
-const S2 = 4.8;
-const bd = new THREE.Group(); bd.position.set(S2, 0, -1.2); bd.rotation.x = -0.1; scene.add(bd);
+const S2 = 0.95;
+const bd = new THREE.Group(); bd.position.set(S2, 0.3, -3.45); bd.rotation.x = -0.12; bd.scale.setScalar(0.92); scene.add(bd);
 add(rbox(1.5, 1.92, 0.05, 0.02), W0, 0, 1.12, 0, bd);
 const bf = new THREE.Mesh(new THREE.PlaneGeometry(1.44, 1.84), new THREE.MeshStandardMaterial({map: canvasTex(1024, 1300, listDraw({bg: '#fbfaf7', ink: '#2a2a30', box: '#4a4a52', line: 'rgba(0,0,0,.08)'})), roughness: 0.9}));
 bf.position.set(0, 1.12, 0.027); bd.add(bf);
-for (const x of [-0.6, 0.6]) {add(rbox(0.05, 1.2, 0.05, 0.01), W1, x, 0.6, -0.05, bd);}
+for (const x of [-0.6, 0.6]) {add(rbox(0.05, 1.5, 0.05, 0.01), W1, x, 0.45, -0.05, bd);}
 add(rbox(1.5, 0.04, 0.13, 0.012), W0, 0, 0.15, 0.06, bd);
 const rp = pen(new THREE.MeshStandardMaterial({color: 0xE01E2B, roughness: 0.4}), plaster(0x222222, 0.5)); rp.position.set(0.3, 0.195, 0.08); rp.rotation.z = 0.05; bd.add(rp);
-person(S2 - 0.5, 0.35, PI + 0.2); person(S2 + 0.45, 0.45, PI - 0.3);
-floorLabel('100-Tage-Programm', S2);
+{add(rbox(0.86, 0.5, 0.4, 0.02), W1, -1.45, 0.25, -3.3); const c = new THREE.Group(); c.position.set(-1.45, 0.5, -3.3); c.rotation.set(-0.2, 0.12, 0); scene.add(c);
+ add(rbox(0.78, 0.92, 0.22, 0.03), W0, 0, 0.46, 0, c);
+ const f = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.87), new THREE.MeshStandardMaterial({map: canvasTex(700, 820, calDraw({bg: '#fbfaf7', top: AFDS, topInk: '#ffffff', ink: '#2a2a30', ring: '#c9c3b8'})), roughness: 0.9}));
+ f.position.set(0, 0.46, 0.111); c.add(f);}
 
 // ---------- Station 3: Staatskanzlei, Ministerien, Ausschuss ----------
-const S3 = 7.95, wt = canvasTex(512, 256, winDraw('#f6f4f0', '#dedad2', 8, 3), {}), wt2 = canvasTex(256, 256, winDraw('#f6f4f0', '#dedad2', 3, 4));
+const S3 = 5.4, wt = canvasTex(512, 256, winDraw('#f6f4f0', '#dedad2', 8, 3), {}), wt2 = canvasTex(256, 256, winDraw('#f6f4f0', '#dedad2', 3, 4));
 const sk = add(rbox(2.1, 0.62, 0.8, 0.02), [W0], S3, 0.31, -2.2); sk.material = [new THREE.MeshStandardMaterial({map: wt, roughness: 0.9})];
 add(rbox(2.2, 0.05, 0.9, 0.015), W1, S3, 0.645, -2.2);
 for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 14), W0, S3 - 0.6 + i * 0.24, 0.25, -1.72);
@@ -89,7 +91,7 @@ for (let i = 0; i < 4; i++) for (const s of [-1, 1]) {const x = S3 - 0.3 + i * 0
 floorLabel('Staatskanzlei und Ausschuss', S3, 1.38, 1.9);
 
 // ---------- Station 4: Haushalt ----------
-const S4 = 11.0, PY = 1.0, HL = 0.7, tilt = 0.085;
+const S4 = 8.45, PY = 1.0, HL = 0.7, tilt = 0.085;
 add(rbox(0.6, 0.06, 0.34, 0.02), W1, S4, 0.03, -0.9); add(new THREE.CylinderGeometry(0.025, 0.035, PY - 0.06, 20), W0, S4, 0.06 + (PY - 0.06) / 2, -0.9);
 const beam = new THREE.Group(); beam.position.set(S4, PY, -0.9); beam.rotation.z = -tilt; scene.add(beam);
 add(new THREE.BoxGeometry(2 * HL, 0.035, 0.04), W0, 0, 0, 0, beam); add(new THREE.SphereGeometry(0.04, 20, 12), W0, 0, 0.01, 0, beam);
@@ -109,7 +111,7 @@ person(S4 - 0.95, 0.35, PI + 0.3);
 floorLabel('Haushalt 2027', S4 + 0.2);
 
 // ---------- Station 5: Funkturm und Bund ----------
-const S5 = 14.7;
+const S5 = 12.2;
 add(new THREE.CylinderGeometry(0.05, 0.085, 2.2, 24), W0, S5, 1.1, -1.6); add(new THREE.CylinderGeometry(0.2, 0.16, 0.16, 32), W0, S5, 1.72, -1.6);
 add(new THREE.CylinderGeometry(0.23, 0.23, 0.03, 32), W1, S5, 1.81, -1.6); add(new THREE.CylinderGeometry(0.012, 0.02, 0.6, 10), W1, S5, 2.5, -1.6);
 add(rbox(0.5, 0.05, 0.5, 0.015), W1, S5, 0.025, -1.6);
@@ -127,14 +129,14 @@ add(rbox(0.5, 0.05, 0.5, 0.015), W1, S5, 0.025, -1.6);
 person(S5 - 0.2, 0.5, PI);
 floorLabel('Rundfunk und Bund', S5);
 // Bäume an den Rändern und zwischen den Stationen
-for (const [x, z, s] of [[-2.9, 0.9, 1], [-2.95, -2.6, 1.1], [3.2, -2.6, 1], [3.6, -2.2, 0.8], [3.35, -0.2, 0.9], [3.7, 0.45, 0.75], [5.95, -2.7, 1.05], [6.45, -2.35, 0.85], [6.2, -0.3, 0.9], [6.55, 0.4, 0.75], [9.45, -2.8, 1], [9.35, 0.6, 0.8], [13.0, -2.6, 1.1], [13.4, 0.3, 0.8], [15.6, 0.8, 0.9], [15.6, -2.9, 1]]) tree(x, z, s);
+for (const [x, z, s] of [[-2.9, 0.9, 1], [-2.9, -3.7, 1.1], [3.2, -3.5, 1], [3.6, -2.4, 0.8], [3.35, -0.2, 0.9], [3.75, 0.45, 0.75], [6.9, -3.5, 1.05], [7.0, -2.2, 0.85], [6.95, 0.4, 0.75], [10.4, -3.4, 1], [10.5, -1.9, 0.85], [10.45, 0.5, 0.8], [13.1, 0.9, 0.9], [13.1, -3.6, 1]]) tree(x, z, s);
 
 // Kamera und Bild
 scene.traverse(o => {if (o.isMesh && o.material !== acryl && !o.material.transparent) {o.castShadow = true; o.receiveShadow = true;}});
 let focusPt;
-if (STN) {fitCam(cam, boxPts(9.75, 12.45, 0, 1.12, -1.25, 0.55), -8, 22, {x0: 40, x1: 1040, y0: 560, y1: 1370}); focusPt = V3(11.0, 0.5, -0.8);}
+if (STN) {fitCam(cam, boxPts(S4 - 1.25, S4 + 1.45, 0, 1.12, -1.25, 0.55), -8, 22, {x0: 40, x1: 1040, y0: 560, y1: 1370}); focusPt = V3(S4, 0.5, -0.8);}
 else if (WIDE) {const pts = boxPts(PX0, PX1, -0.18, 1.2, PZ0, PZ1); pts.push(V3(S5, 2.8, -1.6)); fitCam(cam, pts, -90, 57, {x0: 40, x1: 1040, y0: 330, y1: 1390}); focusPt = V3(6.0, 0.3, -0.7);}
-else {fitCam(cam, boxPts(-2.35, 2.35, 0, 0.3, -2.75, 1.0), 8, 40, {x0: 30, x1: 1050, y0: 500, y1: 1390}); focusPt = V3(0, 0.15, -1.0);}
+else {fitCam(cam, [...boxPts(-2.35, 2.35, 0, 0.3, -2.75, 1.0), V3(S2 - 0.7, 2.3, -3.6), V3(S2 + 0.7, 2.3, -3.6)], 6, 40, {x0: 30, x1: 1050, y0: 470, y1: 1390}); focusPt = V3(0, 0.15, -1.0);}
 await overlay('light', '240,238,233', {hl: AFDS});
 if (WIDE || STN) {document.getElementById('num').style.display = 'none'; document.getElementById('sub').textContent = STN ? 'Für Gesetze und den Haushalt braucht Siegmund aber eine Mehrheit.' : 'Fünf Stationen: Landtag, Programm, Staatskanzlei, Haushalt, Rundfunk und Bund.';}
 if (!DOF) {renderer.render(scene, cam); window.ready = true;} else {
