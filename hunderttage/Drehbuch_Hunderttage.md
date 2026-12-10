@@ -62,13 +62,18 @@ Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam w
 
 ## G Animations- und Kameraanweisungen
 
-- Ruhige Fahrt mit `fit()` von Station 1 bis 5, keine Schnitte, Totale am Ende
-- Sitze leuchten gestaffelt auf (39 in etwa 1,5 s), kein Flackern
+- Ruhige Fahrt mit `fit()` durch die vier Stationen, keine Schnitte, Totale am Ende
+- Farben (Wunsch vom 10.12.2026 „mehr mit Farbe“): AfD-Sitze werden gestaffelt blau (39 in etwa 1,1 s), die anderen 44 Sitze von Anfang an in Fraktionsfarben, von der AfD aus nach links CDU (Anthrazit), BSW (Beere), SPD (gedämpftes Ziegelrot, damit der rote Stift heraussticht), Grüne, Linke (Magenta); Sitzordnung vereinfacht
+- Legende „Linke 8 · Grüne 8 · SPD 8 · BSW 5 · CDU 15 · AfD 39“ als 2D-Zeile über dem Untertitel (3,3–9,4 s), keine Schrift mehr auf dem Boden des Landtags
+- Spielsteine der Waage und Balken beim Corona-Ausschuss ebenfalls in Fraktionsfarben
+- Rasen und Bäume in frischerem, hellerem Grün, Besucher und Passanten mit farbiger Kleidung, Haushaltskoffer hellbraun
+- Bodenschilder der Stationen blenden am Bildrand weich aus, nie angeschnitten
 - Symbole der Checkliste ploppen synchron zu den Wörtern (Wortzeiten aus der Transkription)
 - Roter Stift hakt nur zwei Kästchen ab, die übrigen bleiben leer
-- Ministeriumsgebäude sinkt senkrecht in die Platte, berührt die Nachbarn nicht
+- Ein Ministeriumsblock schrumpft weg, die Nachbarn rücken zusammen, nichts berührt sich
 - Waage pendelt einmal und bleibt bei 44 schwerer stehen
-- Kalender blättert als Klapptafel über die waagerechte Achse, kein Umschalten mitten in der Drehung
+- Jahreskalender klappt als Fallblatt 2026 → 2027 → 2028 über die waagerechte Achse, kein Umschalten mitten in der Drehung
+- Sanduhr am Haushaltskoffer, zwei Schilder am Wegweiser „Bundesgesetz“ schwingen kurz aus
 - Overlays mit `makeOverlays()`: große Zahlen „39 / 83“, „¼“, „44 : 39“, „Ende 2028“; Quelle „Landtag, dpa, MDR-Staatsvertrag · Modell vereinfacht“
 - Ende: Fragekarte „A ja / B nein“, dann `outro()`
 
@@ -78,7 +83,7 @@ Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam w
 - Übergänge leise mit `whoosh.mp3` des Nutzers
 - Weiche Klicks beim Aufleuchten der Sitze nur einmal als Gruppe, nicht pro Sitz
 - Filzstift-Kratzen bei den zwei Haken
-- Dumpfes Absinken beim Ministerium, Holzknarzen bei der Waage, Kalenderblättern, Briefkastenklappe
+- Plopp beim Ministerium, Spielstein-Klacker und Holzknarzen bei der Waage, Vorhängeschloss am Koffer, Kalenderblättern, Holz-Klopfen am Wegweiser (Liste in `SOUNDS.md`)
 - Kein Sound ohne sichtbare Bewegung
 
 ## I TikTok-Titel, Beschreibung und Hashtags (Entwurf)

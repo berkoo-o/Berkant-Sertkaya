@@ -1,6 +1,7 @@
 // „Siegmunds 100-Tage-Plan“ als weißes Architekturmodell (Stil 1 überarbeitet, gewählt am 10.12.2026), erzählt zu Toms Stimme (Take 2).
 // Stationen in einer Reihe: Landtag mit Punkteplan und Kalender dahinter, Staatskanzlei mit Ministerien, Haushalt (Waage, Koffer), Funkturm und Bund.
-// Blau nur für die 39 AfD-Sitze, die „39“ und die 39 Spielsteine; Rot nur für den Stift, der zwei Punkte abhakt. Kein Logo unten links.
+// Blau für die 39 AfD-Sitze, die „39“ und die 39 Spielsteine, die übrigen 44 Sitze und Steine in den Farben ihrer Fraktionen (Wunsch vom 10.12.2026: „mehr Farbe“).
+// Kräftiges Rot nur für den Stift, der zwei Punkte abhakt (die SPD bekommt ein gedämpftes Ziegelrot). Kein Logo unten links.
 // v = Stimm-Zeit (voice/words.json). ?t=… zeigt ein Standbild, window.renderFrame(f) und window.TOTAL für den Render.
 import {THREE, setup, canvasTex, T, V3, PI, R, rbox, boxPts, winDraw} from './common.js';
 import {buildHall, ITEMS} from './hc.js';
@@ -31,13 +32,20 @@ const birch = canvasTex(1024, 1024, (g, w, h) => {g.fillStyle = '#dcc49c'; g.fil
 const ply = canvasTex(256, 64, (g, w, h) => {for (let i = 0; i < 8; i++) {g.fillStyle = i % 2 ? '#d9c39c' : '#c9ae82'; g.fillRect(0, i * h / 8, w, h / 8);}}, {rep: [30, 1]});
 const PX0 = -3.1, PX1 = 13.4, PZ0 = -4.0, PZ1 = 1.75, side = new THREE.MeshStandardMaterial({map: ply, roughness: 0.8}), top = new THREE.MeshStandardMaterial({map: birch, roughness: 0.75});
 add(new THREE.BoxGeometry(PX1 - PX0, 0.18, PZ1 - PZ0), [side, side, top, side, side, side], (PX0 + PX1) / 2, -0.09, (PZ0 + PZ1) / 2);
-for (const [x0, x1, z0, z1] of [[2.95, 4.1, -3.8, 0.75], [6.65, 7.3, -3.8, 0.75], [10.1, 10.85, -3.8, 0.75]]) add(rbox(x1 - x0, 0.014, z1 - z0, 0.006), plaster(0xc6d1b6, 1), (x0 + x1) / 2, 0.007, (z0 + z1) / 2);
+for (const [x0, x1, z0, z1] of [[2.95, 4.1, -3.8, 0.75], [6.65, 7.3, -3.8, 0.75], [10.1, 10.85, -3.8, 0.75]]) add(rbox(x1 - x0, 0.014, z1 - z0, 0.006), plaster(0xbfe2a0, 1), (x0 + x1) / 2, 0.007, (z0 + z1) / 2);
 add(rbox(PX1 - PX0 - 0.3, 0.01, 0.62, 0.004), plaster(0xf5f2ec, 0.95), (PX0 + PX1) / 2, 0.005, 1.38);
 {const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({opacity: 0.18})); sh.rotation.x = -PI / 2; sh.position.y = -0.18; sh.receiveShadow = true; scene.add(sh);}
-const floorLabel = (s, x, z = 1.38, wd = 1.6) => {const l = label(s, '#4a4640', wd, {ar: 9}); l.rotation.x = -PI / 2; l.position.set(x, 0.012, z); scene.add(l); return l;};
+const FLOOR = [], _lp = new THREE.Vector3();
+const floorLabel = (s, x, z = 1.38, wd = 1.6) => {const l = label(s, '#4a4640', wd, {ar: 9}); l.rotation.x = -PI / 2; l.position.set(x, 0.012, z); scene.add(l); FLOOR.push(l); return l;};
+// Bodenschilder nur zeigen, solange sie ganz im Bild und über dem Untertitel liegen; am Rand weich ausblenden (nie angeschnitten)
+function updLabels() {for (const l of FLOOR) {const g = l.geometry.parameters; let m = 1e9; l.updateMatrixWorld();
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {_lp.set(sx * g.width / 2, sy * g.height / 2, 0).applyMatrix4(l.matrixWorld).project(cam);
+    const x = (_lp.x + 1) / 2 * W, y = (1 - _lp.y) / 2 * H; m = Math.min(m, x - 40, 1040 - x, y - 180, 1440 - y, _lp.z < 1 ? 1e9 : -1);}
+  l.material.opacity = sm(clamp(m / 70)); l.visible = l.material.opacity > 0.002;}}
 const tree = (x, z, s = 1) => {add(new THREE.CylinderGeometry(0.014 * s, 0.02 * s, 0.3 * s, 8), plaster(0x9c8f7c), x, 0.15 * s, z);
-  const c = add(new THREE.IcosahedronGeometry(0.15 * s, 1), plaster(0xb9c8a6, 1), x, 0.36 * s, z); c.scale.y = 1.25; c.rotation.y = R() * 3;};
-const person = (x, z, ry = 0, s = 0.42, p = scene) => {const f = figure(W0, W0, 0); f.position.set(x, 0, z); f.rotation.y = ry; f.scale.setScalar(s); p.add(f); return f;};
+  const c = add(new THREE.IcosahedronGeometry(0.15 * s, 1), plaster(0xa8d78a, 1), x, 0.36 * s, z); c.scale.y = 1.25; c.rotation.y = R() * 3;};
+const DRESS = [0xf2c46d, 0x9fd6c6, 0xf3a98a, 0xc9b6e8, 0xe9d7a8, 0x8fc7a8, 0xf0b8c8, 0xa9c9e8].map(c => plaster(c, 0.8));
+const person = (x, z, ry = 0, s = 0.42, p = scene, body = W0) => {const f = figure(body, W0, 0); f.position.set(x, 0, z); f.rotation.y = ry; f.scale.setScalar(s); p.add(f); return f;};
 
 // ------------------------------------------------------------------ Station 1: Landtag
 const P = {plinth: false, faceShadow: false, step: plaster(0xf2f0eb), desk: plaster(0xffffff, 0.85), seatA: plaster(0xfbfaf7, 0.6), seatB: plaster(0xfbfaf7, 0.6), presid: plaster(0xeeebe5),
@@ -47,6 +55,10 @@ const hall = buildHall(scene, P); hall.board.visible = hall.cal.visible = false;
 // jeder AfD-Sitz bekommt ein eigenes Material, damit die 39 im Hook nacheinander blau werden (von rechts nach links)
 const AFDSEATS = hall.seats.filter(s => s.afd).sort((p, q) => p.a - q.a);
 for (const s of AFDSEATS) {s.mat = plaster(0xfbfaf7, 0.6); s.mat.emissive = new THREE.Color(AFD); s.mat.emissiveIntensity = 0; s.mesh.children.forEach(m => m.material = s.mat);}
+// die übrigen 44 Sitze in den Farben der Fraktionen, von der AfD aus nach links: CDU, BSW, SPD, Grüne, Linke (Sitzordnung vereinfacht)
+const PARTIES = [['CDU', 15, '#3b3b44'], ['BSW', 5, '#7d2c68'], ['SPD', 8, '#d1544c'], ['Grüne', 8, '#5bb03d'], ['Linke', 8, '#d63d90']];
+const PCSS = PARTIES.flatMap(([, n, c]) => Array(n).fill(c));
+{const mats = {}; hall.seats.filter(s => !s.afd).sort((p, q) => p.a - q.a).forEach((s, k) => {const m = mats[PCSS[k]] ??= plaster(new THREE.Color(PCSS[k]).getHex(), 0.6); s.mesh.children.forEach(q => q.material = m);});}
 const HX = 2.68, HZ0 = -2.78, HZ1 = 1.0, HH = 0.62;
 const wall = (x0, z0, x1, z1) => {const L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / 0.36), ry = Math.atan2(-(z1 - z0), x1 - x0);
   for (let i = 0; i <= n; i++) {const u = i / n; const p = add(new THREE.BoxGeometry(0.07, HH, 0.07), W0, x0 + (x1 - x0) * u, HH / 2, z0 + (z1 - z0) * u); p.rotation.y = ry;}
@@ -56,14 +68,14 @@ const wall = (x0, z0, x1, z1) => {const L = Math.hypot(x1 - x0, z1 - z0), n = Ma
 wall(-HX, HZ0, HX, HZ0); wall(-HX, HZ0, -HX, HZ1); wall(HX, HZ0, HX, HZ1);
 add(new THREE.BoxGeometry(2 * HX - 0.2, 0.22, 0.3), W1, 0, 0.11, HZ0 + 0.2);
 {const rail = new THREE.Mesh(new THREE.BoxGeometry(2 * HX - 0.2, 0.08, 0.01), acryl); rail.position.set(0, 0.26, HZ0 + 0.35); scene.add(rail);}
-for (let i = 0; i < 9; i++) {const f = person(-2.1 + i * 0.52 + (R() - 0.5) * 0.12, HZ0 + 0.2, 0, 0.32); f.position.y = 0.22;}
+for (let i = 0; i < 9; i++) {const f = person(-2.1 + i * 0.52 + (R() - 0.5) * 0.12, HZ0 + 0.2, 0, 0.32, scene, DRESS[i % 8]); f.position.y = 0.22;}
 // Regierungsbank links vorn; bei „regiert“ tritt das Kabinett hinter die Stühle
 add(rbox(0.95, 0.06, 0.22, 0.015), W1, -1.45, 0.03, 0.5); add(rbox(0.95, 0.03, 0.1, 0.008), plaster(0xffffff, 0.85), -1.45, 0.1, 0.42);
 const GOV = [];
 for (let i = 0; i < 8; i++) {const x = -1.85 + i * 0.115; add(rbox(0.085, 0.028, 0.075, 0.01), W0, x, 0.095, 0.52); add(rbox(0.085, 0.085, 0.02, 0.008), W0, x, 0.135, 0.565);
   GOV.push(person(x, 0.665, PI / 2, 0.3));}
-person(0, 0.4, PI, 0.42); person(-2.3, 1.45, 0.4); person(-2.05, 1.55, -0.5); person(2.4, 1.5, 0.2); person(3.5, 1.3, 1.4); person(6.9, 1.5, -1.2); person(7.1, 1.35, 1.9); person(9.9, 1.45, 1.3); person(10.6, 1.5, -0.4);
-floorLabel('Andere Fraktionen · 44', -1.25, 1.3, 2.0); {const la = label('AfD · 39', AFDS, 1.4, {ar: 7}); la.rotation.x = -PI / 2; la.position.set(1.45, 0.012, 1.3); scene.add(la);}
+person(0, 0.4, PI, 0.42); [[-2.3, 1.45, 0.4], [-2.05, 1.55, -0.5], [2.4, 1.5, 0.2], [3.5, 1.3, 1.4], [6.9, 1.5, -1.2], [7.1, 1.35, 1.9], [9.9, 1.45, 1.3], [10.6, 1.5, -0.4]].forEach(([x, z, ry], i) => person(x, z, ry, 0.42, scene, DRESS[(i * 3 + 1) % 8]));
+
 
 // ------------------------------------------------------------------ Punkteplan und Kalender hinter dem Landtag
 const S2 = 0.95, BW = 1024, BH = 1300, BY0 = 250, BDY = (BH - BY0 - 60) / 10;
@@ -126,7 +138,8 @@ const chip = new THREE.CylinderGeometry(0.06, 0.06, 0.014, 28), PANS = [];
   add(new THREE.CylinderGeometry(0.28, 0.24, 0.03, 40), W0, 0, py, 0, hg);
   const n = j ? 44 : 39, ns = j ? 4 : 3, pos = j ? [[-0.09, -0.09], [0.09, -0.09], [-0.09, 0.09], [0.09, 0.09]] : [[-0.1, 0.06], [0.1, 0.06], [0, -0.11]];
   const m1 = j ? plaster(0xfbfaf7, 0.6) : plaster(AFD, 0.5), m2 = j ? plaster(0xe6e2da, 0.6) : plaster(0x167fc4, 0.5), chips = [];
-  for (let i = 0; i < n; i++) {const st = i % ns, lv = Math.floor(i / ns); chips.push(add(chip, lv % 2 ? m1 : m2, pos[st][0], py + 0.022 + lv * 0.0155, pos[st][1], hg));}
+  const pm = {}, pmat = (c, k) => pm[c + k] ??= plaster(new THREE.Color(c).multiplyScalar(k ? 0.86 : 1).getHex(), 0.55);
+  for (let i = 0; i < n; i++) {const st = i % ns, lv = Math.floor(i / ns); chips.push(add(chip, j ? pmat(PCSS[i], lv % 2) : lv % 2 ? m1 : m2, pos[st][0], py + 0.022 + lv * 0.0155, pos[st][1], hg));}
   PANS.push({s, hg, chips});});
 // Wippe: einfache gedämpfte Schwingung, vorab berechnet (Neigung folgt dem Gewicht, pendelt einmal nach)
 const chipT = (j, i) => j ? 49.75 + i * (1.75 / 44) : 47.0 + i * (1.6 / 39), chipS = (v, j, i) => back(seg(v, chipT(j, i), chipT(j, i) + 0.16));
@@ -134,7 +147,7 @@ const TILT = (() => {const out = [], dt = 1 / 240; let a = 0, w = 0; for (let v 
   const tgt = 0.11 * Math.tanh((nw - nb) / 4.5); w += ((tgt - a) * 34 - w * 4.2) * dt; a += w * dt; out.push(a);} return v => out[clamp(Math.round((v - 40) * 240), 0, out.length - 1)] ?? 0;})();
 // Koffer mit Schloss und Anhänger „2027“, Führerscheinkarte, Sanduhr (erscheint bei „müssen warten“)
 const KF = grp(S4 + 1.15, 0, -0.55); KF.rotation.y = -0.4;
-add(rbox(0.56, 0.38, 0.16, 0.03), W0, 0, 0.19, 0, KF); add(new THREE.TorusGeometry(0.06, 0.014, 10, 24, PI), W1, 0, 0.38, 0, KF);
+add(rbox(0.56, 0.38, 0.16, 0.03), plaster(0xd8b289, 0.75), 0, 0.19, 0, KF); add(new THREE.TorusGeometry(0.06, 0.014, 10, 24, PI), plaster(0x8f6a48, 0.6), 0, 0.38, 0, KF);
 const LOCK = grp(0, 0.27, 0.095, KF); add(rbox(0.09, 0.075, 0.03, 0.01), plaster(0xbfb9ae, 0.4), 0, -0.05, 0, LOCK); {const sh = add(new THREE.TorusGeometry(0.03, 0.007, 8, 20, PI), plaster(0x9e988d, 0.35), 0, -0.012, 0, LOCK);}
 {const tg = label('2027', '#4a4640', 0.16, {ar: 2.2, bg: '#ffffff'}); tg.position.set(0.0, 0.1, 0.082); KF.add(tg);}
 const CARD = add(rbox(0.3, 0.19, 0.012, 0.01), new THREE.MeshStandardMaterial({map: canvasTex(512, 320, (g, w, h) => {g.fillStyle = '#f3dfe3'; g.fillRect(0, 0, w, h); T(g, 'FÜHRERSCHEIN', w / 2, 70, '700 52px Poppins', '#6a5a60');
@@ -231,6 +244,7 @@ function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) 
 
 // ------------------------------------------------------------------ Texte im Bild
 const $ = id => document.getElementById(id);
+const legEl = $('leg'); legEl.innerHTML = [['Linke', 8, '#d63d90'], ['Grüne', 8, '#5bb03d'], ['SPD', 8, '#d1544c'], ['BSW', 5, '#7d2c68'], ['CDU', 15, '#3b3b44'], ['AfD', 39, AFDS]].map(([n, k, c]) => `<span><i style="background:${c}"></i>${n} ${k}</span>`).join('');
 const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), barEl = $('bar'), barG = barEl.getContext('2d'), abEl = $('ab'), abA = $('abA'), abB = $('abB'), abF = $('abF'), shT = $('shT');
 const fadeIn = (v, a, b, f = 0.25) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 const TITLES = [[-1, 3.05, '10 Punkte,<br>100 Tage'], [9.5, 13.3, 'Seit 8. Dezember<br>im Amt<small>Ministerpräsident Ulrich Siegmund (AfD)</small>'],
@@ -262,7 +276,7 @@ const SUBS = (() => {const groups = ['Zehn Punkte, hundert Tage,', 'aber nur 39 
 function drawBar(v, alpha) {const g = barG; g.clearRect(0, 0, 1080, 170); if (alpha <= 0) return; g.save(); g.globalAlpha = alpha;
   g.fillStyle = 'rgba(250,248,244,0.92)'; g.beginPath(); g.roundRect(52, 4, 976, 160, 26); g.fill();
   const X = i => 80 + i * 11.08, n = Math.round(39 * sm(seg(v, 41.68, 42.5)));
-  for (let i = 0; i < 83; i++) {g.fillStyle = i < n ? AFDS : '#d6d0c5'; g.beginPath(); g.roundRect(X(i), 52, 7.4, 40, 3.7); g.fill();}
+  for (let i = 0; i < 83; i++) {g.fillStyle = i < n ? AFDS : i < 39 ? '#d6d0c5' : PCSS[i - 39]; g.beginPath(); g.roundRect(X(i), 52, 7.4, 40, 3.7); g.fill();}
   T(g, 'AfD-Fraktion: 39', X(0), 26, '600 27px Poppins', '#1b1b22', 'left');
   const q = sm(seg(v, 44.45, 44.85)); if (q > 0) {g.globalAlpha = alpha * q; const lx = X(21) - 1.84; g.fillStyle = '#1b1b22'; g.fillRect(lx - 1.5, 40, 3, 64); T(g, 'ein Viertel: 21', lx, 132, '600 27px Poppins', '#1b1b22', 'center');}
   g.restore();}
@@ -348,7 +362,8 @@ function setT(v) {
   abEl.style.opacity = fadeIn(v, 83.95, OUT0 + 0.3, 0.3); abEl.style.transform = `translateY(${(1 - eo(seg(v, 83.95, 84.35))) * 24}px)`;
   const hl = (el, t) => {const a = sm(seg(v, t, t + 0.25)); el.style.background = `rgba(58,58,68,${0.1 * a})`; el.style.transform = `scale(${1 + 0.03 * a * (1 - seg(v, t + 0.25, t + 0.6))})`;};
   hl(abA, 88.08); hl(abB, 89.2); abF.style.opacity = 0.35 + 0.65 * sm(seg(v, 87.72, 88.1));
-  outro(v);}
+  legEl.style.opacity = fadeIn(v, 3.25, 9.45, 0.3).toFixed(3);
+  updLabels(); outro(v);}
 
 // ------------------------------------------------------------------ Render-Schnittstelle und Prüfungen
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
