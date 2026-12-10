@@ -152,8 +152,8 @@ const BLU = []; {const G = POL.obj, blue = std(0x1d3c8c, {roughness: 0.45, metal
     const g = glowSprite('70,130,255', 1.6, 1); g.position.set(s * 0.34, 1.82, -0.62); g.material.opacity = 0; G.add(g); BLU.push({m, g});}
   BLU.L = new THREE.PointLight(0x4f86ff, 0, 12, 1.6); BLU.L.position.set(0, 2.4, 0.6); G.add(BLU.L);}
 const COP = S.mensch({name: 'Polizist', h: 1.84, jacke: 0x24365a, hose: 0x1c2333, weste: 0xd5e04a, schirm: 0x1e2a44, item: 'kelle', arms: [[0.04, 0.12], [-1.9, 0.08]], y: 0, dyn: true, noclaim: true}, 2.6, -148.6, 0, 0.001);
-// Der Polizist geht über den Bordstein auf den Gehweg zur Beifahrerseite und dreht sich zum Auto; dort steht er, wenn wir weiterfahren (nicht im Weg der Kamera)
-const COPP = [[3.0, -148.4], [3.95, -146.6], [3.95, -143.9]], COP_T0 = 55.0, COP_SP = 1.4;
+// Der Polizist tritt über den Bordstein auf den Gehweg vorn rechts neben unserem Auto und dreht sich zum Auto; dort steht er, wenn wir weiterfahren (nicht im Weg der Kamera)
+const COPP = [[3.0, -148.4], [3.8, -147.4], [3.8, -146.4]], COP_T0 = 55.0, COP_SP = 1.4;   // Endpunkt vorn rechts neben unserem Auto, weit genug vor dem Ampelmast an der Ecke (z −140,8), damit der ihn nicht verdeckt
 function copAt(v) {const d = Math.max(0, (v - COP_T0) * COP_SP), [A, B_, C_] = COPP, l1 = Math.hypot(B_[0] - A[0], B_[1] - A[1]), l2 = C_[1] - B_[1], y1 = Math.atan2(B_[0] - A[0], B_[1] - A[1]);
   let x, z; if (d < l1) {x = lerp(A[0], B_[0], d / l1); z = lerp(A[1], B_[1], d / l1);} else {const e = Math.min(d - l1, l2); x = B_[0]; z = B_[1] + e;}
   const yaw = y1 * sm(seg(d, 0, 0.5)) * (1 - sm(seg(d, l1 - 0.4, l1 + 0.4))) - PI / 2 * sm(seg(d, l1 + l2 - 0.2, l1 + l2 + 0.6));
