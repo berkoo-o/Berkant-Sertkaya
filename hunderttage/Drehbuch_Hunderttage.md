@@ -39,18 +39,20 @@ Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam w
 [curious] Die hundert Tage enden Mitte März. Was glaubst du: Schafft Siegmund bis dahin mehr als die Hälfte seiner zehn Punkte? Schreib A für ja oder B für nein.
 ```
 
-## E Szenenplan (Knete-Look, fünf Stationen in einer Reihe)
+## E Szenenplan (Architekturmodell, gewählt am 10.12.2026, Stil 1 überarbeitet)
 
-- Lange lila Knetplatte, cremefarbene Oberseite, Büsche an den Ecken, dunkelvioletter Hintergrund, Fokuslicht folgt der Kamera
-- Roter Faden: roter Filzstift, der die Checkliste abhakt (nur zwei Haken: Ministerium, Ausschuss); sonst kein kräftiges Rot
-- Parteien in neutralen Pastelltönen mit Namensschild, keine Parteifarben, kein Parteilogo
-- Keine Figur, die einer echten Person ähnelt; Siegmund nur als Namensschild am Platz des Ministerpräsidenten
-- Station 1, Landtag: Halbkreis mit 83 Sitzen (39 + 15 + 8 + 8 + 8 + 5), Regierungsbank, Abreißkalender „100 Tage“
-- Station 2, Checkliste: große Knet-Tafel mit 10 Zeilen, je ein kleines Symbol, Stift liegt daneben
-- Station 3, Staatskanzlei: Reihe kleiner Ministeriumsgebäude (Schilder auf dem Dach), eins sinkt weich in die Platte; Ausschusstisch mit Lupe
-- Station 4, Haushalt: Balkenwaage 39 : 44, Geldkoffer mit Schloss „2027“, Führerschein-Karte davor
-- Station 5, Rundfunk und Bund: Funkturm mit MDR-Schild (Schriftzug, kein Logo), Kalender 2026 → 2028, Briefkasten mit Beitragsbrief, Wegweiser „Bundesgesetz“
-- Stationen nebeneinander, nichts Hohes vor einem Ziel (Funkturm ganz rechts außen)
+- Weißes Architekturmodell aus Gips und Karton auf Birkensperrholz (sichtbare Schichten an der Kante), warmes tiefes Sonnenlicht von links, lange Schatten
+- Seite `stiltest.html?s=11` (Landtag), `&v=s` (Station Haushalt), `&v=w` (ganzes Modell); Szene `src/s11.js`
+- Farben: Blau nur für die 39 AfD-Sitze, die „39“ in der Überschrift und die 39 Spielsteine; Rot nur für den Stift (roter Faden); sonst Weiß, Birke, Salbeigrün
+- Kein Logo „function.“ im Bild (Wunsch vom 10.12.2026), Untertitel und Quellenzeile bleiben
+- Keine Figur, die einer echten Person ähnelt; nur weiße Maßstabsfiguren ohne Gesicht
+- Fünf Stationen in einer Reihe, dazwischen Rasen aus Filz, Bäume, vorne ein heller Weg mit Bodenschildern
+- Station 1, Landtag: aufgeschnittenes Gebäude (Pfeiler mit Acrylglas), Halbrund mit 83 Sitzen (39 blau rechts), Präsidium, Rednerpult mit Figur, Regierungsbank, Besuchertribüne
+- Station 2, Programm: Tafel mit den zehn Punkten, roter Stift auf der Leiste; hakt später nur zwei Punkte ab
+- Station 3, Staatskanzlei und Ausschuss: Gebäude mit Säulen, davor acht Ministeriumsblöcke (einer sinkt weich in die Platte), Ausschusstisch mit Lupe
+- Station 4, Haushalt: Balkenwaage 39 blaue gegen 44 weiße Spielsteine (neigt sich nach rechts), Koffer mit Schloss „2027“, Führerschein-Karte
+- Station 5, Rundfunk und Bund: Funkturm mit Schild „MDR“ (Schriftzug, kein Logo), Kalender „frühestens 2028“, Wegweiser „Bundesgesetz“
+- Kamera fährt ruhig von Station zu Station, am Ende Blick über das ganze Modell; Funkturm ganz rechts außen, nichts Hohes vor einem Ziel
 
 ## F Higgsfield-Prompts (nur für Referenzbilder, Kosten vorher nennen)
 
