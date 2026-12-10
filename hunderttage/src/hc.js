@@ -11,7 +11,7 @@ export function seatList() {
 // Ringsegment (Treppenstufe, Pultreihe): Innenradius, Außenradius, Winkel, Höhe; liegt auf y = 0
 export function arcSlab(r0, r1, a0, a1, h, bevel = 0.006) {
   const s = new THREE.Shape(); s.absarc(0, 0, r1, a0, a1, false); s.absarc(0, 0, r0, a1, a0, true); s.closePath();
-  const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 96});
+  const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: bevel > 0.01 ? 6 : 2, curveSegments: 96});
   g.rotateX(-PI / 2); g.translate(0, bevel, 0); return g;}
 export const ITEMS = ['Rundfunkverträge kündigen', 'Mehr Abschiebehaft', 'Arbeitspflicht für Asylbewerber', 'Eigene Klassen', 'Weniger Geld für Demokratieprojekte',
   'Führerschein-Zuschuss', 'Ein Ministerium weniger', 'Corona-Ausschuss', 'Sicherheitsdienst an Schulen', '#deutschdenken'];
@@ -37,9 +37,9 @@ export function buildHall(scene, P) {
   if (P.plinth !== false) add(rbox(5.6, 0.16, 4.9, 0.05), P.base, 0, -0.08, -1.15);
   // Stufen und Pultreihen
   ROWS.forEach((n, ri) => {const r = R0 + ri * DR, y = stepY(ri);
-    add(arcSlab(r - 0.15, r + 0.12, PI * 0.035, PI * 0.965, y, 0.004), P.step);
+    add(arcSlab(r - 0.15, r + 0.12, PI * 0.035, PI * 0.965, y, P.bevel ?? 0.004), P.step);
     add(arcSlab(r - 0.15, r - 0.115, PI * 0.045, PI * 0.955, 0.075, 0.003), P.desk, 0, y, 0);});
-  const seats = seatList(), chair = {seat: rbox(0.085, 0.028, 0.075, 0.01), back: rbox(0.085, 0.085, 0.02, 0.008)};
+  const seats = seatList(), chair = P.chair ?? {seat: rbox(0.085, 0.028, 0.075, 0.01), back: rbox(0.085, 0.085, 0.02, 0.008)};
   for (const s of seats) {const grp = new THREE.Group(); grp.position.set(s.x * (s.r + 0.01) / s.r, stepY(s.ri), s.z * (s.r + 0.01) / s.r); grp.rotation.y = Math.atan2(-s.x, -s.z);
     const m = s.afd ? P.seatA : P.seatB; const a = new THREE.Mesh(chair.seat, m); a.position.y = 0.035; const b = new THREE.Mesh(chair.back, m); b.position.set(0, 0.075, -0.045);
     for (const q of [a, b]) {q.castShadow = q.receiveShadow = true; grp.add(q);} root.add(grp); s.mesh = grp;}
@@ -65,6 +65,6 @@ export function buildHall(scene, P) {
   // Beschriftung am Boden vor den Blöcken
   for (const [s, x] of [['AfD · 39', 1.35], ['Andere Fraktionen · 44', -1.35]]) {
     const t = canvasTex(1024, 128, labelDraw(s, P.labelCol)); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.19), P.labelMat(t));
-    m.rotation.x = -PI / 2; m.position.set(x, 0.004, 0.62); root.add(m);}
+    m.rotation.x = -PI / 2; m.position.set(x, 0.004, 0.62); m.userData.noEdge = true; root.add(m);}
   const pts = boxPts(-2.35, 2.35, 0, 1.95, -3.25, 0.85);
   return {root, seats, board, cal, pen, pts};}
