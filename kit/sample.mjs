@@ -13,7 +13,8 @@ const total = await pages[0].evaluate(() => window.TOTAL);
 const ts = []; for (let f = 0; f < total; f += Math.round(+step * 30)) ts.push(f);
 if (ts[ts.length - 1] !== total - 1) ts.push(total - 1);
 let n = 0;
-await Promise.all(pages.map(async (p, w) => {for (let i = w; i < ts.length; i += pages.length) {const f = ts[i];
+const todo = process.env.SKIP ? ts.filter(f => !fs.existsSync(`${dir}/s_${String(f).padStart(5, "0")}.png`)) : ts;   // SKIP=1: vorhandene Bilder behalten (nach Abbruch fortsetzen)
+await Promise.all(pages.map(async (p, w) => {for (let i = w; i < todo.length; i += pages.length) {const f = todo[i];
   await p.evaluate(f => window.renderFrame(f), f); await p.screenshot({path: `${dir}/s_${String(f).padStart(5, '0')}.png`, type: 'png'}); n++;}}));
 console.log('frames', n, 'of', total);
 await b.close();

@@ -56,11 +56,11 @@ function carAt(v) {const a = carYaw(v); EG.G.position.set(carX(v), 0, camZ(v)); 
 const RIG = [
   [-0.2, [-1.3, 2.55, 5.6], [0.55, 0.75, -10]], [2.6, [-1.2, 2.4, 5.0], [0.6, 0.8, -10]], [4.6, [-1.3, 2.2, 4.0], [0.4, 0.85, -12]],
   [5.35, [-1.35, 1.6, 1.4], [-0.1, 0.95, -20]], [5.95, [-0.55, 1.26, 0.08], IN.l], [6.45, IN.p, IN.l, 1], [13.0, IN.p, IN.l, 1],
-  [13.45, [-0.5, 1.25, -0.02], IN.l], [14.1, [-1.25, 1.5, 0.45], [-0.2, 0.95, -20]], [15.5, [-1.55, 3.0, 2.6], [0.3, 0.5, -16]], [17.4, [-1.2, 4.5, 4.3], [0.45, 0.2, -13]],
-  [21.5, [-0.95, 4.75, 4.7], [0.5, 0.2, -14]], [25.5, [-1.15, 4.6, 4.5], [0.4, 0.25, -13]], [27.3, [-1.55, 2.9, 2.5], [0.2, 0.6, -16]], [28.35, [-1.2, 1.5, 0.6], [-0.15, 0.95, -20]],
+  [13.45, [-0.5, 1.25, -0.02], IN.l], [14.1, [-1.25, 1.5, 0.45], [-0.2, 0.95, -20]], [15.5, [-1.55, 3.0, 2.6], [0.3, 0.5, -12]], [17.4, [-0.75, 4.5, 4.3], [0.4, 0.0, -7]],
+  [21.5, [-0.6, 4.7, 4.6], [0.4, 0.0, -7.5]], [25.5, [-0.8, 4.55, 4.4], [0.4, 0.05, -7]], [27.3, [-1.55, 2.9, 2.5], [0.2, 0.6, -14]], [28.35, [-1.2, 1.5, 0.6], [-0.15, 0.95, -20]],
   [28.9, [-0.5, 1.25, 0.06], IN.l], [29.35, IN.p, IN.l, 1], [52.6, IN.p, IN.l, 1],
-  [53.05, [-0.5, 1.25, -0.02], IN.l], [53.75, [-1.3, 1.55, 0.5], [-0.1, 0.95, -18]], [55.3, [-2.3, 2.8, 4.2], [1.6, 0.9, -9]], [58.6, [-2.15, 3.0, 4.9], [1.5, 0.95, -10]],
-  [62.0, [-1.6, 3.4, 6.2], [0.9, 1.3, -16]], [66.0, [-1.2, 3.8, 6.6], [0.8, 1.8, -18]], [END_V + 0.5, [-1.0, 4.4, 7.4], [0.8, 2.2, -20]]];
+  [53.05, [-0.5, 1.25, -0.02], IN.l], [53.75, [-1.3, 1.55, 0.5], [-0.1, 0.95, -18]], [55.3, [-2.3, 2.8, 4.2], [1.0, 0.9, -9]], [58.6, [-2.3, 3.6, 5.0], [1.0, 0.95, -10]],
+  [62.0, [-1.8, 4.2, 6.4], [0.9, 1.3, -16]], [66.0, [-1.3, 4.3, 6.8], [0.8, 1.8, -18]], [END_V + 0.5, [-1.1, 4.7, 7.5], [0.8, 2.2, -20]]];
 const rigAt = v => {const K = RIG, n = K.length; if (v <= K[0][0]) return [K[0][1], K[0][2]]; if (v >= K[n - 1][0]) return [K[n - 1][1], K[n - 1][2]];
   let i = 0; while (K[i + 1][0] < v) i++;
   const out = [1, 2].map(c => [0, 1, 2].map(k => {const P = j => K[j][c][k], T = j => K[j][0];
@@ -130,7 +130,7 @@ const flashV = u => u < 0 ? 0 : u < 0.06 ? sm(u / 0.06) : Math.exp(-(u - 0.06) /
 // ------------------------------------------------------------------ Verkehr, Fußgänger, Radfahrer
 // Gegenverkehr: jedes Auto fährt mit eigener Geschwindigkeit und begegnet der Kamera zu einer festen Zeit; zwei Kopien verlängern den Verkehr bis etwa 44 s
 const CARS = []; {const byName = Object.fromEntries(S.cars.map(e => [e.name, e]));
-  const plan = [['Gegenverkehr 1', 8.5, 12], ['Transporter', 16.2, 11], ['Bus', 22.5, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // Bus und Transporter, während die Kamera hoch über dem Auto ist
+  const plan = [['Gegenverkehr 1', 8.5, 12], ['Transporter', 18.8, 11], ['Bus', 24.0, 8.5], ['Gegenverkehr 2', 31.0, 12]];   // Bus und Transporter, während die Kamera hoch über dem Auto ist
   for (const [n, tp, sp] of plan) {const e = byName[n]; if (e) CARS.push({obj: e.obj, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n});}
   for (const [n, tp, sp] of [['Gegenverkehr 1', 37.5, 10], ['Gegenverkehr 2', 44.0, 9]]) {const e = byName[n]; if (!e) continue; const o = e.obj.clone(true); scene.add(o); CARS.push({obj: o, x: e.path.a.x, sp, zs: camZ(tp) - sp * tp, name: n + ' (Kopie)'});}
   for (const e of S.cars) if (!plan.some(p => p[0] === e.name)) e.set(0);}   // Querverkehr wartet bei Rot

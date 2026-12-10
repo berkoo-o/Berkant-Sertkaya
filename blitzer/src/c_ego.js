@@ -10,7 +10,7 @@ export function buildEgo(ctx, S, o = {}) {
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
   const G = new THREE.Group(); G.name = 'ego'; scene.add(G);
   const XL = -0.55, XR = 1.31, XC = (XL + XR) / 2, WID = XR - XL, BELT = 0.985, ROOF = 1.52;
-  const paint = new THREE.MeshStandardMaterial({color: o.color ?? 0x8fb3c4, roughness: 0.3, metalness: 0.45});
+  const paint = new THREE.MeshStandardMaterial({color: o.color ?? 0x8fb3c4, roughness: 0.44, metalness: 0.4});
   const dark = std(0x1c1e23, {roughness: 0.55}), trim = std(0x2a2d33, {roughness: 0.75}), alu = std(0xc8ccd2, {metalness: 0.85, roughness: 0.28}),
     tire = std(0x17181b, {roughness: 0.92}), seatM = std(0x2f323a, {roughness: 0.88}), smoke = std(0x24262c, {roughness: 0.15, metalness: 0.4}), plate = std(0xf0f0ec, {roughness: 0.6});
   // Scheiben: dunkel getönt, spiegeln den Abendhimmel (oben hell, unten dunkel, ein schräger Lichtstreifen), damit sie als Glas lesbar sind
