@@ -68,11 +68,11 @@ function seatColors(v) {
 
 // Regierungstisch kippelt bei „stürzen“ (dreht sich um seine Unterkante, die tiefere Ecke bleibt auf dem Boden)
 const GOV_Y = govTable.position.y;
-function govWobble(v) {const u = seg(v, 75.3, 78.0), a = 0.045 * Math.sin(u * PI * 5) * Math.sin(u * PI); govTable.rotation.z = a; govTable.position.y = GOV_Y + 0.17 * Math.abs(Math.sin(a)) + 0.0004;}
+function govWobble(v) {const u = seg(v, 75.3, 78.0), a = 0.06 * Math.sin(u * PI * 5) * Math.sin(u * PI); govTable.rotation.z = a; govTable.position.y = GOV_Y + 0.25 * Math.abs(Math.sin(a)) + 0.0004;}   // Hebel bis 0,16: die Hebung (0,25·|sin a|) hält das tiefere Ende über dem Boden
 
 // ------------------------------------------------------------------ Texte im Bild
 const $ = id => document.getElementById(id);
-const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), vizEl = $('viz'), vg = vizEl.getContext('2d'), dimEl = $('dim'), tsT = $('tsT'), tsB = $('tsB');
+const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), vizEl = $('viz'), vg = vizEl.getContext('2d'), dimEl = $('dim'), tsT = $('tsT'), tsB = $('tsB'), shadeT = $('shadeT');
 $('shade').style.background = `linear-gradient(to bottom,rgba(${SKYDEF.top},.55) 0,rgba(${SKYDEF.top},0) 560px),linear-gradient(to top,rgba(8,12,24,.92) 0,rgba(8,12,24,.74) 330px,rgba(8,12,24,.32) 470px,rgba(8,12,24,0) 620px)`;
 const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 const TITLES = [[-1, 2.9, 'Israels neuer<br>Regierungschef'], [5.7, 14.35, 'Gadi Eisenkot<small>Generalstabschef der Armee 2015 bis 2019</small>'],
@@ -110,7 +110,8 @@ function texts(v) {
   const s = SUBS.find(x => v >= x[0] && v < x[1]); if ((s ? s[2] : '') !== lastS) {lastS = s ? s[2] : ''; subEl.textContent = lastS;} subEl.style.opacity = s && v < 79.55 ? 1 : 0;   // ab der Frage-Karte steht der Text in der Karte
   const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = v < OUT0 ? 1 : 0;
   dimEl.style.opacity = Math.max(fadeIn(v, 14.45, 19.84, 0.3), fadeIn(v, 23.0, 25.76, 0.3), fadeIn(v, 26.9, 32.88, 0.3));
-  const close = CLOSE.some(([a, b]) => v >= a && v < b) ? 1 : 0; tsT.style.opacity = tsB.style.opacity = close;}
+  const close = CLOSE.some(([a, b]) => v >= a && v < b) ? 1 : 0; tsT.style.opacity = tsB.style.opacity = close;
+  shadeT.style.opacity = v >= 51.16 && v < 78.24 ? 1 : 0;}   // helle Nahaufnahmen: oben etwas dunkler, damit Titel und Unterzeile lesbar bleiben (wechselt nur mit den Schnitten)
 
 // ------------------------------------------------------------------ Große, minimalistische Datenvisualisierungen (2D)
 const F8 = s => `800 ${s}px "Inter Tight"`, P6 = s => `600 ${s}px Poppins`, P5 = s => `500 ${s}px Poppins`;
