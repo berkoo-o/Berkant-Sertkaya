@@ -33,14 +33,18 @@ const billboard = o => o.quaternion.copy(cam.quaternion);
 const bubbleTex = s => canvasTex(320, 240, (g, w, h) => {g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(30,30,40,0.18)'; g.lineWidth = 6;
   g.beginPath(); g.roundRect(14, 14, w - 28, h - 70, 48); g.moveTo(80, h - 58); g.lineTo(70, h - 14); g.lineTo(128, h - 58); g.fill(); g.stroke();
   g.fillStyle = '#ffffff'; g.fillRect(84, h - 64, 40, 12); T(g, s, w / 2, (h - 56) / 2 + 8, '800 104px "Inter Tight"', '#1b1b22');});
-const BUB = [['!', -0.13, 0.3, 0.02, 5.12], ['!?', 0.12, 0.25, 0.1, 5.42]].map(([s, dx, dy, dz, t]) => {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.12), new THREE.MeshBasicMaterial({map: bubbleTex(s), transparent: true, depthWrite: false, toneMapped: false}));
-  m.position.copy(M.hotSeat).add(V3(dx, dy, dz)); m.renderOrder = 5; scene.add(m); return {m, t};});
+const seatAt = (name, f) => {const L = M.seats.filter(q => q.name === name), q = L[Math.floor(L.length * f)]; return V3(Math.sin(q.a) * q.rad, q.y, CZ + Math.cos(q.a) * q.rad * 0.74);};
+// Zwischenrufe aus mehreren Fraktionen bei „Wer im Bundestag beleidigt oder die Sitzung stört“
+const BUBS = [['!', -0.13, 0.3, 0.02, 5.12, 7.5, M.hotSeat], ['!?', 0.12, 0.25, 0.1, 5.42, 7.5, M.hotSeat],
+  ['!', 0, 0.3, 0, 8.35, 10.3, seatAt('AfD', 0.55)], ['!', 0, 0.3, 0, 8.85, 10.3, seatAt('CDU/CSU', 0.3)], ['!?', 0, 0.3, 0, 9.35, 10.3, seatAt('Grüne', 0.6)]];
+const BUB = BUBS.map(([s, dx, dy, dz, t, t1, p0]) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.15), new THREE.MeshBasicMaterial({map: bubbleTex(s), transparent: true, depthWrite: false, toneMapped: false}));
+  m.position.copy(p0).add(V3(dx, dy, dz)); m.renderOrder = 5; scene.add(m); return {m, t, t1};});
 
 // ------------------------------------------------------------------ Präsidium: Zähler über dem Rednerpult, Mikrofon, Protokollblatt
 const discTex = s => canvasTex(160, 160, (g, w, h) => {g.fillStyle = '#2d3240'; g.beginPath(); g.arc(w / 2, h / 2, w * 0.46, 0, PI * 2); g.fill(); T(g, s, w / 2, h / 2 + 4, '800 92px "Inter Tight"', '#ffffff');});
-const CNT = [1, 2, 3].map((n, i) => {const m = new THREE.Mesh(new THREE.CircleGeometry(0.03, 40), new THREE.MeshBasicMaterial({map: discTex(String(n)), transparent: true, toneMapped: false}));
-  m.position.set(M.lectern.x - 0.085 + i * 0.085, HF + 0.34, M.lectern.z); scene.add(m); return m;});
+const CNT = [1, 2, 3].map((n, i) => {const m = new THREE.Mesh(new THREE.CircleGeometry(0.042, 40), new THREE.MeshBasicMaterial({map: discTex(String(n)), transparent: true, toneMapped: false}));
+  m.position.set(M.lectern.x - 0.11 + i * 0.11, HF + 0.36, M.lectern.z); scene.add(m); return m;});
 const RINGS = [12.0, 17.95, 18.5, 19.05], CNT_T = [17.95, 18.5, 19.05];
 const MIC = new THREE.Group(); MIC.position.set(M.lectern.x, HF + 0.12, M.lectern.z + 0.035); scene.add(MIC);
 add(MIC, new THREE.CylinderGeometry(0.0018, 0.0018, 0.05, 6), mat(0x2b2f38, 0.4, {metalness: 0.5}), 0, 0.025, 0).rotation.x = 0.25;
@@ -108,7 +112,7 @@ const FS = {
   END2: [ENDP, -34, 42, {x0: 110, x1: 970, y0: 520, y1: 1080}]};
 const F = Object.fromEntries(Object.entries(FS).map(([k, q]) => [k, fit(...q)]));
 window.camTest = (k, az, el, band) => {if (az != null) FS[k][1] = az; if (el != null) FS[k][2] = el; if (band) FS[k][3] = {...FS[k][3], ...band}; F[k] = fit(...FS[k]);};
-const KEYS = [[0, 'H0'], [2.3, 'H0'], [4.9, 'HK'], [7.7, 'HK'], [9.0, 'PRES'], [20.6, 'PRES'], [22.0, 'MONEY'], [31.5, 'MONEY'], [32.6, 'HALL'], [36.5, 'HALL'],
+const KEYS = [[0, 'H0'], [2.3, 'H0'], [4.9, 'HK'], [9.8, 'HK'], [11.6, 'PRES'], [20.6, 'PRES'], [22.0, 'MONEY'], [31.5, 'MONEY'], [32.6, 'HALL'], [36.5, 'HALL'],
   [38.2, 'STAT1'], [43.4, 'STAT1'], [44.8, 'STAT'], [54.5, 'STAT'], [55.9, 'HALL2'], [68.6, 'HALL2'], [70.1, 'WEH'], [74.6, 'WEH'], [76.0, 'PRES2'], [85.2, 'PRES2'],
   [86.9, 'END'], [OUT0, 'END'], [END_V, 'END2']];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const [ta, fa] = KEYS[i], [tb, fb] = KEYS[i + 1], u = eio(seg(v, ta, tb)), a = F[fa], b = F[fb];
@@ -186,7 +190,7 @@ function setT(v) {
   camAt(v);
   // Nadel fällt in den Platz (Hook)
   {const u = seg(v, 0.75, 1.55); M.pin.position.copy(PIN0).add(V3(0, (1 - bounce(u)) * 1.5, 0)); M.pin.visible = v > 0.75;}
-  for (const b of BUB) {const k = back(seg(v, b.t, b.t + 0.3)) * (1 - sm(seg(v, 7.5, 7.85))); pop(b.m, k); billboard(b.m);}
+  for (const b of BUB) {const k = back(seg(v, b.t, b.t + 0.3)) * (1 - sm(seg(v, b.t1, b.t1 + 0.35))); pop(b.m, k); billboard(b.m);}
   // Glocke des Präsidiums: anheben, schwingen, absetzen
   {let lift = 0, rot = 0; for (const t of RINGS) {const u = seg(v, t - 0.08, t + 0.45); if (u > 0 && u < 1) {lift = sm(seg(u, 0, 0.18)) * (1 - sm(seg(u, 0.82, 1))); rot = Math.sin(u * PI * 4) * 0.32 * Math.sin(PI * u);}}
    M.bell.position.copy(BELL0).add(V3(0, 0.035 * lift, 0)); M.bell.rotation.z = rot;}

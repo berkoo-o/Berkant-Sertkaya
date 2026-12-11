@@ -40,42 +40,50 @@ Die meisten Ordnungsrufe bekommt die AfD. Zur Halbzeit der letzten Wahlperiode g
 [curious] Und was ist eure Meinung? Sind zweitausend Euro Strafe für Zwischenrufe angemessen? Schreibt es in die Kommentare.
 ```
 
-## E Szenenplan (Knete-Look, fünf Stationen in einer Reihe)
+## E Szenenplan (Reichstag als Architekturmodell, Variante 2 „Sand und Navy“, heller Hintergrund wie Stiltest 1)
 
-Eine lange lila Knetplatte mit cremefarbener Oberseite und kleinen Büschen an den Ecken, dunkelvioletter Hintergrund, weiches Licht mit Fokuslicht, das der Kamera folgt. Die fünf Stationen stehen nebeneinander, nicht hintereinander, damit nichts verdeckt wird. Die Kamera fährt ruhig von links nach rechts und zeigt am Ende alles.
+- **Modell:** Reichstag in Sand mit Ecktürmen, Schieferdächern, Portal „Dem deutschen Volke“, türkiser Glaskuppel mit Spiegelkegel und Rampen; Dach über dem Plenarsaal offen; Platz mit Rasen, Bäumen, Laternen, Besuchern; navyblauer Sockel.
+- **Saal:** sieben Sitzreihen in Fraktionsfarben (von vorn links nach rechts AfD, CDU/CSU, SPD, Grüne, Linke), Bundesadler an der Rückwand, Präsidium mit Messingglocke, Rednerpult mit Mikrofon, Stenografentisch, Regierungsbank, Tribünen auf zwei Ebenen.
+- **Roter Faden:** rote Nadel im Platz des Abgeordneten mit Ordnungsgeld (Linke); sonst kein kräftiges Rot.
+- **Statistik-Sockel** rechts neben dem Reichstag: vier Papierstapel (19. WP ~50, 20. WP 135, 1949–1953 156 vergilbt, Herbert Wehner 58), Zahl über jedem Stapel, Schild davor, Bäume nur hinten.
+- **Stationen (Kamera fährt ohne Schnitt):**
+  1. 0–7,7 s: ganzes Modell, Nadel fällt in den Platz, Sprechblasen „!“ und „!?“.
+  2. 9–20,6 s: Präsidium, Glocke läutet, Protokollblatt „Ich erteile Ihnen einen Ordnungsruf.“, Zähler 1–2–3, Mikrofon geht aus.
+  3. 22–31,5 s: Saalmitte, 2 × vier Geldbündel landen vor dem Stenografentisch (2.000 €, dann 4.000 €).
+  4. 32,6–36,5 s: ganzer Saal, Leiste mit 30 Sitzungstagen füllt sich.
+  5. 38,2–54,5 s: Statistik-Sockel, Stapel wachsen nacheinander (~50, 135, 156).
+  6. 55,9–68,6 s: Saal, nur AfD farbig (39 von 63), dann AfD und Linke, Legende.
+  7. 70,1–74,6 s: Wehner-Stapel 58 neben dem Rekordstapel 156.
+  8. 76–85,2 s: Präsidium von oben, Zitat-Karte Fischer 1984 mit schwarzem Balken.
+  9. ab 86,9 s: ganzes Modell, Frage-Karte „Und was ist eure Meinung?“, dann Outro.
 
-Roter Faden: ein roter Stempel „Ordnungsruf“. Er knallt im Hook auf das erste Blatt, seine Abdrücke bilden die Säulen der Statistik und fliegen in die Sitzblöcke. Sonst gibt es kein kräftiges Rot im Bild (die Parteien bekommen neutrale Pastellfarben mit Namensschild, keine Parteifarben).
+## F Higgsfield-Prompts
 
-1. **Plenarsaal (Hook und Erklärung):** Halbkreis aus Sitzreihen, vorn Rednerpult mit Mikrofon, dahinter das erhöhte Präsidium mit Glocke. Figuren mit `arm()` für Zwischenrufe (erhobener Arm), die Präsidentin läutet. Kein Bundesadler mit echtem Wappen, sondern eine schlichte Adler-Silhouette in Creme.
-2. **Stufenleiter der Strafen:** Pult mit drei Stempel-Feldern, ein Mikrofon, das nach unten klappt. Wandkalender mit drei markierten Sitzungswochen, Klapptafel „2.000 €“ → „4.000 €“ (kippt über die waagerechte Achse wie in `blackfriday/src/bf.js`), Saaltür mit Figur, die hinausgeht, und Zähler „30 Sitzungstage“.
-3. **Statistik:** drei Säulen aus gestapelten Knetblättern mit rotem Stempelabdruck, Beschriftung in 3D-Text darunter. Die Rekordsäule 1949–53 steht etwas abgesetzt und ist leicht verblasst, weil sie lange zurückliegt.
-4. **Sitzverteilung:** kleiner Halbkreis aus Knetblöcken (Fraktionen in neutralen Pastelltönen, Namensschilder flach davor), die Stempel fliegen auf festen Bögen hinein, ohne durch etwas hindurchzugehen.
-5. **Rekorde:** Stapel aus 58 Blättern mit Namensschild, daneben ein älteres Pult in Sepia-Knete mit Schild „1984“, Saaltür, Figur geht hinaus, Sprechblase mit schwarzem Zensurbalken. Keine Gesichter, die echten Personen ähneln, nur Namensschilder.
-
-## F Higgsfield-Prompts (nur für Referenzbilder, Kosten vorher nennen)
-
-Nicht nötig, die Szene wird komplett in Three.js gebaut. Falls Referenzbilder gewünscht sind (je etwa 0,25 Credits pro Bild):
-
-- Startbild Station 1: „Claymation miniature of a semicircular parliament plenary hall made of pastel plasticine on a purple clay board with cream top, small clay figures in seats, a speaker's lectern in front, a raised presidium desk with a small bell, soft studio light, dark violet background, fingerprints and dents in the clay, tilt-shift, no flags, no text.“ Bewegung: „Slow dolly back from the lectern to reveal the whole hall, a red rubber stamp presses onto a paper sheet.“
-- Startbild Station 3: „Plasticine bar chart made of stacked clay paper sheets, each with a red stamp mark, three columns of different heights on a purple clay board, pastel colours, soft light, claymation style.“ Bewegung: „The columns grow one after another from the board, camera glides sideways.“
-- Startbild Station 5: „Claymation vintage speaker's lectern in sepia plasticine with a small sign ‚1984‘, an open wooden door, a clay figure walking out, a speech bubble with a black censor bar.“ Bewegung: „The figure walks to the door, the speech bubble pops up.“
+- Genutzt: vier Testbilder mit GPT Image 2.6 (je 1,25 Credits, zusammen 5 Credits) als Vorlage für Farben und Aufbau; gewählt Variante 2 „Sand und Navy“.
+- Prompt der gewählten Variante (Englisch): „Architectural scale model of the Reichstag building in Berlin, sand-coloured facades with arched windows, four corner towers with slate roofs, portico ‚Dem deutschen Volke‘, turquoise glass dome with mirror cone and spiral ramps, roof cut open above the plenary hall showing seats in party colours, navy base, tiny people on the plaza, soft studio light, clean modern colours.“
+- Bewegung: nicht nötig, alle Bewegungen entstehen in Three.js.
 
 ## G Animations- und Kameraanweisungen
 
-- Kamera fährt ruhig mit `fit()` von Station zu Station, keine Schnitte. An jeder Station hält sie kurz, während die Animation läuft.
-- Die Glocke läutet nur zweimal (Hook und beim dritten Ordnungsruf an Station 2), nicht bei jedem Stempel.
-- Die Klapptafel kippt über die waagerechte Achse und wird nicht mitten in der Drehung umgeschaltet. Die Saaltür öffnet nach außen, die Figur geht hindurch, ohne den Türflügel zu berühren.
-- Die Säulen der Statistik wachsen Blatt für Blatt (pro Blatt ein kurzer Pop), die große Zahl zählt mit.
-- Die 63 Stempel fliegen auf festen Bögen in die Sitzblöcke, gestaffelt in etwa 2,5 Sekunden, keiner fliegt durch einen anderen Block.
-- Overlays mit `makeOverlays()`: Titel oben links, große Zahl mit Erklärzeile, Untertitel als weiße Zeile, Quelle „Bundestag, dpa · Modell vereinfacht“. Logo „function.“ unten links in Rot.
-- Ende: Kamera zeigt alle fünf Stationen, Fragekarte „Eure Meinung?“ ohne A/B, dann `outro()`.
+- Kamera: ruhige Fahrt mit `fit()` zwischen festen Einstellungen, keine Schnitte, leichte Atembewegung.
+- Nadel: fällt mit zwei kleinen Aufsetzern in den Platz (0,75–1,55 s).
+- Glocke: hebt sich, schwingt, setzt ab; einmal bei „Ordnungsruf“, dreimal beim Zählen.
+- Protokollblatt: ploppt über dem Stenografentisch auf, schwebt leicht, kein Kontakt mit Pult oder Glocke.
+- Geldbündel: fallen in zwei Stapeln nebeneinander, Abstand zu Tisch und erster Reihe geprüft.
+- Stapel: wachsen von unten, Zahl ploppt oben auf, Schild erscheint mit dem Stapel; seitliche Zahlen und Schilder blenden vor der Wehner-Einstellung aus, damit nichts angeschnitten ist.
+- Sitzfarben: alle außer AfD werden hellgrau, dann kommt die Linke dazu, danach wieder alle.
+- Overlays: Titel oben links, große Zahl mit Erklärzeile, Untertitel als weiße Zeile, Quelle mit „Modell vereinfacht“; kein Logo unten links; Untertitel blenden aus, sobald die Frage-Karte steht.
+- Ende: Kamera zeigt Reichstag und Statistik-Sockel, Frage-Karte ohne A/B, dann `outro()`.
 
 ## H Übergänge und Sounddesign
 
-- Musik „Radar Focus“, gemischt nach `kit/mix.py` (Sub-Bass −8 dB, Musik 22 dB unter der Stimme, sanftes Ducken), Lautheit −14 LUFS.
-- Übergänge zwischen den Stationen mit `whoosh.mp3` des Nutzers, leise.
-- Präsidentenglocke (Epidemic, zweimal), dumpfer Stempel-Aufprall nur bei den Schlüsselstempeln (Hook, dritter Ordnungsruf), Münzklimpern bei 2.000 €, Türgeräusch bei Ausschluss und Fischer, ein kurzer TV-Piep über dem Schimpfwort.
-- Bei den wachsenden Säulen und fliegenden Stempeln nur ein leises gemeinsames Rascheln, kein Effekt pro Blatt.
+- Musik „Radar Focus“ nach `kit/mix.py`, Lautheit −14 LUFS, zwei Fassungen (mit Musik, nur Effekte).
+- Whooshes des Nutzers nur bei den größeren Kamerafahrten (neun Stück), leise.
+- Glocke (Epidemic „Handbell, Small, Ring“) einmal plus dreimal beim Zählen.
+- Protokollblatt und wachsende Stapel: kurzes Papierrascheln, je eine Zahl mit leisem Pop.
+- Geldbündel: zwei Aufsetzer pro Stapel (Epidemic „Pile Of School Homework“ und „Letter Drop“).
+- Fischer-Zitat: Schimpfwort stumm, dafür leiser 1-kHz-Piepton passend zum schwarzen Balken.
+- Klicks nur bei Nadel, Mikrofon, Ausschluss-Leiste und Sitzfarben; Details in `SOUNDS.md`.
 
 ## I TikTok-Titel, Beschreibung und Hashtags (Entwurf)
 

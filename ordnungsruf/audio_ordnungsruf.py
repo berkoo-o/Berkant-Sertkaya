@@ -23,8 +23,10 @@ m.add(beep, CEN0 + 0.02, 0.12)
 # Einstieg: Nadel fällt in den Platz (zwei kleine Aufsetzer), zwei Sprechblasen ploppen auf
 m.click(1.04, 0.07, 2); m.click(1.33, 0.025, 2)
 m.pop(5.12, 0.035, 1.2); m.pop(5.42, 0.035, 1.35)
+# Zwischenrufe aus drei Fraktionen (8,35 / 8,85 / 9,35 s), ganz leise
+for k, tt in enumerate((8.35, 8.85, 9.35)): m.pop(tt, 0.022, 1.15 + 0.08 * k)
 # Kamerafahrten zwischen den Stationen (Mitte der Fahrt)
-for i, c in enumerate([3.6, 8.35, 21.3, 32.05, 37.35, 55.2, 69.35, 75.3, 86.05]): m.whoosh(c, 0.065, i)
+for i, c in enumerate([3.6, 10.7, 21.3, 32.05, 37.35, 55.2, 69.35, 75.3, 86.05]): m.whoosh(c, 0.065, i)
 # Glocke des Präsidiums: einmal beim Ordnungsruf, dreimal beim Zählen
 bell = cut(g('handbell'), 0.0, 0.62, 0.002, 0.25)
 m.add(bell, 11.95, 0.13)
