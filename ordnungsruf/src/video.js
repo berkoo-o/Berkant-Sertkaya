@@ -76,7 +76,7 @@ const CNT2_T = [26.12, 26.45, 26.78];
 const SX0 = 3.45, SX1 = 6.15, SZ0 = -0.75, SZ1 = 1.75, navy = mat(0x1b2a4b, 0.45, {envMapIntensity: 1.1});
 add(scene, rbox(SX1 - SX0, 0.16, SZ1 - SZ0, 0.025), navy, (SX0 + SX1) / 2, -0.08, (SZ0 + SZ1) / 2);
 add(scene, new THREE.BoxGeometry(SX1 - SX0 - 0.06, 0.012, SZ1 - SZ0 - 0.06), mat(0xe3d7c6, 0.6), (SX0 + SX1) / 2, 0.006, (SZ0 + SZ1) / 2);
-for (const [x, z] of [[3.66, -0.42], [4.25, -0.5], [4.9, -0.42], [5.54, -0.5], [6.0, -0.42]]) {const i = Math.round(x * 3) % 3; add(scene, new THREE.CylinderGeometry(0.012, 0.016, 0.18, 8), mat(0x7a5a3f), x, 0.1, z);
+for (const [x, z] of [[3.66, -0.42], [4.25, -0.5], [4.9, -0.42], [5.54, -0.5]]) {const i = Math.round(x * 3) % 3; add(scene, new THREE.CylinderGeometry(0.012, 0.016, 0.18, 8), mat(0x7a5a3f), x, 0.1, z);
   const c = add(scene, new THREE.IcosahedronGeometry(0.1, 2), mat(new THREE.Color().setHSL(0.27 + i * 0.02, 0.5, 0.52), 0.9), x, 0.27, z); c.scale.y = 1.15;}
 const sideTex = (paper, line) => {const t = canvasTex(64, 64, (g, w, h) => {g.fillStyle = paper; g.fillRect(0, 0, w, h); g.fillStyle = line; g.fillRect(0, h - 7, w, 4); g.fillRect(0, h / 2 - 3, w, 2); g.fillRect(0, h / 4 - 2, w, 1); g.fillRect(0, 3 * h / 4 - 2, w, 1);}); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;};
 const topTex = (paper, ink) => canvasTex(320, 240, (g, w, h) => {g.fillStyle = paper; g.fillRect(0, 0, w, h); g.fillStyle = ink;
