@@ -61,7 +61,7 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 | 78,2–84,6 | zurück zur Gesamtansicht | Frage-Karte an die Zuschauer |
 | 84,6–87,6 | – | schlichte 2D-Outro |
 
-- Redner als detaillierte Modellfigur (Glatze mit grauem Haarkranz, dunkler Anzug, weißes Hemd, Krawatte), auf Wunsch des Nutzers Eisenkot ähnlich, aber klar als Miniaturfigur erkennbar: kein fotorealistisches Porträt, keine Lippensynchronisation, kein erfundener O-Ton. Keine Flaggen, Waffen oder Kriegsbilder.
+- Redner als detaillierte Modellfigur (Glatze mit grauem Haarkranz nur an Hinterkopf und Seiten, kleine gemalte Augen, dunkler Anzug, weißes Hemd, Krawatte), auf Wunsch des Nutzers Eisenkot ähnlich, aber klar als Miniaturfigur erkennbar: kein fotorealistisches Porträt, keine Lippensynchronisation, kein erfundener O-Ton. Keine Flaggen, Waffen oder Kriegsbilder.
 - Rednerpult: Podest mit Teppich, Holzkorpus mit Kanneluren, Emblem mit Menora, Mappe und Manuskript, Leselampe, zwei Schwanenhals-Mikrofone, Wasserglas.
 
 ## F Higgsfield-Prompts (Kosten vorher nennen)
