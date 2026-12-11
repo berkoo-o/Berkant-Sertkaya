@@ -42,7 +42,9 @@ if (SKY !== '0') {scene.background = null;
     2: {key: [0x9fb4ff, 0.8, [-5, 6, 3]], hemi: [0x6a82c8, 0x2a2a3a, 0.5], spot: [0xffe2b8, 440], env: 0.07},
     3: {key: [0xfff3e2, 5.2, [-5.5, 7, 3.5]], hemi: [0xbfd8ff, 0x9a8c74, 0.34], spot: [0xffffff, 60], env: 0.16}}[SKY];
   key.color.set(L.key[0]); key.intensity = L.key[1]; key.position.set(...L.key[2]); hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
-  if (spot) {spot.color.set(L.spot[0]); spot.intensity = L.spot[1];} scene.environmentIntensity = L.env;}
+  if (spot) {spot.color.set(L.spot[0]); spot.intensity = L.spot[1];} scene.environmentIntensity = L.env;
+  // Blaue Stunde: warmes Saallicht von der Präsidiumsseite, damit die Vorderseiten von Sitzen, Pult und Regierungstisch in den Nahaufnahmen nicht im Dunkeln liegen (ohne Schatten)
+  if (SKY === '2') {const f = new THREE.SpotLight(0xffe4c4, 34, 9, 0.55, 0.9, 2); f.position.set(0, 2.6, -3.0); f.target.position.set(0, 0.1, -0.5); scene.add(f, f.target);}}
 const mcache = {}, mat = (c = 0xf4f2ee, r = 0.85, m = 0) => mcache[c + '_' + r + '_' + m] ??= new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: m});
 const tmat = (t, r = 0.85) => new THREE.MeshStandardMaterial({map: t, roughness: r});
 const add = (g, m, x, y, z, p = scene) => {const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o;};

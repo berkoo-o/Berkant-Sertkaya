@@ -40,30 +40,23 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 [curious] Was ist eure Meinung? Kann eine Regierung ohne eigene Mehrheit lange halten? Schreibt es in die Kommentare.
 ```
 
-## E Szenenplan (gewählt: Architekturmodell Stil 1, Kontrast dunkel, Himmel mit Verlauf; Umsetzung `video.html`, `src/video.js`, Modell `src/knesset.js`)
+## E Szenenplan (gewählt: Architekturmodell Stil 1, Kontrast dunkel, Himmel „Blaue Stunde“; Umsetzung `video.html`, `src/video.js`, Modell `src/knesset.js`)
 
-- **Leitbild:** hochwertige 3D-Visualisierung, große minimalistische Datenvisualisierungen, schnelles journalistisches Storytelling (Wunsch vom 11.12.2026).
-- **Modell:** Knesset als Architekturmodell in Sand und Navy, Glasfassade, Pfeiler, Kiesdach, offener Plenarsaal mit 120 Sitzen, Vorplatz mit Wasserbecken, Menora, Bäumen, Straße mit Autos und Bus; dahinter Himmel mit Farbverlauf (Standard Abendrot, `?sky=1|2|3`).
+- **Leitbild:** hochwertige 3D-Visualisierung, große minimalistische Datenvisualisierungen, schnelles journalistisches Storytelling.
+- **Wunsch vom 11.12.2026 (zweite Runde):** wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen, Himmel „Blaue Stunde“, Musik im Nachrichten-Stil mit Geräuschen.
+- **Modell:** Knesset als Architekturmodell in Sand und Navy, Glasfassade mit warm beleuchteten Fenstern, Laternen, Pfeiler, Kiesdach, offener Plenarsaal mit 120 Sitzen, Vorplatz mit Wasserbecken, Menora, Bäumen, Straße mit Autos und Bus; warmes Saallicht von der Präsidiumsseite.
 - **Roter Faden:** rote Linie und Fähnchen bei 61 Sitzen, sonst kein kräftiges Rot.
-- **Einstellungen (harte Schnitte zwischen Gesamt- und Detailansicht):**
+- **Acht Einstellungen (sieben harte Schnitte):**
 
 | Stimme (s) | Einstellung | Bildinhalt |
 |---|---|---|
 | 0–5,7 | Gesamtansicht, Fahrt heran | Hook, Titel, „54 von 120“ |
-| 5,7–12,0 | Nahaufnahme Rednerpult von vorn | Name, „Generalstabschef 2015–2019“ |
-| 12,0–14,4 | ruhige Fahrt über die Reihen | Sohn im Gazakrieg verloren |
-| 14,4–19,8 | Gesamtansicht unscharf | Liste Rabin, Barak, Eisenkot |
-| 19,8–25,8 | Saal von oben | Balken 58 Ja, 50 Nein, 11 Enthaltung, 1 abwesend, rote Linie 61 |
-| 25,8–32,9 | Fassade flach mit Himmel | Balken Amtszeiten Netanjahu 19,2 und Ben-Gurion 13,3 Jahre |
-| 32,9–35,4 | schnelle Fahrt in den Saal | „Wie geht das ohne Mehrheit?“ |
-| 35,4–43,0 | Fahrt über die Sitzreihen entlang der 61-Linie | Sitzbalken 120, Koalition füllt sich bis 54 |
-| 43,0–51,2 | Saal von oben, andere Seite | Ra'am 8 Ja, 11 Enthaltungen |
-| 51,2–56,6 | Nahaufnahme Sitze Tora-Judentum | übrige Sitze abgedunkelt |
-| 56,6–59,9 | Gesamtansicht von hinten | Ausnahmen vom Wehrdienst |
-| 59,9–63,3 | Rednerpult von der Seite | früher scharf kritisiert |
-| 63,3–69,0 | weite Einstellung mit Himmel | Zähler 10.000 |
-| 69,0–75,0 | über die Schulter des Redners in den Saal | Karte mit zwei Versprechen |
-| 75,0–78,2 | Regierungstisch nah | Tisch kippelt bei „stürzen“ |
+| 5,7–14,4 | Nahaufnahme Rednerpult von vorn | Name, Armeechef, Sohn im Gazakrieg verloren |
+| 14,4–32,9 | lange, ruhige Kreisfahrt um das ganze Modell | Liste Rabin, Barak, Eisenkot; Balken 58 : 50; Amtszeiten Netanjahu 19,2 und Ben-Gurion 13,3 Jahre |
+| 32,9–51,2 | Saal von oben | Sitzbalken 120, Sitze werden weiß, Koalition füllt sich bis 54, Ra'am 8 Ja, 11 Enthaltungen |
+| 51,2–59,9 | Sitze des Tora-Judentums nah | übrige Sitze abgedunkelt, Ausnahmen vom Wehrdienst |
+| 59,9–69,0 | Rednerpult von der Seite | früher scharf kritisiert, Zähler 10.000 |
+| 69,0–78,2 | über die Schulter des Redners in den Saal | Karte mit zwei Versprechen, Regierungstisch kippelt bei „stürzen“ |
 | 78,2–84,6 | zurück zur Gesamtansicht | Frage-Karte an die Zuschauer |
 | 84,6–87,6 | – | schlichte 2D-Outro |
 
@@ -76,20 +69,19 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 
 ## G Animation und Kamera
 
-- Harte Schnitte zwischen Gesamt- und Detailansicht, in jeder Einstellung eine langsame Fahrt.
+- Acht lange Einstellungen, in jeder eine langsame, gleichmäßige Kamerafahrt; keine Zooms bei Zahlen.
 - Nahaufnahmen mit leichtem Tilt-Shift (oben und unten unscharf).
-- Kurze Zooms bei wichtigen Zahlen: Kamera stößt etwa 7 % vor, die große Zahl pulsiert kurz (bei 54, 58, 50, 19,2, 61, 54, 11, 10.000).
-- Sitze: kurz alle weiß, dann füllt sich die Koalition farbig bis 54, Ra'am in Sand am anderen Ende, Enthaltungen grau, beim Deal nur Tora-Judentum farbig.
-- Balkendiagramme wachsen von links, Zahlen zählen mit, rote gestrichelte Linie bei 61.
+- Sitze: alle weiß, dann füllt sich die Koalition farbig bis 54, Ra'am in Sand am anderen Ende, Enthaltungen grau, beim Deal nur Tora-Judentum farbig.
+- Balkendiagramme wachsen von links, Zahlen zählen mit, rote gestrichelte Linie bei 61; Zähler läuft bis 10.000 und landet bei „zehntausend“.
 - Regierungstisch kippelt leicht bei „stürzen“, fällt nicht um.
-- Autos und Bus fahren auf der Straße, Wolken ziehen.
+- Autos und Bus fahren, Wolken ziehen, Sterne am Himmel.
 
 ## H Übergänge und Sounddesign
 
-- Musik „Radar Focus“, −14 LUFS, Effekte klar unter der Stimme.
-- Whoosh (Epidemic, vom Nutzer) nur bei der schnellen Fahrt in den Saal (32,9 s) und beim Zurückfahren (78,2 s).
-- Leises Klicken nur bei den Zahlen-Zooms, leises Holzknarzen beim Kippeln.
-- Kein Sound ohne sichtbare Bewegung.
+- Musik im Nachrichten-Stil: „Bulletin World“ (Epidemic Sound), −14 LUFS, Effekte klar unter der Stimme; Alternativen „Daily Coverage“ und „A Journalist's Dream“ (`audio_israel.py daily|dream`).
+- Whoosh (Epidemic, vom Nutzer) nur bei den drei Schnitten mit großer Bewegung (14,4 s, 32,9 s, 78,2 s).
+- Leise Klicks bei Zeilen und Balken der Diagramme, beim Sitzbalken und beim Zähler; Pop bei Ra'am, den Karten und in der Outro; Holzknarzen beim kippelnden Tisch.
+- Kein Sound ohne sichtbare Bewegung, Liste in `SOUNDS.md`.
 
 ## I TikTok-Titel, Beschreibung und Hashtags
 

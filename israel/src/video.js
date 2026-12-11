@@ -7,7 +7,7 @@
 import {THREE, fitCam, V3, PI, boxPts, T} from './common.js';
 import {buildKnesset} from './knesset.js';
 
-const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), VO = 0.15, W = 1080, H = 1920, SKY = Q.get('sky') || '1';
+const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), VO = 0.15, W = 1080, H = 1920, SKY = Q.get('sky') || '2';
 const M = await buildKnesset({p: '1', k: '2', sky: SKY});
 const {renderer, scene, cam, PAL, SKYDEF, drawSky, moveCars, seats, col, setSeat, seatsDone, hallC, BX, BZ0, BZ1, govTable, LECT, flag} = M;
 const WORDS = (await (await fetch('./voice/words.json')).json()).words;
@@ -23,7 +23,6 @@ function fitPose(pts, az, el, band, fov = 26) {tmpCam.fov = fov; tmpCam.updatePr
   const c = new THREE.Box3().setFromPoints(pts).getCenter(V3(0, 0, 0)), dir = V3(0, 0, -1).applyQuaternion(tmpCam.quaternion);
   return {p: tmpCam.position.clone(), t: tmpCam.position.clone().addScaledVector(dir, c.clone().sub(tmpCam.position).dot(dir)), fov};}
 const orbit = (t, az, el, d, fov = 30) => {const A = az * PI / 180, E = el * PI / 180; return {p: V3(t.x + d * Math.cos(E) * Math.sin(A), t.y + d * Math.sin(E), t.z + d * Math.cos(E) * Math.cos(A)), t: t.clone(), fov};};
-const rows = (phi, r = 0.8, h = 0.44, lr = 0.42, ly = 0.09, fov = 34) => ({p: V3(hallC.x + r * Math.sin(phi), h, hallC.z + r * Math.cos(phi)), t: V3(hallC.x + lr * Math.sin(phi), ly, hallC.z + lr * Math.cos(phi)), fov});
 const mix = (a, b, u) => ({p: a.p.clone().lerp(b.p, u), t: a.t.clone().lerp(b.t, u), fov: lerp(a.fov, b.fov, u)});
 const BLD = boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1), HALL = boxPts(-1.12, 1.12, 0, 0.2, -1.15, 0.3);
 const LT = LECT.clone().add(V3(0, 0.06, 0)), GOV = V3(0, 0.1, -0.44);
@@ -31,40 +30,24 @@ const UTJC = seats.slice(47, 54).reduce((c, s) => c.add(V3(hallC.x + s.r * Math.
 const P = {
   hookA: fitPose(BLD, -22, 53, {x0: 90, x1: 990, y0: 660, y1: 1390}), hookB: fitPose(BLD, -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440}),
   lecA: orbit(LT, 20, 13, 0.42), lecB: orbit(LT, 8, 10, 0.32),
-  orbA: fitPose(BLD, -32, 56, {x0: 60, x1: 1020, y0: 600, y1: 1380}), orbB: fitPose(BLD, -8, 56, {x0: 60, x1: 1020, y0: 600, y1: 1380}),
-  topA: fitPose(HALL, -6, 74, {x0: 40, x1: 1040, y0: 520, y1: 1000}), topB: fitPose(HALL, 4, 74, {x0: 20, x1: 1060, y0: 500, y1: 1010}),
-  facA: fitPose(BLD, -36, 30, {x0: -60, x1: 1140, y0: 860, y1: 1440}), facB: fitPose(BLD, -24, 32, {x0: -40, x1: 1120, y0: 860, y1: 1440}),
-  wide: fitPose(BLD, -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440}),
-  sideA: fitPose(HALL, 12, 66, {x0: 40, x1: 1040, y0: 680, y1: 1400}), sideB: fitPose(HALL, -2, 66, {x0: 30, x1: 1050, y0: 670, y1: 1400}),
-  backA: fitPose(HALL, 196, 50, {x0: 40, x1: 1040, y0: 560, y1: 1380}), backB: fitPose(HALL, 186, 52, {x0: 30, x1: 1050, y0: 550, y1: 1390}),
-  lecSA: orbit(LT, -36, 14, 0.36), lecSB: orbit(LT, -26, 12, 0.3),
-  craneA: fitPose(BLD, -30, 36, {x0: 40, x1: 1040, y0: 840, y1: 1420}), craneB: fitPose(BLD, -20, 44, {x0: 60, x1: 1020, y0: 820, y1: 1420}),
-  shoA: {p: V3(0.045, 0.215, -1.075), t: V3(0, 0.1, -0.44), fov: 36}, shoB: {p: V3(0.02, 0.205, -1.06), t: V3(0, 0.1, -0.4), fov: 32},
+  orbA: fitPose(BLD, -40, 55, {x0: 60, x1: 1020, y0: 600, y1: 1380}), orbB: fitPose(BLD, 8, 56, {x0: 60, x1: 1020, y0: 600, y1: 1380}),
+  topA: fitPose(HALL, -10, 68, {x0: 50, x1: 1030, y0: 700, y1: 1400}), topB: fitPose(HALL, 6, 66, {x0: 30, x1: 1050, y0: 690, y1: 1400}),
+  lecSA: orbit(LT, -40, 14, 0.38), lecSB: orbit(LT, -18, 11, 0.3),
+  shoA: {p: V3(0.07, 0.27, -1.1), t: V3(-0.02, 0.035, -0.5), fov: 40}, shoB: {p: V3(0.05, 0.25, -1.08), t: V3(-0.02, 0.035, -0.48), fov: 37},
   utjA: orbit(UTJC, 166, 48, 1.2, 30), utjB: orbit(UTJC, 156, 43, 0.98, 30),
-  govA: orbit(GOV, -64, 34, 0.62), govB: orbit(GOV, -52, 30, 0.54),
   endA: fitPose(HALL, -10, 60, {x0: 40, x1: 1040, y0: 560, y1: 1380}), endB: fitPose(BLD, -20, 50, {x0: 130, x1: 950, y0: 560, y1: 1050})};
-// [Start, Pose(v)]; ein Wechsel in dieser Liste ist ein harter Schnitt
+// [Start, Pose(v)]; ein Wechsel in dieser Liste ist ein harter Schnitt. Wunsch vom 11.12.2026: wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen
 const SHOTS = [
-  [-1, v => mix(P.hookA, P.hookB, sm(seg(v, 0, 5.7)))],
-  [5.7, v => mix(P.lecA, P.lecB, sm(seg(v, 5.7, 12.0)))],                                   // Nahaufnahme Rednerpult
-  [12.0, v => rows(lerp(-1.3, -0.95, sm(seg(v, 12.0, 14.4))), 0.95, 0.5, 0.5, 0.09, 32)],     // ruhig über die Reihen
-  [14.4, v => mix(P.orbA, P.orbB, sm(seg(v, 14.4, 19.84)))],                                // Gesamtansicht (unter Diagramm)
-  [19.84, v => mix(P.topA, P.topB, sm(seg(v, 19.84, 25.76)))],                              // Saal von oben
-  [25.76, v => mix(P.facA, P.facB, sm(seg(v, 25.76, 32.88)))],                              // Fassade mit Himmel
-  [32.88, v => mix(P.wide, rows(PHI_START), eio(seg(v, 32.95, 35.4)))],                     // schnelle Fahrt in den Saal
-  [35.4, v => rows(lerp(PHI_START, -1.15, eio(seg(v, 35.4, 43.0))))],                       // Fahrt über die Sitzreihen
-  [43.0, v => mix(P.sideA, P.sideB, sm(seg(v, 43.0, 51.16)))],                              // Saal von oben, andere Seite
-  [51.16, v => mix(P.utjA, P.utjB, sm(seg(v, 51.16, 56.6)))],                               // Nahaufnahme Sitze des Tora-Judentums (vom Saal aus auf die Vorderseite)
-  [56.6, v => mix(P.backA, P.backB, sm(seg(v, 56.6, 59.88)))],                              // Gesamtansicht von hinten
-  [59.88, v => mix(P.lecSA, P.lecSB, sm(seg(v, 59.88, 63.28)))],                            // Rednerpult von der Seite
-  [63.28, v => mix(P.craneA, P.craneB, sm(seg(v, 63.28, 69.0)))],                           // weite Einstellung mit Himmel
-  [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 75.04)))],                                // über die Schulter des Redners in den Saal
-  [75.04, v => mix(P.govA, P.govB, sm(seg(v, 75.04, 78.24)))],                              // Regierungstisch wackelt
+  [-1, v => mix(P.hookA, P.hookB, sm(seg(v, 0, 5.7)))],                                    // Gesamtansicht, Fahrt heran
+  [5.7, v => mix(P.lecA, P.lecB, sm(seg(v, 5.7, 14.4)))],                                   // Nahaufnahme Rednerpult
+  [14.4, v => mix(P.orbA, P.orbB, sm(seg(v, 14.4, 32.88)))],                                // lange, ruhige Gesamtansicht (unter den Diagrammen)
+  [32.88, v => mix(P.topA, P.topB, sm(seg(v, 32.88, 51.16)))],                              // Saal von oben: die Sitze erzählen die Mehrheit
+  [51.16, v => mix(P.utjA, P.utjB, sm(seg(v, 51.16, 59.88)))],                              // Sitze des Tora-Judentums
+  [59.88, v => mix(P.lecSA, P.lecSB, sm(seg(v, 59.88, 69.0)))],                             // Rednerpult von der Seite
+  [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 78.24)))],                                // über die Schulter des Redners in den Saal, Regierungstisch kippelt
   [78.24, v => mix(P.endA, P.endB, eio(seg(v, 78.24, 82.2)))]];                             // zurück zum ganzen Modell
-const CLOSE = [[5.7, 14.4], [35.4, 43.0], [51.16, 56.6], [59.88, 63.28], [69.0, 78.24]];     // Tilt-Shift bei Nahaufnahmen
-const PHI_START = M.PHI + 0.22;   // die Fahrt über die Reihen beginnt an der 61-Linie
-// kurze Zooms bei wichtigen Zahlen (Kamera stößt kurz vor, die Zahl pulsiert)
-const PUNCH = [3.0, 23.24, 24.24, 29.36, 36.8, 41.76, 49.16, 65.28];
+const CLOSE = [[5.7, 14.4], [51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen
+const PUNCH = [];   // Zooms bei Zahlen auf Wunsch weggelassen
 const punch = v => PUNCH.reduce((s, tp) => {const x = v - tp; return s + (x < 0 ? 0 : x < 0.12 ? sm(x / 0.12) : Math.exp(-(x - 0.12) / 0.32));}, 0);
 function camAt(v) {let k = 0; while (k < SHOTS.length - 1 && v >= SHOTS[k + 1][0]) k++; const ps = SHOTS[k][1](v), b = Math.min(1, punch(v));
   cam.position.copy(ps.t).addScaledVector(ps.p.clone().sub(ps.t), 1 - 0.07 * b); cam.fov = ps.fov; cam.updateProjectionMatrix(); cam.lookAt(ps.t); cam.updateMatrixWorld();}
@@ -190,7 +173,7 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
 
 // ------------------------------------------------------------------ Zustand zur Stimm-Zeit v
 // die 61-Fahne stört in der Einstellung über die Schulter (sie stünde direkt hinter dem Titel), dort ist sie ausgeblendet; die Einstellung beginnt und endet mit einem harten Schnitt
-const flagVis = v => {const on = !(v >= 69.0 && v < 75.04); flag.forEach(o => o.visible = on);};
+const flagVis = v => {const on = !(v >= 69.0 && v < 78.24); flag.forEach(o => o.visible = on);};
 function setT(v) {drawSky(v + 3); moveCars(v); seatColors(v); govWobble(v); flagVis(v); camAt(v); texts(v); viz(v); outro(v);}
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.PUNCH = PUNCH;

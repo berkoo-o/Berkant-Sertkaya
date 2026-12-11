@@ -21,9 +21,13 @@ def cut(x, a, d, fi=0.004, fo=0.06):
     return y * np.clip(np.minimum(tt / fi, (dd - tt) / fo), 0, 1)
 def rate(y, r): return np.interp(np.arange(int(len(y) / r)) * r, np.arange(len(y)), y) if r != 1 else y
 class Mix:
-    def __init__(self, OUT, END_V):
+    # files: andere Dateien statt der Standard-Pfade, z. B. {'whoosh': 'israel/sfx/epidemic/whoosh.48k.wav', 'pop': …, 'glock': …, 'music': …} (alle relativ zum Repository)
+    F = {'whoosh': 'rundfunk/sfx/whoosh.wav', 'clicks': 'rundfunk/sfx/clicks.wav', 'pop': 'vermoegen/sfx/epidemic/pop.48k.wav',
+         'glock': 'jahr2027/sfx/soundza/glock.48k.wav', 'music': 'rundfunk/sfx/epidemic/music_radar_focus.48k.wav'}
+    def __init__(self, OUT, END_V, files=None):
+        self.F = {**Mix.F, **(files or {})}
         self.OUT, self.END = OUT, END_V + VO; self.N = int(SR * self.END); self.t = np.arange(self.N) / SR; self.fx = np.zeros(self.N)
-        wh = load(os.path.join(ROOT, 'rundfunk/sfx/whoosh.wav')); ck = load(os.path.join(ROOT, 'rundfunk/sfx/clicks.wav'))
+        wh = load(os.path.join(ROOT, self.F['whoosh'])); ck = load(os.path.join(ROOT, self.F['clicks']))
         self.WH = [(cut(wh, 0.0, 0.85, 0.003, 0.02), 0.293), (cut(wh, 1.45, 0.95, 0.003, 0.02), 0.263)]
         self.CK = [cut(ck, 0.0, 0.3, 0.003, 0.02), cut(ck, 0.55, 0.35, 0.003, 0.02), cut(ck, 1.12, 0.15, 0.003, 0.02)]
     def add(self, sig, at, g=1.0):
@@ -32,12 +36,12 @@ class Mix:
         if i < self.N: j = min(self.N, i + len(sig)); self.fx[i:j] += g * sig[:j - i]
     def whoosh(self, c, g, i=0): self.add(self.WH[i % 2][0], c - self.WH[i % 2][1], 0.75 * g)
     def click(self, at, g=0.09, i=0): self.add(self.CK[i % 3], at, g)
-    def pop(self, at, g=0.1, r=1.0): self.add(rate(cut(snd('vermoegen/sfx/epidemic/pop.48k.wav'), 0.0, 0.4), r), at, g)
+    def pop(self, at, g=0.1, r=1.0): self.add(rate(cut(snd(self.F['pop']), 0.0, 0.4), r), at, g)
     def outro(self):
         O = self.OUT; self.whoosh(O + 0.12, 0.1, 0)
         self.pop(O + 0.45, 0.06, 1.0); self.pop(O + 0.68, 0.055, 1.1); self.pop(O + 0.9, 0.05, 1.2)
-        self.pop(O + 1.3, 0.13, 0.9); self.add(rate(cut(snd('jahr2027/sfx/soundza/glock.48k.wav'), 0.0, 1.8, 0.002, 0.7), 2 ** (-3 / 12)), O + 1.32, 0.09)
-    def write(self, name, voice='voice/voice.mp3', bed=None):
+        self.pop(O + 1.3, 0.13, 0.9); self.add(rate(cut(snd(self.F['glock']), 0.0, 1.8, 0.002, 0.7), 2 ** (-3 / 12)), O + 1.32, 0.09)
+    def write(self, name, voice='voice/voice.mp3', bed=None, music_start=0.0, music_db=-22):
         t, N, END = self.t, self.N, self.END; fx = self.fx * np.clip((END - t) / 0.25, 0, 1)
         raw = f'/tmp/{name}_voice.raw'
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', voice, '-ac', '1', '-ar', str(SR), '-f', 'f32le', raw], check=True)
@@ -46,12 +50,12 @@ class Mix:
         ve = lp(np.abs(vc), 4); ve = ve / (ve.max() + 1e-9); duck = lp(1 - 0.42 * np.clip(ve * 6, 0, 1), 3)
         norm = lambda x, p: x / (np.max(np.abs(x)) + 1e-9) * p
         vo = norm(vc, 0.9)
-        music = snd('rundfunk/sfx/epidemic/music_radar_focus.48k.wav')[:N]; music = np.pad(music, (0, N - len(music)))
+        music = snd(self.F['music'])[int(music_start * SR):][:N]; music = np.pad(music, (0, N - len(music)))
         music = music * np.clip((END - 0.25 - t) / 1.8, 0, 1) * np.clip((t + 0.2) / 0.6, 0, 1)
         music_sh = music - 0.6 * lp(music, 120, 2)
         _hp = butter(4, 250, 'high', fs=SR, output='sos'); ref = slice(int(SR), int(self.OUT * SR))
         m_hi = np.sqrt(np.mean(sosfilt(_hp, music_sh)[ref] ** 2)) * np.mean(duck[vc != 0]); v_hi = np.sqrt(np.mean(sosfilt(_hp, vo)[vc != 0] ** 2))
-        mus = music_sh * (v_hi / (m_hi + 1e-12)) * 10 ** (-22 / 20) * duck
+        mus = music_sh * (v_hi / (m_hi + 1e-12)) * 10 ** (music_db / 20) * duck
         mus *= 1 + 0.6 * np.clip((t - (self.OUT + VO + 0.1)) / 0.6, 0, 1)
         fxn = fx * 0.9 * 10 ** (-9 / 20)
         if bed is not None: fxn = fxn + bed

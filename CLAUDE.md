@@ -76,6 +76,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 ## Musik und Ton
 
 - Musik „Radar Focus“ (Blue Saga, Epidemic, 100 BPM). Damit sie auf dem Handy hörbar bleibt: Sub-Bass um etwa 8 dB absenken, den Anteil über 250 Hz 22 dB unter die Stimme legen, nur sanft ducken (etwa −5 dB). Wird es zu laut, die Effekte leiser machen, nicht die Musik (Referenz `kit/mix.py`, `merz/audio_full.py`). Lautheit −14 LUFS, Ausgabe als FLAC.
+- Für Nachrichten-Themen wünscht sich der Nutzer Musik im Nachrichten-Stil statt „Radar Focus“ (Wunsch vom 11.12.2026, Israel-Video: „Bulletin World“ von Out To The World, eingebunden über `Mix(…, files={'music': …})` in `kit/mix.py`, Referenz `israel/audio_israel.py`).
 - Geräusche aus dem Epidemic-Sound-Connector (`SearchSoundEffects`, `DownloadSoundEffect`, Dateien einzeln mit curl holen), Soundza nur als Ausweichquelle (KI-Sounds dem Nutzer gegenüber erwähnen), selbst synthetisieren nur im Notfall. Die Dateien nie ins Repo legen (`sfx/` ist ausgeschlossen); IDs und Einsatz in `<ordner>/SOUNDS.md`.
 - Übergänge mit den vom Nutzer gelieferten Epidemic-Sounds `paket-test/sfx_epidemic/whoosh.mp3` und `clicks.mp3`, keine Standard-Synth-Whooshes.
 - Weniger ist mehr: Effekte liegen klar unter der Stimme, wiederkehrende Animationen bekommen nur an Schlüsselstellen einen Effekt (das ständige „tztztz“ war nervig), kein Sound ohne sichtbare Bewegung.
