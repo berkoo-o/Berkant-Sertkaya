@@ -342,7 +342,9 @@ window.TOTAL = SKY !== '0' ? 150 : 1;
 window.renderFrame = f => {const t = f / 30; if (skyCv) drawSky(t); camAt(t); moveCars(t); renderer.render(scene, cam);};
 if (K === '0') await overlay('light', PAL.ov);
 else {if (SKY === '0') document.getElementById('vig').style.display = 'block';
-  await overlay((K === '1' ? 'light ' : 'dark ') + 'bold', PAL.ov, {kick: 'ISRAEL · KNESSET', small: 'Sitze hat die Koalition von Gadi Eisenkot', sub: 'Israel hat einen neuen Ministerpräsidenten, und er hat nicht einmal eine eigene Mehrheit'});}
+  // Schrift wie früher (Wunsch vom 11.12.2026: „Schriftgrößen und Platzierungen von früher“); die kräftige Fassung mit Etikett nur noch mit typo=bold
+  const BOLD = Q.get('typo') === 'bold';
+  await overlay((K === '1' ? 'light' : 'dark') + (BOLD ? ' bold' : ''), PAL.ov, {kick: BOLD ? 'ISRAEL · KNESSET' : '', small: 'Sitze hat die Koalition von Gadi Eisenkot', sub: 'Israel hat einen neuen Ministerpräsidenten, und er hat nicht einmal eine eigene Mehrheit'});}
 // Mit Himmel: oben nur ein leichter Verlauf in der Himmelsfarbe, unten dunkel für den Untertitel
 if (SKYDEF) document.getElementById('shade').style.background = `linear-gradient(to bottom,rgba(${SKYDEF.top},.5) 0,rgba(${SKYDEF.top},0) 560px),linear-gradient(to top,rgba(8,12,24,.92) 0,rgba(8,12,24,.74) 330px,rgba(8,12,24,.32) 470px,rgba(8,12,24,0) 620px)`;
 // ov=0: ohne Texte und Verläufe (sauberes Bild als Vorlage für Higgsfield)
