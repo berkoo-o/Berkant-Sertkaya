@@ -95,7 +95,7 @@ const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - 
 const TITLES = [[-1, 2.9, 'Israels neuer<br>Regierungschef'], [5.7, 14.35, 'Gadi Eisenkot<small>Generalstabschef der Armee 2015 bis 2019</small>'],
   [14.4, 19.8, 'Dritter Ex-Armeechef<br>an der Spitze'], [19.84, 22.95, 'Gewählt am<br>10. Dezember<small>von der Knesset, dem Parlament Israels</small>'],
   [25.76, 28.88, 'Ende der<br>Ära Netanjahu'], [32.88, 35.35, 'Wie geht das<br>ohne Mehrheit?'],
-  [43.0, 48.4, 'Ra\'am stimmt<br>mit Ja<small>obwohl die arabische Partei nicht mitregiert</small>'],
+  [43.0, 48.4, 'Ra\'am stimmt mit Ja<small>obwohl die arabische Partei nicht mitregiert</small>'],
   [51.16, 56.55, 'Umstrittener Deal<small>mit der ultraorthodoxen Partei Vereinigtes Tora-Judentum</small>'], [56.6, 59.83, 'Ausnahmen vom<br>Wehrdienst<small>für Religionsstudenten</small>'],
   [59.88, 63.23, 'Früher scharf<br>kritisiert<small>hat Eisenkot genau so ein Gesetz</small>'], [69.0, 74.99, 'Seine Versprechen'],
   [75.04, 78.2, 'Netanjahu will<br>ihn stürzen<small>so schnell wie möglich</small>'], [78.24, OUT0, 'Was ist eure<br>Meinung?']];
@@ -122,7 +122,7 @@ let lastT = '', lastN = '', lastS = '', lastR = '';
 function texts(v) {
   const t = TITLES.find(x => v >= x[0] && v < x[1]); if ((t ? t[2] : '') !== lastT) {lastT = t ? t[2] : ''; titleEl.innerHTML = lastT;} titleEl.style.opacity = t ? fadeIn(v, t[0], t[1]) : 0;
   const n = NUMS.find(x => v >= x[0] && v < x[1]);
-  if (n) {const big = n[2] === 'COUNT' ? Math.round(10000 * eo(seg(v, 65.0, 65.9))).toLocaleString('de-DE') : n[2], h = big + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}}
+  if (n) {const big = n[2] === 'COUNT' ? Math.round(10000 * eo(seg(v, 63.4, 65.6))).toLocaleString('de-DE') : n[2], h = big + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}}
   numEl.style.opacity = n ? fadeIn(v, n[0], n[1]) : 0; numEl.style.transform = `scale(${1 + 0.09 * Math.min(1, punch(v))})`;
   const s = SUBS.find(x => v >= x[0] && v < x[1]); if ((s ? s[2] : '') !== lastS) {lastS = s ? s[2] : ''; subEl.textContent = lastS;} subEl.style.opacity = s && v < 79.55 ? 1 : 0;   // ab der Frage-Karte steht der Text in der Karte
   const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = v < OUT0 ? 1 : 0;
