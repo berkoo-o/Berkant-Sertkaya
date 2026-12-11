@@ -40,18 +40,34 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 [curious] Was ist eure Meinung? Kann eine Regierung ohne eigene Mehrheit lange halten? Schreibt es in die Kommentare.
 ```
 
-## E Szenenplan (Vorschlag: Architekturmodell wie beim Ordnungsruf; Stil wird vor dem Bau mit Testbildern festgelegt)
+## E Szenenplan (gewählt: Architekturmodell Stil 1, Kontrast dunkel, Himmel mit Verlauf; Umsetzung `video.html`, `src/video.js`, Modell `src/knesset.js`)
 
-- **Modell:** Knesset in Jerusalem als helles Architekturmodell: flacher Bau mit hohen eckigen Pfeilern ringsum, Dach über dem Plenarsaal offen, Vorplatz mit Bäumen, Wegen und kleinen Besuchern.
-- **Saal:** 120 Sitze, Regierungstisch in der Mitte, Präsidium, Tribüne; Fraktionen in neutralen Farben, ohne Logos.
-- **Roter Faden:** rote Linie bei 61 Sitzen (Mehrheit), sonst kein kräftiges Rot; am Ende wird sie zum Punkt im Logo der Outro (nur als Idee, Standard bleibt die schlichte 2D-Outro).
-- **Stationen in einer Reihe auf dem Sockel (Kamera fährt ohne Schnitt):**
-  1. Knesset (Hook, Wahl, Sitzrechnung)
-  2. Armee: Helm, Schild „Generalstabschef 2015–2019“, kleine Kerze, drei Schilder Rabin, Barak, Eisenkot
-  3. Zeitleiste Netanjahu: drei Abschnitte 1996–1999, 2009–2021, 2022–2026, Summe „19+ Jahre“
-  4. Deal: Gesetzesblatt mit Stempel „Ausnahme“, Zähler „10.000“
-  5. Versprechen: Akte „Untersuchung 7. Oktober“, kleiner Globus oder Karte mit Iran, wackelnder Regierungstisch
-- **Keine** Porträts oder Figuren mit Ähnlichkeit zu echten Personen, keine Waffen im Vordergrund, keine Kriegsbilder.
+- **Leitbild:** hochwertige 3D-Visualisierung, große minimalistische Datenvisualisierungen, schnelles journalistisches Storytelling (Wunsch vom 11.12.2026).
+- **Modell:** Knesset als Architekturmodell in Sand und Navy, Glasfassade, Pfeiler, Kiesdach, offener Plenarsaal mit 120 Sitzen, Vorplatz mit Wasserbecken, Menora, Bäumen, Straße mit Autos und Bus; dahinter Himmel mit Farbverlauf (Standard Abendrot, `?sky=1|2|3`).
+- **Roter Faden:** rote Linie und Fähnchen bei 61 Sitzen, sonst kein kräftiges Rot.
+- **Einstellungen (harte Schnitte zwischen Gesamt- und Detailansicht):**
+
+| Stimme (s) | Einstellung | Bildinhalt |
+|---|---|---|
+| 0–5,7 | Gesamtansicht, Fahrt heran | Hook, Titel, „54 von 120“ |
+| 5,7–12,0 | Nahaufnahme Rednerpult von vorn | Name, „Generalstabschef 2015–2019“ |
+| 12,0–14,4 | ruhige Fahrt über die Reihen | Sohn im Gazakrieg verloren |
+| 14,4–19,8 | Gesamtansicht unscharf | Liste Rabin, Barak, Eisenkot |
+| 19,8–25,8 | Saal von oben | Balken 58 Ja, 50 Nein, 11 Enthaltung, 1 abwesend, rote Linie 61 |
+| 25,8–32,9 | Fassade flach mit Himmel | Balken Amtszeiten Netanjahu 19,2 und Ben-Gurion 13,3 Jahre |
+| 32,9–35,4 | schnelle Fahrt in den Saal | „Wie geht das ohne Mehrheit?“ |
+| 35,4–43,0 | Fahrt über die Sitzreihen entlang der 61-Linie | Sitzbalken 120, Koalition füllt sich bis 54 |
+| 43,0–51,2 | Saal von oben, andere Seite | Ra'am 8 Ja, 11 Enthaltungen |
+| 51,2–56,6 | Nahaufnahme Sitze Tora-Judentum | übrige Sitze abgedunkelt |
+| 56,6–59,9 | Gesamtansicht von hinten | Ausnahmen vom Wehrdienst |
+| 59,9–63,3 | Rednerpult von der Seite | früher scharf kritisiert |
+| 63,3–69,0 | weite Einstellung mit Himmel | Zähler 10.000 |
+| 69,0–75,0 | über die Schulter des Redners in den Saal | Karte mit zwei Versprechen |
+| 75,0–78,2 | Regierungstisch nah | Tisch kippelt bei „stürzen“ |
+| 78,2–84,6 | zurück zur Gesamtansicht | Frage-Karte an die Zuschauer |
+| 84,6–87,6 | – | schlichte 2D-Outro |
+
+- **Keine** Porträts oder Figuren mit Ähnlichkeit zu echten Personen (Redner als schlichte Modellfigur), keine Flaggen, Logos, Waffen oder Kriegsbilder.
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden, Kosten vorher nennen)
 
@@ -60,18 +76,19 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 
 ## G Animation und Kamera
 
-- Kamera fährt ruhig von Station zu Station, kein Schnitt, am Ende Gesamtbild.
-- Sitze leuchten gruppenweise auf (Koalition, Ra'am, Enthaltungen), rote 61-Linie als feine Leiste am Saalrand.
-- Abstimmungstafel zählt hoch bis 58 : 50.
-- Zeitleiste wächst Abschnitt für Abschnitt, Summe ploppt auf.
-- Stempel drückt auf das Gesetzesblatt, Zähler zählt bis 10.000 mit Fragezeichen.
+- Harte Schnitte zwischen Gesamt- und Detailansicht, in jeder Einstellung eine langsame Fahrt.
+- Nahaufnahmen mit leichtem Tilt-Shift (oben und unten unscharf).
+- Kurze Zooms bei wichtigen Zahlen: Kamera stößt etwa 7 % vor, die große Zahl pulsiert kurz (bei 54, 58, 50, 19,2, 61, 54, 11, 10.000).
+- Sitze: kurz alle weiß, dann füllt sich die Koalition farbig bis 54, Ra'am in Sand am anderen Ende, Enthaltungen grau, beim Deal nur Tora-Judentum farbig.
+- Balkendiagramme wachsen von links, Zahlen zählen mit, rote gestrichelte Linie bei 61.
 - Regierungstisch kippelt leicht bei „stürzen“, fällt nicht um.
+- Autos und Bus fahren auf der Straße, Wolken ziehen.
 
 ## H Übergänge und Sounddesign
 
 - Musik „Radar Focus“, −14 LUFS, Effekte klar unter der Stimme.
-- Whoosh (Epidemic, vom Nutzer) nur bei großen Kamerafahrten.
-- Leises Klicken beim Hochzählen der Tafel, dumpfer Stempel, leises Holzknarzen beim Wackeln.
+- Whoosh (Epidemic, vom Nutzer) nur bei der schnellen Fahrt in den Saal (32,9 s) und beim Zurückfahren (78,2 s).
+- Leises Klicken nur bei den Zahlen-Zooms, leises Holzknarzen beim Kippeln.
 - Kein Sound ohne sichtbare Bewegung.
 
 ## I TikTok-Titel, Beschreibung und Hashtags
@@ -87,7 +104,8 @@ Siehe `israel/social/Texte.md`.
 - **Mehrheit 61 von 120:** Knesset-Grundgesetz, in allen Berichten genannt.
 - **Eisenkot:** geboren 19.05.1960 in Tiberias, Generalstabschef 2015–2019, nach dem 7. Oktober 2023 im Kriegskabinett, Sohn Gal Meir Eisenkot im Dezember 2023 in Gaza gefallen, Partei Jaschar 2025 gegründet: Wikipedia „Gadi Eisenkot“, CNN (24.10.2026).
 - **Dritter früherer Generalstabschef als Regierungschef:** Jitzchak Rabin (Generalstabschef 1964–1968, Regierungschef 1974–1977 und 1992–1995) und Ehud Barak (Generalstabschef 1991–1995, Regierungschef 1999–2001); Liste der Regierungschefs Israels (Wikipedia).
-- **Netanjahu insgesamt mehr als 19 Jahre im Amt, länger als jeder andere:** Amtszeiten 18.06.1996–06.07.1999, 31.03.2009–13.06.2021, 29.12.2022–10.12.2026 ergeben zusammen gut 19 Jahre und 2 Monate (eigene Rechnung nach der Liste der Regierungschefs); Rekord vor Ben-Gurion seit 2019 (Israel Democracy Institute).
+- **Netanjahu insgesamt mehr als 19 Jahre im Amt, länger als jeder andere:** Amtszeiten 18.06.1996–06.07.1999, 31.03.2009–13.06.2021, 29.12.2022–10.12.2026 ergeben zusammen gut 19 Jahre und 2 Monate (eigene Rechnung nach der Liste der Regierungschefs); Rekord vor Ben-Gurion seit 2019 (Israel Democracy Institute). Im Diagramm: 3,05 + 12,2 + 3,95 = 19,2 Jahre.
+- **Ben-Gurion 13,3 Jahre:** Amtszeiten 17.05.1948–26.01.1954 und 03.11.1955–26.06.1963 ergeben zusammen gut 13 Jahre und 3 Monate (eigene Rechnung nach der Liste der Regierungschefs Israels).
 - **Deal mit dem Vereinigten Tora-Judentum (09.12.2026):** Wehrdienst-Ausnahme für Jeschiwa-Studenten, geplant als Grundgesetz; Eisenkot hatte eine ähnliche Initiative früher als „schändliches Drückebergergesetz“ bezeichnet; Eisenkot verteidigt den Deal und erwartet rund 10.000 neue ultraorthodoxe Soldaten in zwei Jahren: Times of Israel, Ynet, All Israel News. Einzelheiten aus einem durchgesickerten Entwurf sind nicht bestätigt und kommen deshalb nicht ins Video.
 - **Versprechen:** staatliche Untersuchungskommission zum 7. Oktober „innerhalb von Wochen“, Iran an Atomwaffen hindern, Trumps Gaza-Plan umsetzen, mehr Rekruten: Times of Israel (Liveblog 10.12.2026), dpa (Yahoo Nachrichten).
 - **Netanjahu will die Regierung stürzen und ruft zu Protesten auf:** dpa, Yahoo News (AFP), 10./11.12.2026.
