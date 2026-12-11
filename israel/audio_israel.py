@@ -9,7 +9,7 @@ OUT, END_V = 84.6, 87.6          # wie OUT0 und END_V in src/video.js
 E = 'israel/sfx/epidemic/'
 MUSIC = {'radar': ('music_radar_focus', 0.0), 'fragment': ('music_fragment', 0.0), 'aero': ('music_aero', 0.0),
          'bulletin': ('music_bulletin_world', 0.0), 'daily': ('music_daily_coverage', 60.0), 'dream': ('music_journalists_dream', 0.0)}
-pick = next((a for a in sys.argv[1:] if a in MUSIC), 'radar'); mfile, mstart = MUSIC[pick]
+pick = next((a for a in sys.argv[1:] if a in MUSIC), 'fragment'); mfile, mstart = MUSIC[pick]   # „Fragment“ gewählt am 11.12.2026
 m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks.48k.wav', 'pop': E + 'pop.48k.wav', 'glock': E + 'glock.48k.wav', 'music': E + mfile + '.48k.wav'})
 
 # Schnitte mit großer Bewegung: vom Pult in die Gesamtansicht, in den Saal von oben, am Ende zurück zum ganzen Modell

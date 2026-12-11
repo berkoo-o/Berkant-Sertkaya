@@ -45,7 +45,7 @@ const SHOTS = [
   [59.88, v => mix(P.lecSA, P.lecSB, sm(seg(v, 59.88, 69.0)))],                             // Rednerpult von der Seite
   [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 78.24)))],                                // über die Schulter des Redners in den Saal
   [78.24, v => mix(P.endA, P.endB, eio(seg(v, 78.24, 82.2)))]];                             // zurück zum ganzen Modell
-const CLOSE = [[5.7, 14.4], [51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen
+const CLOSE = Q.has('noclip') ? [[5.7, 14.4], [51.16, 78.24]] : [[51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen (der Higgsfield-Clip 5,7–14,4 s hat seine eigene Unschärfe)
 const PUNCH = [];   // Zooms bei Zahlen auf Wunsch weggelassen
 const punch = v => PUNCH.reduce((s, tp) => {const x = v - tp; return s + (x < 0 ? 0 : x < 0.12 ? sm(x / 0.12) : Math.exp(-(x - 0.12) / 0.32));}, 0);
 // nur zum Ausprobieren: ?pose=shoA&dp=x,y,z&dt=x,y,z&df=fov ersetzt eine Pose; ?clean=1 blendet Schrift, Diagramme und Unschärfe aus (Startbilder für Higgsfield)
@@ -178,5 +178,18 @@ if (Q.has('clean')) ['ov', 'viz', 'tsT', 'tsB', 'dim', 'shade', 'shadeT', 'end']
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.PUNCH = PUNCH;
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
-window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
-setT(Q.has('t') ? +Q.get('t') : 0); renderer.render(scene, cam); window.ready = true;
+// ------------------------------------------------------------------ Higgsfield-Clips (Wunsch vom 11.12.2026: Redner als detaillierte, animierte Figur, zunächst nur beim Einstieg 5,7–14,4 s)
+// Der Clip liegt als WebM (VP9, 1080×1920, ohne Ton) in clips/ und wird Bild für Bild gesucht und unter Schrift und Diagramme gezeichnet. ?noclip=1 zeigt wieder das 3D-Pult.
+const CLIPS = Q.has('noclip') ? [] : [{a: 5.7, b: 14.4, src: './clips/pult_vorn.webm', off: 0.0}];
+const clipCv = $('clip'), clipG = clipCv.getContext('2d');
+// als Blob laden: so lässt sich jedes Bild genau ansteuern, auch wenn der lokale Webserver keine Teilabrufe (Range) kann
+for (const c of CLIPS) {const el = document.createElement('video'); el.muted = true; el.preload = 'auto'; el.playsInline = true; c.el = el;
+  const r = await fetch(c.src); if (!r.ok) throw new Error('Clip fehlt: ' + c.src); el.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: 'video/webm'}));
+  await new Promise((res, rej) => {el.addEventListener('loadeddata', res, {once: true}); el.addEventListener('error', () => rej(new Error('Clip fehlt: ' + c.src)), {once: true});});}
+const clipAt = v => CLIPS.find(c => v >= c.a && v < c.b);
+async function drawClip(v) {const c = clipAt(v); if (!c) {clipCv.style.display = 'none'; return;}
+  const t = Math.min(c.el.duration - 0.02, c.off + (v - c.a));
+  if (Math.abs(c.el.currentTime - t) > 1e-4 || c.el.readyState < 2) await new Promise(res => {c.el.addEventListener('seeked', res, {once: true}); c.el.currentTime = t;});
+  clipG.drawImage(c.el, 0, 0, 1080, 1920); clipCv.style.display = 'block';}
+window.renderFrame = async f => {const v = f / FPSQ - VO; setT(v); renderer.render(scene, cam); await drawClip(v);};
+{const v0 = Q.has('t') ? +Q.get('t') : 0; setT(v0); renderer.render(scene, cam); await drawClip(v0);} window.ready = true;
