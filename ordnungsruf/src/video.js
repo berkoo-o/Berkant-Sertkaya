@@ -252,6 +252,22 @@ window.TOTAL = Math.round((CINV(END_V + HOOK_D1) + VO) * FPSQ);
 window.setT = vn => setT(R2(vn)); window.R = R2; window.C = C; window.CINV = CINV; window.DBG = {renderer, scene, cam, key, M, THREE};
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 window.renderFrame = f => {setT(R2(f / FPSQ - VO)); renderer.render(scene, cam);};
+// Facebook-Fassung (?fb=1, 11.12.2026): ohne „Das ist eine offizielle Rüge … verliert das Wort.“ Ab FB_TC zeigt das Bild den Stand 8 s später.
+// Die Kamera fährt dabei in einem Zug vom Präsidium zur Geld-Einstellung (statt Schnitt), Titel blenden aus und ein, die Zähler und das Mikro springen nicht.
+if (Q.get('fb')) {const L = 8, TC = +(Q.get('tc') || 14.7), TA = TC - 0.45, TB = TC + 1.15;
+  const pose = (k, v) => {const a = F[k]; return {t: a.t, az: a.az + Math.sin(v * 0.21) * 0.5, el: a.el, d: a.d * (1 - 0.01 * Math.sin(v * 0.15))};};
+  window.FB = {TC, TA, TB, L};
+  window.renderFrame = f => {const T_ = f / FPSQ, vA = R2(T_ - VO), vB = R2(T_ + L - VO), post = T_ >= TC; setT(post ? vB : vA);
+    const w = eio(seg(T_, TA, TB));
+    if (T_ >= TA && T_ <= TB) {const a = pose('PRES', vA), b = pose('MONEY', vB), far = sm(seg(Math.hypot(a.t.x - b.t.x, a.t.z - b.t.z), 1.5, 3.5)), hump = Math.sin(PI * w) * far;
+      const t = a.t.clone().lerp(b.t, w), az = lerp(a.az, b.az, w), el = lerp(a.el, b.el, w) + 22 * hump, d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), w)) * (1 + 0.9 * hump);
+      const A_ = az * PI / 180, E_ = el * PI / 180; cam.position.copy(t).add(V3(Math.cos(E_) * Math.sin(A_), Math.sin(E_), Math.cos(E_) * Math.cos(A_)).multiplyScalar(d)); cam.lookAt(t); cam.updateMatrixWorld();}
+    if (T_ >= TA - 0.5 && T_ < TB + 0.5) MICL.material.emissiveIntensity = 1.2 * (1 - w);
+    if (!post && T_ >= TC - 0.3) titleEl.style.opacity = (+titleEl.style.opacity * (1 - seg(T_, TC - 0.3, TC))).toFixed(3);
+    if (post && T_ < TC + 0.5) {const th = 'Seit November 2025<br>kostet es Geld'; if (lastTitle !== th) {titleEl.innerHTML = th; lastTitle = th;}
+      titleEl.style.opacity = seg(T_, TC + 0.05, TC + 0.35).toFixed(3); titleEl.style.transform = `translateY(${(1 - eo(seg(T_, TC + 0.05, TC + 0.45))) * 14}px)`;
+      CNT.forEach(c => pop(c, 0));}
+    renderer.render(scene, cam);};}
 // Kollisionsprüfung: bewegte Teile (Nadel im Fall, Glocke, Blatt, Scheine, Zähler, Blasen) gegen alle anderen Teile; Kamera-Abstand zu allen Teilen
 window.CHECK = (step = 0.02, t0 = 0, t1 = END_V) => {const out = {hits: [], near: 9, far: 0}, bx = new THREE.Box3(), mb = new THREE.Box3(), meshes = [];
   scene.traverse(o => {if (o.isMesh && !o.isInstancedMesh) {o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); meshes.push(o);}});

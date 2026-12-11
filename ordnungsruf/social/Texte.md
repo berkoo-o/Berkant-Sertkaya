@@ -65,6 +65,25 @@ Stand: 11.12.2026 · Modell vereinfacht
 #function #bundestag #ordnungsruf #politik #nachrichten #wissen
 ```
 
+## Facebook – Text (Facebook-Fassung, 88 s)
+
+Datei: `ordnungsruf/renders/Ordnungsruf_im_Bundestag_Facebook_mit_Musik.mp4`
+
+```
+Ordnungsruf im Bundestag: Gerade erst hat ein Abgeordneter 2.000 Euro Strafe bekommen, und zwar für Zwischenrufe 🔔
+
+Wer im Bundestag beleidigt oder die Sitzung stört, bekommt vom Präsidium einen Ordnungsruf. Seit dem 1. November 2025 kostet das auch Geld: Wer innerhalb von drei Sitzungswochen drei Ordnungsrufe sammelt, zahlt in der Regel 2.000 Euro, beim nächsten Mal 4.000 Euro. Bei groben Verstößen ist sogar ein Ausschluss für bis zu 30 Sitzungstage möglich.
+
+Und gerufen wird immer öfter. Von 2017 bis 2021 gab es knapp 50 Ordnungsrufe, von 2021 bis 2025 schon 135. Den Rekord hält der erste Bundestag (1949 bis 1953) mit 156, den persönlichen Rekord Herbert Wehner (SPD) mit 58.
+
+Und was ist eure Meinung? Sind 2.000 Euro Strafe für Zwischenrufe angemessen? Schreibt es in die Kommentare 👇
+
+Quellen: Deutscher Bundestag (Neufassung der Geschäftsordnung vom 16.10.2025, Datenhandbuch Kapitel 7.16), Drucksache 21/1539, dpa, ZDFheute
+Stand: 11.12.2026 · Modell vereinfacht
+
+#function #bundestag #ordnungsruf #politik #nachrichten
+```
+
 ## Angepinnter Kommentar
 
 ```
