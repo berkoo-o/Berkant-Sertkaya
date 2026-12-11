@@ -167,7 +167,7 @@ const SUBS = (() => {const groups = ['Ordnungsruf im Bundestag.', 'Gerade erst h
   'Den Rekord hält der allererste Bundestag', 'ab 1949 mit 156.', 'Die meisten Ordnungsrufe bekommt die AfD.', 'Zur Halbzeit der letzten Wahlperiode', 'gingen 39 von 63', 'an ihre Abgeordneten.',
   'Auch im jetzigen Bundestag liegen AfD und Linke vorn,', 'die anderen Fraktionen bekommen kaum welche.', 'Den persönlichen Rekord hält übrigens', 'Herbert Wehner von der SPD', 'mit 58 Ordnungsrufen.',
   'Und der berühmteste Satz fiel 1984.', 'Joschka Fischer war gerade', 'aus der Sitzung ausgeschlossen worden', 'und sagte im Gehen:', '|„Mit Verlaub, Herr Präsident,', '|Sie sind ein Arschloch.“',
-  'Und was ist eure Meinung?', 'Sind 2.000 Euro Strafe', 'für Zwischenrufe angemessen?', 'Schreibt es in die Kommentare.'];
+  '|Und was ist eure Meinung?', '|Sind 2.000 Euro Strafe', '|für Zwischenrufe angemessen?', '|Schreibt es in die Kommentare.'];
   let i = 0; const out = groups.map(g => {const hide = g.startsWith('|'), n = g.replace('|', '').split(' ').length, a = W_[i].start, b = W_[i + n - 1].end; i += n; return [a - 0.05, b + 0.25, hide ? '' : g];})
     .map((s, k, all) => k < all.length - 1 ? [s[0], Math.min(s[1], all[k + 1][0]), s[2]] : s);
   if (i !== W_.length) console.error('subtitle word count', i, W_.length); window.SUBCOUNT = [i, W_.length]; return out;})();
