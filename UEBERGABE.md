@@ -1,26 +1,233 @@
-# Übergabe an einen neuen Claude-Account (22.11.2026)
+# Übergabe: function. (Stand 11.12.2026)
 
-Alles Wichtige liegt in diesem GitHub-Repository `berkoo-o/Berkant-Sertkaya` auf dem Branch `claude/nice-galileo-neyrpn`. Der neue Account braucht nur Zugriff auf dieses Repository, dann ist der Stand komplett da.
+Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: wo alles liegt, wie ein Video entsteht, welche Regeln gelten, welche Videos fertig sind und was als Nächstes ansteht. Sie ist für dich gedacht und für jede neue Claude-Sitzung, die ohne Vorwissen weitermachen soll.
 
-## Was automatisch mitkommt (liegt im Repository)
+**Die Rangfolge der Dateien:**
+- **`CLAUDE.md`:** die festen Regeln. Sie gelten immer und gehen allem anderen vor.
+- **Diese Datei:** die kompakte Übersicht.
+- **`STATUS.md`:** die ausführlichen Notizen zu jedem Video.
+- **`STATUS_Verlauf.md`:** das Protokoll früherer Entscheidungen.
 
-- **`CLAUDE.md`**: alle Regeln und Wünsche (Stimme Tom, Musik, Look, Thumbnails „Galerie A“, Knete-Baukasten, Outro, Texte, Rendern auf dem PC). Claude liest sie in jeder Sitzung von selbst.
-- **`STATUS.md`**: was bei jedem Video gemacht wurde und wo es liegt.
-- **`.claude/skills/function-erklaervideo/SKILL.md`**: der Kanal-Styleguide als Skill. Er wird im neuen Account automatisch geladen, wenn eine Sitzung mit diesem Repository startet. Wo er `CLAUDE.md` widerspricht (zum Beispiel Stimme „Rupert“ statt „Tom“), gilt `CLAUDE.md`.
-- Alle Videos, Drehbücher, Sprechertexte, Stimmen (`voice/`), Tonmischungen (`mix_*.flac`), Social-Texte, Thumbnails (`upload/`, `thumbs/final/`), der Code aller Szenen (`kit/`, `<video>/src/`) und die PC-Render-Skripte (`render-pc.mjs`, `Video rendern.cmd`, `pc-auftrag.json`).
+---
 
-## Was im neuen Account neu eingerichtet werden muss
+## 1. Schnellstart für eine neue Sitzung
 
-1. **GitHub verbinden** (claude.ai → Einstellungen → Connectors → GitHub) und der Claude-GitHub-App Zugriff auf `berkoo-o/Berkant-Sertkaya` geben. Neue Sitzung mit diesem Repository starten und Claude sagen: „Arbeite auf dem Branch `claude/nice-galileo-neyrpn` weiter, lies STATUS.md.“
-2. **Connectors neu verbinden:** ElevenLabs (Stimme Tom Magic, voice_id `xouqnknI7nCiPaJ9gwt8`, Modell eleven_v4; die Stimme muss im ElevenLabs-Konto verfügbar sein), Epidemic Sound (Soundeffekte und Musik „Radar Focus“), Higgsfield, Soundza. Die Logins bei diesen Diensten bleiben dieselben, nur die Verbindung zu Claude ist neu.
-3. **Cloud-Umgebung anlegen** (Einstellungen der Code-Umgebung): Netzwerk „eingeschränkt“, Paketmanager und MCP-Server erlaubt, zusätzlich diese Hosts freigeben:
-   - `elevenlabsusercontent.com` (Download der Stimmen)
-   - `audiocdn.epidemicsound.com` (Download der Epidemic-Sounds)
+- **Repository:** `berkoo-o/Berkant-Sertkaya`, Branch **`claude/nice-galileo-neyrpn`**. Hier liegt alles: Drehbücher, Stimmen, Tonmischungen, Szenen-Code, fertige Videos, Thumbnails und Texte.
+- **Diesen Satz in eine neue Sitzung kopieren:**
+  > Arbeite auf dem Branch `claude/nice-galileo-neyrpn` weiter. Lies zuerst `CLAUDE.md` und `UEBERGABE.md`, für Einzelheiten zu einem Video dann `STATUS.md`.
+- **Kanal-Skill:** Der Styleguide liegt in `.claude/skills/function-erklaervideo/` und lädt automatisch. Wo er `CLAUDE.md` widerspricht (Stimme „Rupert“, selbst gebaute Musik, altes Cover), gilt `CLAUDE.md`.
+
+## 2. Einrichtung in einem neuen Claude-Account
+
+1. **GitHub verbinden:** claude.ai → Einstellungen → Connectors → GitHub. Dann der Claude-GitHub-App Zugriff auf `berkoo-o/Berkant-Sertkaya` geben.
+2. **Connectors verbinden.** Die Logins bei den Diensten bleiben gleich.
+   - **ElevenLabs:** für Toms Stimme. Die Stimme „Tom Magic“ (voice_id `xouqnknI7nCiPaJ9gwt8`) muss im ElevenLabs-Konto verfügbar sein.
+   - **Epidemic Sound** (heißt in Claude „Sound“): Musik und Geräusche.
+   - **Higgsfield:** nur für Referenzbilder.
+   - **Soundza:** Ausweichquelle für Geräusche.
+   - **Metricool:** Auswertung deiner Zahlen auf TikTok, Instagram und YouTube. Verbunden, aber noch nicht genutzt.
+   - **„Sounds“ (SFXMint):** ist getrennt und wird nicht gebraucht.
+3. **Cloud-Umgebung:** Netzwerk „eingeschränkt“, Paketmanager und MCP-Server erlaubt, zusätzlich diese Hosts freigeben:
+   - `elevenlabsusercontent.com` für die Stimmen
+   - `audiocdn.epidemicsound.com` für die Epidemic-Sounds
    - `d8j0ntlcm91z4.cloudfront.net`
-4. **Soundeffekte:** Die Epidemic-Dateien liegen aus Lizenzgründen nicht im Repository (`sfx/`-Ordner sind ausgeschlossen). Die IDs stehen in den `SOUNDS.md` der Videos; Claude lädt sie bei Bedarf über den Connector neu. Für die fertigen Videos ist das nicht nötig, die Mischungen (`mix_*.flac`) sind im Repository.
-5. **PC zum Rendern:** Bleibt wie er ist. Das Desktop-Symbol „function. rendern“ holt den Stand von GitHub, das hängt nicht am Claude-Account.
+4. **PC zum Rendern:** Bleibt, wie er ist. Das Desktop-Symbol „function. rendern“ holt den Stand direkt von GitHub und hängt nicht am Claude-Account.
+5. **Was nicht mitkommt:** Chatverläufe, geplante Aufgaben und Artefakte. Der Inhalt der Chats steckt in diesen Dateien.
 
-## Was nicht mitkommt
+## 3. Was du zu jedem Video bekommst
 
-- Die Chatverläufe selbst. Der Inhalt steckt aber in `CLAUDE.md` und `STATUS.md`.
-- Artefakte, Scheduled Tasks und Einstellungen des alten Accounts.
+| Was | Wo |
+|---|---|
+| Drehbuch mit den Teilen A bis I und Faktencheck mit Quellen | `<ordner>/Drehbuch_*.md` |
+| Stimme von Tom mit Wortzeiten | `<ordner>/voice/` |
+| Fertiges Video „mit Musik“ (zum Hochladen) und „nur Effekte“ | `<ordner>/renders/` |
+| Thumbnail 1080 × 1920 | `<ordner>/social/Thumbnail_*.png` und `thumbs/final/` |
+| Texte für TikTok, Instagram, YouTube und den angepinnten Kommentar, jeder in einem eigenen Block | `<ordner>/social/Texte.md` |
+| Liste der verwendeten Geräusche | `<ordner>/SOUNDS.md` |
+
+Fertige Videos und Thumbnails schickt Claude dir direkt in den Chat. Hochladen machst du selbst.
+
+**Große Videos in Teilen:** Manche Videos liegen wegen der Dateigröße in Teilen vor (`.part01`, `.part02` …). So setzt du sie unter Windows zusammen:
+```
+copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
+```
+
+## 4. So entsteht ein Video
+
+1. **Thema und Fakten:** Claude recherchiert, prüft jede Zahl mit Quellen und schreibt das Drehbuch. Du gibst Text und Hook frei.
+2. **Stimme:** Claude erzeugt Toms Stimme mit ElevenLabs in zwei Takes, nimmt den besseren und legt die Wortzeiten fest.
+3. **Stiltests:** Du bekommst drei bis vier Standbilder in wirklich verschiedenen Stilen, mit verschiedener Anordnung und nicht nur anderem Material. Du wählst einen aus, auch Mischungen gehen.
+4. **Szene bauen:** Claude baut die Szene in 3D (Three.js) mit Kamerafahrt, Animationen, Titeln, Untertiteln und Outro.
+5. **Ton:** Musik „Radar Focus“ und Geräusche von Epidemic, gemischt auf −14 LUFS.
+6. **Prüfung:** Claude sieht das ganze Video alle 0,3 Sekunden als Kontaktbogen durch und lässt die Kollisionsprüfung laufen. Fehler werden vorher behoben.
+7. **Rendern:** Claude trägt den Auftrag in `pc-auftrag.json` ein. Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir.
+8. **Thumbnail und Texte:** Beides bekommst du in den Chat.
+
+**Bei Korrekturen** wird nur die betroffene Stelle neu gerendert und eingesetzt, nicht das ganze Video.
+
+## 5. Die wichtigsten Regeln in Kurzform (vollständig in `CLAUDE.md`)
+
+### Inhalt und Texte
+- **Ziel:** möglichst schnell 10.000 Follower auf TikTok. Die ersten zwei Sekunden müssen packen, das Thema steht ganz vorn (zum Beispiel „Ordnungsruf im Bundestag.“).
+- **Länge:** normalerweise 60 bis 90 Sekunden. Kurze Videos mit 30 bis 45 Sekunden sind in Ordnung.
+- **Schlussfrage:** Jedes Video endet mit einer Frage an die Zuschauer.
+  - Bisher war das oft eine A/B-Frage (A Abzocke, B Sicherheit).
+  - Beim Ordnungsruf und beim Israel-Video wolltest du stattdessen offen fragen: „Was ist eure Meinung? Schreibt es in die Kommentare.“
+- **Sprache:** Alle Texte in flüssigem Deutsch und ganzen Sätzen. Nur Drehbuch-Tabelle, Szenenplan, Animation und Sounddesign (Teile B, C, E, G, H) stehen stichwortartig.
+- **Politik neutral:**
+  - Fraktionen in ihren Farben, die AfD in Blau.
+  - Rot nur für den roten Faden.
+  - Keine Parteilogos, keine Flaggen und keine Figuren, die echten Personen ähneln.
+  - Nicht belegte Zahlen werden nicht genannt, Hochrechnungen sind gekennzeichnet.
+
+### Stimme und Ton
+- **Stimme:** „Tom Magic“, Modell eleven_v4, natürliches Tempo, nichts beschleunigen. Wichtige Zahlen spricht Tom immer aus.
+- **Neu einsprechen:** Einen einzelnen Satz nachträglich einzusetzen hat beim Ordnungsruf hörbar anders geklungen und dir nicht gefallen. Wenn sich der Ton eines Satzes ändern soll, lieber die ganze Stimme in einem Stück neu erzeugen.
+- **Musik:** „Radar Focus“ (Blue Saga, Epidemic), leise unter der Stimme. Geräusche nur, wenn sich sichtbar etwas bewegt, und klar leiser als die Stimme.
+
+### Bild
+- **Schrift:** Titel und Zahlen in Inter Tight ExtraBold, Untertitel als schlichte weiße oder dunkle Zeile in Poppins, darunter eine winzige Quellenzeile mit „Modell vereinfacht“.
+- **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links. Das Logo kommt nur in der Outro.
+- **Outro:** Schlicht in 2D. Das Bild wird auf etwa 72 % abgedunkelt, „function“ erscheint Buchstabe für Buchstabe, dann ploppt der rote Punkt auf.
+- **Look:**
+  - In `CLAUDE.md` steht noch der Knete-Look als Standard. Bei den letzten Videos wolltest du aber fast immer etwas anderes und jedes Mal neue Stile.
+  - Gut angekommen sind das helle Architekturmodell (100-Tage-Plan, Reichstag in Sand und Navy) und das helle Cockpit (Blitzer).
+  - Wünsche dazu: hell statt dunkel, viele Details, moderne Gebäude statt einfacher Kästen und eher wenig Bewegung, dafür flüssig.
+- **Bildrate:** 45 Bilder pro Sekunde, 1080 × 1920, gerendert auf deinem PC.
+
+### Fehler, die nie ins Video dürfen
+- Objekte, die ineinanderstecken, durch etwas hindurchgehen oder etwas verdecken, das man sehen muss.
+- Angeschnittene oder verzerrte Schrift, flackernde Flächen, Dinge, die mitten in einer Bewegung umspringen.
+- Untertitel, die kurz unter einer Karte aufblitzen.
+- Erkenntnisse gegen Flackern:
+  - Flächen, die genau aufeinanderliegen, gegeneinander versetzen.
+  - Die Sichtweite der Kamera nicht so knapp einstellen, dass das Modell in weiten Einstellungen verschwindet.
+  - Der PC rechnet in doppelter Auflösung, damit feine Kanten nicht flimmern.
+
+## 6. Thumbnails
+
+- **Layout „Galerie A“:** 1080 × 1920 auf warmem Hellgrau. Oben links das Thema klein in Großbuchstaben, darunter der Titel in zwei Zeilen, mittig das freigestellte Motiv und unten mittig „function.“ in Rot. Alles Wichtige steht im mittleren 4:5-Bereich, damit dieselbe Datei auf TikTok, Instagram und YouTube passt.
+- **Motiv:**
+  - Laut `CLAUDE.md` ist das ein Knetmodell (`thumbs/knete_studio.js`, `node thumbs/knete_render.mjs <name>`).
+  - Seit dem 11.12.2026 (100-Tage-Plan und Ordnungsruf) ist es auf deinen Wunsch das echte 3D-Modell aus dem Video, gerendert mit `node thumbs/modell_render.mjs <name>`.
+  - **Offen:** Ob das der neue Standard wird, hast du noch nicht entschieden.
+- **Fertig rendern:** `DIR=motive_modell node thumbs/render_galerie_alle.mjs <name>` (oder ohne `DIR` für Knete). Danach liegt das Bild in `thumbs/final/`, in `upload/Thumbnails_alle_Videos/` und in `<ordner>/social/`.
+- **Hinweise:**
+  - Das Thumbnail kommt nie als erstes Bild ins Video.
+  - TikTok übernimmt ein eigenes Titelbild nur bei Business-Konten, YouTube nur bei freigeschalteten Shorts-Thumbnails. Bei Instagram wählst du es beim Hochladen.
+
+## 7. Alle Videos auf einen Blick
+
+### Die neuesten Videos (Dezember 2026)
+
+| Video | Ordner | Stand | Datei zum Hochladen |
+|---|---|---|---|
+| **Ordnungsruf im Bundestag** (96,3 s) | `ordnungsruf/` | Fertig, Fassung 4 mit ganz neu gesprochener, ruhiger Stimme. Am 11.12. vom PC gerendert, geprüft und geschickt. | `ordnungsruf/renders/Ordnungsruf_im_Bundestag_mit_Musik.mp4` |
+| **Siegmunds 100-Tage-Plan** (93,6 s) | `hunderttage/` | Fertig, Fassung 3 mit neuem Einstieg und Flugzeug bei „Abschiebungen“. Geprüft und geschickt. Die 100 Tage enden um den 18.03.2027. | `hunderttage/renders/Siegmunds_100_Tage_Plan_mit_Musik.mp4` |
+| **Feueralarm beim Amtseid** (Landtag Sachsen-Anhalt, 66,6 s) | `landtag/` | Fertig und geschickt. Die Ursache des Alarms war am 09.12. noch ungeklärt; meldet das LKA etwas, die Texte anpassen. | `landtag/renders/Feueralarm_Amtseid_mit_Musik.mp4` |
+| **Teurer als der Blitzer?** (Blitzer-App, 78,4 s) | `blitzer/` | **Noch nicht freigegeben.** Der PC-Render hat bei etwa 60 Sekunden einen Fehler: Während der Kamerafahrt schiebt sich kurz eine Ampel vor den Polizisten. Diese Stelle muss noch korrigiert werden. | Erst nach der Korrektur, im Moment in zwei Teilen in `blitzer/renders/` |
+| **Israels neuer Ministerpräsident Eisenkot** | `israel/` | Drehbuch und Stimme (Take 2) fertig, vier Stiltests in `israel/Stiltest_1…4.jpg`. **Wartet auf deine Stilwahl (1 bis 4).** | – |
+| **So viel Geld verballert Deutschland an Silvester** (47,3 s) | `silvester/` | Fertig, auf TikTok viral gegangen. | `silvester/renders/Silvester_mit_Musik.mp4` |
+| **Glühwein: Wie viel von 5 € bleibt am Stand?** (58,4 s) | `gluehwein/` | Fertig (Weihnachtsmarkt in der Schneekugel). | `gluehwein/renders/Gluehwein_mit_Musik.mp4` |
+| **Dein Gutschein läuft ab** (30 s) | `gutschein/` | Fertig. | `upload/Gutschein/` |
+
+Thumbnail und Texte liegen bei jedem Video in `<ordner>/social/`.
+
+**Zu beachten beim Ordnungsruf:** In der YouTube-Beschreibung steht das Fischer-Zitat ausgeschrieben („Arschloch“), im Video ist es geschwärzt und mit einem Piepton überdeckt. Wenn du das nicht möchtest, schreibt Claude stattdessen „Sie sind ein A…“.
+
+**Zu beachten beim Israel-Video:** Die Koalition hat 54 Sitze, und Ra'am hat mit 8 Sitzen mit Ja gestimmt. Zusammen wären das 62, gewählt wurde Eisenkot aber mit 58 Stimmen. Wer genau nicht mit Ja gestimmt hat, ist nicht veröffentlicht. In den Kommentaren könnte das jemand nachrechnen.
+
+### Fertige Videos aus November und Anfang Dezember
+
+| Video | Datei oder Upload-Paket |
+|---|---|
+| So viel ist dein Geld in 10 Jahren noch wert (Inflation, 61 s) | `upload/Inflation/` |
+| Wohin geht dein Steuergeld? (62,4 s) | `upload/Steuergeld/` |
+| Was kostet dein Auto wirklich im Monat? (50,1 s) | `upload/Autokosten/` (Fassung ohne rote Route) |
+| Was kostet ein Kind, bis es 18 ist? (42,7 s, zwei Looks) | `upload/Kind_bis_18/` |
+| Diese Reihenfolge gab es noch nie (Kartenspiel, 44,1 s) | `karten/renders/Kartenspiel_Noir_mit_Musik_Upload.mp4` |
+| Weihnachtsgeld: Warum bleibt so wenig? (43,2 s) | `weihnachtsgeld/renders/Weihnachtsgeld_Knete_mit_Musik.mp4` |
+| Black Friday: Sind die Rabatte echt? (40,6 s) | `blackfriday/renders/Black_Friday_Knete_mit_Musik.mp4` |
+| 3.000 € brutto: So viel bleibt dir (42,7 s) | `brutto/renders/Brutto_Netto_Knete_mit_Musik.mp4` |
+| Diese 5 Gesetze haben Deutschland wütend gemacht (58,6 s) | `upload/Diese_5_Gesetze/` |
+| Wem gehört eigentlich Deutschland? (77,4 s) | `upload/Wem_gehoert_Deutschland/` |
+| Was wäre, wenn alle gleichzeitig ihr Geld abheben? (71,3 s) | `bankrun/renders/Bankrun_Stil1_TiltShift_mit_Musik.mp4` |
+| Was ändert sich 2027 für dich? | `jahr2027/Was_aendert_sich_2027_mit_Musik.mp4` |
+| Ist Merz der unbeliebteste Kanzler? (veröffentlicht am 19.11.) | `merz/Merz_unbeliebtester_Kanzler_v6_mit_Musik.mp4` |
+| Wohin geht dein Rundfunkbeitrag? | `rundfunk/Rundfunk_Diorama_A3_36s_mit_Musik.mp4` |
+| Wie kommt der Strom in deine Steckdose? (veröffentlicht am 17.11.) | `strom/Der_Strom_mit_Musik.mp4` |
+| Der Geldautomat / Das Paket | `geldautomat/`, `paket-test/` |
+
+Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom und Silvester sind online).
+
+### Nicht fertig oder verworfen
+
+- **„A und B haben dieselbe Farbe“** (`schatten/`): Alles ist fertig, es fehlt nur dein „Go“ zum Rendern.
+- **Fitnessstudio-Abos** (`fitness/`): Drehbuch und Stiltests sind fertig. Du bist zum Blitzer-Video gewechselt, das Thema passt gut für Anfang Januar.
+- **Ordnungsruf-Video im Knete-Stil:** ersetzt durch das Architekturmodell.
+- **„Welches Glas ist zuerst voll?“** (`glaeser/`): Thema abgelehnt.
+
+## 8. Offene Punkte
+
+1. **Israel:** Stil wählen (1 bis 4), dann baut Claude das Video.
+2. **Blitzer:** Die Stelle bei etwa 60 Sekunden korrigieren, wo die Ampel den Polizisten kurz verdeckt. Den Abschnitt neu rendern und einsetzen, prüfen und schicken.
+3. **Thumbnails:** entscheiden, ob künftig das 3D-Modell aus dem Video oder Knete das Motiv ist. Danach wird `CLAUDE.md` angepasst.
+4. **Ordnungsruf:** entscheiden, ob „Arschloch“ in der YouTube-Beschreibung ausgeschrieben bleibt.
+5. **„Gleiche Farbe“:** Go zum Rendern geben oder verwerfen.
+6. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
+
+## 9. Ideenspeicher
+
+Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
+
+**Mit Termin**
+- **Weihnachtsgeschenke:** so viel gibt Deutschland aus, mit dem Betrag pro Kopf. Bis Mitte Dezember online.
+- **Handwerkerrechnung noch 2026 bezahlen:** 20 % der Arbeitskosten zählen bei der Steuer, aber nur im Jahr der Überweisung. Bis Weihnachten.
+- **Umtausch ist kein Recht:** Im Laden ist er nur Kulanz, online gibt es 14 Tage Widerruf. Am 26. oder 27.12. online.
+- **Wer räumt nach Silvester auf, und wer zahlt das?** Am 1. oder 2. Januar online.
+- **„Ihr habt abgestimmt“** zum Silvester-Video: sobald du grob weißt, wie viele für A und für B gestimmt haben.
+- **Fitnessstudio-Abos, die keiner nutzt:** Anfang Januar, das Drehbuch ist schon fertig.
+- **Folgevideo zum Feueralarm,** sobald das LKA ein Ergebnis meldet.
+- **Siegmund-Tracker:** Mitte März 2027, wenn die 100 Tage um sind. Was hat er geschafft?
+
+**Politik und Aktuelles**
+- Organspende: Ab 2030 ist man automatisch Spender (Widerspruchslösung).
+- Neue Musterung und neuer Wehrdienst.
+- Bundeshaushalt 2027 und die Zinskosten.
+- Rentenbeitrag 2028 bei voraussichtlich 19,8 %.
+- Reform der Ökostromförderung.
+
+**Zeitlos**
+- Rente und Umlageverfahren
+- Bar oder Karte?
+- GPS und Einstein
+- Ampel und grüne Welle
+- Der Kühlschrank macht nicht kalt
+- Das Thermostat (Stufe 5 heizt nicht schneller)
+- Steuerzahlergedenktag
+- Weihnachtsbaum (zehn Jahre Wachstum)
+- Rätsel: Wichteln, Ziegenproblem, Papier bis zum Mond, Geburtstagsparadoxon
+
+## 10. Guthaben und Kosten
+
+- **ElevenLabs:**
+  - Eine ganze Stimme von etwa 90 bis 95 Sekunden kostet rund 800 Credits pro Take, zwei Takes also rund 1.600.
+  - Ein einzelner kurzer Satz kostet etwa 30 bis 180 Credits.
+  - Die Transkription für die Wortzeiten kostet nichts.
+- **Higgsfield:** Am 11.12.2026 waren noch 20 Credits übrig, ein Bild mit GPT Image 2.6 kostet 1,25 Credits. Claude nennt die Kosten immer vorher.
+- **Epidemic Sound:** läuft über dein Abo. Die Sounddateien liegen aus Lizenzgründen nicht im Repository, ihre IDs stehen in den `SOUNDS.md`.
+
+## 11. Spickzettel für Claude (Befehle)
+
+| Zweck | Befehl |
+|---|---|
+| Lokaler Server (Port 8780) | `bash kit/server.sh` |
+| Ein Standbild | `node kit/still.mjs "<ordner>/<seite>.html?…" <bild.jpg>` |
+| Mehrere Zeitpunkte einer Videoseite | `node kit/multi.mjs "<ordner>/<seite>.html" <ordner> "t1,t2,…"` |
+| Ganzes Video alle 0,3 s | `node kit/sample.mjs <ordner>/<seite>.html <bildordner> 0.3 4` (mit `SKIP=1` fortsetzen) |
+| Kontaktbögen (8 × 3) | `bash kit/kontaktbogen.sh <bildordner> <präfix>` |
+| Vorschau mit 15 fps | `STEP=2 node kit/preview.mjs <seite> <datei.mp4> 4` |
+| Ton mischen | im Videoordner `python3 audio_*.py` (nutzt `kit/mix.py`) |
+| PC-Auftrag | `pc-auftrag.json` mit `{"title", "folder", "task": "render"}`, mehrere Videos mit `"queue"`. Einstellungen in `<ordner>/render.json` (45 fps, x264 CRF 14, Ton AAC 320 kbit/s) |
+| Auf den PC-Render warten | `git fetch` in einer Schleife, bis ein Commit „PC-Render: …“ kommt. Danach Länge, Bildzahl, Lautheit (`ffmpeg -af ebur128`) und Kontaktbogen prüfen, „nur Effekte“ aus `mix_*_fx.flac` dazumuxen. |
+| Git | Nur auf `claude/nice-galileo-neyrpn` pushen, `kit/__pycache__` nie committen, `sfx/`-Ordner nie committen. |

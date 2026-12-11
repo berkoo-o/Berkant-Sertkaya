@@ -1,6 +1,6 @@
 # STATUS – function. (Stand 09.12.2026)
 
-> **Für jede neue Sitzung:** Zuerst diese Datei und `CLAUDE.md` lesen. Dort stehen alle festen Regeln (Stimme, Musik, Look, Thumbnails, Outro, Texte, Rendern). Nichts davon neu erfragen. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Das ausführliche Protokoll aller früheren Schritte steht in `STATUS_Verlauf.md`, die Checkliste für einen neuen Claude-Account in `UEBERGABE.md`.
+> **Für jede neue Sitzung:** Zuerst diese Datei und `CLAUDE.md` lesen. Dort stehen alle festen Regeln (Stimme, Musik, Look, Thumbnails, Outro, Texte, Rendern). Nichts davon neu erfragen. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Das ausführliche Protokoll aller früheren Schritte steht in `STATUS_Verlauf.md`, die kompakte Übersicht mit allen Videos, offenen Punkten, Einrichtung und Befehlen in `UEBERGABE.md` (Stand 11.12.2026).
 
 ## Neustart hier (Übergabe vom 03.12.2026)
 
