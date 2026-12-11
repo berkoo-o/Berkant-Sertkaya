@@ -19,6 +19,10 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 
 ## 2. Einrichtung in einem neuen Claude-Account
 
+**Mit ChatGPT Codex weiterarbeiten:** Die vollständige Übergabe für Codex steht in `AGENTS.md`. Codex liest sie automatisch, wenn es im Projektordner gestartet wird. Teil A dort erklärt die Einrichtung: Codex CLI auf deinem PC, ElevenLabs-Schlüssel und welche Musik- und Sounddateien du selbst herunterladen musst.
+
+**Für Claude:**
+
 1. **GitHub verbinden:** claude.ai → Einstellungen → Connectors → GitHub. Dann der Claude-GitHub-App Zugriff auf `berkoo-o/Berkant-Sertkaya` geben.
 2. **Connectors verbinden.** Die Logins bei den Diensten bleiben gleich.
    - **ElevenLabs:** für Toms Stimme. Die Stimme „Tom Magic“ (voice_id `xouqnknI7nCiPaJ9gwt8`) muss im ElevenLabs-Konto verfügbar sein.
