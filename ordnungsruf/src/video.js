@@ -67,6 +67,11 @@ const BILLS = [], BILL_P = V3(0, HF, CZ + 0.25), BILL_T = [28.45, 28.56, 28.67, 
 for (let k = 0; k < 8; k++) {const b = add(scene, rbox(0.2, 0.03, 0.1, 0.006), [mat(0xffffff, 0.8, {map: billTex}), mat(0xffffff, 0.8, {map: billTex}), mat(0xa9d3b2), mat(0xa9d3b2), mat(0xffffff, 0.8, {map: billTex}), mat(0xffffff, 0.8, {map: billTex})]);
   b.userData.rest = V3(BILL_P.x + ((k % 2) * 0.22 - 0.11), HF + 0.015 + Math.floor(k / 2) * 0.031, BILL_P.z); b.rotation.y = (k * 0.37 % 0.1) - 0.05; BILLS.push(b);}
 
+// drei Ordnungsrufe in drei Sitzungswochen: Zähler 1–2–3 über der Stelle, an der gleich das Geld landet
+const CNT2 = [1, 2, 3].map((n, i) => {const m = new THREE.Mesh(new THREE.CircleGeometry(0.05, 40), new THREE.MeshBasicMaterial({map: discTex(String(n)), transparent: true, toneMapped: false}));
+  m.position.set(BILL_P.x - 0.13 + i * 0.13, HF + 0.3, BILL_P.z); scene.add(m); return m;});
+const CNT2_T = [26.12, 26.45, 26.78];
+
 // ------------------------------------------------------------------ Statistik-Sockel rechts neben dem Reichstag
 const SX0 = 3.45, SX1 = 6.15, SZ0 = -0.75, SZ1 = 1.75, navy = mat(0x1b2a4b, 0.45, {envMapIntensity: 1.1});
 add(scene, rbox(SX1 - SX0, 0.16, SZ1 - SZ0, 0.025), navy, (SX0 + SX1) / 2, -0.08, (SZ0 + SZ1) / 2);
@@ -89,7 +94,7 @@ const COLS = [[3.95, 48, '2017–2021', '19. Wahlperiode', '#f6f3ec', false], [4
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.15), new THREE.MeshBasicMaterial({map: canvasTex(340, 150, (g, w, h) => {T(g, n === 48 ? '~50' : String(n), w / 2, h / 2 + 6, '800 118px "Inter Tight"', old ? '#8a6a32' : '#1d2433');}), transparent: true, toneMapped: false, depthWrite: false}));
   lab.position.set(x, 0, 0.3); scene.add(lab);
   return {col, st, n, h: n * 0.0085, pl, lab};});
-const COL_T = [[41.7, 42.9], [45.55, 46.95], [52.95, 54.35], [70.75, 71.95]];
+const COL_T = [[39.0, 41.7], [45.55, 46.95], [52.95, 54.35], [70.75, 71.95]], PL_T = [38.75, 44.0, 52.7, 70.5], LAB_T = [42.16, 45.64, 53.12, 72.8];
 
 // ------------------------------------------------------------------ Kamera
 function fit(pts, az, el, band) {fitCam(cam, pts, az, el, band); const t = V3(0, 0, 0); cam.getWorldDirection(t); const d = 1; // Ziel und Abstand aus der Lage zurückrechnen
@@ -106,17 +111,20 @@ const FS = {
   STAT1: [boxPts(3.62, 4.9, 0, 0.62, 0.15, 0.9), -12, 16, {x0: 120, x1: 960, y0: 640, y1: 1380}],
   STAT: [boxPts(3.66, 5.5, 0, 1.4, 0.15, 0.9), -10, 15, {y0: 600, y1: 1385}],
   HALL2: [[...HALLP, PIN], -4, 52, {y0: 600, y1: 1340}],
+  HALL2b: [[...HALLP, PIN], 3, 49, {y0: 610, y1: 1350}],
   WEH: [boxPts(4.95, 6.08, 0, 1.48, 0.15, 0.9), -16, 14, {x0: 130, x1: 950, y0: 560, y1: 1385}],
   PRES2: [[...boxPts(-0.55, 0.55, HF, HF + 0.55, EZ0 - 0.02, EZ0 + 0.8)], 8, 56, {x0: 120, x1: 960, y0: 520, y1: 1000}],
+  PRES2b: [[...boxPts(-0.55, 0.55, HF, HF + 0.55, EZ0 - 0.02, EZ0 + 0.8)], 3, 53, {x0: 135, x1: 945, y0: 530, y1: 1000}],
   END: [ENDP, -30, 36, {x0: 40, x1: 1040, y0: 400, y1: 1000}],
   END2: [ENDP, -34, 42, {x0: 110, x1: 970, y0: 520, y1: 1080}]};
 const F = Object.fromEntries(Object.entries(FS).map(([k, q]) => [k, fit(...q)]));
 window.camTest = (k, az, el, band) => {if (az != null) FS[k][1] = az; if (el != null) FS[k][2] = el; if (band) FS[k][3] = {...FS[k][3], ...band}; F[k] = fit(...FS[k]);};
 const KEYS = [[0, 'H0'], [2.3, 'H0'], [4.9, 'HK'], [9.8, 'HK'], [11.6, 'PRES'], [20.6, 'PRES'], [22.0, 'MONEY'], [31.5, 'MONEY'], [32.6, 'HALL'], [36.5, 'HALL'],
-  [38.2, 'STAT1'], [43.4, 'STAT1'], [44.8, 'STAT'], [54.5, 'STAT'], [55.9, 'HALL2'], [68.6, 'HALL2'], [70.1, 'WEH'], [74.6, 'WEH'], [76.0, 'PRES2'], [85.2, 'PRES2'],
+  [38.2, 'STAT1'], [43.4, 'STAT1'], [44.8, 'STAT'], [54.5, 'STAT'], [55.9, 'HALL2'], [68.6, 'HALL2b'], [70.1, 'WEH'], [74.6, 'WEH'], [76.0, 'PRES2'], [85.2, 'PRES2b'],
   [86.9, 'END'], [OUT0, 'END'], [END_V, 'END2']];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const [ta, fa] = KEYS[i], [tb, fb] = KEYS[i + 1], u = eio(seg(v, ta, tb)), a = F[fa], b = F[fb];
-  const t = a.t.clone().lerp(b.t, u), az = lerp(a.az, b.az, u) + Math.sin(v * 0.21) * 0.5, el = lerp(a.el, b.el, u), d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)) * (1 - 0.01 * Math.sin(v * 0.15));
+  const far = sm(seg(Math.hypot(a.t.x - b.t.x, a.t.z - b.t.z), 1.5, 3.5)), hump = Math.sin(PI * u) * far;
+  const t = a.t.clone().lerp(b.t, u), az = lerp(a.az, b.az, u) + Math.sin(v * 0.21) * 0.5, el = lerp(a.el, b.el, u) + 22 * hump, d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)) * (1 - 0.01 * Math.sin(v * 0.15)) * (1 + 0.9 * hump);
   const A_ = az * PI / 180, E_ = el * PI / 180; cam.position.copy(t).add(V3(Math.cos(E_) * Math.sin(A_), Math.sin(E_), Math.cos(E_) * Math.cos(A_)).multiplyScalar(d)); cam.lookAt(t); cam.updateMatrixWorld();}
 
 // ------------------------------------------------------------------ Texte im Bild
@@ -151,8 +159,8 @@ const SUBS = (() => {const groups = ['Gerade erst hat ein Abgeordneter im Bundes
   if (i !== W_.length) console.error('subtitle word count', i, W_.length); window.SUBCOUNT = [i, W_.length]; return out;})();
 // Zitat-Karte: Wörter erscheinen mit der Stimme, das letzte Wort wird mit einem schwarzen Balken verdeckt (dazu der Piepton im Ton)
 const QW = [['„Mit', 82.46], ['Verlaub,', 82.56], ['Herr', 82.96], ['Präsident,', 83.32], ['Sie', 84.08], ['sind', 84.24], ['ein', 84.52]], QBAR = 84.72;
-qtEl.innerHTML = QW.map(([w], i) => `<span class="w" id="qw${i}">${w}</span>`).join(' ') + ' <s id="qbar">Arschloch</s>.“';
-const QWE = QW.map((_, i) => $('qw' + i)), QB = $('qbar');
+qtEl.innerHTML = QW.map(([w], i) => `<span class="w" id="qw${i}">${w}</span>`).join(' ') + ' <s id="qbar">Arschloch</s><span id="qend">.“</span>';
+const QWE = QW.map((_, i) => $('qw' + i)), QB = $('qbar'), QE = $('qend');
 // Leiste mit 30 Sitzungstagen beim Ausschluss
 function drawBar(v, alpha) {const g = barG; g.clearRect(0, 0, 1080, 170); if (alpha <= 0) return; g.save(); g.globalAlpha = alpha;
   g.fillStyle = 'rgba(250,248,244,0.92)'; g.beginPath(); g.roundRect(52, 4, 976, 160, 26); g.fill();
@@ -196,6 +204,7 @@ function setT(v) {
    M.bell.position.copy(BELL0).add(V3(0, 0.035 * lift, 0)); M.bell.rotation.z = rot;}
   // Zähler über dem Rednerpult, Mikrofon geht bei „verliert das Wort“ aus
   CNT.forEach((c, i) => {pop(c, back(seg(v, CNT_T[i], CNT_T[i] + 0.3)) * (1 - sm(seg(v, 20.7, 21.0)))); billboard(c);});
+  CNT2.forEach((c, i) => {pop(c, back(seg(v, CNT2_T[i], CNT2_T[i] + 0.3)) * (1 - sm(seg(v, 27.95, 28.3)))); billboard(c);});
   MICL.material.emissiveIntensity = 1.2 * (1 - sm(seg(v, 19.85, 20.05)));
   // Protokollblatt steigt über dem Stenografentisch auf
   {const k = back(seg(v, CARD_T0, CARD_T0 + 0.4)) * (1 - sm(seg(v, CARD_T1, CARD_T1 + 0.3))); pop(CARD, k); CARD.position.copy(CARD_P).add(V3(0, 0.03 * Math.sin(v * 1.3), 0)); CARD.rotation.set(-0.6, 0.06, 0);}
@@ -203,8 +212,8 @@ function setT(v) {
   BILLS.forEach((b, k) => {const t = BILL_T[k], u = seg(v, t, t + 0.18); b.visible = v > t; b.position.copy(b.userData.rest).add(V3(0, 0.18 * (1 - u * u), 0));});
   // Statistik-Säulen wachsen
   COLS.forEach((c, i) => {const [a, b] = COL_T[i], u = eio(seg(v, a, b)), h = Math.max(c.h * u, 0.0005); c.col.scale.y = h; c.col.visible = u > 0.0005; c.st.repeat.set(1, h / 0.05);
-    const hide = i < 2 ? sm(seg(v, 68.6, 69.4)) * (1 - sm(seg(v, 86.0, 86.8))) : 0; pop(c.pl, back(seg(v, a - 0.25, a + 0.1)) * (1 - hide));
-    c.lab.position.y = 0.012 + h + 0.1; pop(c.lab, back(seg(v, b - 0.25, b + 0.15)) * (1 - hide)); billboard(c.lab);});
+    const hide = i < 2 ? sm(seg(v, 68.6, 69.4)) * (1 - sm(seg(v, 86.0, 86.8))) : 0; pop(c.pl, back(seg(v, PL_T[i], PL_T[i] + 0.35)) * (1 - hide));
+    c.lab.position.y = 0.012 + h + 0.1; pop(c.lab, back(seg(v, LAB_T[i] - 0.05, LAB_T[i] + 0.35)) * (1 - hide)); billboard(c.lab);});
   seatColors(v);
   // Overlays
   const ti = TITLES.find(q => v >= q[0] && v < q[1]); const th = ti ? ti[2] : ''; if (th !== lastTitle) {titleEl.innerHTML = th; lastTitle = th;}
@@ -219,7 +228,7 @@ function setT(v) {
   legEl.style.opacity = fadeIn(v, 55.0, 68.75, 0.3).toFixed(3);
   qEl.style.opacity = fadeIn(v, 82.2, 85.75, 0.3); qEl.style.transform = `translateY(${(1 - eo(seg(v, 82.2, 82.6))) * 24}px)`;
   QWE.forEach((e, i) => {e.style.opacity = sm(seg(v, QW[i][1] - 0.05, QW[i][1] + 0.12));});
-  QB.style.opacity = sm(seg(v, QBAR - 0.03, QBAR + 0.05)); QB.style.transform = `scaleX(${eo(seg(v, QBAR - 0.03, QBAR + 0.12))})`;
+  QB.style.opacity = sm(seg(v, QBAR - 0.03, QBAR + 0.05)); QE.style.opacity = sm(seg(v, QBAR + 0.02, QBAR + 0.14)); QB.style.transform = `scaleX(${eo(seg(v, QBAR - 0.03, QBAR + 0.12))})`;
   askEl.style.opacity = fadeIn(v, 85.95, OUT0 + 0.3, 0.3); askEl.style.transform = `translateY(${(1 - eo(seg(v, 85.95, 86.35))) * 24}px)`;
   outro(v);}
 
@@ -231,7 +240,7 @@ window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 // Kollisionsprüfung: bewegte Teile (Nadel im Fall, Glocke, Blatt, Scheine, Zähler, Blasen) gegen alle anderen Teile; Kamera-Abstand zu allen Teilen
 window.CHECK = (step = 0.02, t0 = 0, t1 = END_V) => {const out = {hits: [], near: 9, far: 0}, bx = new THREE.Box3(), mb = new THREE.Box3(), meshes = [];
   scene.traverse(o => {if (o.isMesh && !o.isInstancedMesh) {o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); meshes.push(o);}});
-  const movers = () => [[M.pin, v_ => v_ > 0.75 && v_ < 1.5], [M.bell, () => true], [CARD, () => true], ...BILLS.map(b => [b, () => true]), ...CNT.map(c => [c, () => true]), ...BUB.map(b => [b.m, () => true])];
+  const movers = () => [[M.pin, v_ => v_ > 0.75 && v_ < 1.5], [M.bell, () => true], [CARD, () => true], ...BILLS.map(b => [b, () => true]), ...CNT.map(c => [c, () => true]), ...CNT2.map(c => [c, () => true]), ...BUB.map(b => [b.m, () => true])];
   const owner = (o, root) => {let r = false; o.traverseAncestors(a => {if (a === root) r = true;}); return r || o === root;};
   for (let v = t0; v <= t1; v += step) {setT(v); scene.updateMatrixWorld(true);
     for (const [mv, when] of movers()) {if (!mv.visible || !when(v)) continue; mb.setFromObject(mv); mb.expandByScalar(-0.002);

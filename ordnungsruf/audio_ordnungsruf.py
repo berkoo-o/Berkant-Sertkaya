@@ -34,6 +34,8 @@ for k, tt in enumerate((17.92, 18.47, 19.02)): m.add(rate(bell, 1 + 0.02 * k), t
 # Protokollblatt steigt auf, Mikrofon geht aus
 m.add(cut(g('pages_flip'), 0.05, 0.45, 0.004, 0.15), 13.45, 0.1)
 m.click(19.88, 0.05, 0)
+# Zähler 1–2–3 über der Saalmitte bei „drei Ordnungsrufe“ (ganz leise)
+for k, tt in enumerate((26.12, 26.45, 26.78)): m.pop(tt, 0.025, 1.0 + 0.1 * k)
 # Scheinbündel landen auf dem Stapel (je zwei hörbare Aufsetzer pro 2.000 €)
 pile, drop = cut(g('pile_drop'), 0.0, 0.35, 0.002, 0.1), cut(g('paper_drop'), 0.0, 0.25, 0.002, 0.08)
 for t0 in (28.45, 30.62): m.add(pile, t0 + 0.17, 0.14); m.add(drop, t0 + 0.5, 0.1)
@@ -41,7 +43,7 @@ for t0 in (28.45, 30.62): m.add(pile, t0 + 0.17, 0.14); m.add(drop, t0 + 0.5, 0.
 m.click(31.8, 0.06, 1)
 # Papierstapel wachsen, Zahl ploppt oben auf
 flip = cut(g('pages_flip'), 0.0, 0.9, 0.01, 0.3)
-for a, b in ((41.7, 42.9), (45.55, 46.95), (52.95, 54.35), (70.75, 71.95)): m.add(flip, a, 0.06); m.pop(b - 0.15, 0.035, 1.1)
+for a, lab in ((39.0, 42.16), (45.55, 45.64), (52.95, 53.12), (70.75, 72.8)): m.add(flip, a, 0.06); m.pop(lab, 0.035, 1.1)
 # Sitze werden grau (nur AfD bleibt), Linke kommt dazu
 m.click(56.25, 0.05, 1); m.click(65.3, 0.05, 1)
 # Zitat-Karte, Frage-Karte
