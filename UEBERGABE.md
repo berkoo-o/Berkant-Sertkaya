@@ -126,7 +126,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 | Video | Ordner | Stand | Datei zum Hochladen |
 |---|---|---|---|
-| **Ordnungsruf im Bundestag** (96,3 s) | `ordnungsruf/` | Fertig, Fassung 4 mit ganz neu gesprochener, ruhiger Stimme. Am 11.12. vom PC gerendert, geprüft und geschickt. | `ordnungsruf/renders/Ordnungsruf_im_Bundestag_mit_Musik.mp4` |
+| **Ordnungsruf im Bundestag** (96,3 s) | `ordnungsruf/` | Fertig, Fassung 4 mit ganz neu gesprochener, ruhiger Stimme. Am 11.12. vom PC gerendert, geprüft und geschickt. | `ordnungsruf/renders/Ordnungsruf_im_Bundestag_mit_Musik.mp4`, für Facebook (88,3 s) `ordnungsruf/renders/Ordnungsruf_im_Bundestag_Facebook_mit_Musik.mp4` |
 | **Siegmunds 100-Tage-Plan** (93,6 s) | `hunderttage/` | Fertig, Fassung 3 mit neuem Einstieg und Flugzeug bei „Abschiebungen“. Geprüft und geschickt. Die 100 Tage enden um den 18.03.2027. | `hunderttage/renders/Siegmunds_100_Tage_Plan_mit_Musik.mp4` |
 | **Feueralarm beim Amtseid** (Landtag Sachsen-Anhalt, 66,6 s) | `landtag/` | Fertig und geschickt. Die Ursache des Alarms war am 09.12. noch ungeklärt; meldet das LKA etwas, die Texte anpassen. | `landtag/renders/Feueralarm_Amtseid_mit_Musik.mp4` |
 | **Teurer als der Blitzer?** (Blitzer-App, 78,4 s) | `blitzer/` | **Noch nicht freigegeben.** Der PC-Render hat bei etwa 60 Sekunden einen Fehler: Während der Kamerafahrt schiebt sich kurz eine Ampel vor den Polizisten. Diese Stelle muss noch korrigiert werden. | Erst nach der Korrektur, im Moment in zwei Teilen in `blitzer/renders/` |
