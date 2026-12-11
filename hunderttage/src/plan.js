@@ -2,7 +2,7 @@
 // Stationen in einer Reihe: Landtag mit Punkteplan und Kalender dahinter, Staatskanzlei mit Ministerien, Haushalt (Waage, Koffer), Funkturm und Bund.
 // Blau für die 39 AfD-Sitze, die „39“ und die 39 Spielsteine, die übrigen 44 Sitze und Steine in den Farben ihrer Fraktionen (Wunsch vom 10.12.2026: „mehr Farbe“).
 // Kräftiges Rot nur für den Stift, der zwei Punkte abhakt (die SPD bekommt ein gedämpftes Ziegelrot). Kein Logo unten links.
-// Einstieg seit 11.12.2026: zuerst die Frage „Kann der erste AfD-Ministerpräsident …“, dann „Zehn Punkte, hundert Tage …“ (Ton: voice/voice_v2.wav).
+// Einstieg seit 11.12.2026: zuerst die Frage „Kann der erste AfD-Ministerpräsident …“, dann „Zehn Punkte, hundert Tage …“ (Ton: voice/voice_v3.wav, Einstieg am 11.12.2026 neu gesprochen).
 // v = Stimm-Zeit (voice/words.json). ?t=… zeigt ein Standbild, window.renderFrame(f) und window.TOTAL für den Render.
 import {THREE, setup, canvasTex, T, V3, PI, R, rbox, boxPts, winDraw} from './common.js';
 import {buildHall, ITEMS} from './hc.js';
@@ -18,7 +18,7 @@ const OUT0 = 90.45, END_V = 93.45;
 
 // ------------------------------------------------------------------ Szene und Licht (wie stiltest.html?s=11)
 const {renderer, scene, cam, key} = setup({exposure: 0.92, env: 0.18, key: 4.2, hemi: 0.3, sky: 0xeef2ff, ground: 0x9a8c74, shadowR: 3, keyCol: 0xffe1bd});
-cam.near = 1.0; cam.far = 60; cam.updateProjectionMatrix();   // mehr Tiefenauflösung: dünne Beschriftungen (Kalender, Tafel) flimmerten auf der Grafikkarte
+cam.near = 1.0; cam.far = 250; cam.updateProjectionMatrix();   // mehr Tiefenauflösung: dünne Beschriftungen (Kalender, Tafel) flimmerten auf der Grafikkarte
 key.position.set(-7, 6.5, 4.5); key.target.position.set(5.5, 0, -0.8); Object.assign(key.shadow.camera, {left: -10, right: 10, top: 6, bottom: -6, far: 40});
 scene.background = canvasTex(1080, 1920, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h * 0.5, 60, w / 2, h * 0.5, h * 0.72);
   gr.addColorStop(0, '#f2efe9'); gr.addColorStop(0.5, '#dcd6cb'); gr.addColorStop(1, '#a9a093'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
@@ -199,8 +199,27 @@ const TAGS = [['Abschiebungen', 0.15, 75.76], ['Arbeitspflicht', 0.44, 76.72]].m
   const l = label(s, '#4a4640', 0.24, {ar: 3.4, font: '700 112px Poppins'}); l.position.set(0, -0.09, 0.0045); g.add(l); return {g, t};});
 person(S5 - 0.2, 0.5, PI);
 floorLabel('Rundfunk und Bund', S5);
+// Modellflugzeug (Gips, ohne Logos), fliegt bei „Abschiebungen“ ruhig hinter dem Wegweiser vorbei; wirft keinen Schatten
+const PLANE = grp(); PLANE.visible = false;
+{const pm = plaster(0xf7f5f1, 0.85), pg = plaster(0xdcd8d0, 0.9), aq = (m, x, y, z, g, rz = 0) => {const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.z = rz; PLANE.add(o); return o;};
+ aq(pm, 0, 0, 0, new THREE.CapsuleGeometry(0.046, 0.44, 8, 20), PI / 2);                      // Rumpf, Nase zeigt nach +x
+ const wing = new THREE.Shape(); wing.moveTo(0.06, 0); wing.lineTo(-0.05, 0.27); wing.lineTo(-0.1, 0.27); wing.lineTo(-0.07, 0); wing.lineTo(-0.1, -0.27); wing.lineTo(-0.05, -0.27); wing.closePath();
+ const wg = new THREE.ExtrudeGeometry(wing, {depth: 0.012, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2}); wg.rotateX(PI / 2);
+ const wm = new THREE.Mesh(wg, pm); wm.position.set(0.02, -0.012, 0); PLANE.add(wm);
+ const tail = new THREE.Shape(); tail.moveTo(0.02, 0); tail.lineTo(-0.035, 0.1); tail.lineTo(-0.065, 0.1); tail.lineTo(-0.05, 0); tail.lineTo(-0.065, -0.1); tail.lineTo(-0.035, -0.1); tail.closePath();
+ const tg = new THREE.ExtrudeGeometry(tail, {depth: 0.008, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2}); tg.rotateX(PI / 2);
+ const tm = new THREE.Mesh(tg, pm); tm.position.set(-0.2, 0.012, 0); PLANE.add(tm);
+ const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(-0.075, 0.11); fin.lineTo(-0.105, 0.11); fin.lineTo(-0.085, 0); fin.closePath();
+ const fg = new THREE.ExtrudeGeometry(fin, {depth: 0.008, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2}); fg.translate(0, 0, -0.004);
+ const fm = new THREE.Mesh(fg, pg); fm.position.set(-0.16, 0.03, 0); PLANE.add(fm);
+ for (const z of [-0.12, 0.12]) aq(pg, 0.06, -0.045, z, new THREE.CylinderGeometry(0.022, 0.019, 0.085, 16), PI / 2);   // Triebwerke unter den Flügeln
+ for (let k = 0; k < 9; k++) for (const z of [-0.044, 0.044]) {const w_ = new THREE.Mesh(new THREE.CircleGeometry(0.0065, 10), plaster(0x9aa4ac, 0.5)); w_.position.set(0.15 - k * 0.032, 0.012, Math.sign(z) * 0.0455); w_.rotation.y = z > 0 ? 0 : PI; PLANE.add(w_);}
+ PLANE.traverse(o => {if (o.isMesh) {o.castShadow = false; o.receiveShadow = false;}});}
+PLANE.scale.setScalar(0.85);
+const PL0 = 76.45, PL1 = 80.1;   // Flugzeit (Stimm-Zeit): „Abschiebungen“ @75,76, sichtbar ab der Ankunft der Kamera am Wegweiser
 for (const [x, z, s] of [[-2.9, 0.9, 1], [-2.9, -3.7, 1.1], [3.2, -3.5, 1], [3.6, -2.4, 0.8], [3.35, -0.2, 0.9], [3.75, 0.45, 0.75], [6.9, -3.5, 1.05], [7.0, -2.2, 0.85], [6.95, 0.4, 0.75], [10.4, -3.4, 1], [10.5, -1.9, 0.85], [10.45, 0.5, 0.8], [13.1, 0.9, 0.9], [13.1, -3.6, 1]]) tree(x, z, s);
 scene.traverse(o => {if (o.isMesh && o.material !== acryl && !o.material.transparent) {o.castShadow = true; o.receiveShadow = true;}});
+PLANE.traverse(o => {if (o.isMesh) {o.castShadow = false; o.receiveShadow = false;}});   // Flugzeug ohne Schatten auf der Platte
 for (const w of WAVES) w.castShadow = false; SANDT.castShadow = SANDB.castShadow = false;
 
 // ------------------------------------------------------------------ Kamera: Bildausschnitte (fit) und Fahrplan
@@ -249,14 +268,14 @@ const $ = id => document.getElementById(id);
 const legEl = $('leg'); legEl.innerHTML = [['Linke', 8, '#d63d90'], ['Grüne', 8, '#5bb03d'], ['SPD', 8, '#d1544c'], ['BSW', 5, '#7d2c68'], ['CDU', 15, '#3b3b44'], ['AfD', 39, AFDS]].map(([n, k, c]) => `<span><i style="background:${c}"></i>${n} ${k}</span>`).join('');
 const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), barEl = $('bar'), barG = barEl.getContext('2d'), abEl = $('ab'), abA = $('abA'), abB = $('abB'), abF = $('abF'), shT = $('shT');
 const fadeIn = (v, a, b, f = 0.25) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
-const TITLES = [[-1, 3.95, 'Erster AfD-<br>Ministerpräsident'], [4.0, 7.0, '10 Punkte,<br>100 Tage'], [9.5, 13.3, 'Seit 8. Dezember<br>im Amt<small>Ministerpräsident Ulrich Siegmund (AfD)</small>'],
+const TITLES = [[-1, 4.3, 'Erster AfD-<br>Ministerpräsident'], [4.4, 7.12, '10 Punkte,<br>100 Tage'], [9.5, 13.3, 'Seit 8. Dezember<br>im Amt<small>Ministerpräsident Ulrich Siegmund (AfD)</small>'],
   [13.35, 17.75, 'Sofortprogramm<small>für die ersten 100 Tage, beschlossen im Sommer</small>'], [35.6, 38.0, 'Manches<br>geht schnell'],
   [38.05, 40.15, 'Ein Ministerium<br>weniger<small>vom Kabinett auf den Weg gebracht</small>'], [40.2, 44.4, 'Corona-Ausschuss<small>kann die AfD-Fraktion allein durchsetzen</small>'],
   [46.2, 52.05, 'Gesetze und<br>Haushalt<small>brauchen eine Mehrheit von 42 Stimmen</small>'], [54.25, 61.8, 'Kein Haushalt<br>für 2027<small>vorerst vor allem laufende Ausgaben</small>'],
   [61.85, 65.0, 'Neue Zuschüsse<br>müssen warten<small>zum Beispiel für den Führerschein</small>'], [65.05, 69.6, 'MDR-Staatsvertrag<small>Die Kündigung braucht die Zustimmung des Landtags</small>'],
   [72.25, 75.45, 'Rundfunkbeitrag<small>wird bis dahin ganz normal weiter bezahlt</small>'], [75.5, 81.15, 'Bundesrecht<small>Bei Abschiebungen und Arbeitspflicht hat das Land nur begrenzten Spielraum</small>'],
   [81.2, 83.4, 'Die 100 Tage enden<br>Mitte März'], [83.45, OUT0, 'Mehr als die<br>Hälfte geschafft?']];
-const NUMS = [[7.05, 9.45, '<b>39</b> von 83', 'Sitzen hat die AfD im Landtag. Für eine Mehrheit braucht man 42.'], [44.45, 45.75, '¼ reicht', 'der Abgeordneten für einen Untersuchungsausschuss'],
+const NUMS = [[7.17, 9.45, '<b>39</b> von 83', 'Sitzen hat die AfD im Landtag. Für eine Mehrheit braucht man 42.'], [44.45, 45.75, '¼ reicht', 'der Abgeordneten für einen Untersuchungsausschuss'],
   [52.1, 54.2, '44 : <b>39</b>', 'wenn alle anderen Fraktionen dagegen stimmen'], [69.65, 72.2, 'Ende 2028', 'würde die Kündigung frühestens wirksam']];
 const SRCS = [[-1, 17.75, 'Quellen: Landtag Sachsen-Anhalt, Landeswahlleiterin · Modell vereinfacht'], [17.75, 35.2, 'Quellen: Tagesspiegel, dpa, Cicero · Auswahl aus dem Sofortprogramm der AfD Sachsen-Anhalt'],
   [35.2, 46.2, 'Quellen: ZDFheute, dpa, Landesverfassung Sachsen-Anhalt (Art. 54) · Modell vereinfacht'], [46.2, 65.05, 'Quellen: Landesverfassung, Verfassungsblog, Stuttgarter Zeitung (dpa) · Modell vereinfacht'],
@@ -321,12 +340,12 @@ const yearAt = v => v < FLIPS[0][0] ? 0 : v < FLIPS[1][0] ? 1 : 2;
 let lastTitle = '', lastNum = '', lastSub = '', lastSrc = '';
 function setT(v) {
   // Hook: Punkte erscheinen, Kalender zählt hoch, 39 Sitze werden blau
-  const rev = ITEMS.map((_, i) => sm(seg(v, 4.05 + i * 0.105, 4.23 + i * 0.105)));   // bei „Zehn Punkte“
+  const rev = ITEMS.map((_, i) => sm(seg(v, 4.62 + i * 0.105, 4.8 + i * 0.105)));   // bei „Zehn Punkte“ (neuer Einstieg: Zehn @4,68)
   const hi = ITEMS.map((_, i) => {if (i >= ITEM_T.length) return 0; const a = sm(seg(v, ITEM_T[i] - 0.1, ITEM_T[i] + 0.2)), nx = i + 1 < ITEM_T.length ? ITEM_T[i + 1] : 34.95; return a * (1 - sm(seg(v, nx - 0.1, nx + 0.25)));});
   const ps = penState(v); drawBoard(rev, hi, ps.tk);
   RP.quaternion.copy(ps.q); RP.position.copy(ps.tip).addScaledVector(XA.clone().applyQuaternion(ps.q), -PEN_TIP);
-  drawCal(v < 5.3 ? '' : String(Math.round(100 * eo(seg(v, 5.3, 6.25)))));   // bei „hundert Tage“
-  for (const [i, s] of AFDSEATS.entries()) {const a = sm(seg(v, 7.08 + i * 0.028, 7.28 + i * 0.028)), p = Math.sin(PI * seg(v, 41.68 + i * 0.012, 42.6 + i * 0.012));
+  drawCal(v < 5.62 ? '' : String(Math.round(100 * eo(seg(v, 5.62, 6.57)))));   // bei „hundert Tage“ (hundert @5,64)
+  for (const [i, s] of AFDSEATS.entries()) {const a = sm(seg(v, 7.2 + i * 0.028, 7.4 + i * 0.028)), p = Math.sin(PI * seg(v, 41.68 + i * 0.012, 42.6 + i * 0.012));
     s.mat.color.copy(WHITE).lerp(BLUE, a); s.mat.emissiveIntensity = 0.45 * p;}
   for (const [i, f] of GOV.entries()) {const a = back(seg(v, 10.88 + i * 0.07, 11.2 + i * 0.07)); f.scale.setScalar(0.3 * Math.max(a, 0.0001)); f.visible = a > 0.001;}
   // Staatskanzlei: ein Ministerium verschwindet, die anderen rücken zusammen
@@ -347,6 +366,9 @@ function setT(v) {
    if (fl) {Y_TOP.material.map = YEARS[fl.k + 1]; Y_BOT.material.map = YEARS[fl.k]; F_FRONT.material.map = YEARS[fl.k]; F_BACK.material.map = YEARS[fl.k + 1]; FLAP.visible = true;
      const u = fl.u; FLAP.rotation.x = PI * (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));}
    else {Y_TOP.material.map = YEARS[yi]; Y_BOT.material.map = YEARS[yi]; FLAP.visible = false; FLAP.rotation.x = 0;}}
+  // Modellflugzeug bei „Abschiebungen“: fliegt ruhig von links nach rechts hinter dem Wegweiser vorbei und steigt leicht
+  {const u = seg(v, PL0, PL1); PLANE.visible = v > PL0 && v < PL1;
+   if (PLANE.visible) {PLANE.position.set(12.25 + 2.8 * u, 0.85, -2.6); PLANE.rotation.set(0.05 * Math.sin(u * PI), 0, 0.03);}}
   // Anhänger am Wegweiser
   for (const T_ of TAGS) {const u = v - T_.t; T_.g.rotation.x = u > 0 ? Math.sin(u * 7.5) * 0.22 * Math.exp(-u * 1.6) : 0;}
   camAt(v);
@@ -364,21 +386,24 @@ function setT(v) {
   abEl.style.opacity = fadeIn(v, 83.95, OUT0 + 0.3, 0.3); abEl.style.transform = `translateY(${(1 - eo(seg(v, 83.95, 84.35))) * 24}px)`;
   const hl = (el, t) => {const a = sm(seg(v, t, t + 0.25)); el.style.background = `rgba(58,58,68,${0.1 * a})`; el.style.transform = `scale(${1 + 0.03 * a * (1 - seg(v, t + 0.25, t + 0.6))})`;};
   hl(abA, 88.08); hl(abB, 89.2); abF.style.opacity = 0.35 + 0.65 * sm(seg(v, 87.72, 88.1));
-  legEl.style.opacity = fadeIn(v, 7.2, 9.45, 0.3).toFixed(3);
+  legEl.style.opacity = fadeIn(v, 7.32, 9.45, 0.3).toFixed(3);
   updLabels(); outro(v);}
 
 // ------------------------------------------------------------------ Render-Schnittstelle und Prüfungen
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT;
+window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 window.EVENTS = {items: ITEM_T, ticks: TICKS, flips: FLIPS.map(f => f[0]), tags: TAGS.map(t => t.t)};
 // Kollisionsprüfung: Stift gegen die Tafel (Achse in Tafel-Koordinaten), Ministerien untereinander, Waagschalen gegen Sockel, Anhänger untereinander
-window.CHECK = (step = 0.02) => {const out = {pen: [], minPenZ: 9, min: [], pans: [], tags: [], near: 9}, bx = new THREE.Box3(), meshes = []; scene.traverse(o => {if (o.isMesh) meshes.push(o);});
+window.CHECK = (step = 0.02) => {const out = {pen: [], minPenZ: 9, min: [], pans: [], tags: [], plane: [], near: 9, far: 0}, bx = new THREE.Box3(), pb = new THREE.Box3(), meshes = []; scene.traverse(o => {if (o.isMesh) meshes.push(o);});
   for (let v = 0; v <= END_V; v += step) {setT(v);
     {const ax = XA.clone().applyQuaternion(RP.quaternion); for (let s = 0; s <= 1; s += 0.1) {const p = RP.position.clone().addScaledVector(ax, -0.22 + s * 0.49);
       const inFace = Math.abs(p.x) < 0.75 && p.y > 0.16 && p.y < 2.08; const onLedge = p.y < 0.2; if (inFace && !onLedge) {out.minPenZ = Math.min(out.minPenZ, p.z); if (p.z < 0.02) out.pen.push([v.toFixed(2), p.z.toFixed(3)]);}}}
     const xs = MIN.filter(m => m.visible).map(m => m.position.x).sort((a, b) => a - b); for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] < 0.215) out.min.push([v.toFixed(2), (xs[i] - xs[i - 1]).toFixed(3)]);
-    for (const o of meshes) {if (!o.visible) continue; let vis = true; o.traverseAncestors(a => {if (!a.visible) vis = false;}); if (!vis) continue; o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); bx.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); out.near = Math.min(out.near, bx.distanceToPoint(cam.position));}
+    for (const o of meshes) {if (!o.visible) continue; let vis = true; o.traverseAncestors(a => {if (!a.visible) vis = false;}); if (!vis) continue; o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); bx.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); out.near = Math.min(out.near, bx.distanceToPoint(cam.position)); const c_ = bx.getCenter(V3()), r_ = bx.getSize(V3()).length() / 2; out.far = Math.max(out.far, c_.distanceTo(cam.position) + r_);}
+    if (PLANE.visible) {pb.setFromObject(PLANE); pb.expandByScalar(0.03); for (const o of meshes) {let mine = false, vis = o.visible; o.traverseAncestors(a => {if (a === PLANE) mine = true; if (!a.visible) vis = false;}); if (mine || !vis) continue;
+      bx.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (bx.getSize(V3()).length() < 20 && bx.intersectsBox(pb)) out.plane.push([v.toFixed(2), o.geometry.type]);}}
     for (const P_ of PANS) {const lo = P_.hg.position.y - 0.6 - 0.015; if (lo < 0.07 || Math.abs(P_.hg.position.x - S4) - 0.28 < 0.31) out.pans.push([v.toFixed(2), lo.toFixed(3)]);}}
-  const lim = a => ({n: a.length, first: a.slice(0, 10)}); return {pen: lim(out.pen), minPenZ: out.minPenZ.toFixed(3), ministries: lim(out.min), pans: lim(out.pans), camNear: out.near.toFixed(3), subs: window.SUBCOUNT};};
+  const lim = a => ({n: a.length, first: a.slice(0, 10)}); return {pen: lim(out.pen), minPenZ: out.minPenZ.toFixed(3), ministries: lim(out.min), pans: lim(out.pans), plane: lim(out.plane), camNear: out.near.toFixed(3), camFar: out.far.toFixed(1), subs: window.SUBCOUNT};};
 setT(Q.has('t') ? +Q.get('t') : 0); renderer.render(scene, cam); window.ready = true;

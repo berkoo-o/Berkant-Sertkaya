@@ -46,6 +46,13 @@ Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam w
 - Kalender flimmerte auf der Grafikkarte: Nahebene der Kamera 1,0, Beschriftungen mit Abstand und Polygon-Offset
 - Waage: Münzstapel stehen zwischen den drei Schnüren
 
+### Änderungen vom 11.12.2026 (Fassung 3)
+
+- Einstieg „Kann der erste AfD-Ministerpräsident … dreiundachtzig Stimmen.“ mit ElevenLabs neu gesprochen (Take A, Generation veMOIl35ZJczf2a3l7tH), ab „Seit dem 8. Dezember“ unverändert Take 2 → `voice/voice_v3.wav`
+- Tafel, Kalender, blaue Sitze, Titel und Klicks auf die neuen Wortzeiten gelegt (Zehn 4,68 s, hundert 5,64 s, neununddreißig 7,2 s)
+- Station Bund: weißes Modellflugzeug fliegt bei „Abschiebungen“ ruhig hinter dem Wegweiser vorbei (76,45–80,1 s), ohne Schatten, leiser Überflug-Sound
+- Ende: Modell bleibt in der Schlusseinstellung sichtbar (Sichtweite der Kamera 250 statt 60)
+
 ## E Szenenplan (Architekturmodell, gewählt am 10.12.2026, Stil 1 überarbeitet)
 
 - Weißes Architekturmodell aus Gips und Karton auf Birkensperrholz (sichtbare Schichten an der Kante), warmes tiefes Sonnenlicht von links, lange Schatten

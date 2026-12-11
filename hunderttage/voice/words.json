@@ -2,109 +2,114 @@
  "take": "Take 2 (10.12.2026, Generation wN1qrHgweqoDX5QMRSCF, 90,08 s)",
  "words": [
   {
-   "text": "[short",
-   "start": 0.12,
-   "end": 0.143
-  },
-  {
-   "text": "pause]",
-   "start": 0.154,
-   "end": 0.177
+   "text": "[curious]",
+   "start": 0.0,
+   "end": 0.02
   },
   {
    "text": "Kann",
-   "start": 0.189,
-   "end": 0.28
+   "start": 0.04,
+   "end": 0.24
   },
   {
    "text": "der",
-   "start": 0.36,
+   "start": 0.28,
    "end": 0.44
   },
   {
    "text": "erste",
    "start": 0.52,
-   "end": 0.76
+   "end": 0.92
   },
   {
    "text": "AfD-Ministerpräsident",
-   "start": 0.84,
-   "end": 2.12
-  },
-  {
-   "text": "seinen",
-   "start": 2.16,
+   "start": 1.0,
    "end": 2.36
   },
   {
+   "text": "seinen",
+   "start": 2.4,
+   "end": 2.76
+  },
+  {
    "text": "Plan",
-   "start": 2.48,
-   "end": 2.6
+   "start": 2.8,
+   "end": 2.96
   },
   {
    "text": "überhaupt",
-   "start": 2.68,
-   "end": 3.0
+   "start": 3.0,
+   "end": 3.44
   },
   {
    "text": "umsetzen?",
-   "start": 3.12,
-   "end": 3.8
+   "start": 3.48,
+   "end": 4.11
   },
   {
-   "text": "[curious]",
-   "start": 3.92,
-   "end": 4.048
+   "text": "[short",
+   "start": 4.16,
+   "end": 4.18
+  },
+  {
+   "text": "pause]",
+   "start": 4.19,
+   "end": 4.21
+  },
+  {
+   "text": "[explaining]",
+   "start": 4.26,
+   "end": 4.28
   },
   {
    "text": "Zehn",
-   "start": 4.08,
-   "end": 4.32
+   "start": 4.68,
+   "end": 4.84
   },
   {
    "text": "Punkte,",
-   "start": 4.48,
-   "end": 5.28
+   "start": 4.92,
+   "end": 5.56
   },
   {
    "text": "hundert",
-   "start": 5.32,
-   "end": 5.6
+   "start": 5.64,
+   "end": 5.96
   },
   {
    "text": "Tage,",
-   "start": 5.76,
-   "end": 6.56
+   "start": 6.04,
+   "end": 6.68
   },
   {
    "text": "aber",
-   "start": 6.68,
-   "end": 6.8
+   "start": 6.76,
+   "end": 6.96
   },
   {
    "text": "nur",
-   "start": 6.88,
-   "end": 7.04
+   "start": 7.0,
+   "end": 7.16
   },
   {
    "text": "neununddreißig",
-   "start": 7.08,
-   "end": 7.76
+   "start": 7.2,
+   "end": 7.88
   },
   {
    "text": "von",
-   "start": 7.84,
-   "end": 8.0
+   "start": 7.96,
+   "end": 8.2
   },
   {
    "text": "dreiundachtzig",
-   "start": 8.04,
-   "end": 8.56
+   "start": 8.24,
+   "end": 8.84
   },
   {
    "text": "Stimmen.",
-   "start": 8.72,
-   "end": 9.12
+   "start": 9.0,
+   "end": 9.36
   },
   {
    "text": "[explaining]",
@@ -1152,5 +1157,5 @@
    "end": 90.16
   }
  ],
- "note": "Einstieg umgestellt (11.12.2026): Frage zuerst, Ton aus voice.mp3 geschnitten → voice_v2.wav"
+ "note": "Einstieg neu gesprochen (11.12.2026, Generation veMOIl35ZJczf2a3l7tH, Take A, ab 0,04 s, +0,24 dB), ab 9,48 s Take 2 unverändert → voice_v3.wav. Wortzeiten im Einstieg aus der Generierung."
 }
