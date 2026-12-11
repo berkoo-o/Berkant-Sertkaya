@@ -12,16 +12,16 @@ import mix
 A1, A2 = 14.47, 22.47; L = A2 - A1
 def T(at): return at if at < A1 else (at - L if at >= A2 else None)
 _init, _add, _write = mix.Mix.__init__, mix.Mix.add, mix.Mix.write
-def init(self, OUT, END_V): _init(self, OUT - L, END_V - L)
+def init(self, OUT, END_V, *a, **k): _init(self, OUT - L, END_V - L, *a, **k)
 def add(self, sig, at, g=1.0):
     t = T(at)
     if t is not None: _add(self, sig, t, g)
-def write(self, name, voice='voice/voice.mp3', bed=None):
+def write(self, name, voice='voice/voice.mp3', bed=None, **k):
     r, v = wavfile.read(voice); v = v.astype(np.float64); i1, i2, f = int(A1 * r), int(A2 * r), int(0.01 * r)
     ramp = np.linspace(1, 0, f); seam = v[i1:i1 + f] * ramp + v[i2:i2 + f] * (1 - ramp)
     vc = np.concatenate([v[:i1], seam, v[i2 + f:]])
     out = os.path.join(os.getcwd(), '_voice_fb.wav'); wavfile.write(out, r, vc.astype(np.float32))
-    _write(self, name, voice=out, bed=bed)
+    _write(self, name, voice=out, bed=bed, **k)
 mix.Mix.__init__, mix.Mix.add, mix.Mix.write = init, add, write
 tmp = tempfile.mkdtemp(prefix='ord_fb_'); os.symlink(os.path.join(HERE, 'voice'), os.path.join(tmp, 'voice')); os.chdir(tmp)
 runpy.run_path(os.path.join(HERE, 'audio_ordnungsruf.py'), run_name='__main__')
