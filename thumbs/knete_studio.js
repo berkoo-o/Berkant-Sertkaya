@@ -1005,6 +1005,39 @@ MOTIFS.hunderttage = () => {   // Siegmunds 100-Tage-Plan: Halbrund mit Sitzen i
   VIEW = {az: -0.25, el: 0.42, fov: 24};
 };
 
+MOTIFS.ordnungsruf = () => {   // Ordnungsruf im Bundestag: Präsidiumstisch mit großer Messingglocke (schwingt), daneben Geldbündel mit Zettel „2.000 €“, vorn ein Bogen Sitze in Fraktionsfarben, auf einem Platz steckt die rote Nadel (roter Faden wie im Video)
+  plinth(2.9, 2.0, [[1, -1], [-1, -1]]);
+  const brass = clay(0xd9a63a, {roughness: 0.42, metalness: 0.35, bumpScale: 0.7});
+  // Präsidiumstisch hinten, darauf die Glocke und die Geldbündel
+  {const D = grp(S, 0, 0, -0.5);
+    add(D, rbox(1.9, 0.14, 0.62, 0.06), clay(PAL.cream, {bumpScale: 1.3}), 0, 0.07, 0);
+    add(D, rbox(1.7, 0.4, 0.4, 0.06), clay(0x4a5268, {bumpScale: 1.2}), 0, 0.34, 0.0);
+    add(D, rbox(1.76, 0.05, 0.46, 0.03), clay(0x5a6378, {bumpScale: 1.1}), 0, 0.56, 0.0);
+    // Glocke mit Holzgriff, leicht gekippt, daneben zwei kleine Klang-Bögen
+    const G = grp(D, -0.28, 0.585, 0.0); G.rotation.z = 0.32;
+    add(G, new THREE.CylinderGeometry(0.11, 0.24, 0.34, 32, 1, false), brass, 0, 0.17, 0);
+    add(G, new THREE.TorusGeometry(0.235, 0.025, 10, 32).rotateX(PI / 2), brass, 0, 0.01, 0);
+    add(G, new THREE.SphereGeometry(0.11, 24, 16, 0, PI * 2, 0, PI / 2), brass, 0, 0.34, 0);
+    add(G, new THREE.CylinderGeometry(0.035, 0.04, 0.12, 16), brass, 0, 0.48, 0);
+    add(G, new THREE.CapsuleGeometry(0.06, 0.18, 6, 16), clay(0x8a5a36, {bumpScale: 1.2}), 0, 0.66, 0);
+    // zwei Geldbündel übereinander, mit Banderole, und ein Zettel „2.000 €“
+    const bill = tex(256, 128, (g, w, h) => {g.fillStyle = '#86bf92'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(40,96,62,0.25)'; for (let x = 0; x < w; x += 12) g.fillRect(x, 0, 4, h); g.fillStyle = '#f5f2ea'; g.fillRect(w * 0.44, 0, w * 0.12, h);});
+    for (let k = 0; k < 3; k++) {const B = add(D, rbox(0.5, 0.09, 0.26, 0.03), clay(0xffffff, {map: bill, bumpScale: 0.9}), 0.42 + (k % 2) * 0.03, 0.625 + k * 0.092, 0.02 - k * 0.01); B.rotation.y = -0.12 + k * 0.1;}
+    const Z = grp(D, 0.44, 0.92, 0.04); Z.rotation.set(-0.35, -0.1, 0.06);
+    add(Z, rbox(0.42, 0.2, 0.02, 0.012), clay(0xfaf6ee, {bumpScale: 1.0}), 0, 0.1, 0);
+    decal(Z, 0.38, 0.16, tex(380, 160, (g, w, h) => T2(g, '2.000 €', w / 2, h / 2 + 6, '800 92px "Inter Tight"', '#2b2b38')), 0, 0.1, 0.012, {bump: 0.15});}
+  // ein Bogen mit sieben Sitzen in Fraktionsfarben (AfD, CDU/CSU, SPD, Grüne, Linke), die rote Nadel steckt im Platz der Linken
+  const COL = [0x4fa3e0, 0x4fa3e0, 0x4a4a58, 0x4a4a58, 0xee7a68, 0x6cbf55, 0xd65a9c], CZ = -0.55; let hot = null;
+  COL.forEach((col, k) => {const a = -0.8 + 1.6 * k / 6, r = 1.12, G = grp(S, Math.sin(a) * r, 0, CZ + Math.cos(a) * r, a), h = 0.05; G.scale.setScalar(1.25);
+    add(G, rbox(0.3, h, 0.34, 0.02), clay(PAL.cream, {bumpScale: 1.2}), 0, h / 2, 0);
+    const c = clay(col, {bumpScale: 1.2}); add(G, rbox(0.2, 0.06, 0.15, 0.025), c, 0, h + 0.04, -0.03); add(G, rbox(0.2, 0.19, 0.045, 0.018), c, 0, h + 0.13, 0.08);
+    if (k === 6) hot = {G, h};});
+  {const P = grp(hot.G, 0, hot.h + 0.07, -0.03); add(P, new THREE.CylinderGeometry(0.014, 0.014, 0.55, 10), clay(0xd8dde3, {roughness: 0.3, metalness: 0.6, bumpScale: 0.3}), 0, 0.27, 0); add(P, new THREE.SphereGeometry(0.11, 24, 16), redClay(), 0, 0.58, 0);}
+  // Rednerpult in der Mitte
+  {const P = grp(S, 0, 0, -0.05); add(P, rbox(0.28, 0.3, 0.18, 0.04), clay(0xfaf6ee, {bumpScale: 1.4}), 0, 0.15, 0); add(P, rbox(0.31, 0.03, 0.21, 0.012), clay(PAL.lilac), 0, 0.31, 0);}
+  VIEW = {az: -0.18, el: 0.46, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());

@@ -158,6 +158,11 @@ export function buildReichstag(scene) {
   add(root, rbox(0.8, 0.07, 0.1, 0.01), mat(0x3e4554, 0.5), 0, HF + 0.135, EZ0 + 0.3);
   add(root, rbox(0.22, 0.1, 0.1, 0.012), mat(0x3e4554, 0.5), 0, HF + 0.07, EZ0 + 0.52); // Rednerpult
   add(root, rbox(0.5, 0.05, 0.12, 0.01), mat(0x8e97a5, 0.6), 0, HF + 0.045, EZ0 + 0.66); // Stenografentisch
+  const bell = new THREE.Group(); bell.position.set(0.3, HF + 0.17 + 0.0505, EZ0 + 0.3); root.add(bell);
+  {const brass = mat(0xd7a64a, 0.28, {metalness: 0.85}), wood = mat(0x5a3b26, 0.5), pr = [];
+   for (let i = 0; i <= 16; i++) {const u = i / 16; pr.push(new THREE.Vector2(0.006 + 0.024 * Math.pow(u, 1.6) + (u > 0.92 ? 0.003 : 0), -0.012 - 0.038 * u));}
+   add(bell, new THREE.LatheGeometry(pr, 32), brass, 0, 0, 0).material.side = THREE.DoubleSide;
+   add(bell, new THREE.CylinderGeometry(0.004, 0.005, 0.022, 10), brass, 0, -0.001, 0); add(bell, new THREE.CapsuleGeometry(0.0065, 0.018, 4, 10), wood, 0, 0.018, 0);}
   for (const s of [-1, 1]) {const g = new THREE.Group(); g.position.set(s * 0.95, HF, EZ0 + 0.28); g.rotation.y = -s * 0.32; root.add(g);
     add(g, rbox(0.62, 0.07, 0.13, 0.01), mat(0x3e4554, 0.5), 0, 0.055, 0.06); add(g, rbox(0.66, 0.05, 0.16, 0.01), mat(0xbfc6d0, 0.7), 0, 0.025, 0);}
   // Sitzreihen in Fraktionsblöcken mit Gängen
@@ -249,5 +254,5 @@ export function buildReichstag(scene) {
   const pinHead = add(pin, new THREE.SphereGeometry(0.045, 32, 20), new THREE.MeshStandardMaterial({color: RED, roughness: 0.3, emissive: RED, emissiveIntensity: 0.2}), 0, 0.39, 0);
   root.traverse(o => {if (o.isMesh && !o.material.transparent) {o.castShadow = true; o.receiveShadow = true;}});
   glass.castShadow = false;
-  return {root, pin, pinTop: hp.clone().add(V3(0, 0.39, 0)), hotSeat: hp, hall: {cx: 0, cz: CZ, x: HX, z0: EZ0, z1: HZ1}, dome: {y: DY, z: DZ, r: DR, h: DH, g: dome}, bounds: {x0: PX0, x1: PX1, z0: PZ0, z1: PZ1}, BX, BZ, eagleZ: EZ0};
+  return {root, pin, bell, seats, imS, imB, hotIdx: seats.indexOf(hot), EZ0, HF, CZ, lectern: V3(0, HF, EZ0 + 0.52), steno: V3(0, HF + 0.07, EZ0 + 0.66), pinTop: hp.clone().add(V3(0, 0.39, 0)), hotSeat: hp, hall: {cx: 0, cz: CZ, x: HX, z0: EZ0, z1: HZ1}, dome: {y: DY, z: DZ, r: DR, h: DH, g: dome}, bounds: {x0: PX0, x1: PX1, z0: PZ0, z1: PZ1}, BX, BZ, eagleZ: EZ0};
 }
