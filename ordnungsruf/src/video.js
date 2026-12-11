@@ -12,7 +12,13 @@ const sm = u => u * u * (3 - 2 * u), eio = u => u < 0.5 ? 4 * u * u * u : 1 - Ma
 // Neuer Einstieg (11.12.2026): „Ordnungsruf im Bundestag.“ vorneweg (ruhig neu gesprochen, Take 2 „calm“), danach ab „Wer im Bundestag …“ die alte Aufnahme 1,72 s später.
 // Alle Zeiten unten stehen in der alten Stimm-Zeit; R rechnet neue Zeit in alte um (im Einstieg 2,32 s Versatz, danach weich auf 1,72 s).
 const HOOK_D0 = 2.32, HOOK_D1 = 1.72, R = vn => vn - lerp(HOOK_D0, HOOK_D1, sm(seg(vn, 7.55, 9.3)));
-const WORDS = (await (await fetch('./voice/words.json')).json()).words.map(w => ({...w, start: R(w.start), end: R(w.end)}));
+// Ganze Stimme neu in einem Stück (Take 1, 11.12.2026): voice/remap.json bildet die Zeit der neuen Stimme t auf die der vorigen ab (C, weich geglättet
+// über alle Wortanfänge), R2 = R(C(t)) ergibt daraus die alte Stimm-Zeit. Werte, die oben mit R(…) in der vorigen Zeit stehen, bleiben gültig.
+const RM = await (await fetch('./voice/remap.json')).json(), RMD = RM.d, RMS = RM.step;
+const C = t => {const x = Math.min(Math.max(t / RMS, 0), RMD.length - 1), i = Math.min(Math.floor(x), RMD.length - 2), u = x - i; return t + RMD[i] + (RMD[i + 1] - RMD[i]) * u;};
+const CINV = c => {let lo = c - 5, hi = c + 5; for (let k = 0; k < 60; k++) {const m = (lo + hi) / 2; if (C(m) < c) lo = m; else hi = m;} return (lo + hi) / 2;};
+const R2 = t => R(C(t));
+const WORDS = (await (await fetch('./voice/words.json')).json()).words.map(w => ({...w, start: R2(w.start), end: R2(w.end)}));
 const back = u => {if (u <= 0) return 0; if (u >= 1) return 1; const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);};
 const bounce = u => {if (u >= 1) return 1; const n = 7.5625, d = 2.75; if (u < 1 / d) return n * u * u; if (u < 2 / d) return n * (u -= 1.5 / d) * u + 0.75; return n * (u -= 2.625 / d) * u + 0.9375;};
 const OUT0 = 92.55, END_V = 95.55;
@@ -242,10 +248,10 @@ function setT(v) {
   outro(v);}
 
 // ------------------------------------------------------------------ Render-Schnittstelle und Prüfungen
-window.TOTAL = Math.round((END_V + HOOK_D1 + VO) * FPSQ);
-window.setT = vn => setT(R(vn)); window.R = R; window.DBG = {renderer, scene, cam, key, M, THREE};
+window.TOTAL = Math.round((CINV(END_V + HOOK_D1) + VO) * FPSQ);
+window.setT = vn => setT(R2(vn)); window.R = R2; window.C = C; window.CINV = CINV; window.DBG = {renderer, scene, cam, key, M, THREE};
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
-window.renderFrame = f => {setT(R(f / FPSQ - VO)); renderer.render(scene, cam);};
+window.renderFrame = f => {setT(R2(f / FPSQ - VO)); renderer.render(scene, cam);};
 // Kollisionsprüfung: bewegte Teile (Nadel im Fall, Glocke, Blatt, Scheine, Zähler, Blasen) gegen alle anderen Teile; Kamera-Abstand zu allen Teilen
 window.CHECK = (step = 0.02, t0 = 0, t1 = END_V) => {const out = {hits: [], near: 9, far: 0}, bx = new THREE.Box3(), mb = new THREE.Box3(), meshes = [];
   scene.traverse(o => {if (o.isMesh && !o.isInstancedMesh) {o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); meshes.push(o);}});
@@ -260,4 +266,4 @@ window.CHECK = (step = 0.02, t0 = 0, t1 = END_V) => {const out = {hits: [], near
     for (const o of meshes) {if (!o.visible) continue; bx.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (bx.getSize(V3()).length() > 40) continue; const d = bx.distanceToPoint(cam.position); out.near = Math.min(out.near, d);}}
   const uniq = []; const seen = new Set(); for (const h of out.hits) {const k = h.slice(1, 6).join('|'); if (!seen.has(k)) {seen.add(k); uniq.push(h);}}
   return {hits: uniq.length, first: uniq.slice(0, 14), camNear: out.near.toFixed(3), subs: window.SUBCOUNT};};
-setT(R(Q.has('t') ? +Q.get('t') : 0)); renderer.render(scene, cam); window.ready = true;
+setT(R2(Q.has('t') ? +Q.get('t') : 0)); renderer.render(scene, cam); window.ready = true;

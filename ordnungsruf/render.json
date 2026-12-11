@@ -7,7 +7,7 @@
     {
       "name": "Ordnungsruf_im_Bundestag",
       "query": "?fps=45&ss=2",
-      "frames": 4384,
+      "frames": 4332,
       "audio": [
         {
           "file": "mix_ordnungsruf_music.flac",
@@ -20,7 +20,7 @@
       ]
     }
   ],
-  "title": "Ordnungsruf im Bundestag, Fassung 2 (Einstieg „Ordnungsruf im Bundestag!“, Flackern behoben, doppelt fein gerendert, Säulen in Parteifarben, 97,4 s)",
+  "title": "Ordnungsruf im Bundestag, Fassung 3 (ganze Stimme neu in einem Stück, ruhiger Einstieg, 96,3 s)",
   "upload": [
     "_mit_Musik"
   ]

@@ -15,13 +15,26 @@ def N(vo):
     for _ in range(60):
         mid = (lo + hi) / 2; lo, hi = (mid, hi) if R(mid) < vo else (lo, mid)
     return (lo + hi) / 2
-OUT, END_V = 92.55 + D1, 95.55 + D1        # OUT0 und END_V aus src/video.js, in neuer Zeit
+# Ganze Stimme neu in einem Stück (Take 1, 11.12.2026): voice/remap.json bildet die Zeit der neuen Stimme auf die der vorigen ab (C wie in src/video.js).
+# CINV rechnet Zeiten der vorigen Stimme in die der neuen um; N_() = CINV(N()) führt alte Stimm-Zeit direkt in die neue.
+import json
+_RM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice', 'remap.json'))); _D = np.array(_RM['d']); _S = _RM['step']
+def C(tn): x = min(max(tn / _S, 0.0), len(_D) - 1); i = min(int(x), len(_D) - 2); u = x - i; return tn + _D[i] + (_D[i + 1] - _D[i]) * u
+def CINV(c):
+    lo, hi = c - 5.0, c + 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2; lo, hi = (mid, hi) if C(mid) < c else (lo, mid)
+    return (lo + hi) / 2
+N_ = lambda vo: CINV(N(vo))
+OUT, END_V = CINV(92.55 + D1), CINV(95.55 + D1)        # OUT0 und END_V aus src/video.js, in Zeit der neuen Stimme
 m = Mix(OUT, END_V)
-add = lambda s_, t_, g_=1.0: m.add(s_, N(t_), g_); click = lambda t_, *a: m.click(N(t_), *a); pop = lambda t_, *a: m.pop(N(t_), *a); whoosh = lambda t_, *a: m.whoosh(N(t_), *a)
+add = lambda s_, t_, g_=1.0: m.add(s_, N_(t_), g_); click = lambda t_, *a: m.click(N_(t_), *a); pop = lambda t_, *a: m.pop(N_(t_), *a); whoosh = lambda t_, *a: m.whoosh(N_(t_), *a)
 g = lambda n: snd('ordnungsruf/sfx/epidemic/' + n + '.48k.wav')
 
 # Schimpfwort im Fischer-Zitat (84,68–85,28 s) stumm schalten und durch einen leisen Piepton ersetzen, passend zum schwarzen Balken im Bild
-CEN0, CEN1 = N(84.66), N(85.30)
+_W = [w for w in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice', 'words.json')))['words'] if 'Arschloch' in w['text']][0]
+CEN0, CEN1 = min(N_(84.66), _W['start'] - 0.06), max(N_(85.30), _W['end'] - 0.18)   # schwarzer Balken im Bild und das Wort selbst, je nachdem was mehr abdeckt
+print('Piepton', round(CEN0, 2), round(CEN1, 2), 'Wort', _W['start'], _W['end'])
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'voice/voice.flac', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '/tmp/_ord_voice.raw'], check=True)
 v = np.fromfile('/tmp/_ord_voice.raw', dtype=np.float32).astype(np.float64); t = np.arange(len(v)) / SR
 v *= 1 - np.clip(np.minimum((t - CEN0) / 0.012, (CEN1 - t) / 0.012), 0, 1)
@@ -31,8 +44,8 @@ beep = np.sin(2 * np.pi * 1000 * bt) * np.clip(np.minimum(bt / 0.008, (bt[-1] - 
 m.add(beep, CEN0 + 0.02, 0.12)
 
 # Einstieg (neue Zeit): Nadel fällt in den Platz (zwei kleine Aufsetzer), zwei Sprechblasen ploppen bei „Zwischenrufe“ auf
-m.click(1.04 + D0, 0.07, 2); m.click(1.33 + D0, 0.025, 2)
-m.pop(6.72, 0.035, 1.2); m.pop(7.02, 0.035, 1.35)
+m.click(CINV(1.04 + D0), 0.07, 2); m.click(CINV(1.33 + D0), 0.025, 2)
+m.pop(CINV(6.72), 0.035, 1.2); m.pop(CINV(7.02), 0.035, 1.35)
 # Nadel hebt sich nach dem Geld-Abschnitt heraus (leiser Klick)
 click(32.1, 0.03, 2)
 # Zwischenrufe aus drei Fraktionen (8,35 / 8,85 / 9,35 s), ganz leise
