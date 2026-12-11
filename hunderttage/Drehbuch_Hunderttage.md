@@ -31,13 +31,20 @@
 ## D Sprechertext für Tom (ElevenLabs „Tom Magic“, eleven_v4)
 
 ```
-[curious] Zehn Punkte, hundert Tage, aber nur neununddreißig von dreiundachtzig Stimmen. [short pause] Kann der erste AfD-Ministerpräsident seinen Plan überhaupt umsetzen?
+[curious] Kann der erste AfD-Ministerpräsident seinen Plan überhaupt umsetzen? [short pause] Zehn Punkte, hundert Tage, aber nur neununddreißig von dreiundachtzig Stimmen.
 [explaining] Seit dem 8. Dezember regiert Ulrich Siegmund in Sachsen-Anhalt. Seine Partei hat schon im Sommer ein Sofortprogramm für die ersten hundert Tage beschlossen. Darin stehen unter anderem die Kündigung der Rundfunkstaatsverträge, mehr Abschiebehaftplätze, eine Arbeitspflicht für Asylbewerber, eigene Klassen für ihre Kinder, weniger Geld für Demokratieprojekte, ein Führerscheinzuschuss für Azubis, ein Ministerium weniger und ein Untersuchungsausschuss zu Corona.
 [warm] Manches geht schnell. Die Streichung eines Ministeriums hat das Kabinett schon auf den Weg gebracht. Und den Corona-Ausschuss kann die AfD-Fraktion allein durchsetzen, denn dafür reicht ein Viertel der Abgeordneten.
 [explaining] Für Gesetze und den Haushalt braucht Siegmund aber eine Mehrheit. Stimmen alle anderen Fraktionen dagegen, steht es vierundvierzig zu neununddreißig. Einen Haushalt für 2027 gibt es noch nicht, und solange keiner beschlossen ist, darf das Land vor allem laufende Ausgaben weiterführen. Neue Zuschüsse wie der für den Führerschein müssen warten.
 Auch der Kündigung des MDR-Staatsvertrags muss der Landtag zustimmen. Wirksam würde sie frühestens Ende 2028, bis dahin zahlt man den Rundfunkbeitrag ganz normal weiter. Und bei Abschiebungen und der Arbeitspflicht gelten Bundesgesetze, da hat das Land nur begrenzten Spielraum.
 [curious] Die hundert Tage enden Mitte März. Was glaubst du: Schafft Siegmund bis dahin mehr als die Hälfte seiner zehn Punkte? Schreib A für ja oder B für nein.
 ```
+
+Änderungen vom 11.12.2026 (Wunsch des Nutzers):
+- Einstieg umgestellt: zuerst die Frage, dann „Zehn Punkte, hundert Tage …“. Ton aus Take 2 umgeschnitten (`voice/voice_v2.wav`), Wortzeiten in `voice/words.json`, alte Zeiten in `voice/words_v1.json`
+- Titel 0–3,95 s „Erster AfD-Ministerpräsident“, Tafel bei „Zehn Punkte“, Kalender zählt bei „hundert Tage“, 39 Sitze werden bei „neununddreißig“ blau
+- Tafel: „Eigene Klassen für Asylbewerber-Kinder“ statt „Eigene Klassen“
+- Kalender flimmerte auf der Grafikkarte: Nahebene der Kamera 1,0, Beschriftungen mit Abstand und Polygon-Offset
+- Waage: Münzstapel stehen zwischen den drei Schnüren
 
 ## E Szenenplan (Architekturmodell, gewählt am 10.12.2026, Stil 1 überarbeitet)
 

@@ -1,7 +1,5 @@
 {
-  "title": "Erst Siegmunds 100-Tage-Plan (93,6 s), dann Teurer als der Blitzer? Fassung 3 mit korrigiertem Polizisten (78,5 s)",
-  "queue": [
-    {"folder": "hunderttage", "task": "render", "title": "Siegmunds 100-Tage-Plan (Architekturmodell mit Fraktionsfarben, 45 fps, 93,6 s)"},
-    {"folder": "blitzer", "task": "render", "title": "Teurer als der Blitzer? Fassung 3 (Polizist frei neben dem Auto, 45 fps, 78,5 s)"}
-  ]
+  "title": "Siegmunds 100-Tage-Plan, Fassung 2 (Frage zuerst, Kalender ohne Flimmern, Waage korrigiert, 93,6 s)",
+  "folder": "hunderttage",
+  "task": "render"
 }

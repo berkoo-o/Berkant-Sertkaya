@@ -13,7 +13,7 @@ export function arcSlab(r0, r1, a0, a1, h, bevel = 0.006) {
   const s = new THREE.Shape(); s.absarc(0, 0, r1, a0, a1, false); s.absarc(0, 0, r0, a1, a0, true); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: bevel > 0.01 ? 6 : 2, curveSegments: 96});
   g.rotateX(-PI / 2); g.translate(0, bevel, 0); return g;}
-export const ITEMS = ['Rundfunkverträge kündigen', 'Mehr Abschiebehaft', 'Arbeitspflicht für Asylbewerber', 'Eigene Klassen', 'Weniger Geld für Demokratieprojekte',
+export const ITEMS = ['Rundfunkverträge kündigen', 'Mehr Abschiebehaft', 'Arbeitspflicht für Asylbewerber', 'Eigene Klassen für Asylbewerber-Kinder', 'Weniger Geld für Demokratieprojekte',
   'Führerschein-Zuschuss', 'Ein Ministerium weniger', 'Corona-Ausschuss', 'Sicherheitsdienst an Schulen', '#deutschdenken'];
 export const listDraw = (C) => (g, w, h) => {
   g.fillStyle = C.bg; g.fillRect(0, 0, w, h);
