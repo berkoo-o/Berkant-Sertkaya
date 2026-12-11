@@ -44,6 +44,7 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 
 - **Leitbild:** hochwertige 3D-Visualisierung, große minimalistische Datenvisualisierungen, schnelles journalistisches Storytelling.
 - **Wunsch vom 11.12.2026 (zweite Runde):** wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen, Himmel „Blaue Stunde“, Musik im Nachrichten-Stil mit Geräuschen.
+- **Wunsch vom 11.12.2026 (dritte Runde):** Redner an den drei Pult-Stellen als detaillierte, mit Higgsfield animierte Figur, die Eisenkot ähnelt; Rednerpult mit mehr Details; bei 53–60 s keine Sitze; kein Kippeln des Tisches; andere Musik, nicht im Nachrichten-Stil.
 - **Modell:** Knesset als Architekturmodell in Sand und Navy, Glasfassade mit warm beleuchteten Fenstern, Laternen, Pfeiler, Kiesdach, offener Plenarsaal mit 120 Sitzen, Vorplatz mit Wasserbecken, Menora, Bäumen, Straße mit Autos und Bus; warmes Saallicht von der Präsidiumsseite.
 - **Roter Faden:** rote Linie und Fähnchen bei 61 Sitzen, sonst kein kräftiges Rot.
 - **Acht Einstellungen (sieben harte Schnitte):**
@@ -51,18 +52,28 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 | Stimme (s) | Einstellung | Bildinhalt |
 |---|---|---|
 | 0–5,7 | Gesamtansicht, Fahrt heran | Hook, Titel, „54 von 120“ |
-| 5,7–14,4 | Nahaufnahme Rednerpult von vorn | Name, Armeechef, Sohn im Gazakrieg verloren |
+| 5,7–14,4 | Nahaufnahme Rednerpult von vorn (geplant: Higgsfield-Clip) | Name, Armeechef, Sohn im Gazakrieg verloren |
 | 14,4–32,9 | lange, ruhige Kreisfahrt um das ganze Modell | Liste Rabin, Barak, Eisenkot; Balken 58 : 50; Amtszeiten Netanjahu 19,2 und Ben-Gurion 13,3 Jahre |
 | 32,9–51,2 | Saal von oben | Sitzbalken 120, Sitze werden weiß, Koalition füllt sich bis 54, Ra'am 8 Ja, 11 Enthaltungen |
-| 51,2–59,9 | Sitze des Tora-Judentums nah | übrige Sitze abgedunkelt, Ausnahmen vom Wehrdienst |
-| 59,9–69,0 | Rednerpult von der Seite | früher scharf kritisiert, Zähler 10.000 |
-| 69,0–78,2 | über die Schulter des Redners in den Saal | Karte mit zwei Versprechen, Regierungstisch kippelt bei „stürzen“ |
+| 51,2–59,9 | draußen: Fassade mit Säulen vor dem Himmel, langsame Fahrt | „Umstrittener Deal“, Ausnahmen vom Wehrdienst |
+| 59,9–69,0 | Rednerpult von der Seite (geplant: Higgsfield-Clip) | früher scharf kritisiert, Zähler 10.000 |
+| 69,0–78,2 | hinter dem Redner über den Kopf in den Saal (geplant: Higgsfield-Clip) | Karte mit zwei Versprechen |
 | 78,2–84,6 | zurück zur Gesamtansicht | Frage-Karte an die Zuschauer |
 | 84,6–87,6 | – | schlichte 2D-Outro |
 
-- **Keine** Porträts oder Figuren mit Ähnlichkeit zu echten Personen (Redner als schlichte Modellfigur), keine Flaggen, Logos, Waffen oder Kriegsbilder.
+- Redner als detaillierte Modellfigur (Glatze mit grauem Haarkranz, dunkler Anzug, weißes Hemd, Krawatte), auf Wunsch des Nutzers Eisenkot ähnlich, aber klar als Miniaturfigur erkennbar: kein fotorealistisches Porträt, keine Lippensynchronisation, kein erfundener O-Ton. Keine Flaggen, Waffen oder Kriegsbilder.
+- Rednerpult: Podest mit Teppich, Holzkorpus mit Kanneluren, Emblem mit Menora, Mappe und Manuskript, Leselampe, zwei Schwanenhals-Mikrofone, Wasserglas.
 
-## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden, Kosten vorher nennen)
+## F Higgsfield-Prompts (Kosten vorher nennen)
+
+Ablauf für die drei Pult-Stellen: Startbild aus dem 3D-Modell ohne Schrift (`video.html?clean=1`, Zeiten 5,75 / 59,93 / 69,05 s) → GPT Image 2.6 macht daraus ein Foto des Modells mit detaillierter Figur → Minimax Hailuo 2.3 Fast animiert es (Startbild, 10 s, ohne Ton).
+
+- Bild (für alle drei gleich): „Turn this 3D render into a macro photograph of a highly detailed physical architectural scale model. Keep the exact composition, camera angle, lectern, microphones, papers, emblem and hall. The speaker is a finely detailed painted miniature figurine of a man in his sixties: bald head with a short grey fringe of hair at the sides and back, clean-shaven, calm serious expression, dark navy suit, white shirt, slate-blue tie. Soft warm interior light, shallow depth of field, blue-hour mood. No text, no logos, no flags, no red.“
+- Bewegung von vorn (5,7–14,4 s): „The miniature figurine at the lectern speaks calmly to the parliament, small natural head movements and one calm hand gesture, then both hands rest on the lectern again. Very slow camera push-in. Macro photography of a scale model, steady, no cuts, no text.“
+- Bewegung von der Seite (59,9–69,0 s): „Side view: the figurine leans slightly forward and speaks with a firm, serious expression, a small gesture with the right hand above the lectern. Slow, steady camera drift. No cuts, no text.“
+- Bewegung von hinten (69,0–78,2 s): „View from behind the figurine over his head into the semicircular plenary hall; he turns his head slightly left and right while speaking, the papers stay on the lectern. Very slow push forward. No cuts, no text.“
+
+Frühere Referenzbild-Prompts:
 
 - Startbild: „Architectural scale model of the Knesset building in Jerusalem, white plaster and light sandstone, tall square columns around a flat rectangular building, roof cut open to show the semicircular plenary hall with 120 small seats, birch wood base, soft warm daylight, light grey background, tilt-shift, highly detailed, no people faces, no logos, no flags“
 - Bewegung: „slow camera push-in from high three-quarter view towards the open plenary hall, gentle and steady, no cuts“
@@ -71,16 +82,15 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 
 - Acht lange Einstellungen, in jeder eine langsame, gleichmäßige Kamerafahrt; keine Zooms bei Zahlen.
 - Nahaufnahmen mit leichtem Tilt-Shift (oben und unten unscharf).
-- Sitze: alle weiß, dann füllt sich die Koalition farbig bis 54, Ra'am in Sand am anderen Ende, Enthaltungen grau, beim Deal nur Tora-Judentum farbig.
+- Sitze: alle weiß, dann füllt sich die Koalition farbig bis 54, Ra'am in Sand am anderen Ende, Enthaltungen grau.
 - Balkendiagramme wachsen von links, Zahlen zählen mit, rote gestrichelte Linie bei 61; Zähler läuft bis 10.000 und landet bei „zehntausend“.
-- Regierungstisch kippelt leicht bei „stürzen“, fällt nicht um.
 - Autos und Bus fahren, Wolken ziehen, Sterne am Himmel.
 
 ## H Übergänge und Sounddesign
 
-- Musik im Nachrichten-Stil: „Bulletin World“ (Epidemic Sound), −14 LUFS, Effekte klar unter der Stimme; Alternativen „Daily Coverage“ und „A Journalist's Dream“ (`audio_israel.py daily|dream`).
+- Musik nicht mehr im Nachrichten-Stil: zur Auswahl „Radar Focus“, „Fragment“ und „Aero“ (Epidemic Sound, `audio_israel.py radar|fragment|aero`), −14 LUFS, Effekte klar unter der Stimme.
 - Whoosh (Epidemic, vom Nutzer) nur bei den drei Schnitten mit großer Bewegung (14,4 s, 32,9 s, 78,2 s).
-- Leise Klicks bei Zeilen und Balken der Diagramme, beim Sitzbalken und beim Zähler; Pop bei Ra'am, den Karten und in der Outro; Holzknarzen beim kippelnden Tisch.
+- Leise Klicks bei Zeilen und Balken der Diagramme, beim Sitzbalken und beim Zähler; Pop bei Ra'am, den Karten und in der Outro.
 - Kein Sound ohne sichtbare Bewegung, Liste in `SOUNDS.md`.
 
 ## I TikTok-Titel, Beschreibung und Hashtags

@@ -26,15 +26,14 @@ const orbit = (t, az, el, d, fov = 30) => {const A = az * PI / 180, E = el * PI 
 const mix = (a, b, u) => ({p: a.p.clone().lerp(b.p, u), t: a.t.clone().lerp(b.t, u), fov: lerp(a.fov, b.fov, u)});
 const BLD = boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1), HALL = boxPts(-1.12, 1.12, 0, 0.2, -1.15, 0.3);
 const LT = LECT.clone().add(V3(0, 0.06, 0)), GOV = V3(0, 0.1, -0.44);
-const UTJC = seats.slice(47, 54).reduce((c, s) => c.add(V3(hallC.x + s.r * Math.sin(s.phi), s.y + 0.03, hallC.z + s.r * Math.cos(s.phi))), V3(0, 0, 0)).multiplyScalar(1 / 7);   // Mitte der 7 Sitze
 const P = {
   hookA: fitPose(BLD, -22, 53, {x0: 90, x1: 990, y0: 660, y1: 1390}), hookB: fitPose(BLD, -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440}),
   lecA: orbit(LT, 20, 13, 0.42), lecB: orbit(LT, 8, 10, 0.32),
   orbA: fitPose(BLD, -40, 55, {x0: 60, x1: 1020, y0: 600, y1: 1380}), orbB: fitPose(BLD, 8, 56, {x0: 60, x1: 1020, y0: 600, y1: 1380}),
   topA: fitPose(HALL, -10, 68, {x0: 50, x1: 1030, y0: 700, y1: 1400}), topB: fitPose(HALL, 6, 66, {x0: 30, x1: 1050, y0: 690, y1: 1400}),
   lecSA: orbit(LT, -40, 14, 0.38), lecSB: orbit(LT, -18, 11, 0.3),
-  shoA: {p: V3(0.07, 0.27, -1.1), t: V3(-0.02, 0.035, -0.5), fov: 40}, shoB: {p: V3(0.05, 0.25, -1.08), t: V3(-0.02, 0.035, -0.48), fov: 37},
-  utjA: orbit(UTJC, 166, 48, 1.2, 30), utjB: orbit(UTJC, 156, 43, 0.98, 30),
+  shoA: {p: V3(-0.03, 0.235, -0.99), t: V3(0.02, 0.06, -0.7), fov: 54}, shoB: {p: V3(-0.022, 0.228, -0.975), t: V3(0.025, 0.055, -0.7), fov: 52},   // hinter dem Redner über den Kopf in den Saal
+  dealA: {p: V3(0.2, 0.22, 2.2), t: V3(-0.7, 0.55, 0.9), fov: 50}, dealB: {p: V3(0.08, 0.215, 2.08), t: V3(-0.76, 0.56, 0.9), fov: 48},   // Fassade mit Säulen vor dem Himmel
   endA: fitPose(HALL, -10, 60, {x0: 40, x1: 1040, y0: 560, y1: 1380}), endB: fitPose(BLD, -20, 50, {x0: 130, x1: 950, y0: 560, y1: 1050})};
 // [Start, Pose(v)]; ein Wechsel in dieser Liste ist ein harter Schnitt. Wunsch vom 11.12.2026: wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen
 const SHOTS = [
@@ -42,13 +41,15 @@ const SHOTS = [
   [5.7, v => mix(P.lecA, P.lecB, sm(seg(v, 5.7, 14.4)))],                                   // Nahaufnahme Rednerpult
   [14.4, v => mix(P.orbA, P.orbB, sm(seg(v, 14.4, 32.88)))],                                // lange, ruhige Gesamtansicht (unter den Diagrammen)
   [32.88, v => mix(P.topA, P.topB, sm(seg(v, 32.88, 51.16)))],                              // Saal von oben: die Sitze erzählen die Mehrheit
-  [51.16, v => mix(P.utjA, P.utjB, sm(seg(v, 51.16, 59.88)))],                              // Sitze des Tora-Judentums
+  [51.16, v => mix(P.dealA, P.dealB, sm(seg(v, 51.16, 59.88)))],                            // draußen: Fassade mit Säulen vor dem Himmel (Wunsch vom 11.12.2026: hier keine Sitze)
   [59.88, v => mix(P.lecSA, P.lecSB, sm(seg(v, 59.88, 69.0)))],                             // Rednerpult von der Seite
-  [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 78.24)))],                                // über die Schulter des Redners in den Saal, Regierungstisch kippelt
+  [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 78.24)))],                                // über die Schulter des Redners in den Saal
   [78.24, v => mix(P.endA, P.endB, eio(seg(v, 78.24, 82.2)))]];                             // zurück zum ganzen Modell
 const CLOSE = [[5.7, 14.4], [51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen
 const PUNCH = [];   // Zooms bei Zahlen auf Wunsch weggelassen
 const punch = v => PUNCH.reduce((s, tp) => {const x = v - tp; return s + (x < 0 ? 0 : x < 0.12 ? sm(x / 0.12) : Math.exp(-(x - 0.12) / 0.32));}, 0);
+// nur zum Ausprobieren: ?pose=shoA&dp=x,y,z&dt=x,y,z&df=fov ersetzt eine Pose; ?clean=1 blendet Schrift, Diagramme und Unschärfe aus (Startbilder für Higgsfield)
+if (Q.has('pose')) {const f = k => V3(...Q.get(k).split(',').map(Number)); P[Q.get('pose')] = {p: f('dp'), t: f('dt'), fov: +(Q.get('df') || 40)};}
 function camAt(v) {let k = 0; while (k < SHOTS.length - 1 && v >= SHOTS[k + 1][0]) k++; const ps = SHOTS[k][1](v), b = Math.min(1, punch(v));
   cam.position.copy(ps.t).addScaledVector(ps.p.clone().sub(ps.t), 1 - 0.07 * b); cam.fov = ps.fov; cam.updateProjectionMatrix(); cam.lookAt(ps.t); cam.updateMatrixWorld();}
 
@@ -62,13 +63,10 @@ function seatColors(v) {
       if (i < COAL_N) _cc.lerp(BASE[i], sm(seg(v, 39.72 + i / COAL_N * 1.9, 39.92 + i / COAL_N * 1.9)));
       if (i >= RAAM_I[0]) _cc.lerp(RAAM, sm(seg(v, 44.24 + (i - RAAM_I[0]) * 0.09, 44.5 + (i - RAAM_I[0]) * 0.09)));
       if (i >= ABST[0] && i < ABST[1]) _cc.lerp(GREY, sm(seg(v, 49.16 + (i - ABST[0]) * 0.05, 49.4 + (i - ABST[0]) * 0.05)) * (1 - seg(v, 50.8, 51.16)));}
-    const d = seg(v, 51.16, 51.6) * (1 - seg(v, 59.6, 59.88)); if (d > 0 && !(i >= UTJ_I[0] && i < UTJ_I[1])) _cc.lerp(DIM, 0.72 * d);
     setSeat(i, _cc);}
   seatsDone();}
 
 // Regierungstisch kippelt bei „stürzen“ (dreht sich um seine Unterkante, die tiefere Ecke bleibt auf dem Boden)
-const GOV_Y = govTable.position.y;
-function govWobble(v) {const u = seg(v, 75.3, 78.0), a = 0.06 * Math.sin(u * PI * 5) * Math.sin(u * PI); govTable.rotation.z = a; govTable.position.y = GOV_Y + 0.25 * Math.abs(Math.sin(a)) + 0.0004;}   // Hebel bis 0,16: die Hebung (0,25·|sin a|) hält das tiefere Ende über dem Boden
 
 // ------------------------------------------------------------------ Texte im Bild
 const $ = id => document.getElementById(id);
@@ -79,7 +77,7 @@ const TITLES = [[-1, 2.9, 'Israels neuer<br>Regierungschef'], [5.7, 14.35, 'Gadi
   [14.4, 19.8, 'Dritter Ex-Armeechef<br>an der Spitze'], [19.84, 22.95, 'Gewählt am<br>10. Dezember<small>von der Knesset, dem Parlament Israels</small>'],
   [25.76, 28.88, 'Ende der<br>Ära Netanjahu'], [32.88, 35.35, 'Wie geht das<br>ohne Mehrheit?'],
   [43.0, 48.4, 'Ra\'am stimmt mit Ja<small>obwohl die arabische Partei nicht mitregiert</small>'],
-  [51.16, 56.55, 'Umstrittener Deal<small>mit der ultraorthodoxen Partei Vereinigtes Tora-Judentum</small>'], [56.6, 59.83, 'Ausnahmen vom<br>Wehrdienst<small>für Religionsstudenten</small>'],
+  [51.16, 56.55, 'Umstrittener Deal<small>mit der ultraorthodoxen Partei<br>Vereinigtes Tora-Judentum</small>'], [56.6, 59.83, 'Ausnahmen vom<br>Wehrdienst<small>für Religionsstudenten</small>'],
   [59.88, 63.23, 'Früher scharf<br>kritisiert<small>hat Eisenkot genau so ein Gesetz</small>'], [69.0, 74.99, 'Seine Versprechen'],
   [75.04, 78.2, 'Netanjahu will<br>ihn stürzen<small>so schnell wie möglich</small>'], [78.24, OUT0, 'Was ist eure<br>Meinung?']];
 const NUMS = [[2.96, 5.65, '54 von 120', 'Sitze hat seine Koalition. Für eine Mehrheit braucht man 61.'], [23.0, 25.72, '58 : 50', 'Stimmen bei der Wahl in der Knesset'],
@@ -175,7 +173,8 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
 // ------------------------------------------------------------------ Zustand zur Stimm-Zeit v
 // die 61-Fahne stört in der Einstellung über die Schulter (sie stünde direkt hinter dem Titel), dort ist sie ausgeblendet; die Einstellung beginnt und endet mit einem harten Schnitt
 const flagVis = v => {const on = !(v >= 69.0 && v < 78.24); flag.forEach(o => o.visible = on);};
-function setT(v) {drawSky(v + 3); moveCars(v); seatColors(v); govWobble(v); flagVis(v); camAt(v); texts(v); viz(v); outro(v);}
+function setT(v) {drawSky(v + 3); moveCars(v); seatColors(v); flagVis(v); camAt(v); texts(v); viz(v); outro(v);}
+if (Q.has('clean')) ['ov', 'viz', 'tsT', 'tsB', 'dim', 'shade', 'shadeT', 'end'].forEach(id => document.getElementById(id).style.display = 'none');
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.PUNCH = PUNCH;
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};

@@ -199,18 +199,67 @@ for (let i = 0; i < ROWS; i++) {const b = add(new THREE.BoxGeometry(0.014, 0.005
   inst(rbox(0.034, 0.03, 0.03, 0.006), mat(0x8e97a6, 0.6), gc);
   const pz = HZ0 + 0.13; add(rbox(0.86, 0.04, 0.2, 0.008), STONE2, 0, hallC.y + 0.02, pz); add(rbox(0.66, 0.05, 0.06, 0.008), DESK, 0, hallC.y + 0.065, pz + 0.035);
   const pc = []; for (const x of [-0.2, 0, 0.2]) pc.push({p: [x, hallC.y + 0.06, pz - 0.03]}); inst(rbox(0.04, 0.05, 0.035, 0.006), mat(PAL.accent, 0.6), pc);
-  // Rednerpult für die Nahaufnahmen: Holzkorpus mit eingelassenem Frontpaneel, schräge Ablage mit Redemanuskript, zwei Schwanenhals-Mikrofone, Redner als schlichte Modellfigur (keine echte Person)
-  LECT = V3(0, hallC.y, pz + 0.15); {const g = new THREE.Group(); g.position.copy(LECT); scene.add(g);
-    add(rbox(0.078, 0.052, 0.046, 0.006), DESK, 0, 0.026, 0, g); add(rbox(0.062, 0.036, 0.004, 0.002), mat(PAL.stone2, 0.7), 0, 0.027, 0.0235, g);
-    add(rbox(0.09, 0.008, 0.004, 0.002), mat(PAL.stone2, 0.7), 0, 0.004, 0.0245, g);
-    const top = add(rbox(0.088, 0.006, 0.054, 0.002), DESK, 0, 0.056, 0.0, g); top.rotation.x = -0.22;
-    const paper = add(new THREE.BoxGeometry(0.03, 0.001, 0.036), mat(0xfbfaf6, 0.9), -0.012, 0.0605, -0.004, g); paper.rotation.x = -0.22; paper.rotation.y = 0.08;
-    const mk = mat(0x2a2d35, 0.45, 0.3);
-    for (const sx of [-1, 1]) {const c = new THREE.QuadraticBezierCurve3(V3(sx * 0.03, 0.06, 0.016), V3(sx * 0.03, 0.09, 0.012), V3(sx * 0.012, 0.094, -0.012));
-      add(new THREE.TubeGeometry(c, 16, 0.0011, 6), mk, 0, 0, 0, g); add(new THREE.CapsuleGeometry(0.0028, 0.006, 4, 8), mk, sx * 0.012, 0.094, -0.014, g).rotation.x = 1.2;}
-    // Redner hinter dem Pult, Blick in den Saal
-    add(new THREE.CylinderGeometry(0.0115, 0.0145, 0.07, 14), mat(PAL.accent, 0.7), 0, 0.035, -0.036, g); add(new THREE.SphereGeometry(0.0105, 16, 12), mat(0xf3eee6, 0.8), 0, 0.082, -0.036, g);
-    add(new THREE.CapsuleGeometry(0.0042, 0.026, 4, 8), mat(PAL.accent, 0.7), -0.016, 0.052, -0.024, g).rotation.x = 0.7; add(new THREE.CapsuleGeometry(0.0042, 0.026, 4, 8), mat(PAL.accent, 0.7), 0.016, 0.052, -0.024, g).rotation.x = 0.7;}
+  // Rednerpult für die Nahaufnahmen (Wunsch vom 11.12.2026: „mehr Details im Sprecherpult, die Figur soll detailliert sein“):
+  // Podest mit Teppich, Holzkorpus mit Sockel, Gesims und senkrechten Kanneluren, Emblem mit Menora, schräge Ablage mit Mappe und Manuskript,
+  // Leselampe, zwei Schwanenhals-Mikrofone mit Schaumstoffkappen, seitliche Ablage mit Wasserglas.
+  // Redner als detaillierte Modellfigur: Anzug mit Revers, Hemd, Krawatte, Schuhe, Glatze mit grauem Haarkranz, Ohren, Hände auf dem Pult.
+  LECT = V3(0, hallC.y, pz + 0.15); {const g0 = new THREE.Group(); g0.position.copy(LECT); scene.add(g0);
+    const NAVY = mat(PAL.accent, 0.75), CARP = mat(new THREE.Color(PAL.carpet).getHex(), 1), WOOD2 = mat(new THREE.Color(PAL.wood[1]).getHex(), 0.55), BRASS = new THREE.MeshStandardMaterial({color: 0xb08a52, roughness: 0.32, metalness: 0.75});
+    // Podest: niedrige Stufe mit Teppich und heller Steinkante (endet vor dem Präsidium)
+    add(rbox(0.13, 0.006, 0.086, 0.002), STONE2, 0, 0.003, -0.005, g0); add(new THREE.BoxGeometry(0.12, 0.0012, 0.076), CARP, 0, 0.0066, -0.005, g0);
+    const g = new THREE.Group(); g.position.y = 0.006; g0.add(g);
+    // Korpus mit Sockel und Gesims
+    add(rbox(0.078, 0.05, 0.044, 0.004), DESK, 0, 0.026, 0, g); add(rbox(0.086, 0.006, 0.05, 0.002), WOOD2, 0, 0.003, 0.0, g); add(rbox(0.084, 0.004, 0.049, 0.0015), WOOD2, 0, 0.0505, 0, g);
+    // senkrechte Kanneluren auf der Vorderseite
+    for (let k = 0; k < 7; k++) add(rbox(0.0062, 0.036, 0.003, 0.0012), WOOD2, -0.0315 + k * 0.0105, 0.028, 0.0228, g);
+    // Emblem: Bronzering, Scheibe mit Menora und Ölzweigen
+    {const em = canvasTex(256, 256, (c, w, h) => {c.fillStyle = '#1b2647'; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, PI * 2); c.fill(); c.strokeStyle = '#d9b46e'; c.fillStyle = '#d9b46e'; c.lineCap = 'round';
+        c.lineWidth = 9; c.beginPath(); c.moveTo(128, 70); c.lineTo(128, 170); c.stroke(); for (const r of [22, 42, 62]) {c.beginPath(); c.arc(128, 112, r, 0, PI); c.stroke();}
+        for (const x of [66, 86, 106, 128, 150, 170, 190]) {c.beginPath(); c.moveTo(x, 70); c.lineTo(x, 112); c.stroke();} c.fillRect(104, 168, 48, 10); c.fillRect(96, 178, 64, 8);
+        c.lineWidth = 5; for (const sx of [-1, 1]) {c.beginPath(); c.arc(128 + sx * 6, 120, 92, sx < 0 ? 0.62 * PI : 0.08 * PI, sx < 0 ? 0.92 * PI : 0.38 * PI); c.stroke();
+          for (let i = 0; i < 6; i++) {const an = (sx < 0 ? 0.66 : 0.12) * PI + i * 0.045 * PI, x = 128 + sx * 6 + 92 * Math.cos(an), y = 120 + 92 * Math.sin(an); c.beginPath(); c.ellipse(x - sx * 8, y - 4, 9, 4, sx * 0.8, 0, PI * 2); c.fill();}}});
+      add(new THREE.TorusGeometry(0.0118, 0.0011, 8, 40), BRASS, 0, 0.03, 0.0258, g); const d = add(new THREE.CircleGeometry(0.0118, 40), new THREE.MeshStandardMaterial({map: em, roughness: 0.5, metalness: 0.2}), 0, 0.03, 0.0262, g); d.castShadow = false;}
+    // schräge Ablage mit vorderer Leiste, Mappe und zwei Blättern Manuskript
+    const top = new THREE.Group(); top.position.set(0, 0.056, 0); top.rotation.x = -0.22; g.add(top);
+    add(rbox(0.088, 0.006, 0.054, 0.002), DESK, 0, 0, 0, top); add(rbox(0.03, 0.004, 0.004, 0.0012), WOOD2, 0, 0.004, -0.025, top);   // Leiste nur unter dem Manuskript, die Unterarme liegen links und rechts davon
+    add(rbox(0.032, 0.0016, 0.04, 0.0006), NAVY, 0, 0.0038, 0.002, top);
+    add(new THREE.BoxGeometry(0.026, 0.0006, 0.034), mat(0xfbfaf6, 0.9), -0.002, 0.0049, 0.001, top).rotation.y = 0.07;
+    add(new THREE.BoxGeometry(0.026, 0.0006, 0.034), mat(0xf3f0e8, 0.9), 0.002, 0.0056, 0.003, top).rotation.y = -0.05;
+    // Leselampe aus Messing rechts vorne auf der Ablage, der Schirm bleibt seitlich (nie vor dem Gesicht)
+    {const c = new THREE.QuadraticBezierCurve3(V3(0.037, 0.003, 0.019), V3(0.038, 0.026, 0.016), V3(0.031, 0.024, 0.004)); add(new THREE.TubeGeometry(c, 14, 0.0008, 6), BRASS, 0, 0, 0, top);
+      add(new THREE.CylinderGeometry(0.003, 0.003, 0.0015, 12), BRASS, 0.037, 0.0035, 0.019, top); const sh = add(new THREE.CylinderGeometry(0.0018, 0.0042, 0.006, 14, 1, true), BRASS, 0.03, 0.0222, 0.003, top); sh.rotation.x = -0.45;}
+    // Mikrofone: Fuß, Schwanenhals, Schaumstoffkappe, auf den Mund des Redners gerichtet
+    const mk = mat(0x2a2d35, 0.45, 0.3), foam = mat(0x1d1f25, 1);
+    for (const sx of [-1, 1]) {const c = new THREE.QuadraticBezierCurve3(V3(sx * 0.03, 0.062, 0.014), V3(sx * 0.029, 0.082, 0.01), V3(sx * 0.0175, 0.0785, -0.009));   // Köpfe seitlich unter dem Kinn, das Gesicht bleibt frei
+      add(new THREE.CylinderGeometry(0.0032, 0.0036, 0.003, 12), mk, sx * 0.03, 0.0612, 0.014, g); add(new THREE.TubeGeometry(c, 18, 0.0009, 6), mk, 0, 0, 0, g);
+      const h = add(new THREE.CapsuleGeometry(0.0026, 0.0045, 4, 10), foam, sx * 0.0163, 0.0778, -0.0135, g); h.rotation.x = 1.2; h.rotation.z = -sx * 0.45;}
+    // seitliche Ablage rechts mit Wasserglas
+    add(rbox(0.018, 0.003, 0.03, 0.001), WOOD2, 0.0475, 0.044, -0.006, g);
+    {const gl = new THREE.MeshStandardMaterial({color: 0xe8f2f8, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.45}); const gs = add(new THREE.CylinderGeometry(0.0036, 0.003, 0.011, 16), gl, 0.0475, 0.051, -0.008, g); gs.castShadow = false;
+      add(new THREE.CylinderGeometry(0.0031, 0.0028, 0.007, 16), new THREE.MeshStandardMaterial({color: 0xbfd9e6, roughness: 0.1, transparent: true, opacity: 0.6}), 0.0475, 0.049, -0.008, g).castShadow = false;}
+    // Redner hinter dem Pult, Blick in den Saal (+z)
+    const SUIT = mat(0x1f2638, 0.7), TROU = mat(0x1a2030, 0.7), SHOE = mat(0x15171c, 0.35), SKIN = mat(0xdcb393, 0.75), HAIR = mat(0xc4c1bb, 0.95), SHIRT = mat(0xf7f6f2, 0.8), TIE = mat(0x52688f, 0.6);
+    const limb = (a, b, r, m) => {const d = b.clone().sub(a), o = add(new THREE.CapsuleGeometry(r, Math.max(0.0001, d.length() - 2 * r), 4, 10), m, 0, 0, 0, g); o.position.copy(a).add(b).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); return o;};
+    const fz = -0.036;
+    for (const sx of [-1, 1]) {add(rbox(0.0062, 0.0035, 0.012, 0.0015), SHOE, sx * 0.0046, 0.00175, fz + 0.002, g); limb(V3(sx * 0.0046, 0.004, fz), V3(sx * 0.0048, 0.034, fz), 0.0036, TROU);}
+    {const t = add(new THREE.CylinderGeometry(0.0118, 0.0106, 0.034, 20), SUIT, 0, 0.051, fz, g); t.scale.set(1.25, 1, 0.78);
+      const hem = add(new THREE.CylinderGeometry(0.0108, 0.0114, 0.006, 20), SUIT, 0, 0.036, fz, g); hem.scale.set(1.25, 1, 0.8);
+      const sh = add(new THREE.CapsuleGeometry(0.0062, 0.017, 4, 10), SUIT, 0, 0.0655, fz - 0.0005, g); sh.rotation.z = PI / 2; sh.scale.set(1, 1, 0.85);}
+    // Hemd, Krawatte und Revers auf der Vorderseite
+    {const zf = fz + 0.0093, sv = add(new THREE.BoxGeometry(0.0072, 0.016, 0.001), SHIRT, 0, 0.0605, zf, g); sv.rotation.x = -0.12;
+      const tie = add(new THREE.BoxGeometry(0.0026, 0.0145, 0.0012), TIE, 0, 0.0595, zf + 0.0009, g); tie.rotation.x = -0.12; add(new THREE.BoxGeometry(0.0034, 0.0026, 0.0016), TIE, 0, 0.0668, zf + 0.0002, g);
+      for (const sx of [-1, 1]) {const l = add(new THREE.BoxGeometry(0.0034, 0.017, 0.0012), mat(0x171d2c, 0.6), sx * 0.0047, 0.0598, zf + 0.0006, g); l.rotation.z = sx * 0.28; l.rotation.x = -0.12;}
+      add(new THREE.CylinderGeometry(0.0047, 0.0052, 0.003, 14), SHIRT, 0, 0.0705, fz + 0.0006, g);}
+    // Arme: Schulter, Ellbogen leicht nach außen, Hände auf der Ablage
+    for (const sx of [-1, 1]) {const S = V3(sx * 0.0158, 0.0645, fz), E = V3(sx * 0.021, 0.0548, -0.0345), Hd = V3(sx * 0.0205, 0.0572, -0.019);
+      limb(S, E, 0.0034, SUIT); limb(E, Hd, 0.0031, SUIT); add(new THREE.CylinderGeometry(0.0027, 0.0027, 0.0016, 10), SHIRT, 0, 0, 0, g).position.copy(Hd.clone().lerp(E, 0.08));
+      const hd = add(new THREE.SphereGeometry(0.0031, 12, 10), SKIN, Hd.x, Hd.y + 0.0004, Hd.z + 0.002, g); hd.scale.set(0.9, 0.62, 1.25);}
+    // Hals, Kopf, Ohren, Nase, grauer Haarkranz (Glatze oben), keine Brille
+    add(new THREE.CylinderGeometry(0.0042, 0.0046, 0.007, 12), SKIN, 0, 0.0735, fz, g);
+    {const hz = fz + 0.0006, hy = 0.0838; const hd = add(new THREE.SphereGeometry(0.0094, 24, 18), SKIN, 0, hy, hz, g); hd.scale.set(0.95, 1.1, 1.0);
+      const hr = add(new THREE.SphereGeometry(0.0098, 24, 18, 0.5 * PI + 0.55, 2 * PI - 1.1, 0.4 * PI, 0.3 * PI), HAIR, 0, hy, hz - 0.0003, g); hr.scale.set(0.97, 1.1, 1.0);
+      for (const sx of [-1, 1]) {const e = add(new THREE.SphereGeometry(0.0022, 10, 8), SKIN, sx * 0.0095, hy - 0.0006, hz, g); e.scale.set(0.45, 1, 0.75);}
+      const n = add(new THREE.ConeGeometry(0.0016, 0.0032, 8), SKIN, 0, hy - 0.0012, hz + 0.0097, g); n.rotation.x = PI / 2;}}
   add(new THREE.BoxGeometry(0.5, 0.11, 0.006), tmat(screen, 0.4), 0, PD + 0.11, HZ0 + 0.004);}
 // Besuchertribünen links und rechts: drei Stufen mit Bänken und Besuchern, Glasbrüstung
 {const fl = [], hd = []; const gl = new THREE.MeshStandardMaterial({color: 0xdfeaf0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3});
