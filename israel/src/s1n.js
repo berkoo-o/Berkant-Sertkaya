@@ -4,9 +4,10 @@
 // Gleicher Grundriss wie s1.js (Saal, 120 Sitze, rote 61-Linie), aber: Fassade mit Glas und Sprossen, Pfeiler mit Sockel und Kapitell,
 // Kiesdach mit Lüftungsgeräten und Oberlichtern, Saal mit Pulten, Gängen, Präsidium, Besuchertribünen, Büros und Lobby,
 // draußen Vorplatz mit Wasserbecken, Rosengarten, Oliven, Zypressen und Pinien, Straße mit Autos und Bus, Parkplatz, Laternen, Bänke.
-import {THREE, setup, fitCam, canvasTex, overlay, fontsReady, T, V3, PI, R, RED, rbox, boxPts} from './common.js';
+import {THREE, setup, fitCam, canvasTex, overlay, fontsReady, T, V3, PI, R, RED, rbox, boxPts, glowSprite} from './common.js';
 await fontsReady();
-const Q = new URLSearchParams(location.search), PN = Q.get('p') || '1', CAM = Q.get('c') || '1', K = Q.get('k') || '0';
+const Q = new URLSearchParams(location.search), PN = Q.get('p') || '1', CAM = Q.get('c') || '1', K = Q.get('k') || '0', SKY = Q.get('sky') || '0';
+// sky = Himmel im Hintergrund (Wunsch vom 11.12.2026: „Himmel mit schönem Verlauf“), nur zusammen mit k=2: 1 Abendrot, 2 Blaue Stunde, 3 heller Tag. Animiert: renderFrame(f), TOTAL = 5 s
 // k = Kontrast (Wunsch vom 11.12.2026: „deutlich mehr Kontrast, kräftigere Typografie, Parlamentsgebäude als Mittelpunkt“): 1 hell mit harter Sonne, 2 dunkel mit Spotlicht
 const PAL = {
   1: {bg: ['#f3efe8', '#e2dbcf', '#b3a998'], ov: '241,237,230', stone: 0xe9dbc2, stone2: 0xd9c7a8, stoneC: '#e9dbc2', roof: 0xf2ece1, gravel: '#e4dac8', glass: ['#3d4f72', '#26334f'], mull: '#efe4d0',
@@ -29,13 +30,20 @@ if (K === '1') Object.assign(PAL, {stone: 0xf4ead8, stoneC: '#f4ead8', roof: 0xf
 if (K === '2') Object.assign(PAL, {bg: ['#2a3858', '#151d33', '#06080f'], ov: '9,12,22', stone: 0xf4ead8, stoneC: '#f4ead8', roof: 0xfbf7f0});
 
 const LT = {'0': {exposure: 0.95, env: 0.24, key: 3.8, hemi: 0.36, shadowR: 3}, '1': {exposure: 1.0, env: 0.14, key: 5.6, hemi: 0.14, shadowR: 1.2}, '2': {exposure: 1.05, env: 0.05, key: 0.9, hemi: 0.05, shadowR: 1.2}}[K];
-const {renderer, scene, cam, key} = setup({...LT, sky: 0xeef2ff, ground: 0x9a8c74, keyCol: PAL.key});
+const {renderer, scene, cam, key, hemi} = setup({...LT, sky: 0xeef2ff, ground: 0x9a8c74, keyCol: PAL.key});
 key.position.set(-6, 7.5, 5.5); key.target.position.set(0, 0, 0.3); if (K !== '0') key.position.set(-5.5, 6.2, 3.2);
 // Spotlicht auf das Gebäude, damit es der hellste Punkt im Bild ist (nur bei k=1|2)
-if (K !== '0') {const sp = new THREE.SpotLight(K === '2' ? 0xfff0dc : 0xffffff, K === '2' ? 520 : 90, 18, K === '2' ? 0.3 : 0.4, 0.55, 2); sp.position.set(1.4, 7.8, 4.6); sp.target.position.set(0, 0.2, -0.15);
+let spot; if (K !== '0') {const sp = spot = new THREE.SpotLight(K === '2' ? 0xfff0dc : 0xffffff, K === '2' ? 520 : 90, 18, K === '2' ? 0.3 : 0.4, 0.55, 2); sp.position.set(1.4, 7.8, 4.6); sp.target.position.set(0, 0.2, -0.15);
   if (K === '2') {sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; sp.shadow.radius = 1.5;} scene.add(sp, sp.target);} Object.assign(key.shadow.camera, {left: -4.8, right: 4.8, top: 4.8, bottom: -4.8, far: 30});
 scene.background = canvasTex(1080, 1920, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h * 0.52, 60, w / 2, h * 0.52, h * 0.72);
   gr.addColorStop(0, PAL.bg[0]); gr.addColorStop(0.5, PAL.bg[1]); gr.addColorStop(1, PAL.bg[2]); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
+// Licht passend zum Himmel: Abendrot warm und flach, Blaue Stunde kühl mit warmem Spot und Licht in den Fenstern, heller Tag mit klarer Sonne
+if (SKY !== '0') {scene.background = null;
+  const L = {1: {key: [0xffb27a, 3.4, [-6, 3.4, 4.6]], hemi: [0x8f98d0, 0x6b4a3a, 0.42], spot: [0xffd6a8, 300], env: 0.1},
+    2: {key: [0x9fb4ff, 0.8, [-5, 6, 3]], hemi: [0x6a82c8, 0x2a2a3a, 0.5], spot: [0xffe2b8, 440], env: 0.07},
+    3: {key: [0xfff3e2, 5.2, [-5.5, 7, 3.5]], hemi: [0xbfd8ff, 0x9a8c74, 0.34], spot: [0xffffff, 60], env: 0.16}}[SKY];
+  key.color.set(L.key[0]); key.intensity = L.key[1]; key.position.set(...L.key[2]); hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
+  if (spot) {spot.color.set(L.spot[0]); spot.intensity = L.spot[1];} scene.environmentIntensity = L.env;}
 const mcache = {}, mat = (c = 0xf4f2ee, r = 0.85, m = 0) => mcache[c + '_' + r + '_' + m] ??= new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: m});
 const tmat = (t, r = 0.85) => new THREE.MeshStandardMaterial({map: t, roughness: r});
 const add = (g, m, x, y, z, p = scene) => {const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o;};
@@ -56,11 +64,13 @@ const noise = (g, w, h, n, a, c = '0,0,0') => {for (let i = 0; i < n; i++) {g.fi
 const stoneTex = (rep) => canvasTex(512, 512, (g, w, h) => {g.fillStyle = PAL.stoneC; g.fillRect(0, 0, w, h); const rows = 8, rh = h / rows;
   for (let k = 0; k < rows; k++) {let x = -(k % 2) * 40; while (x < w) {const bw = 60 + R() * 50; g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '120,100,70'},${0.03 + R() * 0.06})`; g.fillRect(x, k * rh, bw, rh); x += bw;
       g.fillStyle = 'rgba(110,90,60,.16)'; g.fillRect(x - 1.5, k * rh, 2, rh);} g.fillStyle = 'rgba(110,90,60,.2)'; g.fillRect(0, k * rh, w, 2);} noise(g, w, h, 2500, 0.05);}, {rep});
-const glassTex = (cols) => canvasTex(1024, 256, (g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, PAL.glass[0]); gr.addColorStop(1, PAL.glass[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+const glassTex = (cols) => {const lit = []; const map = canvasTex(1024, 256, (g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, PAL.glass[0]); gr.addColorStop(1, PAL.glass[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 9; i++) {g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); const x = R() * w; g.moveTo(x, 0); g.lineTo(x + 50, 0); g.lineTo(x - 30, h); g.lineTo(x - 80, h); g.fill();}
-  const cw = w / cols; for (let i = 0; i < cols; i++) {if (R() < 0.18) {g.fillStyle = 'rgba(255,236,200,.18)'; g.fillRect(i * cw + 3, R() < 0.5 ? 8 : h / 2 + 6, cw - 6, h / 2 - 14);}
+  const cw = w / cols; for (let i = 0; i < cols; i++) {if (R() < (SKY === '2' ? 0.5 : 0.18)) {const rc = [i * cw + 3, R() < 0.5 ? 8 : h / 2 + 6, cw - 6, h / 2 - 14]; lit.push(rc); g.fillStyle = 'rgba(255,236,200,.18)'; g.fillRect(...rc);}
     g.fillStyle = PAL.mull; g.fillRect(i * cw - 2, 0, 4, h);}
   g.fillStyle = PAL.mull; g.fillRect(0, 0, w, 8); g.fillRect(0, h / 2 - 6, w, 12); g.fillRect(0, h - 8, w, 8);});
+  const em = canvasTex(1024, 256, (g, w, h) => {g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffc982'; for (const rc of lit) g.fillRect(...rc);});
+  const m = new THREE.MeshStandardMaterial({map, roughness: 0.25}); if (SKY === '2') {m.emissiveMap = em; m.emissive.set(0xffffff); m.emissiveIntensity = 1.1;} return m;};
 const gravel = canvasTex(512, 512, (g, w, h) => {g.fillStyle = PAL.gravel; g.fillRect(0, 0, w, h); noise(g, w, h, 9000, 0.09); noise(g, w, h, 4000, 0.25, '255,255,255');}, {rep: [3, 3]});
 const paving = (rep) => canvasTex(512, 512, (g, w, h) => {g.fillStyle = PAL.pave; g.fillRect(0, 0, w, h); const n = 8, s = w / n;
   for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) {g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '140,120,90'},${0.03 + R() * 0.05})`; g.fillRect(i * s, k * s, s, s);}
@@ -111,7 +121,7 @@ for (let i = 0; i < 5; i++) add(rbox(1.1 - i * 0.04, 0.014, 0.06, 0.003), STONE2
 for (const sx of [-1, 1]) add(rbox(0.05, 0.075, 0.3, 0.006), STONE2, sx * 0.58, 0.0375, BZ1 + 0.32); // Wangen der Treppe
 const IN = 0.11, wallH = HB - 0.02;
 for (const [w, x, z, ry, cols] of [[2 * BX - 2 * IN, 0, BZ1 - IN, 0, 30], [2 * BX - 2 * IN, 0, BZ0 + IN, PI, 30], [BZ1 - BZ0 - 2 * IN, BX - IN, (BZ0 + BZ1) / 2, PI / 2, 22], [BZ1 - BZ0 - 2 * IN, -BX + IN, (BZ0 + BZ1) / 2, -PI / 2, 22]]) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, 0.02), [W0, W0, W0, W0, tmat(glassTex(cols), 0.25), mat(0xf1eee8)]);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, 0.02), [W0, W0, W0, W0, glassTex(cols), mat(0xf1eee8)]);
   m.position.set(x, PD + wallH / 2, z); m.rotation.y = ry; m.castShadow = m.receiveShadow = true; scene.add(m);}
 // Geschossdecke als schmales Band zwischen Pfeilern und Glas
 for (const [w, d, x, z] of [[2 * BX, 0.09, 0, BZ1 - 0.055], [2 * BX, 0.09, 0, BZ0 + 0.055], [0.09, BZ1 - BZ0 - 0.2, BX - 0.055, (BZ0 + BZ1) / 2], [0.09, BZ1 - BZ0 - 0.2, -BX + 0.055, (BZ0 + BZ1) / 2]])
@@ -262,7 +272,8 @@ inst(new THREE.CylinderGeometry(0.008, 0.012, 0.32, 8), trunkM, pineT); inst(new
   for (const [x, z, r] of [[-0.68, 1.45, PI / 2], [-0.68, 1.95, PI / 2], [0.68, 1.45, -PI / 2], [0.68, 1.95, -PI / 2], [-1.8, -0.6, PI / 2], [-1.8, 0.3, PI / 2]]) {
     bench.push({p: [x, 0.02, z], r}); bback.push({p: [x - Math.sin(r) * 0.012, 0.034, z - Math.cos(r) * 0.012], r});}
   for (let i = 0; i < 13; i++) bol.push({p: [-0.72 + i * 0.12, 0.018, 2.26]});
-  inst(new THREE.CylinderGeometry(0.0035, 0.0045, 0.14, 6), mat(0x4a4f5a, 0.5, 0.4), pole); inst(rbox(0.016, 0.01, 0.016, 0.003), mat(0xfff6df, 0.4), head);
+  inst(new THREE.CylinderGeometry(0.0035, 0.0045, 0.14, 6), mat(0x4a4f5a, 0.5, 0.4), pole); inst(rbox(0.016, 0.01, 0.016, 0.003), SKY === '2' ? new THREE.MeshStandardMaterial({color: 0xfff6df, emissive: 0xffc77a, emissiveIntensity: 2}) : mat(0xfff6df, 0.4), head);
+  if (SKY === '2') for (const h of head) {const sp = glowSprite('255,200,120', 0.11, 0.9); sp.position.set(...h.p); scene.add(sp);}
   inst(rbox(0.09, 0.008, 0.026, 0.003), DESK, bench); inst(rbox(0.09, 0.022, 0.006, 0.002), DESK, bback); inst(new THREE.CylinderGeometry(0.008, 0.008, 0.032, 10), mat(0xe8e4dc, 0.6), bol);}
 // Wachhäuschen mit Schranke an der Einfahrt zum Parkplatz
 {add(rbox(0.09, 0.08, 0.08, 0.008), mat(0xf6f3ee, 0.8), 2.05, 0.058, 1.0); add(rbox(0.1, 0.012, 0.09, 0.004), mat(PAL.accent, 0.6), 2.05, 0.104, 1.0);
@@ -271,17 +282,19 @@ inst(new THREE.CylinderGeometry(0.008, 0.012, 0.32, 8), trunkM, pineT); inst(new
   add(new THREE.BoxGeometry(0.34, 0.008, 0.008), tmat(arm, 0.5), 2.29, 0.07, 0.93);}
 
 // ---------- Autos, Bus, Fußgänger ----------
-{const body = [], cab = [], wheel = [];
+const traffic = [];
+{const body = [], cab = [];
   const car = (x, z, r, c, L = 0.13) => {body.push({p: [x, 0.026, z], r, s: [L / 0.13, 1, 1], c}); cab.push({p: [x - Math.cos(r) * 0.006, 0.052, z + Math.sin(r) * 0.006], r, s: [L / 0.13, 1, 1]});};
   // Straße: zwei Spuren
-  for (const [x, ln] of [[-2.4, 0], [-1.55, 0], [-0.35, 0], [1.05, 0], [2.2, 0], [-2.0, 1], [-0.95, 1], [0.5, 1], [1.7, 1]]) car(x, ln ? 2.58 : 2.42, ln ? PI : 0, pick(PAL.cars));
+  for (const [x, ln] of [[-2.4, 0], [-1.55, 0], [-0.35, 0], [1.05, 0], [2.0, 0], [-2.0, 1], [-0.95, 1], [0.5, 1], [1.7, 1]]) {traffic.push({i: body.length, x, z: ln ? 2.58 : 2.42, r: ln ? PI : 0, v: (ln ? -1 : 1) * (0.07 + R() * 0.03)}); car(x, ln ? 2.58 : 2.42, ln ? PI : 0, pick(PAL.cars));}
   // Parkplatz: zwei Reihen
   for (let k = 0; k < 12; k++) {const z = -1.354 + k * 0.1917; if (R() < 0.8) car(2.09, z, PI, pick(PAL.cars)); if (R() < 0.75) car(2.65, z, 0, pick(PAL.cars));}
-  inst(rbox(0.13, 0.03, 0.06, 0.012), new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.35, metalness: 0.1}), body);
-  inst(rbox(0.075, 0.026, 0.054, 0.01), new THREE.MeshStandardMaterial({color: new THREE.Color(PAL.glass[1]), roughness: 0.15, metalness: 0.3}), cab);
+  traffic.body = inst(rbox(0.13, 0.03, 0.06, 0.012), new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.35, metalness: 0.1}), body);
+  traffic.cab = inst(rbox(0.075, 0.026, 0.054, 0.01), new THREE.MeshStandardMaterial({color: new THREE.Color(PAL.glass[1]), roughness: 0.15, metalness: 0.3}), cab);
   // Bus
-  add(rbox(0.36, 0.08, 0.07, 0.012), mat(0xf6f4ef, 0.4), 0.0, 0.05, 2.58); add(new THREE.BoxGeometry(0.34, 0.025, 0.072), new THREE.MeshStandardMaterial({color: new THREE.Color(PAL.glass[1]), roughness: 0.15}), 0.0, 0.065, 2.58);
-  add(new THREE.BoxGeometry(0.36, 0.008, 0.071), mat(PAL.accent, 0.5), 0.0, 0.028, 2.58);}
+  traffic.bus = new THREE.Group(); scene.add(traffic.bus);
+  add(rbox(0.36, 0.08, 0.07, 0.012), mat(0xf6f4ef, 0.4), 0.0, 0.05, 2.58, traffic.bus); add(new THREE.BoxGeometry(0.34, 0.025, 0.072), new THREE.MeshStandardMaterial({color: new THREE.Color(PAL.glass[1]), roughness: 0.15}), 0.0, 0.065, 2.58, traffic.bus);
+  add(new THREE.BoxGeometry(0.36, 0.008, 0.071), mat(PAL.accent, 0.5), 0.0, 0.028, 2.58, traffic.bus);}
 {const fb = [], fh = [];
   const fig = (x, z, y = 0) => {fb.push({p: [x, y + 0.03, z], c: pick(PAL.figs)}); fh.push({p: [x, y + 0.063, z]});};
   for (let i = 0; i < 26; i++) {let x, z; do {x = -0.75 + R() * 1.5; z = 1.18 + R() * 1.05;} while ((Math.abs(x) < 0.38 && z > 1.42 && z < 2.02) || (Math.abs(x) < 0.64 && z < 1.46) || (Math.abs(Math.abs(x) - 0.68) < 0.07 && Math.abs(z - 1.7) > 0.17)); fig(x, z);}
@@ -290,12 +303,48 @@ inst(new THREE.CylinderGeometry(0.008, 0.012, 0.32, 8), trunkM, pineT); inst(new
   for (let i = 0; i < 7; i++) fig((R() - 0.5) * 0.5, 0.67 + R() * 0.07, PD);
   inst(new THREE.CylinderGeometry(0.01, 0.013, 0.045, 10), new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.8}), fb); inst(new THREE.SphereGeometry(0.0095, 12, 8), mat(0xf3eee6, 0.8), fh);}
 
+// ---------- Himmel (2D-Canvas hinter dem 3D-Bild): Verlauf, Sonne, Wolken, Sterne ----------
+const SKYDEF = {
+  1: {stops: [[0, '#141d44'], [0.1, '#2b2f6c'], [0.17, '#6a4688'], [0.23, '#c4647c'], [0.28, '#f2946a'], [0.33, '#ffcb8c'], [1, '#ffe0ad']], top: '20,29,68', sun: [840, 590, 46, '255,214,150', 520],
+    streaks: ['92,70,140', '196,96,128', '250,150,120', '255,196,150']},
+  2: {stops: [[0, '#08122b'], [0.12, '#16295a'], [0.2, '#3a5796'], [0.27, '#8b8fbf'], [0.31, '#e2aab0'], [0.35, '#f6c8a6'], [1, '#f7d8bc']], top: '8,18,43', stars: true,
+    streaks: ['40,58,112', '70,88,150', '150,130,180', '220,160,170']},
+  3: {stops: [[0, '#1f63bd'], [0.12, '#3f86d8'], [0.24, '#86bdee'], [0.32, '#dcedfa'], [0.38, '#f6f3ec'], [1, '#f7f3ea']], top: '24,80,170', sun: [930, 150, 0, '255,250,225', 560], puffy: true}}[SKY];
+let rs = 7; const SR = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+const clouds = SKYDEF ? [...Array(SKYDEF.puffy ? 8 : 13)].map((_, i) => ({x: SR() * 1300 - 110, y: SKYDEF.puffy ? (i % 2 ? 50 + SR() * 70 : 520 + SR() * 90) : 110 + SR() * 520, w: SKYDEF.puffy ? 150 + SR() * 170 : 220 + SR() * 380,
+  h: 14 + SR() * 34, v: 7 + SR() * 10, a: 0.35 + SR() * 0.45, blobs: [...Array(9)].map(() => [SR() - 0.5, SR() * 0.7, 0.35 + SR() * 0.4])})) : [];
+const stars = [...Array(140)].map(() => [SR() * 1080, SR() * 420, 0.6 + SR() * 1.4, SR() * 6]);
+let skyCv; if (SKYDEF) {skyCv = document.createElement('canvas'); skyCv.width = 1080; skyCv.height = 1920; skyCv.style.cssText = 'position:absolute;left:0;top:0'; document.body.insertBefore(skyCv, document.getElementById('gl'));}
+function drawSky(t) {const g = skyCv.getContext('2d'), W = 1080, H = 1920, D = SKYDEF; g.filter = 'none';
+  const gr = g.createLinearGradient(0, 0, 0, H); for (const [o, c] of D.stops) gr.addColorStop(o, c); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (D.stars) for (const [x, y, r, ph] of stars) {g.fillStyle = `rgba(255,255,255,${(0.25 + 0.35 * (1 - y / 420)) * (0.75 + 0.25 * Math.sin(t * 2 + ph))})`; g.beginPath(); g.arc(x, y, r, 0, PI * 2); g.fill();}
+  if (D.sun) {const [sx, sy, sr, sc, gl] = D.sun, rg = g.createRadialGradient(sx, sy, 0, sx, sy, gl); rg.addColorStop(0, `rgba(${sc},.75)`); rg.addColorStop(0.25, `rgba(${sc},.3)`); rg.addColorStop(1, `rgba(${sc},0)`);
+    g.fillStyle = rg; g.fillRect(0, 0, W, H); if (sr) {g.fillStyle = `rgba(${sc},1)`; g.beginPath(); g.arc(sx, sy, sr, 0, PI * 2); g.fill();}}
+  for (const c of clouds) {const x = c.x + c.v * t;
+    if (D.puffy) {g.filter = 'blur(4px)'; for (const [bx, by, br] of c.blobs) {const cx = x + bx * c.w, cy = c.y - by * c.w * 0.35, r = br * c.w * 0.45;
+        const rg = g.createRadialGradient(cx, cy - r * 0.3, r * 0.1, cx, cy, r); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(0.7, 'rgba(240,246,252,.85)'); rg.addColorStop(1, 'rgba(225,236,248,0)'); g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, r, 0, PI * 2); g.fill();}
+      g.fillStyle = 'rgba(180,200,225,.35)'; g.beginPath(); g.ellipse(x, c.y + c.w * 0.05, c.w * 0.5, c.w * 0.07, 0, 0, PI * 2); g.fill();}
+    else {const k = Math.min(D.streaks.length - 1, Math.floor((c.y - 110) / 520 * D.streaks.length)); g.filter = 'blur(7px)'; g.fillStyle = `rgba(${D.streaks[k]},${c.a})`; g.beginPath(); g.ellipse(x, c.y, c.w / 2, c.h / 2, 0, 0, PI * 2); g.fill();
+      g.filter = 'blur(3px)'; g.fillStyle = `rgba(255,230,200,${c.a * (D.sun ? 0.35 : 0.12)})`; g.beginPath(); g.ellipse(x, c.y + c.h * 0.25, c.w * 0.42, c.h * 0.18, 0, 0, PI * 2); g.fill();}}
+  g.filter = 'none';}
+
 // ---------- Kamera und Bild ----------
-if (CAM === '2') fitCam(cam, [...boxPts(-1.2, 1.2, 0, 0.3, -1.2, 0.45)], -16, 50, {x0: 40, x1: 1040, y0: 560, y1: 1380});
-else if (K !== '0') fitCam(cam, [...boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1)], -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440});
-else fitCam(cam, [...boxPts(-BX - 0.1, BX + 0.1, 0, 0.72, BZ0 - 0.1, BZ1 + 0.3)], -12, 56, {x0: 30, x1: 1050, y0: 560, y1: 1360});
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function camAt(t) {if (CAM === '2') return fitCam(cam, [...boxPts(-1.2, 1.2, 0, 0.3, -1.2, 0.45)], -16, 50, {x0: 40, x1: 1040, y0: 560, y1: 1380});
+  if (SKY !== '0') {const e = ease(t / 5); return fitCam(cam, [...boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1)], -22 + 8 * e, 53, {x0: 90 - 90 * e, x1: 990 + 90 * e, y0: 660 - 100 * e, y1: 1390 + 50 * e});}
+  if (K !== '0') return fitCam(cam, [...boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1)], -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440});
+  fitCam(cam, [...boxPts(-BX - 0.1, BX + 0.1, 0, 0.72, BZ0 - 0.1, BZ1 + 0.3)], -12, 56, {x0: 30, x1: 1050, y0: 560, y1: 1360});}
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
+function moveCars(t) {if (SKY === '0') return; for (const c of traffic) {const x = c.x + c.v * t;
+    for (const [im, dx, y] of [[traffic.body, 0, 0.026], [traffic.cab, -Math.cos(c.r) * 0.006, 0.052]]) {im.getMatrixAt(c.i, _m); _m.decompose(_p, _q, _s); _p.set(x + dx, y, c.z); _m.compose(_p, _q, _s); im.setMatrixAt(c.i, _m); im.instanceMatrix.needsUpdate = true;}}
+  traffic.bus.position.x = -0.06 * t;}
+window.TOTAL = SKY !== '0' ? 150 : 1;
+window.renderFrame = f => {const t = f / 30; if (skyCv) drawSky(t); camAt(t); moveCars(t); renderer.render(scene, cam);};
 if (K === '0') await overlay('light', PAL.ov);
-else {document.getElementById('vig').style.display = 'block'; await overlay((K === '1' ? 'light ' : 'dark ') + 'bold', PAL.ov, {kick: 'ISRAEL · KNESSET', small: 'Sitze hat die Koalition von Gadi Eisenkot', sub: 'Israel hat einen neuen Ministerpräsidenten, und er hat nicht einmal eine eigene Mehrheit'});}
+else {if (SKY === '0') document.getElementById('vig').style.display = 'block';
+  await overlay((K === '1' ? 'light ' : 'dark ') + 'bold', PAL.ov, {kick: 'ISRAEL · KNESSET', small: 'Sitze hat die Koalition von Gadi Eisenkot', sub: 'Israel hat einen neuen Ministerpräsidenten, und er hat nicht einmal eine eigene Mehrheit'});}
+// Mit Himmel: oben nur ein leichter Verlauf in der Himmelsfarbe, unten dunkel für den Untertitel
+if (SKYDEF) document.getElementById('shade').style.background = `linear-gradient(to bottom,rgba(${SKYDEF.top},.5) 0,rgba(${SKYDEF.top},0) 560px),linear-gradient(to top,rgba(8,12,24,.92) 0,rgba(8,12,24,.74) 330px,rgba(8,12,24,.32) 470px,rgba(8,12,24,0) 620px)`;
 // ov=0: ohne Texte und Verläufe (sauberes Bild als Vorlage für Higgsfield)
 if (Q.get('ov') === '0') for (const id of ['ov', 'shade', 'vig']) document.getElementById(id).style.display = 'none';
-renderer.render(scene, cam); window.ready = true;
+window.renderFrame(Q.has('t') ? +Q.get('t') * 30 : 150); window.ready = true;
