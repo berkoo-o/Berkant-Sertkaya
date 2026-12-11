@@ -6,7 +6,8 @@
 // draußen Vorplatz mit Wasserbecken, Rosengarten, Oliven, Zypressen und Pinien, Straße mit Autos und Bus, Parkplatz, Laternen, Bänke.
 import {THREE, setup, fitCam, canvasTex, overlay, fontsReady, T, V3, PI, R, RED, rbox, boxPts} from './common.js';
 await fontsReady();
-const Q = new URLSearchParams(location.search), PN = Q.get('p') || '1', CAM = Q.get('c') || '1';
+const Q = new URLSearchParams(location.search), PN = Q.get('p') || '1', CAM = Q.get('c') || '1', K = Q.get('k') || '0';
+// k = Kontrast (Wunsch vom 11.12.2026: „deutlich mehr Kontrast, kräftigere Typografie, Parlamentsgebäude als Mittelpunkt“): 1 hell mit harter Sonne, 2 dunkel mit Spotlicht
 const PAL = {
   1: {bg: ['#f3efe8', '#e2dbcf', '#b3a998'], ov: '241,237,230', stone: 0xe9dbc2, stone2: 0xd9c7a8, stoneC: '#e9dbc2', roof: 0xf2ece1, gravel: '#e4dac8', glass: ['#3d4f72', '#26334f'], mull: '#efe4d0',
     baseTop: '#dcc49c', ply: ['#d9c39c', '#c9ae82'], grain: [150, 110, 70], lawn: 0xb9cc9c, hedge: 0x8eaa7c, crown: [0xa7c08f, 0x96b382, 0xb4c99c], olive: [0xaab79c, 0x9cab8e], cypress: 0x6e8f6c, pine: 0x88a578,
@@ -23,9 +24,16 @@ const PAL = {
     pave: '#f3e8d6', paveJ: 'rgba(160,120,80,.22)', carpet: '#86935f', wood: ['#c99b6a', '#b68858'], accent: 0x5a6a4c, water: 0x9cc0bf, asphalt: '#bdb2a4', key: 0xffdcb4,
     cars: [0xf6efe2, 0x5a6a4c, 0xd9c8a8, 0xe9d9bd, 0x9c9a8a, 0xffffff, 0xb9a27c], figs: [0x5a6a4c, 0xf3e5ca, 0xd9b48a, 0x8c9a62, 0xf6efe2, 0xb9a27c],
     coal: [0x3f9a9e, 0xe6b23a, 0x6a8ed6, 0x7fa84e, 0xa98ad0], raam: 0xc7a06a, free: 0xfcf7ee, flowers: [0xf2b7c4, 0xfdf6e8, 0xd7c2e6]}}[PN];
+if (K !== '0') Object.assign(PAL, {coal: [0x0fa3a6, 0xf6b10f, 0x3a74e6, 0x6fbf2c, 0xa064ea], raam: 0xd69a45, carpet: '#1f2d52', glass: ['#2a3b63', '#121a30'], accent: 0x1b2647});
+if (K === '1') Object.assign(PAL, {stone: 0xf4ead8, stoneC: '#f4ead8', roof: 0xfbf7f0, baseTop: '#c2b296', lawn: 0xa3b78b, pave: '#e9e1d3'});
+if (K === '2') Object.assign(PAL, {bg: ['#2a3858', '#151d33', '#06080f'], ov: '9,12,22', stone: 0xf4ead8, stoneC: '#f4ead8', roof: 0xfbf7f0});
 
-const {renderer, scene, cam, key} = setup({exposure: 0.95, env: 0.24, key: 3.8, hemi: 0.36, sky: 0xeef2ff, ground: 0x9a8c74, shadowR: 3, keyCol: PAL.key});
-key.position.set(-6, 7.5, 5.5); key.target.position.set(0, 0, 0.3); Object.assign(key.shadow.camera, {left: -4.8, right: 4.8, top: 4.8, bottom: -4.8, far: 30});
+const LT = {'0': {exposure: 0.95, env: 0.24, key: 3.8, hemi: 0.36, shadowR: 3}, '1': {exposure: 1.0, env: 0.14, key: 5.6, hemi: 0.14, shadowR: 1.2}, '2': {exposure: 1.05, env: 0.05, key: 0.9, hemi: 0.05, shadowR: 1.2}}[K];
+const {renderer, scene, cam, key} = setup({...LT, sky: 0xeef2ff, ground: 0x9a8c74, keyCol: PAL.key});
+key.position.set(-6, 7.5, 5.5); key.target.position.set(0, 0, 0.3); if (K !== '0') key.position.set(-5.5, 6.2, 3.2);
+// Spotlicht auf das Gebäude, damit es der hellste Punkt im Bild ist (nur bei k=1|2)
+if (K !== '0') {const sp = new THREE.SpotLight(K === '2' ? 0xfff0dc : 0xffffff, K === '2' ? 520 : 90, 18, K === '2' ? 0.3 : 0.4, 0.55, 2); sp.position.set(1.4, 7.8, 4.6); sp.target.position.set(0, 0.2, -0.15);
+  if (K === '2') {sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; sp.shadow.radius = 1.5;} scene.add(sp, sp.target);} Object.assign(key.shadow.camera, {left: -4.8, right: 4.8, top: 4.8, bottom: -4.8, far: 30});
 scene.background = canvasTex(1080, 1920, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h * 0.52, 60, w / 2, h * 0.52, h * 0.72);
   gr.addColorStop(0, PAL.bg[0]); gr.addColorStop(0.5, PAL.bg[1]); gr.addColorStop(1, PAL.bg[2]); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
 const mcache = {}, mat = (c = 0xf4f2ee, r = 0.85, m = 0) => mcache[c + '_' + r + '_' + m] ??= new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: m});
@@ -284,6 +292,10 @@ inst(new THREE.CylinderGeometry(0.008, 0.012, 0.32, 8), trunkM, pineT); inst(new
 
 // ---------- Kamera und Bild ----------
 if (CAM === '2') fitCam(cam, [...boxPts(-1.2, 1.2, 0, 0.3, -1.2, 0.45)], -16, 50, {x0: 40, x1: 1040, y0: 560, y1: 1380});
+else if (K !== '0') fitCam(cam, [...boxPts(-BX, BX, 0, 0.74, BZ0, BZ1 + 0.1)], -14, 53, {x0: 0, x1: 1080, y0: 560, y1: 1440});
 else fitCam(cam, [...boxPts(-BX - 0.1, BX + 0.1, 0, 0.72, BZ0 - 0.1, BZ1 + 0.3)], -12, 56, {x0: 30, x1: 1050, y0: 560, y1: 1360});
-await overlay('light', PAL.ov);
+if (K === '0') await overlay('light', PAL.ov);
+else {document.getElementById('vig').style.display = 'block'; await overlay((K === '1' ? 'light ' : 'dark ') + 'bold', PAL.ov, {kick: 'ISRAEL · KNESSET', small: 'Sitze hat die Koalition von Gadi Eisenkot', sub: 'Israel hat einen neuen Ministerpräsidenten, und er hat nicht einmal eine eigene Mehrheit'});}
+// ov=0: ohne Texte und Verläufe (sauberes Bild als Vorlage für Higgsfield)
+if (Q.get('ov') === '0') for (const id of ['ov', 'shade', 'vig']) document.getElementById(id).style.display = 'none';
 renderer.render(scene, cam); window.ready = true;
