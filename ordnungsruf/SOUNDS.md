@@ -1,6 +1,6 @@
 # Ordnungsruf – Sounds
 
-Alle Zeiten sind Stimm-Zeiten (im Video + 0,15 s). Gemischt mit `audio_ordnungsruf.py`, Dateien in `ordnungsruf/sfx/epidemic/` (nicht im Repository).
+Alle Zeiten sind Stimm-Zeiten der ersten Fassung (im Video + 0,15 s). Seit Fassung 2 (neuer Einstieg) liegt alles ab „Wer im Bundestag beleidigt …“ 1,72 s später; `audio_ordnungsruf.py` rechnet das mit `N()` um. Neu in Fassung 2: leiser Klick, wenn die Nadel nach dem Geld-Abschnitt verschwindet. Gemischt mit `audio_ordnungsruf.py`, Dateien in `ordnungsruf/sfx/epidemic/` (nicht im Repository).
 
 | Datei | Quelle | ID | Einsatz |
 |---|---|---|---|

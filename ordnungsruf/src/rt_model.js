@@ -151,7 +151,9 @@ export function buildReichstag(scene) {
   // Adlerwand, seitliche Rückwände und flaches Dach dahinter (darauf steht die Kuppel)
   add(root, new THREE.BoxGeometry(1.5, WH - HF, 0.04), [S1, S1, S1, S1, mat(0xffffff, 0.85, {map: canvasTex(1024, 376, eagleDraw)}), S1], 0, (WH + HF) / 2, EZ0 - 0.02);
   for (const sx of [-1, 1]) add(root, new THREE.BoxGeometry(HX - 0.75, WH - HF, 0.04), [S1, S1, S1, S1, intMat, S1], sx * (HX + 0.75) / 2, (WH + HF) / 2, EZ0 - 0.02);
-  add(root, new THREE.BoxGeometry(2 * HX, 0.075, EZ0 - HZ0), mat(0x76849a, 0.65), 0, WH + 0.0075, (HZ0 + EZ0) / 2);
+  // Dach 6 mm hinter der Wandfront, sonst liegen beide Vorderflächen genau aufeinander und flackern
+  // und 4 mm höher als die Gesimse der Flügel, damit die Oberseiten nicht bündig aufeinanderliegen
+  add(root, new THREE.BoxGeometry(2 * HX, 0.079, EZ0 - 0.006 - HZ0), mat(0x76849a, 0.65), 0, WH + 0.0095, (HZ0 + EZ0 - 0.006) / 2);
   // Dachaufbauten: Oberlichter und Lüftungskästen
   for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) {add(root, rbox(0.34, 0.03, 0.14, 0.006), mat(0x3f8f95, 0.12, {metalness: 0.2}), sx * (1.32 + 0), WH + 0.06, HZ0 + 0.18 + k * 0.3);}
   add(root, rbox(1.0, 0.1, 0.26, 0.01), mat(0xbfc6d0, 0.7), 0, HF + 0.05, EZ0 + 0.22);
@@ -170,7 +172,7 @@ export function buildReichstag(scene) {
   const span = A1 - A0 - GAP * (PARTIES.length - 1), wedges = []; {let a = A0; for (const p of PARTIES) {const da = span * p[1] / TOT; wedges.push([a, a + da, p[2], p[0]]); a += da + GAP;}}
   const seats = [], ROWS = 7, stepM = mat(0xe3e7ed, 0.9), riser = mat(0xc6ccd6, 0.9), desk = mat(0x4a5262, 0.45);
   riser.side = THREE.DoubleSide; desk.side = THREE.DoubleSide;
-  const RAD = r => 0.56 + r * 0.105, RY = r => HF + r * 0.028;
+  const RAD = r => 0.56 + r * 0.105, RY = r => HF + 0.002 + r * 0.028; // 2 mm über dem Saalboden, sonst flackert die unterste Stufe
   for (let r = 0; r < ROWS; r++) {const rad = RAD(r), y = RY(r);
     add(root, arcBand(CZ, EZ, rad - 0.0525, rad + 0.0525, A0 - 0.02, A1 + 0.02, y, 96), stepM);
     add(root, arcWall(CZ, EZ, rad + 0.0525, A0 - 0.02, A1 + 0.02, r < ROWS - 1 ? y : HF, r < ROWS - 1 ? y + 0.028 : y, 96), riser);
