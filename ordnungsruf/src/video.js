@@ -9,7 +9,7 @@ const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), VO
 await Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '600 40px "Inter Tight"', '800 100px "Inter Tight"'].map(f => document.fonts.load(f)));
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a)), lerp = (a, b, u) => a + (b - a) * u;
 const sm = u => u * u * (3 - 2 * u), eio = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, eo = u => 1 - Math.pow(1 - u, 3);
-// Neuer Einstieg (11.12.2026): „Ordnungsruf im Bundestag!“ vorneweg, danach ab „Wer im Bundestag …“ die alte Aufnahme 1,72 s später.
+// Neuer Einstieg (11.12.2026): „Ordnungsruf im Bundestag.“ vorneweg (ruhig neu gesprochen, Take 2 „calm“), danach ab „Wer im Bundestag …“ die alte Aufnahme 1,72 s später.
 // Alle Zeiten unten stehen in der alten Stimm-Zeit; R rechnet neue Zeit in alte um (im Einstieg 2,32 s Versatz, danach weich auf 1,72 s).
 const HOOK_D0 = 2.32, HOOK_D1 = 1.72, R = vn => vn - lerp(HOOK_D0, HOOK_D1, sm(seg(vn, 7.55, 9.3)));
 const WORDS = (await (await fetch('./voice/words.json')).json()).words.map(w => ({...w, start: R(w.start), end: R(w.end)}));
@@ -153,7 +153,7 @@ const SRCS = [[-1, 36.55, 'Quellen: Deutscher Bundestag, Geschäftsordnung (Druc
   [54.82, 68.8, 'Quellen: Bundestagsverwaltung (dpa), Bild-Auswertung · Sitzordnung vereinfacht'], [68.8, 85.9, 'Quellen: Deutscher Bundestag, ZDFheute · Modell vereinfacht'],
   [85.9, OUT0, 'Stand: 11.12.2026 · Modell vereinfacht']];
 const W_ = WORDS.filter(w => !w.text.startsWith('[') && !w.text.endsWith(']'));
-const SUBS = (() => {const groups = ['Ordnungsruf im Bundestag!', 'Gerade erst hat ein Abgeordneter', '2.000 Euro Strafe bekommen,', 'und zwar für Zwischenrufe.', 'Wie kann das sein?',
+const SUBS = (() => {const groups = ['Ordnungsruf im Bundestag.', 'Gerade erst hat ein Abgeordneter', '2.000 Euro Strafe bekommen,', 'und zwar für Zwischenrufe.', 'Wie kann das sein?',
   'Wer im Bundestag beleidigt oder die Sitzung stört,', 'bekommt vom Präsidium einen Ordnungsruf.', 'Das ist eine offizielle Rüge,', 'die im Protokoll festgehalten wird.',
   'Wer während seiner Rede dreimal zur Ordnung gerufen wird,', 'verliert das Wort.', 'Und seit November 2025 kostet es auch Geld:', 'Wer innerhalb von drei Sitzungswochen',
   'drei Ordnungsrufe sammelt,', 'zahlt in der Regel 2.000 Euro,', 'beim nächsten Mal 4.000.', 'Bei groben Verstößen kann man sogar', 'für bis zu 30 Sitzungstage ausgeschlossen werden.',

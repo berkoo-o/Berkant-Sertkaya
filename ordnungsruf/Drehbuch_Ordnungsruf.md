@@ -4,7 +4,7 @@ Arbeitstitel: „Was kostet Pöbeln im Bundestag?“ Länge etwa 80 Sekunden (ru
 
 ## A Drei Hook-Varianten
 
-1. „Ordnungsruf im Bundestag! Gerade erst hat ein Abgeordneter zweitausend Euro Strafe bekommen, und zwar für Zwischenrufe. Wie kann das sein?“
+1. „Ordnungsruf im Bundestag. Gerade erst hat ein Abgeordneter zweitausend Euro Strafe bekommen, und zwar für Zwischenrufe. Wie kann das sein?“
 2. „‚Mit Verlaub, Herr Präsident, Sie sind ein …‘ [Piep] Das ist der berühmteste Ausraster in der Geschichte des Bundestags.“
 3. „Im Bundestag wird heute fast dreimal so oft zur Ordnung gerufen wie noch vor ein paar Jahren. Aber wer bekommt die meisten Ordnungsrufe?“
 
@@ -15,6 +15,8 @@ Variante 1. Sie ist ganz aktuell (Regierungsbefragung am 9. Dezember 2026), nenn
 Geändert am 11.12.2026: „Gerade erst“ statt „Diese Woche“, damit der Einstieg auch nach dem 14.12. noch stimmt. Schlussfrage ohne A/B, offen nach der Meinung (Wunsch des Nutzers).
 
 Geändert am 11.12.2026 (Fassung 2): Der Einstieg beginnt mit „Ordnungsruf im Bundestag!“ (Wunsch des Nutzers). Nur dieser Satz ist neu gesprochen (Take 2), ab „Wer im Bundestag beleidigt …“ läuft die alte Aufnahme 1,72 s später weiter.
+
+Geändert am 11.12.2026 (Fassung 3): Der erste Satz klang zu aufgeregt. „Ordnungsruf im Bundestag.“ ist jetzt ruhig neu gesprochen (Tag [calm], Take 2) und an derselben Stelle eingesetzt; ab „Gerade erst …“ bleibt alles gleich. Untertitel mit Punkt statt Ausrufezeichen. Neu gerendert wurden nur die ersten 3 Sekunden, der Rest stammt aus dem PC-Render.
 
 ## C Drehbuch
 
@@ -36,7 +38,7 @@ Geändert am 11.12.2026 (Fassung 2): Der Einstieg beginnt mit „Ordnungsruf im 
 Das Schimpfwort am Ende des Fischer-Zitats spricht Tom aus, im Mix wird es durch einen Piepton ersetzt (Wortzeit aus der Transkription). Alle Zahlen werden ausgesprochen.
 
 ```
-[curious] Ordnungsruf im Bundestag! [short pause] Gerade erst hat ein Abgeordneter zweitausend Euro Strafe bekommen, und zwar für Zwischenrufe. [short pause] Wie kann das sein?
+[calm] Ordnungsruf im Bundestag. [short pause] Gerade erst hat ein Abgeordneter zweitausend Euro Strafe bekommen, und zwar für Zwischenrufe. [short pause] Wie kann das sein?
 [explaining] Wer im Bundestag beleidigt oder die Sitzung stört, bekommt vom Präsidium einen Ordnungsruf. Das ist eine offizielle Rüge, die im Protokoll festgehalten wird.
 Wer während seiner Rede dreimal zur Ordnung gerufen wird, verliert das Wort. Und seit November 2025 kostet es auch Geld: Wer innerhalb von drei Sitzungswochen drei Ordnungsrufe sammelt, zahlt in der Regel zweitausend Euro, beim nächsten Mal viertausend. Bei groben Verstößen kann man sogar für bis zu dreißig Sitzungstage ausgeschlossen werden.
 [curious] Und gerufen wird immer öfter. [explaining] Von 2017 bis 2021 gab es knapp fünfzig Ordnungsrufe. In der Wahlperiode danach waren es hundertfünfunddreißig, also fast dreimal so viele. Den Rekord hält der allererste Bundestag ab 1949 mit hundertsechsundfünfzig.
