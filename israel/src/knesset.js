@@ -2,6 +2,7 @@
 // und gibt die Teile zurück, die der Stiltest (s1n.js) und das Video (video.js) animieren.
 // p = Farbwelt (1 Sand & Navy, 2 Weiß & Salbei, 3 Jerusalem-Stein & Olive), k = Kontrast (0 normal, 1 hell, 2 dunkel mit Spot), sky = Himmel (0 keiner, 1 Abendrot, 2 Blaue Stunde, 3 heller Tag).
 import {THREE, setup, canvasTex, fontsReady, T, V3, PI, R, RED, rbox, glowSprite} from './common.js';
+const Q0 = new URLSearchParams(location.search);
 export async function buildKnesset(o = {}) {
 await fontsReady();
 const PN = String(o.p ?? '1'), K = String(o.k ?? '0'), SKY = String(o.sky ?? '0');
@@ -238,7 +239,7 @@ for (let i = 0; i < ROWS; i++) {const b = add(new THREE.BoxGeometry(0.014, 0.005
     {const gl = new THREE.MeshStandardMaterial({color: 0xe8f2f8, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.45}); const gs = add(new THREE.CylinderGeometry(0.0036, 0.003, 0.011, 16), gl, 0.0475, 0.051, -0.008, g); gs.castShadow = false;
       add(new THREE.CylinderGeometry(0.0031, 0.0028, 0.007, 16), new THREE.MeshStandardMaterial({color: 0xbfd9e6, roughness: 0.1, transparent: true, opacity: 0.6}), 0.0475, 0.049, -0.008, g).castShadow = false;}
     // Redner hinter dem Pult, Blick in den Saal (+z)
-    const SUIT = mat(0x1f2638, 0.7), TROU = mat(0x1a2030, 0.7), SHOE = mat(0x15171c, 0.35), SKIN = mat(0xdcb393, 0.75), HAIR = mat(0xc4c1bb, 0.95), SHIRT = mat(0xf7f6f2, 0.8), TIE = mat(0x52688f, 0.6);
+    const SUIT = mat(0x1f2638, 0.7), TROU = mat(0x1a2030, 0.7), SHOE = mat(0x15171c, 0.35), SKIN = mat(0xdcb393, 0.75), HAIR = mat(0x8e8a85, 0.95), EYE = mat(0x2a2420, 0.4), SHIRT = mat(0xf7f6f2, 0.8), TIE = mat(0x52688f, 0.6);
     const limb = (a, b, r, m) => {const d = b.clone().sub(a), o = add(new THREE.CapsuleGeometry(r, Math.max(0.0001, d.length() - 2 * r), 4, 10), m, 0, 0, 0, g); o.position.copy(a).add(b).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); return o;};
     const fz = -0.036;
     for (const sx of [-1, 1]) {add(rbox(0.0062, 0.0035, 0.012, 0.0015), SHOE, sx * 0.0046, 0.00175, fz + 0.002, g); limb(V3(sx * 0.0046, 0.004, fz), V3(sx * 0.0048, 0.034, fz), 0.0036, TROU);}
@@ -257,9 +258,11 @@ for (let i = 0; i < ROWS; i++) {const b = add(new THREE.BoxGeometry(0.014, 0.005
     // Hals, Kopf, Ohren, Nase, grauer Haarkranz (Glatze oben), keine Brille
     add(new THREE.CylinderGeometry(0.0042, 0.0046, 0.007, 12), SKIN, 0, 0.0735, fz, g);
     {const hz = fz + 0.0006, hy = 0.0838; const hd = add(new THREE.SphereGeometry(0.0094, 24, 18), SKIN, 0, hy, hz, g); hd.scale.set(0.95, 1.1, 1.0);
-      const hr = add(new THREE.SphereGeometry(0.0098, 24, 18, 0.5 * PI + 0.55, 2 * PI - 1.1, 0.4 * PI, 0.3 * PI), HAIR, 0, hy, hz - 0.0003, g); hr.scale.set(0.97, 1.1, 1.0);
+      const hr = add(new THREE.SphereGeometry(0.0098, 24, 18, PI - 0.22, PI + 0.44, 0.42 * PI, 0.28 * PI), HAIR, 0, hy, hz - 0.0003, g); hr.scale.set(0.97, 1.1, 1.0);
       for (const sx of [-1, 1]) {const e = add(new THREE.SphereGeometry(0.0022, 10, 8), SKIN, sx * 0.0095, hy - 0.0006, hz, g); e.scale.set(0.45, 1, 0.75);}
-      const n = add(new THREE.ConeGeometry(0.0016, 0.0032, 8), SKIN, 0, hy - 0.0012, hz + 0.0097, g); n.rotation.x = PI / 2;}}
+      const n = add(new THREE.ConeGeometry(0.0016, 0.0032, 8), SKIN, 0, hy - 0.0012, hz + 0.0097, g); n.rotation.x = PI / 2;
+      // kleine dunkle Augen wie bei bemalten Modellfiguren
+      if (!Q0.has('noeyes')) for (const sx of [-1, 1]) {const ey = add(new THREE.SphereGeometry(0.00075, 10, 8), EYE, sx * 0.0031, hy + 0.0009, hz + 0.0086, g); ey.scale.set(1, 1.15, 0.6);}}}
   add(new THREE.BoxGeometry(0.5, 0.11, 0.006), tmat(screen, 0.4), 0, PD + 0.11, HZ0 + 0.004);}
 // Besuchertribünen links und rechts: drei Stufen mit Bänken und Besuchern, Glasbrüstung
 {const fl = [], hd = []; const gl = new THREE.MeshStandardMaterial({color: 0xdfeaf0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3});
