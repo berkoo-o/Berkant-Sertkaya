@@ -1,0 +1,53 @@
+// Modell-Motive (statt Knete) für die Galerie-Thumbnails: node thumbs/modell_render.mjs <name> [cam.json]
+// Öffnet die Videoseite als Standbild, blendet Hintergrund, Bodenschatten, Texte und die anderen Stationen aus und rendert das Modell freigestellt
+// nach thumbs/motive_modell/<name>.png (transparent, 1800 × 1800 in doppelter Auflösung). Danach: node thumbs/render_galerie_alle.mjs <name> mit DIR=motive_modell.
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const CFG = {
+  // 100-Tage-Plan: Landtag mit Punkteplan und Kalender, nach beiden Haken (v = 50); nur die erste Station auf einem kurzen Birkensockel
+  hunderttage: {url: 'hunderttage/plan.html?t=50', hideX: 2.95, board: {w: 16.5, x0: -3.1, x1: 3.2}, cam: {dir: [-0.42, 0.62, 0.92], fov: 26}},
+  // Ordnungsruf: Reichstag mit roter Nadel und dem Geldstapel im Saal (alte Zeit ≈ 31,4 s); Statistik-Sockel rechts ausgeblendet
+  ordnungsruf: {url: 'ordnungsruf/video.html?t=33.1', hideX: 3.3, cam: {dir: [-0.5, 1.05, 0.85], fov: 26}},
+};
+const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
+if (process.argv[3]) cfg.cam = JSON.parse(process.argv[3]);
+const S = 1800, PR = 2, out = process.env.OUT || `thumbs/motive_modell/${name}.png`;
+const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const p = await b.newPage({viewport: {width: S, height: S}, deviceScaleFactor: 1}); p.on('pageerror', e => console.log('ERR', e.message));
+await p.goto('http://localhost:8780/' + cfg.url); await p.waitForFunction('window.ready===true', null, {timeout: 300000});
+const info = await p.evaluate(async ({cfg, S, PR}) => {
+  const {renderer, scene, cam} = window.DBG, THREE = window.DBG.THREE || (await import('three'));
+  document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:transparent!important;overflow:hidden}body>*:not(#gl){display:none!important}#gl{left:0;top:0}</style>');
+  scene.background = null; let hidden = 0;
+  const box = new THREE.Box3(), c = new THREE.Vector3();
+  for (const o of [...scene.children]) {
+    if (o.isLight || o.isCamera) continue;
+    if (o.isMesh && o.material && o.material.isShadowMaterial) {o.visible = false; continue;}
+    if (cfg.board && o.isMesh && o.geometry.type === 'BoxGeometry' && Math.abs(o.geometry.parameters.width - cfg.board.w) < 0.01) {
+      const P = o.geometry.parameters, w = cfg.board.x1 - cfg.board.x0, k = w / P.width;
+      o.geometry = new THREE.BoxGeometry(w, P.height, P.depth); o.position.x = (cfg.board.x0 + cfg.board.x1) / 2;
+      o.material = o.material.map(m => {const n = m.clone(); if (m.map) {n.map = m.map.clone(); n.map.repeat.set(m.map.repeat.x * k, m.map.repeat.y); n.map.needsUpdate = true;} return n;});
+      continue;}
+    box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(c);
+    if (c.x > cfg.hideX) {o.visible = false; hidden++; continue;}
+    // flache Bodenschilder (Beschriftungen auf dem Weg) weglassen
+    if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.rotation.x + Math.PI / 2) < 1e-3 && o.position.y < 0.03 && o.position.y > 0) {o.visible = false; hidden++;}
+  }
+  renderer.setPixelRatio(PR); renderer.setSize(S, S, true);
+  cam.aspect = 1; cam.fov = cfg.cam.fov; cam.updateProjectionMatrix(); scene.updateMatrixWorld(true);
+  // Kamera so weit zurücksetzen, dass alle sichtbaren Teile mit Rand ins Bild passen, und das Modell mittig rücken
+  const pts = [], bb = new THREE.Box3(), all = new THREE.Box3();
+  scene.traverse(o => {if (!o.isMesh || o.isInstancedMesh) return; let vis = true; o.traverseAncestors(a => {if (!a.visible) vis = false;}); if (!vis || !o.visible) return;
+    o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (bb.isEmpty() || bb.getSize(c).length() > 30) return; all.union(bb);
+    for (let i = 0; i < 8; i++) pts.push(new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z));});
+  const dir = new THREE.Vector3(...cfg.cam.dir).normalize(), tgt = all.getCenter(new THREE.Vector3()), q = new THREE.Vector3(), M_ = 1 - (cfg.cam.margin ?? 0.04);
+  const place = d => {cam.position.copy(tgt).addScaledVector(dir, d); cam.lookAt(tgt); cam.updateMatrixWorld(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    for (const p of pts) {q.copy(p).project(cam); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);} return {x0, x1, y0, y1};};
+  const fitD = () => {let lo = 0.5, hi = 80; for (let i = 0; i < 40; i++) {const m = (lo + hi) / 2, e = place(m); if (Math.max(-e.x0, e.x1, -e.y0, e.y1) > M_) lo = m; else hi = m;} return hi;};
+  let d = fitD();
+  for (let k = 0; k < 4; k++) {const e = place(d), hh = d * Math.tan(cam.fov * Math.PI / 360), right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    tgt.addScaledVector(right, (e.x0 + e.x1) / 2 * hh).addScaledVector(up, (e.y0 + e.y1) / 2 * hh); d = fitD();}
+  const e = place(d); renderer.render(scene, cam); return {hidden, d: +d.toFixed(2), tgt: tgt.toArray().map(v => +v.toFixed(2)), ext: [e.x0, e.x1, e.y0, e.y1].map(v => +v.toFixed(3))};
+}, {cfg, S, PR});
+await p.screenshot({path: out, omitBackground: true, clip: {x: 0, y: 0, width: S, height: S}});
+console.log('ok', name, out, JSON.stringify(info)); await b.close();

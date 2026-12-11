@@ -6,6 +6,7 @@
 
 Der Nutzer hat am 03.12.2026 einen neuen Chat begonnen, damit weniger Nutzungsguthaben verbraucht wird. Der alte Chat hat zuletzt das Inflationsvideo fertig gemacht, alles ist auf dem Branch `claude/nice-galileo-neyrpn` gepusht, und es läuft kein Auftrag mehr.
 
+- **Thumbnails ohne Knete (11.12.2026):** Der Nutzer wollte beim 100-Tage-Plan und beim Ordnungsruf „nicht Knet Model“, das Layout Galerie A bleibt. Motiv ist jetzt das echte 3D-Modell aus dem Video, freigestellt gerendert mit `node thumbs/modell_render.mjs <name>` (Einstellungen in `CFG`: Standbild-Zeit, ausgeblendete Stationen, Kamerarichtung; die Kamera passt sich selbst an) nach `thumbs/motive_modell/`, dann `DIR=motive_modell node thumbs/render_galerie_alle.mjs <name>`. Die Knete-Fassungen liegen in der Git-Historie. Ob das der neue Standard wird, hat der Nutzer noch nicht gesagt; CLAUDE.md ist deshalb noch unverändert.
 - **Zuletzt fertig:** „So viel ist dein Geld in 10 Jahren noch wert“ (`inflation/`), vom PC gerendert, geprüft und mit Thumbnail und Texten geschickt. Upload-Paket `upload/Inflation/`. Der Nutzer lädt selbst hoch.
 - **Davor fertig:** Steuergeld (`steuern/`, Upload-Paket `upload/Steuergeld/`) und Autokosten (`auto/`).
 - **Wartet auf den Nutzer:** Feld-Video „Gleiche Farbe“ (`schatten/`) braucht noch ein „Go“ zum Rendern; alles andere unter „Offene Punkte“.

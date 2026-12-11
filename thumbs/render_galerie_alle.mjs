@@ -3,8 +3,10 @@ import {chromium} from 'playwright';
 import fs from 'node:fs';
 const ALL = ['gesetze', 'vermoegen', 'bankrun1', 'bankrun2', 'geldautomat', 'strom', 'rundfunk', 'merz', 'jahr2027', 'paket', 'tuev', 'umwelt', 'autobahn', 'benzin', 'kennzeichen', 'wasserscheide', 'genz', 'blackfriday', 'brutto', 'weihnachtsgeld', 'gluehwein', 'gutschein'];
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
-fs.mkdirSync('thumbs/final', {recursive: true});
+// DIR=motive_modell: Motiv aus thumbs/<DIR>/ statt motive_knete; OUTDIR: Zielordner (Standard thumbs/final)
+const DIR = process.env.DIR || '', OUTDIR = process.env.OUTDIR || 'thumbs/final';
+fs.mkdirSync(OUTDIR, {recursive: true});
 const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1080, height: 1920}}); p.on('pageerror', e => console.log('ERR', e.message));
-for (const n of names) {await p.goto(`http://localhost:8780/thumbs/galerie.html?v=${n}`); await p.waitForFunction('window.ready===true', null, {timeout: 60000});
-  await p.screenshot({path: `thumbs/final/Thumbnail_${n}.png`}); console.log('ok', n);}
+for (const n of names) {await p.goto(`http://localhost:8780/thumbs/galerie.html?v=${n}${DIR ? '&dir=' + DIR : ''}`); await p.waitForFunction('window.ready===true', null, {timeout: 60000});
+  await p.screenshot({path: `${OUTDIR}/Thumbnail_${n}.png`}); console.log('ok', n);}
 await b.close();

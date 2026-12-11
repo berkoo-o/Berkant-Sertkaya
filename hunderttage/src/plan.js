@@ -391,7 +391,7 @@ function setT(v) {
 
 // ------------------------------------------------------------------ Render-Schnittstelle und Prüfungen
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
-window.setT = setT;
+window.setT = setT; window.DBG = {renderer, scene, cam, key, THREE};   // für die Thumbnail-Motive (thumbs/modell_render.mjs)
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 window.EVENTS = {items: ITEM_T, ticks: TICKS, flips: FLIPS.map(f => f[0]), tags: TAGS.map(t => t.t)};

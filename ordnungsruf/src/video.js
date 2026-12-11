@@ -243,7 +243,7 @@ function setT(v) {
 
 // ------------------------------------------------------------------ Render-Schnittstelle und Prüfungen
 window.TOTAL = Math.round((END_V + HOOK_D1 + VO) * FPSQ);
-window.setT = vn => setT(R(vn)); window.R = R; window.DBG = {renderer, scene, cam, key, M};
+window.setT = vn => setT(R(vn)); window.R = R; window.DBG = {renderer, scene, cam, key, M, THREE};
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 window.renderFrame = f => {setT(R(f / FPSQ - VO)); renderer.render(scene, cam);};
 // Kollisionsprüfung: bewegte Teile (Nadel im Fall, Glocke, Blatt, Scheine, Zähler, Blasen) gegen alle anderen Teile; Kamera-Abstand zu allen Teilen
