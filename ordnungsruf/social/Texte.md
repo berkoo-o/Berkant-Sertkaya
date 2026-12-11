@@ -1,8 +1,8 @@
 # Texte zum Hochladen – „Ordnungsruf im Bundestag“
 
-Stand: 11.12.2026 · Video: Knete-Plenarsaal mit fünf Stationen (etwa 80 s) · Thumbnail folgt
+Stand: 11.12.2026 · Video: Architekturmodell des Reichstags (95,6 s) · Thumbnail: `social/Thumbnail_ordnungsruf.png`
 
-Das Video endet mit der offenen Frage, was die Zuschauer von 2.000 Euro Strafe für Zwischenrufe halten (ohne A/B, Wunsch vom 11.12.2026). Deshalb steht dieselbe Frage auch im Text und im angepinnten Kommentar. Das Thema ist politisch, die Texte nennen deshalb nur belegte Zahlen und bewerten keine Partei. Wird das Video erst nach dem 14.12.2026 hochgeladen, bitte „diese Woche“ durch „am 9. Dezember“ ersetzen.
+Das Video endet mit der offenen Frage, was die Zuschauer von 2.000 Euro Strafe für Zwischenrufe halten (ohne A/B, Wunsch vom 11.12.2026). Deshalb steht dieselbe Frage auch im Text und im angepinnten Kommentar. Das Thema ist politisch, die Texte nennen deshalb nur belegte Zahlen und bewerten keine Partei.
 
 ## TikTok – Titel
 

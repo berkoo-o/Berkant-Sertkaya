@@ -16,15 +16,17 @@ Geändert am 11.12.2026: „Gerade erst“ statt „Diese Woche“, damit der Ei
 
 ## C Drehbuch
 
-| Zeit (geschätzt) | Bild | Ton |
+| Zeit | Bild | Ton |
 |---|---|---|
-| 0–6 s | Nahaufnahme Rednerpult aus Knete, im Hintergrund das Präsidium. Die Präsidentin läutet die Glocke, ein roter Stempel knallt „Ordnungsruf“ auf ein Blatt. Große Zahl „2.000 €“. | Hook |
-| 6–14 s | Die Kamera zieht auf: der Plenarsaal im Halbkreis. Über einem Sitz ploppt der rote Stempel auf, das Blatt wandert ins Protokoll-Buch. Titel „Ordnungsruf“. | Was ein Ordnungsruf ist |
-| 14–32 s | Station 2, die Stufenleiter: drei Stempel auf dem Pult, das Mikrofon klappt weg („Wort entzogen“). Ein Kalender mit drei Sitzungswochen, dann eine Klapptafel „2.000 €“, die auf „4.000 €“ kippt. Zum Schluss geht eine Figur durch die Saaltür, daneben „bis zu 30 Sitzungstage“. | Regeln und Strafen |
-| 32–48 s | Station 3, die Statistik: drei Säulen aus gestapelten roten Stempelblättern wachsen nacheinander. „2017–21: knapp 50“, „2021–25: 135“, dahinter etwas abgesetzt „1949–53: 156 (Rekord)“. | Entwicklung |
-| 48–60 s | Station 4, die Sitzverteilung: Halbkreis aus Knetblöcken in Pastelltönen mit kleinen Namensschildern. 63 kleine Stempel fliegen in die Blöcke, 39 landen beim Block „AfD“. Danach blendet „21. Wahlperiode: AfD und Linke vorn“ ein. | Wer sie bekommt |
-| 60–72 s | Station 5, die Rekorde: ein Stapel aus 58 Stempelblättern mit Namensschild „Herbert Wehner, SPD“. Dann ein älteres Rednerpult mit Schild „1984“, eine Figur geht zur Tür, Sprechblase mit Zensurbalken und Piep. | Rekordhalter und Fischer-Satz |
-| 72–80 s | Die Kamera zeigt alle Stationen auf der Knetplatte, offene Frage „Eure Meinung?“, dann die schlichte 2D-Outro. | Schlussfrage |
+| 0–6 s | Ganzer Reichstag von oben, rote Nadel fällt in einen Platz bei den Linken, „2.000 €“ | Hook |
+| 6–11 s | Näher am Saal, Sprechblasen „!“ und „!?“ über mehreren Fraktionen, Titel „Ordnungsruf“ | Was ein Ordnungsruf ist |
+| 11–21 s | Präsidium: Glocke läutet, Protokollblatt steigt auf, dreimal Glocke, Mikrofon geht aus | Protokoll, Wort entzogen |
+| 21–32 s | Saalmitte: Zähler 1–2–3, Geldbündel fallen, Ausschluss-Leiste „30 Sitzungstage“ | 2.000 €, 4.000 €, Ausschluss |
+| 32–55 s | Kamera hebt sich zum Statistik-Sockel: Stapel „~50“, „135“, „156“ wachsen zu den Zahlen | Entwicklung |
+| 55–69 s | Saal mit Fraktionsfarben, erst AfD, dann AfD und Linke hervorgehoben | Wer die meisten bekommt |
+| 69–75 s | Stapel „58“ mit Schild „Herbert Wehner“ neben „156“ | Persönlicher Rekord |
+| 75–86 s | Präsidium, Zitat-Karte Fischer 1984, Schimpfwort als schwarzer Balken mit Piep | Berühmtester Satz |
+| 86–95,6 s | Ganzes Modell mit Statistik-Sockel, Frage-Karte „Und was ist eure Meinung?“, schlichte 2D-Outro | Schlussfrage |
 
 ## D Sprechertext für Tom (ElevenLabs „Tom Magic“, eleven_v4)
 
@@ -66,11 +68,15 @@ Die meisten Ordnungsrufe bekommt die AfD. Zur Halbzeit der letzten Wahlperiode g
 ## G Animations- und Kameraanweisungen
 
 - Kamera: ruhige Fahrt mit `fit()` zwischen festen Einstellungen, keine Schnitte, leichte Atembewegung.
+- Weite Fahrten (Saal ↔ Statistik-Sockel): Kamera hebt sich im Bogen, nicht flach an Seitenflügel und Bäumen vorbei.
+- Lange Einstellungen (Saal 56–69 s, Präsidium 76–85 s): langsame Drift um wenige Grad.
+- Sprechblasen „!“ und „!?“: erst am markierten Platz, dann kurz bei AfD, Union und Grünen (Zwischenrufe kommen von überall).
+- Zähler 1–2–3 über dem Tisch beim „dritten Ordnungsruf“, danach fallen die Geldbündel.
 - Nadel: fällt mit zwei kleinen Aufsetzern in den Platz (0,75–1,55 s).
 - Glocke: hebt sich, schwingt, setzt ab; einmal bei „Ordnungsruf“, dreimal beim Zählen.
 - Protokollblatt: ploppt über dem Stenografentisch auf, schwebt leicht, kein Kontakt mit Pult oder Glocke.
 - Geldbündel: fallen in zwei Stapeln nebeneinander, Abstand zu Tisch und erster Reihe geprüft.
-- Stapel: wachsen von unten, Zahl ploppt oben auf, Schild erscheint mit dem Stapel; seitliche Zahlen und Schilder blenden vor der Wehner-Einstellung aus, damit nichts angeschnitten ist.
+- Stapel: Schild zuerst, Stapel wächst während „Von 2017 bis 2021“, Zahl ploppt genau beim gesprochenen Wort auf; seitliche Zahlen und Schilder blenden vor der Wehner-Einstellung aus, damit nichts angeschnitten ist.
 - Sitzfarben: alle außer AfD werden hellgrau, dann kommt die Linke dazu, danach wieder alle.
 - Overlays: Titel oben links, große Zahl mit Erklärzeile, Untertitel als weiße Zeile, Quelle mit „Modell vereinfacht“; kein Logo unten links; Untertitel blenden aus, sobald die Frage-Karte steht.
 - Ende: Kamera zeigt Reichstag und Statistik-Sockel, Frage-Karte ohne A/B, dann `outro()`.
@@ -80,9 +86,10 @@ Die meisten Ordnungsrufe bekommt die AfD. Zur Halbzeit der letzten Wahlperiode g
 - Musik „Radar Focus“ nach `kit/mix.py`, Lautheit −14 LUFS, zwei Fassungen (mit Musik, nur Effekte).
 - Whooshes des Nutzers nur bei den größeren Kamerafahrten (neun Stück), leise.
 - Glocke (Epidemic „Handbell, Small, Ring“) einmal plus dreimal beim Zählen.
-- Protokollblatt und wachsende Stapel: kurzes Papierrascheln, je eine Zahl mit leisem Pop.
+- Protokollblatt und wachsende Stapel: kurzes Papierrascheln, je eine Zahl mit leisem Pop beim gesprochenen Wort.
+- Sprechblasen und Zähler 1–2–3: je ein sehr leiser Pop.
 - Geldbündel: zwei Aufsetzer pro Stapel (Epidemic „Pile Of School Homework“ und „Letter Drop“).
-- Fischer-Zitat: Schimpfwort stumm, dafür leiser 1-kHz-Piepton passend zum schwarzen Balken.
+- Fischer-Zitat: Wörter erscheinen mitgesprochen, Schlusszeichen erst mit dem Balken; Schimpfwort stumm, dafür leiser 1-kHz-Piepton passend zum schwarzen Balken.
 - Klicks nur bei Nadel, Mikrofon, Ausschluss-Leiste und Sitzfarben; Details in `SOUNDS.md`.
 
 ## I TikTok-Titel, Beschreibung und Hashtags (Entwurf)
