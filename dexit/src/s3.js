@@ -4,7 +4,7 @@
 // stiltest.html?s=3&u=0..1 (Fortschritt des Austritts), de=grau|gold (neue Farbe Deutschlands), clean=1 ohne Texte; ohne u läuft die Animation (TOTAL, renderFrame).
 import {THREE, scene, cam, renderer, lightRig, focus, key, hemi, add, grp, rbox, tex, V3, PI, R, RED, fit, makeCam, clamp, seg, eio, lerp} from '../../kit/knete_kit.js';
 import {loadEurope, shapes, simplify, ringCurveH, rimHeights, countryAt, centroid, CAPITALS, BIGCITIES} from './europe.js';
-const Q = new URLSearchParams(location.search), CLEAN = Q.get('clean') === '1', UQ = Q.get('u'), DECOL = Q.get('de') || 'grau';
+const Q = new URLSearchParams(location.search), CLEAN = Q.get('clean') === '1', UQ = Q.get('u'), DECOL = Q.get('de') || 'gold';
 const KF = 0.3, LO0 = -26, LO1 = 50, LA0 = 30, LA1 = 72;
 const EU = await loadEurope('./europe.json', {lo0: LO0, lo1: LO1, la0: LA0, la1: LA1, k: KF}), BOX = EU.box;
 const area = r => {let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return Math.abs(s / 2);};
