@@ -33,7 +33,7 @@ const P = {
   topA: fitPose(HALL, -10, 68, {x0: 50, x1: 1030, y0: 700, y1: 1400}), topB: fitPose(HALL, 6, 66, {x0: 30, x1: 1050, y0: 690, y1: 1400}),
   lecSA: orbit(LT, -40, 14, 0.38), lecSB: orbit(LT, -18, 11, 0.3),
   shoA: {p: V3(-0.03, 0.235, -0.99), t: V3(0.02, 0.06, -0.7), fov: 54}, shoB: {p: V3(-0.022, 0.228, -0.975), t: V3(0.025, 0.055, -0.7), fov: 52},   // hinter dem Redner über den Kopf in den Saal
-  dealA: {p: V3(0.2, 0.22, 2.2), t: V3(-0.7, 0.55, 0.9), fov: 50}, dealB: {p: V3(0.08, 0.215, 2.08), t: V3(-0.76, 0.56, 0.9), fov: 48},   // Fassade mit Säulen vor dem Himmel
+  dealA: {p: V3(-1.75, 0.16, 2.0), t: V3(-0.452, 0.3, 1.064), fov: 48}, dealB: {p: V3(-1.68, 0.15, 1.97), t: V3(-0.409, 0.31, 0.998), fov: 46},   // Menora vorn, Parlament dahinter (Wunsch vom 11.12.2026)
   endA: fitPose(HALL, -10, 60, {x0: 40, x1: 1040, y0: 560, y1: 1380}), endB: fitPose(BLD, -20, 50, {x0: 130, x1: 950, y0: 560, y1: 1050})};
 // [Start, Pose(v)]; ein Wechsel in dieser Liste ist ein harter Schnitt. Wunsch vom 11.12.2026: wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen
 const SHOTS = [
@@ -41,11 +41,11 @@ const SHOTS = [
   [5.7, v => mix(P.lecA, P.lecB, sm(seg(v, 5.7, 14.4)))],                                   // Nahaufnahme Rednerpult
   [14.4, v => mix(P.orbA, P.orbB, sm(seg(v, 14.4, 32.88)))],                                // lange, ruhige Gesamtansicht (unter den Diagrammen)
   [32.88, v => mix(P.topA, P.topB, sm(seg(v, 32.88, 51.16)))],                              // Saal von oben: die Sitze erzählen die Mehrheit
-  [51.16, v => mix(P.dealA, P.dealB, sm(seg(v, 51.16, 59.88)))],                            // draußen: Fassade mit Säulen vor dem Himmel (Wunsch vom 11.12.2026: hier keine Sitze)
+  [51.16, v => mix(P.dealA, P.dealB, sm(seg(v, 51.16, 59.88)))],                            // draußen: Menora vorn, Parlament dahinter (Wunsch vom 11.12.2026: hier keine Sitze)
   [59.88, v => mix(P.lecSA, P.lecSB, sm(seg(v, 59.88, 69.0)))],                             // Rednerpult von der Seite
   [69.0, v => mix(P.shoA, P.shoB, sm(seg(v, 69.0, 78.24)))],                                // über die Schulter des Redners in den Saal
   [78.24, v => mix(P.endA, P.endB, eio(seg(v, 78.24, 82.2)))]];                             // zurück zum ganzen Modell
-const CLOSE = Q.has('noclip') ? [[5.7, 14.4], [51.16, 78.24]] : [[51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen (der Higgsfield-Clip 5,7–14,4 s hat seine eigene Unschärfe)
+const CLOSE = Q.has('clip') ? [[51.16, 78.24]] : [[5.7, 14.4], [51.16, 78.24]];     // Tilt-Shift bei Nahaufnahmen (der Higgsfield-Clip 5,7–14,4 s hat seine eigene Unschärfe)
 const PUNCH = [];   // Zooms bei Zahlen auf Wunsch weggelassen
 const punch = v => PUNCH.reduce((s, tp) => {const x = v - tp; return s + (x < 0 ? 0 : x < 0.12 ? sm(x / 0.12) : Math.exp(-(x - 0.12) / 0.32));}, 0);
 // nur zum Ausprobieren: ?pose=shoA&dp=x,y,z&dt=x,y,z&df=fov ersetzt eine Pose; ?clean=1 blendet Schrift, Diagramme und Unschärfe aus (Startbilder für Higgsfield)
@@ -179,8 +179,9 @@ window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.PUNCH = PUNCH;
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 // ------------------------------------------------------------------ Higgsfield-Clips (Wunsch vom 11.12.2026: Redner als detaillierte, animierte Figur, zunächst nur beim Einstieg 5,7–14,4 s)
-// Der Clip liegt als WebM (VP9, 1080×1920, ohne Ton) in clips/ und wird Bild für Bild gesucht und unter Schrift und Diagramme gezeichnet. ?noclip=1 zeigt wieder das 3D-Pult.
-const CLIPS = Q.has('noclip') ? [] : [{a: 5.7, b: 14.4, src: './clips/pult_vorn.webm', off: 0.0}];
+// Der Clip liegt als WebM (VP9, 1080×1920, ohne Ton) in clips/ und wird Bild für Bild gesucht und unter Schrift und Diagramme gezeichnet. Standard ist das 3D-Pult, ?clip=1 zeigt den Clip.
+// Higgsfield-Clip am Pult nur noch mit ?clip=1 (Wunsch vom 11.12.2026: die 3D-Ansicht des Premierministers gefällt besser)
+const CLIPS = Q.has('clip') ? [{a: 5.7, b: 14.4, src: './clips/pult_vorn.webm', off: 0.0}] : [];
 const clipCv = $('clip'), clipG = clipCv.getContext('2d');
 // als Blob laden: so lässt sich jedes Bild genau ansteuern, auch wenn der lokale Webserver keine Teilabrufe (Range) kann
 for (const c of CLIPS) {const el = document.createElement('video'); el.muted = true; el.preload = 'auto'; el.playsInline = true; c.el = el;

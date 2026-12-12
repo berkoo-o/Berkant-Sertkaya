@@ -45,6 +45,7 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 - **Leitbild:** hochwertige 3D-Visualisierung, große minimalistische Datenvisualisierungen, schnelles journalistisches Storytelling.
 - **Wunsch vom 11.12.2026 (zweite Runde):** wenige, lange Einstellungen, keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen, Himmel „Blaue Stunde“, Musik im Nachrichten-Stil mit Geräuschen.
 - **Wunsch vom 11.12.2026 (dritte Runde):** Redner an den drei Pult-Stellen als detaillierte, mit Higgsfield animierte Figur, die Eisenkot ähnelt; Rednerpult mit mehr Details; bei 53–60 s keine Sitze; kein Kippeln des Tisches; andere Musik, nicht im Nachrichten-Stil.
+- **Wunsch vom 12.12.2026 (vierte Runde):** statt des Higgsfield-Clips wieder die 3D-Ansicht des Premierministers am Pult; bei 51–60 s die Perspektive mit der Menora und dem Parlament im Hintergrund.
 - **Modell:** Knesset als Architekturmodell in Sand und Navy, Glasfassade mit warm beleuchteten Fenstern, Laternen, Pfeiler, Kiesdach, offener Plenarsaal mit 120 Sitzen, Vorplatz mit Wasserbecken, Menora, Bäumen, Straße mit Autos und Bus; warmes Saallicht von der Präsidiumsseite.
 - **Roter Faden:** rote Linie und Fähnchen bei 61 Sitzen, sonst kein kräftiges Rot.
 - **Acht Einstellungen (sieben harte Schnitte):**
@@ -52,10 +53,10 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 | Stimme (s) | Einstellung | Bildinhalt |
 |---|---|---|
 | 0–5,7 | Gesamtansicht, Fahrt heran | Hook, Titel, „54 von 120“ |
-| 5,7–14,4 | Nahaufnahme Rednerpult von vorn: Higgsfield-Clip mit detaillierter Figur (`clips/pult_vorn.webm`) | Name, Armeechef, Sohn im Gazakrieg verloren |
+| 5,7–14,4 | Nahaufnahme Rednerpult von vorn im 3D-Modell (Higgsfield-Clip verworfen, die 3D-Figur gefällt dem Nutzer besser) | Name, Armeechef, Sohn im Gazakrieg verloren |
 | 14,4–32,9 | lange, ruhige Kreisfahrt um das ganze Modell | Liste Rabin, Barak, Eisenkot; Balken 58 : 50; Amtszeiten Netanjahu 19,2 und Ben-Gurion 13,3 Jahre |
 | 32,9–51,2 | Saal von oben | Sitzbalken 120, Sitze werden weiß, Koalition füllt sich bis 54, Ra'am 8 Ja, 11 Enthaltungen |
-| 51,2–59,9 | draußen: Fassade mit Säulen vor dem Himmel, langsame Fahrt | „Umstrittener Deal“, Ausnahmen vom Wehrdienst |
+| 51,2–59,9 | draußen: Menora vorn, Säulenfassade der Knesset vor dem Himmel dahinter, langsame Fahrt heran | „Umstrittener Deal“, Ausnahmen vom Wehrdienst |
 | 59,9–69,0 | Rednerpult von der Seite (3D, detailliertes Pult) | früher scharf kritisiert, Zähler 10.000 |
 | 69,0–78,2 | hinter dem Redner über den Kopf in den Saal (3D) | Karte mit zwei Versprechen |
 | 78,2–84,6 | zurück zur Gesamtansicht | Frage-Karte an die Zuschauer |
@@ -66,7 +67,7 @@ Versprochen hat er eine staatliche Untersuchung zum siebten Oktober und einen ha
 
 ## F Higgsfield-Prompts (Kosten vorher nennen)
 
-Der Nutzer hat am 11.12.2026 nur den Einstieg (5,7–14,4 s) gewählt, die beiden anderen Pult-Stellen bleiben im 3D-Modell. Ablauf: Startbild aus dem 3D-Modell ohne Schrift (`video.html?clean=1`, Zeiten 5,75 / 59,93 / 69,05 s) → GPT Image 2.6 macht daraus ein Foto des Modells mit detaillierter Figur → Minimax Hailuo 2.3 Fast animiert es (Startbild, 10 s, ohne Ton).
+Der Nutzer hat am 11.12.2026 nur den Einstieg (5,7–14,4 s) gewählt, die beiden anderen Pult-Stellen bleiben im 3D-Modell. Am 12.12.2026 hat er sich auch beim Einstieg für die 3D-Figur entschieden; der Clip liegt noch in `clips/` und lässt sich mit `video.html?clip=1` zeigen. Ablauf: Startbild aus dem 3D-Modell ohne Schrift (`video.html?clean=1`, Zeiten 5,75 / 59,93 / 69,05 s) → GPT Image 2.6 macht daraus ein Foto des Modells mit detaillierter Figur → Minimax Hailuo 2.3 Fast animiert es (Startbild, 10 s, ohne Ton).
 
 - Bild (für alle drei gleich): „Turn this 3D render into a macro photograph of a highly detailed physical architectural scale model. Keep the exact composition, camera angle, lectern, microphones, papers, emblem and hall. The speaker is a finely detailed painted miniature figurine of a man in his sixties: bald head with a short grey fringe of hair at the sides and back, clean-shaven, calm serious expression, dark navy suit, white shirt, slate-blue tie. Soft warm interior light, shallow depth of field, blue-hour mood. No text, no logos, no flags, no red.“
 - Bewegung von vorn (5,7–14,4 s): „The miniature figurine at the lectern speaks calmly to the parliament, small natural head movements and one calm hand gesture, then both hands rest on the lectern again. Very slow camera push-in. Macro photography of a scale model, steady, no cuts, no text.“
