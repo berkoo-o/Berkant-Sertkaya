@@ -1,6 +1,6 @@
 # Drehbuch: Was wäre, wenn Deutschland aus der EU austritt?
 
-Stand: 12.12.2026 · Länge etwa 75–80 Sekunden · Stimme Tom Magic · Ordner `dexit/`
+Stand: 12.12.2026 · Länge etwa 88–92 Sekunden · Stimme Tom Magic · Ordner `dexit/`
 
 Stiltests (Einstiegsbild): `Stiltest_1_Knete.jpg`, `Stiltest_2_Modell_farbig.jpg`, `Stiltest_3_Nachtmodell.jpg`, Übersicht `Stiltests_Uebersicht.jpg`. Seite `dexit/stiltest.html?s=1`, `?s=2&k=1`, `?s=2&k=2`. Roter Faden ist in allen drei Stilen der rote Umriss der Lücke, die Deutschland in Europa hinterlässt.
 
@@ -26,33 +26,28 @@ Gewählt (12.12.2026): Stil 1, aber als Karte über das ganze Bild und mit deutl
 |---|---|---|---|
 | 0–4 s | Europa-Karte, Deutschland hebt sich heraus, roter Umriss bleibt | Hook | Titel „Was wäre, wenn Deutschland aus der EU austritt?“ |
 | 4–9 s | Kamera gleitet nach Brüssel, EU-Flagge | Artikel 50 erlaubt den Austritt | große Zahl „Art. 50“ + Erklärzeile |
-| 9–19 s | Berlin, kleines Reichstagsgebäude, daneben Balken Zweidrittelmehrheit | Hürde Grundgesetz, keine Volksabstimmung | Balken bis 2/3 |
+| 9–19 s | Berlin, kleines Reichstagsgebäude, daneben Balken Zweidrittelmehrheit | Hürde Grundgesetz | Balken bis 2/3 |
 | 19–23 s | Gesamtbild, Sanduhr/Kalender neben der Lücke | zwei Jahre Verhandlungen | „2 Jahre“ |
 | 23–40 s | Detail Grenze: Schlagbaum, Lkw-Schlange, Handy mit Roaming-Hinweis, Koffer | Alltag: Zoll, Roaming, Arbeiten im Ausland | Titelwechsel je Thema |
 | 40–55 s | große, minimalistische Balken über der Karte | Exporte, −5,6 %, 690 Mrd. €, 2,5 Mio. Jobs | große Zahlen nacheinander |
 | 55–64 s | Vergleichsbalken: 13,1 Mrd. pro Jahr gegen 690 Mrd. | Nettobeitrag gegen Schaden | „13,1 Mrd. €“ / „157 € pro Kopf“ |
-| 64–69 s | Frankfurt, EZB-Turm, Euro-Münze | Euro: kein Platz mehr im EZB-Rat | Titel |
 | 69–78 s | Gesamtansicht, Deutschland schwebt über der Lücke | Fazit + Frage | Frage als Titel, dann Outro |
 
 ## D Sprechertext für Tom
 
+Fassung 2 (12.12.2026, gekürzt von etwa 260 auf 222 Wörter, damit das Video bei Toms Tempo von rund 2,45 Wörtern pro Sekunde unter etwa 90 Sekunden bleibt). Gestrichen: Volksabstimmung, EZB/Euro, „in Wien studieren“, die Anbieternamen beim Roaming. Hook 1 vom Nutzer bestätigt. Stimme: `voice/voice.mp3` = Take 1 (90,9 s, ruhigere Pausen zwischen den Sätzen), Take 2 (89,2 s) als Alternative, Wortzeiten in `voice/words.json` (ElevenLabs-Transkription).
+
 [curious] Was wäre, wenn Deutschland aus der EU austritt? [short pause] Spielen wir das einmal durch.
 
-[explaining] Erlaubt wäre es, denn Artikel 50 des EU-Vertrags gibt jedem Mitgliedsland das Recht zu gehen. In Deutschland liegt die Hürde aber hoch. Das Grundgesetz nennt in Artikel 23 ein vereintes Europa als Ziel, deshalb bräuchte es nach Ansicht vieler Juristen zuerst eine Zweidrittelmehrheit in Bundestag und Bundesrat. Eine verbindliche Volksabstimmung wie beim Brexit sieht das Grundgesetz gar nicht vor.
+[explaining] Erlaubt wäre es, denn Artikel 50 des EU-Vertrags gibt jedem Mitgliedsland das Recht zu gehen. In Deutschland bräuchte es nach Ansicht vieler Juristen aber zuerst eine Zweidrittelmehrheit in Bundestag und Bundesrat, denn das Grundgesetz nennt in Artikel 23 ein vereintes Europa als Ziel. Danach hätten Berlin und Brüssel zwei Jahre Zeit, um alles neu zu verhandeln.
 
-Danach hätten Berlin und Brüssel zwei Jahre Zeit, um alles neu zu verhandeln.
-
-[short pause] Und das würdest du merken. Ohne den Binnenmarkt könnten an der Grenze wieder Zollkontrollen kommen, und Waren aus Frankreich oder Italien könnten teurer werden. Kostenloses Roaming wäre nicht mehr garantiert: Nach dem Brexit haben britische Anbieter wie EE und Vodafone dafür wieder Gebühren verlangt. Und wer in Spanien arbeiten oder in Wien studieren will, bräuchte womöglich eine Genehmigung.
+[short pause] Und das würdest du merken. An der Grenze könnten wieder Zollkontrollen kommen, und Waren aus Frankreich oder Italien könnten teurer werden. Kostenloses Roaming wäre nicht mehr garantiert, denn nach dem Brexit haben britische Anbieter dafür wieder Gebühren verlangt. Und wer in Spanien arbeiten will, bräuchte womöglich eine Genehmigung.
 
 [serious] Am härtesten träfe es die Wirtschaft, denn etwa die Hälfte der deutschen Exporte geht in andere EU-Länder. Das Institut der deutschen Wirtschaft schätzt, dass die Wirtschaftsleistung nach fünf Jahren um 5,6 Prozent niedriger läge. Zusammengerechnet wären das rund 690 Milliarden Euro und etwa zweieinhalb Millionen Jobs.
 
-[explaining] Sparen würde Deutschland dafür den Nettobeitrag. 2024 zahlte es 13,1 Milliarden Euro mehr an die EU, als zurückkam, das sind etwa 157 Euro pro Kopf. Der geschätzte Schaden wäre ein Vielfaches davon.
-
-[short pause] Und beim Euro säße Deutschland nicht mehr mit am Tisch, wenn die Europäische Zentralbank über die Zinsen entscheidet.
+[explaining] Sparen würde Deutschland dafür den Nettobeitrag, also das, was es mehr an die EU zahlt, als zurückkommt. 2024 waren das 13,1 Milliarden Euro, etwa 157 Euro pro Kopf. Der geschätzte Schaden wäre ein Vielfaches davon.
 
 [warm] Möglich wäre ein Austritt also, aber teuer. Was meinst du: Stünde Deutschland ohne die EU besser oder schlechter da? Schreib es in die Kommentare.
-
-(etwa 215 Wörter, bei natürlichem Tempo rund 78 Sekunden)
 
 ## E Szenenplan
 
@@ -69,7 +64,7 @@ Wenige, lange Einstellungen auf einer einzigen Europakarte, ruhige Fahrten, kein
 3. **23–40 s, Grenze Deutschland–Frankreich (Detail)**
    - Schlagbaum senkt sich auf französischer Seite, drei Lkw stehen an
    - kleines Handy auf dem Rand der Lücke: Roaming-Hinweis mit Gebühr
-   - Koffer mit Formular/Stempel bei „Spanien“ und „Wien“
+   - Koffer mit Formular/Stempel bei „Spanien“
 4. **40–55 s, Daten über der Karte**
    - Karte abgedunkelt, große minimalistische Balken
    - Halbbalken „Exporte in die EU: etwa 50 %“
@@ -77,9 +72,7 @@ Wenige, lange Einstellungen auf einer einzigen Europakarte, ruhige Fahrten, kein
 5. **55–64 s, Vergleich**
    - zwei Balken nebeneinander: 13,1 Mrd. € pro Jahr (winzig) gegen 690 Mrd. € (hoch)
    - kleine Zeile „157 € pro Kopf“
-6. **64–69 s, Frankfurt**
-   - EZB-Turm auf dem schwebenden Deutschland, Euro-Münze daneben
-7. **69–78 s, Gesamtbild + Outro**
+6. **69–78 s, Gesamtbild + Outro**
    - langsamer Rückzug auf ganz Europa, Deutschland schwebt über der Lücke
    - Frage als Titel, danach schlichte 2D-Outro
 
