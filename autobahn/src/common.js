@@ -101,3 +101,8 @@ export function inPoly(x, z, poly) {let c = false; for (let i = 0, j = poly.leng
 export const shieldDraw = (n, blue = '#1f5bb4', red = false) => (g, w, h) => {const r = h * 0.28; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(2, 2, w - 4, h - 4, r); g.fill();
   g.fillStyle = red ? '#E01E2B' : blue; g.beginPath(); g.roundRect(h * 0.08, h * 0.08, w - h * 0.16, h - h * 0.16, r * 0.8); g.fill();
   T(g, String(n), w / 2, h * 0.54, `800 ${Math.round(h * 0.64)}px "Inter Tight"`, '#ffffff');};
+// Texte eines Schlüsselbilds setzen (nach overlay()): title = Überschrift, oder num + small = große Zahl mit Erklärzeile; sub = Untertitel
+export function setTexts(o = {}) {const b = document.body;
+  if (o.num != null) {b.classList.remove('titled'); document.getElementById('num').innerHTML = o.num + (o.small ? '<small>' + o.small + '</small>' : '');}
+  else if (o.title != null) {b.classList.add('titled'); document.getElementById('title').innerHTML = o.title;}
+  if (o.sub != null) document.getElementById('sub').textContent = o.sub; if (o.src != null) document.getElementById('src').textContent = o.src;}

@@ -3,7 +3,7 @@
 // Bauernhof mit Traktor, Rastplatz mit Tankstelle, Lärmschutzwand, bunte Autos und Lkw. Rot bleibt nur an der A7 (roter Faden).
 // stiltest.html?s=10&v=1 ganzes Modell, v=2 Nahaufnahme Brücke und Schilderbrücke, v=3 steil von oben (Kleeblatt-Form); clean=1 ohne Texte (Vorlage für Higgsfield);
 // window.renderFrame(f) für eine kurze Vorschau (Autos fahren, Kamera kreist langsam), window.TOTAL = 180 Bilder (6 s).
-import {THREE, setup, canvasTex, overlay, fontsReady, T, V3, PI, R, RED, rbox, fitCam, shieldDraw, prismGeo} from './common.js';
+import {THREE, setup, canvasTex, overlay, setTexts, fontsReady, T, V3, PI, R, RED, rbox, fitCam, shieldDraw, prismGeo} from './common.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
@@ -258,6 +258,12 @@ function camAt(t) {if (ANIM) {const u = Math.min(1, Math.max(0, (t - 0.6) / (DUR
 if (CLEAN) {document.getElementById('ov').style.display = 'none'; document.getElementById('shade').style.display = 'none';}
 else if (FULL) {await overlay('light', '247,244,238'); document.getElementById('shade').style.background = 'linear-gradient(to bottom,rgba(247,244,238,.72) 0,rgba(247,244,238,.55) 250px,rgba(247,244,238,.16) 420px,transparent 520px),linear-gradient(to top,rgba(247,244,238,.78) 0,rgba(247,244,238,.58) 250px,rgba(247,244,238,.18) 410px,transparent 510px)';}
 else {await overlay('light', '230,230,226'); document.getElementById('shade').style.background = 'linear-gradient(to bottom,rgba(188,211,230,.96) 0,rgba(195,215,231,.82) 330px,rgba(203,220,232,.3) 470px,transparent 590px),linear-gradient(to top,rgba(236,216,194,.97) 0,rgba(236,216,194,.84) 330px,rgba(236,216,194,.4) 470px,transparent 590px)';}
+// Schlüsselbilder (Storyboard, kf=1|2|9|10): Texte je Station
+const KF = {1: {title: 'Warum heißt die A7<br>eigentlich A7?', sub: 'Auf jedem Schild steht eine Nummer, und keine davon ist zufällig'},
+  2: {num: '1975', small: 'Seit 1975 folgen die Nummern einem festen System', sub: 'Man muss nur wissen, wie man es liest'},
+  9: {title: 'Hier treffen<br>Nord–Süd und West–Ost', sub: 'Die A7 kreuzt die A2, die ungerade Nummer die gerade'},
+  10: {title: 'Welche Autobahn fährst<br>du am häufigsten?', sub: 'Schreib deine Nummer in die Kommentare'}}[Q.get('kf')];
+if (KF && !CLEAN) setTexts(KF);
 const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(1080, 1920); comp.addPass(new RenderPass(scene, cam));
 const hp = new ShaderPass(HorizontalTiltShiftShader), vp = new ShaderPass(VerticalTiltShiftShader);
 hp.uniforms.h.value = VW.blur / 1080; vp.uniforms.v.value = VW.blur / 1920; hp.uniforms.r.value = vp.uniforms.r.value = 0.52; comp.addPass(hp); comp.addPass(vp); comp.addPass(new OutputPass());
