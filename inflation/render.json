@@ -1,0 +1,19 @@
+{
+  "page": "einkauf.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Inflation",
+      "query": "?fps=45",
+      "frames": 2745,
+      "audio": [
+        {"file": "mix_inflation_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_inflation_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "So viel ist dein Geld in 10 Jahren noch wert (Knolling, 45 fps)",
+  "upload": ["_mit_Musik"]
+}

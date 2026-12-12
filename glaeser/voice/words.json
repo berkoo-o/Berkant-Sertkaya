@@ -1,0 +1,385 @@
+{
+"take": "take1 (eleven_v4, Tom Magic, Wortzeiten aus der Generierung)",
+"words": [
+{
+"text": "Welches",
+"start": 0.128,
+"end": 0.5
+},
+{
+"text": "Glas",
+"start": 0.56,
+"end": 0.84
+},
+{
+"text": "ist",
+"start": 0.88,
+"end": 1.067
+},
+{
+"text": "zuerst",
+"start": 1.12,
+"end": 1.68
+},
+{
+"text": "voll?",
+"start": 1.76,
+"end": 2.04
+},
+{
+"text": "Schreib",
+"start": 2.76,
+"end": 2.96
+},
+{
+"text": "deine",
+"start": 3.04,
+"end": 3.2
+},
+{
+"text": "Zahl",
+"start": 3.28,
+"end": 3.52
+},
+{
+"text": "in",
+"start": 3.56,
+"end": 3.6
+},
+{
+"text": "die",
+"start": 3.64,
+"end": 3.68
+},
+{
+"text": "Kommentare.",
+"start": 3.76,
+"end": 4.347
+},
+{
+"text": "Drei.",
+"start": 5.24,
+"end": 5.88
+},
+{
+"text": "Zwei.",
+"start": 6.16,
+"end": 6.8
+},
+{
+"text": "Eins.",
+"start": 7.04,
+"end": 7.68
+},
+{
+"text": "Wasser",
+"start": 7.987,
+"end": 8.24
+},
+{
+"text": "fließt",
+"start": 8.32,
+"end": 8.64
+},
+{
+"text": "immer",
+"start": 8.76,
+"end": 8.88
+},
+{
+"text": "durch",
+"start": 8.933,
+"end": 9.04
+},
+{
+"text": "das",
+"start": 9.16,
+"end": 9.28
+},
+{
+"text": "tiefste",
+"start": 9.32,
+"end": 9.68
+},
+{
+"text": "Rohr,",
+"start": 9.76,
+"end": 9.973
+},
+{
+"text": "das",
+"start": 10.027,
+"end": 10.08
+},
+{
+"text": "offen",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "ist.",
+"start": 10.48,
+"end": 11.04
+},
+{
+"text": "Aus",
+"start": 11.12,
+"end": 11.28
+},
+{
+"text": "Glas",
+"start": 11.32,
+"end": 11.52
+},
+{
+"text": "eins",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "läuft",
+"start": 12,
+"end": 12.16
+},
+{
+"text": "es",
+"start": 12.24,
+"end": 12.32
+},
+{
+"text": "deshalb",
+"start": 12.36,
+"end": 12.72
+},
+{
+"text": "nach",
+"start": 12.773,
+"end": 12.88
+},
+{
+"text": "links",
+"start": 12.96,
+"end": 13.28
+},
+{
+"text": "in",
+"start": 13.36,
+"end": 13.44
+},
+{
+"text": "Glas",
+"start": 13.48,
+"end": 13.68
+},
+{
+"text": "zwei.",
+"start": 13.76,
+"end": 14.48
+},
+{
+"text": "Dort",
+"start": 14.55,
+"end": 14.72
+},
+{
+"text": "ist",
+"start": 14.8,
+"end": 14.88
+},
+{
+"text": "das",
+"start": 15,
+"end": 15.12
+},
+{
+"text": "untere",
+"start": 15.28,
+"end": 15.52
+},
+{
+"text": "Rohr",
+"start": 15.6,
+"end": 15.76
+},
+{
+"text": "aber",
+"start": 15.84,
+"end": 16
+},
+{
+"text": "verstopft.",
+"start": 16.08,
+"end": 16.96
+},
+{
+"text": "Also",
+"start": 17.12,
+"end": 17.28
+},
+{
+"text": "steigt",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "das",
+"start": 17.76,
+"end": 17.84
+},
+{
+"text": "Wasser,",
+"start": 17.92,
+"end": 18.32
+},
+{
+"text": "bis",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "es",
+"start": 18.52,
+"end": 18.56
+},
+{
+"text": "das",
+"start": 18.64,
+"end": 18.88
+},
+{
+"text": "obere",
+"start": 18.96,
+"end": 19.2
+},
+{
+"text": "Rohr",
+"start": 19.28,
+"end": 19.44
+},
+{
+"text": "erreicht,",
+"start": 19.52,
+"end": 20.08
+},
+{
+"text": "und",
+"start": 20.16,
+"end": 20.24
+},
+{
+"text": "fließt",
+"start": 20.32,
+"end": 20.56
+},
+{
+"text": "in",
+"start": 20.64,
+"end": 20.72
+},
+{
+"text": "Glas",
+"start": 20.8,
+"end": 20.96
+},
+{
+"text": "fünf.",
+"start": 21.04,
+"end": 21.76
+},
+{
+"text": "Glas",
+"start": 21.931,
+"end": 22
+},
+{
+"text": "fünf",
+"start": 22.08,
+"end": 22.32
+},
+{
+"text": "ist",
+"start": 22.4,
+"end": 22.48
+},
+{
+"text": "als",
+"start": 22.6,
+"end": 22.72
+},
+{
+"text": "erstes",
+"start": 22.76,
+"end": 23.12
+},
+{
+"text": "voll,",
+"start": 23.16,
+"end": 23.6
+},
+{
+"text": "und",
+"start": 23.68,
+"end": 23.76
+},
+{
+"text": "die",
+"start": 23.8,
+"end": 23.84
+},
+{
+"text": "Gläser",
+"start": 23.92,
+"end": 24.24
+},
+{
+"text": "drei,",
+"start": 24.28,
+"end": 24.8
+},
+{
+"text": "vier",
+"start": 24.88,
+"end": 24.96
+},
+{
+"text": "und",
+"start": 25.04,
+"end": 25.2
+},
+{
+"text": "sechs",
+"start": 25.24,
+"end": 25.52
+},
+{
+"text": "bleiben",
+"start": 25.68,
+"end": 25.92
+},
+{
+"text": "leer.",
+"start": 26,
+"end": 26.64
+},
+{
+"text": "Welche",
+"start": 26.72,
+"end": 26.96
+},
+{
+"text": "Zahl",
+"start": 27.04,
+"end": 27.2
+},
+{
+"text": "hattest",
+"start": 27.28,
+"end": 27.52
+},
+{
+"text": "du?",
+"start": 27.6,
+"end": 27.95
+}
+]
+}

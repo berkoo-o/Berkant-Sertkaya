@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>function. – Siegmunds 100-Tage-Plan (Architekturmodell)</title>
+<!-- Video „Siegmunds 100-Tage-Plan“, Stil 1 überarbeitet (gewählt am 10.12.2026). Kein Logo unten links (Wunsch vom 10.12.2026), Quelle und Untertitel bleiben. -->
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#dcd6cb}
+canvas{position:absolute;left:0;top:0}
+#shT{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(240,238,233,.96) 0,rgba(240,238,233,.82) 330px,rgba(240,238,233,.34) 480px,rgba(240,238,233,0) 600px)}
+#shB{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(240,238,233,.96) 0,rgba(240,238,233,.82) 330px,rgba(240,238,233,.44) 470px,rgba(240,238,233,0) 600px)}
+#ov{position:absolute;inset:0;pointer-events:none;color:#17171c}
+#title{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-1.8px;max-width:920px}
+#title small{display:block;font-family:Poppins;font-weight:500;font-size:34px;letter-spacing:0;margin-top:16px;line-height:1.3;opacity:.82}
+#num{position:absolute;left:76px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:136px;line-height:1;letter-spacing:-4px}
+#num small{display:block;font-family:Poppins;font-size:36px;font-weight:500;letter-spacing:0;margin-top:14px;max-width:900px;line-height:1.25;opacity:.94}
+#num b{color:#1a8fdc;font-weight:800}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:400;font-size:43px;line-height:1.28;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+#src{position:absolute;left:80px;bottom:150px;font-weight:600;font-size:21px;max-width:900px;line-height:1.3;color:rgba(23,23,28,.7)}
+#bar{position:absolute;left:0;top:478px;width:1080px;height:170px}
+#leg{position:absolute;left:0;right:0;top:1376px;text-align:center;font-family:Poppins;font-weight:600;font-size:29px;color:#2a2a30;opacity:0;white-space:nowrap;text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+#leg span{display:inline-flex;align-items:center;margin:0 11px}
+#leg i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:9px}
+#ab{position:absolute;left:80px;top:1098px;width:820px;opacity:0;background:rgba(255,255,255,.95);border-radius:34px;box-shadow:0 14px 40px rgba(40,30,20,.18);padding:26px 30px 22px;box-sizing:border-box;color:#1b1b22}
+#ab .row{display:flex;align-items:center;gap:24px;padding:12px 16px;border-radius:22px;font-family:'Inter Tight';font-weight:800;font-size:50px;letter-spacing:-1px}
+#ab .row i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;background:#3a3a44;color:#fff;font-size:42px;flex:none}
+#ab .foot{font-family:Poppins;font-weight:600;font-size:30px;margin:12px 16px 0;line-height:1.3}
+#ab .tiny{font-family:Poppins;font-weight:500;font-size:21px;margin:6px 16px 0;opacity:.6}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="shT"></div><div id="shB"></div>
+<div id="ov"><div id="title"></div><div id="num"></div><canvas id="bar" width="1080" height="170"></canvas><div id="leg"></div><div id="subw"><span id="sub"></span></div>
+<div id="ab"><div class="row" id="abA"><i>A</i><span>Ja, mehr als die Hälfte</span></div><div class="row" id="abB"><i>B</i><span>Nein</span></div><div class="foot" id="abF">Antworte mit A oder B in den Kommentaren</div><div class="tiny">Die 100 Tage enden Mitte März 2027 · Stand 10.12.2026</div></div>
+<div id="src"></div></div>
+<canvas id="end" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./src/plan.js"></script>
+</body></html>
