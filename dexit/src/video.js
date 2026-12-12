@@ -103,7 +103,7 @@ const NUMS = [[6.6, S.s2, 'Artikel 50', 'EU-Vertrag: Jedes Mitglied darf austret
   [S.s3, 27.4, '2 Jahre', 'Zeit für die Austrittsverhandlungen'], [48.45, 51.85, 'rund 50 %', 'der deutschen Exporte gehen<br>in andere EU-Länder'],
   [56.6, 59.2, '−5,6 %', 'Wirtschaftsleistung nach fünf Jahren'], [59.25, 63.6, '690 Mrd. €', 'weniger Wirtschaftsleistung,<br>in fünf Jahren zusammengerechnet'],
   [63.65, S.s6, '2,5 Mio.', 'Jobs weniger'], [71.82, 76.1, '13,1 Mrd. €', 'Nettobeitrag Deutschlands 2024'], [76.14, 78.8, '157 €', 'pro Kopf'] ];
-const SRCS = [[-1, S.s2, 'Quelle: Art. 50 EU-Vertrag · Modell vereinfacht'], [S.s2, S.s4, 'Quellen: Art. 23 und 79 Grundgesetz, LTO, Uni Erfurt, Art. 50 EU-Vertrag · Modell vereinfacht'],
+const SRCS = [[-1, S.s2, 'Quelle: Art. 50 EU-Vertrag · Modell vereinfacht'], [S.s2, S.s4, 'Quellen: Art. 23 und 79 GG, Art. 50 EUV, LTO, Uni Erfurt · Modell vereinfacht'],
   [S.s4, S.s5, 'Quellen: EU-Roamingverordnung, ITPro, GSMArena · Modell vereinfacht'], [S.s5, S.s6, 'Quellen: Destatis, IW Köln (IW-Trends 2/2024) · Verlauf vereinfacht'],
   [S.s6, S.s7, 'Quellen: bpb, IW Köln · Stand 12.12.2026 · Modell vereinfacht'], [S.s7, OUT0, 'Quellen: IW Köln, bpb, Destatis · Stand 12.12.2026 · Modell vereinfacht']];
 const W_ = WORDS.filter(w => !w.text.startsWith('[') && !w.text.endsWith(']'));
@@ -126,7 +126,7 @@ function texts(v) {
   const n = NUMS.find(x => v >= x[0] && v < x[1]); if (n) {const h = n[2] + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}} numEl.style.opacity = n ? fadeIn(v, n[0], n[1]) : 0;
   const s = SUBS.find(x => v >= x[0] && v < x[1]); if ((s ? s[2] : '') !== lastS) {lastS = s ? s[2] : ''; subEl.textContent = lastS;} subEl.style.opacity = s && v < Q_CARD ? 1 : 0;   // ab der Frage-Karte steht der Text in der Karte
   const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = v < OUT0 ? 1 : 0;
-  dimEl.style.opacity = Math.max(fadeIn(v, 51.9, S.s6 + 0.01, 0.35) * (v < S.s6 ? 1 : 0), seg(v, 78.85, 79.15) * (v < S.s7 ? 1 : 0));   // bleibt bis zum harten Schnitt
+  dimEl.style.opacity = Math.max(seg(v, 51.9, 52.25) * (v < S.s6 ? 1 : 0), seg(v, 78.85, 79.15) * (v < S.s7 ? 1 : 0));   // bleibt bis zum harten Schnitt
   tsT.style.opacity = tsB.style.opacity = v >= S.s4 && v < S.s5 ? 1 : 0;}
 
 // ------------------------------------------------------------------ Große, minimalistische Datenvisualisierungen (2D)
@@ -157,7 +157,7 @@ function viz(v) {const g = vg; g._v = v; g.clearRect(0, 0, W, H);
       g.lineWidth = 7; g.strokeStyle = NAVY; g.beginPath(); g.roundRect(-190, -52, 380, 104, 16); g.stroke(); T(g, 'IN PRÜFUNG', 0, 4, F8(54), NAVY); g.restore();}
     g.restore();}
   // D: Studie des IW Köln: Wirtschaftsleistung mit EU und nach einem Austritt, Lücke −5,6 % nach fünf Jahren, Fläche dazwischen = 690 Mrd. € zusammengerechnet
-  a = fadeIn(v, 52.0, S.s6 + 0.01, 0.35) * (v < S.s6 ? 1 : 0); if (a > 0) {g.save(); g.globalAlpha = a;
+  a = fadeIn(v, 52.0, S.s6 - 0.12, 0.35) * (v < S.s6 ? 1 : 0); if (a > 0) {g.save(); g.globalAlpha = a;
     const X0 = 150, X1 = 850, Y0 = 1250, vy = q => Y0 - (q - 98) * 62, xt = t => X0 + (X1 - X0) * t / 5;
     const base = t => 100 + 1.2 * t, dex = t => base(t) * (1 - 0.056 * Math.pow(t / 5, 0.85));
     rr(g, X0, Y0 + 24, X1 - X0, 3, 1.5, 'rgba(255,255,255,.55)');
