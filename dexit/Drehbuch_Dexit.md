@@ -4,6 +4,8 @@ Stand: 12.12.2026 · Länge etwa 75–80 Sekunden · Stimme Tom Magic · Ordner 
 
 Stiltests (Einstiegsbild): `Stiltest_1_Knete.jpg`, `Stiltest_2_Modell_farbig.jpg`, `Stiltest_3_Nachtmodell.jpg`, Übersicht `Stiltests_Uebersicht.jpg`. Seite `dexit/stiltest.html?s=1`, `?s=2&k=1`, `?s=2&k=2`. Roter Faden ist in allen drei Stilen der rote Umriss der Lücke, die Deutschland in Europa hinterlässt.
 
+Gewählt (12.12.2026): Stil 1, aber als Karte über das ganze Bild und mit deutlich weniger Knete-Struktur (`dexit/src/s3.js`, `stiltest.html?s=3`). Alle EU-Länder sind einheitlich blau, die übrigen Länder sandfarben. Beim Austritt hebt sich Deutschland heraus und wechselt die Farbe (Fassung „grau“ = sandfarben wie die Nicht-EU-Länder oder Fassung „gold“). Testbilder `Stiltest_1b_*.jpg`, Animation `Vorschau_1b_Austritt.mp4`.
+
 ## A Drei Hook-Varianten
 
 1. „Was wäre, wenn Deutschland aus der EU austritt? Spielen wir das einmal durch.“
