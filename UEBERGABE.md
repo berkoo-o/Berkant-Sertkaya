@@ -130,7 +130,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 | **Siegmunds 100-Tage-Plan** (93,6 s) | `hunderttage/` | Fertig, Fassung 3 mit neuem Einstieg und Flugzeug bei „Abschiebungen“. Geprüft und geschickt. Die 100 Tage enden um den 18.03.2027. | `hunderttage/renders/Siegmunds_100_Tage_Plan_mit_Musik.mp4` |
 | **Feueralarm beim Amtseid** (Landtag Sachsen-Anhalt, 66,6 s) | `landtag/` | Fertig und geschickt. Die Ursache des Alarms war am 09.12. noch ungeklärt; meldet das LKA etwas, die Texte anpassen. | `landtag/renders/Feueralarm_Amtseid_mit_Musik.mp4` |
 | **Teurer als der Blitzer?** (Blitzer-App, 78,4 s) | `blitzer/` | **Noch nicht freigegeben.** Der PC-Render hat bei etwa 60 Sekunden einen Fehler: Während der Kamerafahrt schiebt sich kurz eine Ampel vor den Polizisten. Diese Stelle muss noch korrigiert werden. | Erst nach der Korrektur, im Moment in zwei Teilen in `blitzer/renders/` |
-| **Israels neuer Ministerpräsident Eisenkot** | `israel/` | Drehbuch und Stimme (Take 2) fertig, vier Stiltests in `israel/Stiltest_1…4.jpg`. **Wartet auf deine Stilwahl (1 bis 4).** | – |
+| **Israels neuer Regierungschef** (Eisenkot, 87,8 s) | `israel/` | Fertig (12.12.2026): Knesset als Architekturmodell in der Blauen Stunde, 3D-Rednerpult, Menora vor dem Parlament, Balkendiagramme, Musik „Fragment“. Vom PC mit 60 fps gerendert, alle 0,3 s geprüft (−14,1 LUFS) und geschickt. Thumbnail mit dem Modell aus dem Video. | `israel/renders/Israels_neuer_Regierungschef_mit_Musik.mp4` (und `_nur_Effekte.mp4`) |
 | **So viel Geld verballert Deutschland an Silvester** (47,3 s) | `silvester/` | Fertig, auf TikTok viral gegangen. | `silvester/renders/Silvester_mit_Musik.mp4` |
 | **Glühwein: Wie viel von 5 € bleibt am Stand?** (58,4 s) | `gluehwein/` | Fertig (Weihnachtsmarkt in der Schneekugel). | `gluehwein/renders/Gluehwein_mit_Musik.mp4` |
 | **Dein Gutschein läuft ab** (30 s) | `gutschein/` | Fertig. | `upload/Gutschein/` |
@@ -173,7 +173,7 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 
 ## 8. Offene Punkte
 
-1. **Israel:** Stil wählen (1 bis 4), dann baut Claude das Video.
+1. **Israel:** fertig. Vor dem Hochladen die Social-Texte in `israel/social/Texte.md` noch einmal mit dem fertigen Video abgleichen.
 2. **Blitzer:** Die Stelle bei etwa 60 Sekunden korrigieren, wo die Ampel den Polizisten kurz verdeckt. Den Abschnitt neu rendern und einsetzen, prüfen und schicken.
 3. **Thumbnails:** entscheiden, ob künftig das 3D-Modell aus dem Video oder Knete das Motiv ist. Danach wird `CLAUDE.md` angepasst.
 4. **Ordnungsruf:** entscheiden, ob „Arschloch“ in der YouTube-Beschreibung ausgeschrieben bleibt.
