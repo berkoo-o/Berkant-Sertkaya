@@ -2,12 +2,12 @@
   "page": "video.html",
   "width": 1080,
   "height": 1920,
-  "fps": 45,
+  "fps": 60,
   "jobs": [
     {
       "name": "Israels_neuer_Regierungschef",
-      "query": "?fps=45",
-      "frames": 3949,
+      "query": "?fps=60",
+      "frames": 5265,
       "audio": [
         {
           "file": "mix_israel_music.flac",
@@ -20,7 +20,7 @@
       ]
     }
   ],
-  "title": "Israels neuer Regierungschef (Architekturmodell, Blaue Stunde, 3D-Pult, Menora, Musik Fragment, 45 fps, 87,8 s)",
+  "title": "Israels neuer Regierungschef (Architekturmodell, Blaue Stunde, 3D-Pult, Menora, Musik Fragment, 60 fps, 87,8 s)",
   "upload": [
     "_mit_Musik"
   ]
