@@ -176,6 +176,7 @@ const flagVis = v => {const on = !(v >= 69.0 && v < 78.24); flag.forEach(o => o.
 function setT(v) {drawSky(v + 3); moveCars(v); seatColors(v); flagVis(v); camAt(v); texts(v); viz(v); outro(v);}
 if (Q.has('clean')) ['ov', 'viz', 'tsT', 'tsB', 'dim', 'shade', 'shadeT', 'end'].forEach(id => document.getElementById(id).style.display = 'none');
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
+window.DBG = {renderer, scene, cam, THREE};   // für thumbs/modell_render.mjs
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.PUNCH = PUNCH;
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 // ------------------------------------------------------------------ Higgsfield-Clips (Wunsch vom 11.12.2026: Redner als detaillierte, animierte Figur, zunächst nur beim Einstieg 5,7–14,4 s)

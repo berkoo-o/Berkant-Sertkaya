@@ -8,6 +8,8 @@ const CFG = {
   hunderttage: {url: 'hunderttage/plan.html?t=50', hideX: 2.95, board: {w: 16.5, x0: -3.1, x1: 3.2}, cam: {dir: [-0.42, 0.62, 0.92], fov: 26}},
   // Ordnungsruf: Reichstag mit roter Nadel und dem Geldstapel im Saal (alte Zeit ≈ 31,4 s); Statistik-Sockel rechts ausgeblendet
   ordnungsruf: {url: 'ordnungsruf/video.html?t=33.1', hideX: 3.3, cam: {dir: [-0.5, 1.05, 0.85], fov: 26}},
+  // Israel: Knesset auf dem Birkensockel mit farbigen Koalitionssitzen und roter 61-Fahne (Schlussbild), Licht wie im Video (Blaue Stunde)
+  israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
 if (process.argv[3]) cfg.cam = JSON.parse(process.argv[3]);
