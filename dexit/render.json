@@ -1,0 +1,27 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Was_waere_wenn_Deutschland_aus_der_EU_austritt",
+      "query": "?fps=60",
+      "frames": 5667,
+      "audio": [
+        {
+          "file": "mix_dexit_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "mix_dexit_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "Was wäre, wenn Deutschland aus der EU austritt? (Europakarte, Deutschland gold, Musik Fragment, 60 fps, 94,3 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}
