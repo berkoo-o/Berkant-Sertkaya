@@ -1,6 +1,6 @@
 # Drehbuch: Was wäre, wenn Deutschland aus der EU austritt?
 
-Stand: 12.12.2026 · Länge etwa 88–92 Sekunden · Stimme Tom Magic · Ordner `dexit/`
+Stand: 12.12.2026 · Länge 94,3 Sekunden (Stimme 90,9 s, dann Outro) · Stimme Tom Magic, Take 1 · Musik „Fragment“ · Ordner `dexit/`
 
 Stiltests (Einstiegsbild): `Stiltest_1_Knete.jpg`, `Stiltest_2_Modell_farbig.jpg`, `Stiltest_3_Nachtmodell.jpg`, Übersicht `Stiltests_Uebersicht.jpg`. Seite `dexit/stiltest.html?s=1`, `?s=2&k=1`, `?s=2&k=2`. Roter Faden ist in allen drei Stilen der rote Umriss der Lücke, die Deutschland in Europa hinterlässt.
 
@@ -51,30 +51,32 @@ Fassung 2 (12.12.2026, gekürzt von etwa 260 auf 222 Wörter, damit das Video be
 
 ## E Szenenplan
 
-Wenige, lange Einstellungen auf einer einzigen Europakarte, ruhige Fahrten, keine Zooms bei Zahlen.
+Umgesetzt in `dexit/video.html` (`src/video.js`, Welt in `src/world.js`), Stimm-Zeit wie in `voice/words.json` (Take 1). Sechs lange Einstellungen, harte Schnitte nur dazwischen.
 
-1. **0–9 s, Europa gesamt → Brüssel**
-   - Start: Deutschland liegt noch in der Karte, hebt sich bei „austritt“ heraus
-   - roter Umriss bleibt in der Lücke, Schatten fällt hinein
-   - Fahrt nach Westen zur EU-Flagge in Brüssel
-2. **9–23 s, Berlin**
-   - Kamera hängt am schwebenden Deutschland, Reichstag in der Mitte
-   - Balken „Zweidrittelmehrheit“ wächst neben dem Modell bis zur Markierung 2/3
-   - bei „zwei Jahre“: Sanduhr neben der Lücke, Sand läuft
-3. **23–40 s, Grenze Deutschland–Frankreich (Detail)**
-   - Schlagbaum senkt sich auf französischer Seite, drei Lkw stehen an
-   - kleines Handy auf dem Rand der Lücke: Roaming-Hinweis mit Gebühr
-   - Koffer mit Formular/Stempel bei „Spanien“
-4. **40–55 s, Daten über der Karte**
-   - Karte abgedunkelt, große minimalistische Balken
-   - Halbbalken „Exporte in die EU: etwa 50 %“
-   - Balken BIP fällt um 5,6 %, dann „690 Mrd. €“, dann „2,5 Mio. Jobs“
-5. **55–64 s, Vergleich**
-   - zwei Balken nebeneinander: 13,1 Mrd. € pro Jahr (winzig) gegen 690 Mrd. € (hoch)
-   - kleine Zeile „157 € pro Kopf“
-6. **69–78 s, Gesamtbild + Outro**
-   - langsamer Rückzug auf ganz Europa, Deutschland schwebt über der Lücke
-   - Frage als Titel, danach schlichte 2D-Outro
+1. **0–11,2 s, Europa gesamt**
+   - Deutschland hebt sich ab 0,5 s heraus, wird gold, der rote Umriss zeichnet sich nach
+   - langsame Fahrt heran
+   - „Artikel 50“ als große Zahl
+2. **11,2–29,2 s, flach von Süden: Deutschland schwebt über seiner Lücke**
+   - Karte „2/3“ mit Balken Bundestag (420 von 630) und Bundesrat (46 von 69)
+   - Titel „Artikel 23 Grundgesetz“
+   - Kamera zieht auf, bis Brüssel im Bild ist
+   - weißer Bogen Berlin–Brüssel, zwei Dokumente gleiten hin und her („2 Jahre“)
+   - ab 27,5 s setzt sich Deutschland wieder auf seinen Platz und bleibt gold
+3. **29,2–45,6 s, Grenzübergang Kehl–Straßburg (Nahaufnahme)**
+   - Zollstation mit Dach und Schild „ZOLL“, Schranken senken sich, Lkw und Autos stauen sich
+   - Ortschaften und Waldstücke, dünner roter Umriss auf der Grenze
+   - Karten: Roaming (0 € in der EU, rund 2 £ pro Tag bei britischen Anbietern) und Antrag auf Arbeitserlaubnis mit Stempel „in Prüfung“
+4. **45,6–65,5 s, Europa: Wirtschaft**
+   - goldene Bögen von Deutschland in andere EU-Länder („rund 50 %“)
+   - ab 51,9 s Karte unscharf und abgedunkelt
+   - Liniendiagramm „mit EU“ gegen „Austritt“, Lücke −5,6 %, Fläche dazwischen = 690 Mrd. €, dann „2,5 Mio. Jobs“
+5. **65,5–81,8 s, Westdeutschland und Belgien: Nettobeitrag**
+   - 12 Münzen fliegen vom Stapel in Deutschland zum Stapel neben der EU-Flagge in Brüssel, 3 kommen zurück
+   - „13,1 Mrd. €“, „157 € pro Kopf“
+   - ab 78,9 s Vergleichsbalken: Ersparnis 65,5 Mrd. € (5 × 13,1) gegen Schaden 690 Mrd. €, „gut 10-mal so viel“
+6. **81,8–94,3 s, ganz Europa, Deutschland gold**
+   - „Möglich, aber teuer“, Frage-Karte, ab 91,3 s schlichte 2D-Outro
 
 ## F Higgsfield-Prompts (optional, nur als Referenzbilder)
 
@@ -84,31 +86,25 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
   - Bewegung: „Germany slowly rises out of the map while the camera glides gently forward, red outline stays, no text“
 - **Szene 3, Startbild:** „Miniature border crossing on a model map, white barrier gate lowering, three small trucks waiting in a queue, tiny customs booth, soft daylight, shallow depth of field, vertical 9:16“
   - Bewegung: „the barrier lowers slowly, trucks stop, camera pans slightly left“
-- **Szene 6, Startbild:** „Miniature model of the European Central Bank tower in Frankfurt on a map plate, a large euro coin leaning next to it, soft evening light, vertical 9:16“
-  - Bewegung: „slow orbit around the tower, coin catches the light“
 
 ## G Animation und Kamera
 
-- Deutschland: steigt in 1,2 s auf (sanft, ohne Überschwingen), kippt leicht, bleibt dann schweben, leichtes Atmen ±0,01
-- roter Umriss: zeichnet sich in 0,8 s entlang der Grenze, liegt immer auf der Oberkante der Nachbarländer
-- Kamera: drei Fahrten insgesamt (Brüssel, Grenze, Rückzug), sonst langsames Driften
-- keine Fahrt durch Objekte, schwebendes Deutschland nie vor Titel oder Zahl
-- Schlagbaum: dreht über die waagerechte Achse, schwenkt in nichts hinein
-- Lkw: stehen in der Schlange, fahren nur auf der Straße, keine Kreuzungen
-- Balken: wachsen in 0,7 s, Zahl zählt mit, Karte darunter auf 40 % abgedunkelt
-- Sanduhr: Sand läuft gleichmäßig, kein Umspringen
-- Fokuslicht folgt der Kamera
+- Deutschland: steigt erst senkrecht auf (nichts streift die Nachbarn), dann nach Norden und leicht gekippt; zurück in umgekehrter Reihenfolge (erst über die Lücke und gerade richten, dann senkrecht hinunter)
+- roter Umriss: liegt außen auf der Seite der Nachbarn, Deutschland stößt beim Heraus- und Hineinfahren nie hinein; in der Grenz-Nahaufnahme eine dünne Fassung
+- Bogen Berlin–Brüssel: so hoch berechnet, dass er das schwebende Deutschland samt Dokumenten nirgends berührt
+- Schranken: drehen über die waagerechte Achse, schwenken in nichts hinein
+- Fahrzeuge: fahren nur auf ihrer Spur, bremsen hintereinander ab, Mindestabstand wird geprüft, keines überfährt den Umriss
+- Münzen: steigen erst, drehen sich erst in der Luft, landen flach auf dem Stapel; zurück fliegen nur die obersten
+- Diagramme 2D über unscharfer, abgedunkelter Karte; keine Zooms bei Zahlen
+- Fokuslicht und Schatten folgen der jeweiligen Einstellung, Tilt-Shift nur in der Grenz-Nahaufnahme
 
 ## H Übergänge und Sounddesign
 
-- Musik: zwei bis drei Hörproben mit Stimme zur Auswahl (Kandidaten: „Radar Focus“ als Kanal-Standard, „Fragment“, ein ruhiger neuer Titel aus Epidemic), Mix nach `kit/mix.py`, −14 LUFS
-- Whoosh (`paket-test/sfx_epidemic/whoosh.mp3`): Deutschland hebt sich heraus, Fahrt zur Grenze, Rückzug am Ende
-- Klick (`clicks.mp3`): nur beim Einblenden der großen Zahlen (vier Stellen)
-- Schlagbaum: kurzes mechanisches Klacken
-- Lkw: leises Motorbrummen im Leerlauf, nur während der Grenzszene
-- Handy: dezentes Benachrichtigungs-Ping beim Roaming-Hinweis
-- Sanduhr: leises Rieseln
-- Münze: ein Klimpern bei der Euro-Münze
+- Musik „Fragment“ (gewählt am 12.12.2026), Mix nach `kit/mix.py`, −14 LUFS, Fassung mit Musik und nur mit Effekten (`audio_dexit.py`)
+- Whoosh: Deutschland hebt sich heraus, Bogen Berlin–Brüssel, Deutschland setzt sich wieder, Schnitt auf Europa, Exportbögen
+- Klick: Balken der Karten, Schranken unten, Lücke −5,6 %, Fläche 690 Mrd. €, Vergleichsbalken
+- Pop: Karten erscheinen (Zweidrittelmehrheit, Roaming, Antrag, Frage), „gut 10-mal so viel“
+- Stempel bei „Genehmigung“, Münzklimpern bei der ersten Münze in Brüssel und der ersten zurück
 - alle Effekte klar unter der Stimme, kein Sound ohne sichtbare Bewegung
 - Sound-IDs in `dexit/SOUNDS.md`
 
@@ -131,7 +127,8 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 | Etwa die Hälfte der Exporte in die EU | 49,7 % (2024, Destatis-Globalisierungsindikatoren, VGR-Basis); nach Außenhandelsstatistik 2025 rechnerisch 55,9 % (Drittstaaten 44,1 %) → im Video „etwa die Hälfte“ | [Destatis Tabelle](https://www.destatis.de/DE/Themen/Wirtschaft/Globalisierungsindikatoren/Tabellen/09_VGR.html), [Destatis PM März 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_093_51.html) |
 | −5,6 % BIP nach fünf Jahren, 690 Mrd. €, 2,5 Mio. Jobs | IW-Trends 2/2024 (Bardt, Bolwin, Busch, Matthes), Methode: synthetische Kontrollgruppe nach dem Vorbild Brexit; Kritik der HSU Hamburg: eher unterschätzt | [IW Pressemitteilung](https://www.iwkoeln.de/presse/pressemitteilungen/hubertus-bardt-lennart-bolwin-berthold-busch-juergen-matthes-dexit-wuerde-690-milliarden-euro-kosten.html), [IW-Trends PDF](https://www.iwkoeln.de/fileadmin/user_upload/Studien/IW-Trends/PDF/2024/IW-Trends_2024-02-06_Bardt_et_al.pdf), [HSU Hamburg](https://www.hsu-hh.de/ordnung/wp-content/uploads/sites/549/2024/06/EWUA_Dexit_JF_240603.pdf) |
 | Nettobeitrag 2024: 13,1 Mrd. €, 157 € pro Kopf | operative Haushaltssalden; Bundesbank rechnet anders (etwa 18 Mrd. €, andere Abgrenzung) | [bpb](https://www.bpb.de/70580), [IW](https://www.iwkoeln.de/presse/pressemitteilungen/berthold-busch-samina-sultan-bjoern-kauder-deutschland-bleibt-trotz-wirtschaftskrise-groesster-nettozahler.html), [Bundesbank](https://www.bundesbank.de/de/aufgaben/themen/monatsbericht-zum-eu-haushalt-2024-deutschland-weiterhin-nettozahler-aber-kein-spitzenreiter-967478) |
+| Zweidrittelmehrheit: 420 von 630 Abgeordneten, 46 von 69 Stimmen | Art. 79 Abs. 2 GG (zwei Drittel der Mitglieder des Bundestags und zwei Drittel der Stimmen des Bundesrats); Bundestag seit 2025 mit 630 Sitzen, Bundesrat mit 69 Stimmen | [Art. 79 GG](https://www.gesetze-im-internet.de/gg/art_79.html), [Bundestag](https://www.bundestag.de/abgeordnete), [Bundesrat](https://www.bundesrat.de/DE/bundesrat/verteilung/verteilung-node.html) |
+| Roaming ohne Aufpreis in der EU seit 2017 | „Roam like at home“ seit 15.06.2017 (eingeführt mit Verordnung (EU) 2015/2120, seit 2022 Verordnung (EU) 2022/612, gültig bis 2032) | [EUR-Lex, VO 2022/612](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R0612) |
 | „Schaden ein Vielfaches“ | 13,1 Mrd. € × 5 Jahre ≈ 65 Mrd. € gegen 690 Mrd. € (gut zehnmal so viel) | Rechnung aus den Zahlen oben |
-| Kein Platz mehr im EZB-Rat | Eurosystem = EZB + Zentralbanken der Mitgliedstaaten mit Euro (Art. 282 Abs. 1 AEUV) | [EUR-Lex, AEUV Art. 282](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E282) |
 
 Bewusst weggelassen: Aussagen zu einer neuen D-Mark (reine Spekulation) und konkrete Zollsätze (hängen vom Austrittsabkommen ab).
