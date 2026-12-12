@@ -12,8 +12,10 @@ import {HorizontalTiltShiftShader} from 'three/addons/shaders/HorizontalTiltShif
 import {VerticalTiltShiftShader} from 'three/addons/shaders/VerticalTiltShiftShader.js';
 await fontsReady();
 const Q = new URLSearchParams(location.search), VIEW = Q.get('v') || '1', CLEAN = Q.get('clean') === '1';
+// Vollbild (Wunsch vom 12.12.2026: „Karte über den ganzen Bildschirm“): größere Landschaft, die Kamera zeigt nur Landschaft, keinen Sockel und keinen Hintergrund
+const ANIMV = (Q.get('anim') || '').split('-').filter(Boolean), FULL = ['2', '4', '5'].includes(VIEW) || Q.get('full') === '1' || ANIMV.some(v => v !== '1');
 const {renderer, scene, cam, key, hemi} = setup({exposure: 1.0, sky: 0xeef4ff, ground: 0x9c8f7c, hemi: 0.55, key: 3.6, keyCol: 0xfff0d8, shadowR: 2.5, env: 0.3});
-key.position.set(-4.2, 5.4, 2.8); key.target.position.set(0, 0, 0); Object.assign(key.shadow.camera, {left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 0.5, far: 24});
+key.position.set(-4.2, 5.4, 2.8); key.target.position.set(0, 0, 0); {const L = FULL ? 6.2 : 3.4; Object.assign(key.shadow.camera, {left: -L, right: L, top: L, bottom: -L, near: 0.5, far: 26});}
 key.shadow.mapSize.set(4096, 4096);
 // Hintergrund: weicher Verlauf von zartem Himmelblau oben zu warmem Sand unten
 scene.background = canvasTex(8, 512, (g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#bcd3e6'); gr.addColorStop(0.45, '#e4e3e0'); gr.addColorStop(1, '#ecd8c2'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
@@ -24,8 +26,9 @@ const sstep = (a, b, x) => {const t = Math.min(1, Math.max(0, (x - a) / (b - a))
 const line = (f, n, a, b) => Array.from({length: n + 1}, (_, i) => f(a + (b - a) * i / n));
 
 // ---------- Maße: Sockel 3,6 × 5,2 (Nord–Süd länger, weil die A7 die Hauptachse ist) ----------
-const PX = 1.8, PZ = 2.6, CW = 0.16, MED = 0.04, B = 0.13, YR = 0.004, LC = 0.53, LR = 0.3, RW = 0.07;
+const PX = FULL ? 4.0 : 1.8, PZ = FULL ? 6.2 : 2.6, CW = 0.16, MED = 0.04, B = 0.13, YR = 0.004, LC = 0.53, LR = 0.3, RW = 0.07;
 const a2y = x => B * (1 - sstep(0.85, 1.6, Math.abs(x)));
+const HAMLETS = FULL ? [[-2.05, -2.75, 7], [2.2, 2.65, 6], [-2.3, 0.55, 5]] : [];
 const yA2 = x => a2y(x) + 0.001;
 // Außenrampen (Spline-Stützpunkte im Quadranten +x/+z, gespiegelt)
 const OUT = [[1.5, 0.215], [1.2, 0.235], [1.0, 0.4], [0.92, 0.7], [0.7, 0.92], [0.4, 1.0], [0.235, 1.2], [0.215, 1.5]];
@@ -44,7 +47,7 @@ add(new THREE.BoxGeometry(2 * PX + 0.02, 0.03, 2 * PZ + 0.02), mat(0xece6da, 0.9
   const brass = mat(0xd8b56a, 0.35, 0.8); add(new THREE.BoxGeometry(1.4, 0.128, 0.006), [brass, brass, brass, brass, new THREE.MeshStandardMaterial({map: t, roughness: 0.35, metalness: 0.6}), brass], 0, -0.11, PZ + 0.083);}
 
 // ---------- Landschaft als gemalte Textur (1 px = 2 mm Modell) ----------
-const PXU = 500, CWp = 2 * PX * PXU, CHp = 2 * PZ * PXU, cx = x => (x + PX) * PXU, cz = z => (z + PZ) * PXU;
+const PXU = FULL ? 320 : 500, CWp = 2 * PX * PXU, CHp = 2 * PZ * PXU, cx = x => (x + PX) * PXU, cz = z => (z + PZ) * PXU;
 const outerPts = (sx, sz, off) => {const cv = new THREE.CatmullRomCurve3(OUT.map(([x, z]) => V3(sx * x, 0, sz * z)), false, 'centripetal'); return cv.getSpacedPoints(60).map(p => [p.x + sx * off, p.z + sz * off]);};
 const land = canvasTex(CWp, CHp, (g, w, h) => {
   // Flickenteppich aus Feldern: verzerrtes Gitter, jede Parzelle mit eigener Farbe und Furchen
@@ -72,6 +75,8 @@ const land = canvasTex(CWp, CHp, (g, w, h) => {
   g.strokeStyle = '#c9cbcc'; g.lineWidth = 26; g.beginPath(); g.moveTo(cx(-0.42), cz(2.15)); g.bezierCurveTo(cx(-0.9), cz(2.05), cx(-1.25), cz(2.3), cx(-PX - 0.05), cz(2.2)); g.stroke();
   g.lineWidth = 20; g.beginPath(); g.moveTo(cx(-1.1), cz(2.17)); g.lineTo(cx(-1.15), cz(1.62)); g.stroke();
   g.strokeStyle = '#efe6d2'; g.lineWidth = 14; g.beginPath(); g.moveTo(cx(1.3), cz(2.15)); g.bezierCurveTo(cx(1.5), cz(2.3), cx(1.7), cz(2.45), cx(PX + 0.05), cz(2.5)); g.stroke();
+  if (FULL) {g.strokeStyle = '#c9cbcc'; g.lineWidth = 20; for (const [p0, p1, p2, p3] of [[[-2.05, -2.75], [-2.4, -2.4], [-2.7, -3.0], [-PX - 0.05, -2.6]], [[2.2, 2.65], [2.5, 2.3], [2.8, 2.9], [PX + 0.05, 2.5]], [[-2.3, 0.55], [-2.6, 0.75], [-2.8, 0.4], [-PX - 0.05, 0.62]]]) {g.beginPath(); g.moveTo(cx(p0[0]), cz(p0[1])); g.bezierCurveTo(cx(p1[0]), cz(p1[1]), cx(p2[0]), cz(p2[1]), cx(p3[0]), cz(p3[1])); g.stroke();}
+    for (const [hx, hz] of HAMLETS) {g.fillStyle = '#d8d0c0'; g.beginPath(); g.ellipse(cx(hx), cz(hz), 0.3 * PXU, 0.26 * PXU, 0, 0, PI * 2); g.fill();}}
   g.fillStyle = '#d8d0c0'; g.beginPath(); g.roundRect(cx(1.12), cz(1.9), 0.42 * PXU, 0.36 * PXU, 18); g.fill();
   g.fillStyle = '#8cc566'; g.beginPath(); g.roundRect(cx(0.36), cz(-2.62), 0.95 * PXU, 1.04 * PXU, 30); g.fill();
 });
@@ -138,7 +143,7 @@ const steel = mat(0xc4c8cf, 0.35, 0.7), back = mat(0xa9adb5, 0.5, 0.3);
   add(new THREE.CylinderGeometry(0.0035, 0.0035, 0.09, 8), steel, 0.27, 0.045, -1.58); add(new THREE.BoxGeometry(0.05, 0.05, 0.004), [back, back, back, back, new THREE.MeshStandardMaterial({map: t, roughness: 0.5}), back], 0.27, 0.095, -1.578);}
 
 // ---------- Lärmschutzwand an der A7 vor dem Dorf (Südwest) ----------
-{const z0 = 1.66, z1 = PZ - 0.04, n = 18, panel = mat(0x9fc1b4, 0.4, 0, {transparent: true, opacity: 0.85});
+{const z0 = 1.66, z1 = Math.min(PZ, 2.6) - 0.04, n = 18, panel = mat(0x9fc1b4, 0.4, 0, {transparent: true, opacity: 0.85});
   add(new THREE.BoxGeometry(0.006, 0.045, z1 - z0), panel, -0.255, 0.0225, (z0 + z1) / 2);
   for (let i = 0; i <= n; i++) add(new THREE.BoxGeometry(0.009, 0.05, 0.009), steel, -0.255, 0.025, z0 + (z1 - z0) * i / n);}
 
@@ -163,9 +168,9 @@ function lane(pts, speed, trucks, n) {const P = path(pts), used = [];
 // Fahrbahnen: Mitte c, Richtung d, rechte Spur = +1 (rechts von der Fahrtrichtung): Lkw und langsam, linke Spur schnell
 const SP = {[1]: 0.1, [0]: 0.15, [-1]: 0.2};
 for (const sx of [-1, 1]) {const c = sx * (MED / 2 + CW / 2), north = sx > 0; // Ost = Richtung Nord (−z), West = Richtung Süd (+z)
-  for (const k of [-1, 0, 1]) {const xr = north ? 1 : -1, x = c + xr * k * CW / 3, pts = line(z => V3(x, YR, z), 2, north ? PZ : -PZ, north ? -PZ : PZ); lane(pts, SP[k], k === 1, k === 1 ? 5 : 4);}}
+  for (const k of [-1, 0, 1]) {const xr = north ? 1 : -1, x = c + xr * k * CW / 3, pts = line(z => V3(x, YR, z), 2, north ? PZ : -PZ, north ? -PZ : PZ); lane(pts, SP[k], k === 1, Math.round((k === 1 ? 5 : 4) * PZ / 2.6));}}
 for (const sz of [-1, 1]) {const c = sz * (MED / 2 + CW / 2), east = sz > 0; // Süd = Richtung Ost, Nord = Richtung West
-  for (const k of [-1, 0, 1]) {const zr = east ? 1 : -1, z = c + zr * k * CW / 3, pts = line(x => V3(x, a2y(x) + 0.003, z), 160, east ? -PX : PX, east ? PX : -PX); lane(pts, SP[k], k === 1, k === 1 ? 3 : 2);}}
+  for (const k of [-1, 0, 1]) {const zr = east ? 1 : -1, z = c + zr * k * CW / 3, pts = line(x => V3(x, a2y(x) + 0.003, z), 160, east ? -PX : PX, east ? PX : -PX); lane(pts, SP[k], k === 1, Math.round((k === 1 ? 3 : 2) * PX / 1.8));}}
 for (const {pts, fwd} of ramps) {const p = fwd ? pts : [...pts].reverse(), P = path(p), o = vehicle(false); movers.push({o, P, s0: P.len * (0.22 + R() * 0.2), v: 0.09});}
 const pose = t => {for (const m of movers) place(m.o, m.P, m.s0 + m.v * t);};
 pose(0);
@@ -193,12 +198,15 @@ pose(0);
 // ---------- Bäume: grüne Kugeln und dunkle Nadelbäume, im Kreuz, als Wäldchen und am Teich ----------
 const segs = ramps.map(r => r.pts).concat([restPts]);
 const nearRoad = (x, z, m = 0.07) => Math.abs(x) < 0.27 + m - 0.07 || Math.abs(z) < 0.27 + m - 0.07 || segs.some(p => p.some(q => (q.x - x) ** 2 + (q.z - z) ** 2 < m * m));
-const blocked = [[-1.15, -2.02, 0.3], [0.8, -2.08, 0.42], [1.18, -2.08, 0.2], [0.62, -1.86, 0.16], [-1.2, 2.05, 0.5], [1.33, 2.08, 0.3], [1.05, 1.72, 0.12]];
+const blocked = [[-1.15, -2.02, 0.3], [0.8, -2.08, 0.42], [1.18, -2.08, 0.2], [0.62, -1.86, 0.16], [-1.2, 2.05, 0.5], [1.33, 2.08, 0.3], [1.05, 1.72, 0.12], ...HAMLETS.map(([x, z]) => [x, z, 0.36])];
 const free = (x, z) => Math.abs(x) < PX - 0.06 && Math.abs(z) < PZ - 0.06 && !nearRoad(x, z) && !blocked.some(([bx, bz, r]) => (x - bx) ** 2 + (z - bz) ** 2 < r * r);
 const leaf = [], cone = [];
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let i = 0; i < 11; i++) {const a = R() * PI * 2, r = Math.sqrt(R()) * 0.17; leaf.push([sx * LC + Math.cos(a) * r, sz * LC + Math.sin(a) * r]);}
 for (const [gx, gz, n, rr, conif] of [[-1.3, 0.75, 46, 0.38, 0.5], [1.3, -0.72, 40, 0.34, 0.3], [-1.32, -0.78, 34, 0.3, 0.6], [1.28, 0.8, 30, 0.3, 0.2], [-0.7, -1.45, 18, 0.22, 0.4], [1.45, -1.55, 22, 0.25, 0.7],
-  [-1.55, -2.3, 16, 0.22, 0.3], [-0.75, 2.4, 10, 0.18, 0.2], [1.6, 1.55, 14, 0.2, 0.5], [0.75, -1.6, 8, 0.12, 0.2]])
+  [-1.55, -2.3, 16, 0.22, 0.3], [-0.75, 2.4, 10, 0.18, 0.2], [1.6, 1.55, 14, 0.2, 0.5], [0.75, -1.6, 8, 0.12, 0.2],
+  ...(FULL ? [[-2.45, -1.25, 60, 0.5, 0.6], [2.45, 1.25, 55, 0.5, 0.4], [-2.4, 1.6, 40, 0.42, 0.3], [2.35, -2.55, 50, 0.5, 0.6], [-2.2, -3.7, 50, 0.55, 0.5], [1.5, -3.7, 40, 0.45, 0.4],
+    [-0.85, -3.4, 22, 0.3, 0.2], [2.5, 3.6, 40, 0.45, 0.3], [-2.3, 3.6, 40, 0.45, 0.5], [0.95, 3.6, 18, 0.3, 0.2], [2.6, -0.65, 30, 0.38, 0.5], [-1.0, 3.3, 14, 0.25, 0.3], [0.9, -2.9, 14, 0.25, 0.3],
+    ...Array.from({length: 26}, (_, i) => {const a = R() * PI * 2, d = 4.2 + R() * 1.6; return [Math.max(-3.6, Math.min(3.6, Math.cos(a) * d * 0.75)), Math.max(-5.8, Math.min(5.8, Math.sin(a) * d)), 30, 0.45, 0.5];})] : [])])
   for (let i = 0, t = 0; i < n && t < 400; t++) {const a = R() * PI * 2, r = Math.sqrt(R()) * rr, x = gx + Math.cos(a) * r, z = gz + Math.sin(a) * r; if (!free(x, z)) continue; (R() < conif ? cone : leaf).push([x, z]); i++;}
 for (const [x, z] of [[-0.95, -1.95], [-1.0, -2.2], [-1.4, -1.85]]) leaf.push([x, z]);
 {const M = new THREE.Matrix4(), q = new THREE.Quaternion(), greens = [0x5f9a45, 0x74ab52, 0x4f8a3c, 0x8cbf5e].map(c => mat(c, 0.75)), stemM = mat(0x8a6a4c, 0.8);
@@ -215,6 +223,7 @@ function house(x, z, ry, w = 0.09, d = 0.07, h = 0.055) {const G = new THREE.Gro
   add(new THREE.BoxGeometry(w, h, d), [wm, wm, wm, wm, new THREE.MeshStandardMaterial({map: winT, color: wm.color, roughness: 0.75}), new THREE.MeshStandardMaterial({map: winT, color: wm.color, roughness: 0.75})], 0, h / 2, 0, G);
   add(prismGeo(w + 0.012, 0.045, d + 0.014), roofs[Math.floor(R() * roofs.length)], 0, h, 0, G); return G;}
 for (const [x, z, ry] of [[-0.62, 2.05, 0.1], [-0.78, 2.27, 0.05], [-0.92, 1.96, -0.1], [-1.02, 2.36, 0.15], [-1.32, 2.0, 0.08], [-1.45, 2.38, -0.05], [-1.6, 2.1, 0.12], [-1.25, 1.75, 1.5], [-0.98, 1.72, 1.6], [-1.68, 2.42, 0.1]]) house(x, z, ry);
+for (const [hx, hz, n] of HAMLETS) for (let i = 0; i < n; i++) {const a = i / n * PI * 2 + R() * 0.4, r = 0.12 + R() * 0.14; house(hx + Math.cos(a) * r, hz + Math.sin(a) * r, R() * 0.4 - 0.2 + (i % 2) * PI / 2);}
 {const G = new THREE.Group(); G.position.set(-1.18, 0, 2.2); scene.add(G); const wm = mat(0xf6f1e6, 0.75), rf = mat(0x4f5660, 0.7);
   add(new THREE.BoxGeometry(0.16, 0.07, 0.08), wm, 0, 0.035, 0, G); add(prismGeo(0.172, 0.055, 0.094), rf, 0, 0.07, 0, G);
   add(new THREE.BoxGeometry(0.05, 0.16, 0.05), wm, -0.1, 0.08, 0, G); add(new THREE.ConeGeometry(0.038, 0.1, 4).rotateY(PI / 4), rf, -0.1, 0.21, 0, G);
@@ -233,18 +242,21 @@ cam.fov = 28; cam.updateProjectionMatrix();
 const ALL = [V3(-PX - 0.08, -0.19, -PZ - 0.08), V3(PX + 0.08, -0.19, -PZ - 0.08), V3(-PX - 0.08, -0.19, PZ + 0.08), V3(PX + 0.08, -0.19, PZ + 0.08), V3(-PX, 0.05, -PZ), V3(PX, 0.05, -PZ), V3(0, 0.27, 0.98)];
 const VIEWS = {
   1: {pts: ALL, az: 8, el: 40, band: {x0: 40, x1: 1040, y0: 500, y1: 1410}, blur: 1.6},
-  2: {pts: [V3(-0.75, 0, -0.75), V3(0.75, 0, -0.75), V3(-0.75, 0, 0.9), V3(0.75, 0, 0.9), V3(0, 0.27, 1.0)], az: 26, el: 28, band: {x0: 10, x1: 1070, y0: 500, y1: 1420}, blur: 5},
+  2: {pts: [V3(-0.75, 0, -0.75), V3(0.75, 0, -0.75), V3(-0.75, 0, 0.9), V3(0.75, 0, 0.9), V3(0, 0.27, 1.0)], az: 26, el: 36, band: {x0: 10, x1: 1070, y0: 500, y1: 1420}, blur: 5},
+  4: {pts: [V3(-1.62, 0, -1.62), V3(1.62, 0, -1.62), V3(-1.62, 0, 1.62), V3(1.62, 0, 1.62), V3(0, 0.27, 0.98)], az: 6, el: 52, band: {x0: 0, x1: 1080, y0: 600, y1: 1420}, blur: 3},
+  5: {pts: [V3(-1.6, 0, -1.6), V3(1.6, 0, -1.6), V3(-1.6, 0, 1.6), V3(1.6, 0, 1.6)], az: 0, el: 82, band: {x0: 0, x1: 1080, y0: 560, y1: 1400}, blur: 0.8},
   3: {pts: ALL, az: 0, el: 64, band: {x0: 40, x1: 1040, y0: 520, y1: 1400}, blur: 1.2}};
-const VW = VIEWS[VIEW] || VIEWS[1], ANIM = Q.get('anim') === '1';
+const VW = VIEWS[VIEW] || VIEWS[1], ANIM = ANIMV.length > 0, VA = VIEWS[ANIMV[0] === '1' && ANIMV.length === 1 ? '1' : ANIMV[0]] || VIEWS[1], VB = VIEWS[ANIMV[1] || '2'];
 const poseOf = V => {fitCam(cam, V.pts, V.az, V.el, V.band); const d = V3(0, 0, -1).applyQuaternion(cam.quaternion), k = -cam.position.y / d.y; return {p: cam.position.clone(), t: cam.position.clone().addScaledVector(d, k)};};
-const PA = poseOf(VIEWS[1]), PB = poseOf(VIEWS[2]);
+const PA = poseOf(VA), PB = poseOf(VB);
 fitCam(cam, VW.pts, VW.az, VW.el, VW.band);
 const cam0 = {p: cam.position.clone(), t: new THREE.Vector3()}; {const d = V3(0, 0, -1).applyQuaternion(cam.quaternion); const k = -cam.position.y / d.y; cam0.t.copy(cam.position).addScaledVector(d, k);}
 // Vorschau: langsam um den Zielpunkt kreisen (6°) und etwas näher heran
 function camAt(t) {if (ANIM) {const u = Math.min(1, Math.max(0, (t - 0.6) / (DUR - 1.2))), e = u * u * u * (u * (6 * u - 15) + 10); cam.position.lerpVectors(PA.p, PB.p, e); cam.lookAt(new THREE.Vector3().lerpVectors(PA.t, PB.t, e));
-    const bl = VIEWS[1].blur + (VIEWS[2].blur - VIEWS[1].blur) * e; hp.uniforms.h.value = bl / 1080; vp.uniforms.v.value = bl / 1920; return;}
+    const bl = VA.blur + (VB.blur - VA.blur) * e; hp.uniforms.h.value = bl / 1080; vp.uniforms.v.value = bl / 1920; return;}
   const u = t / DUR, e = u * u * (3 - 2 * u), off = cam0.p.clone().sub(cam0.t); off.applyAxisAngle(_up, -e * 6 * PI / 180).multiplyScalar(1 - 0.05 * e); cam.position.copy(cam0.t).add(off); cam.lookAt(cam0.t);}
 if (CLEAN) {document.getElementById('ov').style.display = 'none'; document.getElementById('shade').style.display = 'none';}
+else if (FULL) {await overlay('light', '247,244,238'); document.getElementById('shade').style.background = 'linear-gradient(to bottom,rgba(247,244,238,.72) 0,rgba(247,244,238,.55) 250px,rgba(247,244,238,.16) 420px,transparent 520px),linear-gradient(to top,rgba(247,244,238,.78) 0,rgba(247,244,238,.58) 250px,rgba(247,244,238,.18) 410px,transparent 510px)';}
 else {await overlay('light', '230,230,226'); document.getElementById('shade').style.background = 'linear-gradient(to bottom,rgba(188,211,230,.96) 0,rgba(195,215,231,.82) 330px,rgba(203,220,232,.3) 470px,transparent 590px),linear-gradient(to top,rgba(236,216,194,.97) 0,rgba(236,216,194,.84) 330px,rgba(236,216,194,.4) 470px,transparent 590px)';}
 const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(1080, 1920); comp.addPass(new RenderPass(scene, cam));
 const hp = new ShaderPass(HorizontalTiltShiftShader), vp = new ShaderPass(VerticalTiltShiftShader);
