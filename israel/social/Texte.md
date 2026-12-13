@@ -1,6 +1,6 @@
 # Israels neuer Ministerpräsident – Social-Texte (Stand: 11.12.2026)
 
-Entwurf, wird nach dem fertigen Video noch einmal geprüft.
+Am 13.12.2026 mit dem fertigen Video abgeglichen (Render mit 60 fps, 87,8 s): Zahlen, Namen und Reihenfolge stimmen.
 
 ## TikTok-Titel
 ```
