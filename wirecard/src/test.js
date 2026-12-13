@@ -64,7 +64,7 @@ async function globeScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim:
   const dA = dot(va), dB = dot(vb);
   const face = (lon0, lat0) => {const v0 = llv(lon0, 0); G.rotation.set(lat0 * D2R, Math.atan2(-v0.x, v0.z), 0); atm.rotation.copy(G.rotation);};
   function set(t) {   // t: 0..1 der Globus-Einstellung
-    const u = eio(seg(t, 0, 1)); face(lerp(48, 70, u), lerp(36, 27, u));
+    const u = eio(seg(t, 0, 1)); face(lerp(52, 75, u), lerp(36, 27, u));
     cam.position.set(0, 0.42, lerp(7.9, 7.4, u)); cam.lookAt(0, 0.42, 0);
     const draw = ANIM ? eio(seg(t, 0.12, 0.62)) : 1; tube.setDrawRange(0, Math.floor(tube.index.count * draw / 3) * 3);
     dB.m.visible = dB.ring.visible = draw > 0.98; const p = seg(t, 0.62, 0.9); dB.ring.scale.setScalar(1 + p * 1.6); dB.ring.material.opacity = ANIM ? 1 - p : 1;}
@@ -101,7 +101,7 @@ function safeScene() {const {sc, key} = stage({hemi: 0.18, key: 2.0, rim: 2.2, e
   // ein paar leere Geldbanderolen auf dem Boden? nein: wirklich leer
   function set(t) {const open = ANIM ? eo(seg(t, 0.05, 0.6)) : 1; hinge.rotation.y = -lerp(0.0, 2.27, open); wheel.rotation.z = ANIM ? -seg(t, 0, 0.12) * 2 : 0;
     glow.intensity = 6 * (ANIM ? seg(t, 0.08, 0.5) : 1); glow2.intensity = 3 * (ANIM ? seg(t, 0.08, 0.5) : 1);
-    const u = ANIM ? eio(seg(t, 0, 1)) : 1; cam.position.set(lerp(0.7, 0.4, u), lerp(2.6, 2.45, u), lerp(13.4, 12.6, u)); cam.lookAt(-0.72, 1.5, 0.4);}
+    const u = ANIM ? eio(seg(t, 0, 1)) : 1; cam.position.set(lerp(0.6, 0.3, u), lerp(2.75, 2.6, u), lerp(16.0, 15.0, u)); cam.lookAt(-0.52, 1.42, 0.4);}
   return {sc, set};}
 
 // ---------- 3: DAX als Raster grauer Blöcke, einer rot und abgesackt ----------
@@ -131,7 +131,7 @@ let cur = null;
 function show(k, t) {const sc = scenes[k]; sc.set(t); if (cur !== k) {cur = k; const [l, sm, sub, src] = TEXT[k]; setTitle(l, sm, sub, src);} renderer.render(sc.sc, cam);}
 const DUR = 6.0, CUT = 3.3;
 function frame(v) {if (!ANIM) return show(S, 1);
-  if (v < CUT) {show('1', v / CUT); const n = eo(seg(v, 0.5, 2.2)); const val = (n * 1.9).toFixed(1).replace('.', ',');
+  if (v < CUT) {show('1', v / CUT); const n = eo(seg(v, 0.15, 2.1)); const val = (n * 1.9).toFixed(1).replace('.', ',');
     titleEl.children[0].textContent = val + ' Mrd. €'; titleEl.children[1].style.opacity = seg(v, 2.2, 2.45);}
   else {show('2', (v - CUT) / (DUR - CUT)); titleEl.children[1].style.opacity = seg(v, CUT + 0.9, CUT + 1.1);}}
 window.TOTAL = Math.round(DUR * FPSQ);
