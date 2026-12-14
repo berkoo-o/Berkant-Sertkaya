@@ -41,6 +41,7 @@ function stage(o = {}) {const sc = new THREE.Scene(); sc.environment = envTex; s
   return {sc, key, rim};}
 const look = (p, t) => {cam.position.copy(p); cam.lookAt(t); cam.updateMatrixWorld();};
 const lerpV = (a, b, u) => a.clone().lerp(b, u);
+const rnd = seed => {let x = seed >>> 0 || 1; return () => {x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296;};};   // fester Zufall (gleich in jedem Bild)
 
 // ------------------------------------------------------------------ 1 Globus: rote Spur Aschheim → Manila, Partnerfirmen in Asien, Flucht nach Moskau
 function llv(lon, lat, r = 1) {const ph = (lon + 180) * D2R, th = (90 - lat) * D2R; return V3(-Math.cos(ph) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(ph) * Math.sin(th) * r);}
@@ -236,7 +237,19 @@ function paperScene() {const {sc, key} = stage({hemi: 0.32, key: 2.3, rim: 1.2, 
     bars(g, 72, 440, 900, 6, 30, 11); rr(g, 72, 640, 906, 2, 1, GR); T(g, 'Saldo', 72, 708, P6(46), INK, 'left'); rr(g, 640, 680, 338, 56, 8, INK); rr(g, 72, 770, 906, 2, 1, GR);
     bars(g, 72, 830, 900, 8, 30, 11);
     g.strokeStyle = '#3c3c44'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(560, 1230); for (let k = 0; k <= 40; k++) {const x = 560 + k * 9; g.lineTo(x, 1230 - Math.sin(k * 0.9) * 26 - (k % 7) * 3);} g.stroke(); rr(g, 540, 1268, 420, 3, 1.5, GR);});
-  const decalTex = (txt, wpx = 760, hpx = 230) => canvasTex(wpx, hpx, (g, w, h) => {g.strokeStyle = REDS; g.lineWidth = 16; g.beginPath(); g.roundRect(14, 14, w - 28, h - 28, 26); g.stroke(); T(g, txt, w / 2, h / 2 + 8, F8(Math.min(140, 1400 / txt.length)), REDS);});
+  // Stempel wie echte Stempelfarbe: Doppelrahmen, Text in den Rahmen eingepasst, Farbe mit Körnung, ungleichmäßiger Druck und ausgefranste Kanten (fester Zufall)
+  const decalTex = (txt, wpx = 900, hpx = 272, seed = 11) => canvasTex(wpx, hpx, (g, w, h) => {const R = rnd(seed);
+    g.strokeStyle = g.fillStyle = REDS; g.lineJoin = 'round';
+    g.lineWidth = 15; g.beginPath(); g.roundRect(14, 14, w - 28, h - 28, 24); g.stroke();
+    g.lineWidth = 4.5; g.beginPath(); g.roundRect(36, 36, w - 72, h - 72, 14); g.stroke();
+    let fs = 170; g.font = F8(fs); while (g.measureText(txt).width > w - 150 && fs > 30) {fs -= 2; g.font = F8(fs);}
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const m = g.measureText(txt); g.fillText(txt, w / 2, h / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    g.globalCompositeOperation = 'destination-out';
+    const pr = g.createLinearGradient(0, 0, w, h * 0.4); pr.addColorStop(0, 'rgba(0,0,0,0.05)'); pr.addColorStop(0.55, 'rgba(0,0,0,0)'); pr.addColorStop(1, 'rgba(0,0,0,0.42)'); g.fillStyle = pr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {g.globalAlpha = 0.25 + 0.75 * R(); g.beginPath(); g.arc(R() * w, R() * h, 0.6 + 2.0 * R() * R(), 0, 2 * PI); g.fill();}
+    for (let i = 0; i < 26; i++) {g.globalAlpha = 0.12 + 0.2 * R(); g.beginPath(); g.ellipse(R() * w, R() * h, 18 + 60 * R(), 6 + 16 * R(), R() * PI, 0, 2 * PI); g.fill();}
+    for (let i = 0; i < 70; i++) {const e = R() < 0.5, x = e ? R() * w : (R() < 0.5 ? 14 : w - 14), y = e ? (R() < 0.5 ? 14 : h - 14) : R() * h; g.globalAlpha = 0.5 + 0.5 * R(); g.beginPath(); g.arc(x, y, 2 + 6 * R(), 0, 2 * PI); g.fill();}
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';});
   const mkSheet = (tex, x, z, ry) => {const gp = new THREE.Group(); gp.position.set(x, 0, z); gp.rotation.y = ry; sc.add(gp);
     add(gp, rbox(SW, 0.012, SD, 0.004), mat(0xcdcdd2, {roughness: 0.85}), 0, 0.006, 0);
     const top = new THREE.Mesh(new THREE.PlaneGeometry(SW - 0.004, SD - 0.004).rotateX(-PI / 2), new THREE.MeshStandardMaterial({map: tex, roughness: 0.85})); top.position.y = 0.0125; top.receiveShadow = true; gp.add(top); return gp;};
@@ -247,7 +260,7 @@ function paperScene() {const {sc, key} = stage({hemi: 0.32, key: 2.3, rim: 1.2, 
   const ul = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0).rotateX(-PI / 2), new THREE.MeshBasicMaterial({color: RED, polygonOffset: true, polygonOffsetFactor: -2}));
   ul.position.set(wx(60), 0.0136, wz(362)); ul.scale.set(wx(990) - wx(60), 1, 0.018 * SD); P.news.add(ul);
   const stA = decal(P.news, decalTex('ANZEIGE'), 1.25, 0.38, 720, 1040, 0.14);
-  const stG = decal(P.bank, decalTex('GEFÄLSCHT'), 1.36, 0.41, 560, 640, 0.12);
+  const stG = decal(P.bank, decalTex('GEFÄLSCHT', 900, 272, 29), 1.36, 0.41, 560, 640, 0.12);
   const box = decal(P.testat, canvasTex(1000, 150, (g, w, h) => {g.strokeStyle = REDS; g.lineWidth = 12; g.beginPath(); g.roundRect(8, 8, w - 16, h - 16, 22); g.stroke();}), wx(1000) - wx(0), 150 / CHh * SD, 525, 666);
   const cross = decal(P.testat, canvasTex(500, 200, (g, w, h) => {g.strokeStyle = REDS; g.lineWidth = 22; g.lineCap = 'round'; g.beginPath(); g.moveTo(40, 26); g.lineTo(w - 40, h - 26); g.moveTo(w - 40, 26); g.lineTo(40, h - 26); g.stroke();}),
     wx(500) - wx(0), 200 / CHh * SD, 749, 1185);
