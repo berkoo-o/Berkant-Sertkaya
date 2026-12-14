@@ -81,11 +81,11 @@ async function globeScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim:
       const a = eio(seg(v, 0.45, 4.3)); draw(arcMain, a); show(D.AS, 1); show(D.MA, a > 0.985 ? 1 : 0, seg(v, 4.3, 5.1));
       flows.forEach(f => draw(f, 0)); dashes.forEach(f => f.visible = false); show(D.DU, 0); show(D.SG, 0); show(D.MO, 0);
       LBL.push(['Aschheim', D.AS.v, sm(seg(v, 0.5, 0.9))], ['Manila', D.MA.v, sm(seg(v, 4.25, 4.6))]);}
-    else if (mode === 'asia') {const u = eio(seg(v, 20.28, 26.27)); face(lerp(84, 95, u), lerp(21, 17, u)); look(V3(0, 0.34, lerp(5.5, 5.15, u)), V3(0, 0.34, 0));
+    else if (mode === 'asia') {const u = eio(seg(v, 20.28, 26.27)); face(lerp(84, 89, u), lerp(21, 18, u)); look(V3(0, 0.36, lerp(7.0, 6.6, u)), V3(0, 0.36, 0));
       draw(arcMain, 1); show(D.AS, 1); const pa = sm(seg(v, 21.5, 21.85)); show(D.DU, pa, seg(v, 21.5, 22.3)); show(D.SG, pa, seg(v, 21.6, 22.4));
       flows.forEach(f => draw(f, eio(seg(v, 22.25, 23.2)))); show(D.MA, 1, seg(v, 23.3, 24.2)); dashes.forEach(f => f.visible = false); show(D.MO, 0);
       LBL.push(['Dubai', D.DU.v, pa], ['Singapur', D.SG.v, pa], ['Manila', D.MA.v, 1]);}
-    else {const u = eio(seg(v, 71.16, 76.05)); face(lerp(17, 25, u), lerp(48, 51, u)); look(V3(0, 0.36, lerp(4.9, 4.55, u)), V3(0, 0.36, 0));
+    else {const u = eio(seg(v, 71.16, 76.05)); face(lerp(18, 24, u), lerp(22, 25, u)); look(V3(0, 0.6, lerp(6.0, 5.65, u)), V3(0, 0.6, 0));
       draw(arcMain, 0); show(D.MA, 0); flows.forEach(f => draw(f, 0)); show(D.DU, 0); show(D.SG, 0); show(D.AS, 1);
       const d = seg(v, 72.55, 73.35); dashes.forEach((f, i) => f.visible = d * dashes.length > i + 0.5); show(D.MO, d > 0.97 ? 1 : 0, seg(v, 75.0, 75.9));
       LBL.push(['Aschheim', D.AS.v, 1], ['Moskau', D.MO.v, d > 0.97 ? sm(seg(v, 73.3, 73.6)) : 0]);}}
@@ -126,10 +126,10 @@ function safeScene() {const {sc, key} = stage({hemi: 0.18, key: 2.0, rim: 2.2, e
     else {if (!outroCam) outroCam = fitOutro(); look(outroCam.p.clone().lerp(outroCam.t, 0.03 * u), outroCam.t);}
     S.updateMatrixWorld(true);}
   // Kamera fürs Outro so wählen, dass der Spalt genau dort liegt, wo der Punkt von „function.“ hinkommt
-  function fitOutro() {S.updateMatrixWorld(true); hinge.rotation.y = 0; S.updateMatrixWorld(true); const mid = slitW(0), off = V3(0.55, 0.25, 11.5); let t = V3(0.1, 1.15, 0.3);
+  function fitOutro() {const r0 = hinge.rotation.y; hinge.rotation.y = 0; S.updateMatrixWorld(true); const mid = slitW(0), off = V3(0.55, 0.25, 11.5); let t = V3(0.1, 1.15, 0.3);
     for (let i = 0; i < 6; i++) {look(t.clone().add(off), t); const q = mid.clone().project(cam), px = (q.x + 1) / 2 * W, py = (1 - q.y) / 2 * H, k = 2 * off.length() * Math.tan(13 * D2R) / H;
       t.x -= (OUTRO_DOT.x - px) * k * 0.95; t.y += (OUTRO_DOT.y - py) * k;}
-    return {p: t.clone().add(off), t};}
+    hinge.rotation.y = r0; S.updateMatrixWorld(true); return {p: t.clone().add(off), t};}
   const slit = () => {const a = slitW(DH / 2 - 0.06).project(cam), b = slitW(-DH / 2 + 0.06).project(cam); return [(a.x + 1) / 2 * W, (1 - a.y) / 2 * H, (b.x + 1) / 2 * W, (1 - b.y) / 2 * H];};
   return {sc, set, slit};}
 
@@ -167,7 +167,7 @@ function flapScene() {const {sc, key} = stage({hemi: 0.3, key: 2.0, rim: 1.4, en
   return {sc, set, flips: M.map(m => m.t0)};}
 
 // ------------------------------------------------------------------ 4 Kartenterminal mit roter Karte
-function termScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim: 1.8, env: 0.38, fog: [6, 15], sh: 2.5}); key.position.set(-2.5, 7, 3.5);
+function termScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim: 1.8, env: 0.38, fog: [9, 20], sh: 2.5}); key.position.set(-2.5, 7, 3.5);
   const Tm = new THREE.Group(); sc.add(Tm); Tm.rotation.y = 0.32;
   const body = mat(0x8a8a90, {roughness: 0.42, metalness: 0.3}), keyM = mat(0xb9b9bf, {roughness: 0.5}), dark = mat(0x111114, {roughness: 0.3, metalness: 0.2});
   add(Tm, rbox(1.0, 0.16, 1.9, 0.07), body, 0, 0.08, 0);
@@ -187,11 +187,11 @@ function termScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim: 1.8, e
     const A = V3(1.9, 1.5, -1.4), Bp = sp, Cc = V3(1.8, 1.4, -1.8), a = eo(seg(v, 12.2, 13.25)), b = eio(seg(v, 13.9, 14.75));
     card.position.copy(lerpV(lerpV(A, Bp, a), Cc, b)); card.rotation.set(0, 0.32 + 0.5 * (1 - a) + 0.4 * b, (1 - a) * 0.35 + b * 0.3);
     card.visible = v > 12.1 && b < 0.999; scr.material.map = v >= 13.32 ? S1 : S0;
-    const u = eio(seg(v, 10.95, 14.82)); look(V3(lerp(1.85, 1.6, u), lerp(3.5, 3.2, u), lerp(3.4, 3.0, u)), V3(0.08, 0.12, -0.12));}
+    const u = eio(seg(v, 10.95, 14.82)); look(V3(lerp(2.5, 2.2, u), lerp(5.3, 4.9, u), lerp(4.6, 4.2, u)), V3(0.1, 0.62, -0.15));}
   return {sc, set};}
 
 // ------------------------------------------------------------------ 5 DAX als Raster grauer Blöcke, der rote ist Wirecard
-function daxScene() {const {sc, key} = stage({hemi: 0.22, key: 2.6, rim: 1.6, env: 0.3, fog: [10, 17.5], floor: false}); key.position.set(-4, 9, 3);
+function daxScene() {const {sc, key} = stage({hemi: 0.22, key: 2.6, rim: 1.6, env: 0.3, fog: [15, 25], floor: false, sh: 6}); key.position.set(-4, 9, 3);
   const cols = 6, rows = 5, s = 1.08, greys = [0xd6d6da, 0xc6c6cb, 0xb4b4ba, 0xcfcfd4], R0 = 2, C0 = 3; let red = null;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {const x = (c - (cols - 1) / 2) * s, z = (r - (rows - 1) / 2) * s, h = 0.36 + ((r * 7 + c * 3) % 4) * 0.05;
     const isRed = r === R0 && c === C0; const b = add(sc, rbox(0.92, h, 0.92, 0.07), isRed ? mat(RED, {roughness: 0.45, emissive: RED, emissiveIntensity: 0.08}) : mat(greys[(r + c) % 4], {roughness: 0.55}), x, h / 2, z);
@@ -207,9 +207,9 @@ function daxScene() {const {sc, key} = stage({hemi: 0.22, key: 2.6, rim: 1.6, en
   function set(mode, v) {
     if (mode === 'in') {lid.visible = true; const f = seg(v, 18.66, 19.3), y = f < 1 ? 2.6 * (1 - f * f) : 0, bo = Math.sin(PI * seg(v, 19.3, 19.48)) * 0.035;
       red.b.position.y = red.h / 2 + y + bo; red.b.rotation.set(0, 0, 0);
-      const u = eio(seg(v, 18.6, 20.28)); look(V3(lerp(-2.9, -2.7, u), lerp(8.4, 8.1, u), lerp(8.2, 7.7, u)), V3(0.7, 0.6, -0.3));}
+      const u = eio(seg(v, 18.6, 20.28)); look(V3(lerp(-3.4, -3.1, u), lerp(12.6, 12.1, u), lerp(11.0, 10.5, u)), V3(0.55, 1.1, -0.2));}
     else {lid.visible = false; const d = eio(seg(v, 59.9, 61.7)); red.b.position.y = red.h / 2 - d * (red.h * 0.82); red.b.rotation.z = 0.1 * d; red.b.rotation.x = -0.07 * d;
-      const u = eio(seg(v, 56.04, 63.15)); look(V3(lerp(-3.4, -3.0, u), lerp(9.8, 9.1, u), lerp(9.0, 8.3, u)), V3(0.75, 0.35, -0.3));}}
+      const u = eio(seg(v, 56.04, 63.15)); look(V3(lerp(-3.6, -3.2, u), lerp(13.0, 12.2, u), lerp(11.4, 10.6, u)), V3(0.6, 1.0, -0.2));}}
   return {sc, set};}
 
 // ------------------------------------------------------------------ 6 Papiere: Zeitung (Warnungen 2019), Bestätigungsvermerk (Testat), Bankbestätigung
@@ -253,17 +253,17 @@ function paperScene() {const {sc, key} = stage({hemi: 0.32, key: 2.3, rim: 1.2, 
   const stamp = (pv, t0, v) => {const s = seg(v, t0, t0 + 0.16); pv.visible = s > 0; const k = 1 + 0.4 * (1 - eo(s)); pv.scale.set(k, 1, k); pv.children[0].material.opacity = 0.92 * Math.min(1, s * 1.8);};
   function set(mode, v) {for (const k in P) P[k].visible = k === mode.split(':')[0];
     if (mode === 'news') {ul.scale.x = Math.max(0.0001, (wx(990) - wx(60)) * eio(seg(v, 29.7, 30.5))); stA.visible = false;
-      const u = eio(seg(v, 26.27, 30.9)); look(lerpV(V3(0.55, 7.7, 4.4), V3(0.5, 7.25, 4.1), u), V3(0.02, 0, -0.05));}
+      const u = eio(seg(v, 26.27, 30.9)), t = V3(0.02, 0, lerp(-0.3, -0.24, u)); look(t.clone().add(V3(0.6, 10.4, 6.0).multiplyScalar(lerp(1, 0.94, u))), t);}
     else if (mode === 'news:stamp') {ul.scale.x = wx(990) - wx(60); stamp(stA, 35.25, v);
-      const u = eio(seg(v, 34.56, 36.9)); look(lerpV(V3(0.85, 5.5, 3.6), V3(0.8, 5.2, 3.4), u), V3(0.36, 0, 0.56));}
+      const u = eio(seg(v, 34.56, 36.9)), t = V3(0.12, 0, lerp(-0.34, -0.3, u)); look(t.clone().add(V3(1.9, 8.9, 5.0).multiplyScalar(lerp(1, 0.95, u))), t);}
     else if (mode === 'testat') {const c = seg(v, 40.62, 40.8), b = sm(seg(v, 42.0, 42.3)); cross.visible = c > 0; cross.scale.setScalar(1 + 0.4 * (1 - eo(c))); cross.children[0].material.opacity = 0.95 * Math.min(1, c * 1.8);
       box.visible = b > 0; box.children[0].material.opacity = b;
-      const u = eio(seg(v, 36.9, 44.66)); look(lerpV(V3(0.45, 7.8, 4.5), V3(0.38, 7.2, 4.15), u), V3(0.0, 0, -0.02));}
-    else {stamp(stG, 50.28, v); const u = eio(seg(v, 47.06, 51.15)); look(lerpV(V3(-0.5, 7.7, 4.4), V3(-0.45, 7.25, 4.1), u), V3(0.02, 0, -0.04));}}
+      const u = eio(seg(v, 36.9, 44.66)), t = V3(0.0, 0, lerp(-0.33, -0.3, u)); look(t.clone().add(V3(0.5, 10.4, 6.0).multiplyScalar(lerp(1.08, 1.0, u))), t);}
+    else {stamp(stG, 50.28, v); const u = eio(seg(v, 47.06, 51.15)), t = V3(0.02, 0, lerp(-0.3, -0.24, u)); look(t.clone().add(V3(-0.7, 10.4, 6.0).multiplyScalar(lerp(1, 0.94, u))), t);}}
   return {sc, set};}
 
 // ------------------------------------------------------------------ 7 Gerichtssaal (grau, ohne Personen), die leere Anklagebank ist rot
-function courtScene() {const {sc, key} = stage({hemi: 0.3, key: 2.3, rim: 1.6, env: 0.32, fog: [14, 30], sh: 3.4}); key.position.set(-3, 9, 5);
+function courtScene() {const {sc, key} = stage({hemi: 0.3, key: 2.3, rim: 1.6, env: 0.32, fog: [19, 38], sh: 3.4}); key.position.set(-3, 9, 5);
   const g1 = mat(0x9d9da3, {roughness: 0.55}), g2 = mat(0x76767d, {roughness: 0.6}), g3 = mat(0xbcbcc2, {roughness: 0.5}), gd = mat(0x2b2b30, {roughness: 0.6});
   add(sc, rbox(4.6, 0.1, 4.6, 0.03), gd, 0, 0.05, 0);
   add(sc, rbox(4.6, 2.3, 0.12, 0.03), mat(0x34343a, {roughness: 0.7}), 0, 1.25, -2.36);
@@ -286,7 +286,7 @@ function courtScene() {const {sc, key} = stage({hemi: 0.3, key: 2.3, rim: 1.6, e
   // niedrige Schranke vorne
   for (let i = 0; i < 7; i++) add(sc, new THREE.CylinderGeometry(0.028, 0.028, 0.5, 10), g1, -2.1 + i * 0.7, 0.35, 2.0);
   add(sc, rbox(4.36, 0.045, 0.07, 0.02), g1, 0, 0.62, 2.0);
-  function set(v) {const u = eio(seg(v, 63.15, 71.16)); look(lerpV(V3(0.9, 9.0, 14.5), V3(0.7, 8.4, 13.4), u), V3(0, 0.55, -0.3));}
+  function set(v) {const u = eio(seg(v, 63.15, 71.16)), t = V3(0, 1.05, -0.25); look(t.clone().add(V3(0.9, 8.2, 18.6).multiplyScalar(lerp(1, 0.94, u))), t);}
   return {sc, set};}
 
 // ------------------------------------------------------------------ 8 Frage: drei gestapelte Blöcke „Vorstand“, „Prüfer“, „Aufsicht“
@@ -331,7 +331,7 @@ const shotAt = v => {let k = 0; while (k < SHOTS.length - 1 && v >= SHOTS[k + 1]
 const $ = id => document.getElementById(id), titleEl = $('title'), lineEl = $('line'), subEl = $('sub'), srcEl = $('src');
 const w = (s, c, t) => [s, c, t];
 const TITLES = [   // [von, bis, [[Text, 'w'|'r', erscheint], …], [[graue Zeile, ab], …], maximale Schriftgröße]
-  [-1, C.s2, [w('1,9 Mrd. €', 'w', 0.0), w('in der Bilanz.', 'r', 3.3)], [['eines DAX-Konzerns', 3.75]]],
+  [-1, C.s2, [w('1,9 Mrd. €', 'w', -0.6), w('in der Bilanz.', 'r', 3.3)], [['eines DAX-Konzerns', 3.75]]],
   [C.s2, C.s3, [w('Das Geld.', 'w', C.s2), w('Gab es nie.', 'r', 5.9)], []],
   [C.s4, C.s5, [w('Wirecard', 'w', C.s4), w('aus Aschheim.', 'r', 11.95)], [['wickelte Kartenzahlungen ab', 13.0]]],
   [C.s5, C.s6, [w('Mehr wert', 'w', C.s5), w('als die', 'w', C.s5), w('Deutsche Bank.', 'r', 17.9)], []],
@@ -419,7 +419,7 @@ function viz(v, k) {const g = vg; g.clearRect(0, 0, W, H);
       g.fillStyle = 'rgba(224,30,43,.16)'; g.beginPath(); g.moveTo(path[0][0], Y1 + 18); path.forEach(p => g.lineTo(...p)); g.lineTo(path[path.length - 1][0], Y1 + 18); g.fill();
       g.strokeStyle = REDS; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();}
     const l1 = sm(seg(v, 53.25, 53.55)); g.globalAlpha = l1; g.fillStyle = '#fff'; g.beginPath(); g.arc(xs(0), ys(100), 12, 0, 2 * PI); g.fill(); T(g, 'rund 100 €', xs(0) + 28, ys(100) - 40, F8(46), '#ffffff', 'left');
-    const l2 = sm(seg(v, 54.5, 54.8)); g.globalAlpha = l2; g.fillStyle = REDS; g.beginPath(); g.arc(xs(6), ys(2.5), 12, 0, 2 * PI); g.fill(); T(g, '2,50 €', xs(6), ys(2.5) - 52, F8(52), REDS, 'right');
+    const l2 = sm(seg(v, 54.5, 54.8)); g.globalAlpha = l2; g.fillStyle = REDS; g.beginPath(); g.arc(xs(6), ys(2.5), 12, 0, 2 * PI); g.fill(); T(g, '2,50 €', xs(6), ys(12) - 74, F8(52), REDS, 'right');
     g.globalAlpha = 1;}}
 
 // ------------------------------------------------------------------ Outro: Tür schließt sich, das rote Licht im Spalt schrumpft zum Punkt von „function.“
