@@ -8,7 +8,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), VO = 0.15, W = 1080, H = 1920, PI = Math.PI, D2R = PI / 180;
-const RED = 0xE01E2B, REDS = '#E01E2B';
+const RED = 0xE01E2B, REDS = '#E01E2B', THUMB = Q.has('thumb');   // ?thumb: ohne Boden und Nebel, für das freigestellte Thumbnail-Motiv (thumbs/modell_render.mjs)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a));
 const eio = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eo = t => 1 - Math.pow(1 - t, 3), sm = t => t * t * (3 - 2 * t), lerp = (a, b, u) => a + (b - a) * u;
 const back = u => {if (u <= 0) return 0; if (u >= 1) return 1; const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);};
@@ -36,8 +36,8 @@ function stage(o = {}) {const sc = new THREE.Scene(); sc.environment = envTex; s
   const key = new THREE.DirectionalLight(0xffffff, o.key ?? 2.6); key.position.set(-4, 7, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0004;
   const e = o.sh ?? 5; Object.assign(key.shadow.camera, {left: -e, right: e, top: e, bottom: -e, near: 1, far: 40}); sc.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xdfe6ff, o.rim ?? 1.4); rim.position.set(5, 3, -6); sc.add(rim);
-  if (o.fog) sc.fog = new THREE.Fog(0x08080a, o.fog[0], o.fog[1]);
-  if (o.floor !== false) {const f = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-PI / 2), mat(o.floorCol ?? 0x101013, {roughness: o.floorRough ?? 0.4, metalness: 0.2})); f.receiveShadow = true; sc.add(f);}
+  if (o.fog && !THUMB) sc.fog = new THREE.Fog(0x08080a, o.fog[0], o.fog[1]);
+  if (o.floor !== false && !THUMB) {const f = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-PI / 2), mat(o.floorCol ?? 0x101013, {roughness: o.floorRough ?? 0.4, metalness: 0.2})); f.receiveShadow = true; sc.add(f);}
   return {sc, key, rim};}
 const look = (p, t) => {cam.position.copy(p); cam.lookAt(t); cam.updateMatrixWorld();};
 const lerpV = (a, b, u) => a.clone().lerp(b, u);
@@ -447,7 +447,7 @@ function setT(v) {const k = shotAt(v), sc = SHOTS[k][1](v); window._sc = sc; las
 if (Q.has('clean')) ['ov', 'viz', 'shade', 'end'].forEach(id => $(id).style.display = 'none');
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.FLIPS = flap.flips;
-window.DBG = {renderer, cam, THREE};
+window.DBG = {renderer, cam, THREE, get scene() {return window._sc;}};
 window.PROJ = (x, y, z) => {const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) / 2 * W), Math.round((1 - p.y) / 2 * H), +p.z.toFixed(4)];};
 window.renderFrame = f => {const v = f / FPSQ - VO; renderer.render(setT(v), cam);};
 {const v0 = Q.has('t') ? +Q.get('t') : 0; renderer.render(setT(v0), cam);} window.ready = true;

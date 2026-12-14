@@ -9,6 +9,8 @@ const CFG = {
   // Ordnungsruf: Reichstag mit roter Nadel und dem Geldstapel im Saal (alte Zeit ≈ 31,4 s); Statistik-Sockel rechts ausgeblendet
   ordnungsruf: {url: 'ordnungsruf/video.html?t=33.1', hideX: 3.3, cam: {dir: [-0.5, 1.05, 0.85], fov: 26}},
   // Israel: Knesset auf dem Birkensockel mit farbigen Koalitionssitzen und roter 61-Fahne (Schlussbild), Licht wie im Video (Blaue Stunde)
+  // Wirecard: der offene Tresor mit rotem Innenlicht (Hook, v = 6,6), ohne Boden und Nebel
+  wirecard: {url: 'wirecard/video.html?thumb&clean&t=6.6', hideX: 99, cam: {dir: [0.12, 0.3, 1.0], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
