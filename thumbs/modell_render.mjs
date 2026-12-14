@@ -11,6 +11,8 @@ const CFG = {
   // Israel: Knesset auf dem Birkensockel mit farbigen Koalitionssitzen und roter 61-Fahne (Schlussbild), Licht wie im Video (Blaue Stunde)
   // Wirecard: der offene Tresor mit rotem Innenlicht (Hook, v = 6,6), ohne Boden und Nebel
   wirecard: {url: 'wirecard/video.html?thumb&clean&t=6.6', hideX: 99, cam: {dir: [0.12, 0.3, 1.0], fov: 26}},
+  // Dexit: nur das angehobene goldene Deutschland (mit Reichstag und Häusern), alles Flache am Boden ausgeblendet
+  dexit: {url: 'dexit/video.html?clean&t=6', hideX: 99, minY: 0.3, cam: {dir: [-0.25, 1.0, 0.75], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
@@ -22,7 +24,7 @@ await p.goto('http://localhost:8780/' + cfg.url); await p.waitForFunction('windo
 const info = await p.evaluate(async ({cfg, S, PR}) => {
   const {renderer, scene, cam} = window.DBG, THREE = window.DBG.THREE || (await import('three'));
   document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:transparent!important;overflow:hidden}body>*:not(#gl){display:none!important}#gl{left:0;top:0}</style>');
-  scene.background = null; let hidden = 0;
+  scene.background = null; scene.fog = null; let hidden = 0;
   const box = new THREE.Box3(), c = new THREE.Vector3();
   for (const o of [...scene.children]) {
     if (o.isLight || o.isCamera) continue;
@@ -33,6 +35,7 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
       o.material = o.material.map(m => {const n = m.clone(); if (m.map) {n.map = m.map.clone(); n.map.repeat.set(m.map.repeat.x * k, m.map.repeat.y); n.map.needsUpdate = true;} return n;});
       continue;}
     box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(c);
+    if (cfg.minY !== undefined && box.max.y < cfg.minY) {o.visible = false; hidden++; continue;}
     if (c.x > cfg.hideX) {o.visible = false; hidden++; continue;}
     // flache Bodenschilder (Beschriftungen auf dem Weg) weglassen
     if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.rotation.x + Math.PI / 2) < 1e-3 && o.position.y < 0.03 && o.position.y > 0) {o.visible = false; hidden++;}

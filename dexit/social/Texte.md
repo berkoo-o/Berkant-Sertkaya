@@ -1,6 +1,5 @@
-# Was wäre, wenn Deutschland aus der EU austritt? – Social-Texte (Stand: 12.12.2026)
+# Was wäre, wenn Deutschland aus der EU austritt? – Social-Texte (Stand: 14.12.2026)
 
-Entwurf, wird nach dem fertigen Video noch einmal geprüft.
 
 ## TikTok-Titel
 ```
@@ -12,7 +11,7 @@ Dexit durchgerechnet: 13,1 Mrd. € im Jahr gespart, 690 Mrd. € verloren?
 Dexit als Gedankenexperiment 🇩🇪🇪🇺 Erlaubt wäre ein Austritt, doch vorher bräuchte es nach Ansicht vieler Juristen eine Zweidrittelmehrheit in Bundestag und Bundesrat. Danach könnten Zollkontrollen, teurere Waren und Roaming-Gebühren kommen. Das IW Köln schätzt den Schaden nach fünf Jahren auf rund 690 Milliarden Euro, gespart würde der Nettobeitrag von 13,1 Milliarden Euro im Jahr. Stünde Deutschland ohne die EU besser oder schlechter da? 👇
 
 Quellen: IW Köln (2024), Destatis, bpb, Art. 50 EU-Vertrag, Art. 23 und 79 Grundgesetz
-Stand: 12.12.2026
+Stand: 14.12.2026
 
 #function #dexit #eu #deutschland #wirtschaft #politik #wissen
 ```
@@ -32,7 +31,7 @@ Was wäre, wenn Deutschland aus der EU austritt? Ein Gedankenexperiment 🇩🇪
 Stünde Deutschland ohne die EU besser oder schlechter da? Schreib es in die Kommentare 👇
 
 Quellen: IW Köln (IW-Trends 2/2024), Destatis, bpb, Art. 50 EU-Vertrag, Art. 23 und 79 Grundgesetz, EU-Roamingverordnung
-Stand: 12.12.2026 · Modell vereinfacht
+Stand: 14.12.2026 · Modell vereinfacht
 
 #function #dexit #eu #europa #deutschland #wirtschaft #politik #wissen
 ```
@@ -55,7 +54,7 @@ Etwa die Hälfte der deutschen Exporte geht in andere EU-Länder. Das Institut d
 Stünde Deutschland ohne die EU besser oder schlechter da? Schreib es in die Kommentare.
 
 Quellen: IW Köln, IW-Trends 2/2024 (Bardt, Bolwin, Busch, Matthes), Destatis (Globalisierungsindikatoren), bpb (Nettozahler und Nettoempfänger), Bundesbank (EU-Haushalt 2024), Art. 50 EU-Vertrag, Art. 23 und 79 Grundgesetz, Verordnung (EU) 2022/612, ITPro und GSMArena zu Roaming nach dem Brexit
-Stand: 12.12.2026 · Modell vereinfacht
+Stand: 14.12.2026 · Modell vereinfacht
 
 #function #dexit #eu #deutschland #wirtschaft #politik
 ```

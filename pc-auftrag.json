@@ -1,7 +1,20 @@
 {
-  "title": "Dexit + Wirecard (je 60 fps)",
+  "title": "Dexit + Wirecard + Dieselbe Farbe",
   "queue": [
-    {"folder": "dexit", "task": "render", "title": "Was wäre, wenn Deutschland aus der EU austritt? (94,5 s)"},
-    {"folder": "wirecard", "task": "render", "title": "1,9 Milliarden Euro, die es nie gab (86,75 s, neuer Schluss)"}
+    {
+      "folder": "dexit",
+      "task": "render",
+      "title": "Was wäre, wenn Deutschland aus der EU austritt? (94,5 s)"
+    },
+    {
+      "folder": "wirecard",
+      "task": "render",
+      "title": "1,9 Milliarden Euro, die es nie gab (86,75 s, neuer Schluss)"
+    },
+    {
+      "folder": "schatten",
+      "task": "render",
+      "title": "A und B haben dieselbe Farbe (38,4 s)"
+    }
   ]
 }

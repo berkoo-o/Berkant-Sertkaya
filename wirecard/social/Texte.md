@@ -1,6 +1,6 @@
 # 1,9 Milliarden Euro, die es nie gab (Wirecard) – Social-Texte (Stand: 14.12.2026)
 
-Entwurf, wird nach dem fertigen Video noch einmal abgeglichen. Für Markus Braun gilt bis zum Urteil die Unschuldsvermutung, er bestreitet alle Vorwürfe.
+Mit dem Video abgeglichen. Für Markus Braun gilt bis zum Urteil die Unschuldsvermutung, er bestreitet alle Vorwürfe.
 
 ## TikTok-Titel
 ```

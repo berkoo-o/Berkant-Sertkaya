@@ -1,6 +1,6 @@
 # Texte zum Hochladen – „A und B haben exakt dieselbe Farbe“
 
-Stand: 27.11.2026 · Video: `schatten/renders/` (nach dem PC-Render) · Thumbnail: `Thumbnail_Gleiche_Farbe_9x16.png`
+Stand: 14.12.2026 · Video: `schatten/renders/` (nach dem PC-Render) · Thumbnail: `Thumbnail_Gleiche_Farbe_9x16.png`
 
 ## TikTok – Titel
 
@@ -30,7 +30,7 @@ A und B haben exakt dieselbe Farbe 🤯
 Hast du es am Anfang erkannt? 👇
 
 Quelle: Schachbrett-Täuschung nach Edward H. Adelson, MIT, 1995 („Checker shadow illusion“)
-Stand: 27.11.2026 · Modell vereinfacht
+Stand: 14.12.2026 · Modell vereinfacht
 
 #function #wissen #illusion #gehirn #optischetäuschung #wahrnehmung
 ```
@@ -57,7 +57,7 @@ Warum das passiert: Das Gehirn schätzt die Helligkeit einer Oberfläche und nic
 Hast du es am Anfang erkannt? Schreib's in die Kommentare.
 
 Quelle: Edward H. Adelson, „Checker shadow illusion“, MIT, 1995
-Stand: 27.11.2026 · Das Modell im Video ist vereinfacht.
+Stand: 14.12.2026 · Das Modell im Video ist vereinfacht.
 
 #function #wissen #illusion #gehirn #shorts
 ```
