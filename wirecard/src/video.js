@@ -182,12 +182,13 @@ function termScene() {const {sc, key} = stage({hemi: 0.25, key: 2.4, rim: 1.8, e
   const card = new THREE.Group(); sc.add(card);
   add(card, rbox(0.86, 0.016, 0.54, 0.045), mat(RED, {roughness: 0.35, emissive: RED, emissiveIntensity: 0.05}));
   add(card, rbox(0.12, 0.006, 0.1, 0.012), mat(0xc9b68a, {metalness: 0.8, roughness: 0.3}), -0.22, 0.01, -0.06);
+  card.traverse(o => o.castShadow = false);   // ein schwebender Schatten auf dem dunklen Boden wirkte wie eine dunkle Platte
   const SCR = Tm.localToWorld(V3(0, 0.169, -0.47));
-  function set(v) {Tm.updateMatrixWorld(true); const sp = Tm.localToWorld(V3(0, 0.3, -0.47));
-    const A = V3(1.9, 1.5, -1.4), Bp = sp, Cc = V3(1.8, 1.4, -1.8), a = eo(seg(v, 12.2, 13.25)), b = eio(seg(v, 13.9, 14.75));
+  function set(v) {Tm.updateMatrixWorld(true); const sp = Tm.localToWorld(V3(0, 0.36, -1.1));
+    const A = V3(2.9, 0.75, -0.7), Bp = sp, Cc = V3(2.9, 0.7, -1.1), a = eo(seg(v, 12.2, 13.25)), b = eio(seg(v, 13.9, 14.75));
     card.position.copy(lerpV(lerpV(A, Bp, a), Cc, b)); card.rotation.set(0, 0.32 + 0.5 * (1 - a) + 0.4 * b, (1 - a) * 0.35 + b * 0.3);
     card.visible = v > 12.1 && b < 0.999; scr.material.map = v >= 13.32 ? S1 : S0;
-    const u = eio(seg(v, 10.95, 14.82)); look(V3(lerp(2.5, 2.2, u), lerp(5.3, 4.9, u), lerp(4.6, 4.2, u)), V3(0.1, 0.62, -0.15));}
+    const u = eio(seg(v, 10.95, 14.82)); look(V3(lerp(2.5, 2.2, u), lerp(5.3, 4.9, u), lerp(4.6, 4.2, u)), V3(0.1, 0.82, -0.2));}
   return {sc, set};}
 
 // ------------------------------------------------------------------ 5 DAX als Raster grauer Blöcke, der rote ist Wirecard
@@ -345,14 +346,14 @@ const TITLES = [   // [von, bis, [[Text, 'w'|'r', erscheint], …], [[graue Zeil
   [40.55, C.s12, [w('Testat', 'w', 40.55), w('verweigert.', 'r', 40.62)], [['1,9 Mrd. € ließen sich nicht nachweisen', 42.0]]],
   [C.s12, C.s13, [w('Ein Viertel', 'w', C.s12), w('der Bilanz.', 'r', 45.2)], []],
   [C.s13, C.s14, [w('Laut den Banken:', 'w', C.s13), w('gefälscht.', 'r', 50.28)], [['Bankbestätigungen aus Manila', 47.7]]],
-  [C.s14, 54.5, [w('Die Aktie.', 'w', 51.3)], []],
+  [C.s14, 54.5, [w('Die Aktie.', 'w', C.s14 - 0.3)], []],
   [54.5, C.s15, [w('−97 %', 'r', 54.5), w('in einer Woche.', 'w', 54.75)], []],
   [C.s15, 60.6, [w('25. Juni 2020:', 'w', C.s15), w('Insolvenz.', 'r', 59.5)], []],
   [60.6, C.s16, [w('Als erster', 'w', 60.6), w('im DAX.', 'r', 61.3)], [['in der Geschichte des Index', 61.6]]],
-  [C.s16, 68.2, [w('U-Haft', 'w', 63.3), w('seit 2020.', 'r', 64.9)], [['Ex-Vorstandschef Markus Braun', 63.7]]],
+  [C.s16, 68.2, [w('U-Haft', 'w', C.s16 - 0.3), w('seit 2020.', 'r', 64.9)], [['Ex-Vorstandschef Markus Braun', 63.7]]],
   [68.2, C.s17, [w('13 Jahre', 'r', 68.2), w('gefordert.', 'w', 68.5)], [['Anklage · Urteil am 14. Januar 2027', 68.6], ['Braun bestreitet alle Vorwürfe.', 69.45]]],
-  [C.s17, C.s18, [w('Marsalek:', 'w', 71.7), w('geflohen.', 'r', 72.64)], [['soll unter falschem Namen in Moskau leben', 73.45]]],
-  [C.s18, 79.5, [w('Jahrelang', 'w', 76.2), w('nicht erkannt.', 'r', 77.75)], [['Prüfer und Aufsicht', 76.3]]],
+  [C.s17, C.s18, [w('Marsalek:', 'w', C.s17 - 0.3), w('geflohen.', 'r', 72.64)], [['soll unter falschem Namen in Moskau leben', 73.45]]],
+  [C.s18, 79.5, [w('Jahrelang', 'w', C.s18 - 0.3), w('nicht erkannt.', 'r', 77.75)], [['Prüfer und Aufsicht', 76.3]]],
   [79.5, OUT0, [w('Wer trägt', 'w', 79.5), w('die Schuld?', 'r', 80.4)], [['Schreib es in die Kommentare', 81.56]]]];
 const SRCS = [[-1, C.s3, 'Quellen: EY, Wirecard-Mitteilung vom 22.06.2020 · Modell vereinfacht'], [C.s3, C.s4, 'Quellen: dpa (t-online, Volksstimme) · Stand 14.12.2026'],
   [C.s4, C.s7, 'Quellen: Munich Startup, Deutsche Börse · Werte gerundet'], [C.s7, C.s8, 'Quellen: EY, LTO, Inquirer · Modell vereinfacht'],
@@ -388,7 +389,7 @@ function texts(v) {
 const vz = $('viz'), vg = vz.getContext('2d');
 function viz(v, k) {const g = vg; g.clearRect(0, 0, W, H);
   // Beschriftungen am Globus
-  if ([0, 6, 16].includes(k)) for (const [s, x, y, a] of globe.labels()) if (a > 0.01) {g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 12; T(g, s, x + 24, y - 20, P6(32), '#e2e2e6', 'left'); g.restore();
+  if ([0, 6, 16].includes(k)) for (const [s, x, y, a] of globe.labels()) if (a > 0.01) {g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 12; const rt = x > W - 260; T(g, s, rt ? x - 24 : x + 24, y - 20, P6(32), '#e2e2e6', rt ? 'right' : 'left'); g.restore();
     if (s === 'Moskau') {const q = back(seg(v, 75.1, 75.45)); if (q > 0) {g.save(); g.globalAlpha = Math.min(1, q); g.translate(x + 30, y - 96); g.scale(q, q); T(g, '?', 0, 0, F8(150), REDS); g.restore();}}}
   // A: Börsenwert im August 2018, Wirecard überholt die Deutsche Bank
   if (k === 4) {const X0 = 110, BW = 860, sc = val => BW * val / 22.5;
@@ -414,7 +415,7 @@ function viz(v, k) {const g = vg; g.clearRect(0, 0, W, H);
     g.globalAlpha = 1;}
   // D: Kurssturz in einer Woche, von rund 100 € auf 2,50 €
   if (k === 13) {const X0 = 140, X1 = 930, Y0 = 760, Y1 = 1320, val = [100, 40, 25, 15, 14, 12, 2.5], xs = i => X0 + (X1 - X0) * i / 6, ys = p => Y1 - (Y1 - Y0) * p / 100;
-    g.globalAlpha = sm(seg(v, 51.2, 51.45)); rr(g, X0, Y1 + 18, X1 - X0, 3, 1.5, 'rgba(255,255,255,.45)'); T(g, '17.6.', X0, Y1 + 60, P5(30), '#a9a9af', 'left'); T(g, '25.6.2020', X1, Y1 + 60, P5(30), '#a9a9af', 'right');
+    g.globalAlpha = sm(seg(v, 51.15, 51.35)); rr(g, X0, Y1 + 18, X1 - X0, 3, 1.5, 'rgba(255,255,255,.45)'); T(g, '17.6.', X0, Y1 + 60, P5(30), '#a9a9af', 'left'); T(g, '25.6.2020', X1, Y1 + 60, P5(30), '#a9a9af', 'right');
     const d = eio(seg(v, 51.6, 55.0)), n = 6 * d; if (d > 0) {const path = []; for (let i = 0; i <= Math.ceil(n); i++) {const f = Math.min(1, n - (i - 1)); if (i === 0) path.push([xs(0), ys(val[0])]); else path.push([lerp(xs(i - 1), xs(i), f), lerp(ys(val[i - 1]), ys(val[i]), f)]);}
       g.fillStyle = 'rgba(224,30,43,.16)'; g.beginPath(); g.moveTo(path[0][0], Y1 + 18); path.forEach(p => g.lineTo(...p)); g.lineTo(path[path.length - 1][0], Y1 + 18); g.fill();
       g.strokeStyle = REDS; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();}
