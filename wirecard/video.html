@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>function. – 1,9 Milliarden Euro, die es nie gab (Wirecard)</title>
+<!-- Video „1,9 Milliarden Euro, die es nie gab“ (Stand 14.12.2026): schwarzer Look (graue 3D-Objekte, Rot nur für das Wichtigste, riesige fette Titel),
+     Stimme Tom Take 1 (voice/words.json), schnelle harte Schnitte. Outro: die Tresortür schließt sich, das rote Licht im Spalt wird zum Punkt von „function.“.
+     ?t=… zeigt ein Standbild (Stimm-Zeit), window.renderFrame(f) und window.TOTAL für den Render. Kein Logo unten links. -->
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:radial-gradient(ellipse 90% 60% at 55% 58%,#1b1b1f 0%,#0e0e11 55%,#060607 100%)}
+canvas{position:absolute;left:0;top:0}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,7,.9) 0,rgba(6,6,7,.66) 300px,rgba(6,6,7,0) 620px),linear-gradient(to top,rgba(6,6,7,.95) 0,rgba(6,6,7,.75) 340px,rgba(6,6,7,0) 600px)}
+#ov{position:absolute;inset:0;pointer-events:none;color:#fff}
+#title{position:absolute;left:62px;top:214px;font-family:'Inter Tight';font-weight:800;line-height:.9;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+#title div{display:block}
+#title .r{color:#E01E2B}
+#line{position:absolute;left:66px;font-family:Poppins;font-weight:500;font-size:38px;color:#a9a9af;max-width:940px;line-height:1.25}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:920px;font-weight:400;font-size:43px;line-height:1.28;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+#src{position:absolute;left:66px;bottom:196px;font-weight:600;font-size:21px;max-width:940px;line-height:1.3;color:rgba(255,255,255,.55)}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<canvas id="viz" width="1080" height="1920"></canvas>
+<div id="ov"><div id="title"></div><div id="line"></div><div id="subw"><span id="sub"></span></div><div id="src"></div></div>
+<canvas id="end" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./src/video.js"></script>
+</body></html>
