@@ -4,7 +4,7 @@ Entwurf, wird nach dem fertigen Video noch einmal abgeglichen. Für Markus Braun
 
 ## TikTok-Titel
 ```
-1,9 Milliarden Euro, die es nie gab
+Wirecard: 1,9 Milliarden Euro, die es nie gab. Urteil am 14. Januar
 ```
 
 ## TikTok-Text
@@ -59,5 +59,5 @@ Stand: 14.12.2026 · Modell vereinfacht
 
 ## Angepinnter Kommentar
 ```
-Vorstand, Prüfer oder Aufsicht: Wer hätte es zuerst merken müssen? Bitte bleibt sachlich, für Markus Braun gilt bis zum Urteil die Unschuldsvermutung 🙏
+Vorstand, Prüfer oder Aufsicht: Wer trägt für dich die größte Schuld? Ein Wort reicht. Am 14. Januar soll das Urteil fallen, dazu kommt Teil 2. Bitte bleibt sachlich, für Markus Braun gilt bis zum Urteil die Unschuldsvermutung 🙏
 ```

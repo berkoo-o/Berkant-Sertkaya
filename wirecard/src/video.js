@@ -238,7 +238,7 @@ function daxScene() {const {sc, key, rim} = stage({hemi: 0.22, key: 2.6, rim: 1.
   const pit = new THREE.PointLight(RED, 0, 3.2, 1.4); pit.position.set(red.x, -0.25, red.z); sc.add(pit);
   function set(mode, v) {
     // beim Absturz gehen die Lichter aus: dunkle Kacheln, rotes Licht aus dem Schacht (so bleibt auch der Titel lesbar)
-    const dk = mode === 'in' ? 1 : 1 - 0.68 * sm(seg(v, 56.04, 56.6)); TILES.forEach(([m, c]) => m.color.setHex(c).multiplyScalar(dk)); sc.environmentIntensity = 0.3 * dk; key.intensity = 2.6 * dk; rim.intensity = 1.6 * dk;
+    const dk = mode === 'in' ? 1 : 0.32; TILES.forEach(([m, c]) => m.color.setHex(c).multiplyScalar(dk)); sc.environmentIntensity = 0.3 * dk; key.intensity = 2.6 * dk; rim.intensity = 1.6 * dk;
     if (mode === 'in') {lid.visible = true; const f = seg(v, 18.66, 19.3), y = f < 1 ? 2.6 * (1 - f * f) : 0, bo = Math.sin(PI * seg(v, 19.3, 19.48)) * 0.035;
       red.b.position.y = red.h / 2 + y + bo; red.b.rotation.set(0, 0, 0);
       const u = eio(seg(v, 18.6, 20.28)); look(V3(lerp(-3.4, -3.1, u), lerp(12.6, 12.1, u), lerp(11.0, 10.5, u)), V3(0.55, 1.1, -0.2));}
@@ -569,7 +569,7 @@ function viz(v, k) {const g = vg; g.clearRect(0, 0, W, H);
   // D: Kurssturz in einer Woche, von rund 100 € auf 2,50 €
   if (k === 13) {const X0 = 140, X1 = 930, Y0 = 760, Y1 = 1320, val = [100, 40, 25, 15, 14, 12, 2.5], xs = i => X0 + (X1 - X0) * i / 6, ys = p => Y1 - (Y1 - Y0) * p / 100;
     g.globalAlpha = sm(seg(v, 51.15, 51.35)); rr(g, X0, Y1 + 18, X1 - X0, 3, 1.5, 'rgba(255,255,255,.45)'); T(g, '17.6.', X0, Y1 + 60, P5(30), '#a9a9af', 'left'); T(g, '25.6.2020', X1, Y1 + 60, P5(30), '#a9a9af', 'right');
-    const d = eio(seg(v, 51.6, 55.0)), n = 6 * d; if (d > 0) {const path = []; for (let i = 0; i <= Math.ceil(n); i++) {const f = Math.min(1, n - (i - 1)); if (i === 0) path.push([xs(0), ys(val[0])]); else path.push([lerp(xs(i - 1), xs(i), f), lerp(ys(val[i - 1]), ys(val[i]), f)]);}
+    const d = eio(seg(v, 51.3, 55.0)), n = 6 * d; if (d > 0) {const path = []; for (let i = 0; i <= Math.ceil(n); i++) {const f = Math.min(1, n - (i - 1)); if (i === 0) path.push([xs(0), ys(val[0])]); else path.push([lerp(xs(i - 1), xs(i), f), lerp(ys(val[i - 1]), ys(val[i]), f)]);}
       g.fillStyle = 'rgba(224,30,43,.16)'; g.beginPath(); g.moveTo(path[0][0], Y1 + 18); path.forEach(p => g.lineTo(...p)); g.lineTo(path[path.length - 1][0], Y1 + 18); g.fill();
       g.strokeStyle = REDS; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
       const tq = 1 - sm(seg(v, 54.4, 54.6)); if (tq > 0) {const [tx, ty] = path[path.length - 1], i0 = Math.min(5, Math.floor(n)), f = n - i0, pr = lerp(val[i0], val[Math.min(6, i0 + 1)], f);

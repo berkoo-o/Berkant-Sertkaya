@@ -4,7 +4,7 @@ Entwurf, wird nach dem fertigen Video noch einmal geprüft.
 
 ## TikTok-Titel
 ```
-Was wäre, wenn Deutschland aus der EU austritt?
+Dexit durchgerechnet: 13,1 Mrd. € im Jahr gespart, 690 Mrd. € verloren?
 ```
 
 ## TikTok-Text
@@ -62,5 +62,5 @@ Stand: 12.12.2026 · Modell vereinfacht
 
 ## Angepinnter Kommentar
 ```
-Besser oder schlechter ohne EU? Schreib deine Meinung, aber bleib bitte sachlich 🙏 Alle Zahlen und Quellen stehen in der Beschreibung.
+Besser oder schlechter ohne EU? Ein Wort reicht: BESSER oder SCHLECHTER. Bleib bitte sachlich 🙏 Alle Zahlen und Quellen stehen in der Beschreibung.
 ```
