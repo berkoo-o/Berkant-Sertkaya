@@ -16,7 +16,8 @@ cam.near = 0.02; cam.updateProjectionMatrix();
 lightRig(0, 0, 3.2); key.intensity = 2.3; hemi.intensity = 0.8; scene.environmentIntensity = 0.35; focus.intensity = 1.4;
 
 // ------------------------------------------------------------------ Zeitplan der Geschichte (Stimm-Zeit)
-const LIFT0 = 0.5, LIFT1 = 4.6, DOWN0 = 27.5, DOWN1 = 29.05, S = {s2: 11.24, s3: 22.92, s4: 29.18, s5: 45.62, s6: 65.5, s7: 81.8};
+const LIFT0 = -0.15, LIFT1 = 4.6,   // Deutschland hebt sich ab dem ersten Bild und ist nach etwa 0,8 s gold (Viral-Analyse 14.12.2026)
+  DOWN0 = 27.5, DOWN1 = 29.05, S = {s2: 11.24, s3: 22.92, s4: 29.18, s5: 45.62, s6: 65.5, s7: 81.8};
 const GU = v => seg(v, LIFT0, LIFT1), GD = v => seg(v, DOWN0, DOWN1);
 
 // ------------------------------------------------------------------ Kamera: Posen und Einstellungen (ein Wechsel in SHOTS ist ein harter Schnitt)
@@ -91,7 +92,7 @@ const $ = id => document.getElementById(id);
 const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), vizEl = $('viz'), vg = vizEl.getContext('2d'), dimEl = $('dim'), tsT = $('tsT'), tsB = $('tsB');
 $('shade').style.background = 'linear-gradient(to bottom,rgba(14,22,44,.78) 0,rgba(14,22,44,.55) 330px,rgba(14,22,44,.18) 520px,rgba(14,22,44,0) 640px),linear-gradient(to top,rgba(14,22,44,.86) 0,rgba(14,22,44,.62) 330px,rgba(14,22,44,.25) 480px,rgba(14,22,44,0) 600px)';
 const fadeIn = (v, a, b, f = 0.22) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
-const TITLES = [[-1, 6.5, 'Was wäre, wenn<br>Deutschland aus<br>der EU austritt?'],
+const TITLES = [[-1, 6.5, 'Deutschland raus<br>aus der EU?'],
   [S.s2, 14.6, 'Erst eine Hürde<br>in Deutschland<small>nach Ansicht vieler Juristen</small>'], [19.0, S.s3, 'Artikel 23<br>Grundgesetz<small>„Verwirklichung eines vereinten Europas“</small>'],
   [27.45, S.s4, 'Und das würdest<br>du merken'],
   [S.s4, 31.7, 'Wieder<br>Zollkontrollen'], [31.75, 35.15, 'Waren könnten<br>teurer werden<small>zum Beispiel aus Frankreich oder Italien</small>'],
@@ -123,7 +124,7 @@ const Q_CARD = 85.9;
 let lastT = '', lastN = '', lastS = '', lastR = '';
 function texts(v) {
   const t = TITLES.find(x => v >= x[0] && v < x[1]); if ((t ? t[2] : '') !== lastT) {lastT = t ? t[2] : ''; titleEl.innerHTML = lastT;} titleEl.style.opacity = t ? fadeIn(v, t[0], t[1]) : 0;
-  const n = NUMS.find(x => v >= x[0] && v < x[1]); if (n) {const h = n[2] + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}} numEl.style.opacity = n ? fadeIn(v, n[0], n[1]) : 0;
+  const n = NUMS.find(x => v >= x[0] && v < x[1]); if (n) {const big = n[2] === '690 Mrd. €' ? Math.round(690 * eo(seg(v, 59.25, 60.4))) + ' Mrd. €' : n[2], h = big + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}} numEl.style.opacity = n ? fadeIn(v, n[0], n[1]) : 0;
   const s = SUBS.find(x => v >= x[0] && v < x[1]); if ((s ? s[2] : '') !== lastS) {lastS = s ? s[2] : ''; subEl.textContent = lastS;} subEl.style.opacity = s && v < Q_CARD ? 1 : 0;   // ab der Frage-Karte steht der Text in der Karte
   const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = v < OUT0 ? 1 : 0;
   dimEl.style.opacity = Math.max(seg(v, 51.9, 52.25) * (v < S.s6 ? 1 : 0), seg(v, 78.85, 79.15) * (v < S.s7 ? 1 : 0));   // bleibt bis zum harten Schnitt
@@ -163,9 +164,9 @@ function viz(v) {const g = vg; g._v = v; g.clearRect(0, 0, W, H);
     rr(g, X0, Y0 + 24, X1 - X0, 3, 1.5, 'rgba(255,255,255,.55)');
     for (let t = 0; t <= 5; t++) {rr(g, xt(t) - 1.5, Y0 + 16, 3, 18, 1.5, 'rgba(255,255,255,.55)');} T(g, 'heute', X0, Y0 + 62, P5(26), 'rgba(255,255,255,.85)'); T(g, 'nach 5 Jahren', X1, Y0 + 62, P5(26), 'rgba(255,255,255,.85)');
     const draw = eio(seg(v, 52.3, 55.9)), area_ = eio(seg(v, 59.3, 60.9));
-    if (area_ > 0) {g.fillStyle = 'rgba(233,181,63,.42)'; g.beginPath(); const tE = 5 * area_; for (let k = 0; k <= 60; k++) {const t = tE * k / 60; g.lineTo(xt(t), vy(base(t)));} for (let k = 60; k >= 0; k--) {const t = tE * k / 60; g.lineTo(xt(t), vy(dex(t)));} g.closePath(); g.fill();}
+    if (area_ > 0) {g.fillStyle = 'rgba(233,181,63,.62)'; g.beginPath(); const tE = 5 * area_; for (let k = 0; k <= 60; k++) {const t = tE * k / 60; g.lineTo(xt(t), vy(base(t)));} for (let k = 60; k >= 0; k--) {const t = tE * k / 60; g.lineTo(xt(t), vy(dex(t)));} g.closePath(); g.fill();}
     const line = (f, col, w) => {g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); const tE = 5 * draw; for (let k = 0; k <= 80; k++) {const t = tE * k / 80; if (k) g.lineTo(xt(t), vy(f(t))); else g.moveTo(xt(t), vy(f(t)));} g.stroke();};
-    if (draw > 0) {line(base, '#ffffff', 9); line(dex, GOLD, 9);
+    if (draw > 0) {line(base, '#ffffff', 14); line(dex, GOLD, 14);
       const lab = sm(seg(v, 55.5, 55.9)); g.globalAlpha = a * lab; T(g, 'mit EU', X1 + 20, vy(base(5)) - 4, F8(34), '#fff', 'left'); T(g, 'Austritt', X1 + 20, vy(dex(5)) + 6, F8(34), GOLD, 'left');}
     const gap = sm(seg(v, 56.65, 57.0)); if (gap > 0) {g.globalAlpha = a * gap; const yA = vy(base(5)) + 14, yB = vy(dex(5)) - 14; rr(g, X1 - 2, yA, 4, yB - yA, 2, '#fff');
       rr(g, X1 - 14, yA - 2, 28, 4, 2, '#fff'); rr(g, X1 - 14, yB - 2, 28, 4, 2, '#fff'); T(g, '−5,6 %', X1 - 28, (yA + yB) / 2, F8(40), '#fff', 'right');}
@@ -174,13 +175,21 @@ function viz(v) {const g = vg; g._v = v; g.clearRect(0, 0, W, H);
   // E: Ersparnis (5 × 13,1 Mrd. €) gegen geschätzten Schaden (690 Mrd. €)
   a = fadeIn(v, 78.9, S.s7 - 0.12, 0.3) * (v < S.s7 ? 1 : 0); if (a > 0) {g.save(); const X0 = 120, BW = 840, rows = [[79.05, 'Ersparnis', '5 × 13,1 Mrd. € Nettobeitrag', 65.5, '65,5 Mrd. €', 'rgba(255,255,255,.9)'], [79.55, 'Geschätzter Schaden', 'IW Köln, fünf Jahre zusammengerechnet', 690, '690 Mrd. €', GOLD]];
     rows.forEach(([t0, lab, line, val, txt, col], k) => {const u = eo(seg(v, t0, t0 + 0.8)), y = 800 + k * 230; g.globalAlpha = a * sm(seg(v, t0 - 0.2, t0 + 0.1));
-      T(g, lab, X0, y, F8(46), '#fff', 'left'); T(g, line, X0, y + 44, P5(26), 'rgba(255,255,255,.82)', 'left'); rr(g, X0, y + 76, Math.max(10, BW * val / 690 * u), 70, 12, col);
-      if (u > 0.3) {const w = Math.max(10, BW * val / 690 * u); T(g, txt, w > 380 ? X0 + w - 18 : X0 + w + 18, y + 113, F8(40), w > 380 ? INK : '#fff', w > 380 ? 'right' : 'left');}});
-    const f = back(seg(v, 80.55, 80.9)); if (f > 0) {g.globalAlpha = a * Math.min(1, f); T(g, 'gut 10-mal so viel', X0, 1280, F8(52), '#fff', 'left');} g.restore();}
+      T(g, lab, X0, y, F8(50), '#fff', 'left'); T(g, line, X0, y + 46, P5(27), 'rgba(255,255,255,.82)', 'left'); rr(g, X0, y + 80, Math.max(10, BW * val / 690 * u), 104, 10, col);
+      if (u > 0.3) {const w = Math.max(10, BW * val / 690 * u); T(g, txt, w > 380 ? X0 + w - 22 : X0 + w + 20, y + 134, F8(54), w > 380 ? INK : '#fff', w > 380 ? 'right' : 'left');}});
+    const f = back(seg(v, 80.55, 80.9)); if (f > 0) {g.globalAlpha = a * Math.min(1, f); g.translate(X0, 1330); g.scale(0.85 + 0.15 * Math.min(1, f), 0.85 + 0.15 * Math.min(1, f)); T(g, 'gut 10-mal', 0, 0, F8(110), GOLD, 'left'); T(g, 'so viel Schaden wie Ersparnis', 4, 84, F8(40), '#fff', 'left');} g.restore();}
   // F: Frage an die Zuschauer
-  a = fadeIn(v, Q_CARD, OUT0 + 0.3, 0.3); if (a > 0) {g.save(); g.globalAlpha = a; const y0 = 1080 + (1 - eo(seg(v, Q_CARD, Q_CARD + 0.5))) * 40; rr(g, 80, y0, 920, 280, 34, CARD);
-    T(g, 'Stünde Deutschland ohne die EU', 540, y0 + 70, F8(48), INK); T(g, 'besser oder schlechter da?', 540, y0 + 130, F8(48), INK);
-    g.globalAlpha = a * seg(v, 89.45, 89.85); T(g, 'Schreib es in die Kommentare', 540, y0 + 212, P6(32), GREY); g.restore();}}
+  a = fadeIn(v, Q_CARD, OUT0 + 0.3, 0.3); if (a > 0) {g.save(); g.globalAlpha = a; const y0 = 930 + (1 - eo(seg(v, Q_CARD, Q_CARD + 0.5))) * 40; rr(g, 80, y0, 920, 190, 34, CARD);
+    T(g, 'Stünde Deutschland ohne die EU', 540, y0 + 66, F8(48), INK); T(g, 'besser oder schlechter da?', 540, y0 + 126, F8(48), INK);
+    // zwei große Antwort-Kacheln: ein Wort reicht als Kommentar
+    [[87.68, 80, 'BESSER', NAVY, '#ffffff'], [88.4, 560, 'SCHLECHTER', GOLD, INK]].forEach(([t0, x, txt, bg, fg]) => {const q = back(seg(v, t0, t0 + 0.4)); if (q <= 0) return;
+      g.save(); g.globalAlpha = a * Math.min(1, q * 1.5); g.translate(x + 220, y0 + 330); g.scale(0.8 + 0.2 * q, 0.8 + 0.2 * q); rr(g, -220, -95, 440, 190, 30, bg); T(g, txt, 0, 4, F8(txt.length > 7 ? 58 : 68), fg); g.restore();});
+    g.globalAlpha = a * seg(v, 89.45, 89.85); rr(g, 250, y0 + 478, 580, 84, 42, 'rgba(20,24,38,.82)'); T(g, 'Schreib es in die Kommentare', 540, y0 + 522, P6(34), '#ffffff'); g.restore();}
+  // G: 2 Jahre Verhandlungen als Kalender, 24 Monate füllen sich nacheinander
+  a = fadeIn(v, S.s3 + 0.1, 27.4, 0.25); if (a > 0) {g.save(); const n = 24 * seg(v, 23.2, 27.1);
+    for (let k = 0; k < 24; k++) {const x = 68 + (k % 12) * 44, y = 452 + Math.floor(k / 12) * 44, f = clamp(n - k); g.globalAlpha = a;
+      rr(g, x, y, 36, 36, 8, 'rgba(20,24,38,.55)'); if (f > 0) {g.globalAlpha = a * f; rr(g, x + 3, y + 3, 30, 30, 6, '#ffffff');}}
+    g.globalAlpha = a; T(g, (q => q + (q === 1 ? ' Monat' : ' Monate'))(Math.max(1, Math.min(24, Math.ceil(n - 0.0001)))), 68 + 12 * 44 + 14, 490, F8(34), '#ffffff', 'left'); g.restore();}}
 
 // ------------------------------------------------------------------ Outro (2D): Bild auf etwa 72 % abdunkeln, „function“ Buchstabe für Buchstabe, dann ploppt der rote Punkt auf
 const endEl = $('end'), endG = endEl.getContext('2d'), LOGO_FS = 170, LOGO_Y = 1010;
@@ -198,8 +207,9 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
   'function'.split('').forEach((ch, i) => {const a = sm(seg(u, 0.4 + i * 0.07, 0.85 + i * 0.07)); if (a <= 0) return; endG.save(); endG.globalAlpha = a; endG.fillText(ch, LETX[i], LOGO_Y + (1 - a) * 34); endG.restore();});}
 
 // ------------------------------------------------------------------ Zustand zur Stimm-Zeit v
-function setT(v) {setGermany(GU(v), GD(v)); nego(v);
-  BORDER.visible = v >= S.s4 && v < S.s5; thinRim(BORDER.visible); setGermany(GU(v), GD(v)); setBorder(v);
+const GERM = v => setGermany(GU(v), GD(v), [0.0, 0.2], q => 1 - Math.pow(1 - q, 2.2));   // im Hook hebt es sich sofort sichtbar
+function setT(v) {GERM(v); nego(v);
+  BORDER.visible = v >= S.s4 && v < S.s5; thinRim(BORDER.visible); GERM(v); setBorder(v);
   setArcs(v, 49.9, v >= S.s5 && v < S.s6); coins(v);
   camAt(v); texts(v); viz(v); outro(v);}
 if (Q.has('clean')) ['ov', 'viz', 'tsT', 'tsB', 'dim', 'shade', 'shadeT', 'end'].forEach(id => document.getElementById(id).style.display = 'none');

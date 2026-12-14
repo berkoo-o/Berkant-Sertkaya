@@ -13,7 +13,7 @@ m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks
                            'pop': E + 'pop.48k.wav', 'glock': E + 'glock.48k.wav', 'music': E + MUSIC[pick] + '.48k.wav'})
 one = lambda f, at, g, d=0.7: m.add(cut(snd(E + f + '.48k.wav'), 0.0, d, 0.002, 0.05), at, g)
 # Zeiten wie in src/video.js (Stimm-Zeit). Weniger ist mehr: nur Schlüsselstellen mit sichtbarer Bewegung.
-m.whoosh(1.95, 0.07, 0)                          # Deutschland hebt sich heraus (schnellste Stelle der Bewegung)
+m.whoosh(1.2, 0.07, 0)                           # Deutschland hebt sich heraus (ab dem ersten Bild, schnellste Stelle der Bewegung)
 m.pop(14.72, 0.04, 1.0); m.click(14.95, 0.05, 0); m.click(16.6, 0.05, 1)   # Karte Zweidrittelmehrheit, die zwei Balken
 m.whoosh(23.5, 0.045, 1)                         # der Bogen Berlin–Brüssel zeichnet sich
 m.whoosh(28.2, 0.06, 0); m.click(29.03, 0.06, 2)  # Deutschland setzt sich wieder auf seinen Platz
@@ -25,7 +25,7 @@ m.whoosh(50.4, 0.04, 0)                          # Exportbögen
 m.click(56.65, 0.05, 2); m.click(59.3, 0.045, 0) # Lücke −5,6 %, Fläche 690 Mrd. €
 one('coin_drop', 66.86, 0.09, 0.3); one('coins_stack', 68.35, 0.045, 0.65); one('coin_drop', 71.31, 0.07, 0.3)   # Münzen nach Brüssel und zurück
 m.click(79.05, 0.05, 0); m.click(79.55, 0.05, 1); m.pop(80.55, 0.045, 1.0)       # Vergleichsbalken, „gut 10-mal so viel“
-m.pop(85.9, 0.045, 1.0); m.click(89.45, 0.05, 1) # Frage-Karte, „Schreib es in die Kommentare“
+m.pop(85.9, 0.045, 1.0); m.click(87.68, 0.05, 1); m.click(88.4, 0.05, 2)   # Frage-Karte, Kacheln „Besser“ und „Schlechter“
 m.outro()
 m.write(name, voice='voice/voice.mp3')
 # auf −14 LUFS anheben (der Kompressor in mix.py landet etwa 1 dB darunter)

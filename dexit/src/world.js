@@ -97,12 +97,12 @@ for (const [lo, la, ry] of [[3.5, 54.4, 0.5], [6.8, 55.2, -0.3], [16.5, 55.0, 1.
 
 // ---------- Deutschland: Austritt (u 0..1), danach wieder an seinen Platz (d 0..1), bleibt gold ----------
 export const LIFTED = {pos: V3(gcx + 0.03, SEA_Y + LIFT, gcz - NORTH), rot: [0.1, 0.06, -0.07]};
-export function setGermany(u, d = 0) {const up = eio(seg(u, 0, 0.75)), side = eio(seg(u, 0.45, 1));
+export function setGermany(u, d = 0, cw = [0.1, 0.45], upE = eio) {const up = upE(seg(u, 0, 0.75)), side = eio(seg(u, 0.45, 1));
   let x = gcx + 0.03 * side, y = SEA_Y + LIFT * up, z = gcz - NORTH * side, rx = 0.1 * side, ry = 0.06 * side, rz = -0.07 * side;
   if (d > 0) {const a = eio(seg(d, 0, 0.55)), b = eio(seg(d, 0.45, 1));   // erst zurück über die Lücke und gerade richten, dann senkrecht hinunter
     x = lerp(x, gcx, a); z = lerp(z, gcz, a); rx = lerp(rx, 0, a); ry = lerp(ry, 0, a); rz = lerp(rz, 0, a); y = b > 0 ? lerp(SEA_Y + 0.28, SEA_Y, b) : lerp(y, SEA_Y + 0.28, a);}
   DEG.position.set(x, y, z); DEG.rotation.set(rx, ry, rz);
-  const c = eio(seg(u, 0.1, 0.45));   // Blau → helles Creme → Gold, damit der Wechsel nicht über ein Grau-Rosa läuft
+  const c = eio(seg(u, cw[0], cw[1]));   // Blau → helles Creme → Gold, damit der Wechsel nicht über ein Grau-Rosa läuft
   if (c < 0.5) deMat.color.copy(EUC).lerp(CREAM, c * 2); else deMat.color.copy(CREAM).lerp(GOLD, c * 2 - 1);
   setRim(seg(u, 0.3, 0.85));}
 
