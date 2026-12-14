@@ -9,7 +9,7 @@ Wirecard: 1,9 Milliarden Euro, die es nie gab. Urteil am 14. Januar
 
 ## TikTok-Text
 ```
-1,9 Milliarden Euro standen in der Bilanz eines DAX-Konzerns, und es hat sie nie gegeben 💶 Wirecard aus Aschheim war 2018 an der Börse mehr wert als die Deutsche Bank, 2020 folgte die Pleite, als erster DAX-Konzern überhaupt. Am 14. Januar 2027 soll das Urteil gegen Ex-Chef Markus Braun fallen, die Anklage fordert 13 Jahre Haft. Braun bestreitet alle Vorwürfe, es gilt die Unschuldsvermutung. Wer trägt für dich die größte Schuld? 👇
+1,9 Milliarden Euro standen in der Bilanz eines DAX-Konzerns, und es hat sie nie gegeben 💶 Wirecard aus Aschheim war 2018 an der Börse mehr wert als die Deutsche Bank, 2020 folgte die Pleite, als erster DAX-Konzern überhaupt. Am 14. Januar 2027 soll das Urteil gegen Ex-Chef Markus Braun fallen, die Anklage fordert 13 Jahre Haft. Braun bestreitet alle Vorwürfe, es gilt die Unschuldsvermutung. Wer trägt für dich die größte Schuld? Ein Wort reicht 👇
 
 Quellen: dpa (beck-aktuell, t-online), LTO, Deutsche Börse, BaFin, Börse Online
 Stand: 14.12.2026
@@ -28,7 +28,7 @@ Stand: 14.12.2026
 📉 Innerhalb einer Woche fiel die Aktie von rund 100 Euro auf 2,50 Euro. Am 25. Juni 2020 meldete Wirecard Insolvenz an, als erster DAX-Konzern.
 ⚖️ Ex-Chef Markus Braun sitzt seit 2020 in Untersuchungshaft. Die Anklage fordert 13 Jahre, das Urteil soll am 14. Januar 2027 fallen. Braun bestreitet alle Vorwürfe, es gilt die Unschuldsvermutung. Ex-Vorstand Jan Marsalek ist geflohen und soll nach Recherchen unter falschem Namen in Moskau leben.
 
-Vorstand, Prüfer oder Aufsicht: Wer trägt für dich die größte Schuld? 👇
+Vorstand, Prüfer oder Aufsicht: Wer trägt für dich die größte Schuld? Ein Wort reicht 👇
 
 Quellen: dpa (beck-aktuell, t-online, Volksstimme), Börsen-Zeitung, LTO, Deutsche Börse, BaFin, Bloomberg, Börse Online, Inquirer, ZDFheute
 Stand: 14.12.2026 · Modell vereinfacht

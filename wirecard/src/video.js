@@ -440,11 +440,12 @@ function blocksScene() {const {sc, key} = stage({hemi: 0.22, key: 2.7, rim: 1.6,
       tg.drawImage(mask, 0, 0); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = inlay ? '#c8161f' : '#3a3a3f'; tg.fillRect(0, 0, cw, ch); g.drawImage(t, 0, 0);
       g.globalAlpha = 0.35; g.filter = 'blur(2px)'; g.globalCompositeOperation = 'multiply'; g.drawImage(t, 2, 3); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';});
     const grey = face(false), red = face(true), lab = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.06, HH - 0.06), new THREE.MeshStandardMaterial({map: grey, bumpMap: bump, bumpScale: 4, roughness: 0.85}));
-    lab.position.z = DD / 2 + 0.0015; lab.receiveShadow = true; blk.add(lab); out.push({lab, grey, red});});
+    lab.position.z = DD / 2 + 0.0015; lab.receiveShadow = true; blk.add(lab); out.push({lab, grey, red, blk, y0: blk.position.y});});
   function set(v) {// „Prüfer und Aufsicht“: beide leuchten rot auf; bei der Frage wandert die rote Einlage von Block zu Block (zur Auswahl)
-    const cyc = v >= 79.9 ? Math.floor((v - 79.9) / 0.62) % 3 : -1, on = [v >= 76.72 && v < 79.52, v >= 76.21 && v < 79.52, false];
-    out.forEach((o, i) => o.lab.material.map = (on[i] || cyc === [2, 1, 0][i]) ? o.red : o.grey);
-    const u = eio(seg(v, 76.05, OUT0)); look(V3(lerp(-1.5, -1.25, u), lerp(2.9, 2.75, u), lerp(13.6, 12.7, u)), V3(0.1, 0.93, 0));}
+    // Bei der Frage rücken die Blöcke ruhig auseinander (der untere bleibt am Boden), alle grau: die Antwort gibt der Zuschauer
+    const on = [v >= 76.72 && v < 79.52, v >= 76.21 && v < 79.52, false], sp = eio(seg(v, 79.6, 80.5));
+    out.forEach((o, i) => {o.lab.material.map = on[i] ? o.red : o.grey; o.blk.position.y = o.y0 + i * 0.1 * sp;});
+    const u = eio(seg(v, 76.05, OUT0)), z = 1 + 0.07 * sp; look(V3(lerp(-1.5, -1.25, u) * z, lerp(2.9, 2.75, u) * z + 0.1 * sp, lerp(13.6, 12.7, u) * z), V3(0.1, 0.93 + 0.12 * sp, 0));}
   return {sc, set};}
 
 // ------------------------------------------------------------------ Szenen und Schnittfolge (ein Wechsel in SHOTS ist ein harter Schnitt)
@@ -499,7 +500,7 @@ const TITLES = [   // [von, bis, [[Text, 'w'|'r', erscheint], …], [[graue Zeil
   [68.2, C.s17, [w('13 Jahre', 'r', 68.2), w('gefordert.', 'w', 68.5)], [['Anklage · Urteil am 14. Januar 2027', 68.6], ['Braun bestreitet alle Vorwürfe.', 69.45]]],
   [C.s17, C.s18, [w('Marsalek:', 'w', C.s17 - 0.3), w('geflohen.', 'r', 72.64)], [['soll unter falschem Namen in Moskau leben', 73.45]]],
   [C.s18, 79.5, [w('Jahrelang', 'w', C.s18 - 0.3), w('nicht erkannt.', 'r', 77.75)], [['Prüfer und Aufsicht', 76.3]]],
-  [79.5, OUT0, [w('Wer trägt', 'w', 79.5), w('die Schuld?', 'r', 80.4)], [['Vorstand, Prüfer oder Aufsicht?', 79.9]]]];
+  [79.5, OUT0, [w('Wer trägt', 'w', 79.5), w('die Schuld?', 'r', 80.4)], [['Ein Wort reicht.', 79.9]]]];
 const SRCS = [[-1, C.s3, 'Quellen: EY, Wirecard-Mitteilung vom 22.06.2020 · Modell vereinfacht'], [C.s3, C.s4, 'Quellen: dpa (t-online, Volksstimme) · Stand 14.12.2026'],
   [C.s4, C.s7, 'Quellen: Munich Startup, Deutsche Börse · Werte gerundet'], [C.s7, C.s8, 'Quellen: EY, LTO, Inquirer · Modell vereinfacht'],
   [C.s8, C.s11, 'Quellen: BaFin, Bloomberg, LTO, Bundestag-Drucksache 19/23268'], [C.s11, C.s14, 'Quellen: tt.com, cio.de, orf.at, Inquirer · Modell vereinfacht'],
@@ -580,6 +581,14 @@ function viz(v, k) {const g = vg; g.clearRect(0, 0, W, H);
     const l2 = sm(seg(v, 54.5, 54.8)); g.globalAlpha = l2; g.fillStyle = REDS; g.beginPath(); g.arc(xs(6), ys(2.5), 12, 0, 2 * PI); g.fill(); T(g, '2,50 €', xs(6), ys(12) - 74, F8(52), REDS, 'right');
     g.globalAlpha = 1;}}
 
+// Antwort-Kacheln unter den Blöcken: drei dunkle Kacheln nacheinander (der Hinweis auf die Kommentare steht im Untertitel)
+function answerTiles(v) {const g = vg, fo = 1 - sm(seg(v, OUT0 - 0.15, OUT0 + 0.12)); if (v < 80.3 || fo <= 0) return;
+  const L = ['VORSTAND', 'PRÜFER', 'AUFSICHT'], tw = 290, gap = 26, x0 = (W - 3 * tw - 2 * gap) / 2, y = 1352;
+  L.forEach((txt, i) => {const q = eo(seg(v, 80.4 + i * 0.32, 80.75 + i * 0.32)); if (q <= 0) return; g.globalAlpha = q * fo; const yy = y + 26 * (1 - q), x = x0 + i * (tw + gap);
+    rr(g, x, yy, tw, 84, 14, 'rgba(18,18,22,.92)'); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 2; g.beginPath(); g.roundRect(x + 1, yy + 1, tw - 2, 82, 13); g.stroke();
+    T(g, txt, x + tw / 2, yy + 44, F8(38), '#ffffff');});
+  g.globalAlpha = 1;}
+
 // ------------------------------------------------------------------ Outro: Tür schließt sich, das rote Licht im Spalt schrumpft zum Punkt von „function.“
 const endEl = $('end'), eg = endEl.getContext('2d'), LOGO_FS = 170, LOGO_Y = 1010;
 eg.font = `500 ${LOGO_FS}px Poppins`; eg.letterSpacing = '-7px';
@@ -601,7 +610,7 @@ function outro(v) {const u = v - OUT0; eg.clearRect(0, 0, W, H); if (u < 0) retu
 
 // ------------------------------------------------------------------ Zustand zur Stimm-Zeit v
 let lastK = -1;
-function setT(v) {const k = shotAt(v), sc = SHOTS[k][1](v); window._sc = sc; lastK = k; texts(v); viz(v, k); outro(v); return sc;}
+function setT(v) {const k = shotAt(v), sc = SHOTS[k][1](v); window._sc = sc; lastK = k; texts(v); viz(v, k); answerTiles(v); outro(v); return sc;}
 if (Q.has('clean')) ['ov', 'viz', 'shade', 'end'].forEach(id => $(id).style.display = 'none');
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT; window.SHOTS = SHOTS.map(s => s[0]); window.FLIPS = flap.flips;
