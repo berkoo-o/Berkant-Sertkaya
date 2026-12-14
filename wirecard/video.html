@@ -9,6 +9,11 @@
 @font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
 @font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
 @font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:'Source Serif 4';font-weight:400;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:'Source Serif 4';font-weight:600;src:url(fonts/source-serif-4-latin-600-normal.woff2)}
+@font-face{font-family:'Source Serif 4';font-weight:700;src:url(fonts/source-serif-4-latin-700-normal.woff2)}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:radial-gradient(ellipse 90% 60% at 55% 58%,#1b1b1f 0%,#0e0e11 55%,#060607 100%)}
 canvas{position:absolute;left:0;top:0}
 #shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,7,.9) 0,rgba(6,6,7,.66) 300px,rgba(6,6,7,0) 620px),linear-gradient(to top,rgba(6,6,7,.95) 0,rgba(6,6,7,.75) 340px,rgba(6,6,7,0) 600px)}
@@ -23,6 +28,7 @@ canvas{position:absolute;left:0;top:0}
 </style></head><body>
 <canvas id="gl" width="1080" height="1920"></canvas>
 <div id="shade"></div>
+<canvas id="grain" width="1080" height="1920" style="opacity:.05;mix-blend-mode:overlay"></canvas>
 <canvas id="viz" width="1080" height="1920"></canvas>
 <div id="ov"><div id="title"></div><div id="line"></div><div id="subw"><span id="sub"></span></div><div id="src"></div></div>
 <canvas id="end" width="1080" height="1920"></canvas>

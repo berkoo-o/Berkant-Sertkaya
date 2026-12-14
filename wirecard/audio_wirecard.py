@@ -45,7 +45,7 @@ one('stamp', 50.28, 0.13, 0.0, 0.3); one('boom', 50.3, 0.04, 0.0, 0.9)
 # 12 Kurssturz: Beschriftungen
 m.click(53.25, 0.04, 0); m.pop(54.5, 0.04, 0.9)
 # 13 Insolvenz: Schnitt, der rote Block sinkt (Schleifen)
-m.whoosh(56.04, 0.05, 0); one('door_open', 59.9, 0.09, 0.3, 1.8)
+m.whoosh(56.04, 0.05, 0); one('boom', 60.0, 0.08, 0.0, 1.0)   # Kachel schlägt im Schacht auf
 # 14 Moskau: Schnitt, Fragezeichen
 m.whoosh(71.16, 0.05, 1); m.pop(75.1, 0.04, 0.85)
 # 15 Frage: die Schichten werden rot
