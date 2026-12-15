@@ -13,3 +13,25 @@ Gemischt wird mit `python3 audio_dexit.py` im Ordner `dexit/` (Standard `fragmen
 | stamp | Epidemic Sound, „Office Supplies, Rubber Stamp, Document 01“ | d530c5b9-3047-42fe-a06a-7c479d637b60 | Stempel „in Prüfung“ (44,8 s) |
 | pop | Epidemic Sound, „User Interface, Alert, Pops, Wobble, Bloop, Pops“ | ae397789-f558-4e6f-975b-d9aed7258bee | Karten (Zweidrittelmehrheit, Roaming, Antrag, Frage), „gut 10-mal so viel“, Outro |
 | glock | Epidemic Sound, „Musical, Percussion Tuned, Mallet Percussion, Glockenspiel, Single Tone“ | 700be676-3afc-49be-a16c-1fe3638df445 | Outro (roter Punkt) |
+
+## Fassung 4 (eigene Szenen, 15.12.2026)
+
+Gemischt mit `python3 audio_dexit4.py` im Ordner `dexit/` (Musik „Fragment“, Stimme Take 1 der Fassung 2). Dieselben Dateien wie oben, die Zeiten hängen an den Schnitten und Wörtern aus `src/video4.js`. Whooshes liegen nur auf fünf wichtigen Schnitten oder Bewegungen.
+
+| Stelle (Stimm-Zeit) | Geräusch |
+|---|---|
+| 0,75 s: Deutschlands Teil fährt aus der Scheibe | whoosh |
+| Waage: Gold liegt (ca. 6,4 s), Waage kippt zum Schaden (ca. 9,1 s) | clicks |
+| 11,2 s: der Vertrag klappt hoch | whoosh |
+| 14,2 s: zwei Scheiben; 16,4 s und 16,7 s: je zwei Drittel werden gold | pop, clicks |
+| 18,0 s: Schnitt zur Grenze; Schranke unten; Preisschild | whoosh, click, pop |
+| 25,4 s: „0 €“ wird zur Lücke | click |
+| 28,2 s: Antrag; 29,5 s: Stempel „in Prüfung“ | pop, stamp |
+| ca. 33,6 s: fünf Container fahren zur EU | whoosh (leise) |
+| 40,8 s: die Würfel werden rot | click |
+| 43,2 s: Schnitt, der rote Stapel wächst; steht bei 690; Figuren werden rot | whoosh, click, pop |
+| ca. 51,3 s: erste Münze landet bei der EU; 53,8 s: 13 Barren fallen | coin_drop, coins_stack |
+| 57,7 s: Figur mit „157 €“ | pop |
+| 60,8 s: Goldstapel wächst auf 65; ca. 64,2 s: roter Stapel wächst auf 690 | coins_stack, whoosh, pop |
+| 66,8 s: Schnitt zur Scheibe, Frage-Karte, Kacheln | whoosh, pop, clicks |
+| Outro | pop, glock |
