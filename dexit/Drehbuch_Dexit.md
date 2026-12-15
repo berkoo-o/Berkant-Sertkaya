@@ -1,6 +1,8 @@
 # Drehbuch: Was wäre, wenn Deutschland aus der EU austritt?
 
-Stand: 12.12.2026 · Länge 94,3 Sekunden (Stimme 90,9 s, dann Outro) · Stimme Tom Magic, Take 1 · Musik „Fragment“ · Ordner `dexit/`
+Stand: 15.12.2026 · **Fassung 2 des Videos:** Länge 76,3 Sekunden (Stimme 72,7 s, dann Outro) · Stimme Tom Magic, Take 1 · Musik „Fragment“ · Ordner `dexit/`
+
+Fassung 1 (94,5 s, gerendert am 14.12.2026) liegt in `renders/`. Fassung 2 setzt die fünf Verbesserungen vom 15.12.2026 um („Verbessere einfach alles“): Pointe schon im Hook, Recht auf einen Satz gekürzt, Alltag direkt danach, rund 18 Sekunden kürzer, Karte mit Flüssen, Autobahnen, Städten und Wahrzeichen, Kamera näher, Texte in den Karten größer.
 
 Stiltests (Einstiegsbild): `Stiltest_1_Knete.jpg`, `Stiltest_2_Modell_farbig.jpg`, `Stiltest_3_Nachtmodell.jpg`, Übersicht `Stiltests_Uebersicht.jpg`. Seite `dexit/stiltest.html?s=1`, `?s=2&k=1`, `?s=2&k=2`. Roter Faden ist in allen drei Stilen der rote Umriss der Lücke, die Deutschland in Europa hinterlässt.
 
@@ -14,69 +16,65 @@ Gewählt (12.12.2026): Stil 1, aber als Karte über das ganze Bild und mit deutl
 
 ## B Beste Hook
 
-- Variante 1
+- Fassung 2: Variante 1 als Frage, direkt danach das Versprechen aus Variante 2 („13 Milliarden sparen, gut zehnmal so viel verlieren. Hier ist die Rechnung.“)
 - Frage im Titel = Bild: Deutschland hebt sich aus der Karte, roter Umriss bleibt zurück
-- „Spielen wir das einmal durch“ verspricht eine Auflösung, das hält bis zum Ende
-- Neutral formuliert, keine Parteinahme, trotzdem kommentarstark
-- Variante 3 als zweite Fassung für einen späteren Test (provokanter, mehr Kommentare, aber Risiko „politisch“)
+- Versprechen in den ersten 10 s: zwei Zahlen, Auflösung erst am Ende → hält die Zuschauer
+- Neutral formuliert („laut einer Studie“, „geschätzt“), trotzdem kommentarstark
 
 ## C Drehbuch
 
 | Zeit | Bild | Ton (Tom) | Text im Bild |
 |---|---|---|---|
-| 0–4 s | Europa-Karte, Deutschland hebt sich heraus, roter Umriss bleibt | Hook | Titel „Was wäre, wenn Deutschland aus der EU austritt?“ |
-| 4–9 s | Kamera gleitet nach Brüssel, EU-Flagge | Artikel 50 erlaubt den Austritt | große Zahl „Art. 50“ + Erklärzeile |
-| 9–19 s | Berlin, kleines Reichstagsgebäude, daneben Balken Zweidrittelmehrheit | Hürde Grundgesetz | Balken bis 2/3 |
-| 19–23 s | Gesamtbild, Sanduhr/Kalender neben der Lücke | zwei Jahre Verhandlungen | „2 Jahre“ |
-| 23–40 s | Detail Grenze: Schlagbaum, Lkw-Schlange, Handy mit Roaming-Hinweis, Koffer | Alltag: Zoll, Roaming, Arbeiten im Ausland | Titelwechsel je Thema |
-| 40–55 s | große, minimalistische Balken über der Karte | Exporte, −5,6 %, 690 Mrd. €, 2,5 Mio. Jobs | große Zahlen nacheinander |
-| 55–64 s | Vergleichsbalken: 13,1 Mrd. pro Jahr gegen 690 Mrd. | Nettobeitrag gegen Schaden | „13,1 Mrd. €“ / „157 € pro Kopf“ |
-| 69–78 s | Gesamtansicht, Deutschland schwebt über der Lücke | Fazit + Frage | Frage als Titel, dann Outro |
+| 0–11 s | Europa, Deutschland hebt sich sofort heraus und wird gold, roter Umriss | Hook + Versprechen | Titel, dann „13 Mrd. €“ → „gut 10-mal“ → „Hier ist die Rechnung“ |
+| 11–19 s | flach von Süden: Deutschland schwebt über der Lücke, setzt sich wieder | Artikel 50, Zweidrittelmehrheit | „Artikel 50“, „2/3“ + Karte Bundestag/Bundesrat |
+| 19–30 s | Grenze Kehl–Straßburg: Schranken, Lkw-Stau | Zoll, teurere Waren, Roaming, Arbeiten in Spanien | Titel je Thema, Karten Roaming und Antrag |
+| 30–49 s | ganz Europa: Exportbögen, dann Diagramm | rund die Hälfte der Exporte, −5,6 %, 690 Mrd. €, 2,5 Mio. Jobs | große Zahlen, Kurve, 25 Figuren |
+| 49–67 s | Westdeutschland und Brüssel: Münzen | Nettobeitrag 13,1 Mrd. €, 157 € pro Kopf, 65 Mrd. in fünf Jahren | Zahlen, dann Vergleichsbalken „gut 10-mal“ |
+| 67–76 s | goldenes Deutschland groß | Frage | Frage-Karte, BESSER / SCHLECHTER, Outro |
 
 ## D Sprechertext für Tom
 
-Fassung 2 (12.12.2026, gekürzt von etwa 260 auf 222 Wörter, damit das Video bei Toms Tempo von rund 2,45 Wörtern pro Sekunde unter etwa 90 Sekunden bleibt). Gestrichen: Volksabstimmung, EZB/Euro, „in Wien studieren“, die Anbieternamen beim Roaming. Hook 1 vom Nutzer bestätigt. Stimme: `voice/voice.mp3` = Take 1 (90,9 s, ruhigere Pausen zwischen den Sätzen), Take 2 (89,2 s) als Alternative, Wortzeiten in `voice/words.json` (ElevenLabs-Transkription).
+Fassung 3 des Textes (15.12.2026, 180 Wörter, Stimme 72,7 s). Gegenüber dem Text vom 12.12.2026 gestrichen: „Spielen wir das einmal durch“, Artikel 23 Grundgesetz als eigener Satz, die zwei Jahre Verhandlung, „aus Frankreich oder Italien“, der Brexit-Vergleich beim Roaming, „Möglich wäre ein Austritt also, aber teuer“. Neu: das Versprechen im Hook und die Rechnung über fünf Jahre (5 × 13,1 = 65,5 Mrd. €, gesprochen „rund 65 Milliarden“). Stimme: `voice/voice.mp3` = Take 1 (72,6 s), Take 2 (73,0 s) als Alternative, beide wortgetreu, Wortzeiten in `voice/words.json` (ElevenLabs-Transkription). Der frühere Text und die frühere Stimme stehen in der Git-Historie (Commit 6dada9d).
 
-[curious] Was wäre, wenn Deutschland aus der EU austritt? [short pause] Spielen wir das einmal durch.
+[curious] Was wäre, wenn Deutschland aus der EU austritt? [short pause] Es würde 13 Milliarden Euro im Jahr sparen und laut einer Studie gut zehnmal so viel verlieren. Hier ist die Rechnung.
 
-[explaining] Erlaubt wäre es, denn Artikel 50 des EU-Vertrags gibt jedem Mitgliedsland das Recht zu gehen. In Deutschland bräuchte es nach Ansicht vieler Juristen aber zuerst eine Zweidrittelmehrheit in Bundestag und Bundesrat, denn das Grundgesetz nennt in Artikel 23 ein vereintes Europa als Ziel. Danach hätten Berlin und Brüssel zwei Jahre Zeit, um alles neu zu verhandeln.
+[explaining] Erlaubt wäre das nach Artikel 50 des EU-Vertrags, in Deutschland bräuchte es dafür aber wohl eine Zweidrittelmehrheit.
 
-[short pause] Und das würdest du merken. An der Grenze könnten wieder Zollkontrollen kommen, und Waren aus Frankreich oder Italien könnten teurer werden. Kostenloses Roaming wäre nicht mehr garantiert, denn nach dem Brexit haben britische Anbieter dafür wieder Gebühren verlangt. Und wer in Spanien arbeiten will, bräuchte womöglich eine Genehmigung.
+[short pause] Das würdest du merken: An der Grenze könnten wieder Zollkontrollen kommen, und viele Waren könnten teurer werden. Kostenloses Roaming wäre nicht mehr garantiert, und wer in Spanien arbeiten will, bräuchte womöglich eine Genehmigung.
 
-[serious] Am härtesten träfe es die Wirtschaft, denn etwa die Hälfte der deutschen Exporte geht in andere EU-Länder. Das Institut der deutschen Wirtschaft schätzt, dass die Wirtschaftsleistung nach fünf Jahren um 5,6 Prozent niedriger läge. Zusammengerechnet wären das rund 690 Milliarden Euro und etwa zweieinhalb Millionen Jobs.
+[serious] Am härtesten träfe es die Wirtschaft, denn rund die Hälfte der deutschen Exporte geht in andere EU-Länder. Das Institut der deutschen Wirtschaft schätzt, dass die Wirtschaftsleistung nach fünf Jahren um 5,6 Prozent niedriger läge. Zusammengerechnet wären das rund 690 Milliarden Euro und etwa zweieinhalb Millionen Jobs.
 
-[explaining] Sparen würde Deutschland dafür den Nettobeitrag, also das, was es mehr an die EU zahlt, als zurückkommt. 2024 waren das 13,1 Milliarden Euro, etwa 157 Euro pro Kopf. Der geschätzte Schaden wäre ein Vielfaches davon.
+[explaining] Sparen würde Deutschland seinen Nettobeitrag: 2024 zahlte es 13,1 Milliarden Euro mehr an die EU, als zurückkam, etwa 157 Euro pro Kopf. Über fünf Jahre sind das rund 65 Milliarden. Der geschätzte Schaden wäre gut zehnmal so groß.
 
-[warm] Möglich wäre ein Austritt also, aber teuer. Was meinst du: Stünde Deutschland ohne die EU besser oder schlechter da? Schreib es in die Kommentare.
+[curious] Was meinst du: Stünde Deutschland ohne die EU besser oder schlechter da? Schreib es in die Kommentare.
 
 ## E Szenenplan
 
-Umgesetzt in `dexit/video.html` (`src/video.js`, Welt in `src/world.js`), Stimm-Zeit wie in `voice/words.json` (Take 1). Sechs lange Einstellungen, harte Schnitte nur dazwischen.
+Umgesetzt in `dexit/video.html` (`src/video.js`, Welt in `src/world.js`, Kartendetails in `src/detail.js`). Alle Zeiten hängen an den Wörtern in `voice/words.json` (Take 1). Sechs lange Einstellungen, harte Schnitte nur dazwischen.
 
-1. **0–11,2 s, Europa gesamt**
-   - Deutschland hebt sich ab 0,5 s heraus, wird gold, der rote Umriss zeichnet sich nach
+1. **0–10,9 s, Europa, Deutschland groß in der Bildmitte**
+   - Deutschland hebt sich ab dem ersten Bild, ist nach etwa 0,6 s gold, roter Umriss zeichnet sich nach
+   - „13 Mrd. €“ (weiß) → „gut 10-mal“ (gold) → Titel „Hier ist die Rechnung“
    - langsame Fahrt heran
-   - „Artikel 50“ als große Zahl
-2. **11,2–29,2 s, flach von Süden: Deutschland schwebt über seiner Lücke**
-   - Karte „2/3“ mit Balken Bundestag (420 von 630) und Bundesrat (46 von 69)
-   - Titel „Artikel 23 Grundgesetz“
-   - Kamera zieht auf, bis Brüssel im Bild ist
-   - weißer Bogen Berlin–Brüssel, zwei Dokumente gleiten hin und her („2 Jahre“)
-   - ab 27,5 s setzt sich Deutschland wieder auf seinen Platz und bleibt gold
-3. **29,2–45,6 s, Grenzübergang Kehl–Straßburg (Nahaufnahme)**
-   - Zollstation mit Dach und Schild „ZOLL“, Schranken senken sich, Lkw und Autos stauen sich
-   - Ortschaften und Waldstücke, dünner roter Umriss auf der Grenze
-   - Karten: Roaming (0 € in der EU, rund 2 £ pro Tag bei britischen Anbietern) und Antrag auf Arbeitserlaubnis mit Stempel „in Prüfung“
-4. **45,6–65,5 s, Europa: Wirtschaft**
+2. **10,9–19,3 s, flach von Süden: Deutschland schwebt über seiner Lücke**
+   - „Artikel 50“, dann „2/3“ mit flacher Karte Bundestag (420 von 630) und Bundesrat (46 von 69)
+   - ab 17,7 s setzt sich Deutschland wieder auf seinen Platz und bleibt gold
+3. **19,3–30,3 s, Grenzübergang Kehl–Straßburg (Nahaufnahme)**
+   - Schranken senken sich, Lkw und Autos stauen sich
+   - Titel „Wieder Zollkontrollen“ → „Waren könnten teurer werden“ → „Roaming“ → „Arbeiten in Spanien“
+   - Karten: Roaming (0 €, „Ohne EU: nicht mehr garantiert“) und Antrag auf Arbeitserlaubnis mit Stempel „in Prüfung“
+4. **30,3–49,2 s, Europa: Wirtschaft**
    - goldene Bögen von Deutschland in andere EU-Länder („rund 50 %“)
-   - ab 51,9 s Karte unscharf und abgedunkelt
-   - Liniendiagramm „mit EU“ gegen „Austritt“, Lücke −5,6 %, Fläche dazwischen = 690 Mrd. €, dann „2,5 Mio. Jobs“
-5. **65,5–81,8 s, Westdeutschland und Belgien: Nettobeitrag**
+   - Karte unscharf und abgedunkelt, Liniendiagramm „mit EU“ gegen „Austritt“, Lücke −5,6 %, Fläche = 690 Mrd. € (zählt hoch)
+   - 25 Figuren färben sich gold („1 Figur = 100.000 Jobs“), „2,5 Mio.“
+5. **49,2–66,8 s, Westdeutschland und Belgien: Nettobeitrag**
    - 12 Münzen fliegen vom Stapel in Deutschland zum Stapel neben der EU-Flagge in Brüssel, 3 kommen zurück
-   - „13,1 Mrd. €“, „157 € pro Kopf“
-   - ab 78,9 s Vergleichsbalken: Ersparnis 65,5 Mrd. € (5 × 13,1) gegen Schaden 690 Mrd. €, „gut 10-mal so viel“
-6. **81,8–94,3 s, ganz Europa, Deutschland gold**
-   - „Möglich, aber teuer“, Frage-Karte, ab 91,3 s schlichte 2D-Outro
+   - „13,1 Mrd. €“, „157 €“
+   - Vergleichsbalken: Ersparnis 65,5 Mrd. € (5 × 13,1) gegen Schaden 690 Mrd. €, „gut 10-mal so viel Schaden wie Ersparnis“
+6. **66,8–76,3 s, goldenes Deutschland groß**
+   - Frage-Karte, Kacheln BESSER und SCHLECHTER, „Schreib es in die Kommentare“, ab 73,1 s schlichte 2D-Outro
+
+Kartendetails (neu in Fassung 2): 19 Flüsse, Autobahnen A1–A9, Seen, Gipfel in Alpen, Pyrenäen und Karpaten, Windräder an Land und auf See, rund 200 Häuser in Städte-Gruppen, Wahrzeichen als kleine Modelle (Fernsehturm, Dom, Frauenkirche, Skyline, Hafenkran, Eiffelturm, Uhrturm, schiefer Turm, Windmühle). Nichts davon steht auf einem Fluss, einer Straße, unter den Münzstapeln oder am roten Umriss.
 
 ## F Higgsfield-Prompts (optional, nur als Referenzbilder)
 
@@ -91,7 +89,6 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 
 - Deutschland: steigt erst senkrecht auf (nichts streift die Nachbarn), dann nach Norden und leicht gekippt; zurück in umgekehrter Reihenfolge (erst über die Lücke und gerade richten, dann senkrecht hinunter)
 - roter Umriss: liegt außen auf der Seite der Nachbarn, Deutschland stößt beim Heraus- und Hineinfahren nie hinein; in der Grenz-Nahaufnahme eine dünne Fassung
-- Bogen Berlin–Brüssel: so hoch berechnet, dass er das schwebende Deutschland samt Dokumenten nirgends berührt
 - Schranken: drehen über die waagerechte Achse, schwenken in nichts hinein
 - Fahrzeuge: fahren nur auf ihrer Spur, bremsen hintereinander ab, Mindestabstand wird geprüft, keines überfährt den Umriss
 - Münzen: steigen erst, drehen sich erst in der Luft, landen flach auf dem Stapel; zurück fliegen nur die obersten
@@ -100,10 +97,10 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 
 ## H Übergänge und Sounddesign
 
-- Musik „Fragment“ (gewählt am 12.12.2026), Mix nach `kit/mix.py`, −14 LUFS, Fassung mit Musik und nur mit Effekten (`audio_dexit.py`)
-- Whoosh: Deutschland hebt sich heraus, Bogen Berlin–Brüssel, Deutschland setzt sich wieder, Schnitt auf Europa, Exportbögen
-- Klick: Balken der Karten, Schranken unten, Lücke −5,6 %, Fläche 690 Mrd. €, Vergleichsbalken
-- Pop: Karten erscheinen (Zweidrittelmehrheit, Roaming, Antrag, Frage), „gut 10-mal so viel“
+- Musik „Fragment“ (gewählt am 12.12.2026), Mix nach `kit/mix.py`, −14 LUFS, Fassung mit Musik und nur mit Effekten (`audio_dexit.py`, Zeiten hängen an den Wörtern der Stimme)
+- Whoosh: Deutschland hebt sich heraus, Deutschland setzt sich wieder, Schnitt auf Europa, Exportbögen
+- Klick: 2/3-Marken der Karte, Schranken unten, zweite Zeile Roaming, Lücke −5,6 %, Fläche 690 Mrd. €, Vergleichsbalken, Antwort-Kacheln
+- Pop: Karten erscheinen (Zweidrittelmehrheit, Roaming, Antrag, Frage), erste Figur, „gut 10-mal“
 - Stempel bei „Genehmigung“, Münzklimpern bei der ersten Münze in Brüssel und der ersten zurück
 - alle Effekte klar unter der Stimme, kein Sound ohne sichtbare Bewegung
 - Sound-IDs in `dexit/SOUNDS.md`
@@ -111,7 +108,7 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 ## I TikTok
 
 - **Titel:** Was wäre, wenn Deutschland aus der EU austritt?
-- **Beschreibung:** Dexit als Gedankenexperiment: Wie ein Austritt ablaufen würde, was sich für dich ändert und was er laut einer Studie kosten könnte. Quellen: IW Köln (2024), Destatis, bpb, Art. 50 EUV, Art. 23 GG. Stand: 12.12.2026. Modell vereinfacht.
+- **Beschreibung:** Dexit als Gedankenexperiment: Wie ein Austritt ablaufen würde, was sich für dich ändert und was er laut einer Studie kosten könnte. Quellen: IW Köln (2024), Destatis, bpb, Art. 50 EUV, Art. 23 GG. Stand: 15.12.2026. Modell vereinfacht.
 - **Hashtags:** #function #dexit #eu #deutschland #wirtschaft #politik #lernenmittiktok #wissen
 - **Angepinnter Kommentar:** Besser oder schlechter ohne EU? Schreib deine Meinung, aber bleib fair. Alle Zahlen und Quellen stehen in der Beschreibung.
 
@@ -129,6 +126,6 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 | Nettobeitrag 2024: 13,1 Mrd. €, 157 € pro Kopf | operative Haushaltssalden; Bundesbank rechnet anders (etwa 18 Mrd. €, andere Abgrenzung) | [bpb](https://www.bpb.de/70580), [IW](https://www.iwkoeln.de/presse/pressemitteilungen/berthold-busch-samina-sultan-bjoern-kauder-deutschland-bleibt-trotz-wirtschaftskrise-groesster-nettozahler.html), [Bundesbank](https://www.bundesbank.de/de/aufgaben/themen/monatsbericht-zum-eu-haushalt-2024-deutschland-weiterhin-nettozahler-aber-kein-spitzenreiter-967478) |
 | Zweidrittelmehrheit: 420 von 630 Abgeordneten, 46 von 69 Stimmen | Art. 79 Abs. 2 GG (zwei Drittel der Mitglieder des Bundestags und zwei Drittel der Stimmen des Bundesrats); Bundestag seit 2025 mit 630 Sitzen, Bundesrat mit 69 Stimmen | [Art. 79 GG](https://www.gesetze-im-internet.de/gg/art_79.html), [Bundestag](https://www.bundestag.de/abgeordnete), [Bundesrat](https://www.bundesrat.de/DE/bundesrat/verteilung/verteilung-node.html) |
 | Roaming ohne Aufpreis in der EU seit 2017 | „Roam like at home“ seit 15.06.2017 (eingeführt mit Verordnung (EU) 2015/2120, seit 2022 Verordnung (EU) 2022/612, gültig bis 2032) | [EUR-Lex, VO 2022/612](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R0612) |
-| „Schaden ein Vielfaches“ | 13,1 Mrd. € × 5 Jahre ≈ 65 Mrd. € gegen 690 Mrd. € (gut zehnmal so viel) | Rechnung aus den Zahlen oben |
+| „gut zehnmal so viel“ / „rund 65 Milliarden“ | 13,1 Mrd. € × 5 Jahre = 65,5 Mrd. € gegen 690 Mrd. € (Faktor 10,5); im Hook gerundet „13 Milliarden Euro im Jahr“ | Rechnung aus den Zahlen oben |
 
 Bewusst weggelassen: Aussagen zu einer neuen D-Mark (reine Spekulation) und konkrete Zollsätze (hängen vom Austrittsabkommen ab).

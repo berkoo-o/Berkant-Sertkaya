@@ -67,14 +67,16 @@ export function house(x, z, y, s, ry, tall, par = scene) {const H = new THREE.Gr
   const hh = tall ? 1.6 + R() * 1.4 : 0.7 + R() * 0.3; add(H, rbox(0.8, hh, 0.8, 0.06), wallM, 0, hh / 2, 0);
   if (!tall) {const r = add(H, roofGeo, roofM[Math.floor(R() * 3)], 0, hh, 0); r.scale.set(0.9, 0.9, 0.82);} par.add(H); return H;}
 // Häuser um die Hauptstädte, ohne Überschneidung: Abstand zueinander, zum Reichstag (Berlin), zur Fahnenstange (Brüssel) und zu den Münzstapeln
-const STK = [P(7.75, 50.55), P(4.1, 50.45)];
+export const STK_LL = {de: [8.2, 50.65], eu: [4.1, 50.45]};   // Münzstapel: seit Fassung 2 östlich des Rheins im freien Feld zwischen A3, A4 und A5
+const STK = [P(7.75, 50.55), P(4.1, 50.45), P(...STK_LL.de)];
+export const HOUSES = [];   // {x, z, r, H, ci}: Häuser der Hauptstädte (detail.js räumt Flüsse und Straßen frei und ergänzt Städte)
 for (const [n, [lo, la]] of Object.entries(CAPITALS)) {const [x, z] = P(lo, la), ci = countryAt(C, x, z); if (ci < 0) continue; const y = topY(C[ci]), placed = [];
   for (let i = 0; i < 60 && placed.length < 6; i++) {const a = R() * PI * 2, d = n === 'Berlin' ? 0.072 + R() * 0.03 : n === 'Brüssel' ? 0.03 + R() * 0.03 : 0.006 + R() * 0.042,
       px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, sc = 0.03 + R() * 0.008, r = 0.6 * sc;
     if (countryAt(C, px, pz) !== ci || (ci !== GI && nearDE(px, pz, 0.022 + r + 0.006))) continue;
     if (STK.some(([sx, sz]) => Math.hypot(px - sx, pz - sz) < r + 0.045)) continue;
     if (placed.some(([qx, qz, qr]) => Math.hypot(px - qx, pz - qz) < r + qr + 0.003)) continue;
-    placed.push([px, pz, r]); const H = house(px, pz, y, sc, R() * PI, placed.length <= 2 && n !== 'Berlin'); if (ci === GI) {scene.remove(H); onDE(H);}}}
+    placed.push([px, pz, r]); const H = house(px, pz, y, sc, R() * PI, placed.length <= 2 && n !== 'Berlin'); if (ci === GI) {scene.remove(H); onDE(H);} HOUSES.push({x: px, z: pz, r, H, ci, n});}}
 // Berlin: kleines Reichstagsgebäude mit Glaskuppel
 export const REICH = new THREE.Group();
 {const [x, z] = P(13.4, 52.52); REICH.position.set(x, topY(DE), z); REICH.rotation.y = 0.2;
@@ -151,9 +153,9 @@ export const BARS = [];  // Schranken, drehen sich um die waagerechte Achse an d
   const mkLane = (n, stop0, dir, zl, mk, len, gap, tStop) => {for (let k = 0; k < n; k++) {const m = mk(COLS[(k * 3 + (dir > 0 ? 0 : 2)) % COLS.length]); BORDER.add(m); m.rotation.y = dir > 0 ? 0 : PI;
     const sx = stop0 - dir * k * (len + gap), ts = tStop + k * 0.18, dist = 0.16 + k * 0.004;
     const tb = ts - 1.9, v0 = 2 * dist / 1.9;
-    VEH.push({m, dir, len, x: v => v < tb ? sx - dir * (dist + v0 * (tb - v)) : sx - dir * dist * Math.pow(1 - clamp((v - tb) / 1.9), 2), z: zl, y: Y + 0.0016});}};
-  mkLane(7, xr - 0.014 - 0.006 - 0.014, 1, zK + RW / 4, truck, 0.0305, 0.006, 30.9);
-  mkLane(5, cx + 0.03 + 0.006 + 0.0085, -1, zK - RW / 4, car, 0.017, 0.006, 31.1);
+    VEH.push({m, dir, len, x: vv => {const v = vv - TZ; return v < tb ? sx - dir * (dist + v0 * (tb - v)) : sx - dir * dist * Math.pow(1 - clamp((v - tb) / 1.9), 2);}, z: zl, y: Y + 0.0016});}};
+  mkLane(7, xr - 0.014 - 0.006 - 0.014, 1, zK + RW / 4, truck, 0.0305, 0.006, 0.85);
+  mkLane(5, cx + 0.03 + 0.006 + 0.0085, -1, zK - RW / 4, car, 0.017, 0.006, 1.05);
   // ein paar Häuser und Bäume: Kehl (Osten, Deutschland) und Straßburg (Westen, Frankreich)
   const treeM = [mat(0x7fae84), mat(0x93bd8b), mat(0x6a9c78)], trunkM = mat(0x8a7560);
   const tree = (x, z, s) => {const T = grp(BORDER, x, Y, z); add(T, new THREE.CylinderGeometry(0.0012 * s, 0.0016 * s, 0.008 * s, 8), trunkM, 0, 0.004 * s, 0);
@@ -170,7 +172,8 @@ export const BARS = [];  // Schranken, drehen sich um die waagerechte Achse an d
   // Waldstücke
   for (const [ox, oz, n] of [[xb + 0.03, zK - 0.13, 40], [xb + 0.25, zK + 0.0, 30], [xb - 0.05, zK + 0.1, 26], [xb - 0.3, zK - 0.02, 30], [xb + 0.22, zK - 0.17, 30], [xb - 0.18, zK - 0.19, 30], [xb + 0.06, zK + 0.13, 20], [xb - 0.02, zK - 0.24, 30]])
     for (let i = 0, k = 0; i < 200 && k < n; i++) {const a = R() * PI * 2, d = Math.sqrt(R()) * 0.05, x = ox + Math.cos(a) * d, z = oz + Math.sin(a) * d * 0.8, s = 0.75 + R() * 0.45, r = 0.0062 * s; if (!ok(x, z, r)) continue; placed.push([x, z, r]); k++; tree(x, z, s);}}
-export function setBorder(v) {const lo = sm(seg(v, 30.05, 30.75));   // Schranken senken sich bei „Zollkontrollen“
+let TZ = 30.05; export const setBorderTime = t => {TZ = t;};   // Stimm-Zeit, zu der sich die Schranken senken (die Fahrzeuge halten 0,85 s und 1,05 s später an)
+export function setBorder(v) {const lo = sm(seg(v - TZ, 0, 0.7));   // Schranken senken sich bei „Zollkontrollen“
   for (const b of BARS) b.piv.rotation.x = b.side * (1 - lo) * PI / 2 * 0.98;
   for (const c of VEH) {c.m.position.set(c.x(v), c.y, c.z);}}
 
@@ -182,7 +185,8 @@ export const ARCS = [];
     const curve = new THREE.QuadraticBezierCurve3(from.clone(), mid, to), geo = new THREE.TubeGeometry(curve, 120, 0.011, 10, false);
     const m = add(scene, geo, new THREE.MeshStandardMaterial({color: 0xfff6dc, emissive: 0xf2c64e, emissiveIntensity: 0.35, roughness: 0.5})); m.visible = false; m.castShadow = false;
     const dot = add(scene, new THREE.SphereGeometry(0.024, 18, 12), new THREE.MeshStandardMaterial({color: 0xfff6dc, emissive: 0xf2c64e, emissiveIntensity: 0.35, roughness: 0.5}), to.x, to.y + 0.004, to.z); dot.visible = false; dot.scale.y = 0.5;
-    ARCS.push({m, geo, N: geo.index.count, dot});}}
+    ARCS.push({m, geo, N: geo.index.count, dot, to});}}
+export const ARC_FROM = V3(gcx + 0.02, HE, gcz + 0.02);
 export function setArcs(v, a0, show) {ARCS.forEach((A, k) => {const u = eio(seg(v, a0 + k * 0.12, a0 + k * 0.12 + 0.75)); A.m.visible = show && u > 0; A.geo.setDrawRange(0, Math.floor(A.N * u / 6) * 6);
   const d = back(seg(v, a0 + k * 0.12 + 0.7, a0 + k * 0.12 + 0.95)); A.dot.visible = show && d > 0; A.dot.scale.set(d, d * 0.5, d);});}
 const back = u => {if (u <= 0) return 0; if (u >= 1) return 1; const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);};
@@ -207,6 +211,6 @@ export const CR = 0.03, CH = 0.0105;
 const coinGeo = new THREE.CylinderGeometry(CR, CR, CH, 40);
 const mkCoin = () => {const m = add(scene, coinGeo, [coinSide, coinFace, coinFace]); m.rotation.order = 'YXZ'; m.visible = false; return m;};
 export const STACK = (() => {const pick = (lo, la) => {const [x, z] = P(lo, la), ci = countryAt(C, x, z); return V3(x, topY(C[ci]), z);};
-  return {de: pick(...[7.75, 50.55]), eu: pick(...[4.1, 50.45])};})();
+  return {de: pick(...STK_LL.de), eu: pick(...STK_LL.eu)};})();
 export const COINS = {n0: 16, out: 12, back: 3, list: []};
 for (let i = 0; i < COINS.n0; i++) COINS.list.push(mkCoin());
