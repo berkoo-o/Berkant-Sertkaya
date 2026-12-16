@@ -328,15 +328,17 @@ function drawPanel(v) {const g = panG; g.clearRect(0, 0, 1080, 350); let a = fad
     g.restore();}
   a = fadeIn(v, TM.mdr2 + 0.05, 58.95, 0.3);
   if (a > 0) {const names = ['Sachsen', 'Thüringen', 'Sachsen-Anhalt'], sw = [54.59, 55.04, 99], tw = 302, gap = 27, x00 = (1080 - 3 * tw - 2 * gap) / 2;
-    names.forEach((nm, i) => {const x = x00 + i * (tw + gap), ap = sm(seg(v, TM.mdr2 + 0.1 + i * 0.12, TM.mdr2 + 0.5 + i * 0.12)), off = i === 2 ? sm(seg(v, TM.lsa + 0.5, TM.lsa + 1.3)) : 0, on = sm(seg(v, sw[i], sw[i] + 0.3)), cx = x + tw / 2, by = 166;
+    names.forEach((nm, i) => {const x = x00 + i * (tw + gap), ap = sm(seg(v, TM.mdr2 + 0.1 + i * 0.12, TM.mdr2 + 0.5 + i * 0.12)), off = i === 2 ? sm(seg(v, TM.lsa + 0.5, TM.lsa + 1.3)) : 0, cx = x + tw / 2, by = 166;
       g.save(); g.globalAlpha = a * ap; g.translate(0, (1 - ap) * 18); cardBg(g, x, 16, tw, 274); const col = mixc('#1f2c55', '#aaa59b', off);
       g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(cx - 24, by); g.lineTo(cx, by - 88); g.lineTo(cx + 24, by); g.moveTo(cx - 15, by - 34); g.lineTo(cx + 15, by - 34); g.stroke();
       g.fillStyle = col; g.beginPath(); g.arc(cx, by - 94, 9, 0, 7); g.fill();
       for (let k = 0; k < 3; k++) {const ph = (v * 0.7 + k / 3) % 1; g.globalAlpha = a * ap * (1 - off) * Math.sin(PI * ph) * 0.9; g.lineWidth = 5; g.strokeStyle = '#3f6fd0';
         for (const sx of [-1, 1]) {g.beginPath(); g.arc(cx, by - 94, 22 + ph * 36, sx > 0 ? -0.6 : PI - 0.6, sx > 0 ? 0.6 : PI + 0.6); g.stroke();}}
       g.globalAlpha = a * ap; T2(g, nm, cx, 212, '800 31px "Inter Tight"', '#1b1b22');
-      g.globalAlpha = a * ap * (1 - on) * (1 - off); T2(g, 'MDR-Sendegebiet', cx, 254, '500 26px Poppins', '#5a6475');
-      g.globalAlpha = a * ap * on; T2(g, 'MDR sendet weiter', cx, 254, '500 26px Poppins', '#5a6475'); g.globalAlpha = a * ap * off; T2(g, 'Auftrag fiele weg', cx, 254, '600 26px Poppins', '#1b1b22');
+      // die Unterzeile wechselt nacheinander (alte Zeile aus, dann neue ein), damit nie zwei Texte übereinander liegen
+      const t2 = i === 2 ? TM.lsa + 0.5 : sw[i], outA = 1 - sm(seg(v, t2, t2 + 0.15)), inA = sm(seg(v, t2 + 0.15, t2 + 0.35));
+      g.globalAlpha = a * ap * outA; T2(g, 'MDR-Sendegebiet', cx, 254, '500 26px Poppins', '#5a6475');
+      g.globalAlpha = a * ap * inA; if (i < 2) T2(g, 'MDR sendet weiter', cx, 254, '500 26px Poppins', '#5a6475'); else T2(g, 'Auftrag fiele weg', cx, 254, '600 26px Poppins', '#1b1b22');
       if (off > 0) {g.globalAlpha = a * ap * off; g.lineWidth = 5; g.strokeStyle = '#E01E2B'; dashRR(g, x + 4, 20, tw - 8, 266, 27);} g.restore();});}   // roter Rahmen nur um Sachsen-Anhalt
   a = fadeIn(v, 59.15, OUT0 + 0.3, 0.3);
   if (a > 0) {const tw = 465, gap = 30; [['Richtiger Schritt', TM.richtig + 0.1], ['Fehler', TM.fehler + 0.15]].forEach(([q, t], i) => {const h = sm(seg(v, t, t + 0.25)), bump = 1 + 0.03 * h * (1 - seg(v, t + 0.25, t + 0.6));
