@@ -101,16 +101,16 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen, aktuell sind n
 ## I – TikTok-Titel, Beschreibung und Hashtags
 
 ```
-AfD und BSW stimmen für die Kündigung der Rundfunkverträge. Was heißt das für deine 18,36 €?
+AfD und BSW stimmen für die Kündigung der Rundfunkverträge. Was heißt das für deinen Rundfunkbeitrag von 18,36 €?
 ```
 
 ```
-Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen dafür gestimmt, alle sieben Rundfunkstaatsverträge zum Ende des Jahres 2029 zu kündigen. Dafür waren AfD und BSW. Gekündigt ist damit noch nichts, und die 18,36 Euro im Monat musst du vorerst weiterzahlen. Ob der Beschluss rechtlich ausreicht, ist umstritten. Ein richtiger Schritt oder ein Fehler? 👇
+Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen die Landesregierung aufgefordert, alle sieben Rundfunkstaatsverträge zum Ende des Jahres 2029 zu kündigen. Dafür waren AfD und BSW. Gekündigt ist damit noch nichts, und die 18,36 Euro im Monat musst du vorerst weiterzahlen. Ob der Beschluss rechtlich ausreicht, ist umstritten. Ein richtiger Schritt oder ein Fehler? 👇
 
 Quellen: ZDFheute, Tagesspiegel, dpa, Euronews, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
 
-#function #rundfunkbeitrag #sachsenanhalt #landtag #mdr #ard #zdf #politik #news
+#function #rundfunkbeitrag #gez #sachsenanhalt #landtag #afd #bsw #mdr #ard #zdf
 ```
 
 Die Texte für Instagram, YouTube und den angepinnten Kommentar stehen in `rundfunk_kuendigung/social/Texte.md`.
@@ -121,13 +121,13 @@ Die Texte für Instagram, YouTube und den angepinnten Kommentar stehen in `rundf
 
 | Aussage im Video | Beleg | Sicherheit |
 |---|---|---|
-| Abstimmung am Mittwoch, 16.12.2026, Ergebnis 43 zu 39 | [Euronews](https://de.euronews.com/2026/12/16/sachsen-anhalt-leitet-kundigung-rundfunkstaatsvertrage-ein), [Salzburger Nachrichten](https://www.sn.at/politik/weltpolitik/votum-fuer-kuendigung-von-rundfunkvertraegen-in-sachsen-anhalt-art-689723), [onvista (dpa-AFX)](https://www.onvista.de/news/2026/12-16-landtag-in-sachsen-anhalt-votiert-fuer-kuendigung-von-rundfunkvertraegen-0-20-26593315) | hoch, drei Medien |
+| Abstimmung am Mittwoch, 16.12.2026, Ergebnis 43 zu 39 | [Euronews](https://de.euronews.com/2026/12/16/sachsen-anhalt-leitet-kundigung-rundfunkstaatsvertrage-ein), [Salzburger Nachrichten](https://www.sn.at/politik/weltpolitik/votum-fuer-kuendigung-von-rundfunkvertraegen-in-sachsen-anhalt-art-689723), [onvista (Reuters)](https://www.onvista.de/news/2026/12-16-landtag-in-sachsen-anhalt-votiert-fuer-kuendigung-von-rundfunkvertraegen-0-20-26593315) | hoch, drei Medien |
 | Dafür stimmten AfD und BSW | [Tagesspiegel](https://www.tagesspiegel.de/politik/mit-stimmen-von-afd-und-bsw-sachsen-anhalts-landtag-billigt-kundigung-von-rundfunkstaatsvertragen-16418698.html), [ZDFheute](https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-landtag-afd-abstimmung-medien-staatsvertraege-100.html) | hoch |
 | CDU, SPD, Grüne und Linke stimmten dagegen | **abgeleitet:** Die vier Fraktionen haben zusammen genau 39 Sitze (15 + 8 + 8 + 8), so viele Nein-Stimmen gab es. Vor der Abstimmung warben CDU, Grüne und Linke für Reformen statt einer Kündigung ([Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/politik/landtag-in-magdeburg-bsw-will-kuendigung-der-medienstaatsvertraege-zustimmen-79856678.html)). | **abgeleitet, vor dem Hochladen prüfen** |
 | Sitze im Landtag: 83, davon AfD 39, CDU 15, SPD 8, Grüne 8, Linke 8, BSW 5 | [amtliches Ergebnis](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/sitze.html), [wahlrecht.de](https://www.wahlrecht.de/news/2026/landtagswahl-sachsen-anhalt-2026.html) | hoch |
 | Der Landtag fordert die Regierung auf, alle sieben Verträge zum 31.12.2029 zu kündigen und mit den anderen Ländern über eine Neugestaltung zu verhandeln | [ZDFheute](https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-landtag-afd-abstimmung-medien-staatsvertraege-100.html), [DWDL](https://www.dwdl.de/nachrichten/108996/mdrintendant_warnt_vor_axt_an_grundpfeiler_der_demokratie) | hoch |
 | Gekündigt ist noch nichts, die Kündigung spricht die Landesregierung aus | [Euronews](https://de.euronews.com/2026/12/16/sachsen-anhalt-leitet-kundigung-rundfunkstaatsvertrage-ein), [DWDL](https://www.dwdl.de/nachrichten/108996/mdrintendant_warnt_vor_axt_an_grundpfeiler_der_demokratie) | hoch |
-| Ob der Beschluss als Zustimmung des Landtags ausreicht, ist rechtlich umstritten | [onvista (dpa-AFX)](https://www.onvista.de/news/2026/12-16-landtag-in-sachsen-anhalt-votiert-fuer-kuendigung-von-rundfunkvertraegen-0-20-26593315). Nach Darstellung des MDR müsste der Ministerpräsident den Landtag mit vier Wochen Frist eigens um Zustimmung bitten ([DWDL](https://www.dwdl.de/nachrichten/108996/mdrintendant_warnt_vor_axt_an_grundpfeiler_der_demokratie)). | mittel bis hoch |
+| Ob der Beschluss als Zustimmung des Landtags ausreicht, ist rechtlich umstritten | [onvista (Reuters)](https://www.onvista.de/news/2026/12-16-landtag-in-sachsen-anhalt-votiert-fuer-kuendigung-von-rundfunkvertraegen-0-20-26593315). Nach Darstellung des MDR müsste der Ministerpräsident den Landtag mit vier Wochen Frist eigens um Zustimmung bitten ([DWDL](https://www.dwdl.de/nachrichten/108996/mdrintendant_warnt_vor_axt_an_grundpfeiler_der_demokratie)). | mittel bis hoch |
 | AfD will den Rundfunkbeitrag abschaffen | Siegmund spricht vom „Zwangsbeitrag“, von dem die Menschen befreit werden müssten ([Salzburger Nachrichten](https://www.sn.at/politik/weltpolitik/votum-fuer-kuendigung-von-rundfunkvertraegen-in-sachsen-anhalt-art-689723)) | hoch |
 | BSW sieht die Kündigung als Hebel für Reformen | Fraktionschef Thomas Schulze: nötig, „um längst überfällige Reformen anzugehen“, Kosten „nicht mehr angemessen“, eine Zerschlagung schließt er aus ([t-online](https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101565184/sachsen-anhalt-bsw-stuetzt-kuendigung-des-rundfunkstaatsvertrags-durch-afd.html), [ZDFheute](https://www.zdfheute.de/politik/deutschland/bsw-afd-kuendigung-medienstaatsvertraege-sachsen-anhalt-100.html)) | hoch |
 | MDR hält den Beschluss für falsch und kündigt für den Fall einer Kündigung rechtliche Schritte an | Intendant Ralf Ludwig ([DWDL](https://www.dwdl.de/nachrichten/108996/mdrintendant_warnt_vor_axt_an_grundpfeiler_der_demokratie), [HalleLife](https://www.hallelife.de/nachrichten/aktuelles/mdr-reagiert-auf-landtagsbeschluss-werden-die-unabhaengigkeit-verteidigen/)) | hoch |
@@ -140,4 +140,4 @@ Die Texte für Instagram, YouTube und den angepinnten Kommentar stehen in `rundf
 - Kulturstaatsminister Wolfram Weimer nannte den Schritt unverantwortlich, sieht aber Reformbedarf ([onvista](https://www.onvista.de/news/2026/12-16-landtag-in-sachsen-anhalt-votiert-fuer-kuendigung-von-rundfunkvertraegen-0-20-26593315)).
 - Siegmund will die Kündigung noch 2026 aussprechen ([Euronews](https://de.euronews.com/2026/12/16/sachsen-anhalt-leitet-kundigung-rundfunkstaatsvertrage-ein)).
 - Ein gleicher Antrag der AfD scheiterte am 17.12.2025 im Landtag ([news.de](https://www.news.de/politik/859376653/abstimmung-landtag-von-sachsen-anhalt-beschlossen-ergebnis-rundfunkstaatsvertraege-reform-vom-17-12-2025/1/)).
-- AfD und BSW haben zusammen 44 Sitze, es gab 43 Ja-Stimmen. Warum eine Stimme fehlte, ist nicht belegt. Der Sprechertext sagt dazu nichts, im Bild bleibt ein Platz zwischen den beiden Seiten neutral grau. Die Plätze sind nicht einzelnen Fraktionen zugeordnet („Sitzordnung nicht original“ in der Quellenzeile).
+- AfD und BSW haben zusammen 44 Sitze, es gab 43 Ja-Stimmen. Anwesend waren 82 von 83 Abgeordneten, Enthaltungen nennt keine Quelle; die fehlende Stimme lag laut Berliner Zeitung beim BSW, wer es war, ist offen. Der Sprechertext sagt dazu nichts, im Bild bleibt ein Platz zwischen den beiden Seiten neutral grau. Die Plätze sind nicht einzelnen Fraktionen zugeordnet („Sitzordnung nicht original“ in der Quellenzeile).
