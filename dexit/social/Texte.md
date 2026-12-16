@@ -1,6 +1,6 @@
 # Was wäre, wenn Deutschland aus der EU austritt? – Social-Texte (Stand: 15.12.2026)
 
-Passend zu Fassung 2 des Videos (76,3 s, 15.12.2026). Die Beschreibungen nennen bewusst etwas mehr als das Video (zwei Jahre Verhandlung, Roaming nach dem Brexit), alles steht im Faktencheck des Drehbuchs.
+Passend zu Fassung 3 des Videos (76,3 s, fertig am 16.12.2026; gesprochener Text wie Fassung 2, die Fakten sind auf dem Stand vom 15.12.2026). Die Beschreibungen nennen bewusst etwas mehr als das Video (zwei Jahre Verhandlung, Roaming nach dem Brexit), alles steht im Faktencheck des Drehbuchs.
 
 
 ## TikTok-Titel
