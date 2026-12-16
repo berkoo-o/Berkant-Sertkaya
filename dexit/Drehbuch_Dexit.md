@@ -1,8 +1,8 @@
 # Drehbuch: Was wäre, wenn Deutschland aus der EU austritt?
 
-Stand: 15.12.2026 · **Fassung 2 des Videos:** Länge 76,3 Sekunden (Stimme 72,7 s, dann Outro) · Stimme Tom Magic, Take 1 · Musik „Fragment“ · Ordner `dexit/`
+Stand: 16.12.2026 · **Fassung 3 des Videos (fertig gerendert):** Länge 76,3 Sekunden (Stimme 72,7 s, dann Outro) · Stimme Tom Magic, Take 1 der Fassung 2 · Musik „Fragment“ · Ordner `dexit/`
 
-Fassung 1 (94,5 s, gerendert am 14.12.2026) liegt in `renders/`. Fassung 2 setzt die fünf Verbesserungen vom 15.12.2026 um („Verbessere einfach alles“): Pointe schon im Hook, Recht auf einen Satz gekürzt, Alltag direkt danach, rund 18 Sekunden kürzer, Karte mit Flüssen, Autobahnen, Städten und Wahrzeichen, Kamera näher, Texte in den Karten größer.
+Verlauf der Fassungen: Fassung 1 (Europakarte, 94,5 s, gerendert am 14.12.2026) liegt in `renders/`. Fassung 2 (15.12.2026) hat denselben Karten-Look mit Pointe im Hook, gekürztem Recht und neuer Stimme, sie wurde nicht gerendert, weil dem Nutzer der Karten-Look nicht mehr gefiel („Mir gefällt die Animationen an sich nicht“). Danach hat er aus drei Stiltests Stil A gewählt, „aber mit was anderem als Stühle“, und daraus die Scheibe aus 27 Teilen (Stiltest A3). Fassung 3 erzählt alles an diesem einen Modell, Fassung 4 war die Gegenprobe mit eigenen Szenen und harten Schnitten. Gewählt am 15.12.2026: **Fassung 3**, mit dem Auftrag, Übergänge, Kameraführung, Flackern und Symmetrie durch Agenten prüfen zu lassen und danach fertig zu rendern.
 
 Stiltests (Einstiegsbild): `Stiltest_1_Knete.jpg`, `Stiltest_2_Modell_farbig.jpg`, `Stiltest_3_Nachtmodell.jpg`, Übersicht `Stiltests_Uebersicht.jpg`. Seite `dexit/stiltest.html?s=1`, `?s=2&k=1`, `?s=2&k=2`. Roter Faden ist in allen drei Stilen der rote Umriss der Lücke, die Deutschland in Europa hinterlässt.
 
@@ -23,14 +23,16 @@ Gewählt (12.12.2026): Stil 1, aber als Karte über das ganze Bild und mit deutl
 
 ## C Drehbuch
 
+Fassung 3 (Zeiten im Video, Stimme beginnt bei 0,15 s):
+
 | Zeit | Bild | Ton (Tom) | Text im Bild |
 |---|---|---|---|
-| 0–11 s | Europa, Deutschland hebt sich sofort heraus und wird gold, roter Umriss | Hook + Versprechen | Titel, dann „13 Mrd. €“ → „gut 10-mal“ → „Hier ist die Rechnung“ |
-| 11–19 s | flach von Süden: Deutschland schwebt über der Lücke, setzt sich wieder | Artikel 50, Zweidrittelmehrheit | „Artikel 50“, „2/3“ + Karte Bundestag/Bundesrat |
-| 19–30 s | Grenze Kehl–Straßburg: Schranken, Lkw-Stau | Zoll, teurere Waren, Roaming, Arbeiten in Spanien | Titel je Thema, Karten Roaming und Antrag |
-| 30–49 s | ganz Europa: Exportbögen, dann Diagramm | rund die Hälfte der Exporte, −5,6 %, 690 Mrd. €, 2,5 Mio. Jobs | große Zahlen, Kurve, 25 Figuren |
-| 49–67 s | Westdeutschland und Brüssel: Münzen | Nettobeitrag 13,1 Mrd. €, 157 € pro Kopf, 65 Mrd. in fünf Jahren | Zahlen, dann Vergleichsbalken „gut 10-mal“ |
-| 67–76 s | goldenes Deutschland groß | Frage | Frage-Karte, BESSER / SCHLECHTER, Outro |
+| 0–10 s | EU-Scheibe aus 27 Teilen von vorn, Deutschlands Teil fährt heraus und wird gold, Lücke rot; davor 13 Goldbarren und 138 rote | Hook + Versprechen | Titel, dann „13 Mrd. €“ → „gut 10-mal“ → „Hier ist die Rechnung“ |
+| 10–18 s | Vertrag auf der Mitte, dann zwei Scheiben Bundestag und Bundesrat, je zwei Drittel werden gold | Artikel 50, Zweidrittelmehrheit | „Artikel 50“, „2/3“ |
+| 18–30 s | Grenze mit Schranke und Stau, Handy „Roaming 0 €“, goldene Figur mit Koffer und Antrag | Zoll, teurere Waren, Roaming, Arbeiten in Spanien | Titel je Thema |
+| 30–49 s | Container, 100 Würfel, roter Stapel wächst auf 690 Barren, 25 Figuren werden rot | rund die Hälfte der Exporte, −5,6 %, 690 Mrd. €, 2,5 Mio. Jobs | große Zahlen |
+| 49–67 s | Totale: Ersparnis, Schaden und Jobs nebeneinander, Münzen fliegen | Nettobeitrag 13,1 Mrd. €, 157 € pro Kopf, 65 Mrd. in fünf Jahren | Zahlen, dann „gut 10-mal“ in Rot |
+| 67–76 s | ganzes Modell von vorn, alle Stationen rund um die Scheibe | Frage | Frage-Karte, BESSER / SCHLECHTER, Outro |
 
 ## D Sprechertext für Tom
 
@@ -50,31 +52,42 @@ Fassung 3 des Textes (15.12.2026, 180 Wörter, Stimme 72,7 s). Gegenüber dem Te
 
 ## E Szenenplan
 
-Umgesetzt in `dexit/video.html` (`src/video.js`, Welt in `src/world.js`, Kartendetails in `src/detail.js`). Alle Zeiten hängen an den Wörtern in `voice/words.json` (Take 1). Sechs lange Einstellungen, harte Schnitte nur dazwischen.
+Fassung 3, umgesetzt in `dexit/video3.html` (`src/video3.js`, Bausteine in `src/eu.js` und `src/common.js`). Alle Zeiten hängen an den Wörtern in `voice/words.json`. Kein einziger Schnitt: eine durchgehende Kamerafahrt einmal im Uhrzeigersinn um das Modell.
 
-1. **0–10,9 s, Europa, Deutschland groß in der Bildmitte**
-   - Deutschland hebt sich ab dem ersten Bild, ist nach etwa 0,6 s gold, roter Umriss zeichnet sich nach
-   - „13 Mrd. €“ (weiß) → „gut 10-mal“ (gold) → Titel „Hier ist die Rechnung“
-   - langsame Fahrt heran
-2. **10,9–19,3 s, flach von Süden: Deutschland schwebt über seiner Lücke**
-   - „Artikel 50“, dann „2/3“ mit flacher Karte Bundestag (420 von 630) und Bundesrat (46 von 69)
-   - ab 17,7 s setzt sich Deutschland wieder auf seinen Platz und bleibt gold
-3. **19,3–30,3 s, Grenzübergang Kehl–Straßburg (Nahaufnahme)**
-   - Schranken senken sich, Lkw und Autos stauen sich
-   - Titel „Wieder Zollkontrollen“ → „Waren könnten teurer werden“ → „Roaming“ → „Arbeiten in Spanien“
-   - Karten: Roaming (0 €, „Ohne EU: nicht mehr garantiert“) und Antrag auf Arbeitserlaubnis mit Stempel „in Prüfung“
-4. **30,3–49,2 s, Europa: Wirtschaft**
-   - goldene Bögen von Deutschland in andere EU-Länder („rund 50 %“)
-   - Karte unscharf und abgedunkelt, Liniendiagramm „mit EU“ gegen „Austritt“, Lücke −5,6 %, Fläche = 690 Mrd. € (zählt hoch)
-   - 25 Figuren färben sich gold („1 Figur = 100.000 Jobs“), „2,5 Mio.“
-5. **49,2–66,8 s, Westdeutschland und Belgien: Nettobeitrag**
-   - 12 Münzen fliegen vom Stapel in Deutschland zum Stapel neben der EU-Flagge in Brüssel, 3 kommen zurück
-   - „13,1 Mrd. €“, „157 €“
-   - Vergleichsbalken: Ersparnis 65,5 Mrd. € (5 × 13,1) gegen Schaden 690 Mrd. €, „gut 10-mal so viel Schaden wie Ersparnis“
-6. **66,8–76,3 s, goldenes Deutschland groß**
-   - Frage-Karte, Kacheln BESSER und SCHLECHTER, „Schreib es in die Kommentare“, ab 73,1 s schlichte 2D-Outro
+Aufbau des Modells:
+- runde Scheibe aus 27 Teilen in EU-Blau, je Teil eine wehende Flagge, in der Mitte zwölf goldene Sterne
+- Stationen auf einem Ring um die Scheibe, alle 40 Grad, spiegelbildlich zur Mittelachse
+- vorn Ersparnis (Goldbarren), rechts davon Schaden (rote Barren), Jobs (Figuren), Würfel, Container
+- links davon Bundestag und Bundesrat, Grenze, Handy, Spanien
+- Maßstab: 1 Barren = 1 Mrd. €, 1 Würfel = 1 %, 1 Figur = 100.000 Jobs
+- Rot und durchscheinend mit gestricheltem Umriss = das, was fehlt
 
-Kartendetails (neu in Fassung 2): 19 Flüsse, Autobahnen A1–A9, Seen, Gipfel in Alpen, Pyrenäen und Karpaten, Windräder an Land und auf See, rund 200 Häuser in Städte-Gruppen, Wahrzeichen als kleine Modelle (Fernsehturm, Dom, Frauenkirche, Skyline, Hafenkran, Eiffelturm, Uhrturm, schiefer Turm, Windmühle). Nichts davon steht auf einem Fluss, einer Straße, unter den Münzstapeln oder am roten Umriss.
+Stationen der Fahrt (Zeit im Video):
+1. **0–10,3 s, Hook, Scheibe von vorn**
+   - Deutschlands Teil fährt ab dem ersten Bild heraus, wird gold, Lücke leuchtet rot
+   - langsamer Schwenk auf die zwei Stapel: 13 Goldbarren, 138 rote Barren
+   - „13 Mrd. €“ → „gut 10-mal“ → „Hier ist die Rechnung“
+2. **10,3–18,0 s, Recht**
+   - Flug zur Mitte: Vertrag „Artikel 50“ stellt sich auf
+   - Kranfahrt hinunter zu Bundestag und Bundesrat, je zwei Drittel werden gold, „2/3“
+3. **18,0–30,2 s, Alltag**
+   - Grenze: Schranke senkt sich, Fahrzeuge stauen sich, Preisschild an den Waren
+   - Handy: „0 €“ wird zum roten gestrichelten Umriss
+   - Spanien: goldene Figur mit Koffer vor geschlossener Schranke, Antrag mit Stempel „in Prüfung“
+4. **30,2–49,1 s, Wirtschaft**
+   - zehn Container, fünf fahren zur Scheibe („rund 50 %“)
+   - 100 Würfel, 5,6 werden rot („−5,6 %“)
+   - Kranflug zum Schaden: roter Stapel wächst auf 690 Barren, 25 Figuren werden rot („2,5 Mio.“)
+5. **49,1–66,7 s, Nettobeitrag, Totale**
+   - Ersparnis, Schaden und Jobs zusammen im Bild
+   - Münzen fliegen von Deutschlands Teil zur Mitte, weniger kommen zurück
+   - „13,1 Mrd. €“, Figur mit Schild „157 €“, Goldstapel wächst auf 65 Barren, „gut 10-mal“ in Rot
+6. **66,7–76,3 s, Frage**
+   - Flug zurück nach vorn, alle Stationen erscheinen nacheinander wieder
+   - Frage-Karte, Kacheln BESSER und SCHLECHTER, „Schreib es in die Kommentare“
+   - ab 73,1 s schlichte 2D-Outro, Logo unter dem Modell
+
+Verworfen: Fassung 2 auf der Europakarte (`video.html`) und Fassung 4 mit eigenen Szenen und 14 harten Schnitten (`video4.html`).
 
 ## F Higgsfield-Prompts (optional, nur als Referenzbilder)
 
@@ -87,23 +100,27 @@ Gebaut wird alles in Three.js. Higgsfield nur, wenn ein Referenzbild für Detail
 
 ## G Animation und Kamera
 
-- Deutschland: steigt erst senkrecht auf (nichts streift die Nachbarn), dann nach Norden und leicht gekippt; zurück in umgekehrter Reihenfolge (erst über die Lücke und gerade richten, dann senkrecht hinunter)
-- roter Umriss: liegt außen auf der Seite der Nachbarn, Deutschland stößt beim Heraus- und Hineinfahren nie hinein; in der Grenz-Nahaufnahme eine dünne Fassung
-- Schranken: drehen über die waagerechte Achse, schwenken in nichts hinein
-- Fahrzeuge: fahren nur auf ihrer Spur, bremsen hintereinander ab, Mindestabstand wird geprüft, keines überfährt den Umriss
-- Münzen: steigen erst, drehen sich erst in der Luft, landen flach auf dem Stapel; zurück fliegen nur die obersten
-- Diagramme 2D über unscharfer, abgedunkelter Karte; keine Zooms bei Zahlen
-- Fokuslicht und Schatten folgen der jeweiligen Einstellung, Tilt-Shift nur in der Grenz-Nahaufnahme
+- Kamera: eine Fahrt ohne Schnitt, Richtung immer gleich (einmal um das Modell), Flüge mit weichem An- und Abbremsen, dazwischen nur ganz langsame Drift
+- Blickrichtung, Höhe und Abstand werden einzeln überblendet, der Abstand im Verhältnis (gleichmäßiges Heran- und Wegfahren)
+- Hauptlicht dreht mit der Kamera, bleibt während der langsamen Drift stehen (kein Lichtsprung, keine wandernden Schatten im Stand)
+- Stationen erscheinen erst, wenn der Flug zu ihnen beginnt, und verschwinden erst, wenn sie aus dem Bild sind; nichts taucht im Bild auf oder springt weg
+- Ausnahme mit sichtbarem Schrumpfen (0,3 s): Spanien-Figur und Antrag, Würfel
+- Schilder, Vertrag, Antrag und Handy (im Schlussbild) drehen sich zur Kamera
+- Balken füllen sich von der Mitte, Schranke in der Bildmitte, Fahrzeuge spiegelbildlich
+- nahe Kameragrenze wird je Bild nachgeführt (kein Flimmern übereinanderliegender Flächen)
+- Prüfwerkzeug `node kit/cutcheck.mjs dexit/video3.html 0.1`: meldet Stationen, die im Stand vom Bildrand angeschnitten sind
+- bewusst so gelassen: in der Nahaufnahme am Vertrag ragt das goldene Teil unten rechts ins Bild
 
 ## H Übergänge und Sounddesign
 
-- Musik „Fragment“ (gewählt am 12.12.2026), Mix nach `kit/mix.py`, −14 LUFS, Fassung mit Musik und nur mit Effekten (`audio_dexit.py`, Zeiten hängen an den Wörtern der Stimme)
-- Whoosh: Deutschland hebt sich heraus, Deutschland setzt sich wieder, Schnitt auf Europa, Exportbögen
-- Klick: 2/3-Marken der Karte, Schranken unten, zweite Zeile Roaming, Lücke −5,6 %, Fläche 690 Mrd. €, Vergleichsbalken, Antwort-Kacheln
-- Pop: Karten erscheinen (Zweidrittelmehrheit, Roaming, Antrag, Frage), erste Figur, „gut 10-mal“
-- Stempel bei „Genehmigung“, Münzklimpern bei der ersten Münze in Brüssel und der ersten zurück
+- Musik „Fragment“, Mix nach `kit/mix.py`, −14 LUFS, Fassung mit Musik und nur mit Effekten (`audio_dexit3.py`, Zeiten hängen an Wörtern und Flügen)
+- Whoosh nur auf Bewegung: Teil fährt heraus, Flug zum Vertrag, zum Alltag, zur Wirtschaft, Container, Flug zum Schaden, zum Nettobeitrag, zurück aufs ganze Modell
+- Klick: 13 Barren liegen, 138 Barren stehen, Zweidrittel-Segmente, Schranke unten, „0 €“ wird zur Lücke, Würfel werden rot, Stapel steht bei 690, Kacheln
+- Pop: Vertrag, zwei Scheiben, Preisschild, Antrag, erste Figur, Figur mit „157 €“, „gut 10-mal“, Frage-Karte
+- Stempel bei „Genehmigung“, Münze landet in der Mitte, Münzstapel beim Wachsen auf 65
+- Outro: Pop und Glockenspiel
 - alle Effekte klar unter der Stimme, kein Sound ohne sichtbare Bewegung
-- Sound-IDs in `dexit/SOUNDS.md`
+- Sound-IDs und Zeiten in `dexit/SOUNDS.md`
 
 ## I TikTok
 

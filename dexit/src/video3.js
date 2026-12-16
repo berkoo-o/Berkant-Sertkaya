@@ -33,6 +33,8 @@ const S = {s2: A.erlaubt - 0.12, s3: A.das1 - 0.1, s4: A.am - 0.1, s5: A.sparen 
 
 // ------------------------------------------------------------------ Szene, Materialien, Helfer
 const {renderer, scene, cam, key} = setup({env: 0.45, hemi: 0.72, key: 2.4, sky: 0xffffff, ground: 0xcfc4b3, shadowR: 6});
+// ?pr=2: doppelte Auflösung rechnen und auf 1080 × 1920 verkleinern (ruhigere Kanten bei sehr kleinen Details, vor allem im Schlussbild); die Seite zeigt die Fläche immer in 1080 × 1920
+if (Q.has('pr')) renderer.setPixelRatio(+Q.get('pr'));
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: 0.7, ...o});
 const add = (geo, mat, x = 0, y = 0, z = 0, par = scene) => {const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m;};
 const grp = (par = scene, x = 0, y = 0, z = 0, ry = 0) => {const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; par.add(g); return g;};
@@ -234,8 +236,8 @@ const NETPTS = [...lp(SAV, -0.26, 0.26, 0, 0.32, -0.2, 0.36), ...lp(LOS, -0.4, 0
 const PO = {
   s1a: pose([...DISC, V3(-0.16, 0, 2.04), V3(0.16, 0, 2.04)], 0, 43, BND),                                                                      // Hook: die Scheibe genau von vorn
   s1b: pose([...DISC, ...lp(SAV, -0.2, 0.2, 0, 0.1, -0.18, 0.2), ...lp(LOS, -0.36, 0.36, 0, 0.14, -0.42, 0.42)], 15, 40, {...BND, x0: 30, x1: 1050}),   // die zwei Stapel vor der Scheibe
-  s2a: pose([...circ(0.66, HT), V3(0, 0.86, 0), pol(-70 * DEG, 1.24, HT), pol(-40 * DEG, 1.24, HT), pol(-10 * DEG, 1.24, HT)], -40, 35, {...BND, x0: 215, x1: 865}),   // nah am Vertrag auf der Mitte
-  s2b: pose(PARLPTS, -40, 38, {...BND, x0: 60, x1: 1020, y0: 760}),                                                                              // Bundestag und Bundesrat, genau von vorn
+  s2a: pose([...circ(0.66, HT), V3(0, 0.86, 0), pol(-70 * DEG, 1.24, HT), pol(-40 * DEG, 1.24, HT), pol(-10 * DEG, 1.24, HT)], -40, 35, {...BND, x0: 215, x1: 865}),   // nah am Vertrag auf der Mitte; das goldene Teil bleibt als Block unten rechts im Bild (enger oder steiler wird daraus nur ein schmaler Streifen am Rand)
+  s2b: pose(PARLPTS, -40, 38, {...BND, x0: 60, x1: 1020, y0: 676}),                                                                              // Bundestag und Bundesrat, genau von vorn
   s3a: pose(lp(BRD, -0.7, 0.7, 0, 0.36, -0.26, 0.3), -80, 27, {...BND, y0: 760}),
   s3b: pose(lp(PH, -0.2, 0.2, 0, 0.39, -0.1, 0.1), -120, 24, {x0: 270, x1: 810, y0: 690, y1: 1310}),
   s3c: pose([...lp(ESG, -0.16, 0.2, 0, 0.26, -0.14, 0.06), PERM.clone().add(camOff(AZES, 0.034, 0.18)), PERM.clone().add(V3(0, 0.44, 0)), pol(thES, 1.17, 0.45)], AZES, 26, {x0: 150, x1: 930, y0: 700, y1: 1310}),
@@ -345,7 +347,7 @@ function model(v) {
   const on3 = v >= MV.brd[0]; pp(BRD, vis(v, MV.brd[0] + 0.1, MV.ph[1], 2, rise)); pp(PH, 1.4 * vis(v, MV.ph[0] + 0.1, MV.es[1], 3, rise)); pp(ESG, 1.45 * pres(v, T3.c0, MV.con[0] + 0.12, 4)); pp(permit, 1.2 * pres(v, A.spanien - 0.35, MV.con[0] + 0.2, 4.5));   // Spanien läge sonst am Rand des Container-Bilds
   if (on3) {const lo = sm(seg(v, A.zoll - 0.3, A.zoll + 0.4)); barrier.rotation.x = -(1 - lo) * 1.3;
     for (const c of VEH) c.g.position.set(c.stop - c.dir * c.d * Math.pow(1 - seg(v, A.an - 0.4 + c.t0, A.zoll + 0.5 + c.t0), 2), BY + 0.004, c.z);
-    pp(priceTag, pop(v, A.teurer - 0.3)); phone2.material.opacity = sm(seg(v, A.nicht - 0.05, A.nicht + 0.3)); permit.rotation.y = AZ; pp(stamp, pop(v, A.geneh + 0.1, 0.3));}
+    pp(priceTag, pop(v, A.teurer - 0.3)); phone2.material.opacity = sm(seg(v, A.nicht - 0.05, A.nicht + 0.3)); permit.rotation.y = AZ; pp(stamp, pop(v, A.geneh + 0.1, 0.3)); PH.rotation.y = v >= ALL0 ? AZ : PH.userData.ry;}   // im Schlussbild dreht sich das Handy zur Kamera (es ist bis dahin ausgeblendet), sonst sähe man nur die Rückseite
   // Wirtschaft
   const on4 = v >= MV.con[0]; pp(CON, vis(v, MV.con[0] + 0.1, MV.cub[1], 5.2, rise)); pp(CUB, pres(v, MV.cub[0] + 0.1, MV.loss[0] + 0.1, 6.2, rise)); JOBS.visible = v >= MV.loss[0];
   if (on4) {for (const c of CONT) {const u = seg(v, A.haelfte - 0.1 + c.k * 0.24, A.haelfte + 1.3 + c.k * 0.24); c.g.position.z = lerp(-0.06, -0.72, eio(u)); pp(c.g, 1 - sm(seg(u, 0.86, 1)));}

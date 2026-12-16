@@ -36,23 +36,24 @@ Gemischt mit `python3 audio_dexit4.py` im Ordner `dexit/` (Musik „Fragment“,
 | 66,8 s: Schnitt zur Scheibe, Frage-Karte, Kacheln | whoosh, pop, clicks |
 | Outro | pop, glock |
 
-## Fassung 3 (alles an einem Modell, 15.12.2026)
+## Fassung 3 (alles an einem Modell, fertig gerendert am 16.12.2026)
 
-Gemischt mit `python3 audio_dexit3.py` im Ordner `dexit/` (Musik „Fragment“, Stimme Take 1 der Fassung 2). Dieselben Dateien wie oben, die Zeiten hängen an den Einstellungen und Wörtern aus `src/video3.js`. Whooshes liegen nur auf dem Herausfahren, vier Schnitten und den Containern.
+Gemischt mit `python3 audio_dexit3.py` im Ordner `dexit/` (Musik „Fragment“, Stimme Take 1 der Fassung 2). Dieselben Dateien wie oben, die Zeiten hängen an den Wörtern und an den Kameraflügen aus `src/video3.js`. Das Video hat keinen Schnitt mehr, die Whooshes liegen deshalb in der Mitte der Flüge.
 
 | Stelle (Stimm-Zeit) | Geräusch |
 |---|---|
 | 0,75 s: Deutschlands Teil fährt aus der Scheibe | whoosh |
 | ca. 6,1 s: 13 Goldbarren liegen; ca. 9,1 s: 138 fehlende Barren stehen | clicks |
-| 11,7 s: Vertrag; 14,0 s: zwei Scheiben; 16,4 s und 16,7 s: je zwei Drittel werden gold | pops, clicks |
-| 18,0 s: Schnitt zum Alltag; Schranke unten; Preisschild | whoosh, click, pop |
+| ca. 10,9 s: Flug zum Vertrag; 11,7 s: Vertrag; 14,0 s: zwei Scheiben | whoosh (leise), pops |
+| 16,4 s und 16,7 s: je zwei Drittel werden gold | clicks |
+| ca. 18,5 s: Flug zum Alltag; Schranke unten; Preisschild | whoosh, click, pop |
 | 25,4 s: „0 €“ wird zur Lücke | click |
 | 26,7 s: Antrag; 29,5 s: Stempel „in Prüfung“ | pop, stamp |
-| 30,3 s: Schnitt zur Wirtschaft; ca. 33,6 s: fünf Container fahren zur EU | whoosh, whoosh (leise) |
+| ca. 31,0 s: Flug zur Wirtschaft; ca. 33,6 s: fünf Container fahren zur Scheibe | whoosh, whoosh (leise) |
 | 40,8 s: die Würfel werden rot | click |
-| ca. 46,0 s: der Stapel steht bei 690; 47,4 s: die Figuren werden rot | click, pop |
-| 49,2 s: Schnitt zum Nettobeitrag; ca. 53,2 s: erste Münze landet in der Mitte | whoosh, coin_drop |
-| 57,5 s: Figur mit „157 €“ | pop |
+| ca. 43,1 s: Flug zum Schaden; ca. 46,0 s: der Stapel steht bei 690; 47,4 s: die Figuren werden rot | whoosh (leise), click, pop |
+| ca. 49,7 s: Flug in die Totale; ca. 53,2 s: erste Münze landet in der Mitte | whoosh, coin_drop |
+| 57,8 s: Figur mit „157 €“ | pop |
 | 60,8 s: Goldstapel wächst auf 65; 65,0 s: „gut 10-mal“ | coins_stack, pop |
-| 66,8 s: Schnitt aufs ganze Modell, Frage-Karte, Kacheln | whoosh, pop, clicks |
+| ca. 67,4 s: Flug zurück aufs ganze Modell; Frage-Karte; Kacheln | whoosh, pop, clicks |
 | Outro | pop, glock |
