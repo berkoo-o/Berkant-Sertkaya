@@ -87,7 +87,7 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen, aktuell sind n
 - In den Nahaufnahmen blendet ein stärkerer Verlauf die vorderen Sitzreihen aus, damit der Untertitel frei steht
 - Titel oben links, große Zahl ersetzt den Titel, Untertitel einzeilig. Wo der Titel denselben Satz zeigt („Und dein Beitrag?“), entfällt der Untertitel
 - Keine echten Personen, „Siegmund“ nur als Name im Text
-- Prüfung am 16.12.2026: alle 0,3 s durchgesehen (226 Bilder), Abstandsprüfung bestanden, Zählung 43 Ja, 39 Nein, 1 neutral
+- Prüfung am 16.12.2026: alle 0,3 s durchgesehen (225 Bilder), danach neun Prüf-Agenten (Viralität, Design, Fakten, Endkontrolle, Farbe, Ton, Symmetrie, Flackern, Kollision), Befunde eingebaut und erneut alle 0,3 s durchgesehen; Abstandsprüfung bestanden (Stempel mindestens 0,10 über den Mappen), Zählung 43 Ja, 39 Nein, 1 neutral
 
 ## H – Übergänge und Sounddesign
 
