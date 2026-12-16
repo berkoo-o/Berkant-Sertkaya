@@ -384,6 +384,7 @@ function setT(v) {
 // ------------------------------------------------------------------ render contract and checks
 window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.setT = setT;
+window.DBG = {renderer, scene, cam, THREE, KEYS, F, camAt};   // für Prüfskripte (Kamera, Abstände, Flackern)
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 // check: the stamp must never touch the folders, the pans of the scales must stay clear of the last folder and of the table
 window.CHECK = (step = 0.05) => {let stamp = 9, at = 0, pan = 9, panY = 9;
