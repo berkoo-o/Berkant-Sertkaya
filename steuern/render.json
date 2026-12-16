@@ -1,0 +1,19 @@
+{
+  "page": "stadt.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Steuergeld",
+      "query": "?s=1&fps=45",
+      "frames": 2808,
+      "audio": [
+        {"file": "mix_steuern_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_steuern_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Wohin geht eigentlich dein Steuergeld? (Morgen-Miniatur, 45 fps)",
+  "upload": ["_mit_Musik"]
+}

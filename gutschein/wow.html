@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>function. – Gutschein, Wow-Stiltests</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#111}
+canvas{position:absolute;left:0;top:0}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(9,7,14,.75) 0,rgba(9,7,14,.5) 380px,rgba(9,7,14,0) 560px),linear-gradient(to top,rgba(9,7,14,.85) 0,rgba(9,7,14,.6) 380px,rgba(9,7,14,0) 560px)}
+#num{position:absolute;left:76px;top:222px;color:#fff;font-family:'Inter Tight';font-weight:800;font-size:136px;line-height:1;letter-spacing:-4px;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+#num small{display:block;font-family:Poppins;font-size:36px;font-weight:500;letter-spacing:0;margin-top:14px;color:#f1f2f6}
+#sub{position:absolute;left:0;right:0;top:1462px;text-align:center;color:#fff;font-size:43px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+#src{position:absolute;left:80px;bottom:196px;color:rgba(255,255,255,.7);font-weight:600;font-size:21px}
+#logo{position:absolute;left:78px;bottom:108px;color:#E01E2B;font-weight:500;font-size:58px;letter-spacing:-1px}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<div id="num">31.12.2029<small>letzter Tag für einen Gutschein von Weihnachten 2026</small></div>
+<div id="sub">gilt er bis zum 31. Dezember 2029.</div>
+<div id="src">Quelle: §§ 195, 199 BGB, Verbraucherzentrale · Modell vereinfacht</div>
+<div id="logo">function.</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./src/wow.js"></script>
+</body></html>

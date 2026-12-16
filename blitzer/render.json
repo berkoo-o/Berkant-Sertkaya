@@ -1,0 +1,19 @@
+{
+  "page": "fahrt.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Blitzer_App",
+      "query": "?fps=45",
+      "frames": 3530,
+      "audio": [
+        {"file": "mix_blitzer_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_blitzer_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Teurer als der Blitzer? (Cockpit-Fahrt zur blauen Stunde, 45 fps, 78,5 s)",
+  "upload": ["_mit_Musik"]
+}
