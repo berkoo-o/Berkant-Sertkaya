@@ -14,24 +14,22 @@ m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks
                            'pop': E + 'pop.48k.wav', 'glock': E + 'glock.48k.wav', 'music': E + MUSIC[pick] + '.48k.wav'})
 # Zeiten wie in src/saal.js (TM = Wortanfänge der Stimme)
 TM = dict(ja=12.04, nein=13.04, afd=20.47, gegen=28.64, offen=52.56, mdr2=53.4, lsa=56.44, richtig=60.16, fehler=61.48)
-m.whoosh(0.42, 0.075, 0)                       # der Stempel „GEKÜNDIGT“ fällt und stoppt knapp über den Mappen (erstes Bild)
-m.click(8.08, 0.04, 2)                         # die Mappe „Beitrag“ leuchtet auf („18,36 Euro“)
+m.whoosh(0.48, 0.075, 0)                       # der Stempel „GEKÜNDIGT“ fällt und stoppt knapp über den Mappen (Stopp bei 0,62 s)
+m.click(7.93, 0.04, 2)                         # die Mappe „Beitrag“ leuchtet auf („18,36 Euro“)
 m.whoosh(10.7, 0.05, 1)                        # Fahrt vom Mappentisch auf den ganzen Saal (9,7–11,7 s)
-m.click(TM['ja'] + 0.02, 0.05, 0)              # 43 Plätze werden gold, die Tafel zählt hoch
-m.click(TM['nein'] + 0.02, 0.05, 1)            # 39 Plätze werden dunkelblau
-m.click(TM['afd'] + 0.05, 0.035, 2)            # die Ja-Seite leuchtet (AfD, BSW)
-m.click(TM['gegen'] + 0.05, 0.035, 2)          # die Nein-Seite leuchtet (CDU, SPD, Grüne, Linke)
+m.click(TM['ja'] - 0.03, 0.06, 1)              # 43 Plätze werden gold, die Tafel zählt hoch
+m.click(TM['nein'] - 0.03, 0.06, 1)            # 39 Plätze werden dunkelblau
 m.whoosh(32.5, 0.05, 0)                        # Fahrt zurück zum Mappentisch, der Stempel sinkt fast bis auf die Mappen und hebt wieder ab
 m.whoosh(44.8, 0.05, 1)                        # Fahrt auf den ganzen Saal, darunter die Datentafeln
 m.pop(45.85, 0.04, 1.0)                        # Zeitleiste „weiterzahlen“ erscheint
-m.click(49.75, 0.045, 1)                       # roter gestrichelter Abschnitt „offen · ab 2030“
+m.click(49.53, 0.045, 1)                       # roter gestrichelter Abschnitt „offen · ab 2030“
 m.pop(TM['mdr2'] + 0.15, 0.04, 1.0)            # drei Länder-Kacheln (ein Ton für alle drei)
 m.click(TM['lsa'] + 0.75, 0.045, 0)            # Sachsen-Anhalt: roter Umriss, „Auftrag fiele weg“
-m.pop(59.4, 0.045, 1.0)                        # Frage-Kacheln
+m.pop(59.2, 0.045, 1.0)                         # Frage-Kacheln
 m.click(TM['richtig'] + 0.12, 0.05, 1); m.click(TM['fehler'] + 0.17, 0.05, 2)   # „Richtiger Schritt“, „Fehler“
 m.outro()
 m.write(name, voice='voice/voice.mp3')
 # auf −14 LUFS anheben (der Kompressor in mix.py landet etwa 1 dB darunter)
 _TMP = os.path.join(tempfile.gettempdir(), '_rundfunk.flac')
 for k in ('music', 'fx'):
-    f = f'mix_{name}_{k}.flac'; subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-af', 'volume=1.4dB,alimiter=limit=0.85:attack=3:release=60:level=false', '-ar', '48000', '-c:a', 'flac', '-sample_fmt', 's32', _TMP], check=True); os.replace(_TMP, f)
+    f = f'mix_{name}_{k}.flac'; subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-af', 'volume=1.6dB,aresample=192000,alimiter=limit=0.84:attack=3:release=60:level=false,aresample=48000', '-ar', '48000', '-c:a', 'flac', '-sample_fmt', 's32', _TMP], check=True); os.replace(_TMP, f)
