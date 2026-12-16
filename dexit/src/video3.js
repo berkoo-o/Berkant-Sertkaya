@@ -67,13 +67,13 @@ function sign(par, txt, x, z, w = 0.36, h = 0.085, o = {}) {const G = grp(par, x
 
 // Flaggen: wehen leicht und zeigen immer zur Kamera
 const flags = [];
-function mkFlag(tex, w, h, par, x, y, z, ry) {const g = grp(par, x, y, z), geo = new THREE.PlaneGeometry(w, h, 14, 1); geo.translate(w / 2 + 0.007, 0, 0);
+function mkFlag(tex, w, h, par, x, y, z, ry, side = 1) {const g = grp(par, x, y, z), geo = new THREE.PlaneGeometry(w, h, 14, 1); geo.translate(side * (w / 2 + 0.007), 0, 0);
   add(geo, new THREE.MeshStandardMaterial({map: tex, roughness: 0.75, side: THREE.DoubleSide}), 0, 0, 0, g).receiveShadow = false;
   flags.push({g, geo, base: geo.attributes.position.array.slice(), w, ph: flags.length * 1.7, ry}); return g;}
-function wave(t, az) {for (const f of flags) {const p = f.geo.attributes.position; for (let i = 0; i < p.count; i++) {const x = f.base[i * 3]; p.setZ(i, Math.sin(x * 24 - t * 4.5 + f.ph) * 0.011 * Math.max(0, x) / f.w);}
+function wave(t, az) {for (const f of flags) {const p = f.geo.attributes.position; for (let i = 0; i < p.count; i++) {const x = Math.abs(f.base[i * 3]); p.setZ(i, Math.sin(x * 24 - t * 4.5 + f.ph) * 0.011 * Math.max(0, x) / f.w);}
     p.needsUpdate = true; f.geo.computeVertexNormals(); f.g.rotation.y = az - f.ry;}}
-const pole = (par, x, z, y0, len, ry, tex, fw = 0.22, fh = 0.147) => {add(new THREE.CylinderGeometry(0.022, 0.026, 0.012, 20), steel, x, y0 + 0.006, z, par); add(new THREE.CylinderGeometry(0.0055, 0.0055, len, 10), steel, x, y0 + len / 2, z, par);
-  add(new THREE.SphereGeometry(0.011, 12, 8), gold, x, y0 + len + 0.006, z, par); return mkFlag(tex, fw, fh, par, x, y0 + len - fh / 2 - 0.0115, z, ry);};
+const pole = (par, x, z, y0, len, ry, tex, fw = 0.22, fh = 0.147, side = 1) => {add(new THREE.CylinderGeometry(0.022, 0.026, 0.012, 20), steel, x, y0 + 0.006, z, par); add(new THREE.CylinderGeometry(0.0055, 0.0055, len, 10), steel, x, y0 + len / 2, z, par);
+  add(new THREE.SphereGeometry(0.011, 12, 8), gold, x, y0 + len + 0.006, z, par); return mkFlag(tex, fw, fh, par, x, y0 + len - fh / 2 - 0.0115, z, ry, side);};
 const euFlag = canvasTex(360, 240, (g, w, h) => {g.fillStyle = '#1f3f9e'; g.fillRect(0, 0, w, h); euStars(g, w / 2, h / 2, 74, 13); g.strokeStyle = 'rgba(20,24,52,.5)'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);});
 
 // ------------------------------------------------------------------ Boden, Teppich und die Scheibe aus 27 Teilen
@@ -91,7 +91,9 @@ const pieces = EU.map(code => {const th = angOf(code), g = grp(scene, 0, 0, 0, t
 const de = pieces[iDE], C0 = de.m.color.clone(), CREAMCOL = new THREE.Color(0xf6efdc), GOLDCOL = new THREE.Color(0xeeae14);
 // Lücke: roter gestrichelter Umriss am Boden und rotes Leuchten
 const outline = (() => {const o = []; for (let i = 0; i <= 8; i++) {const a = lerp(A0, A1, i / 8); o.push(V3(Math.sin(a) * (R2 - 0.02), 0.008, Math.cos(a) * (R2 - 0.02)));} for (let i = 0; i <= 8; i++) {const a = lerp(A1, A0, i / 8); o.push(V3(Math.sin(a) * (R1 + 0.03), 0.008, Math.cos(a) * (R1 + 0.03)));}
-  const d = dashPath([...o.slice(4, 18), ...o.slice(0, 4)], 0.045, 0.03, 0.018, redB);   /* der Umriss beginnt vorn in der Mitte, so sind die Striche links und rechts gleich */ scene.add(d); return d;})();
+  const d = dashPath([...o.slice(4, 18), ...o.slice(0, 4)], 0.045, 0.03, 0.018, redB);   /* der Umriss beginnt vorn in der Mitte, so sind die Striche links und rechts gleich */
+  d.show = u => d.children.forEach((m, k, all) => {m.visible = u * all.length > 2 * Math.min(k, all.length - 1 - k) + 0.5;});   // er zeichnet sich von der vorderen Mitte nach beiden Seiten zugleich
+  scene.add(d); return d;})();
 const fill = (() => {const gs = new THREE.Shape(); gs.absarc(0, 0, R2 - 0.02, A0, A1, false); gs.absarc(0, 0, R1 + 0.03, A1, A0, true); gs.closePath();
   const f = new THREE.Mesh(new THREE.ShapeGeometry(gs, 10), new THREE.MeshBasicMaterial({color: RED, transparent: true, opacity: 0, toneMapped: false, depthWrite: false})); f.rotation.set(-PI / 2, 0, -PI / 2); f.position.y = 0.006; scene.add(f); return f;})();
 
@@ -151,7 +153,7 @@ let barrier, priceTag;
   const st = canvasTex(64, 512, (g, w, h) => {for (let i = 0; i < 8; i++) {g.fillStyle = i % 2 ? NAVYC : '#f6f2ea'; g.fillRect(0, i * h / 8, w, h / 8 + 1);}});
   const armM = [0, 1, 2, 3, 4, 5].map(i => i === 2 || i === 3 ? texMat(st, {roughness: 0.5}) : i < 2 ? (() => {const t2 = st.clone(); t2.rotation = PI / 2; t2.center.set(0.5, 0.5); t2.needsUpdate = true; return texMat(t2, {roughness: 0.5});})() : white);
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.014, 0.27), armM); arm.position.set(0, 0, 0.115); arm.castShadow = true; barrier.add(arm); add(rbox(0.03, 0.03, 0.03, 0.005), dark, 0, 0, -0.03, barrier);
-  pole(BRD, -0.52, -0.18, BY, 0.3, BRD.userData.ry, flagTex('DE')); pole(BRD, 0.52, -0.18, BY, 0.3, BRD.userData.ry, euFlag);
+  pole(BRD, -0.52, -0.18, BY, 0.3, BRD.userData.ry, flagTex('DE'), 0.22, 0.147, -1); pole(BRD, 0.52, -0.18, BY, 0.3, BRD.userData.ry, euFlag);
   // Fahrzeuge
   const wheel = (g, x, z, r) => {const w = add(new THREE.CylinderGeometry(r, r, 0.012, 16), tyre, x, r, z, g); w.rotation.x = PI / 2;};
   const truck = col => {const g = grp(BRD); add(new THREE.BoxGeometry(0.184, 0.012, 0.05), dark, 0, 0.024, 0, g); add(rbox(0.128, 0.082, 0.07, 0.006), white, -0.028, 0.03 + 0.041, 0, g); add(rbox(0.05, 0.06, 0.066, 0.009), M(col, {roughness: 0.5}), 0.068, 0.03 + 0.03, 0, g);
@@ -199,13 +201,13 @@ const CUB = station(120, 2.3), CP = 0.076, CS = 0.06, cubeIM = new THREE.Instanc
 {add(rbox(0.86, 0.02, 0.86, 0.01), navy, 0, 0.01, 0, CUB); cubeIM.castShadow = cubeIM.receiveShadow = true; cubeIM.frustumCulled = false; CUB.add(cubeIM); sign(CUB, '1 Würfel = 1 %', 0, 0.55, 0.4, 0.085);
   // die Würfel, die fehlen werden: vordere Reihe rechts, fünf ganze und sechs Zehntel des nächsten
   const wire = (w, x) => {const e = w / 2, h = CS / 2, c = [[-e, -h, -h], [e, -h, -h], [e, -h, h], [-e, -h, h]], pos = []; for (let i = 0; i < 4; i++) {const a = c[i], b = c[(i + 1) % 4]; pos.push(a[0], a[1], a[2], b[0], b[1], b[2], a[0], -a[1], a[2], b[0], -b[1], b[2], a[0], a[1], a[2], a[0], -a[1], a[2]);}
-    const geo = new LineSegmentsGeometry(); geo.setPositions(pos); const G = grp(CUB, x, 0.02 + h, 4.5 * CP), ls = new LineSegments2(geo, lineM); ls.computeLineDistances(); ls.renderOrder = 3; G.add(ls);
-    const f = new THREE.Mesh(new THREE.BoxGeometry(w, CS, CS), ghostP); f.renderOrder = 2; G.add(f); G.visible = false; return G;};
+    const geo = new LineSegmentsGeometry(); geo.setPositions(pos); const G = grp(CUB, x, 0.02 + h, 4.5 * CP), lm = lineM.clone(), fm = ghostP.clone(), ls = new LineSegments2(geo, lm); lm.transparent = true; lm.resolution.set(W, H); ls.computeLineDistances(); ls.renderOrder = 3; G.add(ls);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(w, CS, CS), fm); f.renderOrder = 2; G.add(f); G.visible = false; G.userData.lm = lm; G.userData.fm = fm; return G;};
   for (let j = 0; j < 5; j++) cubeGhost.push(wire(CS, (4.5 - j) * CP)); cubeGhost.push(wire(CS * 0.6, -0.5 * CP + CS * 0.2));}
 const cubeD = new THREE.Object3D();
 function setCubes(u) {for (let iz = 0; iz < 10; iz++) for (let ix = 0; ix < 10; ix++) {let sx = 1, s = 1, dx = 0; if (iz === 9 && ix >= 5) {s = 1 - sm(cl(u - (9 - ix)));} else if (iz === 9 && ix === 4) {sx = 1 - 0.6 * sm(cl((u - 5) / 0.6)); dx = -CS * (1 - sx) / 2;}
     cubeD.position.set((ix - 4.5) * CP + dx, 0.02 + CS / 2, (iz - 4.5) * CP); cubeD.scale.set(sx * s, s, s); cubeD.updateMatrix(); cubeIM.setMatrixAt(iz * 10 + ix, cubeD.matrix);}
-  cubeIM.instanceMatrix.needsUpdate = true; cubeGhost.forEach((g, j) => {g.visible = u > j + 0.35;});}
+  cubeIM.instanceMatrix.needsUpdate = true; cubeGhost.forEach((g, j) => {const a = sm(cl((u - j - 0.2) / (j < 5 ? 0.5 : 0.35))); g.visible = a > 0.001; g.userData.fm.opacity = 0.5 * a; g.userData.lm.opacity = a;});}   // der rote Würfel blendet weich ein, während der goldene schrumpft (er sprang vorher in einem Bild ins Bild)
 
 // ------------------------------------------------------------------ Nettobeitrag: Münzen fliegen von Deutschland zur Mitte und (weniger) zurück; eine Figur mit „157 €“
 const NOUT = 6, NBACK = 3, coinGeo = new THREE.CylinderGeometry(0.046, 0.046, 0.012, 28), COINS = Array.from({length: NOUT + NBACK}, (_, k) => {const m = add(coinGeo, goldBar); m.visible = false; return {m, out: k < NOUT, k: k < NOUT ? k : k - NOUT};});
@@ -235,25 +237,25 @@ const LJ = [...lp(LOS, -0.4, 0.4, 0, 0.66, -0.44, 0.6), ...lp(JOBS, -0.42, 0.42,
 const NETPTS = [...lp(SAV, -0.26, 0.26, 0, 0.32, -0.2, 0.36), ...lp(LOS, -0.4, 0.4, 0, 0.66, -0.44, 0.62), ...lp(JOBS, -0.42, 0.42, 0, 0.3, -0.4, 0.58), V3(-0.5, 0, 2.03), V3(-0.56, 0.62, 1.94), V3(0, 0.56, 1.87), V3(0, HT + 0.14, 0.3), pol(-68 * DEG, 1.8), pol(-65 * DEG, 1.8)];   // mit dem linken Rand des Teppichs, damit der Kreis links nicht angeschnitten ist
 const PO = {
   s1a: pose([...DISC, V3(-0.16, 0, 2.04), V3(0.16, 0, 2.04)], 0, 43, BND),                                                                      // Hook: die Scheibe genau von vorn
-  s1b: pose([...DISC, ...lp(SAV, -0.2, 0.2, 0, 0.1, -0.18, 0.2), ...lp(LOS, -0.36, 0.36, 0, 0.14, -0.42, 0.42)], 15, 40, {...BND, x0: 30, x1: 1050}),   // die zwei Stapel vor der Scheibe
+  s1b: pose([...DISC, ...circ(RC), ...lp(SAV, -0.2, 0.2, 0, 0.1, -0.18, 0.2), ...lp(LOS, -0.36, 0.36, 0, 0.14, -0.42, 0.42)], 15, 40, {...BND, x0: 30, x1: 1050}),   // die zwei Stapel vor der Scheibe
   s2a: pose([...circ(0.66, HT), V3(0, 0.86, 0), pol(-70 * DEG, 1.24, HT), pol(-40 * DEG, 1.24, HT), pol(-10 * DEG, 1.24, HT)], -40, 35, {...BND, x0: 215, x1: 865}),   // nah am Vertrag auf der Mitte; das goldene Teil bleibt als Block unten rechts im Bild (enger oder steiler wird daraus nur ein schmaler Streifen am Rand)
   s2b: pose(PARLPTS, -40, 38, {...BND, x0: 60, x1: 1020, y0: 676}),                                                                              // Bundestag und Bundesrat, genau von vorn
   s3a: pose(lp(BRD, -0.7, 0.7, 0, 0.36, -0.26, 0.3), -80, 27, {...BND, y0: 760}),
   s3b: pose(lp(PH, -0.2, 0.2, 0, 0.39, -0.1, 0.1), -120, 24, {x0: 270, x1: 810, y0: 690, y1: 1310}),
-  s3c: pose([...lp(ESG, -0.16, 0.2, 0, 0.26, -0.14, 0.06), PERM.clone().add(camOff(AZES, 0.034, 0.18)), PERM.clone().add(V3(0, 0.44, 0)), pol(thES, 1.17, 0.45)], AZES, 26, {x0: 150, x1: 930, y0: 700, y1: 1310}),
+  s3c: pose([...lp(ESG, -0.16, 0.2, 0, 0.26, -0.14, 0.06), PERM.clone().add(camOff(AZES, 0.034, 0.18)), PERM.clone().add(V3(0, 0.44, 0)), pol(thES, 1.17, 0.45)], AZES, 26, {x0: 240, x1: 1020, y0: 700, y1: 1310}),   // Band nach rechts versetzt: die Passpunkte reichen rechts weiter als das Sichtbare, so sitzt das Motiv mittig
   s4a: pose(lp(CON, -0.7, 0.7, 0, 0.34, -0.86, 0.4), -200, 34, {...BND, y0: 700}),
   s4b: pose(lp(CUB, -0.5, 0.5, 0, 0.1, -0.46, 0.62), -240, 40, {...BND, y0: 740}),
-  s4c: pose(LJ, -323, 32, {...BND, y0: 700}),                                                                                                    // Schaden und Jobs zusammen, von der Seite des Stapels
-  s4d: pose(LJ, -326, 33, {...BND, y0: 700}),
-  s5a: pose(NETPTS, -338, 37, {...BND, x0: 30, x1: 1050, y0: 640}),                                                                                               // Nettobeitrag und Rechnung: Deutschlands Teil, die Ersparnis und der Schaden in einem Bild
-  s5b: pose(NETPTS, -335, 37, {...BND, x0: 30, x1: 1050, y0: 640}),
+  s4c: pose(LJ, -323, 32, {...BND, x0: 62, x1: 1062, y0: 700}),                                                                                                    // Schaden und Jobs zusammen, von der Seite des Stapels
+  s4d: pose(LJ, -326, 33, {...BND, x0: 62, x1: 1062, y0: 700}),
+  s5a: pose(NETPTS, -335, 37, {...BND, x0: 49, x1: 1069, y0: 705, y1: 1375}),                                                                                               // Nettobeitrag und Rechnung: Deutschlands Teil, die Ersparnis und der Schaden in einem Bild
+  s5b: pose(NETPTS, -338, 37, {...BND, x0: 49, x1: 1069, y0: 705, y1: 1375}),   // die langsame Fahrt dreht in dieselbe Richtung weiter wie alle Flüge
   s6a: pose([...circ(RW), V3(0, 0.86, 0)], -360, 49, {x0: 24, x1: 1056, y0: 450, y1: 1120}),                                                      // Schluss: das ganze Modell genau von vorn, links und rechts gleich
   s6b: pose([...circ(RW), V3(0, 0.86, 0)], -360, 50, {x0: 6, x1: 1074, y0: 440, y1: 1136})};
 for (const [a, b] of [['s1a', 's1b'], ['s4c', 's4d'], ['s5a', 's5b'], ['s6a', 's6b']]) PO[b].la = PO[a].la;   // bei den langsamen Fahrten bleibt das Licht stehen, sonst wandern die Schatten
 if (Q.has('pose')) {const f = k => V3(...Q.get(k).split(',').map(Number)), o = {p: f('dp'), t: f('dt'), az: +(Q.get('daz') || 0)}, dv = o.p.clone().sub(o.t); o.d = dv.length(); o.el = Math.asin(dv.y / o.d) / DEG; o.la = o.az - 35; PO[Q.get('pose')] = o;}
 const T3 = {c0: A.wer - 0.35};
 // Fahrten (Beginn, Ende in Stimm-Zeit): sie liegen in den Pausen und Überleitungen der Stimme, dazwischen steht die Kamera ruhig
-const MV = {hook: [2.2, 7.2], law: [A.hier + 0.3, A.art - 0.35], parl: [A.inD - 1.45, A.inD + 0.55], brd: [A.das1 - 0.3, A.an - 0.15], ph: [A.roam - 0.8, A.roam + 0.25], es: [A.wer - 0.4, A.wer + 0.7], con: [A.am - 0.35, A.denn - 0.3],
+const MV = {hook: [2.2, 7.2], law: [A.hier + 0.3, A.art - 0.35], parl: [A.inD - 1.45, A.inD + 0.55], brd: [A.das1 - 0.3, A.an - 0.15], ph: [A.roam - 0.8, A.roam + 0.65], es: [A.wer - 0.5, A.wer + 1.0],   /* beide Schwenks länger: sie waren mit Abstand die schnellsten */ con: [A.am - 0.35, A.denn - 0.3],
   cub: [A.inst - 0.85, A.inst + 0.55], loss: [A.zus - 0.95, A.zus + 0.85], net: [A.sparen - 0.3, A.sparen + 1.2], fin: [A.was2 - 0.4, A.was2 + 1.3]};
 const ss = u => u * u * u * (u * (6 * u - 15) + 10);   // weiches An- und Abfahren ohne Ruck
 const TRACK = [[MV.hook, 's1b', sm], [MV.law, 's2a', ss], [MV.parl, 's2b', ss], [MV.brd, 's3a', ss], [MV.ph, 's3b', ss], [MV.es, 's3c', ss], [MV.con, 's4a', ss], [MV.cub, 's4b', ss], [MV.loss, 's4c', ss, 1],
@@ -296,7 +298,7 @@ const SUBS = (() => {const groups = ['Was wäre, wenn Deutschland', 'aus der EU 
   'um 5,6 Prozent niedriger läge.', 'Zusammengerechnet wären das', 'rund 690 Milliarden Euro', 'und etwa zweieinhalb Millionen Jobs.', 'Sparen würde Deutschland', 'seinen Nettobeitrag:',
   '2024 zahlte es 13,1 Milliarden Euro', 'mehr an die EU, als zurückkam,', 'etwa 157 Euro pro Kopf.', 'Über fünf Jahre sind das', 'rund 65 Milliarden.', 'Der geschätzte Schaden', 'wäre gut zehnmal so groß.',
   'Was meinst du:', 'Stünde Deutschland ohne die EU', 'besser oder schlechter da?', 'Schreib es in die Kommentare.'];
-  let i = 0; const out = groups.map(g => {const n = g.split(' ').length, a = W_[i].start, b = W_[i + n - 1].end; i += n; return [a - 0.05, b + 0.25, g];}).map((s, k, all) => k < all.length - 1 ? [s[0], Math.min(s[1], all[k + 1][0]), s[2]] : s);
+  let i = 0; const out = groups.map(g => {const n = g.split(' ').length, a = W_[i].start, b = W_[i + n - 1].end; i += n; return [a - 0.05, b + 0.25, g];}).map((s, k, all) => k < all.length - 1 ? [s[0], all[k + 1][0] < s[1] + 0.3 ? all[k + 1][0] : s[1], s[2]] : s);   // folgt die nächste Zeile gleich, bleibt die alte bis dahin stehen (sonst blinkt der Untertitel für ein Bild)
   if (i !== W_.length) console.error('subtitle word count', i, W_.length); window.SUBCOUNT = [i, W_.length]; return out;})();
 const SUB_HIDE = new Set(['Hier ist die Rechnung.', 'Das würdest du merken:', 'Was meinst du:']);   // dieselben Worte stehen dort schon groß als Titel
 let lastT = '', lastN = '', lastS = '', lastR = '';
@@ -304,7 +306,7 @@ function texts(v) {
   const t = TITLES.find(x => v >= x[0] && v < x[1]); if ((t ? t[2] : '') !== lastT) {lastT = t ? t[2] : ''; titleEl.innerHTML = lastT;} titleEl.style.opacity = t ? fadeIn(v, t[0], t[1]) : 0;
   const n = NUMS.find(x => v >= x[0] && v < x[1]); if (n) {const big = n[2] === '690 Mrd. €' ? Math.round(690 * eo(seg(v, N690, A.n690E - 0.2))) + ' Mrd. €' : n[2], h = big + '<small>' + n[3] + '</small>'; if (h !== lastN) {lastN = h; numEl.innerHTML = h;}} numEl.style.opacity = n ? fadeIn(v, n[0], n[1]) : 0;
   const s = SUBS.find(x => v >= x[0] && v < x[1]); if ((s ? s[2] : '') !== lastS) {lastS = s ? s[2] : ''; subEl.textContent = lastS;} subEl.style.opacity = s && v < Q_CARD && !SUB_HIDE.has(s[2]) ? 1 : 0;   // ab der Frage-Karte steht der Text in der Karte
-  const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = v < OUT0 ? 1 : 0;}
+  const r = SRCS.find(x => v >= x[0] && v < x[1]); if ((r ? r[2] : '') !== lastR) {lastR = r ? r[2] : ''; srcEl.textContent = lastR;} srcEl.style.opacity = 1 - seg(v, OUT0, OUT0 + 0.3);}
 // Frage an die Zuschauer (2D): Karte mit der Frage, zwei große Antwort-Kacheln, ein Wort reicht als Kommentar
 function viz(v) {const g = vg; g.clearRect(0, 0, W, H); const a = fadeIn(v, Q_CARD, OUT0 + 0.3, 0.3); if (a <= 0) return; g.save(); g.globalAlpha = a; const y0 = 1150 + (1 - eo(seg(v, Q_CARD, Q_CARD + 0.5))) * 40;
   g.shadowColor = 'rgba(30,30,50,.18)'; g.shadowBlur = 30; g.shadowOffsetY = 8; rr(g, 80, y0, 920, 170, 34, 'rgba(255,255,255,.97)'); g.shadowColor = 'transparent';
