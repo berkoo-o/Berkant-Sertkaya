@@ -1,6 +1,6 @@
 # Drehbuch: Warum ist die Bahn so oft zu spät? (Papier, etwa 60 s)
 
-Stand: 17.12.2026 · Look: Landschaft aus Papierschichten (Stil 3, `bahn/stiltest.html?s=3`) · Stimme: Tom · Musik: „Fragment“ (oder eine ruhigere Alternative zur Auswahl)
+Stand: 17.12.2026 · Look: Landschaft aus Papierschichten (Stil 3, `bahn/stiltest.html?s=3`) · Stimme: Tom · Musik: „Displaced“ (Robert Ruth, gewählt aus 17 Hörproben)
 
 ## A – Drei Hook-Varianten
 
@@ -64,7 +64,7 @@ Nicht nötig, das Video wird komplett in Three.js gebaut.
 
 ## H – Übergänge und Sounddesign
 
-- Musik „Fragment“ (Epidemic) leise unter der Stimme, −14 LUFS, Mischung über `kit/mix.py` (`bahn/audio_bahn.py`)
+- Musik „Displaced“ (Epidemic, Robert Ruth, 110 BPM) leise unter der Stimme, −14 LUFS, Mischung über `kit/mix.py` (`bahn/audio_bahn.py`)
 - Whoosh: ICE fährt ein, Karte „55 %“ fällt, vier Kamerafahrten, Outro
 - Klicks: Schilder „+5“, „Störung“, „+5/+12/+19“, „+ ?“, Tafel „fällt aus“, Weichenlampe grün
 - Pop: „pünktlich ✓“, Baustellenschilder (ein Ton für alle)

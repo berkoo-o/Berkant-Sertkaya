@@ -6,10 +6,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from mix import Mix, snd, cut
 E = 'israel/sfx/epidemic/'
 OUT, END_V = 55.49, 58.49            # wie OUT0 und END_V in src/bahn.js (TM.end + 0.45, + 3 s)
-# Musik wählbar: python3 audio_bahn.py [fragment|radar|aero|coast] (Standard „Fragment“); eine andere als die gewählte schreibt mix_bahn_<name>_*.flac als Hörprobe
+# Musik wählbar: python3 audio_bahn.py [displaced|fragment|radar|aero|coast] (Standard „Displaced“); eine andere als die gewählte schreibt mix_bahn_<name>_*.flac als Hörprobe
 MUSIC = {'fragment': (E + 'music_fragment.48k.wav', 0.0), 'radar': (E + 'music_radar_focus.48k.wav', 0.0),
-         'aero': (E + 'music_aero.48k.wav', 0.0), 'coast': ('wirecard/sfx/epidemic/music_coast_phase.48k.wav', 20.0)}
-CHOSEN = 'fragment'
+         'aero': (E + 'music_aero.48k.wav', 0.0), 'coast': ('wirecard/sfx/epidemic/music_coast_phase.48k.wav', 20.0),
+         'displaced': ('wirecard/sfx/epidemic/music_displaced.48k.wav', 0.0)}
+CHOSEN = 'displaced'   # vom Nutzer am 17.12.2026 gewählt (Nr. 5 der Musikauswahl)
 PICK = next((a for a in sys.argv[1:] if a in MUSIC), CHOSEN)
 NAME = 'bahn' if PICK == CHOSEN else 'bahn_' + PICK
 m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks.48k.wav', 'pop': E + 'pop.48k.wav',
