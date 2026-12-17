@@ -1038,6 +1038,26 @@ MOTIFS.ordnungsruf = () => {   // Ordnungsruf im Bundestag: Präsidiumstisch mit
   VIEW = {az: -0.18, el: 0.46, fov: 24};
 };
 
+MOTIFS.umtausch = () => {   // Umtausch ist kein Recht: Ladentheke mit großem Geschenk (rote Schleife = roter Faden wie im Video), daneben der Kassenbon mit grünem Stempel, vorne die Klapptafel „KULANZ“
+  plinth(2.7, 2.0, [[-1, 1], [1, -1]]);
+  const DEEPM = clay(PAL.deep);
+  {const T = grp(S, 0.05, 0, -0.3); add(T, rbox(1.7, 0.44, 0.6, 0.06), clay(PAL.lilac), 0, 0.22, 0); add(T, rbox(1.78, 0.04, 0.68, 0.02), clay(PAL.cream, {bumpScale: 1.2}), 0, 0.46, 0);
+    add(T, rbox(1.5, 0.05, 0.02, 0.015), clay(0xb69be6), 0, 0.2, 0.305);}
+  {const G = grp(S, -0.12, 0.48, -0.3), w = 0.62, h = 0.46, d = 0.5, rm = redClay(); add(G, rbox(w, h, d, 0.05), clay(PAL.yellow), 0, h / 2, 0);
+    add(G, rbox(w + 0.008, h + 0.008, 0.07, 0.015), rm, 0, h / 2, 0); add(G, rbox(0.07, h + 0.008, d + 0.008, 0.015), rm, 0, h / 2, 0);
+    for (const sx of [-1, 1]) {const l = add(G, new THREE.TorusGeometry(0.085, 0.03, 14, 28), rm, sx * 0.085, h + 0.06, 0); l.rotation.y = PI / 2; l.rotation.x = sx * 0.5;}
+    add(G, new THREE.SphereGeometry(0.045, 16, 12), rm, 0, h + 0.035, 0);}
+  {const R = grp(S, 0.6, 0.48, -0.32); R.rotation.y = -0.22; R.rotation.z = -0.04;
+    add(R, rbox(0.4, 0.56, 0.015, 0.01), clay(0xfbfaf6, {bumpScale: 0.6}), 0, 0.29, 0);
+    decal(R, 0.38, 0.54, tex(380, 540, (g, w, h) => {T2(g, 'KASSENBON', w / 2, 52, '800 44px "Inter Tight"', '#3e3f5a'); g.fillStyle = '#c9c4bb'; for (let i = 0; i < 4; i++) g.fillRect(40, 100 + i * 36, i % 2 ? 200 : 250, 12);
+      g.fillRect(40, 250, w - 80, 4); T2(g, 'Summe', 40, 288, '600 34px Poppins', '#3e3f5a', 'left'); T2(g, '29,99 €', w - 40, 288, '600 34px Poppins', '#3e3f5a', 'right');
+      g.save(); g.translate(w / 2, 420); g.rotate(-0.08); g.strokeStyle = '#3f9a63'; g.lineWidth = 9; g.beginPath(); g.roundRect(-150, -62, 300, 124, 18); g.stroke();
+      T2(g, 'UMTAUSCH?', 0, -14, '800 46px "Inter Tight"', '#3f9a63'); T2(g, 'NUR KULANZ', 0, 36, '800 36px "Inter Tight"', '#3f9a63'); g.restore();}), 0, 0.29, 0.009, {bump: 0.1});}
+  {const F = grp(S, -0.15, 0, 0.5); add(F, rbox(1.26, 0.07, 0.3, 0.03), clay(PAL.cream), 0, 0.035, 0);
+    for (const sx of [-1, 1]) {add(F, rbox(0.07, 0.44, 0.08, 0.025), DEEPM, sx * 0.6, 0.29, 0); add(F, new THREE.SphereGeometry(0.045, 18, 12), DEEPM, sx * 0.6, 0.52, 0);}
+    add(F, rbox(1.12, 0.4, 0.05, 0.025), clay(0xfbf8f1, {bumpScale: 1}), 0, 0.37, 0);
+    const t = text3d(F, 'KULANZ', 0.155, 0.07, DEEPM); t.position.set(0, 0.37, 0.07);}
+};
 MOTIFS.rundfunk_la = () => {   // Sachsen-Anhalt will die Rundfunkverträge kündigen: sieben Vertragsmappen auf dem Tisch, darüber schwebt der Stempel „GEKÜNDIGT“ und landet nie, rote gestrichelte Linie um die Mappen (roter Faden wie im Video), links die Landesflagge, rechts der Münzstapel mit 18,36 €
   plinth(2.9, 2.0, [[-1, 1]]);
   const TZ = -0.12, TOP = 0.16;
