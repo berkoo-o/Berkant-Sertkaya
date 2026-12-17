@@ -1143,6 +1143,8 @@ MOTIFS.bahn = () => {   // Warum ist die Bahn so oft zu spät?: Knete-ICE am Bah
   VIEW = {az: -0.38, el: 0.36, fov: 24};
 };
 
+MOTIFS.bahn_iso = () => {MOTIFS.bahn(); VIEW = {az: -0.72, el: 0.92, fov: 24};};   // dasselbe Modell schräg von oben (Blickwinkel wie im Thumbnail des Nutzers vom 18.12.2026)
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
