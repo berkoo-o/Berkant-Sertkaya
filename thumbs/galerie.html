@@ -4,7 +4,6 @@
 <style>
 @font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
 @font-face{font-family:'Inter Tight';font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
-@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#eee}
 canvas{position:absolute;left:0;top:0}
 </style></head><body>
@@ -16,9 +15,7 @@ canvas{position:absolute;left:0;top:0}
 // für TikTok (Cover 9:16, Profilraster 3:4), Instagram (Profilraster 4:5 bzw. 3:4) und YouTube Shorts (9:16).
 // Aufruf: galerie.html?v=<name>   Motive seit 22.11.2026 im Knete-Look aus thumbs/motive_knete/<name>.png (node thumbs/knete_render.mjs);
 // die älteren Motive im Original-Look liegen in thumbs/motive/ (&dir=motive).
-// &w=800: Thema und Titel in Inter Tight ExtraBold statt SemiBold (Schrift wie im Thumbnail des Nutzers vom 18.12.2026)
-const FW = new URLSearchParams(location.search).get('w') || '600';
-await Promise.all(['500 40px Poppins', '600 40px "Inter Tight"', '800 40px "Inter Tight"'].map(f => document.fonts.load(f)));
+await Promise.all(['500 40px Poppins', '600 40px "Inter Tight"'].map(f => document.fonts.load(f)));
 const VID = new URLSearchParams(location.search).get('v') || 'gesetze', DIR = new URLSearchParams(location.search).get('dir') || 'motive_knete';
 const DATA = {
   gesetze: ['Politik', 'Diese 5 Gesetze haben', 'Deutschland wütend gemacht'],
@@ -59,7 +56,7 @@ const DATA = {
   dexit: ['Politik', 'Was wäre, wenn Deutschland', 'aus der EU austritt?'],
   rundfunk_la: ['Medien', 'Sachsen-Anhalt will die', 'Rundfunkverträge kündigen'],
   bahn: ['Verkehr', 'Warum ist die Bahn', 'so oft zu spät?'],
-  bahn_iso: ['Verkehr', 'Warum ist die Bahn', 'so oft zu spät?'],
+  bahn_stadt: ['Verkehr', 'Warum kommt die Bahn', 'so oft zu spät?'],   // Modell des Nutzers aus bahn_stadt/video.html?cover, als PNG in thumbs/motive_modell/bahn_stadt.png (DIR=motive_modell)
   umtausch: ['Verbraucher', 'Umtausch nach Weihnachten:', 'Der Laden muss nicht']};
 const [topic, t1, t2] = DATA[VID];
 const W = 1080, H = 1920, INK = '#3d3a36', MUTE = '#8d867c', RED = '#E01E2B';
@@ -73,8 +70,8 @@ const T = (t, x, y, font, col, o = {}) => {g.save(); g.font = font; g.fillStyle 
 // background: warm light grey with a soft light in the middle and a little grain
 {const gr = g.createRadialGradient(540, 960, 0, 540, 960, 1300); gr.addColorStop(0, '#F4F2EE'); gr.addColorStop(1, '#DEDAD3'); g.fillStyle = gr; g.fillRect(0, 0, W, H);}
 // text top left
-T(topic.toUpperCase(), 90, 392, `${FW} 28px "Inter Tight"`, MUTE, {ls: '4px'});
-T(t1, 90, 462, `${FW} 48px "Inter Tight"`, INK); T(t2, 90, 518, `${FW} 48px "Inter Tight"`, INK);
+T(topic.toUpperCase(), 90, 392, '600 28px "Inter Tight"', MUTE, {ls: '4px'});
+T(t1, 90, 462, '600 48px "Inter Tight"', INK); T(t2, 90, 518, '600 48px "Inter Tight"', INK);
 // motif: as large as fits between the title and the logo, centred, with a soft contact shadow
 {const top = 600, bottom = 1490, maxW = 960, maxH = bottom - top, s = Math.min(maxW / BB.w, maxH / BB.h), w = BB.w * s, h = BB.h * s, cx = 540, by = bottom - (maxH - h) * 0.35;
   g.save(); g.filter = 'blur(28px)'; g.fillStyle = 'rgba(40,35,30,0.22)'; g.beginPath(); g.ellipse(cx, by - 6, w * 0.44, 34, 0, 0, Math.PI * 2); g.fill(); g.restore();
