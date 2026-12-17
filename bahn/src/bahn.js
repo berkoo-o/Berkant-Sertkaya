@@ -284,12 +284,12 @@ layer(-1.6, '#8cc297', 161, x => BY - 0.035, 2.6, 14.2, X1); add(S, new THREE.Bo
 for (let x = 14.3; x < X1; x += 0.2) add(S, new THREE.BoxGeometry(0.065, 0.03, 0.012), paper('#7a6a58', 18), x, MY + 0.01, -0.957);
 for (let x = 14.3; x < X1; x += 0.2) add(S, new THREE.BoxGeometry(0.06, 0.028, 0.012), paper('#7a6a58', 18), x, BY + 0.01, -1.557);
 // a hill the upper tracks come out of: a short soft rise, then a flat top up to the stone portal
-const mound = (z, xs, xp, ytop, ybase, col, seed) => {const sh = new THREE.Shape(); sh.moveTo(xs, ybase - 0.6); for (let i = 0; i <= 40; i++) {const x = xs + (xp - xs) * i / 40, u = Math.min(1, (x - xs) / 0.36); sh.lineTo(x, ybase + (ytop - ybase) * Math.sin(PI / 2 * u) - 0.02 * Math.sin(x * 9));}
+const mound = (z, xs, xp, ytop, ybase, col, seed) => {const sh = new THREE.Shape(); sh.moveTo(xs, ybase - 0.6); for (let i = 0; i <= 40; i++) {const x = xs + (xp - xs) * i / 40, u = Math.min(1, (x - xs) / 0.3); sh.lineTo(x, ybase + (ytop - ybase) * Math.sin(PI / 2 * u) - 0.02 * Math.sin(x * 9));}
   sh.lineTo(xp, ybase - 0.6); sh.closePath(); add(S, ext(sh), paper(col, seed), 0, 0, z);
   const P = grp(S, xp, ybase, z + 0.036); cut(P, rect(-0.085, -0.02, 0.0, 0.66), '#b9b2a4', seed + 1, 0, 0, 0, 0.01); cut(P, rect(-0.11, 0.62, 0.02, 0.69), '#a39c8f', seed + 2, 0, 0, 0.01, 0.008);
   for (let k = 1; k < 6; k++) cut(P, rect(-0.085, k * 0.11 - 0.004, 0.0, k * 0.11 + 0.004), '#9c9588', seed + 3, 0, 0, 0.0105, 0.002);};
-mound(-0.85, 13.84, 15.25, 3.56, MY, '#5ea86f', 162); mound(-1.45, 13.88, 15.5, 4.1, BY, '#7fbd88', 165);
-const REG = regio(S, NE, TY + 0.07, -0.32, 2.0), FRT = freight(S, NE + 0.28, MY + 0.07, -0.94), ICE2 = ice(S, NE + 0.53, BY + 0.07, -1.54, 2.2);
+mound(-0.85, 14.12, 15.25, 3.56, MY, '#5ea86f', 162); mound(-1.45, 14.2, 15.5, 4.1, BY, '#7fbd88', 165);
+const REG = regio(S, NE, TY + 0.07, -0.32, 2.0), FRT = freight(S, NE + 0.28, MY + 0.07, -0.94), ICE2 = ice(S, NE + 0.53, BY + 0.07, -1.54, 2.1);
 const SIG_E = [lightSignal(NE + 0.12, TY, -0.38), lightSignal(NE + 0.4, MY, -0.985, 0.95), lightSignal(NE + 0.65, BY, -1.585, 0.9)];
 // the delay tags hang from small arms on the signal masts, right of each train's nose
 const sigArm = (x, y, z, len) => cut(S, rect(x, y - 0.009, x + len, y + 0.009), '#5d6670', 60, 0, 0, z, 0.012);
@@ -337,7 +337,7 @@ const SRCS = [[-1, PANS[0][0], 'Quelle: Deutsche Bahn (Pünktlichkeit November 2
 const SUBS = (() => {if (!WORDS) return []; const groups = ['Dieser Zug ist fünf Minuten zu spät.', 'Für die Bahn ist er trotzdem pünktlich.', 'Denn pünktlich heißt bei der Bahn:', 'weniger als sechs Minuten Verspätung.',
   'Und Züge, die ganz ausfallen,', 'zählen in dieser Quote gar nicht mit.', 'Trotzdem war im November', 'nur gut jeder zweite Fernzug pünktlich,', ['nämlich 55 Prozent.', 3], 'Woran liegt das?', 'Meistens nicht am Zug,', 'sondern am Netz.',
   ['Laut Bahn gehen rund 80 Prozent', 6], 'der Verspätungen darauf zurück,', 'Kritiker halten den Wert', 'allerdings für zu hoch.', ['Jedes zweite der rund 4.000 Stellwerke', 6], 'müsste erneuert werden,', 'und Hunderte arbeiten noch mechanisch,', 'mit Hebeln und Drahtseilen.',
-  'Dazu kommen in diesem Jahr', ['mehr als 28.000 Baustellen.', 4], 'Und weil sich Fernzüge, Regionalzüge', 'und Güterzüge oft dieselben Gleise teilen,', 'zieht ein verspäteter Zug die nächsten mit.', 'Spürbar besser werden soll es', ['erst ab 2029.', 3],
+  'Dazu kommen in diesem Jahr', ['mehr als 28.000 Baustellen.', 4], 'Und weil sich Fernzüge, Regionalzüge', 'und Güterzüge oft dieselben Gleise teilen,', 'zieht ein verspäteter Zug', 'die nächsten mit.', 'Spürbar besser werden soll es', ['erst ab 2029.', 3],
   'Was war deine längste Verspätung?', 'Schreib die Minuten in die Kommentare.'];
   const W_ = WORDS.filter(w => !/^\[|\]$/.test(w.text)); let i = 0;
   const out = groups.map(g => {const txt = Array.isArray(g) ? g[0] : g, n = Array.isArray(g) ? g[1] : g.split(' ').length, a = W_[i].start, b = W_[Math.min(W_.length, i + n) - 1].end; i += n; return [a - 0.05, b + 0.25, txt];})
@@ -376,7 +376,7 @@ function setT(v) {
   setTag(TAG5, v, TM.fuenf + 0.05, PANS[0][0] + 0.2);
   {const u = back(seg(v, TM.punkt1 - 0.05, TM.punkt1 + 0.35)), o = 1 - seg(v, PANS[0][0], PANS[0][0] + 0.3); OK.visible = u > 0 && o > 0; OK.scale.setScalar(Math.max(0.001, u * o));}
   drawBoard(sm(seg(v, TM.ausfall - 0.1, TM.ausfall + 0.5)));
-  {const [d, a] = swing(v, TM.novem - 0.2), up = sm(seg(v, PANS[0][0] - 0.55, PANS[0][0])); C55.visible = d > 0 && up < 1; C55.position.y = 4.15 + (1 - d) * 3.2 + up * 3.2; C55.rotation.z = a; drawCard55(seg(v, TM.novem + 0.3, TM.f55 + 0.2));}
+  {const [d, a] = swing(v, TM.novem - 0.8), up = sm(seg(v, PANS[0][0], PANS[0][0] + 0.55)); C55.visible = d > 0 && up < 1; C55.position.y = 4.15 + (1 - d) * 3.2 + up * 3.2; C55.rotation.z = a; drawCard55(seg(v, TM.novem + 0.3, TM.f55 + 0.2));}
   // B: switch lamp red until the worker has fixed it, crack fades, the worker's arm works
   const fixed = sm(seg(v, TM.kritik + 0.8, TM.kritik + 1.3)); swLampR.emissive.setHex(fixed > 0.5 ? 0x2fe07a : 0xff1c2a); swLampR.emissiveIntensity = 1.6 * (fixed > 0.5 ? 1 : 0.55 + 0.45 * (Math.sin(v * 6) > 0 ? 1 : 0.25));
   CRACK.children.forEach(c => {c.material.opacity = 1 - fixed;}); CRACK.visible = fixed < 0.999;

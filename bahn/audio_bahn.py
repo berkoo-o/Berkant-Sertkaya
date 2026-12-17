@@ -16,7 +16,7 @@ m.whoosh(0.25, 0.06, 0)                          # der Papier-ICE gleitet in den
 m.click(TM['fuenf'] + 0.08, 0.07, 0)             # das Schild „+5“ klappt herunter
 m.pop(TM['punkt1'], 0.08, 1.0)                   # „pünktlich ✓“ ploppt auf
 m.click(TM['ausfall'], 0.055, 1)                 # der ausgefallene Zug auf der Tafel wird rot umrandet
-m.whoosh(TM['novem'] - 0.05, 0.045, 1)           # die Karte „55 %“ fällt an ihren Fäden herunter
+m.whoosh(TM['novem'] - 0.62, 0.045, 1)           # die Karte „55 %“ fällt an ihren Fäden herunter
 for i, (a, b) in enumerate(PANS): m.whoosh((a + b) / 2, 0.045, i)   # die vier Kamerafahrten von Station zu Station
 m.click(TM['netz'] - 0.42, 0.065, 2)             # „Störung“ klappt am Fahrdraht herunter
 m.click(TM['kritik'] + 1.05, 0.05, 0)            # die Weichenlampe springt auf Grün

@@ -7,7 +7,7 @@ Hinweis vom 17.12.2026: Der Epidemic-Connector hat beim Herunterladen neuer Ger�
 | Name | Quelle | ID | Einsatz (Stimm-Zeit) |
 |---|---|---|---|
 | Musik | Epidemic Sound, „Fragment“ (Lennon Hutton) | 23a7aedb-ca72-4784-9176-f0b69b18397d | durchgehend, leise unter der Stimme |
-| whoosh | vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | ICE fährt ein (0,3 s), Karte „55 %“ fällt (13,4 s), vier Kamerafahrten (19,1 s, 29,6 s, 37,2 s, 39,8 s), Outro |
+| whoosh | vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | ICE fährt ein (0,3 s), Karte „55 %“ fällt (12,8 s), vier Kamerafahrten (19,1 s, 29,6 s, 37,2 s, 39,8 s), Outro |
 | clicks | vom Nutzer geliefert (`paket-test/sfx_epidemic/clicks.mp3`) | – | „+5“ (1,0 s), Tafel „fällt aus“ (10,1 s), „Störung“ (21,8 s), Weichenlampe grün (27,1 s), „+5“, „+12“, „+19“ (45,2 s, 45,8 s, 46,5 s), „+ ?“ (51,7 s) |
 | pop | Epidemic Sound, „User Interface, Alert, Pops, Wobble, Bloop, Pops“ | ae397789-f558-4e6f-975b-d9aed7258bee | „pünktlich ✓“ (4,0 s), Baustellenschilder (38,1 s), Outro |
 | stamp | Epidemic Sound, „Office Supplies, Rubber Stamp, Document 01“ | d530c5b9-3047-42fe-a06a-7c479d637b60 | sehr leise als Einrasten des Stellwerkshebels (35,2 s) |
