@@ -20,6 +20,9 @@ const angLerp = (a, b, u) => {const d = ((b - a) % (2 * PI) + 3 * PI) % (2 * PI)
 
 // ------------------------------------------------------------------ timeline (voice time v)
 const OUT0 = 64.3, END_V = 67.3;
+// neuer Einstieg (Hook-Take 2): bis CUT läuft die Stimme neu, danach Take 1 um D früher. Alle alten Zeiten bleiben „alte Stimm-Zeit“ v = vOld(vn).
+const D = 2.475, CUT = 7.225, HK = 9.70 / CUT, vOld = vn => vn < CUT ? vn * HK : vn + D;
+let VN = 0;   // neue Stimm-Zeit des aktuellen Bilds (für die Wort-genauen Bewegungen im Einstieg)
 const TM = {ja: 12.04, nein: 13.04, sieben: 14.6, jahr: 18.64, afd: 20.47, bsw: 25.2, gegen: 28.64, nichts: 32.41, reg: 34.48, ob: 36.4, mdr: 39.76, beitrag: 44.45, zahl: 45.6, ob2: 49.52,
   offen: 52.56, mdr2: 53.4, lsa: 56.44, frage: 59.17, richtig: 60.16, fehler: 61.48, komm: 62.44};
 
@@ -199,7 +202,12 @@ const FOLDERS = FOLD.map((lines, i) => {const g = grp(G, FX0 + (i - 3) * (FW + F
   add(g, new THREE.TorusGeometry(0.0095, 0.003, 8, 18), M.mic, 0, 0.026, FD / 2 + 0.001, false);
   add(g, new THREE.PlaneGeometry(FW - 0.02, FD - 0.016).rotateX(-PI / 2), SHM, 0, FH + 0.0015, 0, false); return g;});
 // the folders stay put (a hop would push them through the dashed outline in front of them); they light up instead: one after the other on „alle sieben“, the „Beitrag“ folder on „18,36 Euro“
-const glow = (v, i) => 0.45 * sm(seg(v, 0.56, 0.66)) * (1 - sm(seg(v, 0.8, 1.6))) + (i === 6 ? 0.5 * sm(seg(v, TM.mdr, TM.mdr + 0.4)) * (1 - sm(seg(v, 43.5, 44.2))) : 0) + 0.6 * Math.sin(PI * seg(v, TM.sieben + 0.15 + i * 0.13, TM.sieben + 0.75 + i * 0.13)) + 0.6 * Math.sin(PI * seg(v, 4.85 + i * 0.11, 5.35 + i * 0.11)) + (i === 1 ? 0.62 * sm(seg(v, 8.0, 8.3)) * (1 - sm(seg(v, 9.35, 9.75))) : 0);
+const slamFlash = vn => sm(seg(vn, 3.5, 3.56)) * (1 - sm(seg(vn, 3.62, 4.3))), WHITEC = new THREE.Color(0xffffff);
+const hookGlow = (vn, i) => 0.6 * Math.sin(PI * seg(vn, 1.2 + i * 0.08, 1.62 + i * 0.08))                                  // „Verträge“: Lichtwelle über alle sieben Mappen
+  + (i === 3 ? 0.85 * sm(seg(vn, 2.0, 2.2)) * (1 - sm(seg(vn, 3.6, 4.0))) : 0) + (i === 4 ? 0.85 * sm(seg(vn, 2.88, 3.08)) * (1 - sm(seg(vn, 3.6, 4.0))) : 0)   // „ARD“, „ZDF“
+  + 0.75 * slamFlash(vn)                                                             // „kündigen“: der Stempel schlägt herunter, alle Mappen blitzen
+  + (i === 1 ? 0.62 * sm(seg(vn, 5.5, 5.8)) * (1 - sm(seg(vn, 7.0, 7.4))) : 0);                                               // „achtzehn Euro sechsunddreißig“: Mappe „Beitrag“
+const glow = (v, i) => Math.min(1, hookGlow(VN, i)) + (i === 6 ? 0.5 * sm(seg(v, TM.mdr, TM.mdr + 0.4)) * (1 - sm(seg(v, 43.5, 44.2))) : 0) + 0.6 * Math.sin(PI * seg(v, TM.sieben + 0.15 + i * 0.13, TM.sieben + 0.75 + i * 0.13));
 // roter Faden: the stamp „GEKÜNDIGT“ hovers above the folders and never lands, a dashed outline marks where it would
 const REDM = new THREE.MeshBasicMaterial({color: 0xE01E2B, toneMapped: false}), DASHM = new THREE.MeshBasicMaterial({color: 0xE01E2B, toneMapped: false, transparent: true});
 const STW = 1.0, STD = 0.15, STAMP = grp(scene, FX0, 0, TBZ);
@@ -214,7 +222,11 @@ const DASH = grp(G, FX0, TOPY + FH + 0.005, TBZ);
   for (let i = 0; i < m; i++) for (const x of [-w / 2, w / 2]) add(DASH, new THREE.BoxGeometry(t, t, d / m * 0.56), DASHM, x, 0, -d / 2 + d * (i + 0.5) / m, false);}
 function stampGap(v) {let g = v < 0.62 ? lerp(0.5, 0.105, Math.pow(seg(v, -0.15, 0.62), 1.6)) : 0.105 + 0.055 * back(seg(v, 0.62, 1.45));   // hook: comes down, stops just above the folders, lifts off again
   const dip = sm(seg(v, 32.45, 33.25)) * (1 - sm(seg(v, 33.65, 34.6)));                                                                      // „noch nichts“: goes down once more and comes back up
-  g -= 0.035 * Math.sin(PI * sm(seg(v, 5.95, 6.75))); g = lerp(g, 0.1, dip); return g + 0.011 * Math.sin(2 * PI * 0.32 * v) * seg(v, 1.5, 2.6) * (1 - dip);}
+  g = lerp(g, 0.1, dip); g += 0.011 * Math.sin(2 * PI * 0.32 * v) * seg(v, 1.5, 2.6) * (1 - dip);
+  // „kündigen“ (neue Stimme 3,48 s): der Stempel holt aus, schlägt herunter und stoppt wieder knapp über den Mappen, dann schwebt er zurück
+  const up = sm(seg(VN, 2.98, 3.36)), down = Math.pow(seg(VN, 3.38, 3.54), 2), ret = sm(seg(VN, 3.95, 4.75));
+  return lerp(lerp(g + 0.085 * up, 0.105, down), g, ret);}
+const slamHold = vn => sm(seg(vn, 2.98, 3.38)) * (1 - sm(seg(vn, 3.95, 4.75)));
 // scales on the right end of the table (legally disputed)
 const SCX = 2.27, BEAMY = 0.2, SC = grp(G, SCX, TOPY, TBZ);
 add(SC, new THREE.CylinderGeometry(0.036, 0.042, 0.012, 24), M.brass, 0, 0.006, 0); add(SC, new THREE.CylinderGeometry(0.005, 0.0065, BEAMY, 10), M.brass, 0, BEAMY / 2, 0); add(SC, new THREE.SphereGeometry(0.011, 12, 8), M.brass, 0, BEAMY + 0.006, 0);
@@ -266,7 +278,8 @@ const F = {
   Q: fit(ALL, 28, 46, {x0: 50, x1: 1030, y0: 560, y1: 1075}),
   Q2: fit(ALL, 30, 50, {x0: 140, x1: 940, y0: 650, y1: 1150})};
 const sst = u => u * u * u * (u * (u * 6 - 15) + 10), I3 = x => x * x * x * (1 - x / 2), flat = (r0, r1) => u => {const n = 1 - (r0 + r1) / 2; return (u < r0 ? r0 * I3(u / r0) : u > 1 - r1 ? n - r1 * I3((1 - u) / r1) : r0 / 2 + u - r0) / n;};
-const KEYS = [[0, 'V0', flat(0, 0.3)], [7.0, 'V1n'], [9.7, 'V1n'], [11.7, 'W'], [20.3, 'W'], [22.1, 'W2'], [31.7, 'W2'], [33.3, 'V', flat(0.1, 0.1)], [43.9, 'V2'], [45.7, 'Q'], [OUT0, 'Q'], [END_V, 'Q2']];
+F.HK1 = fit([V3(1.05, 0, TBZ + 0.11), V3(2.15, 0, TBZ + 0.11), V3(1.05, 0.87, TBZ), V3(2.15, 0.87, TBZ)], -2, 24, {x0: 60, x1: 1020, y0: 760, y1: 1410});   // Einstieg: nah an Stempel und Mappen
+const KEYS = [[0, 'V0', flat(0, 0.45)], [6.2, 'HK1'], [9.7, 'HK1'], [11.7, 'W'], [20.3, 'W'], [22.1, 'W2'], [31.7, 'W2'], [33.3, 'V', flat(0.1, 0.1)], [43.9, 'V2'], [45.7, 'Q'], [OUT0, 'Q'], [END_V, 'Q2']];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const [ta, fa, ez = sst] = KEYS[i], [tb, fb] = KEYS[i + 1], u = ez(seg(v, ta, tb)), a = F[fa], b = F[fb];
   const t = a.t.clone().lerp(b.t, u), az = lerp(a.az, b.az, u) + Math.sin(v * 0.21) * 0.6, el = lerp(a.el, b.el, u), d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)) * (1 - 0.012 * Math.sin(v * 0.15));
   const A_ = az * PI / 180, E_ = el * PI / 180; cam.position.copy(t).add(V3(Math.cos(E_) * Math.sin(A_), Math.sin(E_), Math.cos(E_) * Math.cos(A_)).multiplyScalar(d)); cam.lookAt(t); cam.updateMatrixWorld();}
@@ -277,18 +290,18 @@ const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src')
 const fadeIn = (v, a, b, f = 0.25) => Math.min(seg(v, a, a + f), 1 - seg(v, b - f, b));
 const cnt = (v, t0, n, dur) => v < t0 ? 0 : Math.min(n, Math.floor((v - t0) / (dur / (n - 1))) + 1), cJa = v => cnt(v, TM.ja, 43, 42 / 60), cNein = v => cnt(v, TM.nein, 39, 38 / 60);
 const fl = (v, t, s) => `<br><span style="opacity:${sm(seg(v, t, t + 0.3)).toFixed(3)}">${s}</span>`;
-const TITLES = [[-1, 7.1, '<span style="font-size:68px">AfD und BSW:<br>Rundfunkverträge kündigen</span><small>Landtag Sachsen-Anhalt · 16.12.2026</small>'], [9.95, 11.85, 'Der Beschluss<small>Landtag Sachsen-Anhalt · 16.12.2026</small>'],
+const TITLES = [[-1, 7.42, '<span style="font-size:68px">AfD und BSW:<br>Rundfunkverträge kündigen</span><small>Landtag Sachsen-Anhalt · <b>und deine 18,36 €?</b></small>'], [9.95, 11.85, 'Der Beschluss<small>Landtag Sachsen-Anhalt · 16.12.2026</small>'],
   [TM.afd - 0.05, TM.bsw - 0.05, v => 'AfD<small>Partei von Ministerpräsident Ulrich Siegmund' + fl(v, 23.05, 'Ziel: Rundfunkbeitrag abschaffen') + '</small>'],
   [TM.bsw, TM.gegen - 0.1, 'BSW<small>Kündigung als Hebel für Reformen</small>'], [TM.gegen - 0.05, 32.3, 'CDU, SPD,<br>Grüne, Linke<small>39 Nein-Stimmen<br>für Reformen statt Kündigung</small>'],
   [32.36, 39.7, v => 'Noch nichts<br>gekündigt<small style="opacity:' + (0.82 * sm(seg(v, 34.4, 34.7))).toFixed(3) + '">Kündigen müsste erst die Landesregierung' + fl(v, 36.35, 'Ob der Beschluss reicht, ist umstritten') + '</small>'],
   [39.74, 44.35, v => 'MDR<small>hält den Beschluss für falsch' + fl(v, 41.5, 'rechtliche Schritte für den Ernstfall angekündigt') + '</small>'], [44.4, 45.5, 'Und dein<br>Beitrag?'],
   [TM.mdr2 - 0.05, 59.0, 'MDR<small>sendet für drei Länder</small>'], [59.05, OUT0, 'Deine Meinung?']];
-const NUMS = [[7.15, 9.9, () => '18,36 €', 'Rundfunkbeitrag im Monat'], [11.9, 14.5, v => '<span class="c r">' + (cJa(v) || '–') + '</span> : <span class="c">' + (cNein(v) || '–') + '</span>', 'Ja- zu Nein-Stimmen<br>82 von 83 Abgeordneten anwesend'],
+const NUMS = [[7.47, 9.9, () => '18,36 €', 'Rundfunkbeitrag im Monat'], [11.9, 14.5, v => '<span class="c r">' + (cJa(v) || '–') + '</span> : <span class="c">' + (cNein(v) || '–') + '</span>', 'Ja- zu Nein-Stimmen<br>82 von 83 Abgeordneten anwesend'],
   [14.55, 17.2, () => '7 Verträge', v => ['Medien', 'Beitrag', 'Finanzierung', 'ARD', 'ZDF', 'Deutschlandradio', 'MDR'].map((q, i) => `<span style="opacity:${(0.3 + 0.7 * sm(seg(v, TM.sieben + 0.15 + i * 0.13, TM.sieben + 0.4 + i * 0.13))).toFixed(3)}">${q}</span>`).map((q, i) => (i === 5 ? '<br>' : i ? ' · ' : '') + q).join('')], [17.25, 20.4, () => '31.12.2029', 'Ziel des Antrags: Kündigung zum Jahresende'],
   [45.55, 53.3, () => '18,36 €', 'aktueller Beitrag im Monat,<br>vorerst weiter zu zahlen']];
 const SRC_A = 'Quellen: ZDFheute, Tagesspiegel, dpa, Euronews (16.12.2026) · Modell vereinfacht, Sitzordnung nicht original', SRC_B = 'Quellen: dpa, DWDL, teltarif (Stand 16.12.2026) · Modell vereinfacht';
 const SRCS = [[-1, 32.3, SRC_A], [32.3, OUT0, SRC_B]];
-const SUBS = (() => {const groups = ['AfD und BSW haben in Sachsen-Anhalt', 'gemeinsam dafür gestimmt,', 'die Rundfunkverträge zu kündigen.', ['Was heißt das für deine 18,36 Euro?', 8],
+const SUBS = (() => {const groups = ['Sachsen-Anhalt will die Verträge', 'für ARD und ZDF kündigen.', ['Was heißt das für deine 18,36 Euro?', 8],
   'Der Landtag fordert die Landesregierung', 'mit 43 zu 39 Stimmen auf,', 'alle sieben Rundfunkstaatsverträge', 'zu kündigen,', 'und zwar zum Ende des Jahres 2029.',
   'Die AfD von Ministerpräsident', 'Ulrich Siegmund', 'will den Rundfunkbeitrag abschaffen,', 'das BSW sieht die Kündigung', 'als Hebel für Reformen.', 'CDU, SPD, Grüne und Linke', 'stimmten dagegen.',
   'Gekündigt ist damit aber noch nichts.', 'Das muss die Regierung erst tun,', 'und ob dieser Beschluss dafür ausreicht,', 'ist rechtlich umstritten.', 'Der MDR hält ihn für falsch', 'und kündigt für den Ernstfall', 'rechtliche Schritte an.',
@@ -361,7 +374,7 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
   'function'.split('').forEach((ch, i) => {const a = sm(seg(u, 0.4 + i * 0.07, 0.85 + i * 0.07)); if (a <= 0) return; endG.save(); endG.globalAlpha = a; endG.fillText(ch, LETX[i], LOGO_Y + (1 - a) * 34); endG.restore();});}
 
 // ------------------------------------------------------------------ state at voice time v
-function setT(v) {
+function setT(vn) {VN = vn; const v = vOld(vn);
   // clock, board
   const mins = 15 * 60 + 8 + v / 3; clockHands[0].rotation.z = -(mins / 720) * 2 * PI; clockHands[1].rotation.z = -(mins / 60) * 2 * PI;
   drawBoard(cJa(v) ? String(cJa(v)) : '–', cNein(v) ? String(cNein(v)) : '–');
@@ -372,10 +385,10 @@ function setT(v) {
     else if (st.vote === 'nein') {const i = st.ord - 44, g_ = sm(seg(v, TM.nein + i / 60, TM.nein + 0.3 + i / 60)); m.color.copy(SEATC).lerp(NAVY, g_); m.emissive.setHex(0x4f73d8); m.emissiveIntensity = g_ * neinGlow * (0.3 + 0.3 * pul); st.fm.color.copy(TIERC).lerp(FNEIN, g_); st.fm.emissive.setHex(0x4f73d8); st.fm.emissiveIntensity = g_ * neinGlow * (0.12 + 0.2 * pul);}
     else {m.color.copy(SEATC).lerp(NEUT, sm(seg(v, 13.75, 14.15))); m.emissiveIntensity = 0;}}
   // stamp (never lands), dashed outline, scales, calendar
-  STAMP.position.y = TOPY + FH + stampGap(v); const dip_ = sm(seg(v, 32.45, 33.25)) * (1 - sm(seg(v, 33.65, 34.6))); STAMP.rotation.z = 0.03 * Math.sin(2 * PI * 0.21 * v + 0.6) * seg(v, 1.5, 2.8) * (1 - dip_);
+  STAMP.position.y = TOPY + FH + stampGap(v); const dip_ = sm(seg(v, 32.45, 33.25)) * (1 - sm(seg(v, 33.65, 34.6))); STAMP.rotation.z = 0.03 * Math.sin(2 * PI * 0.21 * v + 0.6) * seg(v, 1.5, 2.8) * (1 - dip_) * (1 - slamHold(VN));
   SHM.opacity = 0.05 + 0.3 * (1 - Math.min(1, Math.max(0, (stampGap(v) - 0.1) / 0.12)));
-  FOLDERS.forEach((g, i) => {g.userData.m.emissiveIntensity = glow(v, i);});
-  DASHM.opacity = 0.84 + 0.16 * Math.sin(2 * PI * 0.9 * v);
+  FOLDERS.forEach((g, i) => {g.userData.m.emissiveIntensity = glow(v, i); g.userData.m.emissive.setHex(FCOL[i]).lerp(WHITEC, 0.5 * slamFlash(vn));});
+  DASHM.opacity = Math.min(1, 0.84 + 0.16 * Math.sin(2 * PI * 0.9 * v) + 0.3 * slamFlash(vn));
   const env = 0.05 + 0.95 * sm(seg(v, 36.3, 37.3)) * (1 - sm(seg(v, 43.4, 44.6))), sa = 0.24 * env * Math.sin(2 * PI * 0.4 * v);
   BEAM.rotation.z = sa; PANS.forEach((P, i) => {const sx = i ? 1 : -1; P.position.set(sx * 0.065 * Math.cos(sa), BEAMY + sx * 0.065 * Math.sin(sa), 0);});
   CALP.rotation.x = -PI * 0.965 * eio(seg(v, 18.55, 19.45)); const pf_ = 1 - sm(seg(v, 19.6, 20.4)); CALP.visible = pf_ > 0.01; CALP.children.forEach(c => {c.material.opacity = pf_;});
@@ -388,21 +401,21 @@ function setT(v) {
   const n = NUMS.find(q => v >= q[0] && v < q[1]);
   if (n) {const html = n[2](v) + '<small>' + (typeof n[3] === 'function' ? n[3](v) : n[3]) + '</small>'; if (html !== lastNum) {numEl.innerHTML = html; lastNum = html;} numEl.style.opacity = fadeIn(v, n[0], n[1], 0.2); numEl.style.transform = `translateY(${(1 - eo(seg(v, n[0], n[0] + 0.35))) * 16}px)`;}
   else numEl.style.opacity = 0;
-  const si = SUBS.findIndex(q => v >= q[0] && v < q[1]), sb = SUBS[si]; const st_ = sb ? sb[2] : '';
+  const si = SUBS.findIndex(q => vn >= q[0] && vn < q[1]), sb = SUBS[si]; const st_ = sb ? sb[2] : '';
   const jA = sb && si > 0 && sb[0] - SUBS[si - 1][1] < 0.001 && SUBS[si - 1][2] !== '', jB = sb && si < SUBS.length - 1 && SUBS[si + 1][0] - sb[1] < 0.001 && SUBS[si + 1][2] !== ''; if (st_ !== lastSub) {subEl.textContent = st_; lastSub = st_;}
-  subEl.style.opacity = sb ? (jA ? 1 : seg(v, sb[0], sb[0] + 0.15)) * (jB ? 1 : 1 - seg(v, sb[1] - 0.12, sb[1])) * (1 - seg(v, OUT0 - 0.1, OUT0 + 0.2)) : 0; subEl.style.transform = sb && !jA ? `translateY(${(1 - eo(seg(v, sb[0], sb[0] + 0.3))) * 8}px)` : 'none';
+  subEl.style.opacity = sb ? (jA ? 1 : seg(vn, sb[0], sb[0] + 0.15)) * (jB ? 1 : 1 - seg(vn, sb[1] - 0.12, sb[1])) * (1 - seg(v, OUT0 - 0.1, OUT0 + 0.2)) : 0; subEl.style.transform = sb && !jA ? `translateY(${(1 - eo(seg(vn, sb[0], sb[0] + 0.3))) * 8}px)` : 'none';
   const r_ = SRCS.find(q => v >= q[0] && v < q[1]); const rt_ = r_ ? r_[2] : ''; if (rt_ !== lastSrc) {srcEl.textContent = rt_; lastSrc = rt_;} srcEl.style.opacity = r_ ? fadeIn(v, r_[0], r_[1]) : 0;
   logoEl.style.opacity = 1 - seg(v, OUT0, OUT0 + 0.35);
   drawBar(v, fadeIn(v, 11.75, 20.3)); drawPanel(v); outro(v);}
 
 // ------------------------------------------------------------------ render contract and checks
-window.TOTAL = Math.round((END_V + VO) * FPSQ);
+window.TOTAL = Math.round((END_V - D + VO) * FPSQ);
 window.setT = setT;
 window.DBG = {renderer, scene, cam, THREE, KEYS, F, camAt};   // für Prüfskripte (Kamera, Abstände, Flackern)
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 // check: the stamp must never touch the folders, the pans of the scales must stay clear of the last folder and of the table
 window.CHECK = (step = 0.05) => {let stamp = 9, at = 0, pan = 9, panY = 9;
-  for (let v = -VO; v <= END_V; v += step) {setT(v); const c = STAMP.position.y - Math.abs(Math.sin(STAMP.rotation.z)) * STW / 2 - Math.max(...FOLDERS.map(g => g.position.y + FH)); if (c < stamp) {stamp = c; at = v;}
+  for (let v = -VO; v <= END_V - D; v += step) {setT(v); const c = STAMP.position.y - Math.abs(Math.sin(STAMP.rotation.z)) * STW / 2 - Math.max(...FOLDERS.map(g => g.position.y + FH)); if (c < stamp) {stamp = c; at = v;}
     PANS.forEach(P => {pan = Math.min(pan, SCX + P.position.x - 0.026 - (FX0 + 3 * (FW + FGAP) + FW / 2)); panY = Math.min(panY, P.position.y - 0.0825);});}
   return {stampClearance: +stamp.toFixed(3), at: +at.toFixed(2), panToFolder: +pan.toFixed(3), panAboveTable: +panY.toFixed(3), ja: byTh.filter(s => s.vote === 'ja').length, nein: byTh.filter(s => s.vote === 'nein').length, neutral: byTh.filter(s => s.vote === 'none').length};};
 setT(Q.has('t') ? +Q.get('t') : 0); renderer.render(scene, cam); window.ready = true;

@@ -1,1 +1,972 @@
-{"take": 1, "words": [{"text": "[curious]", "type": "word", "start": 0.0, "end": 0.053}, {"text": "AfD", "type": "word", "start": 0.067, "end": 0.8}, {"text": "und", "type": "word", "start": 0.88, "end": 1.04}, {"text": "BSW", "type": "word", "start": 1.2, "end": 2.0}, {"text": "haben", "type": "word", "start": 2.08, "end": 2.32}, {"text": "in", "type": "word", "start": 2.4, "end": 2.48}, {"text": "Sachsen-Anhalt", "type": "word", "start": 2.587, "end": 3.28}, {"text": "gemeinsam", "type": "word", "start": 3.44, "end": 3.92}, {"text": "dafür", "type": "word", "start": 4.0, "end": 4.16}, {"text": "gestimmt,", "type": "word", "start": 4.24, "end": 4.8}, {"text": "die", "type": "word", "start": 4.84, "end": 4.88}, {"text": "Rundfunkverträge", "type": "word", "start": 4.96, "end": 5.84}, {"text": "zu", "type": "word", "start": 5.88, "end": 5.92}, {"text": "kündigen.", "type": "word", "start": 6.0, "end": 6.427}, {"text": "[short", "type": "word", "start": 6.453, "end": 6.56}, {"text": "pause]", "type": "word", "start": 6.8, "end": 7.12}, {"text": "Was", "type": "word", "start": 7.2, "end": 7.28}, {"text": "heißt", "type": "word", "start": 7.32, "end": 7.48}, {"text": "das", "type": "word", "start": 7.52, "end": 7.6}, {"text": "für", "type": "word", "start": 7.68, "end": 7.76}, {"text": "deine", "type": "word", "start": 7.8, "end": 8.0}, {"text": "achtzehn", "type": "word", "start": 8.12, "end": 8.36}, {"text": "Euro", "type": "word", "start": 8.4, "end": 8.56}, {"text": "sechsunddreißig?", "type": "word", "start": 8.64, "end": 9.92}, {"text": "[explaining]", "type": "word", "start": 9.933, "end": 9.987}, {"text": "Der", "type": "word", "start": 10.0, "end": 10.08}, {"text": "Landtag", "type": "word", "start": 10.2, "end": 10.56}, {"text": "fordert", "type": "word", "start": 10.64, "end": 10.88}, {"text": "die", "type": "word", "start": 10.92, "end": 10.96}, {"text": "Landesregierung", "type": "word", "start": 11.04, "end": 11.76}, {"text": "mit", "type": "word", "start": 11.84, "end": 12.0}, {"text": "dreiundvierzig", "type": "word", "start": 12.04, "end": 12.72}, {"text": "zu", "type": "word", "start": 12.8, "end": 12.88}, {"text": "neununddreißig", "type": "word", "start": 13.04, "end": 13.6}, {"text": "Stimmen", "type": "word", "start": 13.68, "end": 14.0}, {"text": "auf,", "type": "word", "start": 14.08, "end": 14.48}, {"text": "alle", "type": "word", "start": 14.6, "end": 14.72}, {"text": "sieben", "type": "word", "start": 14.8, "end": 15.04}, {"text": "Rundfunkstaatsverträge", "type": "word", "start": 15.12, "end": 16.24}, {"text": "zu", "type": "word", "start": 16.32, "end": 16.4}, {"text": "kündigen,", "type": "word", "start": 16.48, "end": 17.2}, {"text": "und", "type": "word", "start": 17.24, "end": 17.28}, {"text": "zwar", "type": "word", "start": 17.36, "end": 17.52}, {"text": "zum", "type": "word", "start": 17.6, "end": 17.76}, {"text": "Ende", "type": "word", "start": 17.84, "end": 18.04}, {"text": "des", "type": "word", "start": 18.08, "end": 18.24}, {"text": "Jahres", "type": "word", "start": 18.28, "end": 18.56}, {"text": "zweitausendneunundzwanzig.", "type": "word", "start": 18.64, "end": 20.4}, {"text": "[explaining]", "type": "word", "start": 20.411, "end": 20.457}, {"text": "Die", "type": "word", "start": 20.469, "end": 20.48}, {"text": "AfD", "type": "word", "start": 20.56, "end": 20.96}, {"text": "von", "type": "word", "start": 21.04, "end": 21.2}, {"text": "Ministerpräsident", "type": "word", "start": 21.28, "end": 22.08}, {"text": "Ulrich", "type": "word", "start": 22.16, "end": 22.48}, {"text": "Siegmund", "type": "word", "start": 22.56, "end": 23.04}, {"text": "will", "type": "word", "start": 23.12, "end": 23.2}, {"text": "den", "type": "word", "start": 23.28, "end": 23.36}, {"text": "Rundfunkbeitrag", "type": "word", "start": 23.4, "end": 24.16}, {"text": "abschaffen,", "type": "word", "start": 24.24, "end": 25.12}, {"text": "das", "type": "word", "start": 25.2, "end": 25.28}, {"text": "BSW", "type": "word", "start": 25.36, "end": 25.92}, {"text": "sieht", "type": "word", "start": 26.0, "end": 26.12}, {"text": "die", "type": "word", "start": 26.16, "end": 26.24}, {"text": "Kündigung", "type": "word", "start": 26.32, "end": 26.72}, {"text": "als", "type": "word", "start": 26.8, "end": 26.96}, {"text": "Hebel", "type": "word", "start": 27.04, "end": 27.28}, {"text": "für", "type": "word", "start": 27.36, "end": 27.44}, {"text": "Reformen.", "type": "word", "start": 27.56, "end": 28.36}, {"text": "CDU,", "type": "word", "start": 28.64, "end": 29.2}, {"text": "SPD,", "type": "word", "start": 29.36, "end": 29.92}, {"text": "Grüne", "type": "word", "start": 30.0, "end": 30.32}, {"text": "und", "type": "word", "start": 30.4, "end": 30.48}, {"text": "Linke", "type": "word", "start": 30.56, "end": 30.88}, {"text": "stimmten", "type": "word", "start": 30.96, "end": 31.28}, {"text": "dagegen.", "type": "word", "start": 31.36, "end": 31.84}, {"text": "[explaining]", "type": "word", "start": 32.24, "end": 32.377}, {"text": "Gekündigt", "type": "word", "start": 32.411, "end": 32.96}, {"text": "ist", "type": "word", "start": 33.04, "end": 33.12}, {"text": "damit", "type": "word", "start": 33.2, "end": 33.36}, {"text": "aber", "type": "word", "start": 33.44, "end": 33.52}, {"text": "noch", "type": "word", "start": 33.6, "end": 33.68}, {"text": "nichts.", "type": "word", "start": 33.76, "end": 34.16}, {"text": "Das", "type": "word", "start": 34.48, "end": 34.64}, {"text": "muss", "type": "word", "start": 34.72, "end": 34.8}, {"text": "die", "type": "word", "start": 34.88, "end": 34.96}, {"text": "Regierung", "type": "word", "start": 35.04, "end": 35.44}, {"text": "erst", "type": "word", "start": 35.52, "end": 35.68}, {"text": "tun,", "type": "word", "start": 35.76, "end": 36.32}, {"text": "und", "type": "word", "start": 36.4, "end": 36.48}, {"text": "ob", "type": "word", "start": 36.56, "end": 36.64}, {"text": "dieser", "type": "word", "start": 36.68, "end": 36.88}, {"text": "Beschluss", "type": "word", "start": 36.96, "end": 37.28}, {"text": "dafür", "type": "word", "start": 37.36, "end": 37.52}, {"text": "ausreicht,", "type": "word", "start": 37.6, "end": 38.24}, {"text": "ist", "type": "word", "start": 38.32, "end": 38.4}, {"text": "rechtlich", "type": "word", "start": 38.52, "end": 38.72}, {"text": "umstritten.", "type": "word", "start": 38.8, "end": 39.56}, {"text": "Der", "type": "word", "start": 39.76, "end": 39.84}, {"text": "MDR", "type": "word", "start": 39.92, "end": 40.4}, {"text": "hält", "type": "word", "start": 40.52, "end": 40.64}, {"text": "ihn", "type": "word", "start": 40.68, "end": 40.72}, {"text": "für", "type": "word", "start": 40.8, "end": 40.96}, {"text": "falsch", "type": "word", "start": 41.0, "end": 41.36}, {"text": "und", "type": "word", "start": 41.52, "end": 41.6}, {"text": "kündigt", "type": "word", "start": 41.68, "end": 42.0}, {"text": "für", "type": "word", "start": 42.04, "end": 42.08}, {"text": "den", "type": "word", "start": 42.16, "end": 42.24}, {"text": "Ernstfall", "type": "word", "start": 42.32, "end": 42.8}, {"text": "rechtliche", "type": "word", "start": 42.88, "end": 43.28}, {"text": "Schritte", "type": "word", "start": 43.36, "end": 43.6}, {"text": "an.", "type": "word", "start": 43.68, "end": 44.08}, {"text": "[warm]", "type": "word", "start": 44.32, "end": 44.416}, {"text": "Und", "type": "word", "start": 44.448, "end": 44.48}, {"text": "dein", "type": "word", "start": 44.52, "end": 44.64}, {"text": "Beitrag?", "type": "word", "start": 44.72, "end": 45.4}, {"text": "Die", "type": "word", "start": 45.6, "end": 45.68}, {"text": "achtzehn", "type": "word", "start": 45.76, "end": 46.04}, {"text": "Euro", "type": "word", "start": 46.08, "end": 46.24}, {"text": "sechsunddreißig", "type": "word", "start": 46.32, "end": 46.96}, {"text": "im", "type": "word", "start": 47.04, "end": 47.12}, {"text": "Monat", "type": "word", "start": 47.2, "end": 47.52}, {"text": "musst", "type": "word", "start": 47.6, "end": 47.76}, {"text": "du", "type": "word", "start": 47.8, "end": 47.84}, {"text": "erst", "type": "word", "start": 47.92, "end": 48.08}, {"text": "einmal", "type": "word", "start": 48.16, "end": 48.32}, {"text": "weiterzahlen.", "type": "word", "start": 48.4, "end": 49.44}, {"text": "Ob", "type": "word", "start": 49.52, "end": 49.6}, {"text": "die", "type": "word", "start": 49.64, "end": 49.68}, {"text": "Pflicht", "type": "word", "start": 49.76, "end": 50.08}, {"text": "nach", "type": "word", "start": 50.133, "end": 50.24}, {"text": "zweitausendneunundzwanzig", "type": "word", "start": 50.32, "end": 51.48}, {"text": "wirklich", "type": "word", "start": 51.6, "end": 51.92}, {"text": "endet,", "type": "word", "start": 52.0, "end": 52.48}, {"text": "ist", "type": "word", "start": 52.56, "end": 52.64}, {"text": "offen.", "type": "word", "start": 52.72, "end": 53.36}, {"text": "Der", "type": "word", "start": 53.4, "end": 53.44}, {"text": "MDR", "type": "word", "start": 53.52, "end": 54.0}, {"text": "würde", "type": "word", "start": 54.04, "end": 54.32}, {"text": "für", "type": "word", "start": 54.4, "end": 54.48}, {"text": "Sachsen", "type": "word", "start": 54.587, "end": 54.8}, {"text": "und", "type": "word", "start": 54.88, "end": 54.96}, {"text": "Thüringen", "type": "word", "start": 55.04, "end": 55.44}, {"text": "weitersenden,", "type": "word", "start": 55.56, "end": 56.4}, {"text": "nur", "type": "word", "start": 56.44, "end": 56.56}, {"text": "sein", "type": "word", "start": 56.68, "end": 56.8}, {"text": "Auftrag", "type": "word", "start": 56.88, "end": 57.2}, {"text": "für", "type": "word", "start": 57.28, "end": 57.36}, {"text": "Sachsen-Anhalt", "type": "word", "start": 57.467, "end": 58.08}, {"text": "fiele", "type": "word", "start": 58.16, "end": 58.32}, {"text": "weg.", "type": "word", "start": 58.44, "end": 58.8}, {"text": "[curious]", "type": "word", "start": 59.04, "end": 59.136}, {"text": "Was", "type": "word", "start": 59.168, "end": 59.2}, {"text": "meinst", "type": "word", "start": 59.24, "end": 59.44}, {"text": "du:", "type": "word", "start": 59.52, "end": 60.08}, {"text": "ein", "type": "word", "start": 60.16, "end": 60.24}, {"text": "richtiger", "type": "word", "start": 60.32, "end": 60.64}, {"text": "Schritt", "type": "word", "start": 60.72, "end": 61.04}, {"text": "oder", "type": "word", "start": 61.28, "end": 61.44}, {"text": "ein", "type": "word", "start": 61.48, "end": 61.52}, {"text": "Fehler?", "type": "word", "start": 61.68, "end": 62.4}, {"text": "Schreib", "type": "word", "start": 62.44, "end": 62.64}, {"text": "es", "type": "word", "start": 62.72, "end": 62.8}, {"text": "in", "type": "word", "start": 62.84, "end": 62.88}, {"text": "die", "type": "word", "start": 62.92, "end": 62.96}, {"text": "Kommentare.", "type": "word", "start": 63.04, "end": 63.84}]}
+{
+"take": 1,
+"words": [
+{
+"text": "[curious]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Sachsen-Anhalt",
+"type": "word",
+"start": 0.16,
+"end": 0.96
+},
+{
+"text": "will",
+"type": "word",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "die",
+"type": "word",
+"start": 1.16,
+"end": 1.2
+},
+{
+"text": "Verträge",
+"type": "word",
+"start": 1.28,
+"end": 1.76
+},
+{
+"text": "für",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "ARD",
+"type": "word",
+"start": 2.08,
+"end": 2.64
+},
+{
+"text": "und",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "ZDF",
+"type": "word",
+"start": 2.96,
+"end": 3.44
+},
+{
+"text": "kündigen.",
+"type": "word",
+"start": 3.48,
+"end": 4.24
+},
+{
+"text": "[short",
+"type": "word",
+"start": 4.56,
+"end": 4.629
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 4.663,
+"end": 4.731
+},
+{
+"text": "Was",
+"type": "word",
+"start": 4.766,
+"end": 4.8
+},
+{
+"text": "heißt",
+"type": "word",
+"start": 4.84,
+"end": 5.04
+},
+{
+"text": "das",
+"type": "word",
+"start": 5.12,
+"end": 5.2
+},
+{
+"text": "für",
+"type": "word",
+"start": 5.24,
+"end": 5.28
+},
+{
+"text": "deine",
+"type": "word",
+"start": 5.32,
+"end": 5.52
+},
+{
+"text": "achtzehn",
+"type": "word",
+"start": 5.6,
+"end": 5.88
+},
+{
+"text": "Euro",
+"type": "word",
+"start": 5.92,
+"end": 6.16
+},
+{
+"text": "sechsunddreißig?",
+"type": "word",
+"start": 6.2,
+"end": 7.2
+},
+{
+"text": "[explaining]",
+"type": "word",
+"start": 7.458,
+"end": 7.512
+},
+{
+"text": "Der",
+"type": "word",
+"start": 7.525,
+"end": 7.605
+},
+{
+"text": "Landtag",
+"type": "word",
+"start": 7.725,
+"end": 8.085
+},
+{
+"text": "fordert",
+"type": "word",
+"start": 8.165,
+"end": 8.405
+},
+{
+"text": "die",
+"type": "word",
+"start": 8.445,
+"end": 8.485
+},
+{
+"text": "Landesregierung",
+"type": "word",
+"start": 8.565,
+"end": 9.285
+},
+{
+"text": "mit",
+"type": "word",
+"start": 9.365,
+"end": 9.525
+},
+{
+"text": "dreiundvierzig",
+"type": "word",
+"start": 9.565,
+"end": 10.245
+},
+{
+"text": "zu",
+"type": "word",
+"start": 10.325,
+"end": 10.405
+},
+{
+"text": "neununddreißig",
+"type": "word",
+"start": 10.565,
+"end": 11.125
+},
+{
+"text": "Stimmen",
+"type": "word",
+"start": 11.205,
+"end": 11.525
+},
+{
+"text": "auf,",
+"type": "word",
+"start": 11.605,
+"end": 12.005
+},
+{
+"text": "alle",
+"type": "word",
+"start": 12.125,
+"end": 12.245
+},
+{
+"text": "sieben",
+"type": "word",
+"start": 12.325,
+"end": 12.565
+},
+{
+"text": "Rundfunkstaatsverträge",
+"type": "word",
+"start": 12.645,
+"end": 13.765
+},
+{
+"text": "zu",
+"type": "word",
+"start": 13.845,
+"end": 13.925
+},
+{
+"text": "kündigen,",
+"type": "word",
+"start": 14.005,
+"end": 14.725
+},
+{
+"text": "und",
+"type": "word",
+"start": 14.765,
+"end": 14.805
+},
+{
+"text": "zwar",
+"type": "word",
+"start": 14.885,
+"end": 15.045
+},
+{
+"text": "zum",
+"type": "word",
+"start": 15.125,
+"end": 15.285
+},
+{
+"text": "Ende",
+"type": "word",
+"start": 15.365,
+"end": 15.565
+},
+{
+"text": "des",
+"type": "word",
+"start": 15.605,
+"end": 15.765
+},
+{
+"text": "Jahres",
+"type": "word",
+"start": 15.805,
+"end": 16.085
+},
+{
+"text": "zweitausendneunundzwanzig.",
+"type": "word",
+"start": 16.165,
+"end": 17.925
+},
+{
+"text": "[explaining]",
+"type": "word",
+"start": 17.936,
+"end": 17.982
+},
+{
+"text": "Die",
+"type": "word",
+"start": 17.994,
+"end": 18.005
+},
+{
+"text": "AfD",
+"type": "word",
+"start": 18.085,
+"end": 18.485
+},
+{
+"text": "von",
+"type": "word",
+"start": 18.565,
+"end": 18.725
+},
+{
+"text": "Ministerpräsident",
+"type": "word",
+"start": 18.805,
+"end": 19.605
+},
+{
+"text": "Ulrich",
+"type": "word",
+"start": 19.685,
+"end": 20.005
+},
+{
+"text": "Siegmund",
+"type": "word",
+"start": 20.085,
+"end": 20.565
+},
+{
+"text": "will",
+"type": "word",
+"start": 20.645,
+"end": 20.725
+},
+{
+"text": "den",
+"type": "word",
+"start": 20.805,
+"end": 20.885
+},
+{
+"text": "Rundfunkbeitrag",
+"type": "word",
+"start": 20.925,
+"end": 21.685
+},
+{
+"text": "abschaffen,",
+"type": "word",
+"start": 21.765,
+"end": 22.645
+},
+{
+"text": "das",
+"type": "word",
+"start": 22.725,
+"end": 22.805
+},
+{
+"text": "BSW",
+"type": "word",
+"start": 22.885,
+"end": 23.445
+},
+{
+"text": "sieht",
+"type": "word",
+"start": 23.525,
+"end": 23.645
+},
+{
+"text": "die",
+"type": "word",
+"start": 23.685,
+"end": 23.765
+},
+{
+"text": "Kündigung",
+"type": "word",
+"start": 23.845,
+"end": 24.245
+},
+{
+"text": "als",
+"type": "word",
+"start": 24.325,
+"end": 24.485
+},
+{
+"text": "Hebel",
+"type": "word",
+"start": 24.565,
+"end": 24.805
+},
+{
+"text": "für",
+"type": "word",
+"start": 24.885,
+"end": 24.965
+},
+{
+"text": "Reformen.",
+"type": "word",
+"start": 25.085,
+"end": 25.885
+},
+{
+"text": "CDU,",
+"type": "word",
+"start": 26.165,
+"end": 26.725
+},
+{
+"text": "SPD,",
+"type": "word",
+"start": 26.885,
+"end": 27.445
+},
+{
+"text": "Grüne",
+"type": "word",
+"start": 27.525,
+"end": 27.845
+},
+{
+"text": "und",
+"type": "word",
+"start": 27.925,
+"end": 28.005
+},
+{
+"text": "Linke",
+"type": "word",
+"start": 28.085,
+"end": 28.405
+},
+{
+"text": "stimmten",
+"type": "word",
+"start": 28.485,
+"end": 28.805
+},
+{
+"text": "dagegen.",
+"type": "word",
+"start": 28.885,
+"end": 29.365
+},
+{
+"text": "[explaining]",
+"type": "word",
+"start": 29.765,
+"end": 29.902
+},
+{
+"text": "Gekündigt",
+"type": "word",
+"start": 29.936,
+"end": 30.485
+},
+{
+"text": "ist",
+"type": "word",
+"start": 30.565,
+"end": 30.645
+},
+{
+"text": "damit",
+"type": "word",
+"start": 30.725,
+"end": 30.885
+},
+{
+"text": "aber",
+"type": "word",
+"start": 30.965,
+"end": 31.045
+},
+{
+"text": "noch",
+"type": "word",
+"start": 31.125,
+"end": 31.205
+},
+{
+"text": "nichts.",
+"type": "word",
+"start": 31.285,
+"end": 31.685
+},
+{
+"text": "Das",
+"type": "word",
+"start": 32.005,
+"end": 32.165
+},
+{
+"text": "muss",
+"type": "word",
+"start": 32.245,
+"end": 32.325
+},
+{
+"text": "die",
+"type": "word",
+"start": 32.405,
+"end": 32.485
+},
+{
+"text": "Regierung",
+"type": "word",
+"start": 32.565,
+"end": 32.965
+},
+{
+"text": "erst",
+"type": "word",
+"start": 33.045,
+"end": 33.205
+},
+{
+"text": "tun,",
+"type": "word",
+"start": 33.285,
+"end": 33.845
+},
+{
+"text": "und",
+"type": "word",
+"start": 33.925,
+"end": 34.005
+},
+{
+"text": "ob",
+"type": "word",
+"start": 34.085,
+"end": 34.165
+},
+{
+"text": "dieser",
+"type": "word",
+"start": 34.205,
+"end": 34.405
+},
+{
+"text": "Beschluss",
+"type": "word",
+"start": 34.485,
+"end": 34.805
+},
+{
+"text": "dafür",
+"type": "word",
+"start": 34.885,
+"end": 35.045
+},
+{
+"text": "ausreicht,",
+"type": "word",
+"start": 35.125,
+"end": 35.765
+},
+{
+"text": "ist",
+"type": "word",
+"start": 35.845,
+"end": 35.925
+},
+{
+"text": "rechtlich",
+"type": "word",
+"start": 36.045,
+"end": 36.245
+},
+{
+"text": "umstritten.",
+"type": "word",
+"start": 36.325,
+"end": 37.085
+},
+{
+"text": "Der",
+"type": "word",
+"start": 37.285,
+"end": 37.365
+},
+{
+"text": "MDR",
+"type": "word",
+"start": 37.445,
+"end": 37.925
+},
+{
+"text": "hält",
+"type": "word",
+"start": 38.045,
+"end": 38.165
+},
+{
+"text": "ihn",
+"type": "word",
+"start": 38.205,
+"end": 38.245
+},
+{
+"text": "für",
+"type": "word",
+"start": 38.325,
+"end": 38.485
+},
+{
+"text": "falsch",
+"type": "word",
+"start": 38.525,
+"end": 38.885
+},
+{
+"text": "und",
+"type": "word",
+"start": 39.045,
+"end": 39.125
+},
+{
+"text": "kündigt",
+"type": "word",
+"start": 39.205,
+"end": 39.525
+},
+{
+"text": "für",
+"type": "word",
+"start": 39.565,
+"end": 39.605
+},
+{
+"text": "den",
+"type": "word",
+"start": 39.685,
+"end": 39.765
+},
+{
+"text": "Ernstfall",
+"type": "word",
+"start": 39.845,
+"end": 40.325
+},
+{
+"text": "rechtliche",
+"type": "word",
+"start": 40.405,
+"end": 40.805
+},
+{
+"text": "Schritte",
+"type": "word",
+"start": 40.885,
+"end": 41.125
+},
+{
+"text": "an.",
+"type": "word",
+"start": 41.205,
+"end": 41.605
+},
+{
+"text": "[warm]",
+"type": "word",
+"start": 41.845,
+"end": 41.941
+},
+{
+"text": "Und",
+"type": "word",
+"start": 41.973,
+"end": 42.005
+},
+{
+"text": "dein",
+"type": "word",
+"start": 42.045,
+"end": 42.165
+},
+{
+"text": "Beitrag?",
+"type": "word",
+"start": 42.245,
+"end": 42.925
+},
+{
+"text": "Die",
+"type": "word",
+"start": 43.125,
+"end": 43.205
+},
+{
+"text": "achtzehn",
+"type": "word",
+"start": 43.285,
+"end": 43.565
+},
+{
+"text": "Euro",
+"type": "word",
+"start": 43.605,
+"end": 43.765
+},
+{
+"text": "sechsunddreißig",
+"type": "word",
+"start": 43.845,
+"end": 44.485
+},
+{
+"text": "im",
+"type": "word",
+"start": 44.565,
+"end": 44.645
+},
+{
+"text": "Monat",
+"type": "word",
+"start": 44.725,
+"end": 45.045
+},
+{
+"text": "musst",
+"type": "word",
+"start": 45.125,
+"end": 45.285
+},
+{
+"text": "du",
+"type": "word",
+"start": 45.325,
+"end": 45.365
+},
+{
+"text": "erst",
+"type": "word",
+"start": 45.445,
+"end": 45.605
+},
+{
+"text": "einmal",
+"type": "word",
+"start": 45.685,
+"end": 45.845
+},
+{
+"text": "weiterzahlen.",
+"type": "word",
+"start": 45.925,
+"end": 46.965
+},
+{
+"text": "Ob",
+"type": "word",
+"start": 47.045,
+"end": 47.125
+},
+{
+"text": "die",
+"type": "word",
+"start": 47.165,
+"end": 47.205
+},
+{
+"text": "Pflicht",
+"type": "word",
+"start": 47.285,
+"end": 47.605
+},
+{
+"text": "nach",
+"type": "word",
+"start": 47.658,
+"end": 47.765
+},
+{
+"text": "zweitausendneunundzwanzig",
+"type": "word",
+"start": 47.845,
+"end": 49.005
+},
+{
+"text": "wirklich",
+"type": "word",
+"start": 49.125,
+"end": 49.445
+},
+{
+"text": "endet,",
+"type": "word",
+"start": 49.525,
+"end": 50.005
+},
+{
+"text": "ist",
+"type": "word",
+"start": 50.085,
+"end": 50.165
+},
+{
+"text": "offen.",
+"type": "word",
+"start": 50.245,
+"end": 50.885
+},
+{
+"text": "Der",
+"type": "word",
+"start": 50.925,
+"end": 50.965
+},
+{
+"text": "MDR",
+"type": "word",
+"start": 51.045,
+"end": 51.525
+},
+{
+"text": "würde",
+"type": "word",
+"start": 51.565,
+"end": 51.845
+},
+{
+"text": "für",
+"type": "word",
+"start": 51.925,
+"end": 52.005
+},
+{
+"text": "Sachsen",
+"type": "word",
+"start": 52.112,
+"end": 52.325
+},
+{
+"text": "und",
+"type": "word",
+"start": 52.405,
+"end": 52.485
+},
+{
+"text": "Thüringen",
+"type": "word",
+"start": 52.565,
+"end": 52.965
+},
+{
+"text": "weitersenden,",
+"type": "word",
+"start": 53.085,
+"end": 53.925
+},
+{
+"text": "nur",
+"type": "word",
+"start": 53.965,
+"end": 54.085
+},
+{
+"text": "sein",
+"type": "word",
+"start": 54.205,
+"end": 54.325
+},
+{
+"text": "Auftrag",
+"type": "word",
+"start": 54.405,
+"end": 54.725
+},
+{
+"text": "für",
+"type": "word",
+"start": 54.805,
+"end": 54.885
+},
+{
+"text": "Sachsen-Anhalt",
+"type": "word",
+"start": 54.992,
+"end": 55.605
+},
+{
+"text": "fiele",
+"type": "word",
+"start": 55.685,
+"end": 55.845
+},
+{
+"text": "weg.",
+"type": "word",
+"start": 55.965,
+"end": 56.325
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 56.565,
+"end": 56.661
+},
+{
+"text": "Was",
+"type": "word",
+"start": 56.693,
+"end": 56.725
+},
+{
+"text": "meinst",
+"type": "word",
+"start": 56.765,
+"end": 56.965
+},
+{
+"text": "du:",
+"type": "word",
+"start": 57.045,
+"end": 57.605
+},
+{
+"text": "ein",
+"type": "word",
+"start": 57.685,
+"end": 57.765
+},
+{
+"text": "richtiger",
+"type": "word",
+"start": 57.845,
+"end": 58.165
+},
+{
+"text": "Schritt",
+"type": "word",
+"start": 58.245,
+"end": 58.565
+},
+{
+"text": "oder",
+"type": "word",
+"start": 58.805,
+"end": 58.965
+},
+{
+"text": "ein",
+"type": "word",
+"start": 59.005,
+"end": 59.045
+},
+{
+"text": "Fehler?",
+"type": "word",
+"start": 59.205,
+"end": 59.925
+},
+{
+"text": "Schreib",
+"type": "word",
+"start": 59.965,
+"end": 60.165
+},
+{
+"text": "es",
+"type": "word",
+"start": 60.245,
+"end": 60.325
+},
+{
+"text": "in",
+"type": "word",
+"start": 60.365,
+"end": 60.405
+},
+{
+"text": "die",
+"type": "word",
+"start": 60.445,
+"end": 60.485
+},
+{
+"text": "Kommentare.",
+"type": "word",
+"start": 60.565,
+"end": 61.365
+}
+],
+"note": "Stimme seit 17.12.2026: neuer Einstieg (hook_take2.mp3, 0–7,225 s) + Take 1 ab 9,70 s (alte Zeit = neue Zeit + 2,475 s)"
+}
