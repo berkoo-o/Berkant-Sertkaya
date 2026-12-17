@@ -1038,6 +1038,49 @@ MOTIFS.ordnungsruf = () => {   // Ordnungsruf im Bundestag: Präsidiumstisch mit
   VIEW = {az: -0.18, el: 0.46, fov: 24};
 };
 
+MOTIFS.rundfunk_la = () => {   // Sachsen-Anhalt will die Rundfunkverträge kündigen: sieben Vertragsmappen auf dem Tisch, darüber schwebt der Stempel „GEKÜNDIGT“ und landet nie, rote gestrichelte Linie um die Mappen (roter Faden wie im Video), links die Landesflagge, rechts der Münzstapel mit 18,36 €
+  plinth(2.9, 2.0, [[-1, 1]]);
+  const TZ = -0.12, TOP = 0.16;
+  // Tisch mit blauem Schild „RUNDFUNKSTAATSVERTRÄGE“ an der Vorderkante
+  {const T = grp(S, 0, 0, TZ); add(T, rbox(2.5, TOP, 0.78, 0.06), clay(PAL.cream, {bumpScale: 1.3}), 0, TOP / 2, 0);
+    add(T, rbox(1.9, 0.09, 0.03, 0.015), clay(0x3d67a8, {bumpScale: 0.9}), 0, 0.08, 0.395);
+    decal(T, 1.84, 0.08, tex(1840, 80, (g, w, h) => {g.letterSpacing = '10px'; T2(g, 'RUNDFUNKSTAATSVERTRÄGE', w / 2, h / 2 + 3, '700 52px Poppins', '#ffffff');}), 0, 0.08, 0.412, {bump: 0.1});}
+  // sieben Mappen in Blau- und Türkistönen mit weißem Etikett und Griffloch
+  const FCOL = [0x2f4f8f, 0x3d67a8, 0x4f86c6, 0x4f9fca, 0x3f9aa6, 0x2e8b84, 0x5aa58f], NAMES = [['Medien'], ['Beitrag'], ['Finan-', 'zierung'], ['ARD'], ['ZDF'], ['Deutsch-', 'landradio'], ['MDR']];
+  const FW = 0.27, FH = 0.42, FD = 0.11, GAP = 0.045, X0 = -(7 * FW + 6 * GAP) / 2 + FW / 2;
+  NAMES.forEach((lines, i) => {const F = grp(S, X0 + i * (FW + GAP), TOP, TZ);
+    add(F, rbox(FW, FH, FD, 0.03), clay(FCOL[i], {bumpScale: 1.1}), 0, FH / 2, 0);
+    add(F, rbox(FW - 0.05, 0.17, 0.012, 0.01), clay(0xfaf6ee, {bumpScale: 0.6}), 0, 0.27, FD / 2 + 0.002);
+    decal(F, FW - 0.06, 0.16, tex(420, 300, (g, w, h) => {g.font = '700 10px Poppins'; const fs = Math.min(lines.length > 1 ? 74 : 104, Math.floor(10 * 380 / Math.max(...lines.map(q => g.measureText(q).width))));
+      lines.forEach((q, k) => T2(g, q, w / 2, h / 2 + 6 + (k - (lines.length - 1) / 2) * fs * 1.1, `700 ${fs}px Poppins`, '#1b2033'));}), 0, 0.27, FD / 2 + 0.01, {bump: 0.1});
+    add(F, new THREE.TorusGeometry(0.03, 0.009, 10, 24), clay(0xf3ece0, {bumpScale: 0.5}), 0, 0.09, FD / 2 + 0.004);});
+  // rote gestrichelte Linie um die Mappenreihe
+  {const w = 7 * FW + 6 * GAP + 0.08, d = FD + 0.1, n = 19, t = 0.022;
+    for (let i = 0; i < n; i++) for (const z of [-d / 2, d / 2]) add(S, rbox(w / n * 0.55, t, t, 0.008), redClay(), -w / 2 + w * (i + 0.5) / n, TOP + t / 2, TZ + z);
+    for (const x of [-w / 2, w / 2]) add(S, rbox(t, t, d * 0.45, 0.008), redClay(), x, TOP + t / 2, TZ);}
+  // der Stempel schwebt knapp über den Mappen: dunkelblauer Block, rote Gummiplatte, Etikett „GEKÜNDIGT“, Messingring und Griff
+  {const P = grp(S, 0, TOP + FH + 0.16, TZ); P.rotation.z = 0.035;
+    add(P, rbox(2.2, 0.035, 0.26, 0.012), redClay(), 0, 0.0175, 0);
+    add(P, rbox(2.26, 0.26, 0.32, 0.05), clay(0x2b3a6b, {bumpScale: 1.0}), 0, 0.165, 0);
+    decal(P, 2.12, 0.19, tex(2120, 190, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.beginPath(); g.roundRect(0, 0, w, h, 26); g.fill(); g.strokeStyle = '#E01E2B'; g.lineWidth = 12; g.beginPath(); g.roundRect(16, 16, w - 32, h - 32, 16); g.stroke();
+      g.letterSpacing = '64px'; T2(g, 'GEKÜNDIGT', w / 2 + 32, h / 2 + 8, '800 130px "Inter Tight"', '#E01E2B');}), 0, 0.165, 0.162, {bump: 0.1});
+    const brass = clay(0xd9a63a, {roughness: 0.42, metalness: 0.35, bumpScale: 0.7});
+    add(P, new THREE.CylinderGeometry(0.09, 0.12, 0.06, 28), brass, 0, 0.325, 0);
+    add(P, new THREE.CylinderGeometry(0.055, 0.065, 0.2, 20), clay(0xead8b8, {bumpScale: 1.0}), 0, 0.45, 0);
+    add(P, new THREE.SphereGeometry(0.13, 28, 18), clay(0xead8b8, {bumpScale: 1.0}), 0, 0.62, 0);}
+  // Landesflagge Sachsen-Anhalt (Gelb über Schwarz) links hinten
+  {const F = grp(S, -1.18, 0, -0.68); add(F, new THREE.CylinderGeometry(0.018, 0.022, 1.25, 12), clay(0xd8dde3, {roughness: 0.4, metalness: 0.4, bumpScale: 0.3}), 0, 0.625, 0);
+    add(F, new THREE.SphereGeometry(0.035, 14, 10), clay(0xd9a63a, {roughness: 0.42, metalness: 0.35}), 0, 1.26, 0);
+    add(F, rbox(0.34, 0.15, 0.025, 0.01), clay(0xf1cf5e, {bumpScale: 1.0}), 0.19, 1.13, 0); add(F, rbox(0.34, 0.15, 0.025, 0.01), clay(0x3b3d48, {bumpScale: 1.0}), 0.19, 0.98, 0);
+    add(F, new THREE.CylinderGeometry(0.1, 0.12, 0.05, 20), clay(PAL.dark), 0, 0.025, 0);}
+  // Münzstapel vorn rechts mit Zettel „18,36 €“
+  coins(S, 0.98, 0.62, 7); coins(S, 1.2, 0.52, 4); coins(S, 1.16, 0.74, 2);
+  {const Z = grp(S, 0.5, 0, 0.84); Z.rotation.set(-0.55, -0.12, 0);
+    add(Z, rbox(0.4, 0.2, 0.02, 0.012), clay(0xfaf6ee, {bumpScale: 1.0}), 0, 0.12, 0);
+    decal(Z, 0.36, 0.16, tex(360, 160, (g, w, h) => T2(g, '18,36 €', w / 2, h / 2 + 6, '800 92px "Inter Tight"', '#2b2b38')), 0, 0.12, 0.012, {bump: 0.15});}
+  VIEW = {az: -0.2, el: 0.42, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());

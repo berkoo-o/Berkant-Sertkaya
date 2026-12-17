@@ -1,10 +1,10 @@
-# Sachsen-Anhalt will die Rundfunkverträge kündigen – Social-Texte (Stand: 16.12.2026)
+# Sachsen-Anhalt will die Rundfunkverträge kündigen – Social-Texte (Stand: 16.12.2026, am 17.12.2026 gegen die Nachrichtenlage geprüft)
 
 Passend zum Video im Plenarsaal-Modell (65,0 s, neuer Einstieg seit 17.12.2026: „Sachsen-Anhalt will die Verträge für ARD und ZDF kündigen …“, Schlussfrage mit A und B). Die Beschreibungen nennen bewusst zwei Punkte mehr als das Video: den Streit um das Datum (einige Verträge sind nach Ansicht des früheren Ministerpräsidenten Sven Schulze erst zum Ende des Jahres 2030 kündbar) und dass Ministerpräsident Siegmund die Kündigung noch 2026 aussprechen will. Beides ist im Faktencheck des Drehbuchs belegt. Dass CDU, SPD, Grüne und Linke geschlossen mit Nein gestimmt haben, steht in keinem gefundenen Auszug wörtlich so, ist aber gut gestützt: Die vier Fraktionen haben zusammen 39 Sitze, es gab 39 Nein-Stimmen, 82 von 83 Abgeordneten waren anwesend, und Redner aller vier Fraktionen sprachen dagegen. Endgültig klärt das nur das Plenarprotokoll.
 
 ## TikTok-Titel
 ```
-AfD und BSW stimmen für die Kündigung der Rundfunkverträge. Was heißt das für deinen Rundfunkbeitrag von 18,36 €?
+Sachsen-Anhalt will die Rundfunkverträge kündigen, mit den Stimmen von AfD und BSW. Was heißt das für deine 18,36 €?
 ```
 
 ## TikTok-Text
@@ -52,7 +52,7 @@ Gekündigt ist damit noch nichts. Die Kündigung muss die Landesregierung ausspr
 
 Für dich ändert sich vorerst nichts: Die 18,36 Euro im Monat musst du weiterzahlen. Die Höhe kann sich allerdings ändern, denn die Finanzkommission KEF hat für 2027 einen Beitrag von 18,64 Euro empfohlen. Ob die Pflicht nach 2029 wirklich endet, ist offen. Der MDR würde für Sachsen und Thüringen weitersenden, nur sein Auftrag für Sachsen-Anhalt fiele weg.
 
-Ein richtiger Schritt oder ein Fehler? Schreib es in die Kommentare.
+A: richtiger Schritt oder B: Fehler? Antworte mit A oder B in den Kommentaren. Folg function., dann erfährst du, wie es weitergeht.
 
 Quellen: ZDFheute, Tagesspiegel, Reuters (über onvista), dpa (über Jüdische Allgemeine), Euronews, Salzburger Nachrichten, DWDL, teltarif, t-online, amtliches Wahlergebnis Sachsen-Anhalt 2026
 Stand: 16.12.2026 · Modell vereinfacht, Sitzordnung nicht original
