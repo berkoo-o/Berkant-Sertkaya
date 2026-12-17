@@ -7,7 +7,7 @@
     {
       "name": "Rundfunkvertraege_kuendigen_Sachsen_Anhalt",
       "query": "?fps=60",
-      "frames": 3899,
+      "frames": 3898,
       "audio": [
         {
           "file": "mix_rundfunk_music.flac",
