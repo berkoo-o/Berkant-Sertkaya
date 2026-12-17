@@ -20,6 +20,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
   - TikTok hat kein Titelfeld, sondern nur die Beschreibung. Deshalb gibt es keinen TikTok-Titel; der erste Satz der Beschreibung übernimmt die Aufgabe der Überschrift.
   - Zu jedem Video gehört auch eine Facebook-Beschreibung.
   - Die Beschreibungen für Instagram und YouTube waren zu lang. Sie sollen kürzer sein, aber nicht zu knapp: etwa drei bis fünf Sätze (rund 400 bis 700 Zeichen), dann die Frage an die Zuschauer, Quellen, Stand und wenige Hashtags.
+  - Hashtags (Wunsch vom 17.12.2026): Bei TikTok, Instagram und Facebook sind jeweils höchstens 5 Hashtags erlaubt, #function mitgezählt. Bei YouTube dürfen es 7 bis 8 sein.
 - Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
 
 ## Ablauf und Freigaben

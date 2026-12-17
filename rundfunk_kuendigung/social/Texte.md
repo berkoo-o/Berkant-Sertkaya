@@ -13,7 +13,7 @@ A: richtiger Schritt oder B: Fehler? Antworte mit A oder B 👇
 Quellen: ZDFheute, Tagesspiegel, dpa, Euronews, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
 
-#function #rundfunkbeitrag #gez #sachsenanhalt #landtag #afd #bsw #mdr #ard #zdf
+#function #rundfunkbeitrag #gez #sachsenanhalt #landtag
 ```
 
 ## Instagram
@@ -29,7 +29,7 @@ A: richtiger Schritt oder B: Fehler? Antworte mit A oder B 👇
 Quellen: ZDFheute, Tagesspiegel, dpa, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
 
-#function #rundfunkbeitrag #gez #sachsenanhalt #landtag #afd #bsw #mdr
+#function #rundfunkbeitrag #gez #sachsenanhalt #landtag
 ```
 
 ## Facebook
@@ -41,7 +41,7 @@ Ein richtiger Schritt oder ein Fehler? Schreib A (richtig) oder B (Fehler) in di
 Quellen: ZDFheute, Tagesspiegel, dpa, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
 
-#function #rundfunkbeitrag #sachsenanhalt
+#function #rundfunkbeitrag #gez #sachsenanhalt #landtag
 ```
 
 ## YouTube-Titel
@@ -60,7 +60,7 @@ A: richtiger Schritt oder B: Fehler? Antworte mit A oder B in den Kommentaren.
 Quellen: ZDFheute, Tagesspiegel, Reuters, dpa, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
 
-#function #rundfunkbeitrag #gez #sachsenanhalt
+#function #rundfunkbeitrag #gez #sachsenanhalt #landtag #mdr #ard #zdf
 ```
 
 ## Angepinnter Kommentar
