@@ -6,8 +6,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from mix import Mix, snd, cut
 E = 'israel/sfx/epidemic/'
 OUT, END_V = 55.49, 58.49            # wie OUT0 und END_V in src/bahn.js (TM.end + 0.45, + 3 s)
+# Musik wählbar: python3 audio_bahn.py [fragment|radar|aero|coast] (Standard „Fragment“); eine andere als die gewählte schreibt mix_bahn_<name>_*.flac als Hörprobe
+MUSIC = {'fragment': (E + 'music_fragment.48k.wav', 0.0), 'radar': (E + 'music_radar_focus.48k.wav', 0.0),
+         'aero': (E + 'music_aero.48k.wav', 0.0), 'coast': ('wirecard/sfx/epidemic/music_coast_phase.48k.wav', 20.0)}
+CHOSEN = 'fragment'
+PICK = next((a for a in sys.argv[1:] if a in MUSIC), CHOSEN)
+NAME = 'bahn' if PICK == CHOSEN else 'bahn_' + PICK
 m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks.48k.wav', 'pop': E + 'pop.48k.wav',
-                           'glock': E + 'glock.48k.wav', 'music': E + 'music_fragment.48k.wav'})
+                           'glock': E + 'glock.48k.wav', 'music': MUSIC[PICK][0]})
 one = lambda f, at, g, d=0.6: m.add(cut(snd(E + f + '.48k.wav'), 0.0, d, 0.002, 0.08), at, g)
 # Zeiten wie in src/bahn.js (TM = Wortanfänge, PANS = Kamerafahrten)
 TM = dict(fuenf=0.96, punkt1=4.04, ausfall=10.12, novem=13.44, netz=22.2, kritik=26.08, hebeln=34.8, bau=37.92, verspaeteter=45.28, naechsten=46.4, y2029=49.6, frage=51.49)
@@ -27,8 +33,8 @@ m.click(TM['verspaeteter'] - 0.07, 0.055, 0); m.click(TM['verspaeteter'] + 0.48,
 m.add(cut(snd(E + 'glock.48k.wav'), 0.0, 1.6, 0.002, 0.6), TM['y2029'], 0.045)   # die Sonne „2029“ steht über den Bergen
 m.click(TM['frage'] + 0.23, 0.065, 1)            # „+ ?“ klappt am Signal herunter
 m.outro()
-m.write('bahn', voice='voice/voice.mp3')
+m.write(NAME, voice='voice/voice.mp3', music_start=MUSIC[PICK][1])
 # auf −14 LUFS anheben (der Kompressor in mix.py landet etwa 1 dB darunter)
-_TMP = os.path.join(tempfile.gettempdir(), '_bahn.flac')
+_TMP = os.path.join(tempfile.gettempdir(), f'_{NAME}.flac')
 for k in ('music', 'fx'):
-    f = f'mix_bahn_{k}.flac'; subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-af', 'volume=1.6dB,aresample=192000,alimiter=limit=0.84:attack=3:release=60:level=false,aresample=48000', '-ar', '48000', '-c:a', 'flac', '-sample_fmt', 's32', _TMP], check=True); os.replace(_TMP, f)
+    f = f'mix_{NAME}_{k}.flac'; subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-af', 'volume=1.6dB,aresample=192000,alimiter=limit=0.84:attack=3:release=60:level=false,aresample=48000', '-ar', '48000', '-c:a', 'flac', '-sample_fmt', 's32', _TMP], check=True); os.replace(_TMP, f)
