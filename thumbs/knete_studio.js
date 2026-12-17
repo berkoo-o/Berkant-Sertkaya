@@ -1101,6 +1101,48 @@ MOTIFS.rundfunk_la = () => {   // Sachsen-Anhalt will die Rundfunkverträge kün
   VIEW = {az: -0.2, el: 0.42, fov: 24};
 };
 
+MOTIFS.bahn = () => {   // Warum ist die Bahn so oft zu spät?: Knete-ICE am Bahnsteig, Bahnhofsuhr 17:47, rotes Schild „+5“ am Uhrarm (roter Faden wie im Video), rotes Signal
+  plinth(2.6, 1.75, [[-1, -1], [1, 1], [1, -1]]);
+  // Gleis: Schotterbett, Schwellen, zwei Schienen
+  const GZ = 0.12;
+  add(S, rbox(2.42, 0.05, 0.62, 0.025), clay(0xcdbb98, {bumpScale: 1.6}), 0, 0.025, GZ);
+  for (let x = -1.12; x <= 1.13; x += 0.16) add(S, rbox(0.07, 0.035, 0.56, 0.012), clay(0x8a6f58, {bumpScale: 1.0}), x, 0.065, GZ);
+  for (const z of [-0.17, 0.17]) add(S, rbox(2.38, 0.03, 0.035, 0.01), clay(0x8d9098, {roughness: 0.45, metalness: 0.35, bumpScale: 0.4}), 0, 0.095, GZ + z);
+  // Bahnsteig hinten mit heller Kante
+  add(S, rbox(2.42, 0.16, 0.46, 0.04), clay(0xd9d2c4, {bumpScale: 1.2}), 0, 0.08, -0.53); add(S, rbox(2.42, 0.025, 0.06, 0.01), clay(0xf6f1e4, {bumpScale: 0.6}), 0, 0.17, -0.31);
+  // ICE: weißer Wagenkasten, lange runde Nase nach rechts, Fensterband, roter Streifen, Drehgestelle
+  const T = grp(S, -0.08, 0.11, GZ), white = clay(0xf7f5f0, {bumpScale: 1.0}), ink = clay(0x2c333c, {bumpScale: 0.5, roughness: 0.4});
+  for (const x of [-0.8, 0.22]) {add(T, rbox(0.46, 0.08, 0.3, 0.03), clay(0x46474a, {bumpScale: 0.6}), x, 0.04, 0); for (const dx of [-0.13, 0.13]) for (const z of [-0.15, 0.15]) {const w = add(T, new THREE.CylinderGeometry(0.05, 0.05, 0.03, 20), clay(0x2b2c2e, {bumpScale: 0.4}), x + dx, 0.05, z); w.rotation.x = PI / 2;}}
+  add(T, rbox(1.5, 0.36, 0.36, 0.12), white, -0.42, 0.27, 0);
+  {const n = add(T, new THREE.SphereGeometry(0.18, 40, 28), white, 0.33, 0.25, 0); n.scale.set(3.2, 1.0, 1.0);}
+  add(T, rbox(1.3, 0.085, 0.012, 0.03), ink, -0.45, 0.36, 0.182); add(T, rbox(1.3, 0.085, 0.012, 0.03), ink, -0.45, 0.36, -0.182);
+  {const w = add(T, new THREE.SphereGeometry(0.1, 32, 20), ink, 0.47, 0.375, 0); w.scale.set(1.7, 0.6, 1.72);}
+  add(T, rbox(1.42, 0.03, 0.012, 0.012), redClay(), -0.42, 0.18, 0.182); {const r = add(T, rbox(0.5, 0.028, 0.012, 0.012), redClay(), 0.33, 0.165, 0.17); r.rotation.z = -0.08;}
+  for (const x of [-1.0, -0.2]) add(T, rbox(0.012, 0.32, 0.37, 0.004), clay(0xd6d2c8, {bumpScale: 0.4}), x, 0.27, 0);
+  add(T, new THREE.SphereGeometry(0.022, 14, 10), clay(0xfff2c4, {emissive: 0xfff2c4, emissiveIntensity: 0.6}), 0.86, 0.19, 0.06);
+  // Bahnhofsuhr auf dem Bahnsteig: 17:47, am Arm hängt das rote Schild „+5“
+  {const C = grp(S, 0.78, 0.17, -0.58); const steel = clay(0x5d6670, {roughness: 0.45, metalness: 0.3, bumpScale: 0.4});
+    add(C, new THREE.CylinderGeometry(0.025, 0.03, 1.05, 14), steel, 0, 0.525, 0);
+    const F = grp(C, 0, 1.2, 0.0); add(F, new THREE.CylinderGeometry(0.2, 0.2, 0.06, 40), steel, 0, 0, 0).rotation.x = PI / 2;
+    decal(F, 0.36, 0.36, tex(360, 360, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(w / 2, h / 2, 176, 0, PI * 2); g.fill(); g.fillStyle = '#2a2a2a';
+      for (let i = 0; i < 60; i++) {g.save(); g.translate(w / 2, h / 2); g.rotate(i * PI / 30); if (i % 5) g.fillRect(-2, -164, 4, 12); else g.fillRect(-6, -168, 12, 32); g.restore();}
+      const hand = (a, len, wd) => {g.save(); g.translate(w / 2, h / 2); g.rotate(a); g.fillRect(-wd / 2, -len, wd, len + 18); g.restore();};
+      hand((17.783 % 12) / 12 * 2 * PI, 92, 16); hand(47 / 60 * 2 * PI, 136, 10); g.beginPath(); g.arc(w / 2, h / 2, 12, 0, PI * 2); g.fill();}), 0, 0, 0.032, {bump: 0.1});
+    add(C, rbox(0.34, 0.03, 0.03, 0.01), steel, -0.17, 0.93, 0.0);
+    const G = grp(C, -0.3, 0.915, 0.02); add(G, rbox(0.012, 0.06, 0.012, 0.004), clay(0x6b6f73), 0, -0.03, 0);
+    add(G, rbox(0.3, 0.19, 0.035, 0.03), redClay(), 0, -0.16, 0);
+    decal(G, 0.26, 0.15, tex(520, 300, (g, w, h) => T2(g, '+5', w / 2, h / 2 + 10, '800 210px "Inter Tight"', '#ffffff')), 0, -0.16, 0.019, {bump: 0.1});}
+  // Signal hinten links: Mast, dunkler Schirm, rotes Licht leuchtet
+  {const G = grp(S, -1.05, 0.17, -0.55); add(G, new THREE.CylinderGeometry(0.022, 0.026, 0.8, 12), clay(0x5d6670, {roughness: 0.45, metalness: 0.3}), 0, 0.4, 0);
+    add(G, rbox(0.14, 0.26, 0.08, 0.03), clay(0x2c333c, {bumpScale: 0.5}), 0, 0.88, 0);
+    add(G, new THREE.SphereGeometry(0.035, 16, 12), clay(0xff3b45, {emissive: 0xE01E2B, emissiveIntensity: 0.9}), 0, 0.94, 0.04); add(G, new THREE.SphereGeometry(0.032, 16, 12), clay(0x43484e), 0, 0.83, 0.04);}
+  // wartende Knetfiguren am Bahnsteig
+  for (const [x, col, s] of [[0.3, 0x7a6aa0, 1.0], [0.5, 0x5f8fb5, 0.85]]) {const P = grp(S, x, 0.17, -0.64); P.scale.setScalar(s);
+    add(P, rbox(0.13, 0.26, 0.1, 0.05), clay(col), 0, 0.2, 0); add(P, new THREE.SphereGeometry(0.065, 20, 14), clay(0xe0b48f), 0, 0.4, 0);
+    for (const dx of [-0.035, 0.035]) add(P, rbox(0.045, 0.1, 0.05, 0.02), clay(0x3d4350), dx, 0.05, 0);}
+  VIEW = {az: -0.38, el: 0.36, fov: 24};
+};
+
 // ------------------------------------------------------------------ build, light, frame, render
 await (MOTIFS[MOT] || MOTIFS.gesetze)();
 const box = new THREE.Box3().setFromObject(S), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());

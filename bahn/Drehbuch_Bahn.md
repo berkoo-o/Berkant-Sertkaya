@@ -36,7 +36,7 @@ Stand: 17.12.2026 · Look: Landschaft aus Papierschichten (Stil 3, `bahn/stiltes
 [curious] Dieser Zug ist fünf Minuten zu spät. Für die Bahn ist er trotzdem pünktlich. [explaining] Denn pünktlich heißt bei der Bahn: weniger als sechs Minuten Verspätung. Und Züge, die ganz ausfallen, zählen in dieser Quote gar nicht mit. [short pause] Trotzdem war im November nur gut jeder zweite Fernzug pünktlich, nämlich fünfundfünfzig Prozent. [curious] Woran liegt das? Meistens nicht am Zug, sondern am Netz. Laut Bahn gehen rund achtzig Prozent der Verspätungen darauf zurück, Kritiker halten den Wert allerdings für zu hoch. [explaining] Jedes zweite der rund viertausend Stellwerke müsste erneuert werden, und Hunderte arbeiten noch mechanisch, mit Hebeln und Drahtseilen. Dazu kommen in diesem Jahr mehr als achtundzwanzigtausend Baustellen. Und weil sich Fernzüge, Regionalzüge und Güterzüge oft dieselben Gleise teilen, zieht ein verspäteter Zug die nächsten mit. [short pause] Spürbar besser werden soll es erst ab zweitausendneunundzwanzig. [warm] Was war deine längste Verspätung? Schreib die Minuten in die Kommentare.
 ```
 
-Geplant sind zwei Takes über ElevenLabs („Tom Magic“, eleven_v4), Wortzeiten in `voice/words.json`.
+Zwei Takes über ElevenLabs („Tom Magic“, eleven_v4), genommen ist Take 1 (55,0 s, etwas ruhiger, natürlichere Pausen). Wortzeiten in `voice/words.json`, beide Takes mit Transkript in `voice/`.
 
 ## E – Szenenplan
 
@@ -64,14 +64,29 @@ Nicht nötig, das Video wird komplett in Three.js gebaut.
 
 ## H – Übergänge und Sounddesign
 
-- Musik leise unter der Stimme, −14 LUFS, Mischung über `kit/mix.py`
-- Übergänge mit `whoosh` und `clicks` aus `paket-test/sfx_epidemic/`
-- Papiergeräusche (Rascheln, Klappen) und Zuggeräusche aus Epidemic Sound, nur an Schlüsselstellen
-- Liste in `SOUNDS.md`
+- Musik „Fragment“ (Epidemic) leise unter der Stimme, −14 LUFS, Mischung über `kit/mix.py` (`bahn/audio_bahn.py`)
+- Whoosh: ICE fährt ein, Karte „55 %“ fällt, vier Kamerafahrten, Outro
+- Klicks: Schilder „+5“, „Störung“, „+5/+12/+19“, „+ ?“, Tafel „fällt aus“, Weichenlampe grün
+- Pop: „pünktlich ✓“, Baustellenschilder (ein Ton für alle)
+- Stellwerk: Hebel rastet ein (leiser Klack), Signalarm knarrt beim Hochgehen
+- Glockenspiel: Sonne „2029“
+- Ohne Ton: Züge hüpfen, Wolken, Vögel, Schafe
+- Epidemic-Downloads am 17.12.2026 gesperrt („keine Berechtigung“), deshalb nur schon vorhandene Epidemic-Geräusche; Liste in `SOUNDS.md`
 
 ## I – TikTok-Beschreibung und Hashtags
 
-TikTok hat kein Titelfeld, deshalb gibt es nur die Beschreibung. Sie steht mit den Texten für Instagram, Facebook, YouTube und den angepinnten Kommentar in `bahn/social/Texte.md` (folgt nach der Stimme).
+TikTok hat kein Titelfeld, deshalb gibt es nur die Beschreibung. Sie steht mit den Texten für Instagram, Facebook, YouTube und den angepinnten Kommentar in `bahn/social/Texte.md`.
+
+```
+Für die Bahn ist ein Zug mit fünf Minuten Verspätung noch pünktlich. Trotzdem kam im November nur gut jeder zweite Fernzug pünktlich an, und schuld ist meistens nicht der Zug, sondern das Netz: alte Stellwerke, mehr als 28.000 Baustellen und volle Gleise. 🚆
+
+Was war deine längste Verspätung? Schreib die Minuten in die Kommentare.
+
+Quellen: Deutsche Bahn, DB InfraGO, dpa, Stuttgarter Zeitung
+Stand: 17.12.2026 · Modell vereinfacht
+
+#function #deutschebahn #bahn #verspätung #zug
+```
 
 ## Faktencheck mit Quellen
 

@@ -23,7 +23,7 @@ const flip = (v, t0) => {const u = v - t0; if (u < 0) return -PI / 2; return -PI
 const DEF = {fuenf: 0.75, punkt1: 3.3, sechs: 7.0, ausfall: 9.6, novem: 13.0, f55: 16.4, woran: 18.1, netz: 21.0, achtzig: 22.6, kritik: 25.1, hoch: 27.3, stellw: 30.2, hebeln: 34.0, draht: 34.6,
   bau: 37.6, fern: 40.0, regio: 40.9, gueter: 41.9, verspaeteter: 44.3, naechsten: 45.3, besser: 46.9, y2029: 49.5, frage: 51.0, end: 55.0};
 const TM = {...DEF};
-if (WORDS) {const W_ = WORDS.filter(w => !/^\[.*\]$/.test(w.text)), norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
+if (WORDS) {const W_ = WORDS.filter(w => !/^\[|\]$/.test(w.text)), norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const at = (word, n = 0, end = false) => {let k = -1; for (const w of W_) if (norm(w.text).startsWith(word) && ++k === n) return end ? w.end : w.start; console.error('word not found', word, n); return null;};
   Object.assign(TM, {fuenf: at('fünf'), punkt1: at('pünktlich'), sechs: at('sechs'), ausfall: at('ausfallen'), novem: at('november'), f55: at('fünfundfünfzig'), woran: at('woran'), netz: at('netz', 0, true),
     achtzig: at('achtzig'), kritik: at('kritiker'), hoch: at('hoch', 0, true), stellw: at('stellwerke'), hebeln: at('hebeln'), draht: at('drahtseilen', 0, true), bau: at('achtundzwanzigtausend'),
@@ -316,7 +316,7 @@ for (const [x, s, f] of [[-1.05, 1.0, 1], [1.55, 0.85, -1], [3.05, 0.95, 1], [5.
   SHEEP.push(H);}
 
 // ------------------------------------------------------------------ motion: camera, ICE
-const PANS = [[TM.woran - 0.15, TM.woran + 1.45], [TM.hoch + 0.3, TM.hoch + 1.8], [TM.draht + 0.35, TM.draht + 1.85], [TM.fern - 0.85, TM.fern + 0.65]];
+const PANS = [[TM.woran - 0.15, TM.woran + 1.45], [TM.hoch + 0.3, TM.hoch + 1.8], [TM.draht + 0.35, TM.draht + 1.85], [TM.bau + 1.1, TM.fern + 0.1]];
 const camX = v => {let x = CX[0]; PANS.forEach(([a, b], i) => {x += (CX[i + 1] - CX[i]) * smr(seg(v, a, b));}); return x;};
 const iceX = v => {if (v < PANS[0][0]) {const u = seg(v, -VO, 1.35); return NA - 2.2 * (1 - u) * (1 - u);} return Math.min(camX(v) + 0.3, ND);};
 
@@ -328,7 +328,7 @@ const TITLES = [[-1, TM.punkt1 + 0.75, 'Warum ist die Bahn so oft zu spät?'],
   [TM.frage - 0.15, OUT0 + 0.3, 'Was war deine längste Verspätung?<small>Schreib die Minuten in die Kommentare</small>']];
 const NUMS = [[TM.punkt1 + 0.9, TM.ausfall + 2.4, '5:59', 'Minuten Verspätung gelten bei der Bahn<br>noch als pünktlich'],
   [TM.novem - 0.3, PANS[0][0], '55 %', 'der Fernzüge waren im November 2026 pünktlich'],
-  [TM.netz - 0.3, PANS[1][0], '80 %', 'der Verspätungen kommen laut Bahn vom Netz,<br>Kritiker halten den Wert für zu hoch'],
+  [TM.achtzig - 0.35, PANS[1][0], '80 %', 'der Verspätungen kommen laut Bahn vom Netz,<br>Kritiker halten den Wert für zu hoch'],
   [TM.stellw - 0.6, PANS[2][0] + 0.2, '2.000', 'von rund 4.000 Stellwerken<br>müssten erneuert werden'],
   [TM.bau - 0.3, PANS[3][0], '28.000', 'Baustellen im Jahr 2026'],
   [TM.y2029 - 0.4, TM.frage - 0.25, '2029', 'erst dann soll es spürbar besser werden']];
@@ -339,7 +339,7 @@ const SUBS = (() => {if (!WORDS) return []; const groups = ['Dieser Zug ist fün
   ['Laut Bahn gehen rund 80 Prozent', 6], 'der Verspätungen darauf zurück,', 'Kritiker halten den Wert', 'allerdings für zu hoch.', ['Jedes zweite der rund 4.000 Stellwerke', 6], 'müsste erneuert werden,', 'und Hunderte arbeiten noch mechanisch,', 'mit Hebeln und Drahtseilen.',
   'Dazu kommen in diesem Jahr', ['mehr als 28.000 Baustellen.', 4], 'Und weil sich Fernzüge, Regionalzüge', 'und Güterzüge oft dieselben Gleise teilen,', 'zieht ein verspäteter Zug die nächsten mit.', 'Spürbar besser werden soll es', ['erst ab 2029.', 3],
   'Was war deine längste Verspätung?', 'Schreib die Minuten in die Kommentare.'];
-  const W_ = WORDS.filter(w => !/^\[.*\]$/.test(w.text)); let i = 0;
+  const W_ = WORDS.filter(w => !/^\[|\]$/.test(w.text)); let i = 0;
   const out = groups.map(g => {const txt = Array.isArray(g) ? g[0] : g, n = Array.isArray(g) ? g[1] : g.split(' ').length, a = W_[i].start, b = W_[Math.min(W_.length, i + n) - 1].end; i += n; return [a - 0.05, b + 0.25, txt];})
     .map((s, k, all) => k < all.length - 1 ? [s[0], all[k + 1][0] - s[1] < 0.15 ? all[k + 1][0] : s[1], s[2]] : s);
   if (i !== W_.length) console.error('subtitle word count', i, W_.length); return out;})();
@@ -380,7 +380,7 @@ function setT(v) {
   // B: switch lamp red until the worker has fixed it, crack fades, the worker's arm works
   const fixed = sm(seg(v, TM.kritik + 0.8, TM.kritik + 1.3)); swLampR.emissive.setHex(fixed > 0.5 ? 0x2fe07a : 0xff1c2a); swLampR.emissiveIntensity = 1.6 * (fixed > 0.5 ? 1 : 0.55 + 0.45 * (Math.sin(v * 6) > 0 ? 1 : 0.25));
   CRACK.children.forEach(c => {c.material.opacity = 1 - fixed;}); CRACK.visible = fixed < 0.999;
-  setTag(TAGB, v, TM.netz - 0.05, TM.kritik + 1.45);
+  setTag(TAGB, v, TM.netz - 0.45, TM.kritik + 1.45);
   ARM.rotation.z = (1 - fixed) * 0.35 * Math.sin(v * 7.5) * seg(v, TM.netz - 0.3, TM.netz + 0.2);
   // C: lever 4 is pulled, the semaphore arm rises
   const pull = eio(seg(v, TM.hebeln - 0.05, TM.hebeln + 0.45)); LEVERS[4].rotation.z = 0.18 - 0.52 * pull; SARM.rotation.z = 0.78 * back(seg(v, TM.hebeln + 0.25, TM.hebeln + 0.85));
