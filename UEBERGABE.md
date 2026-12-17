@@ -181,7 +181,7 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 2. **Blitzer:** Die Stelle bei etwa 60 Sekunden korrigieren, wo die Ampel den Polizisten kurz verdeckt. Den Abschnitt neu rendern und einsetzen, prüfen und schicken.
 3. **Thumbnails:** entscheiden, ob künftig das 3D-Modell aus dem Video oder Knete das Motiv ist. Danach wird `CLAUDE.md` angepasst.
 4. **Ordnungsruf:** entscheiden, ob „Arschloch“ in der YouTube-Beschreibung ausgeschrieben bleibt.
-5. **Rundfunkverträge Sachsen-Anhalt:** fertig gerendert (17.12.2026). Offen sind noch das Thumbnail und, wenn möglich, ein Abgleich der zwei nicht direkt belegten Punkte mit einem Artikel (wer dagegen stimmte, Termin 2029 oder 2030).
+5. **Rundfunkverträge Sachsen-Anhalt:** fertig gerendert (17.12.2026, neu ohne Logo unten links), Thumbnail `rundfunk_la` und Texte fertig. Offen ist nur noch, wenn möglich, ein Abgleich der zwei nicht direkt belegten Punkte mit einem Artikel (wer dagegen stimmte, Termin 2029 oder 2030).
 6. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
 
 ## 9. Ideenspeicher
