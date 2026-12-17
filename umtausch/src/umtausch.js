@@ -102,7 +102,7 @@ const DRAWER = grp(D, -0.12, 0.36, -0.04);
 {add(DRAWER, rbox(0.8, 0.17, 0.03, 0.03), clay(0xcde6b8), 0, 0, 0); add(DRAWER, new THREE.SphereGeometry(0.022, 12, 10), clay(PAL.cream), 0, 0, 0.025);
   const wm = clay(0xb9d6a2); add(DRAWER, rbox(0.72, 0.015, 0.3, 0.006), wm, 0, -0.065, -0.165); for (const sx of [-1, 1]) add(DRAWER, rbox(0.015, 0.12, 0.3, 0.006), wm, sx * 0.355, -0.01, -0.165);
   add(DRAWER, rbox(0.72, 0.12, 0.015, 0.006), wm, 0, -0.01, -0.31);}
-const CARD = grp(D, -0.12, 0.48, 0.12); const CARDI = grp(CARD);
+const CARD = grp(D, -0.12, 0.4, 0.1); const CARDI = grp(CARD);
 const CARDM = clay(0xfbf3df, {bumpScale: 1}); add(CARDI, rbox(0.5, 0.3, 0.016, 0.02), CARDM, 0, 0, 0);
 const CARDT = decal(CARDI, 0.48, 0.28, tex(480, 280, (g, w, h) => {T2(g, 'GUTSCHEIN', 26, 62, '800 54px "Inter Tight"', INK, 'left'); T2(g, '50 €', 26, 150, '800 84px "Inter Tight"', INK, 'left');
   T2(g, 'gekauft 2023', 26, 232, '600 34px Poppins', '#6b6680', 'left');}), 0, 0, 0.0095);
@@ -118,12 +118,12 @@ S.updateMatrixWorld(true);
 const wx = (G, x, y, z) => G.localToWorld(V3(x, y, z));
 const P = (G, arr) => arr.map(p => wx(G, ...p));
 const ptsA = P(A, [[-0.9, 0, 0.6], [0.95, 0, 0.6], [-0.85, 1.32, -0.55], [0.95, 1.32, -0.55], [-0.9, 0, -0.55], [0.98, 1.36, 0.62], [0.98, 0.7, 0.62]]);
-const ptsR = P(A, [[0.25, 0.3, 0.62], [1.0, 0.3, 0.62], [0.3, 1.42, 0.62], [1.0, 1.42, 0.62], [0.0, 0.0, 0.42]]);
+const ptsR = P(A, [[0.25, 0.3, 0.62], [1.0, 0.3, 0.62], [0.3, 1.42, 0.62], [1.0, 1.42, 0.62], [-0.05, 0.0, 0.42], [-0.56, 1.33, -0.23], [-0.56, 1.07, -0.23]]);
 const ptsB = P(B, [[-0.8, 0, 0.55], [0.95, 0, 0.55], [-0.6, 1.13, -0.6], [0.6, 1.13, -0.6], [0.95, 0.5, 0.4]]);
 const ptsC = P(C, [[-0.85, 0, 0.55], [0.85, 0, 0.55], [-0.6, 0.4, -0.4], [0.8, 0.6, -0.26], [-0.85, 0.5, 0.3]]);
 const ptsD = P(D, [[-0.6, 0, 0.5], [0.8, 0, 0.5], [-0.6, 0.65, -0.45], [0.8, 0.65, -0.45], [-0.4, 0.66, 0.12], [0.2, 0.66, 0.12]]);
 const ptsW = [V3(-4.9, -0.36, 1.45), V3(4.9, -0.36, 1.45), V3(-4.9, 0, -1.45), V3(4.9, 0, -1.45), V3(-3.5, 1.35, -0.8), V3(3.5, 0.7, -0.6), V3(0, 0.9, -1.4)];
-const FA0 = fit(ptsA, -12, 14), FA = fit(ptsA, -8, 16), FR = fit(ptsR, -8, 14), FB = fit(ptsB, -8, 14), FC = fit(ptsC, -10, 20), FD = fit(ptsD, -8, 16), FW = fit(ptsW, -36, 26, {y0: 560}), FO = fit(ptsW, -36, 24, {y0: 640, y1: 1300});
+const FA0 = fit(ptsA, -12, 14), FA = fit(ptsA, -8, 16), FR = fit(ptsR, -8, 14), FB = fit(ptsB, -8, 14), FC = fit(ptsC, -10, 20), FD = fit(ptsD, -26, 18), FW = fit(ptsW, -36, 26, {y0: 560}), FO = fit(ptsW, -36, 24, {y0: 640, y1: 1300});
 const CAM = [K(0, FA0, 1.0), K(3.4, FA0, 0.95), K(4.4, FA), K(10.3, FA, 0.97), K(11.7, FR), K(14.8, FR, 0.96), K(16.1, FB), K(25.3, FB, 0.93), K(26.3, FC), K(31.1, FC, 0.93), K(32.1, FD), K(39.3, FD, 0.94),
   K(40.6, FW), K(OUT0, FW, 0.97), K(OUT0 + 1.0, FO), K(END_V + 1, FO)];
 const camAt = makeCam(CAM);
@@ -157,15 +157,15 @@ function setT(v) {
     arm(CLERK, 1, 0.1 + 0.9 * sm(seg(v, 0.75, 1.1)) * (1 - sm(seg(v, 1.4, 1.75)))); arm(CLERK, -1, 0.1 + 0.8 * sm(seg(v, 8.6, 9.0)) * (1 - sm(seg(v, 9.6, 10.0))));
     arm(BUYER, -1, 0.1 + 0.7 * sm(seg(v, 0.0, 0.3)) * (1 - sm(seg(v, 0.85, 1.2))) + 0.9 * sm(seg(v, 3.1, 3.45)) * (1 - sm(seg(v, 4.3, 4.7))));
     BUYER.head.rotation.x = v > 2.0 && v < 2.9 ? 0.12 * Math.sin(PI * seg(v, 2.0, 2.9)) : 0;}
-  {const p = popIn(v, 4.15, 0.45) * (1 - sm(seg(v, 15.0, 15.4))); SIGNA.G.scale.setScalar(Math.max(1e-3, p)); SIGNA.G.visible = p > 0.002;
+  {const p = popIn(v, 4.15, 0.45) * (1 - sm(seg(v, 9.95, 10.35))); SIGNA.G.scale.setScalar(Math.max(1e-3, p)); SIGNA.G.visible = p > 0.002;
     const f = eio(seg(v, 6.35, 6.95)), st = seg(v, 6.95, 7.55); SIGNA.Rr.rotation.x = -f * PI + Math.sin(v * 2.4) * 0.04 * (1 - f) + Math.sin(st * PI * 2) * 0.08 * (1 - st);}
   {const p = popIn(v, 3.15, 0.4) * (1 - sm(seg(v, 14.95, 15.35))); RC.scale.setScalar(Math.max(1e-3, p)); RC.visible = p > 0.002; RCI.position.y = 0.012 * Math.sin(v * 1.9); RCI.rotation.z = 0.03 * Math.sin(v * 1.3);
     const s = sm(seg(v, 12.7, 13.0)); STAMP.material.opacity = s; STAMP.scale.setScalar(1 + 0.35 * (1 - back(seg(v, 12.7, 13.05))) * (s > 0 ? 1 : 0));}
   // B: the sign pops on „vierzehn“, the parcel drops on „Paket“, the sign flips on „Ende Januar“, the arrow draws on „zurückgeben“
   {const p = popIn(v, 17.15, 0.45); SIGNB.G.scale.setScalar(Math.max(1e-3, p)); SIGNB.G.visible = p > 0.002;
     const f = eio(seg(v, 23.85, 24.45)), st = seg(v, 24.45, 25.05); SIGNB.Rr.rotation.x = -f * PI + Math.sin(v * 2.4) * 0.04 * (1 - f) + Math.sin(st * PI * 2) * 0.08 * (1 - st);
-    const d = seg(v, 19.95, 20.4), bo = seg(v, 20.4, 20.8); PARCEL.visible = v > 19.9; PARCEL.position.y = 0.04 + (1 - d * d) * 1.5 + Math.sin(PI * bo) * 0.06 * (1 - bo);
-    const sq = Math.sin(PI * seg(v, 20.38, 20.55)) * 0.12; PARCEL.scale.set(1 + sq * 0.5, 1 - sq, 1 + sq * 0.5);
+    const d = seg(v, 19.95, 20.4), bo = seg(v, 20.4, 20.8); PARCEL.visible = v > 19.9; PARCEL.position.y = 0.04 + (1 - d * d) * 0.75 + Math.sin(PI * bo) * 0.06 * (1 - bo);
+    const sq = Math.sin(PI * seg(v, 20.38, 20.55)) * 0.12, gr = Math.max(1e-3, eo(seg(v, 19.9, 20.15))); PARCEL.scale.set(gr * (1 + sq * 0.5), gr * (1 - sq), gr * (1 + sq * 0.5));
     const a = seg(v, 24.6, 25.35); ARROW.m.geometry.setDrawRange(0, Math.floor(a * ARROW.idx / 60) * 60); ARROW.m.visible = a > 0; ARROW.tip.visible = a >= 1; ARROW.tip.scale.setScalar(Math.max(1e-3, popIn(v, 25.3, 0.25)));}
   // C: the front right wheel comes off on „kaputt“ and rolls away, the car sags; the sign „2 JAHRE“ pops on „zwei Jahre“
   {const w = WHEELS[3], off = seg(v, 26.3, 26.75), roll = eo(seg(v, 26.6, 27.6)), fall = sm(seg(v, 27.4, 27.8));
@@ -174,8 +174,8 @@ function setT(v) {
     KID.head.rotation.x = 0.25 * sm(seg(v, 26.5, 26.9)); arm(KID, 1, 0.1 + 1.6 * sm(seg(v, 26.6, 27.0)) * (1 - sm(seg(v, 28.2, 28.6))));
     const p = popIn(v, 27.85, 0.45); SHIELD.scale.setScalar(Math.max(1e-3, p)); SHIELD.visible = p > 0.002;}
   // D: the drawer opens on „Schublade“, the gift card rises on „Gutscheine“, the calendar pops on „einunddreißigsten“, the card fades on „Dezember“
-  {DRAWER.position.z = -0.04 + 0.27 * eio(seg(v, 32.1, 32.8));
-    const r = eo(seg(v, 33.05, 33.75)), p = popIn(v, 33.05, 0.5); CARD.visible = v > 33.0; CARD.scale.setScalar(Math.max(1e-3, p)); CARD.position.y = 0.48 + 0.3 * r;
+  {DRAWER.position.z = -0.04 + 0.32 * eio(seg(v, 32.1, 32.8));
+    const r = eo(seg(v, 33.05, 33.75)), p = popIn(v, 33.05, 0.5); CARD.visible = v > 33.0; CARD.scale.setScalar(Math.max(1e-3, p)); CARD.position.y = 0.4 + 0.26 * r;
     const fade = sm(seg(v, 38.4, 39.1)); CARDI.rotation.x = -0.12 - 0.35 * fade + 0.02 * Math.sin(v * 1.7); CARD.position.y -= 0.06 * fade;
     CARDM.color.setHex(0xfbf3df).lerp(new THREE.Color(0xb9b5ae), fade); CARDT.material.opacity = 1 - 0.55 * fade;
     const c = popIn(v, 37.85, 0.45); CAL.scale.setScalar(Math.max(1e-3, c)); CAL.visible = c > 0.002;}
