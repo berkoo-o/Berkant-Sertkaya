@@ -199,7 +199,7 @@ const FOLDERS = FOLD.map((lines, i) => {const g = grp(G, FX0 + (i - 3) * (FW + F
   add(g, new THREE.TorusGeometry(0.0095, 0.003, 8, 18), M.mic, 0, 0.026, FD / 2 + 0.001, false);
   add(g, new THREE.PlaneGeometry(FW - 0.02, FD - 0.016).rotateX(-PI / 2), SHM, 0, FH + 0.0015, 0, false); return g;});
 // the folders stay put (a hop would push them through the dashed outline in front of them); they light up instead: one after the other on „alle sieben“, the „Beitrag“ folder on „18,36 Euro“
-const glow = (v, i) => 0.45 * sm(seg(v, 0.56, 0.66)) * (1 - sm(seg(v, 0.8, 1.6))) + (i === 6 ? 0.5 * sm(seg(v, TM.mdr, TM.mdr + 0.4)) * (1 - sm(seg(v, 43.5, 44.2))) : 0) + 0.6 * Math.sin(PI * seg(v, TM.sieben + 0.15 + i * 0.13, TM.sieben + 0.75 + i * 0.13)) + (i === 1 ? 0.62 * sm(seg(v, 8.0, 8.3)) * (1 - sm(seg(v, 9.35, 9.75))) : 0);
+const glow = (v, i) => 0.45 * sm(seg(v, 0.56, 0.66)) * (1 - sm(seg(v, 0.8, 1.6))) + (i === 6 ? 0.5 * sm(seg(v, TM.mdr, TM.mdr + 0.4)) * (1 - sm(seg(v, 43.5, 44.2))) : 0) + 0.6 * Math.sin(PI * seg(v, TM.sieben + 0.15 + i * 0.13, TM.sieben + 0.75 + i * 0.13)) + 0.6 * Math.sin(PI * seg(v, 4.85 + i * 0.11, 5.35 + i * 0.11)) + (i === 1 ? 0.62 * sm(seg(v, 8.0, 8.3)) * (1 - sm(seg(v, 9.35, 9.75))) : 0);
 // roter Faden: the stamp „GEKÜNDIGT“ hovers above the folders and never lands, a dashed outline marks where it would
 const REDM = new THREE.MeshBasicMaterial({color: 0xE01E2B, toneMapped: false}), DASHM = new THREE.MeshBasicMaterial({color: 0xE01E2B, toneMapped: false, transparent: true});
 const STW = 1.0, STD = 0.15, STAMP = grp(scene, FX0, 0, TBZ);
@@ -214,7 +214,7 @@ const DASH = grp(G, FX0, TOPY + FH + 0.005, TBZ);
   for (let i = 0; i < m; i++) for (const x of [-w / 2, w / 2]) add(DASH, new THREE.BoxGeometry(t, t, d / m * 0.56), DASHM, x, 0, -d / 2 + d * (i + 0.5) / m, false);}
 function stampGap(v) {let g = v < 0.62 ? lerp(0.5, 0.105, Math.pow(seg(v, -0.15, 0.62), 1.6)) : 0.105 + 0.055 * back(seg(v, 0.62, 1.45));   // hook: comes down, stops just above the folders, lifts off again
   const dip = sm(seg(v, 32.45, 33.25)) * (1 - sm(seg(v, 33.65, 34.6)));                                                                      // „noch nichts“: goes down once more and comes back up
-  g = lerp(g, 0.1, dip); return g + 0.011 * Math.sin(2 * PI * 0.32 * v) * seg(v, 1.5, 2.6) * (1 - dip);}
+  g -= 0.035 * Math.sin(PI * sm(seg(v, 5.95, 6.75))); g = lerp(g, 0.1, dip); return g + 0.011 * Math.sin(2 * PI * 0.32 * v) * seg(v, 1.5, 2.6) * (1 - dip);}
 // scales on the right end of the table (legally disputed)
 const SCX = 2.27, BEAMY = 0.2, SC = grp(G, SCX, TOPY, TBZ);
 add(SC, new THREE.CylinderGeometry(0.036, 0.042, 0.012, 24), M.brass, 0, 0.006, 0); add(SC, new THREE.CylinderGeometry(0.005, 0.0065, BEAMY, 10), M.brass, 0, BEAMY / 2, 0); add(SC, new THREE.SphereGeometry(0.011, 12, 8), M.brass, 0, BEAMY + 0.006, 0);
@@ -258,7 +258,7 @@ const TAB = [V3(1.04, 0, TBZ + 0.11), V3(2.4, 0, TBZ + 0.11), V3(1.04, 0.14, TBZ
 const HEM = [V3(-2.42, 0.3, TBZ), V3(2.43, 0.45, TBZ), V3(2.4, 0, TBZ + 0.11), V3(2.43, 0.42, -1.98), V3(-2.25, 0, -0.7), V3(2.25, 0, -0.7), V3(-1.5, 0.3, 0.6), V3(1.5, 0.3, 0.6), V3(0, 0.3, 1.1), V3(0, 0.3, -1.6), V3(-0.92, 1.3, Z0 + 0.15), V3(0.92, 1.3, Z0 + 0.15)];
 const F = {
   V0: fit(TAB, -9, 32, {x0: 46, x1: 1034, y0: 528, y1: 1388}),
-  V1: fit(TAB, -4, 33, {x0: 46, x1: 1034, y0: 528, y1: 1388}),
+  V1: fit(TAB, -4, 33, {x0: 46, x1: 1034, y0: 528, y1: 1388}), V1n: (f => ({...f, d: f.d * 0.89}))(fit(TAB, -4, 33, {x0: 46, x1: 1034, y0: 528, y1: 1388})),   // V1n: etwas näher, Ziel der Fahrt im Einstieg
   W: fit(ALL, 28, 46, {x0: 50, x1: 1030, y0: 690, y1: 1390}),
   W2: fit(ALL, 22, 51, {x0: 26, x1: 1054, y0: 560, y1: 1400}),
   V: fit(TAB, -4, 33, {x0: 46, x1: 1034, y0: 528, y1: 1388}),
@@ -266,7 +266,7 @@ const F = {
   Q: fit(ALL, 28, 46, {x0: 50, x1: 1030, y0: 560, y1: 1075}),
   Q2: fit(ALL, 30, 50, {x0: 140, x1: 940, y0: 650, y1: 1150})};
 const sst = u => u * u * u * (u * (u * 6 - 15) + 10), I3 = x => x * x * x * (1 - x / 2), flat = (r0, r1) => u => {const n = 1 - (r0 + r1) / 2; return (u < r0 ? r0 * I3(u / r0) : u > 1 - r1 ? n - r1 * I3((1 - u) / r1) : r0 / 2 + u - r0) / n;};
-const KEYS = [[0, 'V0', flat(0, 0.12)], [9.7, 'V1'], [11.7, 'W'], [20.3, 'W'], [22.1, 'W2'], [31.7, 'W2'], [33.3, 'V', flat(0.1, 0.1)], [43.9, 'V2'], [45.7, 'Q'], [OUT0, 'Q'], [END_V, 'Q2']];
+const KEYS = [[0, 'V0', flat(0, 0.3)], [7.0, 'V1n'], [9.7, 'V1n'], [11.7, 'W'], [20.3, 'W'], [22.1, 'W2'], [31.7, 'W2'], [33.3, 'V', flat(0.1, 0.1)], [43.9, 'V2'], [45.7, 'Q'], [OUT0, 'Q'], [END_V, 'Q2']];
 function camAt(v) {let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i++; const [ta, fa, ez = sst] = KEYS[i], [tb, fb] = KEYS[i + 1], u = ez(seg(v, ta, tb)), a = F[fa], b = F[fb];
   const t = a.t.clone().lerp(b.t, u), az = lerp(a.az, b.az, u) + Math.sin(v * 0.21) * 0.6, el = lerp(a.el, b.el, u), d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)) * (1 - 0.012 * Math.sin(v * 0.15));
   const A_ = az * PI / 180, E_ = el * PI / 180; cam.position.copy(t).add(V3(Math.cos(E_) * Math.sin(A_), Math.sin(E_), Math.cos(E_) * Math.cos(A_)).multiplyScalar(d)); cam.lookAt(t); cam.updateMatrixWorld();}
