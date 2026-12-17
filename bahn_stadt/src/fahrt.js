@@ -32,10 +32,18 @@ export function motion(t){
  const clear=train[2].back>5.85;
  const go=pan(t,51.25,56.15);
  const aim=start+1.25*pan(t,-.6,17.92)+12.55*pan(t,17.92,21.8)
-   +1.4*pan(t,27.28,30.05)+5.04*pan(t,35.46,37.82)+11.58*pan(t,39.46,43.32)
+   +1.4*pan(t,27.28,30.05)+5.04*pan(t,35.46,37.82)+2.68*pan(t,39.46,42.84)+8.90*pan(t,42.61,45.52)
    +1.16*pan(t,49.94,58.4);
  const tilt=pan(t,16.9,22.58)-pan(t,37.2,42.82);
- return {ice:ice-1.29+6.85*go,train,goods,clear,aim,tilt,front};
+ // Kurz längs der Gleise schauen, damit die Güterlok beim Wort „Güterzüge“
+ // mit dem Regionalzug und dem ICE im Bild bleibt.
+ const overview=pan(t,39.35,42.11)-pan(t,42.94,45.5);
+ return {ice:ice-1.29+6.85*go,train,goods,clear,aim,tilt,front,overview};
+}
+export function cameraPose(m){
+ const eye=[-12.42-4.9*m.overview,24.7-m.tilt*11.3-7.9*m.overview,4.38+m.tilt*2.35-1.6*m.overview];
+ const aim=[m.aim,.3+.44*m.tilt+.52*m.overview,-.03-.23*m.tilt-.60*m.overview];
+ return {eye,aim};
 }
 // Mindestabstand der projizierten Wagenumrisse per Separating Axis Theorem.
 function gap(A,B){

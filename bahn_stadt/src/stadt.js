@@ -8,7 +8,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {TM, end, frameTime, ui, sm, seg} from './ablauf.js';
-import {motion, branch, Z, collisions} from './fahrt.js';
+import {motion, cameraPose, branch, Z, collisions} from './fahrt.js';
 const query=new URLSearchParams(location.search);
 
 const W=1080,H=1920,PI=Math.PI,red=0xe01e2b,dark=0x172636,cream=0xfaf8f1,iron=0x405668,gold=0xffbc36;
@@ -51,6 +51,13 @@ function ice(p,x,z,len=5.1){
  const g=group(p,x,0,z);const pow=(q,t)=>Math.sign(q)*Math.pow(Math.abs(q),t);
  function skin(xx,b,offs=0){const h=height(xx), bot=.245+.21*(Math.max(0,1+xx/.99)**2),r=(h-bot)/2;return [xx,bot+r+pow(Math.cos(b),.58)*(r+offs),pow(Math.sin(b),.63)*(width(xx)+offs)]}
  surf(g,(a,b)=>skin(-len+(len-.0000001)*(1-(1-a)**2),2*b*PI),varnish,104,64);
+ // Die Rückwand schließt den Wagen auch beim freigestellten Titelmotiv.
+ surf(g,(a,b)=>{
+  const [,y,z]=skin(-len,2*b*PI);
+  return [-len,.8875+(y-.8875)*a,z*a];
+ },varnish,1,64);
+ box(g,-len-.017,.876,0,.056,1.005,.589,iron,.025);
+ box(g,-len-.052,.876,0,.021,.87,.446,tint,.009);
  box(g,-(len+1)/2,.29,0,len-1,.25,1.14,0x354553,.065);
  for(let side of [-1,1]){
   let stripe=surf(g,(a,b)=>{let xx=-len+(len-.0000001)*(1-(1-a)**1.8);let h=height(xx), bot=.245+.21*(Math.max(0,1+xx/.99)**2);let y=.583+.078*b-.036*Math.max(0,1+xx/1.9);let cos=(2*y-bot-h)/(h-bot);return skin(xx,side*Math.acos(pow(cos,1/.58)),.003*Math.min(1,-xx*10))},red,180,7);
@@ -231,7 +238,9 @@ function station(){
   const min=42+5*sm(seg(t,-.12,TM.fuenf+.14));
   const status=t>=TM.punkt1;
   const fill=Math.floor(55*sm(seg(t,13.43,TM.f55)));
-  const state=[phase,min,status,fill,t>=TM.fuenf,t>=TM.f55].join('/');
+  // Die Beschriftung der Tafel erlischt, bevor die Kamera sie aus dem Bild führt.
+  const dim=sm(seg(t,TM.woran-.17,TM.woran+.35));
+  const state=[phase,min,status,fill,dim,t>=TM.fuenf,t>=TM.f55].join('/');
   if(state===cache)return;
   cache=state;
   ctx.fillStyle='#10273e';ctx.fillRect(0,0,1200,660);
@@ -264,6 +273,10 @@ function station(){
    text(t>=TM.f55?'55':'…',908,366,'800 192px "Inter Tight"',aqua,'center');
    text('von 100',908,459,'500 67px Poppins',muted,'center');
    text('pünktlich',908,553,'600 69px Poppins','#fff','center');
+  }
+  if(dim>0){
+   ctx.fillStyle='rgba(16,39,62,'+dim+')';
+   ctx.fillRect(0,0,1200,660);
   }
   texture.needsUpdate=true;
  };
@@ -416,6 +429,25 @@ function coach(engine){
  }
  ao(body,0,.138,0,6.53,1.81,.73);
 }
+function makeAdapters(){
+const adapters=[group(sc),group(sc)];
+for(const a of adapters){
+ box(a,0,.928,0,1,.846,.562,dark,.061);
+ for(let j=-2;j<3;j++)box(a,j*.166,.928,0,.061,.871,.579,0x354250);
+}
+return adapters;
+}
+function positionTrain(m,cars,adapters){
+ m.train.forEach(({x,z,a},i)=>{
+  cars[i].position.set(x,0,z);cars[i].rotation.y=-a;
+  if(i===0)return;
+  const prev=m.train[i-1];
+  const p=v(prev.x-1.312*Math.cos(prev.a),0,prev.z-1.312*Math.sin(prev.a));
+  const q=v(x+1.312*Math.cos(a),0,z+1.312*Math.sin(a));
+  const joint=adapters[i-1];joint.position.copy(p).lerp(q,.5);
+  joint.rotation.y=-Math.atan2(p.z-q.z,p.x-q.x);joint.scale.x=p.distanceTo(q);
+ });
+}
 function cover(){
  const img=ren.domElement;
  ren.setClearColor(0,0);ren.setSize(1800,1800,false);
@@ -423,16 +455,22 @@ function cover(){
  cam.position.set(-11,20,11);cam.lookAt(-.67,.61,-.28);
  sc.add(new T.HemisphereLight(0xfffaff,0x93a4ba,1.08));
  sun(6,15,-9,0xc0e1ff,2.4,11);sun(-8,3,7,0xc3ebff,1.46);
- box(city,-.67,-.31,-.34,11.38,.627,6.42,0x234562,.27);
+ box(city,-.67,-.31,-.47,11.48,.627,6.82,0x234562,.27);
  track(-6.14,4.76,()=>Z);track(-6.14,3.10,branch,1);
  ice(sc,-1.29,Z,4.68);
- const m=motion(45.06);
+ const m=motion(45.04);
  const cars=commuter();
- m.train.forEach(({x,z,a},i)=>{cars[i].position.set(x,0,z);cars[i].rotation.y=-a});
+ positionTrain(m,cars,makeAdapters());
  for(let k=0;k<4;k++){
   const h=.68+.28*(k%2);
   box(city,3.6-k*1.14,h/2,-2.61,.94,h,1.15,0x4c7092,.078);
   box(city,3.6-k*1.14,h,-2.61,.75,.115,.96,0x7598a8,.06);
+  for(let w=.21;w<h;w+=.24)box(city,3.6-k*1.14,w,-2.61,.955,.027,1.16,0x2d516c);
+  box(city,3.53-k*1.14,h+.092,-2.46,.344,.082,.206,0x365877,.021);
+ }
+ for(const [x,z] of [[-2.84,-3.04],[-2.1,-3.19],[-1.42,-2.92],[-.83,-2.84],[2.25,-1.46],[2.94,-1.37],[3.67,-1.12],[4.13,-1.29]]){
+  cyl(city,x,.22,z,.047,.455,iron);
+  ell(city,x,.55,z,.227,.332,.223,0x428490,true);
  }
  box(sc,-.68,.288,Z,.086,.061,1.32,lit(red,1.65));
  for(const side of [-1,1])cyl(sc,-.68,.306,Z+side*.66,.105,.092,lit(red,1.4));
@@ -447,11 +485,7 @@ if(query.has('cover')){
 const world=atlas(),updateStation=station(),updateSignal=boxAndSignal(),updateWorks=works(),goods=freight();
 coach(world.express);
 const focus=new T.PointLight(0xffedcd,4.0,6.82,2);sc.add(focus);
-const adapters=[group(sc),group(sc)];
-for(const a of adapters){
- box(a,0,.928,0,1,.846,.562,dark,.061);
- for(let j=-2;j<3;j++)box(a,j*.166,.928,0,.061,.871,.579,0x354250);
-}
+const adapters=makeAdapters();
 batch(city);
 const rt=new T.WebGLRenderTarget(W*scale,H*scale,{type:T.HalfFloatType,samples:scale===1?4:0});
 const comp=new EffectComposer(ren,rt);
@@ -463,22 +497,14 @@ window.TOTAL=Math.round(end*fps);
 window.CHECK=collisions;
 window.renderFrame=f=>{
  const t=frameTime(f,fps),m=motion(t),{express,stop,key,cars}=world;
- const eye=v(-12.42,24.7-m.tilt*11.3,4.38+m.tilt*2.35);
- const aim=v(m.aim,.3+.44*m.tilt,-.03-.23*m.tilt);
+ const pose=cameraPose(m);
+ const eye=v(...pose.eye),aim=v(...pose.aim);
  cam.position.copy(eye).add(aim);cam.lookAt(aim);
  focus.position.set(m.aim,4.36,-.68);
  focus.intensity=2.9+2.6*m.tilt;
  key.position.set(m.aim+6,16,-7);key.target.position.set(m.aim,0,0);
  express.position.x=m.ice;goods.position.x=m.goods;
- m.train.forEach(({x,z,a},i)=>{
-  cars[i].position.set(x,0,z);cars[i].rotation.y=-a;
-  if(i===0)return;
-  const prev=m.train[i-1];
-  const p=v(prev.x-1.312*Math.cos(prev.a),0,prev.z-1.312*Math.sin(prev.a));
-  const q=v(x+1.312*Math.cos(a),0,z+1.312*Math.sin(a));
-  const joint=adapters[i-1];joint.position.copy(p).lerp(q,.5);
-  joint.rotation.y=-Math.atan2(p.z-q.z,p.x-q.x);joint.scale.x=p.distanceTo(q);
- });
+ positionTrain(m,cars,adapters);
  stop.visible=t<50.72;
  const stopAlpha=1-sm(seg(t,50.34,50.72));
  stop.scale.setScalar(Math.max(.001,stopAlpha));
