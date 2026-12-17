@@ -1,4 +1,4 @@
-# function. – Projektanweisungen (Stand 22.11.2026)
+# function. – Projektanweisungen (Stand 17.12.2026)
 
 Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen Stand der Videos und den Arbeitsablauf beschreibt `STATUS.md`, frühere Entscheidungen im Detail `STATUS_Verlauf.md`, eine kompakte Übersicht mit allen Videos, offenen Punkten und Befehlen `UEBERGABE.md`. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`.
 
@@ -8,14 +8,18 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 - Werkzeuge: Claude für Recherche, Drehbuch, Szenen, Ton und Umsetzung in Three.js; ElevenLabs mit der Stimme „Tom“ für alle Sprechertexte; Epidemic Sound für Musik und Geräusche; Higgsfield nur für Referenzbilder oder wenn der Nutzer Credits hat (Kosten immer vorher nennen). Keine weiteren Programme vorschlagen, ausdrücklich kein CapCut und kein Blender.
 - Leitbild des Kanals (Wunsch vom 11.12.2026): „function. – Wissen visuell erklärt“. Jedes Video zeichnet sich durch drei Dinge aus: hochwertige 3D-Visualisierungen, große und minimalistische Datenvisualisierungen sowie schnelles journalistisches Storytelling. Für Abwechslung sorgen Nahaufnahmen wichtiger Objekte (zum Beispiel das Rednerpult), ein Wechsel zwischen Gesamt- und Detailansicht und animierte Balkendiagramme (Referenz `israel/video.html`). Beim Israel-Video wollte der Nutzer danach keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen und nur wenige, lange Einstellungen; Nahaufnahmen von Personen dürfen mit Higgsfield animierte, detaillierte Figuren sein (Kosten vorher nennen), am Ende gefiel ihm aber die einfachere 3D-Figur im Modell besser als der Higgsfield-Clip (12.12.2026).
 - Länge: normalerweise 60 bis 90 Sekunden, kurze Videos mit 30 bis 45 Sekunden sind ausdrücklich in Ordnung, wenn schnell mehr Material gebraucht wird.
-- Lieferung bei jedem Video (in `<ordner>/Drehbuch_*.md`): A drei Hook-Varianten, B beste Hook mit Begründung, C vollständiges Drehbuch, D separater Sprechertext für Tom, E Szenenplan, F Higgsfield-Prompts (Englisch, Startbild plus Bewegungs-Prompt je Szene), G Animations- und Kameraanweisungen, H Übergänge und Sounddesign, I TikTok-Titel, Beschreibung und Hashtags, dazu ein Faktencheck mit Quellen.
-- Für jedes Erklärvideo gilt zusätzlich der Skill „function-erklaervideo“ (`.claude/skills/function-erklaervideo/`). Wo der Skill dieser Datei widerspricht (Stimme „Rupert“, selbst gebaute Musik, altes Cover mit rotem Ring, Poppins für Titel), gilt diese Datei.
+- Lieferung bei jedem Video (in `<ordner>/Drehbuch_*.md`): A drei Hook-Varianten, B beste Hook mit Begründung, C vollständiges Drehbuch, D separater Sprechertext für Tom, E Szenenplan, F Higgsfield-Prompts (Englisch, Startbild plus Bewegungs-Prompt je Szene), G Animations- und Kameraanweisungen, H Übergänge und Sounddesign, I TikTok-Beschreibung mit Hashtags (TikTok hat kein Titelfeld), dazu ein Faktencheck mit Quellen.
+- Für jedes Erklärvideo gilt zusätzlich der Skill „function-erklaervideo“ (`.claude/skills/function-erklaervideo/`). Wo der Skill dieser Datei widerspricht (Stimme „Rupert“, selbst gebaute Musik, altes Cover mit rotem Ring, Poppins für Titel, Logo unten links), gilt diese Datei.
 
 ## Texte
 
 - Alles, was Claude schreibt (Chat, Skripte, Sprechertexte, Beschreibungen), ist flüssiges, natürliches und korrektes Deutsch in ganzen Sätzen, die gut ineinander übergehen. Nichts Abgehacktes, keine Stichwort-Fragmente, keine aneinandergereihten Gedankenstriche.
 - Ausnahme (Wunsch vom 10.12.2026): Im Drehbuch stehen Drehbuch-Tabelle, Szenenplan, Animation und Sounddesign (Abschnitte B, C, E, G, H) stichwortartig in knappen Stichpunkten. Sprechertext, Social-Texte und Chat bleiben in ganzen Sätzen.
-- Social-Texte je Kanal (TikTok-Titel und -Text, Instagram, YouTube-Titel und -Beschreibung, angepinnter Kommentar), jeden Text in einem eigenen Codeblock zum Kopieren, mit Quellen, „Stand: TT.MM.JJJJ“ und #function. Ablage `<ordner>/social/Texte.md`.
+- Social-Texte je Kanal: TikTok-Beschreibung, Instagram, Facebook, YouTube-Titel und -Beschreibung, angepinnter Kommentar. Jeden Text in einem eigenen Codeblock zum Kopieren, mit Quellen, „Stand: TT.MM.JJJJ“ und #function. Ablage `<ordner>/social/Texte.md`.
+- Wünsche vom 17.12.2026 zu den Social-Texten:
+  - TikTok hat kein Titelfeld, sondern nur die Beschreibung. Deshalb gibt es keinen TikTok-Titel; der erste Satz der Beschreibung übernimmt die Aufgabe der Überschrift.
+  - Zu jedem Video gehört auch eine Facebook-Beschreibung.
+  - Die Beschreibungen für Instagram und YouTube waren zu lang. Sie sollen kürzer sein, aber nicht zu knapp: etwa drei bis fünf Sätze (rund 400 bis 700 Zeichen), dann die Frage an die Zuschauer, Quellen, Stand und wenige Hashtags.
 - Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
 
 ## Ablauf und Freigaben
@@ -57,7 +61,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 ## Schrift und Text im Video
 
-- Titel und Zahlen in Inter Tight ExtraBold 800 (Paket `@fontsource/inter-tight`), Untertitel und Fließtext in Poppins, Logo „function.“ immer in Poppins Medium in Rot #E01E2B unten links.
+- Titel und Zahlen in Inter Tight ExtraBold 800 (Paket `@fontsource/inter-tight`), Untertitel und Fließtext in Poppins. **Kein Logo „function.“ unten links im Video** (Wunsch seit 10.12.2026, am 17.12.2026 noch einmal ausdrücklich bestätigt); das rote Logo (Poppins Medium, #E01E2B) erscheint nur in der Outro. Vorlagen, die noch ein Logo unten links zeigen (zum Beispiel `landtag/saal.html`, `makeOverlays()` im Knete-Kit), beim Übernehmen anpassen.
 - Fetter weißer Titel oben links, der bei Zahlen durch die große Zahl mit kurzer Erklärzeile ersetzt wird; Untertitel als schlichte weiße Zeile ohne Kasten; winzige Quellenzeile mit „Modell vereinfacht“. Dezente dunkle Verläufe oben und unten für die Lesbarkeit. Text nie aus dem Bild ragen lassen.
 - Jede Schriftstärke, die auf eine Canvas-Textur gezeichnet wird, vorher mit `document.fonts.load()` laden.
 

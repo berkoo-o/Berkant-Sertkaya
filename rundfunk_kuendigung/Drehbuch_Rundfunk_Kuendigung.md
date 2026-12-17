@@ -106,22 +106,9 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen, aktuell sind n
 - Kein Sound ohne sichtbare Bewegung
 - Pegel: −14 LUFS, True Peak −1,5 dBTP (Limiter mit Überabtastung)
 
-## I – TikTok-Titel, Beschreibung und Hashtags
+## I – TikTok-Beschreibung und Hashtags
 
-```
-AfD und BSW stimmen für die Kündigung der Rundfunkverträge. Was heißt das für deinen Rundfunkbeitrag von 18,36 €?
-```
-
-```
-Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen die Landesregierung aufgefordert, alle sieben Rundfunkstaatsverträge zum Ende des Jahres 2029 zu kündigen. Dafür waren AfD und BSW. Gekündigt ist damit noch nichts, und die 18,36 Euro im Monat musst du vorerst weiterzahlen. Ob der Beschluss rechtlich ausreicht, ist umstritten. Ein richtiger Schritt oder ein Fehler? 👇
-
-Quellen: ZDFheute, Tagesspiegel, dpa, Euronews, DWDL, teltarif
-Stand: 16.12.2026 · Modell vereinfacht
-
-#function #rundfunkbeitrag #gez #sachsenanhalt #landtag #afd #bsw #mdr #ard #zdf
-```
-
-Die Texte für Instagram, YouTube und den angepinnten Kommentar stehen in `rundfunk_kuendigung/social/Texte.md`.
+TikTok hat kein Titelfeld, deshalb gibt es nur die Beschreibung (Wunsch vom 17.12.2026). Sie steht mit den Texten für Instagram, Facebook, YouTube und den angepinnten Kommentar in `rundfunk_kuendigung/social/Texte.md`.
 
 ## Faktencheck (Stand 16.12.2026, Nachmittag)
 

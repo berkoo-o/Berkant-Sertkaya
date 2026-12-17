@@ -46,7 +46,7 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 | Stimme von Tom mit Wortzeiten | `<ordner>/voice/` |
 | Fertiges Video „mit Musik“ (zum Hochladen) und „nur Effekte“ | `<ordner>/renders/` |
 | Thumbnail 1080 × 1920 | `<ordner>/social/Thumbnail_*.png` und `thumbs/final/` |
-| Texte für TikTok, Instagram, YouTube und den angepinnten Kommentar, jeder in einem eigenen Block | `<ordner>/social/Texte.md` |
+| Texte für TikTok (nur Beschreibung, TikTok hat kein Titelfeld), Instagram, Facebook, YouTube (Titel und Beschreibung) und den angepinnten Kommentar, jeder in einem eigenen Block; Instagram und YouTube kurz, aber nicht zu knapp (etwa drei bis fünf Sätze, rund 400 bis 700 Zeichen) | `<ordner>/social/Texte.md` |
 | Liste der verwendeten Geräusche | `<ordner>/SOUNDS.md` |
 
 Fertige Videos und Thumbnails schickt Claude dir direkt in den Chat. Hochladen machst du selbst.
@@ -91,7 +91,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 ### Bild
 - **Schrift:** Titel und Zahlen in Inter Tight ExtraBold, Untertitel als schlichte weiße oder dunkle Zeile in Poppins, darunter eine winzige Quellenzeile mit „Modell vereinfacht“.
-- **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links. Das Logo kommt nur in der Outro.
+- **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links, am 17.12.2026 noch einmal ausdrücklich bestätigt. Das Logo kommt nur in der Outro. Vorsicht bei Vorlagen: `landtag/saal.html` zeigt das Logo noch, deshalb hatte das Rundfunk-Video es zuerst auch und wurde am 17.12.2026 ohne Logo neu gerendert.
 - **Outro:** Schlicht in 2D. Das Bild wird auf etwa 72 % abgedunkelt, „function“ erscheint Buchstabe für Buchstabe, dann ploppt der rote Punkt auf.
 - **Look:**
   - In `CLAUDE.md` steht noch der Knete-Look als Standard. Bei den letzten Videos wolltest du aber fast immer etwas anderes und jedes Mal neue Stile.
