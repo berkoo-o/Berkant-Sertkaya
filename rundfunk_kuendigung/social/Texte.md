@@ -1,6 +1,6 @@
 # Sachsen-Anhalt will die Rundfunkverträge kündigen – Social-Texte (Stand: 16.12.2026)
 
-Passend zum Video im Plenarsaal-Modell (67,5 s, Hook 3). Die Beschreibungen nennen bewusst zwei Punkte mehr als das Video: den Streit um das Datum (einige Verträge sind nach Ansicht des früheren Ministerpräsidenten Sven Schulze erst zum Ende des Jahres 2030 kündbar) und dass Ministerpräsident Siegmund die Kündigung noch 2026 aussprechen will. Beides ist im Faktencheck des Drehbuchs belegt. Dass CDU, SPD, Grüne und Linke geschlossen mit Nein gestimmt haben, steht in keinem gefundenen Auszug wörtlich so, ist aber gut gestützt: Die vier Fraktionen haben zusammen 39 Sitze, es gab 39 Nein-Stimmen, 82 von 83 Abgeordneten waren anwesend, und Redner aller vier Fraktionen sprachen dagegen. Endgültig klärt das nur das Plenarprotokoll.
+Passend zum Video im Plenarsaal-Modell (65,0 s, neuer Einstieg seit 17.12.2026: „Sachsen-Anhalt will die Verträge für ARD und ZDF kündigen …“, Schlussfrage mit A und B). Die Beschreibungen nennen bewusst zwei Punkte mehr als das Video: den Streit um das Datum (einige Verträge sind nach Ansicht des früheren Ministerpräsidenten Sven Schulze erst zum Ende des Jahres 2030 kündbar) und dass Ministerpräsident Siegmund die Kündigung noch 2026 aussprechen will. Beides ist im Faktencheck des Drehbuchs belegt. Dass CDU, SPD, Grüne und Linke geschlossen mit Nein gestimmt haben, steht in keinem gefundenen Auszug wörtlich so, ist aber gut gestützt: Die vier Fraktionen haben zusammen 39 Sitze, es gab 39 Nein-Stimmen, 82 von 83 Abgeordneten waren anwesend, und Redner aller vier Fraktionen sprachen dagegen. Endgültig klärt das nur das Plenarprotokoll.
 
 ## TikTok-Titel
 ```
@@ -9,7 +9,9 @@ AfD und BSW stimmen für die Kündigung der Rundfunkverträge. Was heißt das f�
 
 ## TikTok-Text
 ```
-Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen die Landesregierung aufgefordert, alle sieben Rundfunkstaatsverträge zum Ende des Jahres 2029 zu kündigen. Dafür waren AfD und BSW. Gekündigt ist damit noch nichts, und die 18,36 Euro im Monat musst du vorerst weiterzahlen. Ob der Beschluss rechtlich ausreicht, ist umstritten. Ein richtiger Schritt oder ein Fehler? 👇
+Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen die Landesregierung aufgefordert, alle sieben Rundfunkstaatsverträge zum Ende des Jahres 2029 zu kündigen. Dafür waren AfD und BSW. Gekündigt ist damit noch nichts, und die 18,36 Euro im Monat musst du vorerst weiterzahlen. Ob der Beschluss rechtlich ausreicht, ist umstritten. Ministerpräsident Siegmund will die Kündigung noch im Dezember 2026 aussprechen. Folg function., dann erfährst du, wie es weitergeht.
+
+A: richtiger Schritt oder B: Fehler? Antworte mit A oder B 👇
 
 Quellen: ZDFheute, Tagesspiegel, dpa, Euronews, DWDL, teltarif
 Stand: 16.12.2026 · Modell vereinfacht
@@ -29,7 +31,7 @@ Sachsen-Anhalt will raus aus den Rundfunkverträgen. Das ist am 16.12.2026 passi
 💶 Die 18,36 Euro im Monat musst du erst einmal weiterzahlen. Ob die Pflicht nach 2029 wirklich endet, ist offen.
 📡 Der MDR würde für Sachsen und Thüringen weitersenden, nur sein Auftrag für Sachsen-Anhalt fiele weg.
 
-Ein richtiger Schritt oder ein Fehler? Schreib es in die Kommentare 👇
+A: richtiger Schritt oder B: Fehler? Antworte mit A oder B in den Kommentaren 👇 Folg function., dann erfährst du, wie es weitergeht.
 
 Quellen: ZDFheute, Tagesspiegel, dpa, Euronews, DWDL, teltarif, amtliches Wahlergebnis Sachsen-Anhalt
 Stand: 16.12.2026 · Modell vereinfacht, Sitzordnung nicht original
@@ -60,5 +62,5 @@ Stand: 16.12.2026 · Modell vereinfacht, Sitzordnung nicht original
 
 ## Angepinnter Kommentar
 ```
-Richtiger Schritt oder Fehler? Ein Wort reicht. Und was wäre dir der Rundfunk im Monat wert: 0 €, 10 € oder 18,36 €? Wichtig: Gekündigt ist noch nichts, und der Beitrag bleibt vorerst bei 18,36 € im Monat. Bleib bitte sachlich 🙏 Alle Quellen stehen in der Beschreibung.
+A (richtiger Schritt) oder B (Fehler)? Ein Buchstabe reicht. Und was wäre dir der Rundfunk im Monat wert: 0 €, 10 € oder 18,36 €? Wichtig: Gekündigt ist noch nichts, und der Beitrag bleibt vorerst bei 18,36 € im Monat. Bleib bitte sachlich 🙏 Alle Quellen stehen in der Beschreibung.
 ```

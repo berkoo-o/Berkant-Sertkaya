@@ -7,7 +7,7 @@
     {
       "name": "Rundfunkvertraege_kuendigen_Sachsen_Anhalt",
       "query": "?fps=60",
-      "frames": 4047,
+      "frames": 3899,
       "audio": [
         {
           "file": "mix_rundfunk_music.flac",
@@ -20,9 +20,8 @@
       ]
     }
   ],
-  "title": "Sachsen-Anhalt will die Rundfunkverträge kündigen (Plenarsaal-Modell, Musik Fragment, 60 fps, 67,5 s)",
+  "title": "Sachsen-Anhalt will die Rundfunkverträge kündigen (Plenarsaal-Modell, neuer Einstieg, Musik Fragment, 60 fps, 65,0 s)",
   "upload": [
     "_mit_Musik"
-  ],
-  "frames": 3899
+  ]
 }

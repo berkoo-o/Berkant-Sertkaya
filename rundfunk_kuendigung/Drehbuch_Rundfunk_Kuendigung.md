@@ -1,4 +1,4 @@
-# Sachsen-Anhalt will die Rundfunkverträge kündigen (67,5 s) – Drehbuch, Stand 16.12.2026
+# Sachsen-Anhalt will die Rundfunkverträge kündigen (65,0 s) – Drehbuch, Stand 17.12.2026
 
 Wunsch des Nutzers am 16.12.2026: ein Video über die Nachricht des Tages. Der Landtag von Sachsen-Anhalt hat mit den Stimmen von AfD und BSW dafür gestimmt, die Rundfunkstaatsverträge zu kündigen. Das Video bleibt neutral: Es zeigt, was beschlossen wurde, wer wie gestimmt hat, was das für den Rundfunkbeitrag heißt und was noch offen ist. Die Meinung kommt von den Zuschauern.
 
@@ -6,42 +6,49 @@ Der Nutzer sprach von der „Kündigung des Rundfunkbeitrags“. Beschlossen wur
 
 **Entscheidungen des Nutzers (16.12.2026):** Hook 3, der Rest des Skripts passt. Als Look zuerst „andere Idee als Plenarsaal“; die drei Stiltests dazu (Stecker, Wohnzimmer, schwarzer Look) lehnte er alle ab („sieht alles beschissen aus“) und entschied: **Plenarsaal.** Gebaut ist das Video deshalb im hellen Architekturmodell des Plenarsaals aus „Feueralarm beim Amtseid“ (`landtag/`, 83 Plätze). Die drei abgelehnten Ideen nicht noch einmal anbieten.
 
-**Stand:** Bild fertig (`saal.html`, `src/saal.js`), Stimme Take 1, Ton gemischt, Vorschau geprüft. Noch kein „Go“ zum Rendern.
+**Neuer Einstieg (17.12.2026):** Der Nutzer wollte eine virale Anfangsanimation („nimm das, was am viralsten sein wird“) und hat neue Stimmen ohne Rückfrage zu den Kosten freigegeben. Der Einstieg ist deshalb neu gesprochen (Hook-Variante 4 unten), die Bewegungen sitzen auf den Wörtern, und die Kamera fährt nah an Stempel und Mappen. Ab „Der Landtag fordert …“ läuft Take 1 unverändert, nur 2,475 s früher.
+
+**Stand:** Bild fertig (`saal.html`, `src/saal.js`), Stimme neu zusammengesetzt, Ton gemischt, geprüft. Der Nutzer hat ausdrücklich gebeten, dass Claude das Video selbst in der Cloud fertig rendert (17.12.2026).
 
 ## A – Drei Hook-Varianten
 
 1. „Fällt in Sachsen-Anhalt bald der Rundfunkbeitrag weg? Der Landtag hat jetzt den ersten Schritt gemacht.“
 2. „Dreiundvierzig zu neununddreißig: Sachsen-Anhalt will raus aus den Verträgen für ARD, ZDF und MDR.“
-3. „AfD und BSW haben gemeinsam dafür gestimmt, die Rundfunkverträge zu kündigen. Was heißt das für deine achtzehn Euro sechsunddreißig?“ **(vom Nutzer gewählt)**
+3. „AfD und BSW haben gemeinsam dafür gestimmt, die Rundfunkverträge zu kündigen. Was heißt das für deine achtzehn Euro sechsunddreißig?“ (vom Nutzer zuerst gewählt)
+4. „Sachsen-Anhalt will die Verträge für ARD und ZDF kündigen. Was heißt das für deine achtzehn Euro sechsunddreißig?“ **(neuer Einstieg seit 17.12.2026, Vorschlag des Hook-Agenten)**
 
 ## B – Beste Hook
 
-- Hook 3, vom Nutzer gewählt
-- Nachricht steckt im ersten Satz: AfD und BSW stimmen gemeinsam
+- Seit 17.12.2026 Hook 4: Thema und bekannte Namen (Sachsen-Anhalt, ARD, ZDF) in den ersten 3 s statt erst nach 5 s
+- Jedes Wort hat eine Bewegung: Lichtwelle bei „Verträge“, Mappe ARD und Mappe ZDF leuchten auf ihrem Wort, bei „kündigen“ holt der Stempel aus und schlägt herunter, die Mappen blitzen
+- AfD und BSW stehen weiter im Titel, die Unterzeile fragt „und deine 18,36 €?“
+- Vorher Hook 3, vom Nutzer gewählt (AfD und BSW im ersten Satz)
 - Zweiter Satz holt jeden ab: der eigene Beitrag von 18,36 €
 - Erstes Bild sofort lesbar: Stempel „GEKÜNDIGT“ fällt auf sieben Vertragsmappen und stoppt knapp darüber
 - Meine erste Empfehlung war Hook 1 (reine Frage nach dem Beitrag)
 
 ## C – Drehbuch
 
-Zeiten = Stimm-Zeiten von Take 1 (im Video beginnt die Stimme bei 0,15 s). Vier Kamerafahrten, sonst lange ruhige Einstellungen.
+Zeiten = Stimm-Zeiten der fertigen Stimme (`voice/words.json`; im Video beginnt die Stimme bei 0,15 s). Vier Kamerafahrten, sonst lange ruhige Einstellungen.
 
 | Zeit | Bild | Ton und Text |
 |---|---|---|
-| 0–9,7 s | Nah am Mappentisch im Saal: sieben Mappen (Medien, Beitrag, Finanzierung, ARD, ZDF, Deutschlandradio, MDR), Stempel „GEKÜNDIGT“ fällt in 0,6 s, stoppt mit sichtbarem Abstand darüber (alle Mappen leuchten kurz auf), schwebt. Weicher Schatten auf den Mappen. Landesflagge Sachsen-Anhalt (Gelb über Schwarz) neben dem Tisch. Roter gestrichelter Umriss an den Mappen. Wandkalender „16. Dezember 2026“. Titel „AfD und BSW: Rundfunkverträge kündigen“, ab 7,2 s große Zahl „18,36 €“, Mappe „Beitrag“ leuchtet auf | „AfD und BSW haben in Sachsen-Anhalt gemeinsam dafür gestimmt, die Rundfunkverträge zu kündigen. Was heißt das für deine achtzehn Euro sechsunddreißig?“ |
-| 9,7–20,3 s | Fahrt auf den ganzen Saal. 43 Plätze werden gold (links), 39 dunkelblau (rechts), einer bleibt grau. Anzeigetafel zählt „JA 43 · NEIN 39“, Balken mit 83 Strichen. Große Zahlen „43 : 39“ (82 von 83 Abgeordneten anwesend), „7 Verträge“ (Mappen und Namen leuchten der Reihe nach), „31.12.2029“ (Kalender blättert um) | „Der Landtag fordert die Landesregierung mit dreiundvierzig zu neununddreißig Stimmen auf, alle sieben Rundfunkstaatsverträge zu kündigen, und zwar zum Ende des Jahres zweitausendneunundzwanzig.“ |
-| 20,3–31,7 s | Kamera rückt etwas näher. Ja-Seite leuchtet: Titel „AfD – Partei von Ministerpräsident Ulrich Siegmund, Ziel: Rundfunkbeitrag abschaffen“, dann „BSW – Kündigung als Hebel für Reformen“. Danach leuchtet die Nein-Seite: „CDU, SPD, Grüne, Linke – 39 Nein-Stimmen für Reformen statt Kündigung“ | „Die AfD von Ministerpräsident Ulrich Siegmund will den Rundfunkbeitrag abschaffen, das BSW sieht die Kündigung als Hebel für Reformen. CDU, SPD, Grüne und Linke stimmten dagegen.“ |
-| 31,7–43,9 s | Fahrt zurück zum Mappentisch. Stempel sinkt fast bis auf die Mappen und hebt wieder ab. Titel „Noch nichts gekündigt“ mit zwei Zeilen (Landesregierung, umstritten). Messingwaage neben den Mappen schwankt. Dann Titel „MDR – hält den Beschluss für falsch, rechtliche Schritte für den Ernstfall angekündigt“, die Mappe „MDR“ leuchtet | „Gekündigt ist damit aber noch nichts. Das muss die Regierung erst tun, und ob dieser Beschluss dafür ausreicht, ist rechtlich umstritten. Der MDR hält ihn für falsch und kündigt für den Ernstfall rechtliche Schritte an.“ |
-| 43,9–59 s | Fahrt auf den ganzen Saal im oberen Bildteil, darunter Datentafeln. Titel „Und dein Beitrag?“, große Zahl „18,36 €“ (aktueller Beitrag). Zeitleiste „weiterzahlen 2027 · 2028 · 2029“ mit Monatsstrichen füllt sich, dahinter ein grauer gestrichelter Abschnitt „offen · ab 2030“, der rot wird, mit Fragezeichen. Dann drei Kacheln mit Sendemast, alle „MDR-Sendegebiet“; Sachsen und Thüringen wechseln mit der Stimme auf „MDR sendet weiter“, Sachsen-Anhalt bekommt einen roten Umriss („Auftrag fiele weg“) | „Und dein Beitrag? Die achtzehn Euro sechsunddreißig im Monat musst du erst einmal weiterzahlen. Ob die Pflicht nach zweitausendneunundzwanzig wirklich endet, ist offen. Der MDR würde für Sachsen und Thüringen weitersenden, nur sein Auftrag für Sachsen-Anhalt fiele weg.“ |
-| 59–64,3 s | Titel „Deine Meinung?“, zwei Kacheln „Richtiger Schritt“ und „Fehler“, die nacheinander einen Rahmen bekommen, „Stand: 16.12.2026“ | „Was meinst du: ein richtiger Schritt oder ein Fehler? Schreib es in die Kommentare.“ |
-| 64,3–67,3 s | Schlichte Outro: Bild dunkelt ab, der Saal bleibt sichtbar, „function“ blendet Buchstabe für Buchstabe ein, der rote Punkt ploppt auf | Musik klingt aus |
+| 0–7,2 s | Mappentisch im Saal, Kamera fährt in 4,5 s nah an Stempel und Mappen (Medien, Beitrag, Finanzierung, ARD, ZDF, Deutschlandradio, MDR). Stempel „GEKÜNDIGT“ fällt im ersten Bild und stoppt nach 0,5 s knapp darüber. „Verträge“: Lichtwelle über alle sieben Mappen. „ARD“ und „ZDF“: die beiden Mappen leuchten auf ihrem Wort. „kündigen“: Stempel holt aus, schlägt herunter und stoppt wieder knapp über den Mappen, die Mappen blitzen weiß, dann schwebt er zurück. „achtzehn Euro“: Mappe „Beitrag“ leuchtet, große Zahl „18,36 €“. Titel „AfD und BSW: Rundfunkverträge kündigen“, Unterzeile „Landtag Sachsen-Anhalt · und deine 18,36 €?“. Landesflagge, roter gestrichelter Umriss, Wandkalender „16. Dezember 2026“ | „Sachsen-Anhalt will die Verträge für ARD und ZDF kündigen. Was heißt das für deine achtzehn Euro sechsunddreißig?“ |
+| 7,2–17,8 s | Fahrt auf den ganzen Saal. 43 Plätze werden gold (links), 39 dunkelblau (rechts), einer bleibt grau. Anzeigetafel zählt „JA 43 · NEIN 39“, Balken mit 83 Strichen. Große Zahlen „43 : 39“ (82 von 83 Abgeordneten anwesend), „7 Verträge“ (Mappen und Namen leuchten der Reihe nach), „31.12.2029“ (Kalender blättert um) | „Der Landtag fordert die Landesregierung mit dreiundvierzig zu neununddreißig Stimmen auf, alle sieben Rundfunkstaatsverträge zu kündigen, und zwar zum Ende des Jahres zweitausendneunundzwanzig.“ |
+| 17,8–29,2 s | Kamera rückt etwas näher. Ja-Seite leuchtet: Titel „AfD – Partei von Ministerpräsident Ulrich Siegmund, Ziel: Rundfunkbeitrag abschaffen“, dann „BSW – Kündigung als Hebel für Reformen“. Danach leuchtet die Nein-Seite: „CDU, SPD, Grüne, Linke – 39 Nein-Stimmen für Reformen statt Kündigung“ | „Die AfD von Ministerpräsident Ulrich Siegmund will den Rundfunkbeitrag abschaffen, das BSW sieht die Kündigung als Hebel für Reformen. CDU, SPD, Grüne und Linke stimmten dagegen.“ |
+| 29,2–41,4 s | Fahrt zurück zum Mappentisch. Stempel sinkt fast bis auf die Mappen und hebt wieder ab. Titel „Noch nichts gekündigt“ mit zwei Zeilen (Landesregierung, umstritten). Messingwaage neben den Mappen schwankt. Dann Titel „MDR – hält den Beschluss für falsch, rechtliche Schritte für den Ernstfall angekündigt“, die Mappe „MDR“ leuchtet | „Gekündigt ist damit aber noch nichts. Das muss die Regierung erst tun, und ob dieser Beschluss dafür ausreicht, ist rechtlich umstritten. Der MDR hält ihn für falsch und kündigt für den Ernstfall rechtliche Schritte an.“ |
+| 41,4–56,5 s | Fahrt auf den ganzen Saal im oberen Bildteil, darunter Datentafeln. Titel „Und dein Beitrag?“, große Zahl „18,36 €“ (aktueller Beitrag). Zeitleiste „weiterzahlen 2027 · 2028 · 2029“ mit Monatsstrichen füllt sich, dahinter ein grauer gestrichelter Abschnitt „offen · ab 2030“, der rot wird, mit Fragezeichen. Dann drei Kacheln mit Sendemast, alle „MDR-Sendegebiet“; Sachsen und Thüringen wechseln mit der Stimme auf „MDR sendet weiter“, Sachsen-Anhalt bekommt einen roten Umriss („Auftrag fiele weg“) | „Und dein Beitrag? Die achtzehn Euro sechsunddreißig im Monat musst du erst einmal weiterzahlen. Ob die Pflicht nach zweitausendneunundzwanzig wirklich endet, ist offen. Der MDR würde für Sachsen und Thüringen weitersenden, nur sein Auftrag für Sachsen-Anhalt fiele weg.“ |
+| 56,5–61,8 s | Titel „Deine Meinung?“, zwei Kacheln „Richtiger Schritt“ und „Fehler“, die nacheinander einen Rahmen bekommen, „Stand: 16.12.2026“ | „Was meinst du: ein richtiger Schritt oder ein Fehler? Schreib es in die Kommentare.“ |
+| 61,8–64,8 s | Schlichte Outro: Bild dunkelt ab, der Saal bleibt sichtbar, „function“ blendet Buchstabe für Buchstabe ein, der rote Punkt ploppt auf | Musik klingt aus |
 
 ## D – Sprechertext für Tom (Tom Magic, eleven_v4, natürliches Tempo)
 
 Aufgenommen am 16.12.2026 in zwei Takes (Flow „function. Rundfunkverträge Stimme“, `Qr2diEk7cgTcHoJWEPPi`), zusammen rund 1.180 ElevenLabs-Credits. Take 1 dauert 63,8 s, Take 2 63,4 s. Verwendet wird Take 1 (`voice/voice.mp3`, Wortzeiten in `voice/words.json`, Transkript stimmt Wort für Wort mit dem Text überein). Der Nutzer hat noch keinen Take gewählt; beide liegen in `voice/`.
 
+**Neuer Einstieg (17.12.2026):** Der erste Absatz ist neu gesprochen (Flow `nAvJGAT5bznXAdNgNUug`, zwei Takes, je 162 Credits). Verwendet wird `voice/hook_take2.mp3` (Sprache ab 0,16 s), danach Take 1 ab „Der Landtag“ (Schnitt bei 7,225 s neu = 9,70 s alt). `voice/voice.mp3` ist die zusammengesetzte Stimme (61,3 s), `voice/words.json` die passenden Wortzeiten, die alten Wortzeiten von Take 1 liegen in `voice/words_take1.json`.
+
 ```
-[curious] AfD und BSW haben in Sachsen-Anhalt gemeinsam dafür gestimmt, die Rundfunkverträge zu kündigen. [short pause] Was heißt das für deine achtzehn Euro sechsunddreißig?
+[curious] Sachsen-Anhalt will die Verträge für ARD und ZDF kündigen. [short pause] Was heißt das für deine achtzehn Euro sechsunddreißig?
 
 [explaining] Der Landtag fordert die Landesregierung mit dreiundvierzig zu neununddreißig Stimmen auf, alle sieben Rundfunkstaatsverträge zu kündigen, und zwar zum Ende des Jahres zweitausendneunundzwanzig.
 
@@ -58,13 +65,13 @@ Der Text sagt bewusst „dieser Beschluss“ statt „der heutige Beschluss“, 
 
 ## E – Szenenplan
 
-- **1 Hook (0–9,7 s):** Mappentisch nah, Stempel fällt und schwebt, „18,36 €“
-- **2 Abstimmung (9,7–20,3 s):** ganzer Saal, 43 gold gegen 39 blau, „7 Verträge“, „31.12.2029“
-- **3 Wer wie stimmte (20,3–31,7 s):** etwas näher, Ja-Seite leuchtet (AfD, BSW), dann Nein-Seite
-- **4 Noch nichts gekündigt (31,7–43,9 s):** Mappentisch nah, Stempel sinkt und hebt ab, Waage, MDR
-- **5 Dein Beitrag (43,9–59 s):** Saal oben, Zeitleiste bis 2029, drei Länder-Kacheln
-- **6 Frage (59–64,3 s):** zwei Kacheln „Richtiger Schritt“ und „Fehler“
-- **7 Outro (64,3–67,3 s):** schlichtes Logo
+- **1 Hook (0–7,2 s):** Fahrt nah an Stempel und Mappen, Lichtwelle, ARD und ZDF leuchten, Stempelschlag, „18,36 €“
+- **2 Abstimmung (7,2–17,8 s):** ganzer Saal, 43 gold gegen 39 blau, „7 Verträge“, „31.12.2029“
+- **3 Wer wie stimmte (17,8–29,2 s):** etwas näher, Ja-Seite leuchtet (AfD, BSW), dann Nein-Seite
+- **4 Noch nichts gekündigt (29,2–41,4 s):** Mappentisch nah, Stempel sinkt und hebt ab, Waage, MDR
+- **5 Dein Beitrag (41,4–56,5 s):** Saal oben, Zeitleiste bis 2029, drei Länder-Kacheln
+- **6 Frage (56,5–61,8 s):** zwei Kacheln „Richtiger Schritt“ und „Fehler“
+- **7 Outro (61,8–64,8 s):** schlichtes Logo
 
 ## F – Higgsfield-Prompts (nicht nötig, alles wird in Three.js gebaut)
 
@@ -77,11 +84,11 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen, aktuell sind n
 
 ## G – Animations- und Kameraanweisungen
 
-- Ein Modell, keine Schnitte, vier ruhige Fahrten: Tisch → Saal (9,7–11,7 s), Saal näher (20,3–22,1 s), Saal → Tisch (31,7–33,3 s), Tisch → Saal mit Datentafeln (43,9–45,7 s)
+- Ein Modell, keine Schnitte, vier ruhige Fahrten: Tisch → Saal (7,2–9,2 s), Saal näher (17,8–19,6 s), Saal → Tisch (29,2–30,8 s), Tisch → Saal mit Datentafeln (41,4–43,2 s)
 - Einheiten: 1 Platz = 1 Abgeordneter, 1 Mappe = 1 Staatsvertrag, 1 Strich im Balken = 1 Sitz
 - Farben: Gold = Ja (links im Saal, links im Balken, links auf der Tafel), Dunkelblau = Nein (rechts), ein Platz grau dazwischen. Parteien nur als Schrift, keine Logos, Plätze nicht einzelnen Fraktionen zugeordnet
 - Roter Faden: Stempel „GEKÜNDIGT“ (rote Schrift, rote Gummiplatte), der nie landet, dazu rote gestrichelte Umrisse für alles Offene (Mappen, „ab 2030“, Sachsen-Anhalt)
-- Stempel: fällt in 0,6 s, schwebt mit leichtem Auf und Ab, sinkt bei „Gekündigt ist damit aber noch nichts“ ohne Neigung tiefer und hebt wieder ab. Kleinster Abstand 10 cm im Modell (`window.CHECK()`), damit auch aus dem Kamerawinkel ein Spalt zu sehen ist
+- Stempel: fällt in 0,5 s, schwebt mit leichtem Auf und Ab, holt bei „kündigen“ (3,0–3,4 s) aus und schlägt herunter (3,4–3,54 s), ohne Neigung und wieder nur bis knapp über die Mappen, schwebt ab 3,95 s zurück, sinkt bei „Gekündigt ist damit aber noch nichts“ ohne Neigung tiefer und hebt wieder ab. Kleinster Abstand 10 cm im Modell (`window.CHECK()`), damit auch aus dem Kamerawinkel ein Spalt zu sehen ist
 - Mappen bleiben stehen und leuchten auf (ein Hüpfen würde sie durch den gestrichelten Umriss schieben)
 - Kalender blättert bei „2029“ von „16. Dezember 2026“ auf „31. Dezember 2029“, das alte Blatt verschwindet
 - In den Nahaufnahmen blendet ein stärkerer Verlauf die vorderen Sitzreihen aus, damit der Untertitel frei steht
@@ -92,9 +99,9 @@ Falls doch ein Referenzbild gewünscht ist (Kosten vorher nennen, aktuell sind n
 ## H – Übergänge und Sounddesign
 
 - Musik: „Fragment“ wie bei Israel und Dexit, leise unter der Stimme, −14 LUFS (`audio_rundfunk.py`, Liste in `SOUNDS.md`)
-- Whoosh: Stempel fällt (0,5 s), drei große Fahrten (10,7 s, 32,5 s, 44,8 s); die kurze Fahrt bei 20,3 s bleibt still
-- Klicks: Mappe „Beitrag“ (7,9 s), Ja-Welle (12,0 s), Nein-Welle (13,0 s), „offen · ab 2030“ (49,5 s), Umriss um Sachsen-Anhalt (57,2 s), zwei Frage-Kacheln
-- Pops: Zeitleiste (45,9 s), Länder-Kacheln (53,6 s), Frage-Kacheln (59,2 s), Outro
+- Whoosh: Stempel fällt (0,3 s), Stempelschlag bei „kündigen“ (3,4 s), drei große Fahrten (8,2 s, 30,0 s, 42,3 s); die kurze Fahrt bei 17,8 s bleibt still
+- Klicks: Mappe „Beitrag“ (5,5 s), Ja-Welle (9,5 s), Nein-Welle (10,5 s), „offen · ab 2030“ (47,0 s), Umriss um Sachsen-Anhalt (54,7 s), zwei Frage-Kacheln
+- Pops: Zeitleiste (43,4 s), Länder-Kacheln (51,1 s), Frage-Kacheln (56,7 s), Outro
 - Kein Stempel-Geräusch, weil der Stempel nie landet
 - Kein Sound ohne sichtbare Bewegung
 - Pegel: −14 LUFS, True Peak −1,5 dBTP (Limiter mit Überabtastung)

@@ -225,7 +225,7 @@ function stampGap(v) {let g = v < 0.62 ? lerp(0.5, 0.105, Math.pow(seg(v, -0.15,
   g = lerp(g, 0.1, dip); g += 0.011 * Math.sin(2 * PI * 0.32 * v) * seg(v, 1.5, 2.6) * (1 - dip);
   // „kündigen“ (neue Stimme 3,48 s): der Stempel holt aus, schlägt herunter und stoppt wieder knapp über den Mappen, dann schwebt er zurück
   const up = sm(seg(VN, 2.98, 3.36)), down = Math.pow(seg(VN, 3.38, 3.54), 2), ret = sm(seg(VN, 3.95, 4.75));
-  return lerp(lerp(g + 0.085 * up, 0.105, down), g, ret);}
+  return lerp(lerp(g + 0.13 * up, 0.105, down), g, ret);}
 const slamHold = vn => sm(seg(vn, 2.98, 3.38)) * (1 - sm(seg(vn, 3.95, 4.75)));
 // scales on the right end of the table (legally disputed)
 const SCX = 2.27, BEAMY = 0.2, SC = grp(G, SCX, TOPY, TBZ);
@@ -356,8 +356,8 @@ function drawPanel(v) {const g = panG; g.clearRect(0, 0, 1080, 350); let a = fad
   a = fadeIn(v, 59.15, OUT0 + 0.3, 0.3);
   if (a > 0) {const tw = 465, gap = 30; [['Richtiger Schritt', TM.richtig + 0.1], ['Fehler', TM.fehler + 0.15]].forEach(([q, t], i) => {const h = sm(seg(v, t, t + 0.25)), bump = 1 + 0.03 * h * (1 - seg(v, t + 0.25, t + 0.6));
       g.save(); g.globalAlpha = a; g.translate(60 + i * (tw + gap) + tw / 2, 96 + (1 - eo(seg(v, 59.15, 59.55))) * 20); g.scale(bump, bump); cardBg(g, -tw / 2, -72, tw, 144);
-      g.strokeStyle = `rgba(31,44,85,${h})`; g.lineWidth = 5; rr(g, -tw / 2 + 2.5, -69.5, tw - 5, 139, 28); g.stroke(); T2(g, q, 0, 3, '800 46px "Inter Tight"', '#1b1b22'); g.restore();});
-    g.save(); g.globalAlpha = a * 0.8; T2(g, 'Stand: 16.12.2026', 540, 214, '500 24px Poppins', '#1b1b22'); g.restore();}}
+      g.strokeStyle = `rgba(31,44,85,${h})`; g.lineWidth = 5; rr(g, -tw / 2 + 2.5, -69.5, tw - 5, 139, 28); g.stroke(); g.fillStyle = '#1f2c55'; g.beginPath(); g.arc(0, -36, 19, 0, 7); g.fill(); T2(g, 'AB'[i], 0, -34, '700 24px Poppins', '#ffffff'); T2(g, q, 0, 22, '800 46px "Inter Tight"', '#1b1b22'); g.restore();});
+    g.save(); g.globalAlpha = a * 0.8; T2(g, 'Antworte mit A oder B · Stand: 16.12.2026', 540, 214, '500 24px Poppins', '#1b1b22'); g.restore();}}
 // outro (2D): the picture gets darker, „function“ letter by letter, then the red dot pops in
 const endEl = $('end'), endG = endEl.getContext('2d'), LOGO_FS = 170, LOGO_Y = 1010;
 endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px';
