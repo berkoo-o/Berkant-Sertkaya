@@ -233,7 +233,7 @@ function buildMiniature() {
     micHeadM: std('#1c1c1e', {roughness: 0.85}), paper: std('#f4f1ea', {roughness: 0.9}), folders: [std('#1f3352', {roughness: 0.6}), std('#6b2f2f', {roughness: 0.6}), std('#2f3a2a', {roughness: 0.6}), std('#d8d2c4', {roughness: 0.6})],
     led: true, ledIdle: '#1a120c', plateBg: '#f3efe6', plateFg: '#2a2622',
     lec: std('#ffffff', {map: walnut, roughness: 0.45}), lecTop: std('#ffffff', {map: walnut, roughness: 0.35}), lecTrim: std('#c8a25a', {metalness: 1, roughness: 0.3}), lecBase: std('#3a2a1e'),
-    dais: std('#f2ece4', {map: oak, roughness: 0.78, envMapIntensity: 0.3}), flag: [std('#121214', {roughness: 0.35}), std('#c8101a', {roughness: 0.35}), std('#e9b10c', {metalness: 0.65, roughness: 0.32})],
+    dais: std('#f2ece4', {map: oak, roughness: 0.78, envMapIntensity: 0.3}), flag: [std('#0e0e10', {roughness: 0.8, envMapIntensity: 0.12}), std('#c8101a', {roughness: 0.5, envMapIntensity: 0.4}), std('#e9b10c', {metalness: 0.65, roughness: 0.32})],
     figure: (c, s) => figure(c, s, null)};
   hemicycle(o); lectern(o); dais(o);
   mapPieces(L => {const t = light.clone(); t.center.set(0.5, 0.5); t.rotation = L.i * 0.7; t.needsUpdate = true; return lacquer(t);});

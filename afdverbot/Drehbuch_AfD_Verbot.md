@@ -86,6 +86,7 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 - Karte: Körper ohne Fase wird in der Höhe skaliert, die Kappe mit Fase fährt oben mit (Fase nie verzerrt); Umrisse einmal geglättet
 - Folgen-Moment: Zusatzplatz blendet weich ein (0,4 s), Schild „+ Folgen“ klappt hoch, nach dem Satz wieder aus; keine Bewegung der Kamera in dieser Zeit
 - Schwelle 35: rote Nadel (A), roter Strich (B) oder rote Marke im Ring (C), pulsiert beim Überschreiten und noch einmal bei „fünfunddreißig“, danach „· erreicht“
+- Zielring (C) symmetrisch: Ja läuft von oben im Uhrzeigersinn, Nein und Enthaltung von oben gegen den Uhrzeigersinn; rote Marke senkrecht genau unten (Hälfte, 35. Stimme), keine Beschriftung unter dem Ring, sondern vierte Tabellenzeile „Mehrheit 35 erreicht“ mit rotem Strich; Ring senkrecht mittig zum Textblock (Wunsch vom 18.12.2026)
 - Kalender: Blätter klappen wie im Kalender-Look, nicht schneller als 8 pro Sekunde
 - Debatte: beide Karten exakt gleich groß, gleiche Höhe, gleicher Abstand zur Bildmitte (Symmetrie, Neutralität)
 - Karlsruhe: roter Faden zeichnet sich vom Bundesrat-Tor bis zum Gericht (etwa 1,5 s), Richter heben sich nacheinander

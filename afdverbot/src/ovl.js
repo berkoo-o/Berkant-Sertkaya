@@ -50,12 +50,14 @@ body.ovd #ovx i.nein{box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
 #ovx.C .von{position:absolute;left:80px;width:300px;text-align:center;font-family:'Inter Tight';font-weight:600;font-size:24px;letter-spacing:.02em;color:var(--ink2)}
 #ovx.C .head{position:absolute;left:430px;top:262px;width:570px;height:100px;font-family:'Inter Tight';font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.6px}
 #ovx.C .head div{position:absolute;left:0;top:0}
-#ovx.C .rows{position:absolute;left:430px;top:398px;width:570px;font-size:23px;line-height:1}
-#ovx.C .row{display:flex;align-items:baseline;padding:11px 0;border-top:1.5px solid var(--empty)}
+#ovx.C .rows{position:absolute;left:430px;top:388px;width:570px;font-size:23px;line-height:1}
+#ovx.C .row{display:flex;align-items:baseline;padding:9px 0;border-top:1.5px solid var(--empty)}
 #ovx.C .row .dot{width:14px;height:14px;margin-right:12px;position:relative;top:-1px;flex:none}
 #ovx.C .row .k{font-weight:500;color:var(--ink);width:150px}
 #ovx.C .row .n{font-family:'Inter Tight';font-weight:800;font-size:30px;width:60px;text-align:right;margin-right:22px;font-variant-numeric:tabular-nums}
 #ovx.C .row .w{font-weight:400;color:var(--ink2)}
+#ovx.C .row .bar{width:5px;height:20px;border-radius:3px;background:var(--red);margin:0 16.5px 0 4.5px;position:relative;top:2px;flex:none}
+#ovx.C .row .er{display:inline-block}
 `;
 const el = (tag, at, par) => {const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e;};
 const div = (cls, html, par) => {const d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = html; par.appendChild(d); return d;};
@@ -72,7 +74,7 @@ export function buildOverlay({v = 'A', light = false, LAND, tv, t0 = 0, pulses =
   let crossT = 99; {let c = 0; for (const L of [...LAND].sort((a, b) => T(a) - T(b))) if (L.s === 'J') {c += L.v; if (c >= 35) {crossT = T(L); break;}}}
   const pul1 = (t, a) => t < a ? 0 : t < a + 0.12 ? eoq(seg(t, a, a + 0.12)) : 1 - eio(seg(t, a + 0.12, a + 0.4));
   const pulse = t => 1 + 0.3 * Math.max(pul1(t, crossT), ...pulses.map(a => pul1(t, a)));
-  const mlab = (par, extra = '') => {const m = div('mlab sh', '<b>35</b> für die Mehrheit<span class="er"> · erreicht</span>', par); return m;};
+  const mlab = (par, extra = '') => {const m = div('mlab sh', '<b>35</b> für die Mehrheit<span class="er">&nbsp;· erreicht</span>', par); return m;};
   const showEr = (m, t) => {const e = m.querySelector('.er'), k = eo(seg(t, crossT, crossT + 0.25)); e.style.opacity = k; e.style.transform = `translateX(${-6 * (1 - k)}px)`;};
   const upd = [];
   if (v === 'A') {
@@ -118,18 +120,18 @@ export function buildOverlay({v = 'A', light = false, LAND, tv, t0 = 0, pulses =
   }
   if (v === 'C') {
     div('kick sh', 'Bundesrat · Abstimmung', root);
-    const svg = el('svg', {width: 1080, height: 700}, root), cx = 230, cy = 404, rr = 136, sw = 22, g = 1.6, u = 360 / 69;
+    const svg = el('svg', {width: 1080, height: 700}, root), cx = 230, cy = 426, rr = 136, sw = 22, g = 1.6, u = 360 / 69;
     const pt = a => [cx + rr * Math.sin(a * Math.PI / 180), cy - rr * Math.cos(a * Math.PI / 180)];
     const arcD = (a0, a1) => {if (a1 - a0 <= 0.2) return 'M0 0'; const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0} ${y0} A${rr} ${rr} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;};
     el('circle', {cx, cy, r: rr, fill: 'none', stroke: col('empty'), 'stroke-width': sw}, svg);
     const aJ = el('path', {fill: 'none', stroke: col('ja'), 'stroke-width': sw}, svg), aE = el('path', {fill: 'none', stroke: col('enth'), 'stroke-width': sw}, svg), aN = el('path', {fill: 'none', stroke: col('nein'), 'stroke-width': sw}, svg);
-    const a35 = 35 * u, s_ = Math.sin(a35 * Math.PI / 180), c_ = -Math.cos(a35 * Math.PI / 180), mx = cx + rr * s_, my = cy + rr * c_;
-    const mark = el('line', {x1: cx + (rr - sw / 2 - 9) * s_, y1: cy + (rr - sw / 2 - 9) * c_, x2: cx + (rr + sw / 2 + 12) * s_, y2: cy + (rr + sw / 2 + 12) * c_, stroke: col('red'), 'stroke-width': 4, 'stroke-linecap': 'round'}, svg);
+    const a35 = 180, s_ = Math.sin(a35 * Math.PI / 180), c_ = -Math.cos(a35 * Math.PI / 180), mx = cx + rr * s_, my = cy + rr * c_;
+    const mark = el('line', {x1: cx + (rr - sw / 2 - 8) * s_, y1: cy + (rr - sw / 2 - 8) * c_, x2: cx + (rr + sw / 2 + 8) * s_, y2: cy + (rr + sw / 2 + 8) * c_, stroke: col('red'), 'stroke-width': 4, 'stroke-linecap': 'round'}, svg);
     const big = div('big num sh', '0', root); big.style.top = (cy - 74) + 'px'; const von = div('von sh', 'von 69', root); von.style.top = (cy + 40) + 'px';
     const head = div('head sh', null, root), h1 = div('', 'Stimmen für die Prüfung<br>eines AfD-Verbots', head), h2 = div('', 'Mehrheit für die Prüfung<br>eines AfD-Verbots', head);
     const rows = div('rows sh', null, root), row = (c, k) => {const r_ = div('row', `<i class="dot ${c}"></i><span class="k">${k}</span><span class="n">0</span><span class="w"></span>`, rows); return {n: r_.querySelector('.n'), w: r_.querySelector('.w')};};
     const rJ = row('ja', 'Ja'), rE = row('enth', 'Enthaltung'), rN = row('nein', 'Nein');
-    const m = mlab(root); Object.assign(m.style, {left: '80px', width: '300px', textAlign: 'center', top: (cy + rr + sw / 2 + 16) + 'px'});
+    const m = div('row', '<i class="bar"></i><span class="k">Mehrheit</span><span class="n">35</span><span class="w"><span class="er">erreicht</span></span>', rows);
     upd.push(t => {const J = grow('J', t), E = grow('E', t), N = grow('N', t);
       aJ.setAttribute('d', arcD(0, J * u - (J > 0.3 ? g : 0))); aN.setAttribute('d', arcD(360 - N * u + g / 2, 360)); aE.setAttribute('d', arcD(360 - (TOT.N + E) * u + g / 2, 360 - (TOT.N) * u - g / 2 - (1 - Math.min(1, E)) * 0));
       if (E < 0.05) aE.setAttribute('d', 'M0 0');
