@@ -4,6 +4,8 @@
 // s=1 „Wahlabend“: dunkles Studio, gläserne Länder mit leuchtenden Kanten, die Wahlländer heben sich hell ab, NRW in Rot.
 // s=2 „Stimmzettel“: Karte aus Papierschichten auf Karton, Fähnchen mit den Terminen, roter Wollfaden, ein Stimmzettel mit rotem Kreuz.
 // s=3 „Architekturmodell“: farbiges Modell auf Holztisch, die Wahlländer als bunte Sockel mit kleinen Landtagsgebäuden, Bäume, Städte, roter Faden mit Stecknadeln.
+// Zweite Runde (18.12.2026, „Weitere Test“): s=4 „Pinnwand“ (gedruckte Karte auf Kork, Polaroids, Stecknadeln, roter Faden), s=5 „Bauklötze“ (Voxel-Karte, Türme = Wahlberechtigte),
+// s=6 „Brettspiel“ (Spielbrett mit Spielweg aus rot umrandeten Feldern, Spielfiguren, Würfel, Ereigniskarten).
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -64,7 +66,7 @@ function fitCam(az, el, B) {const A = az * PI / 180, E = el * PI / 180, dir = V3
   let t = V3(0, 0, 0), d = 12;
   for (let it = 0; it < 80; it++) {cam.position.copy(t).addScaledVector(dir, d); cam.lookAt(t); cam.updateMatrixWorld();
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (const p of GER_PTS) {const q = p.clone().project(cam), px = (q.x + 1) / 2 * W, py = (1 - q.y) / 2 * H; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);}
+    for (const p of (B.pts || GER_PTS)) {const q = p.clone().project(cam), px = (q.x + 1) / 2 * W, py = (1 - q.y) / 2 * H; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);}
     const s = B.xOnly ? (x1 - x0) / (B.x1 - B.x0) : Math.max((x1 - x0) / (B.x1 - B.x0), (y1 - y0) / (B.y1 - B.y0)), vh = 2 * d * Math.tan(cam.fov / 2 * PI / 180);
     const right = V3(1, 0, 0).applyQuaternion(cam.quaternion), up = V3(0, 1, 0).applyQuaternion(cam.quaternion);
     t = t.clone().addScaledVector(right, ((x0 + x1) / 2 - (B.x0 + B.x1) / 2) / H * vh * 0.8).addScaledVector(up, -((y0 + y1) / 2 - (B.y0 + B.y1) / 2) / H * vh * 0.8); d *= 1 + (s - 1) * 0.6;}
@@ -240,7 +242,144 @@ function modell() {
     billboard(S, chip(s.vote, {bg: '#ffffff', ink: '#1d1d24', ink2: '#55555f', r: 28}), 0.54, 0.232, V3(x + dx, TOP[s.iso] + up, z));}
   overlay({num: '13 Mio.', numSmall: 'Wahlberechtigte allein in Nordrhein-Westfalen', sub: 'Das sind mehr als in den anderen vier Ländern zusammen.', src: 'Quelle: Landeswahlleiterin NRW, Bundeswahlleiterin · Stand 18.12.2026 · Modell vereinfacht', light: true});}
 
-({1: wahlabend, 2: papier, 3: modell})[STYLE]();
+// ---------- gemeinsame Teile für s=4..6 ----------
+// Punkt-in-Polygon mit Begrenzungsrahmen (für die Bauklötze), Nachbarländer
+const bboxOf = r => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
+const ZONES = [...STATES.map(s => ({kind: 'de', s, polys: s.polys.map(p => ({p, b: bboxOf(p[0])}))})), ...MAP.neighbors.map(c => ({kind: 'nb', c, polys: c.polys.map(p => ({p, b: bboxOf(p[0])}))}))];
+const zoneAt = (x, z) => {const y = -z; for (const Z of ZONES) for (const {p, b} of Z.polys) if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inRing(x, y, p[0]) && !p.slice(1).some(h => inRing(x, y, h))) return Z; return null;};
+const VCOL = {'DE-SH': '#4b8fd0', 'DE-SL': '#8f6fd6', 'DE-NW': '#2fae8a', 'DE-HB': '#f08a4b', 'DE-NI': '#f0bf3c'};
+const VOTERS = {'DE-NW': 13.0, 'DE-NI': 6.1, 'DE-SH': 2.3, 'DE-SL': 0.75, 'DE-HB': 0.46};   // Wahlberechtigte der letzten Landtagswahl in Mio. (gerundet, für den Stiltest)
+// Form eines Landes auf ein Canvas zeichnen (Formkoordinaten -> Pixel)
+const pathPolys = (g, polys, X, Y) => {g.beginPath(); for (const rings of polys) for (const r of rings) {r.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath();}};
+
+// ================================================================== s=4 Pinnwand (Ermittler-Look)
+function pinnwand() {
+  fitCam(0, 74, {x0: 60, x1: 1020, y0: 455, y1: 1420, pts: [...GER_PTS.filter(p => p.z < 1.32), V3(1.75, 0, -2.45)]});   // wichtig ist der Norden und Westen bis zum Saarland
+  scene.environmentIntensity = 0.3;
+  scene.background = new THREE.Color(0x3a2a1c);
+  scene.add(new THREE.HemisphereLight(0xfff1dd, 0x3a2a1c, 0.35));
+  const lamp = new THREE.SpotLight(0xffe2b8, 62, 30, 0.66, 0.7, 1.6); lamp.position.set(-1.8, 7.5, -1.5); lamp.target.position.set(0.2, 0, 0.2); lamp.castShadow = true;
+  lamp.shadow.mapSize.set(4096, 4096); lamp.shadow.bias = -0.0002; lamp.shadow.radius = 3; scene.add(lamp, lamp.target);
+  const S = grp(scene);
+  // Korkplatte
+  const cork = tex(1024, 1024, (g, w, h) => {g.fillStyle = '#b98a5a'; g.fillRect(0, 0, w, h); const r = rng(5);
+    for (let i = 0; i < 26000; i++) {const v = r(); g.fillStyle = v < 0.45 ? `rgba(110,70,35,${0.2 + r() * 0.35})` : v < 0.8 ? `rgba(230,190,140,${0.15 + r() * 0.3})` : `rgba(70,40,20,${0.25 + r() * 0.3})`; const s = 1 + r() * 3.2; g.fillRect(r() * w, r() * h, s, s * (0.6 + r()));}});
+  cork.wrapS = cork.wrapT = THREE.RepeatWrapping; cork.repeat.set(5, 5);
+  add(S, new THREE.PlaneGeometry(30, 30).rotateX(-PI / 2), std(0xffffff, {map: cork, roughness: 0.95}), 0, 0, 0);
+  // gedruckte Karte als Papierbogen
+  const SW = 4.5, SHh = 6.0, PPU = 460;
+  const mapTex = tex(SW * PPU, SHh * PPU, (g, w, h) => {const X = x => (x + SW / 2) * PPU, Y = y => (SHh / 2 - y) * PPU;
+    g.fillStyle = '#dfe9ea'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(120,140,150,0.25)'; g.lineWidth = 2; for (let lo = 4; lo <= 17; lo++) {g.beginPath(); g.moveTo(X(0.4014 * (lo - 10.45)), 0); g.lineTo(X(0.4014 * (lo - 10.45)), h); g.stroke();}
+    for (let la = 46; la <= 56; la++) {g.beginPath(); g.moveTo(0, Y(0.64 * (la - 51.15))); g.lineTo(w, Y(0.64 * (la - 51.15))); g.stroke();}
+    for (const c of MAP.neighbors) {pathPolys(g, c.polys, X, Y); g.fillStyle = '#efe9dc'; g.fill('evenodd'); g.strokeStyle = '#c9bfa9'; g.lineWidth = 3; g.stroke();}
+    for (const s of STATES) {pathPolys(g, s.polys, X, Y); g.fillStyle = s.vote ? VCOL[s.iso] : '#e2d9c6'; g.fill('evenodd'); g.strokeStyle = '#fbf8f0'; g.lineWidth = 5; g.stroke();}
+    for (const s of STATES.filter(q => q.vote)) {pathPolys(g, s.polys, X, Y); g.strokeStyle = 'rgba(30,30,40,0.55)'; g.lineWidth = 3; g.stroke();}
+    for (const [n, lo, la, al] of [['Berlin', 13.4, 52.52, 'left'], ['Hamburg', 10.0, 53.55, 'left'], ['München', 11.58, 48.14, 'left'], ['Köln', 6.96, 50.94, 'left'], ['Frankfurt', 8.68, 50.11, 'left'], ['Stuttgart', 9.18, 48.78, 'left'],
+      ['Dresden', 13.74, 51.05, 'left'], ['Leipzig', 12.37, 51.34, 'left'], ['Hannover', 9.73, 52.37, 'left'], ['Kiel', 10.13, 54.32, 'left'], ['Saarbrücken', 7.0, 49.24, 'left'], ['Bremen', 8.8, 53.08, 'right'], ['Düsseldorf', 6.78, 51.22, 'left'], ['Nürnberg', 11.08, 49.45, 'left'], ['Erfurt', 11.03, 50.98, 'left'], ['Magdeburg', 11.63, 52.13, 'left'], ['Schwerin', 11.4, 53.63, 'left'], ['Potsdam', 13.06, 52.4, 'right'], ['Mainz', 8.27, 50.0, 'right'], ['Wiesbaden', 8.24, 50.08, 'left']]) {
+      const px = X(0.4014 * (lo - 10.45)), py = Y(0.64 * (la - 51.15)); g.fillStyle = '#2b2b33'; g.beginPath(); g.arc(px, py, 9, 0, PI * 2); g.fill(); g.fillStyle = '#fbf8f0'; g.beginPath(); g.arc(px, py, 4, 0, PI * 2); g.fill();
+      g.font = '500 34px Poppins'; g.lineWidth = 7; g.strokeStyle = 'rgba(251,248,240,0.85)'; g.textAlign = al; g.textBaseline = 'middle'; const tx = px + (al === 'left' ? 16 : -16); g.strokeText(n, tx, py); g.fillStyle = '#2b2b33'; g.fillText(n, tx, py);}
+    g.strokeStyle = '#fbf8f0'; g.lineWidth = 40; g.strokeRect(0, 0, w, h);});
+  const paperSide = std(0xf6f2e8, {roughness: 0.9}), sheet = add(S, new THREE.BoxGeometry(SW, 0.004, SHh), [paperSide, paperSide, std(0xffffff, {map: mapTex, roughness: 0.85}), paperSide, paperSide, paperSide], 0.05, 0.004, 0.1);
+  sheet.rotation.y = 0.015;
+  // Stecknadel: Nadel aus Metall, roter Kopf
+  const needleM = std(0xd8dde2, {metalness: 0.85, roughness: 0.3}), headM = std(RED, {roughness: 0.28});
+  const pin = (x, y, z, tilt = 0.25) => {const G = grp(S, x, y, z); G.rotation.set(tilt, 0, -tilt * 0.6); add(G, new THREE.CylinderGeometry(0.005, 0.003, 0.09, 8), needleM, 0, 0.045, 0);
+    add(G, new THREE.CylinderGeometry(0.03, 0.022, 0.03, 20), headM, 0, 0.1, 0); add(G, new THREE.SphereGeometry(0.033, 24, 16), headM, 0, 0.13, 0); return G.localToWorld(V3(0, 0.12, 0));};
+  // Polaroids rechts, jeweils mit Umriss des Landes und Termin, angepinnt; roter Faden von der Nadel auf dem Land zur Nadel am Foto
+  const POL = {'DE-SH': [1.3, -2.0, 0.06], 'DE-HB': [1.38, -1.24, -0.05], 'DE-NI': [1.28, -0.48, 0.04], 'DE-NW': [1.36, 0.28, -0.06], 'DE-SL': [1.28, 1.04, 0.05]};
+  const MAPPIN = {'DE-SL': [6.95, 49.35], 'DE-NW': [7.6, 51.5], 'DE-HB': [8.8, 53.08], 'DE-NI': [10.0, 52.35], 'DE-SH': [9.75, 54.2]};
+  S.updateMatrixWorld(true);
+  for (const s of VOTED) {const [px, pz, rot] = POL[s.iso], G = grp(S, px, 0.012, pz); G.rotation.y = rot;
+    const photo = tex(720, 860, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); const gr = g.createLinearGradient(0, 40, 0, 640); gr.addColorStop(0, '#d7e3ea'); gr.addColorStop(1, '#b9ccd6'); g.fillStyle = gr; g.fillRect(40, 40, w - 80, 600);
+      const b = s.polys.map(p => bboxOf(p[0])).reduce((a, q) => [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])]); const sc = Math.min(560 / (b[2] - b[0]), 480 / (b[3] - b[1]));
+      const X = x => w / 2 + (x - (b[0] + b[2]) / 2) * sc, Y = y => 340 - (y - (b[1] + b[3]) / 2) * sc;
+      g.save(); g.translate(10, 14); pathPolys(g, s.polys, X, Y); g.fillStyle = 'rgba(20,30,40,0.25)'; g.fill('evenodd'); g.restore(); pathPolys(g, s.polys, X, Y); g.fillStyle = VCOL[s.iso]; g.fill('evenodd'); g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.stroke();
+      T2(g, s.vote.date, w / 2, 718, '800 84px "Inter Tight"', '#1d1d24'); T2(g, s.vote.name, w / 2, 800, `600 ${s.vote.name.length > 14 ? 40 : 46}px Poppins`, '#4a4a55');});
+    G.scale.set(0.86, 1, 0.86); const fr = std(0xfbfaf6, {roughness: 0.8}); add(G, new THREE.BoxGeometry(0.72, 0.006, 0.86), [fr, fr, std(0xffffff, {map: photo, roughness: 0.6}), fr, fr, fr], 0, 0.003, 0);
+    G.updateMatrixWorld(true); const top = G.localToWorld(V3(0, 0.006, -0.36));
+    const a = pin(top.x, 0.016, top.z, 0.18), [mx, mz] = at(...MAPPIN[s.iso]), b = pin(mx, 0.008, mz, 0.3);
+    thread(S, [b, a], 0.004, 0.0055);}
+  // Zettel mit der großen Zahl, schräg angepinnt
+  {const note = tex(512, 512, (g, w, h) => {g.fillStyle = '#f7dd5a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(0, 0, w, 70);
+      T2(g, 'Wer', w / 2, 200, '800 118px "Inter Tight"', '#26262c'); T2(g, 'gewinnt?', w / 2, 320, '800 118px "Inter Tight"', '#26262c');});
+    const N = grp(S, -0.36, 0.012, 0.56); N.rotation.y = -0.09; N.scale.set(0.78, 1, 0.78); const nm = std(0xf2d550, {roughness: 0.85}); add(N, new THREE.BoxGeometry(0.66, 0.004, 0.66), [nm, nm, std(0xffffff, {map: note, roughness: 0.85}), nm, nm, nm], 0, 0.002, 0);
+    N.updateMatrixWorld(true); const p = N.localToWorld(V3(0, 0, -0.27)); pin(p.x, 0.014, p.z, 0.2);}
+  overlay({num: '5', numSmall: 'Landtagswahlen in einem Jahr', sub: 'Den Anfang machen Schleswig-Holstein und das Saarland am 18. April.', src: 'Quelle: Bundeswahlleiterin, Landeswahlleitungen · Stand 18.12.2026 · Modell vereinfacht'});}
+
+// ================================================================== s=5 Bauklötze (Voxel-Karte, Höhe = Wahlberechtigte)
+function bloecke() {
+  fitCam(-10, 50, {x0: 30, x1: 1050, y0: 500, y1: 1700, xOnly: true});
+  scene.environmentIntensity = 0.6;
+  scene.background = grad([[0, '#bfe1f2'], [0.5, '#e7f2f4'], [1, '#d3e3e6']]);
+  scene.add(new THREE.HemisphereLight(0xf6fbff, 0x95a7ae, 0.8));
+  const key = new THREE.DirectionalLight(0xfff2de, 1.9); key.position.set(-4.5, 8, 4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 3;
+  Object.assign(key.shadow.camera, {left: -6, right: 6, top: 7, bottom: -7, near: 1, far: 30}); key.shadow.bias = -0.0004; scene.add(key);
+  const S = grp(scene);
+  const water = tex(512, 512, (g, w, h) => {g.fillStyle = '#7fc0dc'; g.fillRect(0, 0, w, h); const r = rng(3); for (let i = 0; i < 400; i++) {g.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.1})`; g.fillRect(r() * w, r() * h, 10 + r() * 30, 2);}});
+  water.wrapS = water.wrapT = THREE.RepeatWrapping; water.repeat.set(12, 12);
+  add(S, new THREE.PlaneGeometry(40, 40).rotateX(-PI / 2), std(0xffffff, {map: water, roughness: 0.25, metalness: 0.05}), 0, -0.004, 0);
+  const C = 0.1, cube = new RoundedBoxGeometry(C * 0.93, C * 0.93, C * 0.93, 2, C * 0.14), cells = [];
+  const LAY = iso => 1 + Math.ceil(VOTERS[iso] * 0.62);
+  const PAL = ['#efbfa9', '#c3dcb1', '#f2d896', '#bdd0eb', '#e2bfe0', '#c7e3d5', '#ecc7a2', '#cfc6ee', '#f2c9c9', '#bfdfdf', '#ddd6b6'], NBP = ['#eef0ec', '#e6e9e4', '#f2f3ef'], r = rng(17);
+  const nameIdx = {}; MAP.neighbors.forEach((c, i) => nameIdx[c.name] = i);
+  for (let i = -30; i <= 30; i++) for (let j = -44; j <= 46; j++) {const x = i * C, z = j * C, Z = zoneAt(x, z); if (!Z) continue;
+    if (Z.kind === 'nb') {cells.push([x, z, 0, 0.45, NBP[nameIdx[Z.c.name] % 3]]); continue;}
+    const s = Z.s; if (!s.vote) {cells.push([x, z, 0, 1, PAL[STATES.indexOf(s) % PAL.length]]); continue;}
+    const n = LAY(s.iso), base = new THREE.Color(VCOL[s.iso]); for (let k = 0; k < n; k++) cells.push([x, z, k, 1, '#' + (k === n - 1 ? base.clone().lerp(new THREE.Color('#ffffff'), 0.18) : base.clone().multiplyScalar(k % 2 ? 0.93 : 1)).getHexString()]);}
+  // ganz kleine Länder (Bremen) bekommen mindestens ihre Türme am Mittelpunkt
+  for (const s of VOTED) if (!cells.some(c => c[4] && zoneAt(c[0], c[1])?.s === s)) {const [ax, az] = at(...s.vote.a), x = Math.round(ax / C) * C, z = Math.round(az / C) * C, n = LAY(s.iso), base = new THREE.Color(VCOL[s.iso]);
+    for (let q = cells.length - 1; q >= 0; q--) if (Math.abs(cells[q][0] - x) < 1e-6 && Math.abs(cells[q][1] - z) < 1e-6) cells.splice(q, 1);
+    for (let k = 0; k < n; k++) cells.push([x, z, k, 1, '#' + (k === n - 1 ? base.clone().lerp(new THREE.Color('#ffffff'), 0.18) : base).getHexString()]);}
+  const IM = new THREE.InstancedMesh(cube, std(0xffffff, {roughness: 0.42}), cells.length); IM.castShadow = IM.receiveShadow = true;
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  cells.forEach(([x, z, k, sy, c], i) => {const y = k === 0 ? C * sy / 2 : k * C + C * (sy < 1 ? sy / 2 : 0.5) - (sy < 1 ? 0.0 : 0) ; m4.makeScale(sy < 1 && k > 0 ? 0.55 : 1, sy, sy < 1 && k > 0 ? 0.55 : 1).setPosition(x, y, z); IM.setMatrixAt(i, m4); IM.setColorAt(i, col.set(c));});
+  S.add(IM);
+  for (const s of VOTED) {const [x, z] = at(...s.vote.a), top = LAY(s.iso) * C, up = s.iso === 'DE-HB' ? 0.5 : 0.24, dx = s.iso === 'DE-HB' ? -0.42 : 0;
+    billboard(S, chip(s.vote, {bg: '#ffffff', ink: '#1d1d24', ink2: '#55555f', r: 28}), 0.56, 0.24, V3(x + dx, top + up, z));}
+  overlay({title: 'Superwahljahr 2027', small: 'Je höher, desto mehr Wahlberechtigte', sub: 'Allein in Nordrhein-Westfalen dürfen rund 13 Millionen Menschen wählen.', src: 'Quelle: Landeswahlleitungen (letzte Landtagswahlen) · Stand 18.12.2026 · Modell vereinfacht', light: true});}
+
+// ================================================================== s=6 Brettspiel
+function brettspiel() {
+  fitCam(-8, 54, {x0: 30, x1: 1050, y0: 500, y1: 1700, xOnly: true});
+  scene.environmentIntensity = 0.55;
+  scene.background = grad([[0, '#2c3a66'], [1, '#141b33']]);
+  scene.add(new THREE.HemisphereLight(0xfff6e8, 0x30364a, 0.75));
+  const key = new THREE.DirectionalLight(0xfff0da, 1.9); key.position.set(-4, 8, 4.5); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 3;
+  Object.assign(key.shadow.camera, {left: -6, right: 6, top: 7, bottom: -7, near: 1, far: 30}); key.shadow.bias = -0.0004; scene.add(key);
+  const S = grp(scene);
+  // Spielbrett: dunkelblauer Rahmen, Spielfeld als Meer
+  add(S, rbox(7.5, 0.16, 10.5, 0.06), std(0x22305c, {roughness: 0.5}), 0, -0.08, 0);
+  add(S, new THREE.BoxGeometry(7.1, 0.01, 10.1), std(0x9fd3e3, {roughness: 0.5}), 0, -0.004, 0);
+  neighbours(S, 0.025, (i) => std([0xf1e6cc, 0xeadcbf, 0xf4ead4][i % 3], {roughness: 0.6}));
+  const BRD = ['#f2c9b6', '#cfe3bf', '#f5e1a8', '#c9d9ef', '#e8cde6', '#d5eadf', '#f0d3b3', '#d9d2f0', '#f6d6d6', '#cde6e6', '#e5e0c7'], TOP = {};
+  STATES.forEach((s, i) => {if (!s.vote) {slab(S, s.shp, 0.06, std(BRD[i % BRD.length], {roughness: 0.55}), 0, 0.008); return;}
+    const c = new THREE.Color(VCOL[s.iso]); TOP[s.iso] = 0.16; slab(S, s.shp, 0.16, [std(c.clone().lerp(new THREE.Color(0xffffff), 0.12), {roughness: 0.45}), std(c.clone().multiplyScalar(0.85), {roughness: 0.5})], 0, 0.012);});
+  // Spielweg: weiße Felder mit rotem Rand durch die fünf Wahlländer (roter Faden)
+  const way = [[6.95, 49.3], [7.3, 49.9], [7.5, 50.5], [7.55, 51.2], [7.9, 51.9], [8.4, 52.5], [8.8, 53.08], [9.4, 52.95], [9.95, 52.65], [10.25, 53.1], [10.0, 53.7], [9.9, 54.25]].map(([lo, la]) => {const [x, z] = at(lo, la); return V3(x, 0, z);});
+  const curve = new THREE.CatmullRomCurve3(way, false, 'centripetal'), L = curve.getLength(), nF = Math.floor(L / 0.17);
+  const ringG = new THREE.TorusGeometry(0.052, 0.011, 10, 36).rotateX(PI / 2), discG = new THREE.CylinderGeometry(0.056, 0.056, 0.014, 32), redM = std(RED, {roughness: 0.4}), whiteM = std(0xfbf8f2, {roughness: 0.5});
+  for (let i = 0; i <= nF; i++) {const p = curve.getPointAt(i / nF), s = stateAt(p.x, p.z), y = s ? (s.vote ? TOP[s.iso] : 0.06) : 0.025; add(S, discG, whiteM, p.x, y + 0.007, p.z); add(S, ringG, redM, p.x, y + 0.016, p.z);}
+  // Spielfiguren in der Farbe ihres Landes
+  const pawnG = new THREE.LatheGeometry([[0, 0], [0.07, 0], [0.072, 0.015], [0.06, 0.028], [0.04, 0.045], [0.028, 0.11], [0.045, 0.125], [0.03, 0.138], [0, 0.14]].map(([a, b]) => new THREE.Vector2(a, b)), 32);
+  for (const s of VOTED) {const [x, z] = at(...s.vote.a), c = new THREE.Color(VCOL[s.iso]).multiplyScalar(0.8), m = std(c, {roughness: 0.25}), G = grp(S, x + 0.08, TOP[s.iso], z + 0.05); G.scale.setScalar(s.iso === 'DE-HB' ? 0.8 : 1.15);
+    add(G, pawnG, m, 0, 0, 0); add(G, new THREE.SphereGeometry(0.048, 24, 16), m, 0, 0.175, 0);
+    const up = s.iso === 'DE-HB' ? 0.62 : 0.42, dx = s.iso === 'DE-HB' ? -0.4 : 0; billboard(S, chip(s.vote, {bg: '#ffffff', ink: '#1d1d24', ink2: '#55555f', r: 28}), 0.56, 0.24, V3(x + dx, TOP[s.iso] + up, z));}
+  // zwei Würfel und ein Stapel Ereigniskarten auf Bayern
+  const pipM = std(0x1d1d24, {roughness: 0.4}), pipG = new THREE.CircleGeometry(0.014, 16), PIPS = {1: [[0, 0]], 3: [[-0.5, -0.5], [0, 0], [0.5, 0.5]], 5: [[-0.5, -0.5], [0.5, -0.5], [0, 0], [-0.5, 0.5], [0.5, 0.5]], 6: [[-0.5, -0.55], [-0.5, 0], [-0.5, 0.55], [0.5, -0.55], [0.5, 0], [0.5, 0.55]], 4: [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]], 2: [[-0.5, -0.5], [0.5, 0.5]]};
+  const die = (x, z, ry, faces) => {const D = grp(S, x, 0.06, z); D.rotation.y = ry; const s = 0.21; add(D, rbox(s, s, s, 0.035), std(0xfdfdfb, {roughness: 0.35}), 0, s / 2, 0);
+    for (const [n, n3, u3, v3] of [[faces[0], V3(0, 1, 0), V3(1, 0, 0), V3(0, 0, 1)], [faces[1], V3(0, 0, 1), V3(1, 0, 0), V3(0, -1, 0)], [faces[2], V3(-1, 0, 0), V3(0, 0, 1), V3(0, -1, 0)]])
+      for (const [u, v] of PIPS[n]) {const p = add(D, pipG, pipM, 0, s / 2, 0); p.position.addScaledVector(n3, s / 2 + 0.0008).addScaledVector(u3, u * s * 0.3).addScaledVector(v3, v * s * 0.3); p.lookAt(D.localToWorld(p.position.clone().add(n3))); p.castShadow = false;}};
+  S.updateMatrixWorld(true); die(0.5, 0.85, 0.35, [5, 3, 6]); die(0.88, 1.05, -0.4, [2, 1, 4]);
+  const card = (v, t) => tex(500, 720, (g, w, h) => {g.fillStyle = '#22305c'; g.fillRect(0, 0, w, h); g.fillStyle = '#fbf8f2'; g.beginPath(); g.roundRect(22, 22, w - 44, h - 44, 24); g.fill();
+    T2(g, t, w / 2, 100, '700 38px "Inter Tight"', '#E01E2B'); g.fillStyle = '#22305c'; g.fillRect(70, 140, w - 140, 4);
+    T2(g, v.date, w / 2, 330, '800 92px "Inter Tight"', '#1d1d24'); T2(g, v.name, w / 2, 430, `600 ${v.name.length > 14 ? 36 : 44}px Poppins`, '#4a4a55'); T2(g, 'Landtagswahl', w / 2, 600, '500 34px Poppins', '#6a6a75');});
+  const cs = std(0xfbf8f2, {roughness: 0.6}), back = tex(500, 720, (g, w, h) => {g.fillStyle = '#22305c'; g.fillRect(0, 0, w, h); T2(g, 'WAHL', w / 2, h / 2, '800 110px "Inter Tight"', '#fbf8f2');});
+  for (let k = 0; k < 4; k++) {const c = add(S, new THREE.BoxGeometry(0.42, 0.008, 0.6), [cs, cs, std(0xffffff, {map: back, roughness: 0.6}), cs, cs, cs], 1.42 + k * 0.004, 0.064 + k * 0.009, -0.05 - k * 0.003); c.rotation.y = 0.18 + k * 0.03;}
+  {const c = add(S, new THREE.BoxGeometry(0.42, 0.008, 0.6), [cs, cs, std(0xffffff, {map: card(VOTED[1].vote, 'WAHLTERMIN'), roughness: 0.6}), cs, cs, cs], 0.9, 0.075, -0.12); c.rotation.y = -0.12;}
+  overlay({title: 'Superwahljahr 2027', small: 'Fünf Länder wählen neu', sub: 'Und in einem davon lebt mehr als jeder fünfte Deutsche.', src: 'Quelle: Bundeswahlleiterin, Landeswahlleitungen · Stand 18.12.2026 · Modell vereinfacht'});}
+
+({1: wahlabend, 2: papier, 3: modell, 4: pinnwand, 5: bloecke, 6: brettspiel})[STYLE]();
 if (BLOOM) {const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4}); const comp = new EffectComposer(renderer, rt); comp.setPixelRatio(1); comp.setSize(W, H);
   comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), BLOOM[0], BLOOM[1], BLOOM[2])); comp.addPass(new OutputPass()); comp.render();}
 else renderer.render(scene, cam);
