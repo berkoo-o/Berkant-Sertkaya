@@ -184,7 +184,7 @@ function buildStudio() {
     chair: std('#fbfaf7', {roughness: 0.55}), chair2: std('#e7e3dc', {roughness: 0.5}), metal: std('#c9c6c0', {metalness: 0.6, roughness: 0.35}),
     front: std('#f6f4f0', {roughness: 0.7}), plateBg: '#ffffff', plateFg: '#2a2a30',
     lec: std('#f6f4f0', {roughness: 0.6}), lecTop: std('#d9bd93', {roughness: 0.5}), lecBase: std('#e7e3dc'), dais: std('#f7f5f1', {roughness: 0.7}), ring: std('#d9bd93', {roughness: 0.4, metalness: 0.2}),
-    figure: (c, s) => figure(c, s, {suit: phys('#fbfaf8', {roughness: 0.22, clearcoat: 0.6}), skin: phys('#fbfaf8', {roughness: 0.22, clearcoat: 0.6}), shirt: null, hair: null, porcelain: true})};
+    figure: (c, s) => figure(c, s, null, 'studio')};
   hemicycle(o); lectern(o); dais(o);
   mapPieces(L => phys('#dcd6cb', {roughness: 0.2, transmission: 0.85, thickness: 0.08, ior: 1.45, attenuationColor: new THREE.Color('#ffffff'), attenuationDistance: 0.8, specularIntensity: 0.7, clearcoat: 0.5}), null);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfc6b8', 0.6));
@@ -236,26 +236,35 @@ function buildMiniature() {
 
 // ---------- Figuren ----------
 const SUITS = ['#1f2a44', '#2b2b2f', '#4d5159', '#6e6250', '#24394a', '#3a3530', '#5a4a6a', '#20303a'], SKIN = ['#f0c9a8', '#d9a982', '#b98463', '#8a5a3c', '#f4d3b8'], HAIR = ['#2a1d14', '#5a3a22', '#9a9a98', '#c9a36b', '#151313', '#d8d6d0'];
-function person(par, {stand = false, seed = 1, mats = null, lead = false} = {}) {const R = rng(seed), g = grp(par);
-  const suit = mats?.suit || std(SUITS[Math.floor(R() * SUITS.length)], {roughness: 0.7}), skin = mats?.skin || std(SKIN[Math.floor(R() * SKIN.length)], {roughness: 0.55});
-  const hair = mats ? null : std(HAIR[Math.floor(R() * HAIR.length)], {roughness: 0.8}), shirt = mats ? null : std('#f2f0ea', {roughness: 0.6});
+// Studio-Stil (Wunsch 18.12.2026: „Abgeordnete mit etwas Farbe“): gedeckte, freundliche Kleidungsfarben, die sich nicht mit den Stimmfarben
+// (Türkis = Ja, Dunkelgrau = Nein, Sand = Enthaltung) verwechseln lassen; Material wie hochwertige matte Sammelfiguren
+const SUITS2 = ['#2e4266', '#5d7ea6', '#93acc9', '#7a5a80', '#b48aa6', '#c4795a', '#d4a64c', '#36507a', '#8e6f9a', '#e0b07a', '#4b6b94', '#a8607a'];
+const TIES = ['#c9a04a', '#7d9cc4', '#a2789c', '#d58e6a', '#e8e2d6', '#3d5a86'];
+const MCACHE = new Map(), M = (c, k, o) => {const key = c + k; if (!MCACHE.has(key)) MCACHE.set(key, k === 's' ? phys(c, {roughness: 0.5, sheen: 0.5, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: 0.6, ...o}) : std(c, o)); return MCACHE.get(key);};
+function person(par, {stand = false, seed = 1, mats = null, lead = false, style = null} = {}) {const R = rng(seed), g = grp(par), studio = style === 'studio';
+  const pick = a => a[Math.floor(R() * a.length)];
+  const suit = mats?.suit || (studio ? M(pick(SUITS2), 's') : std(pick(SUITS), {roughness: 0.7})), skin = mats?.skin || (studio ? M(pick(SKIN), 's', {roughness: 0.45}) : std(pick(SKIN), {roughness: 0.55}));
+  const hair = mats ? null : M(pick(HAIR), studio ? 's' : 'h', {roughness: 0.8}), shirt = mats ? null : M('#f7f5f0', 'h', {roughness: 0.6});
+  const woman = R() < 0.42, tieC = pick(TIES);
   const y0 = stand ? 0.0 : 0.094;
   if (stand) for (const sx of [-1, 1]) add(g, new THREE.CapsuleGeometry(0.011, 0.13, 4, 10), suit, sx * 0.012, 0.075, 0);
   else {for (const sx of [-1, 1]) {const th = add(g, new THREE.CapsuleGeometry(0.0115, 0.05, 4, 10), suit, sx * 0.014, y0 + 0.01, 0.03); th.rotation.x = PI / 2;
     add(g, new THREE.CapsuleGeometry(0.01, 0.06, 4, 10), suit, sx * 0.014, y0 - 0.035, 0.058);}}
   const ty = stand ? 0.2 : y0 + 0.07;
   const torso = add(g, new THREE.CapsuleGeometry(0.026, 0.06, 6, 14), suit, 0, ty, 0); torso.scale.set(1.12, 1, 0.72);
-  if (shirt) {const sh = add(g, new THREE.CylinderGeometry(0.008, 0.013, 0.022, 10), shirt, 0, ty + 0.037, 0.009); sh.rotation.x = 0.25;}
+  if (shirt) {const sh = add(g, new THREE.CylinderGeometry(0.008, 0.013, 0.022, 10), shirt, 0, ty + 0.037, 0.009); sh.rotation.x = 0.25;
+    if (!woman) {const tie = add(g, new THREE.BoxGeometry(0.0065, 0.032, 0.002), M(tieC, 'h', {roughness: 0.5}), 0, ty + 0.012, 0.0195, false); tie.rotation.x = -0.12;}}
   add(g, new THREE.CylinderGeometry(0.0075, 0.009, 0.016, 10), skin, 0, ty + 0.05, 0);
   const head = add(g, new THREE.SphereGeometry(0.0185, 18, 14), skin, 0, ty + 0.073, 0.002); head.scale.set(0.92, 1.06, 0.98);
-  if (hair) {const hs = R(); const hm = add(g, new THREE.SphereGeometry(0.0195, 18, 12, 0, PI * 2, 0, hs < 0.25 ? PI * 0.32 : PI * 0.55), hair, 0, ty + 0.075, -0.002); hm.scale.set(0.95, 1.05, 1.02); hm.rotation.x = -0.35;}
+  if (hair) {const hs = R(); const hm = add(g, new THREE.SphereGeometry(0.0195, 18, 12, 0, PI * 2, 0, woman ? PI * 0.62 : hs < 0.25 ? PI * 0.32 : PI * 0.55), hair, 0, ty + 0.075, -0.002); hm.scale.set(0.95, 1.05, 1.02); hm.rotation.x = -0.35;
+    if (woman && R() < 0.7) {const back = add(g, new THREE.CapsuleGeometry(0.0155, 0.018, 4, 12), hair, 0, ty + 0.062, -0.008); back.scale.set(1.08, 1, 0.7);}}
   // Arme: Schulter-Gruppen, damit der Stimmführer die Hand heben kann
   const arms = [];
   for (const sx of [-1, 1]) {const sh = grp(g, sx * 0.03, ty + 0.03, 0); const up = add(sh, new THREE.CapsuleGeometry(0.0085, 0.045, 4, 10), suit, 0, -0.026, 0);
     const el = grp(sh, 0, -0.052, 0); add(el, new THREE.CapsuleGeometry(0.008, 0.04, 4, 10), suit, 0, -0.022, 0); add(el, new THREE.SphereGeometry(0.0082, 10, 8), skin, 0, -0.048, 0);
     sh.rotation.x = stand ? -0.75 : -0.35; el.rotation.x = stand ? -0.5 : -1.1; arms.push({sh, el, sx});}
   return {g, arms, lead};}
-function figure(c, s, mats) {const f = person(c, {seed: Math.round((s.a + 2) * 1000) + s.row * 17, mats, lead: s.lead}); f.g.position.z = 0.004; f.s = s; return f;}
+function figure(c, s, mats, style = null) {const f = person(c, {seed: Math.round((s.a + 2) * 1000) + s.row * 17, mats, lead: s.lead, style}); f.g.position.z = 0.004; f.s = s; return f;}
 
 const look = {1: buildNight, 2: buildStudio, 3: buildMiniature}[STYLE]();
 look.mapH0 = MH0;
