@@ -22,7 +22,7 @@ Stand nach den zehn Prüf-Agenten (18.12.2026), Zeiten in Video-Zeit (Stimme ab 
 
 | Zeit | Bild | Ton / Text |
 |---|---|---|
-| 0–3,4 s | Nah an den fünf Ländern, auf jedes fallen drei farbige Papierlagen; Kamera zieht sofort auf ganz Deutschland auf; Etiketten, Zahnstocher, roter Faden | Hook 1, Titel „Superwahljahr 2027“ |
+| 0–3,4 s | Nah an den fünf Ländern, die als feste Blöcke nacheinander aus der Karte wachsen; Kamera zieht sofort auf ganz Deutschland auf; Etiketten, Zahnstocher, roter Faden | Hook 1, Titel „Superwahljahr 2027“ |
 | 3,4–7,5 s | Gesamtansicht steht, die fünf Länder leuchten kurz auf | „37 %“ zählt hoch |
 | 7,5–13,4 s | Fahrt nach Norden: Leuchtturm, Holstentor, Wappen, Karte Günther; Etiketten der anderen Länder klappen zu | 18. April, Schleswig-Holstein |
 | 13,4–20,2 s | Lange ruhige Fahrt ins Saarland: Wappen, die Saar zieht sich als blaues Papierband, Karte Rehlinger | 18. April, Saarland |
@@ -68,7 +68,7 @@ Stand nach den zehn Prüf-Agenten (18.12.2026), Zeiten in Video-Zeit (Stimme ab 
 
 ## G Animation und Kamera
 
-- Einstieg: je Land drei Papierlagen, fallen nacheinander (0,13 s versetzt) aus 0,3 Höhe und blenden dabei ein; Kamera beginnt schon in Bewegung
+- Einstieg: je Land ein fester Block ohne Papierlagen (Wunsch vom 18.12.2026), wächst in 0,76 s von der Höhe der anderen Länder auf volle Höhe (0,24 s versetzt, Süden nach Norden); Kamera beginnt schon in Bewegung
 - Ausschnitte: klappen aus der Fläche hoch (Pop-up-Buch) und beim Verlassen wieder flach zu; Kanten geglättet
 - Etiketten: liegen ganz auf einer Fläche (nachgemessen), klappen beim Verlassen zu, ab „Warum“ wieder auf
 - Säulen: wachsen nacheinander, Zahlen zählen mit fester Schriftgröße und festen Ziffernbreiten; beim Weiterfahren versinken die Säulen in der Grundkarte

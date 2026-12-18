@@ -163,12 +163,15 @@ const paper = (c, seed) => {const t = fiber(c, seed); t.wrapS = t.wrapT = THREE.
 const nbM = paper('#ebe4d6', 7); neighbours(S, 0.022, () => nbM);
 const VC = {'DE-SH': '#3f7fb6', 'DE-SL': '#7a62b5', 'DE-NW': '#2f9b7c', 'DE-HB': '#d9742c', 'DE-NI': '#e2b23a'};
 const TOPH = 0.2, LOWH = 0.045, NBH = 0.022;
-const WAVE = [], STACK = {}, TOPG = {};   // WAVE: Materialien mit Lichtwelle (Süd → Nord), STACK: Papierstapel der Wahlländer, TOPG: alles, was oben auf einem Wahlland steht
+const WAVE = [], STACK = {}, TOPG = {};   // WAVE: Materialien mit Lichtwelle (Süd → Nord), STACK: angehobener Block je Wahlland, TOPG: alles, was oben auf einem Wahlland steht
 const cz = s => {let a = 0, n = 0; for (const p of s.polys) for (const [, y] of p[0]) {a -= y; n++;} return a / n;};
 STATES.forEach((s, i) => {
   if (!s.vote) {const m = paper(['#e8dfcf', '#dfd5c2', '#ece4d4', '#dcd1bd'][i % 4], 10 + i); slab(S, s.shp, LOWH, m, 0, 0.004); WAVE.push({m, z: cz(s)}); return;}
+  // ein einziger Block in voller Höhe (keine Papierlagen): Oberseite in der Landesfarbe, Seiten etwas dunkler
   const G = grp(S), base = new THREE.Color(VC[s.iso]); STACK[s.iso] = G;
-  for (let k = 0; k < 4; k++) {const c = base.clone().lerp(new THREE.Color('#f3ecdf'), (3 - k) * 0.12), m = paper('#' + c.getHexString(), 30 + k + i * 4); if (k) m.transparent = true; slab(G, s.shp, 0.046, m, k * 0.05, 0.004); WAVE.push({m, z: cz(s), iso: s.iso});}
+  const top = paper('#' + base.getHexString(), 30 + i * 4), sideC = base.clone().lerp(new THREE.Color('#3a3128'), 0.14), side = paper('#' + sideC.getHexString(), 31 + i * 4);
+  const B = slab(G, s.shp, TOPH - 0.004, [top, side], 0, 0.004); B.castShadow = true; B.receiveShadow = true;
+  for (const m of [top, side]) WAVE.push({m, z: cz(s), iso: s.iso});
   TOPG[s.iso] = grp(S, 0, TOPH, 0);});
 const NBB = MAP.neighbors.map(c => c.polys.map(p => {let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of p[0]) {x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);} return {p, x0, x1, y0, y1};}));
 const onNeighbour = (x, z) => NBB.some(ps => ps.some(({p, x0, x1, y0, y1}) => x >= x0 && x <= x1 && -z >= y0 && -z <= y1 && inRing(x, -z, p[0])));
@@ -401,8 +404,8 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
 
 // ------------------------------------------------------------------ Zustand zur Stimm-Zeit v
 const ORDER = ['DE-SL', 'DE-NW', 'DE-HB', 'DE-NI', 'DE-SH'];   // Reihenfolge, in der sich die Länder füllen (wie der Faden, von Süden nach Norden)
-const RISE0 = -0.4, RISE_DT = 0.24, LAYER_DT = 0.13, LAYER_D = 0.5, DROP = 0.3;   // je Land fallen drei farbige Papierlagen nacheinander auf die blasse unterste Lage
-const DONE = i => RISE0 + i * RISE_DT + 2 * LAYER_DT + LAYER_D, RISE_END = DONE(4);
+const RISE0 = -0.4, RISE_DT = 0.24, RISE_D = 0.76, LOWK = LOWH / TOPH;   // je Land wächst der Block ruhig von der Höhe der anderen Länder auf volle Höhe
+const DONE = i => RISE0 + i * RISE_DT + RISE_D, RISE_END = DONE(4);
 // Etiketten: im Einstieg alle, danach nur das Land, das gerade dran ist; ab „Warum“ wieder alle
 const TAG0 = i => RISE_END - 0.25 + i * 0.1;   // die Etiketten kommen, wenn die Kamera schon fast auf ganz Deutschland aufgezogen hat
 const TAGIV = {'DE-SH': [[TAG0(4), LEAVE['DE-SH']]], 'DE-SL': [[TAG0(0), A_LEAVE], [TM.saarland - 0.4, LEAVE['DE-SL']]], 'DE-NW': [[TAG0(1), A_LEAVE], [TM.f25 - 0.2, LEAVE['DE-NW']]],
@@ -413,8 +416,7 @@ const zs = WAVE.map(w => w.z), ZMIN = Math.min(...zs), ZMAX = Math.max(...zs);
 function setT(v) {
   placeCam(Q.has('cam') ? (([x, z, az, el, d]) => pose(x, z, az, el, d))(Q.get('cam').split(',').map(Number)) : camPose(v)); for (const b of BB) b.quaternion.copy(cam.quaternion);
   // Einstieg: auf jedes Wahlland fallen drei farbige Papierlagen (Süden nach Norden), dann Zahnstocher, Etiketten und der rote Faden
-  ORDER.forEach((iso, i) => STACK[iso].children.forEach((m, k) => {if (!k) return; const a = RISE0 + i * RISE_DT + (k - 1) * LAYER_DT, u = seg(v, a, a + LAYER_D);
-    m.visible = u > 0; m.position.y = DROP * (1 - eo(u)); m.material.opacity = sm(seg(u, 0, 0.35)); m.castShadow = u >= 1;}));
+  ORDER.forEach((iso, i) => {const a = RISE0 + i * RISE_DT; STACK[iso].scale.y = LOWK + (1 - LOWK) * eio(seg(v, a, a + RISE_D));});
   PINS.forEach((P, i) => {const t0 = RISE_END - 0.1 + i * 0.08; P.scale.y = Math.max(0.001, eo(seg(v, t0, t0 + 0.3)));});
   TAGS.forEach(({G, iso}) => {let e = 0; for (const [a, b] of TAGIV[iso]) e = Math.max(e, backS(seg(v, a, a + 0.45), 1.3) * (1 - fold(v, b, 0.4))); G.scale.setScalar(Math.max(0.001, e)); G.visible = e > 0.002;});
   {const t0 = RISE_END + 0.35, u = eio(seg(v, t0, t0 + 1.6)); THREAD.geometry.setDrawRange(0, 60 * Math.floor(400 * u)); THREAD.visible = u > 0;}
