@@ -38,7 +38,7 @@ if (WORDS) {const W_ = WORDS.filter(w => !/^\[|\]$/.test(w.text)), norm = s => s
 const OUT0 = TM.end + 0.45, END_V = OUT0 + 3.0;
 
 // ------------------------------------------------------------------ renderer, scene, camera, light
-const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true, alpha: Q.has('thumb')});
 renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
@@ -211,7 +211,7 @@ const THREAD = (() => {const P = []; heads.forEach((p, i) => {P.push(p); if (i <
 
 // ------------------------------------------------------------------ Wahrzeichen und Wappen (klappen hoch, wenn ihr Land dran ist), Regierungskarten
 const LM = {};
-LM.leuchtturm = cutAt('leuchtturm', 0.085, 0.32, 8.75, 53.92); LM.holstentor = cutAt('holstentor', 0.24, 0.2, 10.55, 53.6);
+LM.leuchtturm = cutAt('leuchtturm', 0.085, 0.32, 8.75, 53.92); LM.holstentor = cutAt('holstentor', 0.21, 0.17, 10.6, 53.57);   // etwas kleiner und tiefer, damit es nicht am Etikett klebt
 LM.dom = cutAt('dom', 0.3, 0.38, 6.96, 50.94); LM.musikanten = cutAt('musikanten', 0.21, 0.26, 8.45, 53.24);
 LM.muehle = cutAt('muehle', 0.26, 0.34, 8.3, 52.6, {draw: (g, w, h) => {g.noBlades = true; DRAW.muehle(g, w, h);}});
 {const PXB = 1400, s = 0.25, cwb = Math.round(s * PXB), t = rimTex(cwb, cwb, (g, w, h) => {const hx = w / 2, hy = h / 2;
@@ -250,8 +250,8 @@ pop(WPG['DE-SL'], [[TM.saarland - 0.15, LEAVE['DE-SL']], [BACKI('DE-SL') + 0.2, 
 pop(LM.dom, TM.f25 + 0.7); pop(WPG['DE-NW'], [[TM.groesste, LEAVE['DE-NW']], [BACKI('DE-NW') + 0.2, Infinity]]); pop(GOV['DE-NW'], [[TM.nrw + 0.45, LEAVE['DE-NW']]]);
 pop(LM.musikanten, TM.bremen - 0.15); pop(GOV['DE-HB'], [[TM.bremen + 0.3, LEAVE['DE-HB']]]);
 pop(LM.muehle, TM.nds - 0.2); pop(WPG['DE-NI'], TM.nds + 0.1); pop(GOV['DE-NI'], [[TM.lies - 0.2, TM.warum - 0.35]]);
-// feste Kulisse: Fernsehturm, Alpen
-cutAt('turm', 0.11, 0.5, 13.4, 52.52); cutAt('alpen2', 1.5, 0.24, 11.4, 47.62, {px: 400}); cutAt('alpen', 1.4, 0.2, 11.6, 47.5, {px: 400});
+// feste Kulisse: Fernsehturm, Alpen (KUL: alles auf den flachen Ländern, fürs Thumbnail ausgeblendet)
+const KUL = [cutAt('turm', 0.11, 0.5, 13.4, 52.52), cutAt('alpen2', 1.5, 0.24, 11.4, 47.62, {px: 400}), cutAt('alpen', 1.4, 0.2, 11.6, 47.5, {px: 400})];
 
 // ------------------------------------------------------------------ Balken aus Papier: flache Grundkarte, Säulen wachsen, Zahlen und Namen als Schildchen zur Kamera
 const BB = [];   // Schildchen, die zur Kamera zeigen
@@ -314,7 +314,7 @@ const SEATS = [];
     [12.8, 53.3, 0.6, 0.3, 9], [13.9, 52.0, 0.5, 0.35, 9], [11.6, 49.6, 0.35, 0.25, 6], [14.3, 51.3, 0.3, 0.2, 5], [11.0, 51.75, 0.2, 0.12, 5], [9.4, 48.4, 0.5, 0.2, 7]])
     for (let k = 0; k < cnt; k++) {const lo2 = lo + gauss() * slo, la2 = la + gauss() * sla, [x, z] = at(lo2, la2), s = stateAt(x, z); if (!s || s.vote || ['DE-BE', 'DE-HH'].includes(s.iso)) continue;
       if (KEEP.some(([kx, kz, a, b]) => Math.abs(x - kx) < a && Math.abs(z - kz) < b)) continue;
-      const sc = 0.8 + r() * 0.5; cutAt(r() < 0.5 ? 'baum' : 'tanne', 0.055 * sc, 0.085 * sc, lo2, la2, {px: 500, noBase: true});}}
+      const sc = 0.8 + r() * 0.5; KUL.push(cutAt(r() < 0.5 ? 'baum' : 'tanne', 0.055 * sc, 0.085 * sc, lo2, la2, {px: 500, noBase: true}));}}
 
 // ------------------------------------------------------------------ ein Papierschiff fährt in der Nordsee seine Runde
 const SHIP = grp(S, 0, 0, 0);
@@ -433,7 +433,7 @@ function setT(v) {
   // Licht: die fünf Länder leuchten kurz bei „Drittel“; „ganz Deutschland“: eine warme Welle läuft von Süden nach Norden über alle 16 Länder; im Bundesrat leuchtet ein Land auf, wenn sich seine Scheiben drehen
   for (const w of WAVE) {const b = bump(v, TM.warum + 1.0 + (ZMAX - w.z) / (ZMAX - ZMIN) * 0.9, 0.7);
     if (!w.iso) {w.m.color.setRGB(1, 1 - 0.14 * b, 1 - 0.38 * b); continue;}
-    w.m.emissiveIntensity = Math.max(0.12 * b, 0.14 * bump(v, TM.drittel - 0.15, 0.9), 0.16 * bump(v, TM.z22 - 0.15 + SEAT0[w.iso] * 0.035, 0.75));}
+    w.m.emissiveIntensity = Math.max(0.06 * b, 0.05 * bump(v, TM.z22 - 0.15 + SEAT0[w.iso] * 0.035, 0.75));}   // nur ein Hauch: stärkeres Leuchten wäscht die Farben aus
   // Bundesrat: die 69 Scheiben legen sich von links nach rechts in den Halbkreis, 22 drehen sich auf die Farbe ihres Landes
   for (const s of SEATS) {const t0 = TM.diese + 0.05 + s.i * 0.012, e = backS(seg(v, t0, t0 + 0.4), 1.2); s.m.visible = e > 0.001; s.m.scale.setScalar(Math.max(0.001, e));
     if (s.colored) {const f0 = TM.z22 - 0.15 + s.k * 0.035, u = smr(seg(v, f0, f0 + 0.5)); s.m.rotation.x = PI * u; s.m.position.y = 0.036 + 0.06 * Math.sin(PI * u);}}
@@ -460,4 +460,5 @@ window.TOTAL = Math.round((END_V + VO) * FPSQ);
 window.TM = TM; window.setT = setT; window.DBG = {renderer, scene, cam, THREE, camPose, KEYS};
 window.renderFrame = f => {setT(f / FPSQ - VO); renderer.render(scene, cam);};
 window.CHECK = () => ({TOTAL: window.TOTAL, words: !!WORDS, OUT0: +OUT0.toFixed(2), END_V: +END_V.toFixed(2), subs: SUBS.length});
-setT(Q.has('t') ? +Q.get('t') : 0); renderer.render(scene, cam); window.ready = true;
+setT(Q.has('t') ? +Q.get('t') : 0); if (Q.has('thumb')) for (const o of [LM.leuchtturm, ...KUL]) o.visible = false;   // fürs Thumbnail: nur die fünf Wahlländer, ohne Meer und Kulisse
+renderer.render(scene, cam); window.ready = true;

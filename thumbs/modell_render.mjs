@@ -13,6 +13,8 @@ const CFG = {
   wirecard: {url: 'wirecard/video.html?thumb&clean&t=6.6', hideX: 99, cam: {dir: [0.12, 0.3, 1.0], fov: 26}},
   // Dexit: nur das angehobene goldene Deutschland (mit Reichstag und Häusern), alles Flache am Boden ausgeblendet
   dexit: {url: 'dexit/video.html?clean&t=6', hideX: 99, minY: 0.3, cam: {dir: [-0.25, 1.0, 0.75], fov: 26}},
+  // Superwahljahr: die fünf angehobenen Papierländer mit Wappen, Etiketten, Wahrzeichen und rotem Faden (Schlussbild), alles Flache ausgeblendet
+  wahljahr: {url: 'wahljahr/video.html?thumb&t=59.3', hideX: 99, minY: 0.12, deep: true, cam: {dir: [0, 1.0, 0.72], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
@@ -26,7 +28,8 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
   document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:transparent!important;overflow:hidden}body>*:not(#gl){display:none!important}#gl{left:0;top:0}</style>');
   scene.background = null; scene.fog = null; let hidden = 0;
   const box = new THREE.Box3(), c = new THREE.Vector3();
-  for (const o of [...scene.children]) {
+  // deep: Szenen, die alles in einer Gruppe sammeln (z. B. wahljahr), eine Ebene tiefer durchgehen
+  for (const o of cfg.deep ? scene.children.flatMap(o => o.isGroup ? [...o.children] : [o]) : [...scene.children]) {
     if (o.isLight || o.isCamera) continue;
     if (o.isMesh && o.material && o.material.isShadowMaterial) {o.visible = false; continue;}
     if (cfg.board && o.isMesh && o.geometry.type === 'BoxGeometry' && Math.abs(o.geometry.parameters.width - cfg.board.w) < 0.01) {
