@@ -57,7 +57,7 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 ## E Szenenplan
 
 1. Einstieg (0–10,7 s): Nahaufnahme Rednerpult, Schwanenhals-Mikrofon mit rotem Leuchtring, Kopf des Redners am linken Rand, dahinter das Halbrund; Karte liegt flach als Einlegearbeit im Podest; eine durchgehende Rückfahrt auf das ganze Halbrund (Abstand wächst exponentiell, ruhig ab etwa 4,5 s), Karte wächst bei „verboten“, Namensschilder leuchten bei „Bundesrat“ als Welle, Etikett Siegmund bei „Ministerpräsident“
-2. Abstimmung (10,7–22,3 s): Kamera steht (nur sehr langsames Drehen bis az 0), 16 Länder nacheinander: Hand, Farbe, Höhe, dann Zähler; Grafik oben nach Wahl (A Halbrund, B Ergebnistafel, C Zielring), rote Mehrheitsmarke 35; Etiketten Bayern, Sachsen-Anhalt, Hessen, Sachsen
+2. Abstimmung (10,7–22,3 s): Kamera steht (nur sehr langsames Drehen bis az 0), 16 Länder nacheinander: Hand, Farbe, Höhe, dann Zähler; Grafik oben: C „Zielring“ (Wahl des Nutzers am 18.12.2026; Ring mit der Zahl in der Mitte, rechts Überschrift und Tabelle mit den Ländern, Überschrift wechselt bei 35 zu „Mehrheit für die Prüfung“), rote Mehrheitsmarke 35; Etiketten Bayern, Sachsen-Anhalt, Hessen, Sachsen
 3. Prüfauftrag (22,3–33,8 s): Mappe mit Lupe und Paragraf, Kalender bis 1. November 2027
 4. Debatte (33,8–46,3 s): zwei gleich große Karten (Siegmund, Bovenschulte) mit kurzen Zitaten
 5. Folgen (46,3–50,6 s): freier Zusatzplatz mit Schild „+ Folgen“ leuchtet am Rand des Halbrunds
@@ -90,6 +90,7 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 - Debatte: beide Karten exakt gleich groß, gleiche Höhe, gleicher Abstand zur Bildmitte (Symmetrie, Neutralität)
 - Karlsruhe: roter Faden zeichnet sich vom Bundesrat-Tor bis zum Gericht (etwa 1,5 s), Richter heben sich nacheinander
 - Zeitstrahl: Felder klappen nacheinander auf, Kamera fährt seitlich mit, keine Zooms auf Zahlen
+- Ring um die Karte in den Farben der Bundesflagge (Wunsch 18.12.2026): je ein Drittel Schwarz (links vorne), Rot (hinten), Gold (rechts vorne), als Band auf dem Podest und Rand an der Kante
 - Farben: Ja Türkis (Stil 2 #2aa886, Stil 3 #3c9a78), Nein Dunkelgrau (#3a3d44 bzw. #2c2f35), Enthaltung Blaugrau (#a9b0ba bzw. #9aa3ae), Nein und Enthaltung als Graufamilie, weil eine Enthaltung im Bundesrat wie ein Nein zählt; Rot #E01E2B nur für den roten Faden (Mikrofonring, Mehrheitsmarke)
 - Kein Logo unten links, Outro schlicht 2D
 

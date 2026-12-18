@@ -20,7 +20,7 @@ import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniform
 import {buildOverlay} from './ovl.js';
 
 const W = 1080, H = 1920, PI = Math.PI, RED = 0xE01E2B, VO = 0.15;
-const Q = new URLSearchParams(location.search), STYLE = +(Q.get('s') || 2), OVV = Q.get('ov') || 'A';
+const Q = new URLSearchParams(location.search), STYLE = +(Q.get('s') || 2), OVV = Q.get('ov') || 'C';
 await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins'].map(f => document.fonts.load(f)));
 const MAP = await (await fetch('./wahljahr/karte.json')).json();
 const WORDS = (await (await fetch('./afdverbot/voice/words.json')).json()).words.filter(w => w.type === 'word' && !/^\[/.test(w.text));
