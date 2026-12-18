@@ -1,6 +1,6 @@
 # Bundesrat will AfD-Verbot prüfen lassen
 
-Nachricht vom 18.12.2026 · geplante Länge etwa 70 s · Stimme Tom · Look: Papierkarte wie „Superwahljahr 2027“ (Stil 2, Länder als feste Blöcke)
+Nachricht vom 18.12.2026 · Länge etwa 83 s (Stimme Take 2: 79,7 s plus Outro) · Stimme Tom · Look: wird aus drei neuen Stiltests gewählt (`afdverbot/stiltest.html?s=1|2|3`: Spiegelsaal zur Blauen Stunde, Weißes Studio, Miniatur-Bundesrat)
 
 ## A Drei Hook-Varianten
 
@@ -21,14 +21,15 @@ Nachricht vom 18.12.2026 · geplante Länge etwa 70 s · Stimme Tom · Look: Pap
 
 | Zeit | Bild | Ton und Text |
 |---|---|---|
-| 0–6 s | Papier-Halbrund „Bundesrat“ mit 69 Papierscheiben, Kamera fährt schon; die 4 Scheiben von Sachsen-Anhalt heben sich; Karte „Ulrich Siegmund · Ministerpräsident · AfD“ klappt auf; dann Schnitt in die Totale der Papierkarte | Hook 1; Titel „AfD-Verbot prüfen?“, Unterzeile „Bundesrat, 18. Dezember 2026“ |
-| 6–15 s | Deutschland als Papierkarte (feste Blöcke wie im Wahljahr-Video), alle 16 Länder kippen nacheinander als Klapptafel in ihre Farbe: Ja (Türkis), Nein (Dunkelgrau), Enthaltung (Hellgrau); daneben füllt sich das Halbrund Sitz für Sitz, roter Faden markiert die Schwelle 35 | große Zahl „50 von 69“, Erklärzeile „Stimmen für die Prüfung, nötig waren 35“; Bayern, Sachsen-Anhalt, Hessen, Sachsen mit kleinen Etiketten |
-| 15–25 s | Papiermappe „Prüfauftrag“ auf der Karte, darauf Lupe (Verfassungsschutz) und Paragraf (Juristen); Abreißkalender aus Papier blättert bis „1. November 2027“ | Titel „Noch kein Verbotsantrag“, Unterzeile „Bund-Länder-Arbeitsgruppe prüft bis 1. November 2027“ |
-| 25–34 s | Zwei Papierkarten nebeneinander über der Karte: links Siegmund (Sachsen-Anhalt, AfD) mit Zitat „Angriff auf unsere Demokratie“, rechts Schwesig (Mecklenburg-Vorpommern, SPD) mit „warnt vor einer Normalisierung“; die Länder darunter leuchten kurz | Titel „Die Debatte“, beide Karten gleich groß und gleich hoch (neutral) |
-| 34–44 s | Drei Papiertore (Bundestag, Bundesregierung, Bundesrat), aus jedem führt ein Weg nach Süden; der rote Faden läuft vom Bundesrat-Tor nach Karlsruhe; Papiergebäude Bundesverfassungsgericht, davor 8 Richterfiguren, 6 heben sich | große Zahl „6 von 8“, Erklärzeile „Richterinnen und Richter müssten zustimmen“ |
-| 44–56 s | Zeitstrahl aus Papierstreifen quer über die Karte: 1952 SRP (verboten), 1956 KPD (verboten), 2003 NPD (eingestellt), 2017 NPD (nicht verboten, „zu unbedeutend“), am Ende ein leeres Feld mit „?“ | Titel „Zwei Verbote in 75 Jahren“ |
-| 56–62 s | Kamera zieht auf: Karte in Abstimmungsfarben, Halbrund, Karlsruhe, Zeitstrahl; Frage | Titel „Sollte Karlsruhe ein AfD-Verbot prüfen?“, Unterzeile „Schreib es in die Kommentare“ |
-| 62–65 s | Schlichte 2D-Outro (Szene auf 72 % abgedunkelt, „function“ Buchstabe für Buchstabe, roter Punkt) | Musik klingt aus |
+| 0–10,5 s | Bundesrats-Halbrund mit 69 Sitzen (Länder alphabetisch), Kamera fährt ab Bild 1; Rednerpult vorne, rotes Mikrofonlicht; die 4 Sitze von Sachsen-Anhalt leuchten, Etikett „Ulrich Siegmund · Ministerpräsident · AfD“; bei „verboten werden kann“ leuchtet die Karte in der Mitte auf | Hook 1; Titel „AfD-Verbot prüfen?“, Unterzeile „Bundesrat, 18. Dezember 2026“ |
+| 10,5–22 s | Karte in der Mitte des Halbrunds: die 16 Länder stimmen nacheinander ab (alphabetisch, wie die Sitzordnung), Pult und Land färben sich gleichzeitig, Ja-Länder wachsen nach oben, Stimmführer heben die Hand; Balken aus 69 Feldern füllt sich, rote Linie bei 35 pulsiert beim Überschreiten | große Zahl „50 von 69“, Erklärzeile „Stimmen für die Prüfung eines AfD-Verbots“, Balken mit „Mehrheit: 35“; Bayern, Sachsen-Anhalt, Hessen, Sachsen mit kleinen Etiketten |
+| 22–33,4 s | Mappe „Prüfauftrag“ legt sich auf die Karte, darauf Lupe (Verfassungsschutz) und Paragraf (Juristen); Kalender blättert bis „1. November 2027“ | Titel „Noch kein Verbotsantrag“, Unterzeile „Bund-Länder-Arbeitsgruppe prüft bis 1. November 2027“ |
+| 33,4–46 s | Zwei gleich große Karten links und rechts über dem Halbrund: Siegmund (Sachsen-Anhalt, AfD) mit „Angriff auf die Demokratie“, Bovenschulte (Bremen, SPD) mit „Prüfen heißt nicht verbieten“; die Sitze des jeweiligen Landes leuchten kurz | Titel „Die Debatte“, beide Karten gleich groß und gleich hoch (neutral) |
+| 46–51,2 s | Aufruf zum Folgen: am Rand des Halbrunds leuchtet ein zusätzlicher freier Platz mit kleinem Schild „+ Folgen“, die Kamera bleibt ruhig | Untertitel wie gesprochen, kein Titelwechsel |
+| 51,2–62,3 s | Drei Tore (Bundestag, Bundesregierung, Bundesrat), aus dem Bundesrat-Tor zeichnet sich der rote Faden nach Karlsruhe; Gebäude Bundesverfassungsgericht, davor 8 Richterfiguren, 6 heben sich | große Zahl „6 von 8“, Erklärzeile „Richterinnen und Richter müssten zustimmen“ |
+| 62,3–74,5 s | Zeitstrahl quer über die Karte: 1952 SRP (verboten), 1956 KPD (verboten), 2003 NPD (eingestellt), 2017 NPD (nicht verboten, „zu unbedeutend“), am Ende ein leeres Feld mit „?“ | Titel „Zwei Verbote in 75 Jahren“ |
+| 74,5–80 s | Kamera zieht auf: Halbrund mit Karte in Abstimmungsfarben, Karlsruhe, Zeitstrahl; Frage | Titel „Sollte Karlsruhe ein AfD-Verbot prüfen?“, Unterzeile „Schreib es in die Kommentare“ |
+| 80–83 s | Schlichte 2D-Outro (Szene auf 72 % abgedunkelt, „function“ Buchstabe für Buchstabe, roter Punkt) | Musik klingt aus |
 
 ## D Sprechertext für Tom
 
@@ -39,7 +40,9 @@ Nachricht vom 18.12.2026 · geplante Länge etwa 70 s · Stimme Tom · Look: Pap
 
 [explaining] Verboten ist damit aber noch nichts. Bund und Länder sollen eine Arbeitsgruppe mit Verfassungsschützern und Juristen bilden, die bis November zweitausendsiebenundzwanzig prüft, ob ein Verbotsantrag Chancen hätte.
 
-[serious] Ulrich Siegmund aus Sachsen-Anhalt nannte das in seiner ersten Rede im Bundesrat einen Angriff auf die Demokratie. Mecklenburg-Vorpommerns Ministerpräsidentin Manuela Schwesig warnte dagegen vor einer Normalisierung der AfD.
+[serious] Ulrich Siegmund aus Sachsen-Anhalt nannte das in seiner ersten Rede im Bundesrat einen Angriff auf die Demokratie. Befürworter wie Bremens Bürgermeister Andreas Bovenschulte sagen dagegen: Prüfen heißt nicht verbieten.
+
+[warm] Falls du uns noch nicht folgst, ist jetzt ein guter Moment, denn wir bleiben an diesem Verfahren dran.
 
 [explaining] Einen Verbotsantrag stellen können nur der Bundestag, die Bundesregierung oder der Bundesrat. Entscheiden würde das Bundesverfassungsgericht, und dort müssten sechs von acht Richtern zustimmen.
 
@@ -48,17 +51,18 @@ Nachricht vom 18.12.2026 · geplante Länge etwa 70 s · Stimme Tom · Look: Pap
 [warm] Sollte das Verfassungsgericht ein AfD-Verbot prüfen? Schreib deine Meinung in die Kommentare.
 ```
 
-Etwa 175 Wörter, bei Toms natürlichem Tempo rund 68 bis 72 Sekunden.
+Etwa 190 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v4) in zwei Takes: Take 1 81,0 s, Take 2 79,7 s; genommen ist Take 2 (`voice/voice.mp3`, Wortzeiten in `voice/words.json`, beide Takes mit Wortzeiten in `voice/`).
 
 ## E Szenenplan
 
-1. Bundesrat-Halbrund (0–6 s): 69 Papierscheiben in 16 Länderblöcken, Sachsen-Anhalt hebt sich, Regierungskarte Siegmund
-2. Abstimmungskarte (6–15 s): Papierkarte Deutschland, 16 Länder kippen in Ja/Nein/Enthaltung, Halbrund füllt sich, rote Schwelle 35
-3. Prüfauftrag (15–25 s): Papiermappe mit Lupe und Paragraf, Abreißkalender bis 1. November 2027
-4. Debatte (25–34 s): zwei gleich große Regierungskarten (Siegmund, Schwesig) mit kurzen Zitaten
-5. Weg nach Karlsruhe (34–44 s): drei Tore, roter Faden vom Bundesrat nach Karlsruhe, Papiergebäude, 8 Richterfiguren, 6 heben sich
-6. Zeitstrahl (44–56 s): 1952, 1956, 2003, 2017, „?“
-7. Schluss (56–65 s): Totale, Frage, Outro
+1. Bundesrat-Halbrund (0–10,5 s): 69 Sitze in 16 Länderblöcken, Rednerpult, Sachsen-Anhalt leuchtet, Etikett Siegmund
+2. Abstimmung (10,5–22 s): Karte in der Mitte, 16 Länder färben sich und wachsen, Pulte leuchten mit, Balken bis 50, rote Linie 35
+3. Prüfauftrag (22–33,4 s): Mappe mit Lupe und Paragraf, Kalender bis 1. November 2027
+4. Debatte (33,4–46 s): zwei gleich große Karten (Siegmund, Bovenschulte) mit kurzen Zitaten
+5. Folgen (46–51,2 s): freier Zusatzplatz mit Schild „+ Folgen“ leuchtet am Rand des Halbrunds
+6. Weg nach Karlsruhe (51,2–62,3 s): drei Tore, roter Faden nach Karlsruhe, Gericht, 8 Richterfiguren, 6 heben sich
+7. Zeitstrahl (62,3–74,5 s): 1952, 1956, 2003, 2017, „?“
+8. Schluss (74,5–83 s): Totale, Frage, Outro
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gewünscht, Kosten vorher nennen)
 
@@ -71,10 +75,11 @@ Etwa 175 Wörter, bei Toms natürlichem Tempo rund 68 bis 72 Sekunden.
 
 ## G Animation und Kamera
 
-- Gleicher Papier-Look wie „Superwahljahr 2027“: Länder als feste Blöcke ohne Papierlagen, Wappen nur auf den Etiketten, ruhige weiche Fahrten (smr/sin), wenige lange Einstellungen
+- Look nach Wahl aus den drei Stiltests; in allen dreien: Halbrund mit 69 Sitzen, Pulte mit Wappen und Kürzel, Karte als Mittelpunkt, ruhige weiche Fahrten, wenige lange Einstellungen
 - Hook: Kamera bewegt sich ab Bild 1, Sachsen-Anhalt-Sitze heben sich mit leichtem Überschwingen (etwa 4 %)
-- Abstimmung: Länder kippen als Klapptafel über die waagerechte Achse (nie mitten in der Drehung umschalten), Reihenfolge Nord nach Süd, 0,12 s versetzt; Sitze füllen sich im gleichen Takt
-- Schwelle 35: roter Papierfaden über das Halbrund, bleibt bis zum Ende
+- Abstimmung: Länder in Sitzordnung (alphabetisch), 0,155 s versetzt; Pult und Land färben sich gleichzeitig, Ja-Länder wachsen mit leichtem Überschwingen, Stimmführer heben die Hand und senken sie wieder; Zähler und Balken laufen im gleichen Takt
+- Folgen-Moment: Zusatzplatz blendet weich ein (0,4 s), Schild „+ Folgen“ klappt hoch, nach dem Satz wieder aus; keine Bewegung der Kamera in dieser Zeit
+- Schwelle 35: rote Linie im Balken, pulsiert einmal beim Überschreiten, bleibt bis zum Ende
 - Kalender: Blätter klappen wie im Kalender-Look, nicht schneller als 8 pro Sekunde
 - Debatte: beide Karten exakt gleich groß, gleiche Höhe, gleicher Abstand zur Bildmitte (Symmetrie, Neutralität)
 - Karlsruhe: roter Faden zeichnet sich vom Bundesrat-Tor bis zum Gericht (etwa 1,5 s), Richter heben sich nacheinander
@@ -118,7 +123,7 @@ Stand: 18.12.2026 · Modell vereinfacht
 | Arbeitsgruppe mit Verfassungsschutz von Bund und Ländern und Verfassungsrechtlern, Vorsitz Bundesinnenministerium und ein Landesinnenressort, Ergebnis bis 1. November 2027 | bestätigt | t-online, zdfheute |
 | Auftrag auch: Ausschluss von der Parteienfinanzierung, AfD-Mitglieder im öffentlichen Dienst, waffenrechtliche Zuverlässigkeit | bestätigt (nicht im Sprechertext) | zdfheute, t-online |
 | Siegmund: „Angriff auf unsere Demokratie“, „politische Willkür“, „Kommen Sie zur Vernunft“ | bestätigt; im Sprechertext sinngemäß „Angriff auf die Demokratie“ | Volksstimme, t-online |
-| Schwesig warnte vor einer Normalisierung der AfD | sinngemäß bestätigt (genauer Wortlaut vor dem Dreh noch am Video von t-online prüfen) | t-online |
+| Bovenschulte (Bremen, SPD): „Prüfen heißt nicht verbieten“ | bestätigt, vor der Sitzung gesagt; im Sprechertext als Haltung der Befürworter | Volksstimme, Jüdische Allgemeine (dpa) |
 | Verbotsantrag nur durch Bundestag, Bundesregierung oder Bundesrat | bestätigt | § 43 BVerfGG |
 | Entscheidung durch das Bundesverfassungsgericht mit Zweidrittelmehrheit des Senats (6 von 8) | bestätigt | Art. 21 Abs. 4 GG, § 15 Abs. 4 BVerfGG |
 | Bisher zwei Parteiverbote: SRP 1952, KPD 1956 | bestätigt | BVerfG, bpb |
@@ -127,4 +132,4 @@ Stand: 18.12.2026 · Modell vereinfacht
 | Umfragen zum Verbot uneinheitlich (YouGov Dezember 2026: 43 % dafür, 42 % dagegen) | nur als Hintergrund, nicht im Sprechertext | ad-hoc-news (YouGov) |
 | Bundesinnenminister Dobrindt nannte die Arbeitsgruppe „keine überzeugende Idee“ | nur in einer Zusammenfassung gefunden, deshalb nicht im Sprechertext | zdfheute (indirekt) |
 
-Hinweis zur Neutralität: Beide Seiten kommen mit je einem Satz und gleich großen Karten vor, Farben für Ja und Nein sind keine Parteifarben, die Schlussfrage ist offen formuliert.
+Hinweis zur Neutralität: Beide Seiten (Siegmund und Bovenschulte) kommen mit je einem Satz und gleich großen Karten vor, Farben für Ja und Nein sind keine Parteifarben, die Schlussfrage ist offen formuliert.
