@@ -201,7 +201,7 @@ function wood(base, dark, seed) {return tex(512, 512, (g, w, h) => {g.fillStyle 
   for (let i = 0; i < 140; i++) {const y = R() * h; g.strokeStyle = dark; g.globalAlpha = 0.05 + R() * 0.12; g.lineWidth = 1 + R() * 3; g.beginPath(); g.moveTo(0, y);
     for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x / 70 + i) * 4 + (R() - 0.5) * 3); g.stroke();} g.globalAlpha = 1;});}
 // Holz, das bei der Abstimmung lackiert wird: Maserung bleibt leicht sichtbar, die Farbe ist für alle Länder gleich
-function lacquer(map) {const m = std('#ffffff', {map, roughness: 0.55, envMapIntensity: 0.7}); m.userData.paint = {value: new THREE.Color('#ffffff')}; m.userData.mix = {value: 0};
+function lacquer(map) {const m = std('#d4c2a6', {map, roughness: 0.62, envMapIntensity: 0.35}); m.userData.paint = {value: new THREE.Color('#ffffff')}; m.userData.mix = {value: 0};
   m.onBeforeCompile = sh => {sh.uniforms.uPaint = m.userData.paint; sh.uniforms.uMix = m.userData.mix;
     sh.fragmentShader = 'uniform vec3 uPaint; uniform float uMix;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uPaint * (0.86 + 0.14 * diffuseColor.r / max(0.2, diffuseColor.r)), uMix);');};
   m.customProgramCacheKey = () => 'lacquer'; return m;}
@@ -227,7 +227,7 @@ function buildMiniature() {
     micHeadM: std('#1c1c1e', {roughness: 0.85}), paper: std('#f4f1ea', {roughness: 0.9}), folders: [std('#1f3352', {roughness: 0.6}), std('#6b2f2f', {roughness: 0.6}), std('#2f3a2a', {roughness: 0.6}), std('#d8d2c4', {roughness: 0.6})],
     led: true, ledIdle: '#1a120c', plateBg: '#f3efe6', plateFg: '#2a2622',
     lec: std('#ffffff', {map: walnut, roughness: 0.45}), lecTop: std('#ffffff', {map: walnut, roughness: 0.35}), lecTrim: std('#c8a25a', {metalness: 1, roughness: 0.3}), lecBase: std('#3a2a1e'),
-    dais: std('#ffffff', {map: oak, roughness: 0.72, envMapIntensity: 0.5}), ring: std('#c8a25a', {metalness: 1, roughness: 0.3}),
+    dais: std('#f2ece4', {map: oak, roughness: 0.78, envMapIntensity: 0.3}), ring: std('#c8a25a', {metalness: 1, roughness: 0.3}),
     figure: (c, s) => figure(c, s, null)};
   hemicycle(o); lectern(o); dais(o);
   mapPieces(L => {const t = light.clone(); t.center.set(0.5, 0.5); t.rotation = L.i * 0.7; t.needsUpdate = true; return lacquer(t);});
@@ -324,7 +324,7 @@ const LIN = {J: COLS.J.clone(), N: COLS.N.clone(), E: COLS.E.clone()};   // für
 
 // ---------- Overlay ----------
 if (look.light) document.body.classList.add('light');
-const titleEl = $('title'), subEl = $('sub'), srcEl = $('src');
+const titleEl = $('title'), subEl = $('sub'), srcEl = $('src'), shadeB = $('shadeB');
 titleEl.innerHTML = 'Kann die AfD<br>verboten werden?<small>Bundesrat · 18. Dezember 2026</small>';
 const T_OUT = TM.zwoelf - 0.55, OV0 = TM.zwoelf - 0.45;
 const OVL = buildOverlay({v: OVV, light: look.light, LAND, tv, t0: OV0, pulses: [TM.f35 + 0.05]});
@@ -381,6 +381,7 @@ function setT(v) {
   // Titel (Hook) und Grafik oben
   titleEl.style.opacity = 1 - eio(seg(v, T_OUT, T_OUT + 0.3)); titleEl.style.transform = `translateY(${-12 * eio(seg(v, T_OUT, T_OUT + 0.3))}px)`;
   titleEl.querySelector('small').style.opacity = eo(seg(v, TM.genau - 0.15, TM.genau + 0.25));
+  shadeB.style.opacity = 0.3 + 0.7 * eio(seg(v, 2.3, 2.9));   // unten erst dunkler, wenn die Untertitel beginnen: im Einstieg bleibt das Mikrofon frei
   OVL.update(v); OVL.root.style.opacity = +OVL.root.style.opacity * (1 - eio(seg(v, TM.sich + 0.05, TM.sich + 0.35)));
   // Etiketten
   place(LAB.sieg, V3(0, 0.33, LEC_Z + 0.085), eo(seg(v, TM.minister - 0.1, TM.minister + 0.25)) * (1 - eio(seg(v, TM.zwoelf - 0.65, TM.zwoelf - 0.35))), 12);
