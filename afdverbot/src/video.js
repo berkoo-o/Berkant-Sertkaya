@@ -166,7 +166,13 @@ function lectern(o) {const g = grp(scene, 0, 0, LEC_Z); g.rotation.y = PI;
   const sp = grp(g, 0, 0, -0.085); speaker = person(sp, {stand: true, seed: 999, style: STYLE === 2 ? 'studio' : null, lectern: true});
   return g;}
 function dais(o) {add(scene, new THREE.CylinderGeometry(DAIS_R, DAIS_R + 0.01, DAIS_H, 128), o.dais, 0, DAIS_H / 2, MZ);
-  if (o.ring) {const r = add(scene, new THREE.TorusGeometry(DAIS_R + 0.005, 0.005, 8, 160), o.ring, 0, DAIS_H, MZ, false); r.rotation.x = PI / 2;}}
+  // Ring um die Karte in den Farben der Bundesflagge (Wunsch 18.12.2026): je ein Drittel Schwarz, Rot, Gold,
+  // von links über hinten nach rechts gelesen (Schwarz links vorne, Rot hinten, Gold rechts vorne); Trennstellen vorne in der Mitte und schräg hinten
+  for (const [c, a0] of [[o.flag[0], 150], [o.flag[1], 30], [o.flag[2], -90]]) {
+    const band = new THREE.RingGeometry(DAIS_R - 0.085, DAIS_R - 0.012, 64, 1, a0 * PI / 180, 120 * PI / 180); band.rotateX(-PI / 2);
+    add(scene, band, c, 0, DAIS_H + 0.0006, MZ, false);
+    const tor = new THREE.TorusGeometry(DAIS_R + 0.004, 0.0075, 10, 64, 120 * PI / 180); tor.rotateZ(a0 * PI / 180); tor.rotateX(-PI / 2);
+    add(scene, tor, c, 0, DAIS_H - 0.002, MZ, false);}}
 
 // ---------- Stil 2: Weißes Studio (Acryl) ----------
 function buildStudio() {
@@ -175,13 +181,13 @@ function buildStudio() {
   // Boden mit weichem radialem Verlauf: gibt dem Weiß Tiefe
   const ft = tex(1024, 1024, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, '#f3f0ea'); gr.addColorStop(0.45, '#ebe7e0'); gr.addColorStop(1, '#ddd7cd'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
   const fl = add(scene, new THREE.CircleGeometry(9, 96), std('#ffffff', {map: ft, roughness: 0.95}), 0, 0, 0.3, false); fl.rotation.x = -PI / 2;
-  const fo = add(scene, new THREE.PlaneGeometry(80, 80), std(bg, {roughness: 0.95}), 0, -0.001, 0, false); fo.rotation.x = -PI / 2;
+  const fo = add(scene, new THREE.PlaneGeometry(80, 80), std(bg, {roughness: 0.95}), 0, -0.03, 0, false); fo.rotation.x = -PI / 2;
   const o = {step: std('#f4f2ee', {roughness: 0.8}), deskTop: std('#d9bd93', {roughness: 0.55}), deskBody: std('#f6f4f0', {roughness: 0.7}),
     chair: std('#fbfaf7', {roughness: 0.55}), chair2: std('#e7e3dc', {roughness: 0.5}), metal: std('#c9c6c0', {metalness: 0.6, roughness: 0.35}), metalDark: std('#55555c', {metalness: 0.6, roughness: 0.4}),
     micHeadM: std('#2a2a2e', {roughness: 0.8}), paper: std('#ffffff', {roughness: 0.9}), folders: [std('#3d5a86', {roughness: 0.6}), std('#8a6f9a', {roughness: 0.6}), std('#c4795a', {roughness: 0.6}), std('#e9e4da', {roughness: 0.6})],
     front: std('#f6f4f0', {roughness: 0.7}), plateBg: '#ffffff', plateFg: '#2a2a30',
     lec: std('#f6f4f0', {roughness: 0.6}), lecTop: std('#d9bd93', {roughness: 0.5}), lecTrim: std('#d9bd93', {roughness: 0.5}), lecBase: std('#e7e3dc'),
-    dais: std('#f7f5f1', {roughness: 0.7}), ring: std('#d9bd93', {roughness: 0.4, metalness: 0.2}),
+    dais: std('#f7f5f1', {roughness: 0.7}), flag: [std('#151517', {roughness: 0.5}), std('#d40c12', {roughness: 0.5}), std('#f4bd00', {roughness: 0.45, metalness: 0.15})],
     figure: (c, s) => figure(c, s, 'studio')};
   hemicycle(o); lectern(o); dais(o);
   mapPieces(L => phys('#dcd6cb', {roughness: 0.06, transmission: 0.6, thickness: 0.12, ior: 1.45, attenuationColor: new THREE.Color('#ffffff'), attenuationDistance: 0.25, specularIntensity: 0.8, clearcoat: 1, clearcoatRoughness: 0.04}));
@@ -210,7 +216,7 @@ function buildMiniature() {
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
   const ct = carpet(); ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(7, 7);
   const fl = add(scene, new THREE.CircleGeometry(4.2, 96), std('#ffffff', {map: ct, roughness: 0.95}), 0, 0, -0.2, false); fl.rotation.x = -PI / 2;
-  const outer = add(scene, new THREE.PlaneGeometry(40, 40), std('#2d2925', {roughness: 0.9}), 0, -0.002, 0, false); outer.rotation.x = -PI / 2;
+  const outer = add(scene, new THREE.PlaneGeometry(40, 40), std('#2d2925', {roughness: 0.9}), 0, -0.03, 0, false); outer.rotation.x = -PI / 2;
   const WR = 3.45, wallM = std('#e6e0d4', {roughness: 0.85}), panelM = std('#8a6446', {map: wood('#8a6446', '#3b2617', 5), roughness: 0.55});
   const nW = 15; for (let i = 0; i <= nW; i++) {const a = -1.62 + i * 3.24 / nW; const pier = grp(scene); pier.position.copy(P(WR, a)); pier.rotation.y = -a;
     add(pier, new THREE.BoxGeometry(0.42, 1.55, 0.14), wallM, 0, 0.775, 0); add(pier, new THREE.BoxGeometry(0.44, 0.28, 0.16), panelM, 0, 0.14, 0.012);}
@@ -227,7 +233,7 @@ function buildMiniature() {
     micHeadM: std('#1c1c1e', {roughness: 0.85}), paper: std('#f4f1ea', {roughness: 0.9}), folders: [std('#1f3352', {roughness: 0.6}), std('#6b2f2f', {roughness: 0.6}), std('#2f3a2a', {roughness: 0.6}), std('#d8d2c4', {roughness: 0.6})],
     led: true, ledIdle: '#1a120c', plateBg: '#f3efe6', plateFg: '#2a2622',
     lec: std('#ffffff', {map: walnut, roughness: 0.45}), lecTop: std('#ffffff', {map: walnut, roughness: 0.35}), lecTrim: std('#c8a25a', {metalness: 1, roughness: 0.3}), lecBase: std('#3a2a1e'),
-    dais: std('#f2ece4', {map: oak, roughness: 0.78, envMapIntensity: 0.3}), ring: std('#c8a25a', {metalness: 1, roughness: 0.3}),
+    dais: std('#f2ece4', {map: oak, roughness: 0.78, envMapIntensity: 0.3}), flag: [std('#121214', {roughness: 0.35}), std('#c8101a', {roughness: 0.35}), std('#e9b10c', {metalness: 0.65, roughness: 0.32})],
     figure: (c, s) => figure(c, s, null)};
   hemicycle(o); lectern(o); dais(o);
   mapPieces(L => {const t = light.clone(); t.center.set(0.5, 0.5); t.rotation = L.i * 0.7; t.needsUpdate = true; return lacquer(t);});
@@ -300,6 +306,8 @@ function camAt(v) {const k = (eio(seg(v, ...MOVE)) - U0) / (1 - U0), kd = k;
   // danach ganz langsames Drehen um die Mitte bis az 0 (Abstand bleibt gleich)
   const az = AZ1 * (k - 1) * 0 + AZ1 * (1 - eio(seg(v, 6.5, 22.6))) * k; const c = Math.cos(az * PI / 180), sn = Math.sin(az * PI / 180), rel = pos.clone().sub(END.t);
   pos.copy(END.t).add(V3(rel.x * c + rel.z * sn, rel.y, -rel.x * sn + rel.z * c)); cam.fov = lerp(FOV0, look.fov, k); cam.updateProjectionMatrix();
+  // Nahebene mitwachsen lassen: in der Nahaufnahme 1 cm, in der Totale etwa 30 cm, sonst reicht die Tiefengenauigkeit nicht (Flackern im Teppich, 18.12.2026)
+  cam.near = clamp(0.035 * pos.distanceTo(ANCHOR), 0.01, 0.4); cam.updateProjectionMatrix();
   cam.position.copy(pos); cam.lookAt(t); cam.updateMatrixWorld(); return k;}
 
 // ---------- Nachbearbeitung ----------
