@@ -18,6 +18,8 @@ const W = 1080, H = 1920, PI = Math.PI, RED = 0xE01E2B;
 const Q = new URLSearchParams(location.search), STYLE = +(Q.get('s') || 1);
 await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins'].map(f => document.fonts.load(f)));
 const MAP = await (await fetch('./wahljahr/karte.json')).json();
+const WAPPEN = {};   // Landeswappen (Wikimedia Commons) in wahljahr/wappen/<ISO>.svg, nur für s=7
+if (STYLE === 7) await Promise.all(['DE-SH', 'DE-SL', 'DE-NW', 'DE-HB', 'DE-NI'].map(async iso => {for (const ext of ['png', 'svg']) {try {const im = new Image(); im.src = `./wahljahr/wappen/${iso}.${ext}`; await im.decode(); WAPPEN[iso] = im; break;} catch (e) {}}}));
 const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
 renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -118,7 +120,7 @@ function wahlabend() {
   overlay({title: 'Superwahljahr 2027', small: 'Fünf Länder wählen neu', sub: 'Und in einem davon lebt mehr als jeder fünfte Deutsche.', src: 'Quelle: Bundeswahlleiterin, Landesregierungen · Stand 18.12.2026 · Modell vereinfacht'});}
 
 // ================================================================== s=2 Stimmzettel (Papier)
-function papier() {
+function papier(DET = false) {   // DET: Fassung mit Landeswappen und Papier-Details (s=7)
   fitCam(3, 58, {x0: 30, x1: 1050, y0: 450, y1: 1700});   // zuerst die Kamera, damit die Schilder zur Kamera zeigen
   scene.environmentIntensity = 0.35;
   scene.background = new THREE.Color(0xefe7d8);
@@ -141,14 +143,16 @@ function papier() {
     const base = new THREE.Color(VC[s.iso]); TOP[s.iso] = 0.2;   // vier gestapelte Papierlagen, die oberste in kräftiger Farbe
     for (let k = 0; k < 4; k++) {const c = base.clone().lerp(new THREE.Color('#f3ecdf'), (3 - k) * 0.22); slab(S, s.shp, 0.046, paper('#' + c.getHexString(), 30 + k), k * 0.05, 0.004);}});
   // Papieretiketten mit dem Termin liegen schräg auf den Ländern (wie aufgeklebt), Zahnstocher halten den roten Wollfaden (Süden nach Norden)
-  const TAG = {'DE-SL': [8.0, 48.8, 0.1, 0.045], 'DE-NW': [6.88, 51.05, -0.06, 0.2], 'DE-HB': [7.2, 54.15, 0.08, 0], 'DE-NI': [10.3, 52.3, -0.06, 0.2], 'DE-SH': [9.55, 54.55, 0.07, 0.2]};   // Länge, Breite, Drehung, Auflagehöhe
+  const TAG = {'DE-SL': [8.0, 48.8, 0.1, 0.045], 'DE-NW': DET ? [7.45, 51.95, -0.05, 0.2] : [6.88, 51.05, -0.06, 0.2], 'DE-HB': [7.2, 54.15, 0.08, 0], 'DE-NI': [10.3, 52.3, -0.06, 0.2], 'DE-SH': [9.55, 54.55, 0.07, 0.2]};   // Länge, Breite, Drehung, Auflagehöhe
   const heads = [];
   for (const s of VOTED) {const [tx, tz] = at(TAG[s.iso][0], TAG[s.iso][1]);
-    const lab = tex(560, 240, (g, w, h) => {g.fillStyle = '#fffdf7'; g.fillRect(0, 0, w, h); g.fillStyle = VC[s.iso]; g.fillRect(0, 0, 24, h);
-      T2(g, s.vote.date, 56, h * 0.39, '800 86px "Inter Tight"', '#1b1b22', 'left'); T2(g, s.vote.name, 58, h * 0.78, `600 ${s.vote.name.length > 14 ? 40 : 46}px Poppins`, '#3a3a44', 'left');});
+    const WP = DET && WAPPEN[s.iso], TW = WP ? 680 : 560, X0 = WP ? 186 : 56;
+    const lab = tex(TW, 240, (g, w, h) => {g.fillStyle = '#fffdf7'; g.fillRect(0, 0, w, h); g.fillStyle = VC[s.iso]; g.fillRect(0, 0, 24, h);
+      if (WP) {const k = Math.min(132 / WP.width, 176 / WP.height); g.drawImage(WP, 104 - WP.width * k / 2, h / 2 - WP.height * k / 2, WP.width * k, WP.height * k);}
+      T2(g, s.vote.date, X0, h * 0.39, '800 86px "Inter Tight"', '#1b1b22', 'left'); T2(g, s.vote.name, X0 + 2, h * 0.78, `600 ${s.vote.name.length > 14 ? 40 : 46}px Poppins`, '#3a3a44', 'left');});
     const lm = std(0xfffdf7, {roughness: 0.9}), y = TAG[s.iso][3];
-    const L = add(S, new THREE.BoxGeometry(0.56, 0.005, 0.24), [lm, lm, std(0xffffff, {map: lab, roughness: 0.9}), lm, lm, lm], tx, y + 0.003, tz); L.rotation.y = TAG[s.iso][2];
-    const [x, z] = at(...(s.iso === 'DE-NW' ? [8.6, 51.75] : s.vote.pin)), hp = 0.17; add(S, new THREE.CylinderGeometry(0.007, 0.007, hp, 10), std(0xe8d3a8, {roughness: 0.8}), x, TOP[s.iso] + hp / 2, z);
+    const L = add(S, new THREE.BoxGeometry(0.56 * TW / 560, 0.005, 0.24), [lm, lm, std(0xffffff, {map: lab, roughness: 0.9}), lm, lm, lm], tx, y + 0.003, tz); L.rotation.y = TAG[s.iso][2];
+    const [x, z] = at(...(s.iso === 'DE-NW' ? (DET ? [8.3, 51.35] : [8.6, 51.75]) : s.vote.pin)), hp = 0.17; add(S, new THREE.CylinderGeometry(0.007, 0.007, hp, 10), std(0xe8d3a8, {roughness: 0.8}), x, TOP[s.iso] + hp / 2, z);
     heads.push(V3(x, TOP[s.iso] + hp - 0.012, z));}
   thread(S, heads, 0.05, 0.007);
   // Stimmzettel oben rechts in der Ostsee, mit rotem Kreuz
@@ -160,7 +164,84 @@ function papier() {
         if (i === 1) {g.strokeStyle = '#E01E2B'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(w - 150, y - 26); g.lineTo(w - 90, y + 34); g.moveTo(w - 90, y - 26); g.lineTo(w - 150, y + 34); g.stroke();}}});
     const pm = std(0xf6f1e6, {roughness: 0.9}), b = add(S, new THREE.BoxGeometry(0.72, 0.006, 1.0), [pm, pm, std(0xffffff, {map: ballot, roughness: 0.9}), pm, pm, pm], 1.22, 0.03, -1.95);
     b.rotation.y = -0.22; b.scale.setScalar(0.85);}
+  if (DET) paperDetails(S, TOP);
   overlay({num: '5', numSmall: 'Landtagswahlen in einem Jahr', sub: 'Den Anfang machen Schleswig-Holstein und das Saarland am 18. April.', src: 'Quelle: Bundeswahlleiterin, Landesregierungen · Stand 18.12.2026 · Modell vereinfacht', light: true});}
+
+// ---------- Papier-Details für s=7: ausgeschnittene Wahrzeichen mit weißem Papierrand, Bäume, Alpen, Saarschleife ----------
+// Ausschnitt: draw zeichnet die Figur auf ein Canvas (w × h in Welt-Einheiten), drumherum entsteht ein weißer Papierrand; steht leicht nach hinten gelehnt zur Kamera
+function paperCut(par, w, h, draw, x, y, z, o = {}) {const PX = o.px || 700, cw = Math.round(w * PX), ch = Math.round(h * PX), pad = Math.round(PX * 0.022), rim = pad * 0.7;
+  const src = document.createElement('canvas'); src.width = cw; src.height = ch; draw(src.getContext('2d'), cw, ch);
+  const t = tex(cw + 2 * pad, ch + 2 * pad, (g, W2, H2) => {for (let a = 0; a < 24; a++) g.drawImage(src, pad + Math.cos(a / 24 * PI * 2) * rim, pad + Math.sin(a / 24 * PI * 2) * rim);
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, W2, H2); g.globalCompositeOperation = 'source-over'; g.drawImage(src, pad, pad);
+    g.globalCompositeOperation = 'source-atop'; const r = rng(cw + ch); for (let i = 0; i < W2 * H2 / 60; i++) {g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '80,60,40'},${0.04 + r() * 0.05})`; g.fillRect(r() * W2, r() * H2, 2, 2);} g.globalCompositeOperation = 'source-over';});
+  const m = new THREE.MeshStandardMaterial({map: t, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9});
+  const G = grp(par, x, y, z); G.rotation.set(o.lean ?? -0.38, (o.yaw ?? 0.05), 0, 'YXZ');
+  const W2 = w * (cw + 2 * pad) / cw, H2 = h * (ch + 2 * pad) / ch, p = new THREE.Mesh(new THREE.PlaneGeometry(W2, H2), m); p.position.y = H2 / 2 - pad / PX * 0.6; p.castShadow = true; p.receiveShadow = true;
+  p.customDepthMaterial = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5}); G.add(p);
+  if (!o.noBase) {const bs = add(G, new THREE.BoxGeometry(W2 * 0.5, 0.004, 0.05), std(0xf3ecdf, {roughness: 0.9}), 0, 0.002, 0.02); bs.rotation.x = -(o.lean ?? -0.38);}
+  return G;}
+const poly = (g, pts, col) => {g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = col; g.fill();};
+const DRAW = {
+  dom: (g, w, h) => {const st = '#7b7f89', dk = '#4b4f59', lt = '#9a9ea8';   // Kölner Dom: zwei Türme mit Spitzen, Langhaus
+    poly(g, [[w * 0.06, h], [w * 0.06, h * 0.7], [w * 0.5, h * 0.52], [w * 0.94, h * 0.7], [w * 0.94, h]], st);
+    for (const [a, b] of [[0.1, 0.38], [0.62, 0.9]]) {poly(g, [[w * a, h], [w * a, h * 0.3], [w * b, h * 0.3], [w * b, h]], st); poly(g, [[w * a, h * 0.3], [w * (a + b) / 2, h * 0.015], [w * b, h * 0.3]], st);
+      g.fillStyle = dk; g.fillRect(w * ((a + b) / 2 - 0.006), 0, w * 0.012, h * 0.05);
+      for (const [yy, hh] of [[0.36, 0.14], [0.56, 0.16], [0.78, 0.15]]) for (const dx of [-0.065, 0.065]) {const cx = w * ((a + b) / 2 + dx); g.fillStyle = dk; g.beginPath(); g.moveTo(cx - w * 0.032, h * (yy + hh)); g.lineTo(cx - w * 0.032, h * (yy + 0.03)); g.lineTo(cx, h * yy); g.lineTo(cx + w * 0.032, h * (yy + 0.03)); g.lineTo(cx + w * 0.032, h * (yy + hh)); g.fill();}
+      g.strokeStyle = lt; g.lineWidth = w * 0.006; for (const t of [0.42, 0.62, 0.86]) {g.beginPath(); g.moveTo(w * a, h * t * 0.3 + h * 0.3 * (1 - t) * 0 + h * 0.3 - h * 0.3 * t); g.stroke();}}
+    g.fillStyle = dk; g.beginPath(); g.arc(w * 0.5, h * 0.72, w * 0.06, 0, PI * 2); g.fill(); g.fillStyle = lt; g.beginPath(); g.arc(w * 0.5, h * 0.72, w * 0.03, 0, PI * 2); g.fill();
+    g.fillStyle = dk; g.beginPath(); g.moveTo(w * 0.44, h); g.lineTo(w * 0.44, h * 0.86); g.lineTo(w * 0.5, h * 0.8); g.lineTo(w * 0.56, h * 0.86); g.lineTo(w * 0.56, h); g.fill();},
+  leuchtturm: (g, w, h) => {const yT = h * 0.24, bw = w * 0.8, tw = w * 0.5, X = (t, side) => w / 2 + side * (bw + (tw - bw) * t) / 2;   // rot-weißer Leuchtturm
+    for (let i = 0; i < 5; i++) {const t0 = i / 5, t1 = (i + 1) / 5, y0 = h - (h - yT) * t0, y1 = h - (h - yT) * t1; poly(g, [[X(t0, -1), y0], [X(t1, -1), y1], [X(t1, 1), y1], [X(t0, 1), y0]], i % 2 ? '#fbf8f1' : '#d8333c');}
+    g.fillStyle = '#2b2b33'; g.fillRect(w * 0.16, yT - h * 0.025, w * 0.68, h * 0.025); g.fillStyle = '#f6d36b'; g.fillRect(w * 0.3, h * 0.12, w * 0.4, yT - h * 0.145);
+    g.strokeStyle = '#2b2b33'; g.lineWidth = w * 0.03; g.strokeRect(w * 0.3, h * 0.12, w * 0.4, yT - h * 0.145); poly(g, [[w * 0.24, h * 0.125], [w * 0.5, h * 0.03], [w * 0.76, h * 0.125]], '#d8333c');
+    g.fillStyle = '#2b2b33'; g.fillRect(w * 0.47, 0, w * 0.06, h * 0.04); g.fillStyle = '#2b2b33'; g.fillRect(w * 0.42, h * 0.86, w * 0.16, h * 0.14);},
+  muehle: (g, w, h) => {const hx = w * 0.5, hy = h * 0.34;   // Windmühle mit vier Flügeln
+    poly(g, [[w * 0.3, h], [w * 0.38, h * 0.42], [w * 0.62, h * 0.42], [w * 0.7, h]], '#5d7e66'); g.fillStyle = '#f3ecdf'; g.fillRect(w * 0.27, h * 0.66, w * 0.46, h * 0.03);
+    g.fillStyle = '#3d3f47'; g.beginPath(); g.ellipse(hx, h * 0.42, w * 0.15, h * 0.08, 0, PI, 0); g.fill(); g.fillStyle = '#3d3f47'; g.fillRect(w * 0.45, h * 0.84, w * 0.1, h * 0.16);
+    g.fillStyle = '#f3ecdf'; g.fillRect(w * 0.46, h * 0.52, w * 0.08, h * 0.07);
+    for (let k = 0; k < 4; k++) {g.save(); g.translate(hx, hy); g.rotate(0.35 + k * PI / 2); g.fillStyle = '#e9dcc2'; g.fillRect(w * 0.03, -w * 0.045, h * 0.3, w * 0.09);
+      g.strokeStyle = '#8a6a4a'; g.lineWidth = w * 0.012; g.strokeRect(w * 0.03, -w * 0.045, h * 0.3, w * 0.09); for (let i = 1; i < 6; i++) {g.beginPath(); g.moveTo(w * 0.03 + i * h * 0.05, -w * 0.045); g.lineTo(w * 0.03 + i * h * 0.05, w * 0.045); g.stroke();}
+      g.fillStyle = '#8a6a4a'; g.fillRect(0, -w * 0.012, h * 0.33, w * 0.024); g.restore();}
+    g.fillStyle = '#3d3f47'; g.beginPath(); g.arc(hx, hy, w * 0.035, 0, PI * 2); g.fill();},
+  turm: (g, w, h) => {poly(g, [[w * 0.38, h], [w * 0.45, h * 0.34], [w * 0.55, h * 0.34], [w * 0.62, h]], '#9aa0ad');   // Berliner Fernsehturm
+    g.fillStyle = '#7c8494'; g.beginPath(); g.arc(w * 0.5, h * 0.28, w * 0.36, 0, PI * 2); g.fill(); g.fillStyle = '#4f5563'; g.fillRect(w * 0.15, h * 0.28 - h * 0.012, w * 0.7, h * 0.024);
+    g.fillStyle = '#9aa0ad'; g.fillRect(w * 0.47, h * 0.06, w * 0.06, h * 0.16); for (let i = 0; i < 4; i++) {g.fillStyle = i % 2 ? '#fbf8f1' : '#d8333c'; g.fillRect(w * 0.475, h * (0.0 + i * 0.016), w * 0.05, h * 0.016);}},
+  holstentor: (g, w, h) => {const br = '#a8503a', dk = '#6e2f22';   // Holstentor: zwei Rundtürme mit Spitzhelmen, Tor in der Mitte
+    poly(g, [[w * 0.3, h], [w * 0.3, h * 0.45], [w * 0.5, h * 0.3], [w * 0.7, h * 0.45], [w * 0.7, h]], br);
+    for (const c of [0.2, 0.8]) {g.fillStyle = br; g.fillRect(w * (c - 0.15), h * 0.38, w * 0.3, h * 0.62); poly(g, [[w * (c - 0.17), h * 0.4], [w * c, h * 0.02], [w * (c + 0.17), h * 0.4]], '#4f5a5e');
+      g.fillStyle = dk; for (const yy of [0.5, 0.66, 0.82]) g.fillRect(w * (c - 0.05), h * yy, w * 0.1, h * 0.06);}
+    g.fillStyle = dk; g.beginPath(); g.moveTo(w * 0.42, h); g.lineTo(w * 0.42, h * 0.74); g.arc(w * 0.5, h * 0.74, w * 0.08, PI, 0); g.lineTo(w * 0.58, h); g.fill();
+    g.fillStyle = '#e9dcc2'; g.fillRect(w * 0.36, h * 0.54, w * 0.28, h * 0.04);},
+  alpen: (g, w, h) => {const pk = [[0, 1], [0.06, 0.55], [0.12, 0.7], [0.2, 0.25], [0.28, 0.6], [0.36, 0.35], [0.44, 0.65], [0.52, 0.1], [0.6, 0.5], [0.68, 0.3], [0.76, 0.62], [0.84, 0.2], [0.92, 0.55], [1, 0.4], [1, 1]];
+    poly(g, pk.map(([a, b]) => [a * w, b * h]), '#8e9cae'); for (let i = 1; i < pk.length - 2; i++) {const [a, b] = pk[i]; if (b > 0.4) continue; poly(g, [[(a - 0.035) * w, (b + 0.13) * h], [a * w, b * h], [(a + 0.035) * w, (b + 0.13) * h], [a * w, (b + 0.09) * h]], '#fbf8f1');}},
+  alpen2: (g, w, h) => {const pk = [[0, 1], [0.08, 0.4], [0.18, 0.62], [0.3, 0.2], [0.42, 0.55], [0.55, 0.3], [0.66, 0.6], [0.78, 0.15], [0.9, 0.5], [1, 0.35], [1, 1]];
+    poly(g, pk.map(([a, b]) => [a * w, b * h]), '#b4bfcd'); for (let i = 1; i < pk.length - 2; i++) {const [a, b] = pk[i]; if (b > 0.35) continue; poly(g, [[(a - 0.03) * w, (b + 0.11) * h], [a * w, b * h], [(a + 0.03) * w, (b + 0.11) * h]], '#fbf8f1');}},
+  musikanten: (g, w, h) => {const E = (x, y, rx, ry, c, r = 0) => {g.fillStyle = c; g.beginPath(); g.ellipse(x * w, y * h, rx * w, ry * h, r, 0, PI * 2); g.fill();};   // Bremer Stadtmusikanten
+    for (const lx of [0.3, 0.42, 0.6, 0.72]) {g.fillStyle = '#8a8f98'; g.fillRect(lx * w, 0.66 * h, 0.06 * w, 0.34 * h);}
+    E(0.52, 0.66, 0.3, 0.12, '#8a8f98'); poly(g, [[0.26 * w, 0.62 * h], [0.14 * w, 0.42 * h], [0.24 * w, 0.4 * h], [0.34 * w, 0.58 * h]], '#8a8f98'); E(0.14, 0.46, 0.08, 0.05, '#8a8f98', -0.5);
+    E(0.15, 0.32, 0.025, 0.08, '#8a8f98', -0.2); E(0.21, 0.32, 0.025, 0.08, '#8a8f98', 0.25);
+    E(0.55, 0.49, 0.2, 0.06, '#a5713f'); E(0.35, 0.44, 0.07, 0.05, '#a5713f'); E(0.31, 0.4, 0.02, 0.04, '#7c5230', 0.3); poly(g, [[0.73 * w, 0.48 * h], [0.84 * w, 0.4 * h], [0.86 * w, 0.43 * h], [0.75 * w, 0.52 * h]], '#a5713f');
+    E(0.57, 0.36, 0.12, 0.05, '#2f2f36'); E(0.45, 0.31, 0.05, 0.04, '#2f2f36'); poly(g, [[0.41 * w, 0.29 * h], [0.42 * w, 0.24 * h], [0.45 * w, 0.28 * h]], '#2f2f36'); poly(g, [[0.46 * w, 0.28 * h], [0.49 * w, 0.24 * h], [0.5 * w, 0.29 * h]], '#2f2f36');
+    poly(g, [[0.68 * w, 0.36 * h], [0.78 * w, 0.28 * h], [0.8 * w, 0.31 * h], [0.7 * w, 0.38 * h]], '#2f2f36');
+    E(0.58, 0.22, 0.07, 0.045, '#f3ecdf'); E(0.52, 0.15, 0.03, 0.04, '#f3ecdf'); poly(g, [[0.5 * w, 0.1 * h], [0.52 * w, 0.06 * h], [0.55 * w, 0.1 * h]], '#d8333c'); poly(g, [[0.47 * w, 0.15 * h], [0.43 * w, 0.165 * h], [0.47 * w, 0.175 * h]], '#e8a33c');
+    for (const [a, c] of [[-0.9, '#3f7f55'], [-0.6, '#2f5f8f'], [-0.3, '#d8333c']]) {g.save(); g.translate(0.64 * w, 0.21 * h); g.rotate(a); E(0, -0.06, 0.018, 0.06, c); g.restore();}
+    E(0.56, 0.27, 0.008, 0.03, '#e8a33c');},
+  baum: (g, w, h) => {g.fillStyle = '#8a6a4a'; g.fillRect(w * 0.44, h * 0.6, w * 0.12, h * 0.4); g.fillStyle = '#5d9f62'; g.beginPath(); g.arc(w * 0.5, h * 0.38, w * 0.42, 0, PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(w * 0.38, h * 0.3, w * 0.16, 0, PI * 2); g.fill();},
+  tanne: (g, w, h) => {g.fillStyle = '#8a6a4a'; g.fillRect(w * 0.44, h * 0.78, w * 0.12, h * 0.22); for (const [y0, y1, s] of [[0.42, 0.82, 0.5], [0.22, 0.6, 0.4], [0.02, 0.38, 0.28]]) poly(g, [[w * (0.5 - s), h * y1], [w * 0.5, h * y0], [w * (0.5 + s), h * y1]], '#3f7f55');}};
+function paperDetails(S, TOP) {const yOf = (lo, la) => {const [x, z] = at(lo, la), s = stateAt(x, z); return [x, s ? (s.vote ? TOP[s.iso] : 0.045) : 0.0, z];};
+  const put = (k, w, h, lo, la, o = {}) => {const [x, y, z] = yOf(lo, la); return paperCut(S, w, h, o.draw || DRAW[k], x, y, z, o);};
+  put('dom', 0.3, 0.38, 6.96, 50.94); put('leuchtturm', 0.085, 0.32, 8.62, 54.22); put('holstentor', 0.24, 0.2, 10.69, 53.87); put('muehle', 0.26, 0.34, 7.45, 52.72); put('musikanten', 0.21, 0.26, 8.6, 53.24);
+  put('turm', 0.11, 0.5, 13.4, 52.52);
+  for (const [iso, lo, la] of [['DE-SH', 9.3, 53.98], ['DE-NI', 9.25, 52.42], ['DE-NW', 7.6, 51.2], ['DE-SL', 6.84, 49.38]]) {const im = WAPPEN[iso]; if (!im) continue;
+    const hh = iso === 'DE-HB' ? 0.19 : 0.22; put(null, hh * im.width / im.height, hh, lo, la, {draw: (g, w, h) => g.drawImage(im, 0, 0, w, h), px: 900});}
+  put('alpen2', 1.5, 0.24, 11.4, 47.62, {px: 400}); put('alpen', 1.4, 0.2, 11.6, 47.5, {px: 400});
+  // Papierbäume in den großen Waldgebieten
+  const r = rng(33), gauss = () => (r() + r() + r() - 1.5) / 1.5;
+  for (const [lo, la, slo, sla, cnt] of [[8.15, 48.3, 0.3, 0.45, 12], [13.2, 49.0, 0.4, 0.3, 10], [10.75, 50.65, 0.35, 0.2, 9], [13.0, 50.6, 0.45, 0.15, 7], [7.85, 49.3, 0.2, 0.2, 6], [9.4, 50.0, 0.25, 0.2, 6],
+    [12.8, 53.3, 0.6, 0.3, 9], [13.9, 52.0, 0.5, 0.35, 9], [11.6, 49.6, 0.35, 0.25, 6], [14.3, 51.3, 0.3, 0.2, 5], [11.0, 51.75, 0.2, 0.12, 5], [9.4, 48.4, 0.5, 0.2, 7]])
+    for (let k = 0; k < cnt; k++) {const lo2 = lo + gauss() * slo, la2 = la + gauss() * sla, [x, z] = at(lo2, la2), s = stateAt(x, z); if (!s || s.vote || ['DE-BE', 'DE-HH'].includes(s.iso)) continue;
+      if ([[8.0, 48.8], [6.88, 51.05]].some(([a, b]) => {const [tx, tz] = at(a, b); return Math.abs(x - tx) < 0.36 && Math.abs(z - tz) < 0.2;})) continue;
+      const sc = 0.8 + r() * 0.5; put(r() < 0.5 ? 'baum' : 'tanne', 0.055 * sc, 0.085 * sc, lo2, la2, {px: 500, noBase: true});}}
 
 // ================================================================== s=3 Architekturmodell (farbig)
 function modell() {
@@ -379,7 +460,7 @@ function brettspiel() {
   {const c = add(S, new THREE.BoxGeometry(0.42, 0.008, 0.6), [cs, cs, std(0xffffff, {map: card(VOTED[1].vote, 'WAHLTERMIN'), roughness: 0.6}), cs, cs, cs], 0.9, 0.075, -0.12); c.rotation.y = -0.12;}
   overlay({title: 'Superwahljahr 2027', small: 'Fünf Länder wählen neu', sub: 'Und in einem davon lebt mehr als jeder fünfte Deutsche.', src: 'Quelle: Bundeswahlleiterin, Landeswahlleitungen · Stand 18.12.2026 · Modell vereinfacht'});}
 
-({1: wahlabend, 2: papier, 3: modell, 4: pinnwand, 5: bloecke, 6: brettspiel})[STYLE]();
+({1: wahlabend, 2: () => papier(false), 3: modell, 4: pinnwand, 5: bloecke, 6: brettspiel, 7: () => papier(true)})[STYLE]();
 if (BLOOM) {const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4}); const comp = new EffectComposer(renderer, rt); comp.setPixelRatio(1); comp.setSize(W, H);
   comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), BLOOM[0], BLOOM[1], BLOOM[2])); comp.addPass(new OutputPass()); comp.render();}
 else renderer.render(scene, cam);
