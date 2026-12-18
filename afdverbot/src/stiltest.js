@@ -186,7 +186,7 @@ function buildStudio() {
     lec: std('#f6f4f0', {roughness: 0.6}), lecTop: std('#d9bd93', {roughness: 0.5}), lecBase: std('#e7e3dc'), dais: std('#f7f5f1', {roughness: 0.7}), ring: std('#d9bd93', {roughness: 0.4, metalness: 0.2}),
     figure: (c, s) => figure(c, s, {suit: phys('#fbfaf8', {roughness: 0.22, clearcoat: 0.6}), skin: phys('#fbfaf8', {roughness: 0.22, clearcoat: 0.6}), shirt: null, hair: null, porcelain: true})};
   hemicycle(o); lectern(o); dais(o);
-  mapPieces(L => phys('#ffffff', {roughness: 0.2, transmission: 0.85, thickness: 0.08, ior: 1.45, attenuationColor: new THREE.Color('#ffffff'), attenuationDistance: 0.8, specularIntensity: 0.7, clearcoat: 0.5}), null);
+  mapPieces(L => phys('#dcd6cb', {roughness: 0.2, transmission: 0.85, thickness: 0.08, ior: 1.45, attenuationColor: new THREE.Color('#ffffff'), attenuationDistance: 0.8, specularIntensity: 0.7, clearcoat: 0.5}), null);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfc6b8', 0.6));
   const key = new THREE.DirectionalLight('#fff6ea', 3.4); key.position.set(-3.5, 7.5, 4.2); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20}); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.01; scene.add(key);
@@ -314,7 +314,7 @@ function setT(t) {
     if (pc2) {const h = look.rise[L.s]; pc2.g.scale.y = 1 + h / look.mapH0 * pr; pc2.g.position.y = 0;
       if (STYLE === 1) {pc2.m.emissiveIntensity = (L.s === 'J' ? 0.42 : L.s === 'E' ? 0.32 : 0.0) * pc; pc2.m.color.set(PAL.base).lerp(COLS[L.s], pc * (L.s === 'N' ? 0.7 : 0.55));
         if (pc2.g.userData.edge) pc2.g.userData.edge.material.color.set('#7f9ce0').lerp(COLS[L.s], pc);}
-      else if (STYLE === 2) {const c = COLS[L.s].clone(); pc2.m.color.set('#ffffff').lerp(c, pc); pc2.m.attenuationColor.set('#ffffff').lerp(c, pc); pc2.m.transmission = 0.85 - (L.s === 'N' ? 0.5 : 0.35) * pc;}
+      else if (STYLE === 2) {const c = COLS[L.s].clone(); pc2.m.color.set('#dcd6cb').lerp(c, pc); pc2.m.attenuationColor.set('#ffffff').lerp(c, pc); pc2.m.transmission = 0.85 - (L.s === 'N' ? 0.5 : 0.35) * pc;}
       else {pc2.m.color.set('#ffffff').lerp(COLS[L.s].clone().multiplyScalar(L.s === 'J' ? 1.55 : 1.15), pc);}}
     for (const d of DESKLED) if (d.L === L) {if (d.paint) d.m.color.set('#f6f4f0').lerp(COLS[L.s], pc);
       else {d.m.emissive.set('#1d2a44').lerp(COLS[L.s], pc); d.m.emissiveIntensity = 1 + (L.s === 'N' ? 0.2 : 1.6) * pc + 1.2 * Math.max(0, 1 - Math.abs(p - 0.3) * 4) * (L.s === 'N' ? 0.2 : 1);}}}
