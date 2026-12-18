@@ -56,8 +56,8 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 
 ## E Szenenplan
 
-1. Einstieg (0–10,7 s): Blick über die Schulter des Redners, Rückfahrt auf das Halbrund mit 69 Sitzen, Karte wächst, Sachsen-Anhalt leuchtet, Etikett Siegmund
-2. Abstimmung (10,7–22,3 s): Karte in der Mitte, 16 Länder färben sich und wachsen, Pulte leuchten mit, Balken bis 50, rote Linie 35
+1. Einstieg (0–10,7 s): Nahaufnahme Rednerpult, Schwanenhals-Mikrofon mit rotem Leuchtring, Kopf des Redners am linken Rand, dahinter das Halbrund; Karte liegt flach als Einlegearbeit im Podest; eine durchgehende Rückfahrt auf das ganze Halbrund (Abstand wächst exponentiell, ruhig ab etwa 4,5 s), Karte wächst bei „verboten“, Namensschilder leuchten bei „Bundesrat“ als Welle, Etikett Siegmund bei „Ministerpräsident“
+2. Abstimmung (10,7–22,3 s): Kamera steht (nur sehr langsames Drehen bis az 0), 16 Länder nacheinander: Hand, Farbe, Höhe, dann Zähler; Grafik oben nach Wahl (A Halbrund, B Ergebnistafel, C Zielring), rote Mehrheitsmarke 35; Etiketten Bayern, Sachsen-Anhalt, Hessen, Sachsen
 3. Prüfauftrag (22,3–33,8 s): Mappe mit Lupe und Paragraf, Kalender bis 1. November 2027
 4. Debatte (33,8–46,3 s): zwei gleich große Karten (Siegmund, Bovenschulte) mit kurzen Zitaten
 5. Folgen (46,3–50,6 s): freier Zusatzplatz mit Schild „+ Folgen“ leuchtet am Rand des Halbrunds
@@ -76,16 +76,21 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 
 ## G Animation und Kamera
 
-- Look nach Wahl aus den drei Stiltests; in allen dreien: Halbrund mit 69 Sitzen, Pulte mit Wappen und Kürzel, Karte als Mittelpunkt, ruhige weiche Fahrten, wenige lange Einstellungen
-- Hook: Kamera bewegt sich ab Bild 1, Sachsen-Anhalt-Sitze heben sich mit leichtem Überschwingen (etwa 4 %)
-- Abstimmung: Länder in Sitzordnung (alphabetisch), 0,155 s versetzt; Pult und Land färben sich gleichzeitig, Ja-Länder wachsen mit leichtem Überschwingen, Stimmführer heben die Hand und senken sie wieder; Zähler und Balken laufen im gleichen Takt
+- Look: Stil 2 „Weißes Studio“ oder Stil 3 „Miniatur-Bundesrat“ (Wahl des Nutzers offen); in beiden: Halbrund mit 69 Sitzen, Pulte mit Wappen und Kürzel, Karte als Mittelpunkt, ruhige weiche Fahrten, wenige lange Einstellungen
+- Hook (Stand 18.12.2026, nach Prüf-Agenten):
+  - Startbild über die Schulter des Redners, Mikrofon mit rotem Leuchtring hinter dem Kopf (roter Faden), Titel „Kann die AfD verboten werden?“ ab Bild 1 voll sichtbar
+  - Tiefenschärfe nur im Einstieg: scharf auf das Mikrofon, bei „verboten“ wandert die Schärfe zum Halbrund, bis 3 s ausgeblendet
+  - Karte: vorher flach im Podest, bei „verboten“ wachsen die Länder in Sitzordnung (0,03 s versetzt, leichtes Überschwingen)
+  - „Bundesrat“: Namensschilder leuchten als Welle von links nach rechts; „Ministerpräsident“: Pult von Sachsen-Anhalt leuchtet warm, Etikett „Ulrich Siegmund · Ministerpräsident Sachsen-Anhalt · AfD“ am Redner
+- Abstimmung: Länder in Sitzordnung (alphabetisch), etwa 0,185 s versetzt, Thüringen wird genau bei „fünfzig“ gezählt; je Land erst die Hand des Stimmführers (rechter Arm), dann Farbe, dann Höhe, dann Zähler; beim Erreichen von 35 federn alle Ja-Länder gemeinsam (+6 %) und die Ja-Pulte blitzen auf (kein Zoom); Hände sinken nach „enthielten sich“
+- Karte: Körper ohne Fase wird in der Höhe skaliert, die Kappe mit Fase fährt oben mit (Fase nie verzerrt); Umrisse einmal geglättet
 - Folgen-Moment: Zusatzplatz blendet weich ein (0,4 s), Schild „+ Folgen“ klappt hoch, nach dem Satz wieder aus; keine Bewegung der Kamera in dieser Zeit
-- Schwelle 35: rote Linie im Balken, pulsiert einmal beim Überschreiten, bleibt bis zum Ende
+- Schwelle 35: rote Nadel (A), roter Strich (B) oder rote Marke im Ring (C), pulsiert beim Überschreiten und noch einmal bei „fünfunddreißig“, danach „· erreicht“
 - Kalender: Blätter klappen wie im Kalender-Look, nicht schneller als 8 pro Sekunde
 - Debatte: beide Karten exakt gleich groß, gleiche Höhe, gleicher Abstand zur Bildmitte (Symmetrie, Neutralität)
 - Karlsruhe: roter Faden zeichnet sich vom Bundesrat-Tor bis zum Gericht (etwa 1,5 s), Richter heben sich nacheinander
 - Zeitstrahl: Felder klappen nacheinander auf, Kamera fährt seitlich mit, keine Zooms auf Zahlen
-- Farben: Ja Türkis #2f9b7c, Nein Dunkelgrau #3d3a36, Enthaltung Hellgrau #c9bfae; Rot #E01E2B nur für den roten Faden
+- Farben: Ja Türkis (Stil 2 #2aa886, Stil 3 #3c9a78), Nein Dunkelgrau (#3a3d44 bzw. #2c2f35), Enthaltung Blaugrau (#a9b0ba bzw. #9aa3ae), Nein und Enthaltung als Graufamilie, weil eine Enthaltung im Bundesrat wie ein Nein zählt; Rot #E01E2B nur für den roten Faden (Mikrofonring, Mehrheitsmarke)
 - Kein Logo unten links, Outro schlicht 2D
 
 ## H Übergänge und Sounddesign
