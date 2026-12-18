@@ -15,8 +15,8 @@ def at(word, n=0):
             k += 1
             if k == n: return w['start']
     raise SystemExit('Wort nicht gefunden: ' + word)
-TM = {k: at(*v) if isinstance(v, tuple) else at(v) for k, v in dict(sh='schleswig', guenther='günther', selben='selben', saarland='saarland', nrw='nordrhein', dreizehn='dreizehn', anderen='anderen',
-      umfragen='umfragen', platz='platz', mai='dreißigsten', bremen='bremen', herbst='herbst', nds='niedersachsen', lies='lies', spd=('spd', 1), cduafd=('cdu', 2), warum='warum', diese='diese',
+TM = {k: at(*v) if isinstance(v, tuple) else at(v) for k, v in dict(sh='schleswig', guenther='günther', selben='selben', saarland='saarland', f25='fünfundzwanzigsten', nrw='nordrhein', dreizehn='dreizehn', anderen='anderen',
+      umfragen='umfragen', platz='platz', afd='afd', mai='dreißigsten', bremen='bremen', herbst='herbst', nds='niedersachsen', lies='lies', spd=('spd', 1), cduafd=('cdu', 2), warum='warum', diese='diese',
       z22='zweiundzwanzig', welche='welche').items()}
 OUT = WORDS[-1]['end'] + 0.45; END_V = OUT + 3.0        # wie OUT0 und END_V in src/video.js
 MUSIC = {'displaced': (E2 + 'music_displaced.48k.wav', 0.0), 'radar': (E + 'music_radar_focus.48k.wav', 0.0), 'fragment': (E + 'music_fragment.48k.wav', 0.0),
@@ -25,19 +25,21 @@ CHOSEN = 'displaced'   # Vorschlag (zuletzt vom Nutzer gewählt, Bahn-Video); H�
 PICK = next((a for a in sys.argv[1:] if a in MUSIC), CHOSEN)
 NAME = 'wahljahr' if PICK == CHOSEN else 'wahljahr_' + PICK
 m = Mix(OUT, END_V, files={'whoosh': E + 'whoosh.48k.wav', 'clicks': E + 'clicks.48k.wav', 'pop': E + 'pop.48k.wav', 'glock': E + 'glock.48k.wav', 'music': MUSIC[PICK][0]})
-# Einstieg: die fünf Länder wachsen (ein weicher Whoosh für alle), der rote Faden spannt sich
-m.whoosh(0.15, 0.05, 0)
-m.whoosh(2.55, 0.035, 1)
-# Pop-ups der Wahrzeichen, je Land ein leiser Plopp (nicht für jedes Teil einzeln)
-for k, d in [('sh', -0.15), ('saarland', -0.15), ('nrw', -0.2), ('bremen', -0.15), ('nds', -0.2)]: m.pop(TM[k] + d + 0.18, 0.05, 1.0)
-# die langen Kamerafahrten
-m.whoosh((TM['selben'] - 0.1 + TM['saarland'] - 0.05) / 2, 0.045, 0)     # Schleswig-Holstein → Saarland
-m.whoosh((TM['mai'] - 0.3 + TM['bremen'] - 0.05) / 2, 0.035, 1)          # NRW → Bremen
-m.whoosh(TM['warum'] + 0.2, 0.04, 0)                                      # Niedersachsen → ganz Deutschland
-# Säulen wachsen: ein Klick, wenn eine Säule beginnt
-m.click(TM['dreizehn'] - 0.1, 0.05, 0); m.click(TM['anderen'] - 0.1, 0.045, 1); m.click(TM['umfragen'], 0.05, 0); m.click(TM['spd'] - 0.15, 0.05, 1)
-# Lichtwelle über alle Länder, Bundesrat: die Scheiben legen sich hin, 22 drehen sich auf Farbe
-m.add(cut(snd(E + 'glock.48k.wav'), 0.0, 1.6, 0.002, 0.6), TM['warum'] + 0.35, 0.035)
+# Einstieg: farbige Papierlagen fallen auf die fünf Länder (ein weicher Whoosh für alle), der rote Faden spannt sich
+m.whoosh(0.0, 0.05, 0)
+m.whoosh(2.4, 0.05, 1)
+# Pop-ups: je Land ein leiser Plopp beim ersten Teil, das hochklappt (in der kurzen Sprechpause davor, damit man ihn hört)
+for t in [TM['sh'] - 0.15, TM['saarland'] - 0.15, TM['f25'] + 0.7, TM['bremen'] - 0.15, TM['nds'] - 0.2]: m.pop(t + 0.08, 0.05, 1.0)
+# die langen Kamerafahrten (Whoosh in der Mitte der Fahrt)
+m.whoosh((TM['selben'] - 0.6 + TM['saarland'] + 0.35) / 2, 0.045, 0)     # Schleswig-Holstein → Saarland
+m.whoosh((TM['afd'] + 0.55 + TM['bremen'] + 0.1) / 2, 0.035, 1)          # NRW → Bremen
+m.whoosh(TM['warum'] + 0.6, 0.04, 0)                                      # Niedersachsen → ganz Deutschland
+# Säulen wachsen: ein Klick je Säulengruppe, in beiden Umfragen gleich
+m.click(TM['dreizehn'] - 0.1, 0.05, 0); m.click(TM['anderen'] - 0.13, 0.05, 0)
+m.click(TM['umfragen'], 0.05, 0); m.click(TM['platz'] - 0.1, 0.045, 2)
+m.click(TM['spd'] - 0.15, 0.05, 0); m.click(TM['cduafd'] - 0.1, 0.045, 0)
+# warme Welle über alle Länder (Etiketten und Wappen kommen zurück), Bundesrat: die Scheiben legen sich hin, 22 drehen sich auf Farbe
+m.add(cut(snd(E + 'glock.48k.wav'), 0.0, 1.6, 0.002, 0.6), TM['warum'] + 0.95, 0.035)
 m.click(TM['diese'] + 0.1, 0.045, 2)
 m.pop(TM['z22'] - 0.05, 0.05, 1.1)
 m.outro()

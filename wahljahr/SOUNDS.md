@@ -5,10 +5,10 @@ Gemischt wird mit `python3 audio_wahljahr.py` im Ordner `wahljahr/` (Stimme Take
 | Name | Quelle | ID | Einsatz (Stimm-Zeit, Take 2) |
 |---|---|---|---|
 | Musik | Epidemic Sound, „Displaced“ (Robert Ruth, 110 BPM), zuletzt vom Nutzer gewählt (Bahn-Video) | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | durchgehend ab Anfang des Stücks, leise unter der Stimme |
-| whoosh | vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | die fünf Länder wachsen (0,2 s), der rote Faden spannt sich (2,6 s), Fahrt Schleswig-Holstein → Saarland (14,9 s), Fahrt NRW → Bremen (37,2 s), Fahrt zu ganz Deutschland (47,3 s), Outro |
-| clicks | vom Nutzer geliefert (`paket-test/sfx_epidemic/clicks.mp3`) | – | Säulen wachsen (26,3 s, 29,0 s, 31,1 s, 43,1 s), Bundesrats-Scheiben legen sich hin (49,4 s) |
-| pop | Epidemic Sound, „User Interface, Alert, Pops, Wobble, Bloop, Pops“ | ae397789-f558-4e6f-975b-d9aed7258bee | Pop-ups je Land (SH 9,4 s, Saarland 15,9 s, NRW 24,2 s, Bremen 38,0 s, Niedersachsen 40,8 s), 22 Scheiben drehen sich auf Farbe (50,8 s), Outro |
-| glock | Epidemic Sound, „Musical, Percussion Tuned, Mallet Percussion, Glockenspiel, Single Tone“ | 700be676-3afc-49be-a16c-1fe3638df445 | Lichtwelle über alle 16 Länder (47,4 s), Outro (roter Punkt) |
+| whoosh | vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | Papierlagen fallen (0,0 s), der rote Faden spannt sich (2,4 s), Fahrt Schleswig-Holstein → Saarland (14,8 s), Fahrt NRW → Bremen (37,2 s), Fahrt zu ganz Deutschland (47,7 s), Outro |
+| clicks | vom Nutzer geliefert (`paket-test/sfx_epidemic/clicks.mp3`) | – | je Säulengruppe (26,3 s, 28,9 s, 31,1 s, 34,1 s, 43,1 s, 44,4 s), Bundesrats-Scheiben legen sich hin (49,4 s) |
+| pop | Epidemic Sound, „User Interface, Alert, Pops, Wobble, Bloop, Pops“ | ae397789-f558-4e6f-975b-d9aed7258bee | erstes Pop-up je Land (SH 9,3 s, Saarland 15,8 s, NRW 22,2 s, Bremen 37,9 s, Niedersachsen 40,7 s), 22 Scheiben drehen sich auf Farbe (50,8 s), Outro |
+| glock | Epidemic Sound, „Musical, Percussion Tuned, Mallet Percussion, Glockenspiel, Single Tone“ | 700be676-3afc-49be-a16c-1fe3638df445 | warme Welle über alle 16 Länder (48,0 s), Outro (roter Punkt) |
 
 Bewusst ohne Ton: die einzelnen Etiketten und Zahnstocher im Einstieg, das Wachsen jeder einzelnen Säule, die Mühlenflügel, das Schiff in der Nordsee und das Hüpfen der Wappen bei der Schlussfrage (weniger ist mehr).
 

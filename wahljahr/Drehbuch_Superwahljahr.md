@@ -18,17 +18,20 @@ Stand: 18.12.2026 · Look: Stil 2 „Stimmzettel“ mit Landeswappen und Papier-
 
 ## C Drehbuch
 
+Stand nach den zehn Prüf-Agenten (18.12.2026), Zeiten in Video-Zeit (Stimme ab 0,15 s, Take 2).
+
 | Zeit | Bild | Ton / Text |
 |---|---|---|
-| 0–5 s | Ganze Papierkarte, die fünf Wahlländer steigen Lage für Lage auf, roter Wollfaden spannt sich von Süden nach Norden | Hook 1; große Zahl „1 von 3“ |
-| 5–14 s | Kamera gleitet nach Norden: Schleswig-Holstein, Leuchtturm und Holstentor klappen auf, Wappen, Etikett „18. April“ | Schleswig-Holstein, Günther, CDU und Grüne |
-| 14–22 s | Lange ruhige Fahrt über die Karte nach Süden ins Saarland, Wappen klappt auf | Saarland am selben Tag, Rehlinger, SPD allein |
-| 22–36 s | Nordrhein-Westfalen: Kölner Dom klappt auf, große Zahl „13 Mio.“, daneben Papierbalken der Umfrage wachsen | 25. April, größtes Land, mehr Wahlberechtigte als die anderen vier zusammen, CDU vorn, AfD auf Platz zwei |
-| 36–41 s | Bremen: Stadtmusikanten klappen auf, Etikett „30. Mai“ | Kleinstes Land, 30. Mai |
-| 41–49 s | Niedersachsen: Windmühle dreht sich, Wappen-Ross, Papierbalken der Umfrage | Herbst, Lies und die SPD vorn, CDU und AfD gleichauf |
-| 49–59 s | Kamera fährt zurück auf die ganze Karte, 69 Papierplättchen legen sich als Bundesrat-Halbkreis in die Ostsee, 22 färben sich in den Länderfarben | 22 von 69 Stimmen im Bundesrat |
-| 59–63 s | Stimmzettel gleitet ins Bild, rotes Kreuz wird gezogen | Frage an die Zuschauer |
-| 63–66 s | Schlichte 2D-Outro (Bild auf 72 % abgedunkelt, „function“ steigt auf, roter Punkt) | Musik klingt aus |
+| 0–3,4 s | Nah an den fünf Ländern, auf jedes fallen drei farbige Papierlagen; Kamera zieht sofort auf ganz Deutschland auf; Etiketten, Zahnstocher, roter Faden | Hook 1, Titel „Superwahljahr 2027“ |
+| 3,4–7,5 s | Gesamtansicht steht, die fünf Länder leuchten kurz auf | „37 %“ zählt hoch |
+| 7,5–13,4 s | Fahrt nach Norden: Leuchtturm, Holstentor, Wappen, Karte Günther; Etiketten der anderen Länder klappen zu | 18. April, Schleswig-Holstein |
+| 13,4–20,2 s | Lange ruhige Fahrt ins Saarland: Wappen, die Saar zieht sich als blaues Papierband, Karte Rehlinger | 18. April, Saarland |
+| 20,2–36,4 s | NRW: Dom, Wappen, Karte Wüst; Säulen 13,0 gegen 9,6 Mio. versinken, dann die Umfrage (CDU 30, AfD 18, Grüne 17, SPD 16) | 25. April, 13 Mio., Umfrage |
+| 36,4–39,9 s | Bremen: Stadtmusikanten, Etikett „30. Mai“, Karte Bovenschulte | 30. Mai |
+| 39,9–46,9 s | Niedersachsen: Windmühle dreht sich, Wappen-Ross, Karte Lies, Umfrage (SPD 27, CDU 21, AfD 21, Grüne 15) | 26. September, Umfrage |
+| 46,9–57,2 s | Kamera zieht auf, Säulen und Karten verschwinden, Etiketten und Wappen kommen zurück, warme Welle über alle Länder; Bundesrat-Halbkreis in der Ostsee, 22 Scheiben drehen sich auf die Länderfarben | 22 von 69, 35 für die Mehrheit |
+| 57,2–61,6 s | Wappen hüpfen bei der Frage und bei „Kommentare“ | Frage an die Zuschauer |
+| 61,6–64,7 s | Schlichte 2D-Outro (Bild auf 72 % abgedunkelt, „function“ steigt auf, roter Punkt) | Musik klingt aus |
 
 ## D Sprechertext für Tom
 
@@ -46,15 +49,15 @@ Stand: 18.12.2026 · Look: Stil 2 „Stimmzettel“ mit Landeswappen und Papier-
 
 ## E Szenenplan
 
-- Eine einzige Papierkarte (Stil 2), keine harten Schnitte, wenige lange Einstellungen
-- Station 1: Gesamtansicht, Aufstieg der fünf Länder
-- Station 2: Norden (SH) mit Leuchtturm, Holstentor, Wappen
-- Station 3: Südwesten (SL) mit Wappen
-- Station 4: NRW mit Kölner Dom, Wappen, Umfragebalken
-- Station 5: Bremen mit Stadtmusikanten
-- Station 6: Niedersachsen mit Windmühle, Wappen-Ross, Umfragebalken
-- Station 7: Gesamtansicht mit Bundesrat-Halbkreis in der Ostsee
-- Schluss: Stimmzettel, Outro
+- Eine einzige Papierkarte (Stil 2), keine Schnitte, wenige lange Einstellungen
+- Fokus: Regierungskarten und Wappen klappen zu, sobald die Kamera ihr Land verlässt; Etiketten fremder Länder sind in den Nahaufnahmen eingeklappt
+- Station 1: Einstieg nah an den fünf Ländern, dann Gesamtansicht
+- Station 2: Schleswig-Holstein (Leuchtturm, Holstentor, Wappen, Karte Günther)
+- Station 3: Saarland (Wappen, Saar, Karte Rehlinger)
+- Station 4: NRW (Dom, Wappen, Karte Wüst, Vergleich der Wahlberechtigten, Umfrage)
+- Station 5: Bremen (Stadtmusikanten, Karte Bovenschulte)
+- Station 6: Niedersachsen in einem Bild (Windmühle, Wappen, Karte Lies, Umfrage)
+- Station 7: Gesamtansicht mit Bundesrat-Halbkreis, Frage, Outro
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden, Kosten vorher nennen)
 
@@ -65,30 +68,30 @@ Stand: 18.12.2026 · Look: Stil 2 „Stimmzettel“ mit Landeswappen und Papier-
 
 ## G Animation und Kamera
 
-- Wahlländer: vier Papierlagen steigen nacheinander auf (je 0,25 s versetzt), weich einrastend
-- Ausschnitte (Wahrzeichen, Wappen): klappen aus der Fläche hoch wie ein Pop-up-Buch, Drehachse an der Unterkante, kein Durchdringen
-- Windmühle: Flügel drehen langsam
-- Roter Faden: wächst von Zahnstocher zu Zahnstocher, hängt leicht durch
-- Umfragebalken: Papierstreifen wachsen von unten, Zahlen erst nach dem Wachsen
-- Bundesrat: 69 Papierplättchen fallen nacheinander in einen Halbkreis, die 22 Stimmen der fünf Länder färben sich ein
-- Kamera: ruhige Fahrten, kein Wackeln, Fokuslicht folgt der Stelle, die gerade gezeigt wird
-- Keine Zooms bei Zahlen
+- Einstieg: je Land drei Papierlagen, fallen nacheinander (0,13 s versetzt) aus 0,3 Höhe und blenden dabei ein; Kamera beginnt schon in Bewegung
+- Ausschnitte: klappen aus der Fläche hoch (Pop-up-Buch) und beim Verlassen wieder flach zu; Kanten geglättet
+- Etiketten: liegen ganz auf einer Fläche (nachgemessen), klappen beim Verlassen zu, ab „Warum“ wieder auf
+- Säulen: wachsen nacheinander, Zahlen zählen mit fester Schriftgröße und festen Ziffernbreiten; beim Weiterfahren versinken die Säulen in der Grundkarte
+- Saar: blaues Papierband zieht sich auf wie der rote Faden
+- Welle bei „Warum“: warmer Farbton läuft von Süden nach Norden, Wahlländer leuchten leicht
+- Bundesrat: 69 Scheiben legen sich in den Halbkreis, 22 drehen sich auf ihre Länderfarbe, das Land leuchtet dabei kurz auf
+- Kamera: sechs Halte-Einstellungen mit leichtem Driften, Fahrten 1,8 bis 2,9 s, kein Schwenk innerhalb einer Station, keine Zooms bei Zahlen
 
 ## H Übergänge und Sounddesign
 
-- Musik: zur Auswahl (zwei bis drei Hörproben), leise unter der Stimme, Mischung nach `kit/mix.py`
-- Papierrascheln beim Aufsteigen der Länder (einmal im Hook, nicht bei jeder Lage)
-- Leises Papier-Klappen bei den Pop-up-Wahrzeichen (nur Schlüsselstellen)
-- Whoosh aus `paket-test/sfx_epidemic/whoosh.mp3` bei der langen Fahrt nach Süden
-- Kurzes Klicken beim Bundesrat-Halbkreis (gebündelt, kein Dauertickern)
-- Stiftstrich beim roten Kreuz auf dem Stimmzettel
-- Lautheit −14 LUFS
+- Musik „Displaced“ (Epidemic), leise unter der Stimme, Mischung nach `kit/mix.py`, −14 LUFS
+- Weicher Whoosh beim Einstieg, ein zweiter beim roten Faden
+- Je Land ein leiser Plopp beim ersten Pop-up, in der Sprechpause davor
+- Whoosh in der Mitte der Fahrten SH → Saarland, NRW → Bremen und zur Gesamtansicht
+- Ein Klick je Säulengruppe, in beiden Umfragen gleich
+- Glockenspiel zur warmen Welle, Klick beim Hinlegen der Scheiben, Plopp bei „22“
+- Outro wie im Kit
 
 ## I TikTok-Beschreibung
 
-2027 wählen fünf Bundesländer neu, und in ihnen lebt mehr als ein Drittel aller Menschen in Deutschland. Schleswig-Holstein und das Saarland machen am 18. April den Anfang, eine Woche später folgt Nordrhein-Westfalen, am 30. Mai Bremen und im Herbst Niedersachsen. Zusammen haben die fünf Länder 22 der 69 Stimmen im Bundesrat. Welche Wahl findest du am spannendsten?
+2027 wählen fünf Bundesländer neu, und in ihnen lebt mehr als ein Drittel aller Menschen in Deutschland. Schleswig-Holstein und das Saarland machen am 18. April den Anfang, eine Woche später folgt Nordrhein-Westfalen, am 30. Mai Bremen und am 26. September Niedersachsen. Zusammen haben die fünf Länder 22 der 69 Stimmen im Bundesrat. Welche Wahl findest du am spannendsten?
 
-Quellen: Bundeswahlleiterin, Landesregierungen, Infratest dimap, INSA · Stand: 18.12.2026
+Quellen: Bundeswahlleiterin, Landesregierungen, Infratest dimap · Stand: 18.12.2026
 
 #function #landtagswahl #wahl2027 #politik #deutschland
 
@@ -99,14 +102,15 @@ Quellen: Bundeswahlleiterin, Landesregierungen, Infratest dimap, INSA · Stand: 
 | Schleswig-Holstein und Saarland wählen am 18.04.2027 | bestätigt | wahlrecht.de, Landesregierung SH, Bundeswahlleiterin |
 | NRW wählt am 25.04.2027 | bestätigt | Innenministerium NRW (Zeitplan LTW 2027), wahlrecht.de |
 | Bremen wählt am 30.05.2027 | bestätigt | Bürgerschaftsbeschluss laut wahlrecht.de |
-| Niedersachsen wählt im Herbst 2027 | bestätigt, Datum offen (26.09. nur in einer Zeitung) | Bundeswahlleiterin |
-| In den fünf Ländern lebt mehr als ein Drittel der Bevölkerung | rund 30,5 von 83,5 Mio. (etwa 37 %), Zahlen vor dem Dreh mit Destatis-Tabelle 12411-0011 bestätigen | Destatis |
+| Niedersachsen wählt am 26.09.2027 (Herbst) | bestätigt: Landesregierung hat den Termin im August 2026 festgelegt (Tageblatt, t-online, regionalHeute) | Landesregierung Niedersachsen, Bundeswahlleiterin |
+| In den fünf Ländern lebt mehr als ein Drittel der Bevölkerung | 30,66 von 83,5 Mio. am 31.12.2025, also 36,7 % (im Video „37 %“) | Destatis, Tabelle 12411-0011 |
 | NRW: rund 13 Mio. Wahlberechtigte | 12.965.858 bei der Wahl 2022 | Bundeswahlleiterin, IT.NRW |
-| Mehr als in den anderen vier Ländern zusammen | NI 6.064.738 (2022), SH, SL und HB zusammen deutlich unter 4 Mio. | Bundeswahlleiterin |
-| NRW-Umfrage: CDU vorn, AfD Platz zwei | Infratest dimap (WDR) November 2026: CDU 30, AfD 18, Grüne 17, SPD 16; INSA Oktober 2026: CDU 26, AfD 21 | infratest-dimap.de, dawum.de |
-| Niedersachsen: SPD vorn, CDU und AfD gleichauf | Infratest dimap (NDR) November 2026: CDU und AfD je 21; SPD laut Berichten 27, vor dem Dreh im Original prüfen | infratest-dimap.de, dpa/Volksstimme |
+| Mehr als in den anderen vier Ländern zusammen | NI 6.064.738, SH 2.314.417, SL 746.307, HB 460.778, zusammen 9,59 Mio. (letzte Landtagswahlen) | Bundeswahlleiterin |
+| NRW-Umfrage: CDU vorn, AfD knapp auf Platz zwei | Infratest dimap (WDR), 9.–12.11.2026, 1.173 Befragte: CDU 30, AfD 18, Grüne 17, SPD 16 (Abstand im Fehlerbereich, daher „knapp“) | infratest-dimap.de |
+| Niedersachsen: SPD vorn, CDU und AfD gleichauf | Infratest dimap (NDR), 12.–17.11.2026: SPD 27, CDU 21, AfD 21, Grüne 15 | NDR (presseportal), dpa/Volksstimme |
 | Regierungen: Günther (CDU/Grüne), Rehlinger (SPD allein), Wüst (CDU/Grüne), Bovenschulte (SPD/Grüne/Linke), Lies (SPD/Grüne) | Stand Dezember 2026 | Landesregierungen |
-| 22 von 69 Stimmen im Bundesrat | NRW 6, NI 6, SH 4, SL 3, HB 3 (Art. 51 GG) | Bundesrat |
-| Viele Gesetze brauchen eine Mehrheit im Bundesrat | Zustimmungsgesetze | Grundgesetz, Bundesrat |
+| 22 von 69 Stimmen im Bundesrat, Mehrheit 35 | NRW 6, NI 6, SH 4, SL 3, HB 3 (Art. 51 GG) | Bundesrat |
+| Viele Gesetze brauchen eine Mehrheit im Bundesrat; alle 16 Länder wirken an Bundesgesetzen mit | Zustimmungsgesetze, Art. 50 bis 52 GG | Grundgesetz, Bundesrat |
+| Hinweis | NRW ist das bevölkerungsreichste, nicht das flächengrößte Land (das ist Bayern); „das größte Land“ im Sprechertext meint die Einwohner | Destatis |
 
 Hinweis: Die Landeswappen stammen von Wikimedia Commons (gemeinfrei). Als Hoheitszeichen dürfen sie nicht unbefugt benutzt werden (§ 124 OWiG); in erklärenden Grafiken zeigen Medien sie häufig. Wer ganz sicher gehen will, nimmt stattdessen die Landesfarben.
