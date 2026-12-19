@@ -46,7 +46,7 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 | Stimme von Tom mit Wortzeiten | `<ordner>/voice/` |
 | Fertiges Video „mit Musik“ (zum Hochladen) und „nur Effekte“ | `<ordner>/renders/` |
 | Thumbnail 1080 × 1920 | `<ordner>/social/Thumbnail_*.png` und `thumbs/final/` |
-| Texte für TikTok (nur Beschreibung, TikTok hat kein Titelfeld), Instagram, Facebook, YouTube (Titel und Beschreibung) und den angepinnten Kommentar, jeder in einem eigenen Block; Instagram und YouTube kurz, aber nicht zu knapp (etwa drei bis fünf Sätze, rund 400 bis 700 Zeichen); höchstens 5 Hashtags bei TikTok, Instagram und Facebook (#function mitgezählt), 7 bis 8 bei YouTube | `<ordner>/social/Texte.md` |
+| Texte für TikTok (nur Beschreibung, TikTok hat kein Titelfeld), Instagram, Facebook, YouTube (Titel und Beschreibung) und den angepinnten Kommentar, jeder in einem eigenen Block; alle Beschreibungen kurz (seit 19.12.2026: zwei bis drei kurze Sätze, rund 150 bis 300 Zeichen, dann Frage, eine Zeile Quellen und Stand, Hashtags; Vorlage `afdverbot/social/Texte.md`); höchstens 5 Hashtags bei TikTok, Instagram und Facebook (#function mitgezählt), 7 bis 8 bei YouTube | `<ordner>/social/Texte.md` |
 | Liste der verwendeten Geräusche | `<ordner>/SOUNDS.md` |
 
 Fertige Videos und Thumbnails schickt Claude dir direkt in den Chat. Hochladen machst du selbst.
