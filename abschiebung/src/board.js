@@ -151,4 +151,6 @@ export function makeBoard(o) {
       l.m.emissiveIntensity = on * (L.ledI ?? 2.2); l.m.color.set(on > 0.5 ? (L.ledBase || L.red) : '#1a1a1d');}}
   // Zeitpunkt, an dem die letzte Klappe liegt
   const tDone = Math.max(...cells.flatMap(c => c.tr.map(q => q.t0 + (q.seq.length - 1) * q.dt)));
-  return {group, setT, W, H, rowY, cellX, tDone, leds};}
+  // Zeitpunkte, an denen Klappen fallen (für den Ton)
+  const events = () => cells.flatMap(c => c.tr.flatMap(q => q.seq.slice(1).map((_, j) => +(q.t0 + (j + 1) * q.dt).toFixed(4)))).sort((a, b) => a - b);
+  return {group, setT, W, H, rowY, cellX, tDone, leds, events};}

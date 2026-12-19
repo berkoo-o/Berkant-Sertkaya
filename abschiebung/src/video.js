@@ -17,7 +17,7 @@ import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 import {makeBoard} from './board.js';
 import {makeHuman, bake, bakedMat} from './human.js';
 
-const W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B', VO = 0.1;
+const W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B', VO = 0.15;
 const Q = new URLSearchParams(location.search);
 await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins'].map(f => document.fonts.load(f)));
 
@@ -620,7 +620,7 @@ function setT(v) {
 // ---------- Render-Vertrag ----------
 const FPSQ = +(Q.get('fps') || 30);
 window.TOTAL = Math.round(END_V * FPSQ);
-window.TM = TM; window.setT = setT; window.DBG = {renderer, scene, cam, THREE, camKeyAt, TOKS, SHOTS};
+window.TM = TM; window.FLAPS = BOARD.events(); window.setT = setT; window.DBG = {renderer, scene, cam, THREE, camKeyAt, TOKS, SHOTS};
 window.renderFrame = f => {setT(f / FPSQ); composer.render();};
 setT(Q.has('t') ? +Q.get('t') : 1.6); composer.render();
 window.ready = true;
