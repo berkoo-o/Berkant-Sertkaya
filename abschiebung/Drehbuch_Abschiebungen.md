@@ -22,7 +22,7 @@ Länge etwa 80 Sekunden, Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlic
 |---|---|---|
 | 0–5 s | „Fast sechzig Prozent aller geplanten Abschiebungen in Deutschland scheitern. Und meistens nicht am Flughafen.“ | Große Fallblatt-Anzeige im Terminal, Zeilen klappen nacheinander von „GEPLANT“ auf „GESCHEITERT“ (rot), Zahl oben „fast 60 %“ |
 | 5–11 s | „2025 hat die Bundespolizei knapp neunundfünfzigtausend Rückführungen geplant. Fast fünfunddreißigtausend davon sind gescheitert.“ | Anzeige zählt hoch: 58.795 geplant, 34.848 gescheitert, Anteil als Balken quer über die Tafel |
-| 11–20 s | „Mehr als dreiunddreißigtausend scheitern schon, bevor die Polizei die Person überhaupt übernimmt. Warum genau, erfasst die Bundesregierung nicht. Oft wird die Person am Abschiebetag nicht angetroffen.“ | Kamera fährt von der Tafel weg auf einen Weg mit drei Toren (Land → Übergabe → Flug); ein breites Band aus Punkten schrumpft schon vor dem ersten Tor stark |
+| 11–20 s | „Mehr als dreiunddreißigtausend scheitern schon, bevor die Polizei die Person überhaupt übernimmt. In über einundzwanzigtausend Fällen wurde sie gar nicht erst zur Bundespolizei gebracht, und warum, erfasst die Bundesregierung nicht.“ | Kamera fährt von der Tafel weg auf einen Weg mit drei Toren (Land → Übergabe → Flug); ein breites Band aus Punkten schrumpft schon vor dem ersten Tor stark |
 | 20–27 s | „Andere scheitern erst kurz vor dem Abflug, zum Beispiel an ungültigen Papieren, aus medizinischen Gründen oder weil die Fluggesellschaft die Beförderung verweigert.“ | Am zweiten und dritten Tor fallen kleine Punktgruppen heraus, Etiketten 464 und 1.353 |
 | 27–37 s | „Ausreisepflichtig waren Ende 2025 rund zweihundertzweiunddreißigtausend Menschen. Mehr als vier von fünf hatten aber eine Duldung.“ | Raster aus 232 Würfeln (1 Würfel = 1.000), 191 färben sich grau-blau „Duldung“ |
 | 37–43 s | „Ihre Abschiebung ist also ausgesetzt, oft weil ein Pass fehlt oder das Herkunftsland sie nicht zurücknimmt.“ | Nahaufnahme: Pass-Umriss rot gestrichelt (fehlt), daneben Stempel „Duldung“ |
@@ -38,7 +38,7 @@ Länge etwa 80 Sekunden, Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlic
 
 [explaining] Zweitausendfünfundzwanzig hat die Bundespolizei knapp neunundfünfzigtausend Rückführungen geplant. Fast fünfunddreißigtausend davon sind gescheitert.
 
-Mehr als dreiunddreißigtausend scheitern schon, bevor die Polizei die Person überhaupt übernimmt. [short pause] Warum genau, erfasst die Bundesregierung nicht. Oft wird die Person am Abschiebetag nicht angetroffen.
+Mehr als dreiunddreißigtausend scheitern schon, bevor die Polizei die Person überhaupt übernimmt. [short pause] In über einundzwanzigtausend Fällen wurde sie gar nicht erst zur Bundespolizei gebracht, und warum, erfasst die Bundesregierung nicht.
 
 Andere scheitern erst kurz vor dem Abflug, zum Beispiel an ungültigen Papieren, aus medizinischen Gründen oder weil die Fluggesellschaft die Beförderung verweigert.
 
@@ -113,15 +113,16 @@ Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 | Gescheitert vor Übergabe an die Bundespolizei | mehr als 33.000 | ebd. |
 | Gescheitert bei der Übernahme | 464 (z. B. ungültige Papiere, medizinische Gründe) | ebd. |
 | Abgesagt nach der Übernahme | 1.353 (vor allem verweigerte Beförderung) | ebd. |
-| Gründe werden nicht systematisch erfasst | laut Bundesregierung | Antwort der Bundesregierung, Bericht echo24 („Bundesregierung kennt Gründe nicht“) |
+| Nicht der Bundespolizei zugeführt (2025) | 21.341 (2023: 14.011, 2024: 20.069) | Antwort des BMI an den Bundestag, Berichte echo24/Heidelberg24 („Bundesregierung kennt Gründe nicht“) |
+| Gründe werden nicht erfasst, keine genauere Statistik geplant | laut Bundesregierung | ebd. |
 | Vollziehbar ausreisepflichtig Ende 2025 | 232.067 | BT-Drucksache 21/7371 |
 | Davon mit Duldung | 190.974 (82,3 %, „mehr als vier von fünf“) | BT-Drucksache 21/7371 |
 | Vollziehbar ausreisepflichtig 30.06.2026 | 258.845 (nur Hook 2) | BT-Drucksache 21/7637 |
 | Häufige Duldungsgründe | fehlende Reisedokumente, Herkunftsland nimmt nicht zurück | bpb Kurzdossier Duldung, BT-Drucksache 21/192 |
 | Abschiebungen 2025 | 22.787 | hib 112/2026 (Antwort der Bundesregierung) |
-| Fünftes Jahr in Folge gestiegen | 2020: 10.800 → 2021: 11.982 → 2022: 12.945 → 2023: 16.430 → 2024: 20.084 → 2025: 22.787 | bpb „Abschiebungen in Deutschland“ |
+| Fünftes Jahr in Folge gestiegen | 2020: 10.800 → 2021: 11.982 → 2022: 12.945 → 2023: 16.430 → 2024: 20.084 → 2025: 22.787 | bpb „Abschiebungen in Deutschland“, BT-Drucksachen 20/14946 und 20/11471, hib 122/2025 (geprüft 19.12.2026) |
 | Abschiebungen 1. Halbjahr 2026 | 9.663 (Vorjahr 11.807, −18 %) | hib-Meldung zu BT-Drucksache 21/7637 |
 | Begründung der Bundesregierung | weniger Asylanträge | ebd. |
 | Sammelflug Leipzig–Pakistan, Mai 2026 | 518.000 €, 33 Ausreisepflichtige, 75 Bundespolizisten, bezahlt von Frontex | BT-Drucksache 21/5562, Berichte Berliner Zeitung, Leinetal24 |
 
-Vor der Stimme noch einmal prüfen: Jahreswerte 2020–2024 bei der bpb, Zitat „Gründe nicht erfasst“ im Original der Antwort.
+Geprüft am 19.12.2026: Jahreswerte 2021–2024 (Bundestag), 21.341 nicht zugeführte Fälle und fehlende Erfassung der Gründe (Antwort des BMI, mehrere übereinstimmende Berichte). Gewählter Hook: 1.
