@@ -30,7 +30,7 @@ Länge etwa 80 Sekunden, Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlic
 | 52–58 s | „Im ersten Halbjahr 2026 waren es aber nur noch neuntausendsechshundertdreiundsechzig, fast ein Fünftel weniger.“ | Halbjahresbalken 2025 und 2026 nebeneinander, minus 18 % |
 | 58–61 s | „Wenn du solche Zahlen öfter sehen willst, folg uns.“ | Kurzer „+ Folgen“-Hinweis an einem freien Platz in der Szene |
 | 61–72 s | „Billig ist eine Abschiebung übrigens nicht: Ein Sammelflug von Leipzig nach Pakistan kostete im Mai fünfhundertachtzehntausend Euro, bezahlt von der EU-Grenzschutzagentur Frontex. An Bord waren dreiunddreißig Menschen und fünfundsiebzig Bundespolizisten.“ | Flugzeug auf dem Vorfeld, Rumpf wird zum Schnittbild: Sitzplan von oben, 33 helle und 75 dunkle Plätze, Preisschild 518.000 € |
-| 72–80 s | „Liegt das Problem bei den Abschiebungen selbst oder schon davor? Schreib deine Meinung in die Kommentare.“ | Kamera zieht auf das ganze Modell zurück, Titel „Was meinst du?“, danach Outro |
+| 72–80 s | „Liegt das Problem bei den Abschiebungen selbst oder schon davor? Schreib deine Meinung in die Kommentare.“ | Blick von oben in die Kabine, Titel „Bei der Abschiebung selbst oder schon davor?“, danach Outro |
 
 ## D Sprechertext für Tom
 
@@ -79,6 +79,11 @@ Abgeschoben wurden zweitausendfünfundzwanzig insgesamt zweiundzwanzigtausendsie
 - Balken wachsen mit leichtem Nachfedern, Werte über den Balken
 - Rumpfdach blendet aus statt durch Objekte zu fahren
 - Kamera: wenige lange Fahrten (5 Stationen, 4 Übergänge), am Ende Totale
+- Einstieg (nach Hook-Prüfung 19.12.): Klappen laufen schon in Bild 0, Kamera startet nah an der Tafel, Rückfahrt in die Halle bei „Und meistens nicht am Flughafen“, Leuchten blitzen einmal bei „scheitern“, erster Satz ohne Untertitel (die Zahl oben sagt dasselbe), „gescheitert“ rot
+- Match-Cuts: rote Leuchte → roter Stein, Stein-Raster → Koffer-Raster, Fenster → Vorfeld; Schwenks führen über beide Stationen zugleich (kein leerer Boden)
+- Halbjahr 2026: rot gestrichelter Fehlblock bis 11.807 mit großem „−18 %“, Wert 9.663 weiß im Balken
+- Detailaufnahmen (Leuchte, Steine, Schreibtisch) mit geringer Tiefenschärfe, Lichtstrahlen durchs Glasdach
+- Etiketten und 3D-Werte blenden vor Bildrand und Untertitelzeile aus
 - Fokuslicht folgt der Kamera, gezeigte Stelle gut beleuchtet
 
 ## H Übergänge und Sounddesign
@@ -97,7 +102,7 @@ Siehe `social/Texte.md` (kurz, je höchstens 5 Hashtags, YouTube 7–8). TikTok-
 ```text
 Fast 60 Prozent aller geplanten Abschiebungen scheitern, und meistens nicht am Flughafen. ✈️ Wir zeigen, woran es liegt.
 
-Wo liegt das Problem? Schreib es in die Kommentare.
+Bei der Abschiebung selbst oder schon davor? Schreib es in die Kommentare.
 
 Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 

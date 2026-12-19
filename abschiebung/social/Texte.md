@@ -7,7 +7,7 @@ TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschri
 ```text
 Fast 60 Prozent aller geplanten Abschiebungen scheitern, und meistens nicht am Flughafen. ✈️ Die meisten kommen gar nicht erst bei der Bundespolizei an.
 
-Wo liegt das Problem? Schreib es in die Kommentare.
+Bei der Abschiebung selbst oder schon davor? Schreib es in die Kommentare.
 
 Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 
@@ -19,7 +19,7 @@ Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 ```text
 2025 waren 58.795 Abschiebungen geplant, 34.848 davon sind gescheitert. Mehr als 33.000 scheiterten schon, bevor die Menschen überhaupt bei der Bundespolizei ankamen. Warum, erfasst die Bundesregierung nicht.
 
-Wo liegt das Problem? Schreib es in die Kommentare.
+Bei der Abschiebung selbst oder schon davor? Schreib es in die Kommentare.
 
 Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 
@@ -31,7 +31,7 @@ Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 ```text
 Rund 232.000 Menschen in Deutschland müssen ausreisen, aber 82 Prozent von ihnen sind geduldet. Von den 2025 geplanten Abschiebungen sind fast 60 Prozent gescheitert, meistens schon lange vor dem Flughafen.
 
-Wo liegt das Problem? Schreib es in die Kommentare.
+Bei der Abschiebung selbst oder schon davor? Schreib es in die Kommentare.
 
 Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026
 
@@ -49,7 +49,7 @@ Warum scheitern so viele Abschiebungen?
 ```text
 Fast 60 Prozent der geplanten Abschiebungen sind 2025 gescheitert, 34.848 von 58.795. Die meisten scheiterten schon, bevor die Menschen bei der Bundespolizei ankamen, und 2026 sinkt die Zahl der Abschiebungen sogar wieder.
 
-Wo liegt das Problem? Schreib es in die Kommentare.
+Bei der Abschiebung selbst oder schon davor? Schreib es in die Kommentare.
 
 Quellen: Bundespolizei, Bundesregierung, BT-Drs. 21/7371 · Stand: 19.12.2026
 
@@ -59,7 +59,7 @@ Quellen: Bundespolizei, Bundesregierung, BT-Drs. 21/7371 · Stand: 19.12.2026
 ## Angepinnter Kommentar
 
 ```text
-Wo liegt für dich das Problem: bei den Behörden, bei den Herkunftsländern oder schon früher? Bleib bitte sachlich. ✈️
+Bei der Abschiebung selbst oder schon davor? Antworte gern mit einem Wort und einem kurzen Grund, und bleib bitte sachlich. ✈️
 
 Quellen: Bundespolizei, Bundesregierung · Stand: 19.12.2026 #function
 ```
