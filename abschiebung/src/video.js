@@ -616,7 +616,7 @@ function setT(v) {
   BARS.forEach((b, i) => {const t0 = i < 5 ? TM.abgeschoben + 0.2 + i * 0.32 : TM.im + 0.2 + (i - 5) * 0.45, e = backC(seg(v, t0, t0 + 0.85), 0.6); b.m.scale.y = Math.max(0.001, b.h * e); b.m.visible = e > 0.001;
     b.vl.position.y = PLY + b.h * e + 0.045; b.vl.quaternion.copy(cam.quaternion); b.vl.material.opacity = seg(v, t0 + 0.5, t0 + 0.8) * (i === 6 ? 1 - GHOST.k : 1); b.vl.visible = b.vl.material.opacity > 0.01;});
   for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); if (o === b.yl) {o.material.opacity = e; o.visible = e > 0.01;} else {o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}}
-  GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k; GHOST.vw.visible = GHOST.k > 0.01;
+  GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k * edgeFade(GHOST.vw); GHOST.vw.visible = GHOST.vw.material.opacity > 0.01;
   // Dach der Kabine hebt sich ab
   const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; ROOFM.opacity = ROOFDARK.opacity = 1 - ro; ROOF.visible = ro < 0.995; ROOFM.depthWrite = ROOFDARK.depthWrite = ro < 0.02;
   CABIN.visible = ro > 0.001 || v > TM.an + 3;
