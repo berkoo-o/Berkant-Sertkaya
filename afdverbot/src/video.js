@@ -619,9 +619,10 @@ function setT(v) {
   return k;}
 
 // ---------- Render-Vertrag ----------
-window.TOTAL = Math.round(END_V * 30);
+const FPSQ = +(Q.get('fps') || 30);   // ?fps=60 für render-pc.mjs (zählt ganze Bilder); kit/preview.mjs rechnet ohne ?fps selbst um
+window.TOTAL = Math.round(END_V * FPSQ);
 window.TM = TM; window.setT = setT; window.DBG = {renderer, scene, cam, THREE, crossT, VD, V0};
-window.renderFrame = f => {setT(f / 30); composer.render();};
+window.renderFrame = f => {setT(f / FPSQ); composer.render();};
 // ?thumb: nur Podest, Karte und Abgeordnete freigestellt (für thumbs/modell_render.mjs), ohne Boden, Wände und Fenster
 if (Q.has('thumb')) {scene.background = null; scene.fog = null; const bx = new THREE.Box3(), c = new THREE.Vector3();
   for (const o of [...scene.children, ...(Q.get('thumb') ? HALL.children : [])]) {if (o.isLight || o === HALL) continue; bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c); if (Math.hypot(c.x, c.z - MZ) > (+Q.get('thumb') || 2.0) || bx.max.y < 0.01 || (Q.get('thumb') && bx.max.x - bx.min.x > 3.05)) o.visible = false;}}
