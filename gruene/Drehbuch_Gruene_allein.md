@@ -67,7 +67,34 @@ Länge etwa 88 Sekunden plus Outro, Sprecher Tom (ElevenLabs „Tom Magic“). D
 2. **Regierungsschreibtisch:** warmes, realistisches Stillleben; sieben grüne Gesetzesmappen, drei davon mit roter Banderole und Siegel, ein Füllfederhalter unterschreibt das Tempolimit
 3. **Leitwarte bei Nacht:** Deutschland als leuchtendes Relief aus 16 Länderplatten mit genauen Umrissen; Windräder leuchten von Nord nach Süd auf, die Lichter der Kohlekraftwerke erlöschen
 
-Die Wahl trifft der Nutzer; auch Mischungen sind möglich.
+**Wahl des Nutzers (20.12.2026):** Stil 1 „Modellland“ mit etwas mehr Farbe (aber nicht zu viel) und Stil 2 „Regierungsschreibtisch“. Stil 3 entfällt.
+
+### Aufteilung auf die beiden Stile (Vorschlag)
+
+- Modellland = „was sie wollen“: Hook mit Klapptafel „130“, danach die Vorhaben als Orte im Modell (Autobahn mit Tempolimit, Kraftwerk mit „2030“, Zug mit Ticket „49 €“, Betrieb im Dorf mit Lohnzettel „15 €“), am Schluss die Totale
+- Schreibtisch = „was davon geht“: Mehrheit als Blatt mit 630 Sitzpunkten auf der Schreibunterlage, Unterschrift unter die Mappen, die sofort gingen, rote Banderolen und Siegel („Bundesrat“, „2/3“) auf den blockierten, Bundesrat als 69 Punkte auf einem zweiten Blatt
+- Wechsel nur als Match-Cuts über die runde Form: Tafel „130“ ↔ rundes Siegel, Sitzpunkt ↔ Leitpfosten/Kreis im Modell
+- Baden-Württemberg: kleines Länderplättchen als Briefbeschwerer auf dem Schreibtisch oder Ausschnitt im Modell (wird mit der ersten Vorschau entschieden)
+- Farben im Modellland: blasse, gedeckte Landschaftstöne (Salbeigrün, Stroh, Sand, blasser Ziegelton); kräftiges Grün bleibt der stärkste Akzent, Rot nur am Ring der Tafel und an den Banderolen
+
+### Zwei Fassungen (Wunsch vom 20.12.2026) und Zeitplan
+
+- Fassung A (`video.html?v=a`): Modellland und Schreibtisch im Wechsel; Fassung B (`?v=b`): nur Modellland
+- Stimme: Take 2 (`voice/voice.mp3`, 93,9 s, Wortzeiten `voice/words.json`); alle Zeiten unten sind Sprechzeit in Sekunden
+- Rahmen `src/video.js` (Untertitel, Titel, große Zahl, Folgen-Knopf, Outro, Blende über Papierweiß an den Wechseln); Szenen `src/land.js` und `src/desk.js` mit `create({renderer, W, H, variant}) → {render(t)}`
+
+| Sprechzeit | Text (Stichwort, Wortzeit) | Fassung A | Fassung B (nur Modellland) |
+|---|---|---|---|
+| 0–10,45 | Hook; „Tempo 130“ 2,0–3,0; „Was könnten sie …“ 6,9–10,3 | Land: Tafel klappt auf „130“, Rückfahrt zur Totale | wie A |
+| 10,45–26,40 | „15 Prozent“ 14,4; „110“ 16,3; „630“ 17,3; „316“ 20,7–22,1; „Union“ 23,9; „60 Jahren“ 25,3 | Tisch: Blatt mit Halbrund aus 630 Sitzpunkten, 110 werden grün, rote Linie bei 316 | Land: Plenarsaal-Modell mit 630 Sitzstiften, 110 grün, rote Schnur bei 316 |
+| 26,40–38,50 | „Tempolimit“ 30,4; „15 Euro Mindestlohn“ 31,3; „Kohleausstieg“ 33,1; „2030“ 34,2; „Deutschlandticket“ 35,9; „49 Euro“ 37,1 | Land: vier Orte nacheinander (Tafel 130, Betrieb mit „15 €“, Kraftwerk mit „2030“, Bahnhof/Zug mit „49 €“) | wie A |
+| 38,50–51,50 | „Einiges ginge sofort“ 38,6; „Mindestlohn“ 41,4; „Kohle“ 43,1; „Bundesgesetze“ 44,3; „Beim Tempolimit“ 45,5; „Ob der Bundesrat“ 48,9; „umstritten“ 50,9 | Tisch: Mappen Mindestlohn und Kohleausstieg werden unterschrieben (grüner Haken), an der Tempolimit-Mappe klemmt ein Zettel „umstritten“ | Land: grüne Haken-Fähnchen an Betrieb und Kraftwerk, an der Tafel ein Anhänger „umstritten“ |
+| 51,50–55,10 | „… folg uns“ 54,2 | Tisch ruhig, Folgen-Knopf (Rahmen) | Land ruhig, Folgen-Knopf |
+| 55,10–68,40 | „blockiert“ 56,5; „Schuldenbremse“ 58,2; „Wahlalter 16“ 59,5; „Grundgesetz“ 61,1; „zwei Dritteln“ 62,9; „Vermögensteuer“ 66,1; „Länder zustimmen“ 67,4 | Tisch: rote Banderolen und Siegel „2/3“, „2/3“, „Bundesrat“ legen sich auf die drei Mappen | Land: drei Gebäude (Finanzministerium, Wahllokal, Villa) bekommen rotes Absperrband und Siegel |
+| 68,40–76,80 | „7 Ländern“ 70,0; „Partnern“ 72,2; „31“ 74,4; „69“ 75,4 | Tisch: Blatt mit 69 Stimmpunkten in 16 Ländergruppen, 31 werden grün | Land: Bundesrat-Modell mit 69 Stiften, 31 grün |
+| 76,80–79,45 | „Verbrenner-Aus“ 77,3; „EU“ 78,8 | Tisch: Mappe „VERBRENNER-AUS“ mit Siegel „EU“ | Land: Autowerk unter einem Ring aus 27 Stiften |
+| 79,45–89,85 | „Baden-Württemberg“ 80,6; „2011“ 83,0; „Cem Özdemir“ 86,2; „nie“ 89,3 | Tisch: Karte der 16 Länder (aus `data/`), Baden-Württemberg grün, zwei Sitzblöcke (Grüne und Partner) | Land: Länderkarte als Reliefplatte, Baden-Württemberg hebt sich |
+| 89,85–Ende | „Welche Änderung …“ 89,9; „Kommentare“ 93,1–93,9 | Land: Totale, danach Outro | wie A |
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden; Guthaben am 19.12.2026: 7 Credits, ein Bild kostet 1,25 Credits)
 
