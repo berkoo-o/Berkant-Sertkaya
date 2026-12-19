@@ -104,17 +104,22 @@ export function makeBoard(o) {
   const half = new THREE.PlaneGeometry(CW, CH / 2);
   const gTop = half.clone().translate(0, CH / 4, 0), gBot = half.clone().translate(0, -CH / 4, 0);
   const gFF = half.clone().translate(0, CH / 4, 0.0007), gFB = half.clone().rotateX(PI).translate(0, CH / 4, -0.0007);
-  // Zellen: Zeilen der Tafel plus Uhr oben rechts
+  // Zellen: Zeilen der Tafel plus Uhr oben rechts. Zustände o.states = [{t, lines: [[text, rot]]}], rot = Zeichenkette mit 'r' an roten Stellen;
+  // ohne states (Stiltests): GEPLANT → GESCHEITERT (rot) oder ABGEFLOGEN
   const cells = [];
   const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
-  o.rows.forEach((row, r) => {
-    const a = pad(row.time, 5) + pad(row.dest, 9) + pad(startW, 11), b = pad(row.time, 5) + pad(row.dest, 9) + pad(row.fail ? failW : okW, 11);
-    for (let c = 0; c < 25; c++) {const isS = c >= 14;
-      const seq = seqOf(a[c], false, b[c], isS && row.fail && b[c] !== ' ', R);
-      const t0 = o.t0 + r * o.stagger + (c - 14) * 0.014 + R() * 0.035;
-      cells.push({x: cellX(c), y: rowY(r), seq, t0, dt: o.dt * (0.9 + R() * 0.2)});}});
+  const states = o.states || [{t: -99, lines: o.rows.map(row => [pad(row.time, 5) + pad(row.dest, 9) + startW, ''])},
+    {t: o.t0, lines: o.rows.map(row => [pad(row.time, 5) + pad(row.dest, 9) + (row.fail ? failW : okW), row.fail ? ' '.repeat(14) + 'r'.repeat(11) : ''])}];
+  const at = (st, r) => {const ln = st.lines[r] || ['', '']; return [pad(ln[0], 25), pad(ln[1] || '', 25)];};
+  for (let r = 0; r < rowsN; r++) for (let c = 0; c < 25; c++) {
+    const [t0txt, t0red] = at(states[0], r); const cell = {x: cellX(c), y: rowY(r), r, c, init: code(t0txt[c], t0red[c] === 'r' && t0txt[c] !== ' '), tr: []};
+    for (let k = 1; k < states.length; k++) {const [a, ar] = at(states[k - 1], r), [b, br] = at(states[k], r), S = states[k];
+      const seq = seqOf(a[c], ar[c] === 'r' && a[c] !== ' ', b[c], br[c] === 'r' && b[c] !== ' ', R);
+      const t0 = S.t + r * (S.stagger ?? o.stagger) + (c - (S.c0 ?? 14)) * (S.cs ?? 0.014) + R() * 0.035;
+      if (seq.length > 1) cell.tr.push({t0, seq, dt: (S.dt ?? o.dt) * (0.9 + R() * 0.2)}); else R();}
+    cells.push(cell);}
   if (o.clock) {const [a, b, tc] = o.clock; const cx0 = W / 2 - padX - ledW - 5 * (CW + GX) + CW / 2 + 0.06, cy = H / 2 - 0.035 - (padTop - 0.02) * 0.42;
-    for (let c = 0; c < 5; c++) cells.push({x: cx0 + c * (CW + GX), y: cy, seq: seqOf(a[c], false, b[c], false, R).slice(-2), t0: tc + c * 0.02, dt: 0.075});}
+    for (let c = 0; c < 5; c++) {const seq = seqOf(a[c], false, b[c], false, R).slice(-2); cells.push({x: cx0 + c * (CW + GX), y: cy, r: -1, c, init: seq[0], tr: seq.length > 1 ? [{t0: tc + c * 0.02, seq, dt: 0.075}] : []});}}
   const N = cells.length;
   const mk = (geo, mat) => {const m = new THREE.InstancedMesh(geo, mat, N); m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false;
     geo.setAttribute('aG', new THREE.InstancedBufferAttribute(new Float32Array(N * 2), 2)); group.add(m); return m;};
@@ -123,21 +128,27 @@ export function makeBoard(o) {
   cells.forEach((c, i) => {M.makeTranslation(c.x, c.y, 0); mT.setMatrixAt(i, M); mB.setMatrixAt(i, M);});
   const setG = (m, i, c) => {const [u, v] = cellUV(c); const a = m.geometry.attributes.aG; a.setXY(i, u, v);};
 
-  // Leuchte am Zeilenende: rot, sobald die Zeile „GESCHEITERT“ zeigt
-  const leds = o.rows.map((row, r) => {const m = new THREE.MeshStandardMaterial({color: '#1a1a1d', emissive: new THREE.Color(L.red), emissiveIntensity: 0, roughness: 0.3});
+  // Leuchte am Zeilenende: rot, solange die Zeile ruhig eine rote Anzeige zeigt
+  const leds = Array.from({length: rowsN}, (_, r) => {const m = new THREE.MeshStandardMaterial({color: '#1a1a1d', emissive: new THREE.Color(L.ledCol || L.red), emissiveIntensity: 0, roughness: 0.3});
     const d = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.008, 24), m); d.rotation.x = PI / 2; d.position.set(x0 + innerW + ledW / 2 + 0.004, rowY(r), 0.004); group.add(d);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0145, 0.0025, 8, 24), o.railMat); ring.position.copy(d.position); group.add(ring);
-    return {m, row, r, tEnd: Math.max(...cells.filter((c, i) => i >= r * 25 + 14 && i < r * 25 + 25).map(c => c.t0 + (c.seq.length - 1) * c.dt))};});
-
+    return {m, d, r, on: 0};});
+  const isRed = g => g >= NCH;
   function setT(t) {
-    cells.forEach((c, i) => {const n = c.seq.length - 1, k = (t - c.t0) / c.dt;
-      if (n === 0 || k <= 0 || k >= n) {const g = k >= n ? c.seq[n] : c.seq[0]; setG(mT, i, g); setG(mB, i, g); mF.setMatrixAt(i, Z); mK.setMatrixAt(i, Z); return;}
-      const j = Math.floor(k), f = k - j, old = c.seq[j], nw = c.seq[j + 1];
-      setG(mT, i, nw); setG(mB, i, old); setG(mF, i, old); setG(mK, i, nw);
-      const th = PI * Math.pow(f, 1.6);   // fällt beschleunigt nach vorn
-      M.makeRotationX(th); M.setPosition(c.x, c.y, 0.0016); mF.setMatrixAt(i, M); mK.setMatrixAt(i, M);});
+    const rowRed = new Array(rowsN).fill(false), rowFlip = new Array(rowsN).fill(false), rowEnd = new Array(rowsN).fill(-99);
+    cells.forEach((c, i) => {let tr = null; for (const q of c.tr) if (q.t0 <= t) tr = q;
+      let stat = c.init, flip = false;
+      if (tr) {const n = tr.seq.length - 1, k = (t - tr.t0) / tr.dt;
+        if (k >= n) stat = tr.seq[n];
+        else {flip = true; const j = Math.floor(k), f = k - j, old = tr.seq[j], nw = tr.seq[j + 1];
+          setG(mT, i, nw); setG(mB, i, old); setG(mF, i, old); setG(mK, i, nw);
+          M.makeRotationX(PI * Math.pow(f, 1.6)); M.setPosition(c.x, c.y, 0.0016); mF.setMatrixAt(i, M); mK.setMatrixAt(i, M);}
+        if (c.r >= 0 && c.c >= 14) rowEnd[c.r] = Math.max(rowEnd[c.r], tr.t0 + n * tr.dt);}
+      if (!flip) {setG(mT, i, stat); setG(mB, i, stat); mF.setMatrixAt(i, Z); mK.setMatrixAt(i, Z);}
+      if (c.r >= 0 && c.c >= 14) {if (flip) rowFlip[c.r] = true; else if (isRed(stat)) rowRed[c.r] = true;}});
     for (const m of [mT, mB, mF, mK]) {m.geometry.attributes.aG.needsUpdate = true; m.instanceMatrix.needsUpdate = true;}
-    for (const l of leds) {const on = l.row.fail ? Math.min(1, Math.max(0, (t - l.tEnd) / 0.12)) : 0; l.m.emissiveIntensity = on * (L.ledI ?? 2.2); l.m.color.set(on > 0.5 ? L.red : '#1a1a1d');}}
+    for (const l of leds) {const on = rowRed[l.r] && !rowFlip[l.r] ? Math.min(1, Math.max(0, (t - rowEnd[l.r]) / 0.12)) : 0; l.on = on;
+      l.m.emissiveIntensity = on * (L.ledI ?? 2.2); l.m.color.set(on > 0.5 ? (L.ledBase || L.red) : '#1a1a1d');}}
   // Zeitpunkt, an dem die letzte Klappe liegt
-  const tDone = Math.max(...cells.map(c => c.t0 + (c.seq.length - 1) * c.dt));
+  const tDone = Math.max(...cells.flatMap(c => c.tr.map(q => q.t0 + (q.seq.length - 1) * q.dt)));
   return {group, setT, W, H, rowY, cellX, tDone, leds};}
