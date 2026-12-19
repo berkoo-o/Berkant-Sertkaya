@@ -18,6 +18,8 @@ const CFG = {
   // AfD-Verbot (Bundesrat): Podest mit angehobener Deutschlandkarte in Ja/Nein/Enthaltung, schwarz-rot-goldenem Ring und Abgeordneten (v = 22,4), Stil 2 hell, Stil 3 Miniatur
   afd_s2: {url: 'afdverbot/video.html?s=2&thumb=1.5&t=22.4', hideX: 99, minY: 0.01, cam: {dir: [-0.12, 1.25, 1.0], fov: 26}},
   afd_s3: {url: 'afdverbot/video.html?s=3&thumb=1.5&t=22.4', hideX: 99, minY: 0.01, cam: {dir: [-0.12, 1.25, 1.0], fov: 26}},
+  // Abschiebungen: Fallblatt-Tafel mit roten „GESCHEITERT“-Zeilen über dem Check-in, Reisende, auf einem Terrazzo-Sockel (v = 3,2)
+  abschiebung: {url: 'abschiebung/video.html?thumb&t=3.2', hideX: 99, cam: {dir: [-0.3, 0.42, 1.0], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);

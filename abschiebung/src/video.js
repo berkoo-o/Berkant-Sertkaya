@@ -35,7 +35,7 @@ const TM = {fast: wt('Fast'), j2025: wt('Zweitausendfünfundzwanzig'), n59: wt('
 const OUT0 = TM.end + 0.5, END_V = +(Q.get('end') || (OUT0 + 3.0));
 
 // ---------- Renderer und Helfer ----------
-const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true});
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true, alpha: Q.has('thumb')});
 renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMappingExposure = 0.88; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -622,5 +622,16 @@ const FPSQ = +(Q.get('fps') || 30);
 window.TOTAL = Math.round(END_V * FPSQ);
 window.TM = TM; window.FLAPS = BOARD.events(); window.setT = setT; window.DBG = {renderer, scene, cam, THREE, camKeyAt, TOKS, SHOTS};
 window.renderFrame = f => {setT(f / FPSQ); composer.render();};
+// ?thumb: nur Tafel und Check-in (Station A) auf einem Terrazzo-Sockel, freigestellt (für thumbs/modell_render.mjs)
+if (Q.has('thumb')) {scene.background = null; scene.fog = null; const bx = new THREE.Box3(), c = V3(0, 0, 0);
+  for (const o of HALL.children) {if (o === BOARD.group) continue; bx.setFromObject(o); if (bx.isEmpty()) {o.visible = false; continue;} bx.getCenter(c);
+    if (c.x < -2.8 || c.x > 2.8 || c.z < -0.4 || c.z > 2.5 || bx.max.y > 3.0 || bx.max.x - bx.min.x > 4 || bx.max.y < 0.004) o.visible = false;}
+  for (const o of scene.children) if (!o.isLight && o !== HALL && o !== sun.target) o.visible = false;
+  for (const o of [TOKI, DASH.m, CASEI, CASEX]) o.visible = false;
+  // statt der Seile zur Decke: zwei schlanke Stelen tragen die Tafel
+  for (const sx of [-1, 1]) {add(HALL, new THREE.CylinderGeometry(0.014, 0.014, BY - BH / 2 + 0.06, 16), std('#3a3d44', {metalness: 0.6, roughness: 0.35}), sx * (BW / 2 - 0.3), (BY - BH / 2 + 0.06) / 2, -0.05);
+    add(HALL, new THREE.CylinderGeometry(0.05, 0.055, 0.012, 24), std('#3a3d44', {metalness: 0.6, roughness: 0.35}), sx * (BW / 2 - 0.3), 0.006, -0.05);}
+  const tb = terr.clone(); tb.repeat.set(5.7 / 2.8, 2.95 / 2.8); tb.needsUpdate = true;
+  add(HALL, rbox(5.7, 0.12, 2.95, 0.025), [std('#d6d0c6', {roughness: 0.7}), std('#d6d0c6', {roughness: 0.7}), std('#ffffff', {map: tb, roughness: 0.42}), std('#d6d0c6', {roughness: 0.7}), std('#d6d0c6', {roughness: 0.7}), std('#d6d0c6', {roughness: 0.7})], 0, -0.06, 1.0);}
 setT(Q.has('t') ? +Q.get('t') : 1.6); composer.render();
 window.ready = true;
