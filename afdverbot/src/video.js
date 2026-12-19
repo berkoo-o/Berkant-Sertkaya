@@ -437,7 +437,7 @@ const pose = (pts, az, el, band) => {const f = fitCam(az, el, pts, band); return
 const P_END = {t: END.t.clone(), az: 0, el: look.el, d: END.d, fov: look.fov};
 const P_DOC = pose([V3(-0.6, YM, -0.24), V3(0.6, YM, -0.24), V3(-0.6, YM, 0.2), V3(0.6, YM, 0.2), V3(0.44, YM + 0.3, -0.58), V3(0.3, YM, -0.6), V3(0.6, YM, -0.6)], 0, 56, [80, 1000, 600, 1360]);
 const P_MAP = pose([V3(-0.08, YM + 0.16, -0.5), V3(0.68, YM + 0.16, -0.5), V3(-0.08, YM, -0.34), V3(0.68, YM, -0.34), V3(-0.4, YM, 0.4), V3(0.16, YM, 0.4), V3(-0.4, YM + 0.2, 0.88), V3(0.16, YM + 0.2, 0.88), V3(0.3, YM + 0.5, 0.08)], -8, 46, [70, 1010, 660, 1360]);
-const tlPose = u => {const a = lerp(-22, 22, u) * PI / 180; return {t: P(TLR - 0.02, a, DAIS_H + 0.1).add(V3(0, 0, MZ)), az: lerp(9, -9, u), el: 21, d: 2.55, fov: look.fov};};
+const tlPose = u => {const a = lerp(-22, 25, u) * PI / 180; return {t: P(TLR - 0.02, a, DAIS_H + 0.1).add(V3(0, 0, MZ)), az: lerp(9, -10, u), el: 21, d: 2.55, fov: look.fov};};   // endet zwischen 2017 und „?“, damit die letzte Tafel ganz im Bild ist
 const P_TL0 = tlPose(0), P_TL1 = tlPose(1);
 const CAM_T1 = 22.55;
 const CAMSEQ = [[CAM_T1, 24.15, P_END, P_DOC], [33.75, 35.3, P_DOC, P_END], [50.7, 52.3, P_END, P_MAP], [61.45, 63.15, P_MAP, P_TL0], [63.15, 73.55, P_TL0, P_TL1], [73.7, 75.5, P_TL1, P_END]];
@@ -596,14 +596,15 @@ function setT(v) {
     titleEl.querySelector('small').style.opacity = eo(seg(v, TM.genau - 0.15, TM.genau + 0.25));}
   else {const tt = TITLES.find(q => v >= q[0] && v < q[1]); if (tt) {setTitle(tt[2]); const i_ = eo(seg(v, tt[0], tt[0] + 0.35)), o_ = eio(seg(v, tt[1] - 0.3, tt[1]));
     titleEl.style.opacity = i_ * (1 - o_); titleEl.style.transform = `translateY(${12 * (1 - i_) - 12 * o_}px)`;} else titleEl.style.opacity = 0;}
-  for (const [c, t0, tq] of [[CARD_L, TM.ulrich - 0.1, TM.angriff - 0.1], [CARD_R, TM.bremens - 0.1, TM.pruefen - 0.1]]) {const i_ = eo(seg(v, t0, t0 + 0.4));
+  for (const [c, t0, tq] of [[CARD_L, TM.ulrich - 0.1, TM.ulrich + 0.4], [CARD_R, TM.bremens - 0.1, TM.bremens + 0.4]]) {const i_ = eo(seg(v, t0, t0 + 0.4));
     c.style.opacity = i_ * (1 - eio(seg(v, TM.wir - 0.3, TM.wir + 0.05))); c.style.transform = `translateY(${16 * (1 - i_)}px)`;
     const q = c.querySelector('q'), qa = eo(seg(v, tq, tq + 0.35)); q.style.opacity = qa; q.style.transform = `translateY(${10 * (1 - qa)}px)`;}
+  // Zitat erscheint kurz nach der Karte, damit keine halb leere Karte stehen bleibt
   shadeB.style.opacity = 0.3 + 0.7 * eio(seg(v, 2.3, 2.9));   // unten erst dunkler, wenn die Untertitel beginnen: im Einstieg bleibt das Mikrofon frei
   OVL.update(v); OVL.root.style.opacity = +OVL.root.style.opacity * (1 - eio(seg(v, TM.sich + 0.05, TM.sich + 0.35)));
   // Etiketten
   scene.updateMatrixWorld(); const wp = (o, dy) => o.getWorldPosition(V3(0, 0, 0)).add(V3(0, dy, 0)), aOut3 = 1 - eio(seg(v, TM.ulrich - 0.45, TM.ulrich - 0.15)), aOut6 = 1 - eio(seg(v, 61.0, 61.35));
-  place(LAB.vs, wp(MAG, 0.03), eo(seg(v, TM.vs + 0.25, TM.vs + 0.55)) * aOut3, 14, 'l'); place(LAB.ju, wp(PAR, 0.035), eo(seg(v, TM.jur + 0.25, TM.jur + 0.55)) * aOut3, 14, 'r');
+  place(LAB.vs, wp(MAG, 0.1), eo(seg(v, TM.vs + 0.25, TM.vs + 0.55)) * aOut3, 14, 'l'); place(LAB.ju, wp(PAR, 0.09), eo(seg(v, TM.jur + 0.25, TM.jur + 0.55)) * aOut3, 14, 'r');
   [TM.btag, TM.breg, TM.brat].forEach((t0, i) => place(LAB['g' + i], wp(GATES[i].g, 0.16), eo(seg(v, t0 + 0.15, t0 + 0.45)) * aOut6, i === 1 ? 70 : 8));
   place(LAB.bv, wp(COURT, 0.12), eo(seg(v, TM.bverfg + 0.35, TM.bverfg + 0.65)) * aOut6, 8);
   place(LAB.cta, P(R1 - 0.06, XA, 0.3), eo(seg(v, TM.folg - 0.15, TM.folg + 0.2)) * (1 - eio(seg(v, TM.verpasst + 0.2, TM.verpasst + 0.5))), 12, 'l');

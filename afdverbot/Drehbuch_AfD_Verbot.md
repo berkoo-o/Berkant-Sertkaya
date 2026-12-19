@@ -1,6 +1,6 @@
 # Bundesrat will AfD-Verbot prüfen lassen
 
-Nachricht vom 18.12.2026 · Länge etwa 82,5 s (Stimme mit neuem Hook, Take 2: 79,5 s, plus Outro) · Stimme Tom · Look: wird aus drei neuen Stiltests gewählt (`afdverbot/stiltest.html?s=1|2|3`: Spiegelsaal zur Blauen Stunde, Weißes Studio, Miniatur-Bundesrat)
+Nachricht vom 18.12.2026 · Länge 83,1 s (Stimme mit neuem Hook, Take 2: 79,5 s, plus Outro) · Stimme Tom · Look: Stil 2 „Weißes Studio“ und Stil 3 „Miniatur-Bundesrat“, beide fertig gerendert (Wunsch des Nutzers am 18.12.2026: „beide Versionen komplett auf 60 fps“); Grafik oben „Zielring“
 
 ## A Drei Hook-Varianten
 
@@ -24,13 +24,13 @@ Nachricht vom 18.12.2026 · Länge etwa 82,5 s (Stimme mit neuem Hook, Take 2: 7
 |---|---|---|
 | 0–10,7 s | Bild 1: Blick über die Schulter des Redners am Pult, rotes Mikrofonlicht, dahinter unscharf das Halbrund; Kamera fährt ab Bild 1 zurück und nach oben; bei „verboten“ (1,1 s) wandert die Schärfe zum Halbrund, die Karte wächst aus dem Boden; bei „Bundesrat“ leuchten die Namensschilder als Welle; bei „Ministerpräsident der AfD“ (8,2 s) Etikett „Ulrich Siegmund · Ministerpräsident Sachsen-Anhalt · AfD“, die 4 Sitze von Sachsen-Anhalt leuchten | Hook 4; ab Bild 1 Titel „Kann die AfD verboten werden?“, ab 2,6 s klein „Bundesrat, 18. Dezember 2026“ |
 | 10,7–22,3 s | Karte in der Mitte des Halbrunds: die 16 Länder stimmen nacheinander ab (alphabetisch, wie die Sitzordnung), Pult und Land färben sich gleichzeitig, Ja-Länder wachsen nach oben, Stimmführer heben die Hand; Balken aus 69 Feldern füllt sich, rote Linie bei 35 pulsiert beim Überschreiten | große Zahl „50 von 69“, Erklärzeile „Stimmen für die Prüfung eines AfD-Verbots“, Balken mit „Mehrheit: 35“; Bayern, Sachsen-Anhalt, Hessen, Sachsen mit kleinen Etiketten |
-| 22,3–33,8 s | Mappe „Prüfauftrag“ legt sich auf die Karte, darauf Lupe (Verfassungsschutz) und Paragraf (Juristen); Kalender blättert bis „1. November 2027“ | Titel „Noch kein Verbotsantrag“, Unterzeile „Bund-Länder-Arbeitsgruppe prüft bis 1. November 2027“ |
-| 33,8–46,3 s | Zwei gleich große Karten links und rechts über dem Halbrund: Siegmund (Sachsen-Anhalt, AfD) mit „Angriff auf die Demokratie“, Bovenschulte (Bremen, SPD) mit „Prüfen heißt nicht verbieten“; die Sitze des jeweiligen Landes leuchten kurz | Titel „Die Debatte“, beide Karten gleich groß und gleich hoch (neutral) |
-| 46,3–50,6 s | Aufruf zum Folgen: am Rand des Halbrunds leuchtet ein zusätzlicher freier Platz mit kleinem Schild „+ Folgen“, die Kamera bleibt ruhig | Untertitel wie gesprochen, kein Titelwechsel |
-| 50,6–61,5 s | Drei Tore (Bundestag, Bundesregierung, Bundesrat), aus dem Bundesrat-Tor zeichnet sich der rote Faden nach Karlsruhe; Gebäude Bundesverfassungsgericht, davor 8 Richterfiguren, 6 heben sich | große Zahl „6 von 8“, Erklärzeile „Richterinnen und Richter müssten zustimmen“ |
-| 61,5–73,9 s | Zeitstrahl quer über die Karte: 1952 SRP (verboten), 1956 KPD (verboten), 2003 NPD (eingestellt), 2017 NPD (nicht verboten, „zu unbedeutend“), am Ende ein leeres Feld mit „?“ | Titel „Zwei Verbote in 75 Jahren“ |
-| 73,9–79,7 s | Kamera zieht auf: Halbrund mit Karte in Abstimmungsfarben, Karlsruhe, Zeitstrahl; Frage | Titel „Richtig, ein AfD-Verbot zu prüfen?“, Unterzeile „Schreib Ja oder Nein in die Kommentare“ |
-| 79,7–82,5 s | Schlichte 2D-Outro (Szene auf 72 % abgedunkelt, „function“ Buchstabe für Buchstabe, roter Punkt) | Musik klingt aus |
+| 22,3–33,9 s | Kamera fährt nah an die Karte (Karte legt sich wieder flach, Farben bleiben): Akte „Prüfauftrag“ landet auf Deutschland, Deckel klappt auf; Lupe (Verfassungsschutz) und Paragrafenschild (Juristen) im Deckel; Tischkalender blättert von Dezember 2026 bis „1. November 2027“; Stempel „?“ auf der Akte bei „Verbotsantrag“ | Titel „Noch kein Verbotsantrag“, Unterzeile „Arbeitsgruppe prüft bis 1. November 2027“; Etiketten „Verfassungsschutz“, „Juristen“ |
+| 33,9–46,3 s | Zurück zur Totale; zwei gleich große Karten links und rechts: Ulrich Siegmund (AfD, Ministerpräsident Sachsen-Anhalt) mit „Angriff auf unsere Demokratie“, Andreas Bovenschulte (SPD, Bürgermeister von Bremen) mit „Prüfen heißt nicht verbieten“; Pulte des jeweiligen Landes leuchten warm | beide Karten gleich groß und gleich hoch (neutral) |
+| 46,3–50,6 s | Aufruf zum Folgen: am rechten Rand des Halbrunds wächst ein zusätzlicher freier Platz mit Licht und Etikett „+ Folgen“, Kamera ruhig | Untertitel wie gesprochen |
+| 50,6–61,6 s | Kamera auf Deutschland: drei kleine Gebäude in einer Reihe (Bundestag mit Glaskuppel, Kanzleramt, Bundesrat mit Säulen), je mit Etikett; aus dem Bundesrat zeichnet sich der rote Faden im Bogen nach Karlsruhe; Gebäude Bundesverfassungsgericht, davor 8 Richterfiguren in roten Roben, 6 heben die Hand | Titel „Der Weg nach Karlsruhe“, Unterzeile „Antrag nur durch Bundestag, Bundesregierung oder Bundesrat“; danach „6 von 8“, „Richterinnen und Richtern müssten zustimmen“ |
+| 61,6–73,7 s | Gebäude und Richter schrumpfen weg, Kamera gleitet am Zeitstrahl im Bogen über die Karte entlang: fünf Tafeln klappen nacheinander hoch (1952 SRP verboten, 1956 KPD verboten, 2003 NPD eingestellt, 2017 NPD nicht verboten, „?“ Prüfung bis 2027) | Titel „Nur zwei Parteiverbote“, Unterzeile „seit Gründung der Bundesrepublik 1949“ |
+| 73,7–79,8 s | Kamera fährt zurück auf die Totale: Halbrund mit Karte in Abstimmungsfarben und Flaggenring | Titel „Ja oder Nein?“, Unterzeile „Ist es richtig, ein AfD-Verbot zu prüfen? Schreib es in die Kommentare.“ |
+| 79,8–83,1 s | Schlichte 2D-Outro (Szene auf 72 % abgedunkelt, „function“ Buchstabe für Buchstabe, roter Punkt) | Musik klingt aus |
 
 ## D Sprechertext für Tom
 
@@ -58,12 +58,12 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 
 1. Einstieg (0–10,7 s): Nahaufnahme Rednerpult, Schwanenhals-Mikrofon mit rotem Leuchtring, Kopf des Redners am linken Rand, dahinter das Halbrund; Karte liegt flach als Einlegearbeit im Podest; eine durchgehende Rückfahrt auf das ganze Halbrund (Abstand wächst exponentiell, ruhig ab etwa 4,5 s), Karte wächst bei „verboten“, Namensschilder leuchten bei „Bundesrat“ als Welle, Etikett Siegmund bei „Ministerpräsident“
 2. Abstimmung (10,7–22,3 s): Kamera steht (nur sehr langsames Drehen bis az 0), 16 Länder nacheinander: Hand, Farbe, Höhe, dann Zähler; Grafik oben: C „Zielring“ (Wahl des Nutzers am 18.12.2026; Ring mit der Zahl in der Mitte, rechts Überschrift und Tabelle mit den Ländern, Überschrift wechselt bei 35 zu „Mehrheit für die Prüfung“), rote Mehrheitsmarke 35; Etiketten Bayern, Sachsen-Anhalt, Hessen, Sachsen
-3. Prüfauftrag (22,3–33,8 s): Mappe mit Lupe und Paragraf, Kalender bis 1. November 2027
-4. Debatte (33,8–46,3 s): zwei gleich große Karten (Siegmund, Bovenschulte) mit kurzen Zitaten
-5. Folgen (46,3–50,6 s): freier Zusatzplatz mit Schild „+ Folgen“ leuchtet am Rand des Halbrunds
-6. Weg nach Karlsruhe (50,6–61,5 s): drei Tore, roter Faden nach Karlsruhe, Gericht, 8 Richterfiguren, 6 heben sich
-7. Zeitstrahl (61,5–73,9 s): 1952, 1956, 2003, 2017, „?“
-8. Schluss (73,9–82,5 s): Totale, Frage, Outro
+3. Prüfauftrag (22,3–33,9 s): Kamera nah an Akte und Kalender; Akte landet, Deckel öffnet, Lupe und Paragraf, Kalender blättert bis 1. November 2027, Stempel „?“
+4. Debatte (33,9–46,3 s): Totale; zwei gleich große Karten (Siegmund, Bovenschulte) mit kurzen Zitaten, Pulte von Sachsen-Anhalt und Bremen leuchten
+5. Folgen (46,3–50,6 s): freier Zusatzplatz mit Licht und Etikett „+ Folgen“ am rechten Rand des Halbrunds
+6. Weg nach Karlsruhe (50,6–61,6 s): drei Gebäude, roter Faden nach Karlsruhe, Gericht, 8 Richter, 6 heben die Hand
+7. Zeitstrahl (61,6–73,7 s): fünf Tafeln auf einem Bogen über der Karte, Kamera gleitet seitlich mit
+8. Schluss (73,7–83,1 s): Totale, Frage, Outro
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gewünscht, Kosten vorher nennen)
 
@@ -76,7 +76,7 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 
 ## G Animation und Kamera
 
-- Look: Stil 2 „Weißes Studio“ oder Stil 3 „Miniatur-Bundesrat“ (Wahl des Nutzers offen); in beiden: Halbrund mit 69 Sitzen, Pulte mit Wappen und Kürzel, Karte als Mittelpunkt, ruhige weiche Fahrten, wenige lange Einstellungen
+- Look: Stil 2 „Weißes Studio“ und Stil 3 „Miniatur-Bundesrat“ (beide werden fertig gerendert); in beiden: Halbrund mit 69 Sitzen, Pulte mit Wappen und Kürzel, Karte als Mittelpunkt, ruhige weiche Fahrten, wenige lange Einstellungen
 - Hook (Stand 18.12.2026, nach Prüf-Agenten):
   - Startbild über die Schulter des Redners, Mikrofon mit rotem Leuchtring hinter dem Kopf (roter Faden), Titel „Kann die AfD verboten werden?“ ab Bild 1 voll sichtbar
   - Tiefenschärfe nur im Einstieg: scharf auf das Mikrofon, bei „verboten“ wandert die Schärfe zum Halbrund, bis 3 s ausgeblendet
@@ -91,28 +91,36 @@ Etwa 185 Wörter. Erzeugt am 18.12.2026 mit ElevenLabs „Tom Magic“ (eleven_v
 - Debatte: beide Karten exakt gleich groß, gleiche Höhe, gleicher Abstand zur Bildmitte (Symmetrie, Neutralität)
 - Karlsruhe: roter Faden zeichnet sich vom Bundesrat-Tor bis zum Gericht (etwa 1,5 s), Richter heben sich nacheinander
 - Zeitstrahl: Felder klappen nacheinander auf, Kamera fährt seitlich mit, keine Zooms auf Zahlen
+- Kameraführung ab 22,5 s (umgesetzt 18./19.12.2026): nur sechs weiche Fahrten (Totale → Akte 22,6 s, Akte → Totale 33,8 s, Totale → Deutschland 50,7 s, Deutschland → Zeitstrahl 61,5 s, seitliche Gleitfahrt am Zeitstrahl bis 73,6 s, zurück zur Totale 73,7 s), dazwischen steht die Kamera
+- Karte legt sich nach der Abstimmung flach (Farben bleiben), damit Akte, Gebäude und Tafeln darauf Platz haben
+- Akte: Deckel klappt um die Kante auf, Lupe und Paragraf liegen im Deckel; Stempel setzt bei „Verbotsantrag“ auf, der Abdruck „?“ erscheint genau beim Aufsetzen
+- Kalender: Klappkalender mit 12 Blättern (Dezember 2026 bis November 2027), Blätter klappen über die obere Kante, alle 0,15 s eines
+- Karlsruhe: Gebäude ploppen bei „Bundestag“, „Bundesregierung“, „Bundesrat“ auf; roter Faden als Röhre im Bogen, zeichnet sich in etwa 1,5 s und zieht sich vor dem Zeitstrahl wieder zurück; 6 von 8 Richtern heben bei „sechs“ den rechten Arm
+- Vor dem Zeitstrahl schrumpfen Gebäude, Gericht und Richter weg, damit nichts die Tafeln verdeckt
+- Flackern vermieden: Bodenkreis und Fläche dahinter gegeneinander versetzt, Kamera-Nahgrenze passt sich dem Abstand an
 - Ring um die Karte in den Farben der Bundesflagge (Wunsch 18.12.2026): je ein Drittel Schwarz (links vorne), Rot (hinten), Gold (rechts vorne), als Band auf dem Podest und Rand an der Kante
 - Farben: Ja Türkis (Stil 2 #2aa886, Stil 3 #3c9a78), Nein Dunkelgrau (#3a3d44 bzw. #2c2f35), Enthaltung Blaugrau (#a9b0ba bzw. #9aa3ae), Nein und Enthaltung als Graufamilie, weil eine Enthaltung im Bundesrat wie ein Nein zählt; Rot #E01E2B nur für den roten Faden (Mikrofonring, Mehrheitsmarke)
 - Kein Logo unten links, Outro schlicht 2D
 
 ## H Übergänge und Sounddesign
 
-- Musik: Vorschlag „Displaced“ wie beim Superwahljahr oder zwei neue ruhige Hörproben zur Auswahl, Mix nach `kit/mix.py` (−14 LUFS, sanftes Ducking)
-- Whoosh (`whoosh.mp3`) nur bei den drei großen Kamerafahrten (Halbrund → Karte, Karte → Karlsruhe, Karlsruhe → Zeitstrahl)
-- Leises Papier-Klappen beim Umkippen der Länder, nur auf dem ersten und letzten Land
-- Klick (`clicks.mp3`) bei „50 von 69“ und bei „6 von 8“
-- Kalenderblättern als kurzes Papierrascheln
-- Weicher Glockenton bei der Schlussfrage, dann Outro
-- Effekte klar unter der Stimme, kein Effekt ohne sichtbare Bewegung
+- Musik „Displaced“ (Robert Ruth, Epidemic, zuletzt vom Nutzer gewählt), Mix mit `audio_afd.py` nach `kit/mix.py` (−14 LUFS, sanftes Ducking), Details in `SOUNDS.md`
+- Whoosh nur bei den Kamerafahrten (1,2 s, 23,4 s, 34,5 s, 51,5 s, 62,3 s, 74,6 s) und leise beim roten Faden
+- Klick bei der 35. Stimme (Mehrheit), leiser bei „fünfzig“, bei „+ Folgen“ und bei „sechs von acht“; die ersten drei Kalenderblätter sehr leise
+- Pop: Akte landet, Lupe, Paragraf, Kalender, Rednerkarten, Folgen-Platz, drei Gebäude, Gericht, fünf Tafeln
+- Stempel beim Aufsetzen auf die Akte („Verbotsantrag“)
+- Outro mit Pop und Glocke; Effekte klar unter der Stimme, kein Effekt ohne sichtbare Bewegung
 
 ## I TikTok-Beschreibung
 
+Alle Texte (TikTok, Instagram, Facebook, YouTube, angepinnter Kommentar) stehen in `social/Texte.md`. TikTok hat kein Titelfeld, der erste Satz übernimmt die Überschrift.
+
 ```text
-Zum ersten Mal sprach heute ein AfD-Ministerpräsident im Bundesrat, und am selben Tag beschlossen die Länder, ein Verbot seiner Partei prüfen zu lassen. 50 von 69 Stimmen waren dafür. Eine Arbeitsgruppe von Bund und Ländern soll bis November 2027 klären, ob ein Verbotsantrag Chancen hätte. Entscheiden könnte am Ende nur das Bundesverfassungsgericht.
+Kann die AfD verboten werden? Genau das will der Bundesrat jetzt prüfen lassen. ⚖️ 50 von 69 Stimmen waren dafür, und das am selben Tag, an dem dort zum ersten Mal ein Ministerpräsident der AfD gesprochen hat. Eine Arbeitsgruppe von Bund und Ländern soll bis zum 1. November 2027 klären, ob ein Verbotsantrag Chancen hätte. Verboten ist damit noch nichts, entscheiden könnte am Ende nur das Bundesverfassungsgericht.
 
-Findest du es richtig, dass ein AfD-Verbot geprüft wird? Schreib Ja oder Nein in die Kommentare.
+Ist es richtig, ein AfD-Verbot zu prüfen? Schreib Ja oder Nein in die Kommentare.
 
-Quellen: Bundesrat, t-online, ORF, Handelsblatt (dpa), Volksstimme
+Quellen: Bundesrat, dpa, ZDF, Grundgesetz, BVerfGG
 Stand: 18.12.2026 · Modell vereinfacht
 
 #function #AfD #Bundesrat #Parteiverbot #Politik
