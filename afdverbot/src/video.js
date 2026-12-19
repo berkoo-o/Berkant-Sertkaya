@@ -49,7 +49,7 @@ await Promise.all(LAND.map(async L => {for (const p of [`./afdverbot/wappen/${L.
 const PAL = {2: {J: '#2aa886', N: '#3a3d44', E: '#a9b0ba'}, 3: {J: '#3c9a78', N: '#2c2f35', E: '#9aa3ae'}}[STYLE];
 
 // ---------- Renderer und Hilfen ----------
-const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true});
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true, alpha: Q.has('thumb')});
 renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -622,5 +622,8 @@ function setT(v) {
 window.TOTAL = Math.round(END_V * 30);
 window.TM = TM; window.setT = setT; window.DBG = {renderer, scene, cam, THREE, crossT, VD, V0};
 window.renderFrame = f => {setT(f / 30); composer.render();};
+// ?thumb: nur Podest, Karte und Abgeordnete freigestellt (für thumbs/modell_render.mjs), ohne Boden, Wände und Fenster
+if (Q.has('thumb')) {scene.background = null; scene.fog = null; const bx = new THREE.Box3(), c = new THREE.Vector3();
+  for (const o of [...scene.children, ...(Q.get('thumb') ? HALL.children : [])]) {if (o.isLight || o === HALL) continue; bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c); if (Math.hypot(c.x, c.z - MZ) > (+Q.get('thumb') || 2.0) || bx.max.y < 0.01 || (Q.get('thumb') && bx.max.x - bx.min.x > 3.05)) o.visible = false;}}
 setT(Q.has('t') ? +Q.get('t') : 0); composer.render();
 window.ready = true;
