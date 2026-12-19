@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Figuren-Test (Quaternius, CC0)</title><style>html,body{margin:0;background:#ddd}canvas{display:block}</style></head><body>
+<!-- Testfiguren mit Gelenken: Quaternius „Universal Base Characters“ + „Universal Animation Library“ (beide CC0, kostenlose Standard-Fassung).
+     ?t=<Sekunde> für ein Standbild, ?look=haut zeigt die Original-Texturen, sonst einfarbige Modellfigur. window.renderFrame(f) bei 30 fps, window.TOTAL. -->
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/","three/examples/jsm/":"../node_modules/three/examples/jsm/",
+ "n8ao":"../node_modules/n8ao/dist/N8AO.js","postprocessing":"../node_modules/postprocessing/build/index.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {N8AOPass} from 'n8ao';
+const Q = new URLSearchParams(location.search), W = 1080, H = 1920, LOOK = Q.get('look') || 'modell';
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e6df);
+const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(0.6, 2.3, 9.2); cam.lookAt(0, 1.25, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc8ba, 1.5));
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.4); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 6, bottom: -2}); sun.shadow.bias = -0.0004; scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({color: 0xf1eee8, roughness: 0.95})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const L = new GLTFLoader(); const [male, female, lib] = await Promise.all(['quaternius/base/Superhero_Male_FullBody.gltf', 'quaternius/base/Superhero_Female_FullBody.gltf', 'quaternius/anim/UAL1_Standard.glb'].map(u => L.loadAsync(u)));
+const clips = Object.fromEntries(lib.animations.map(c => [c.name, c])); window.CLIPS = Object.keys(clips);
+const COL = [0x2f4a7a, 0xd9d4ca, 0x7a8fb0, 0xc9b79a];
+function figure(src, clip, x, z, ry, col, offset = 0) {
+  const o = SkeletonUtils.clone(src.scene); o.position.set(x, 0, z); o.rotation.y = ry;
+  o.traverse(m => { if (!m.isMesh && !m.isSkinnedMesh) return; m.castShadow = true; m.frustumCulled = false;
+    if (LOOK === 'modell') { const n = (m.material.name || '');
+      if (/Eye/i.test(n)) { m.visible = false; return; }                       // gesichtslos: Augen aus, Haare und Körper einfarbig matt
+      m.material = new THREE.MeshStandardMaterial({color: /Hair/i.test(n) ? 0x3a3a3f : col, roughness: 0.85, metalness: 0}); } });
+  scene.add(o); const mixer = new THREE.AnimationMixer(o); const a = mixer.clipAction(clips[clip]); a.play(); return {mixer, dur: clips[clip].duration, offset};
+}
+const F = [figure(male, 'Walk_Loop', -1.7, 0.2, 0.5, COL[0]), figure(female, 'Idle_Talking_Loop', -0.55, 0, 0.25, COL[1], 0.4),
+  figure(male, 'Sitting_Idle_Loop', 0.65, 0, -0.2, COL[2]), figure(female, 'Walk_Formal_Loop', 1.8, 0.2, -0.5, COL[3], 0.3)];
+const stool = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 0.5), new THREE.MeshStandardMaterial({color: 0xbfb6a6, roughness: 0.9})); stool.position.set(0.65, 0.225, -0.12); stool.castShadow = stool.receiveShadow = true; scene.add(stool);
+const composer = new EffectComposer(renderer); const ao = new N8AOPass(scene, cam, W, H); ao.configuration.aoRadius = 0.5; ao.configuration.intensity = 2.5; ao.configuration.distanceFalloff = 1; composer.addPass(ao); composer.addPass(new OutputPass());
+function setT(t) { for (const f of F) f.mixer.setTime((t + f.offset) % f.dur); composer.render(); }
+window.TOTAL = 120; window.renderFrame = f => setT(f / 30);
+if (Q.has('t')) setT(+Q.get('t')); else { const t0 = performance.now(); (function loop() { setT((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); }
+window.ready = true;
+</script></body></html>
