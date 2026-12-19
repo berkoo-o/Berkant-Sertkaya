@@ -137,7 +137,7 @@ hum.g.scale.setScalar(5); hum.g.position.set(FX, 0, FZ); scene.add(hum.g); hum.p
   const rAt = y => {for (let i = 0; i < TP.length - 1; i++) if (y <= TP[i + 1][0]) {const u = (y - TP[i][0]) / (TP[i + 1][0] - TP[i][0]); return TP[i][1] + (TP[i + 1][1] - TP[i][1]) * u;} return 0;};
   const X0 = -0.06, X1 = 0.06, Y0 = 0.29, Y1 = 0.474, tie = STYLE === 2 ? '#8a1c27' : '#6b1f2b';
   const dt = tex(256, 392, (g, w, h) => {const px = x => (x - X0) / (X1 - X0) * w, py = y => (Y1 - y) / (Y1 - Y0) * h;
-    g.fillStyle = '#f6f4ef'; g.beginPath(); g.moveTo(px(-0.05), py(0.474)); g.lineTo(px(0.05), py(0.474)); g.lineTo(px(0), py(0.31)); g.closePath(); g.fill();
+    g.fillStyle = STYLE === 2 ? '#b9b1a3' : '#f6f4ef'; g.beginPath(); g.moveTo(px(-0.05), py(0.474)); g.lineTo(px(0.05), py(0.474)); g.lineTo(px(0), py(0.31)); g.closePath(); g.fill();
     g.fillStyle = tie; g.beginPath(); g.moveTo(px(-0.012), py(0.462)); g.lineTo(px(0.012), py(0.462)); g.lineTo(px(0.009), py(0.44)); g.lineTo(px(0.017), py(0.335));
     g.lineTo(px(0), py(0.318)); g.lineTo(px(-0.017), py(0.335)); g.lineTo(px(-0.009), py(0.44)); g.closePath(); g.fill();});
   const geo = new THREE.PlaneGeometry(X1 - X0, Y1 - Y0, 12, 24), P = geo.attributes.position;
@@ -277,7 +277,7 @@ focusLight = new THREE.PointLight(STYLE === 2 ? '#ffe2b8' : '#ffffff', STYLE ===
 // ---------- Kamera: eine Fahrt von der Hand zurück auf das ganze Pult ----------
 const K = (t, tg, az, el, d, fov = 30, ap = 0, foc = null) => ({t, tg, az, el, d, fov, ap, foc: foc || tg});
 const KEYS = [K(0, V3(-0.73, 1.29, 0.05), 24, 4, 0.95, 30, 0.006), K(1.4, V3(-0.6, 1.25, 0.0), 22, 5, 1.55, 30, 0.004),
-  K(2.6, V3(-0.3, 1.13, 0.05), 26, 6, 2.9, 33, 0.002), K(4.0, V3(0.02, 1.08, 0.1), 30, 7, 4.7, 36, 0.001)];
+  K(2.6, V3(-0.3, 1.09, 0.05), 26, 6, 2.9, 33, 0.002), K(4.0, V3(0.02, 0.99, 0.1), 30, 6.5, 4.7, 36, 0.001)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
