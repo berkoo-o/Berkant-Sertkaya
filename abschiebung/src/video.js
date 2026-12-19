@@ -403,8 +403,8 @@ const LED_R = 0.0165, D_LED = 0.44, D_TOK = D_LED * TOK_R / LED_R;
 // Match-Cut 2: Stein-Raster (Abstand 0,14) → Koffer-Raster (Abstand 0,10) in gleicher Bildteilung
 const D_GRID = 1.55, D_CASE = D_GRID * SPX / 0.14;
 // Match-Cut 3: durchs Fenster auf den Bug → draußen auf derselben Sichtlinie, Bildgröße über die Brennweite gehalten
-const CAM_IN = V3(19.3, 1.55, 4.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.length(), NOSE_AZ = Math.atan2(NV.x, NV.z) * 180 / PI, NOSE_EL = Math.asin(NV.y / D_IN) * 180 / PI;
-const FOV_IN = 14, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
+const CAM_IN = V3(19.67, 0.95, 0.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.length(), NOSE_AZ = Math.atan2(NV.x, NV.z) * 180 / PI, NOSE_EL = Math.asin(NV.y / D_IN) * 180 / PI;
+const FOV_IN = 18, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
 const T1 = TM.mehr, T2 = TM.ausreise, T3 = TM.billig;
 const SHOTS = [
   // eine durchgehende Fahrt durch die Halle: Tafel → Spielsteine → Tore → Koffer → Schreibtisch → Balken → Blick aufs Flugzeug
@@ -415,15 +415,17 @@ const SHOTS = [
     // Spielsteine hochkant: Blick von der Ausländerbehörde die Bahn entlang, die ganze 21.341-Gruppe im Bild
     K(19.6, V3(4.74, 0.02, 1.47), -78.5, 35.5, 4.6, 30, 0.002), K(TM.in21 + 0.6, V3(4.58, 0.02, 1.52), -80, 34, 4.75, 30, 0.0022), K(TM.andere - 0.5, V3(4.6, 0.02, 1.5), -81.5, 33.5, 4.7, 30, 0.0022),
     // langsam die Bahn entlang nach vorn zu den Toren
-    K(TM.andere + 2.0, V3(7.0, 0.18, 0.68), -73, 30, 3.3, 30, 0.0015), K(TM.flug - 0.8, V3(7.25, 0.18, 0.68), -71, 29.5, 3.25, 30, 0.0015), K(TM.flug + 0.6, V3(8.8, 0.2, 0.7), -68, 30.5, 3.3, 30, 0.0015),
+    K(TM.andere + 2.0, V3(7.0, 0.18, 0.62), -73, 30, 3.62, 30, 0.0015), K(TM.flug - 0.8, V3(7.25, 0.18, 0.62), -71, 29.5, 3.58, 30, 0.0015), K(TM.flug + 0.6, V3(8.8, 0.2, 0.7), -68, 30.5, 3.3, 30, 0.0015),
     // weiter zu den Koffern, ohne Schnitt
     K(T2 + 0.3, V3(10.4, 0.1, 1.0), -61, 37, 3.7, 30, 0.001), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001), K(TM.duldung - 0.45, V3(11.82, 0.06, 1.06), -45, 38, 3.7, 30, 0.001),
+    // Koffer → Schreibtisch: weiter Bogen, Kofferfeld und Tisch sind kurz zusammen im Bild statt leerem Boden
+    K(TM.duldung + 0.4, V3(12.3, 0.07, 1.04), -41, 36, 3.5, 30, 0.001), K(TM.ihre + 0.12, V3(13.05, 0.1, 1.02), -34, 33, 2.55, 30, 0.004),
     // Schreibtisch halbnah, damit der Stempel bei „ausgesetzt“ gut zu sehen ist, dann langsam auf die Duldung
     K(TM.ihre + 0.85, V3(13.6, 0.13, 1.0), -28, 30, 1.6, 30, 0.012), K(TM.pass - 0.3, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -18, 32, 0.74, 30, 0.035, DOC_P), K(TM.abgeschoben - 0.8, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -11, 30, 0.68, 30, 0.035, DOC_P),
     // Schreibtisch → Balken: die Kamera hebt sich und schaut die Reihe entlang, die Balken stehen direkt hinter dem Tisch, dann schwenkt sie auf die Balken
     K(TM.abgeschoben + 0.5, V3(14.3, 0.2, 1.0), -80, 22, 2.4, 30, 0.003), K(TM.abgeschoben + 2.2, V3(16.0, 0.55, 1.0), -52, 15, 5.0, 30, 0),
     K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
-    K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0.0015)],
+    K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0)],
   [K(T3, NOSE, NOSE_AZ, NOSE_EL, D_OUT, FOV_OUT, 0), K(T3 + 2.8, NOSE.clone().add(V3(0.1, 0.06, -0.5)), -8, 14, 4.8, 34, 0), K(TM.n518 + 0.5, V3(PEX, 0.5, PEZ + 0.8), 8, 40, 8.5, 32, 0),
     K(TM.an - 1.4, V3(PEX, 0.45, PEZ + 0.9), 2, 74, 10.4, 30, 0), K(TM.an + 0.4, V3(PEX, 0.42, PEZ + 0.95), 0, 88, 10.2, 30, 0), K(TM.liegt - 0.2, V3(PEX, 0.42, PEZ + 1.0), 0, 88.5, 10.0, 30, 0),
     K(TM.schreib, V3(PEX, 0.45, PEZ + 0.35), -4, 86, 10.6, 30, 0), K(END_V, V3(PEX, 0.45, PEZ + 0.2), -9, 85, 11.6, 30, 0)]];
@@ -524,6 +526,8 @@ function setT(v) {
   if (k.ap > 1e-5 && !Q.has('noap')) {bokeh.enabled = true; bokeh.uniforms.nearClip.value = cam.near; bokeh.uniforms.farClip.value = cam.far; bokeh.uniforms.focus.value = cam.position.distanceTo(k.foc); bokeh.uniforms.aperture.value = k.ap;} else bokeh.enabled = false;
   BOARD.setT(v); tokensAt(v); dashAt(v); casesAt(v); walkersAt(v); ghostAt(v);
   DESKM.update(v);
+  // Kamera steht kurz vor T3 direkt vor einer Scheibe: Glasschleier ausblenden, damit der Schnitt nach draußen nahtlos ist
+  GLASS.opacity = 0.12 * (1 - eio(seg(v, T3 - 0.7, T3 - 0.08)));
   {const pu = Math.sin(PI * seg(v, TM.scheitern, TM.scheitern + 0.5)); if (pu > 0) for (const l of BOARD.leds) l.m.emissiveIntensity *= 1 + 1.6 * pu;}
   $('shade2').style.opacity = eio(seg(v, TM.andere - 0.4, TM.andere + 0.2)) * (1 - eio(seg(v, TM.ihre - 0.2, TM.ihre + 0.4)));
   // Säulen wachsen nacheinander, die Halbjahre später
