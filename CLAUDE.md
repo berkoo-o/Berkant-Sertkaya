@@ -39,6 +39,12 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 - Der PC lädt die Fassung „mit Musik“ nach `<ordner>/renders/` hoch (Commit „PC-Render: …“). Claude erkennt das selbst per `git fetch`, prüft das Video (Länge, Bilder, Lautheit, Kontaktbogen) und schickt es per SendUserFile in den Chat.
 - In der Cloud nur Testbilder, Vorschauen und kleine Korrekturen rendern, außer der Nutzer bittet ausdrücklich darum (dann `kit/final_cloud.sh` mit 60 fps, vier Browser parallel, jeden Abschnitt auf Helligkeitssprünge und Einzelbild-Ausreißer prüfen).
 
+## Zusatz-Bibliotheken (installiert am 19.12.2026 auf Wunsch des Nutzers)
+
+- In `package.json` stehen neben three 0.170 jetzt: **n8ao** 2.1.2 (weiche Schatten in Ecken und unter Objekten, `N8AOPass` im `EffectComposer`), **three-mesh-bvh** 0.8.0 (Kollisionsprüfung an der echten Form, `MeshBVH.intersectsGeometry`), **@dimforge/rapier3d-compat** (Physik für fallende Münzen, Stapel, Kugeln; vorab simulieren und die Lagen je Bild speichern, damit `renderFrame(f)` von der Reihenfolge unabhängig bleibt), **d3-geo** mit **topojson-client** (genaue Karten aus offenen Kartendaten) und **three-gpu-pathtracer** 0.0.23 (realistisches Licht, nur für Standbilder und Thumbnails). Die Versionen passen zu three 0.170; neuere Pfadverfolger verlangen three ab 0.187, deshalb three nicht nebenbei aktualisieren.
+- Vorlage mit Importmap und Funktionstest für alle fünf: `kit/libtest.html` (mit `?pt` läuft der Pfadverfolger; auf der GTX 1060 braucht er beim ersten Mal über eine Minute zum Übersetzen, und das Bild wird mit `canvas.toDataURL()` abgeholt, weil `page.screenshot()` danach hängt).
+- Frei nutzbare Figuren mit Gelenken (CC0) sind noch nicht geladen; das Paket wählt der Nutzer.
+
 ## Look
 
 - Es gibt keinen festen Standard-Look mehr. Für jedes neue Video zeigt Claude zuerst drei Stiltests (Standbild, bei Bedarf kurze Bewegung) in wirklich verschiedenen Stilen; der Nutzer wählt. Seit Dezember 2026 wollte er fast immer etwas Neues, am liebsten hell, modern und detailreich (Architekturmodell, Papier, Flughafen als Modell). Knete nur, wenn er es ausdrücklich möchte.
