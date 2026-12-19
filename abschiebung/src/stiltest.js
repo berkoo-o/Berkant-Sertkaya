@@ -229,8 +229,6 @@ function buildDusk() {
   const key = new THREE.SpotLight('#ffe2b8', 8, 14, 0.42, 0.6, 1.2); key.position.set(-1.2, CEIL - 0.1, 3.6); key.target.position.set(0, BY, 0); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; scene.add(key, key.target);
   for (const x of [-1.6, 0, 1.6]) {const p = new THREE.SpotLight('#ffc98a', 9, 4, 0.3, 0.6, 1.3); p.position.set(x * 1.0, CEIL - 0.3, 0.95); p.target.position.set(x, 0, 0.95); scene.add(p, p.target);}
-  for (let i = 0; i < 5; i++) {const x = (i - 2) * 0.64; add(scene, new THREE.CylinderGeometry(0.0025, 0.0025, CEIL - 1.0, 6), std('#2a2a2a'), x, (CEIL + 1.0) / 2, 0.75, false);
-    add(scene, new THREE.CylinderGeometry(0.05, 0.07, 0.05, 24, 1, true), std('#1c1c1e', {side: THREE.DoubleSide}), x, 0.98, 0.75, false); add(scene, new THREE.CircleGeometry(0.06, 24), glow('#ffd8a0', 3.5), x, 0.957, 0.75, false).rotation.x = PI / 2;}
   const moon = new THREE.DirectionalLight('#8fa8ff', 0.9); moon.position.set(3, 6, -8); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
   Object.assign(moon.shadow.camera, {left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30}); scene.add(moon);
   return {target: V3(0, BY, 0), az: [-17, -12], el: [7, 5], fov: 30, band: [64, 1016, 470, 1385], ao: false, bloom: [0.32, 0.4, 0.92], tilt: 1.2, vignette: [0.95, 1.15], light: false, fit: 'hall'};}
