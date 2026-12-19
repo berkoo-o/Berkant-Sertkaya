@@ -186,7 +186,7 @@ export function makeDesk(env) {
   {box3.makeEmpty(); for (const a of [J.ankL, J.ankR]) box3.expandByObject(a); hum.g.position.y += 0.0004 - (box3.min.y - D.position.y);}   // Schuhsohlen auf dem Boden
   hum.g.updateMatrixWorld(true); J.torso.getWorldScale(sc3); const HS = sc3.x;   // Weltmaßstab der Figur (0,2)
   const hipW = J.hipL.getWorldPosition(V3(0, 0, 0)), thigh = J.hipL.children.find(o => o.isMesh);
-  thigh.geometry.computeBoundingBox(); const thighR = (thigh.geometry.boundingBox.max.x - thigh.geometry.boundingBox.min.x) / 2 * HS;
+  const thighR = 0.079 * HS;   // Radius des Oberschenkels (die neue Oberschenkelform ist oben breiter, der Sitz soll trotzdem anliegen)
   const SEATY = hipW.y - thighR + 0.0015;   // Sitzpolster gibt ein wenig nach
   {const C = grp(D, CLX, 0, CLZ - 0.003), fab = M('#3d4451', 0.92);
     // Sitz und Schale
