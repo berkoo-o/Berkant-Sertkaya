@@ -1,7 +1,7 @@
 // Standbild einer Seite: node kit/still.mjs "<ordner>/<seite>.html?…" <ausgabe.jpg>  (Server: bash kit/server.sh, wartet auf window.ready)
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 const [,, page, out] = process.argv;
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const p = await b.newPage({viewport: {width: 1080, height: 1920}});
 p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => {if (m.type() === 'error' || m.type() === 'warning') console.log('CON', m.text().slice(0, 200));});
 await p.goto('http://localhost:8780/' + page);

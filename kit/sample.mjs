@@ -1,10 +1,10 @@
 // Prüfbilder über das ganze Video: node kit/sample.mjs <seite> <ordner> [schritt in s] [tabs]
 // Rendert alle <schritt> Sekunden ein Bild (Stimm-Zeit, wie kit/shot.mjs) nach <ordner>/s_<zeit>.png, mehrere Tabs parallel.
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 import fs from 'node:fs';
 const [,, page, dir, step = '0.25', tabs = '4'] = process.argv;
 fs.mkdirSync(dir, {recursive: true});
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const open = async () => {const p = await b.newPage({viewport: {width: 1080, height: 1920}});
   p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => {if (m.type() === 'error') console.log('CON', m.text());});
   await p.goto('http://localhost:8780/' + page); await p.waitForFunction('window.ready===true', null, {timeout: 240000}); return p;};

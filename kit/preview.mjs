@@ -1,12 +1,12 @@
 // Prüf-Render in der Cloud: Bilder einer Knete-Seite in ein Video (nur zur Kontrolle, das fertige Video rendert der PC)
 // usage: node kit/preview.mjs <seite> out.mp4 [tabs] [von] [bis]   (STEP=2: nur jedes zweite Bild, für schnelle Testversionen; FINAL=1: verlustfreie PNG-Bilder und x264 slow CRF 14 wie render-pc.mjs, für einen Cloud-Render des fertigen Videos;
 //   FPS=45: andere Bildrate, Bild k zeigt die Zeit k/FPS, von/bis zählen dann in diesen Bildern; REUSE=<ordner>: mit FINAL schon vorhandene Bilder <ordner>/<k>.png übernehmen statt sie neu zu rendern)
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {existsSync, readFileSync} from 'node:fs';
 const [, , page, out, tabsA, fromA, toA] = process.argv;
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const tabs = +(tabsA || 3);
 const pages = await Promise.all(Array.from({length: tabs}, async () => {const p = await b.newPage({viewport: {width: 1080, height: 1920}});
   p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('http://localhost:8780/' + page + ''); await p.waitForFunction('window.ready===true', null, {timeout: 600000}); return p;}));

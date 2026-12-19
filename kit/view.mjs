@@ -1,7 +1,7 @@
 // node kit/view.mjs "<seite>" <out.jpg> <t> <px,py,pz> <lx,ly,lz> [fov]: setzt die Szene auf Zeit t und rendert sie aus einer freien Kamera (Prüfansichten)
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 const [page, out, t, pos, look, fov] = process.argv.slice(2);
-const b = await chromium.launch({args: ['--use-gl=swiftshader', '--ignore-gpu-blocklist']}); const p = await b.newPage({viewport: {width: 1080, height: 1920}});
+const b = await launch(); const p = await b.newPage({viewport: {width: 1080, height: 1920}});
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('http://localhost:8780/' + page); await p.waitForFunction(() => window.ready, null, {timeout: 240000});
 if (process.env.PRE) console.log('PRE', await p.evaluate(process.env.PRE));

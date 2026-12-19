@@ -1,7 +1,7 @@
 // Modell-Motive (statt Knete) für die Galerie-Thumbnails: node thumbs/modell_render.mjs <name> [cam.json]
 // Öffnet die Videoseite als Standbild, blendet Hintergrund, Bodenschatten, Texte und die anderen Stationen aus und rendert das Modell freigestellt
 // nach thumbs/motive_modell/<name>.png (transparent, 1800 × 1800 in doppelter Auflösung). Danach: node thumbs/render_galerie_alle.mjs <name> mit DIR=motive_modell.
-import {chromium} from 'playwright';
+import {launch} from '../kit/gpu.mjs';
 import fs from 'node:fs';
 const CFG = {
   // 100-Tage-Plan: Landtag mit Punkteplan und Kalender, nach beiden Haken (v = 50); nur die erste Station auf einem kurzen Birkensockel
@@ -25,7 +25,7 @@ const CFG = {
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
 if (process.argv[3]) cfg.cam = JSON.parse(process.argv[3]);
 const S = 1800, PR = 2, out = process.env.OUT || `thumbs/motive_modell/${name}.png`;
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const p = await b.newPage({viewport: {width: S, height: S}, deviceScaleFactor: 1}); p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('http://localhost:8780/' + cfg.url); await p.waitForFunction('window.ready===true', null, {timeout: 300000});
 const info = await p.evaluate(async ({cfg, S, PR}) => {
