@@ -55,8 +55,8 @@ m.pop(TM['warum'] + 0.05, 0.03, 1.0)
 m.pop(TM['papiere'] + 0.1, 0.03, 1.05); m.pop(TM['medi'] + 0.1, 0.03, 1.1); m.pop(TM['flug'] + 0.1, 0.03, 1.0)
 m.pop(TM['mehr2'] + 0.95, 0.03, 0.95)                      # „Duldung“
 m.pop(TM['pass_'] + 0.1, 0.035, 1.0)                       # „Pass fehlt“
-m.pop(TM['abgeschoben'] + 0.2 + 4 * 0.32 + 0.6, 0.04, 0.9) # Säule 2025 steht
-m.pop(TM['im'] + 0.2 + 0.45 + 0.6, 0.035, 1.0)              # Halbjahr 2026 steht
+m.pop(TM['abgeschoben'] + 1.0 + 4 * 0.32 + 0.6, 0.04, 0.9) # Säule 2025 steht
+m.pop(TM['im'] + 0.9 + 0.45 + 0.6, 0.035, 1.0)              # Halbjahr 2026 steht
 m.pop(TM['fuenftel'] + 0.05, 0.03, 1.1)                     # −18 %
 m.pop(TM['folg'] - 0.05, 0.045, 0.9); m.click(TM['folg'] + 0.1, 0.035, 1)
 m.pop(TM['n33'] + 0.05, 0.03, 1.0); m.pop(TM['n75'] + 0.05, 0.03, 1.05)
