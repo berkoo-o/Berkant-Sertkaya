@@ -1,6 +1,6 @@
 # Was wäre, wenn die AfD Deutschland regieren würde? (Drehbuch, Stand 19.12.2026)
 
-Länge etwa 85 Sekunden plus Outro, Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlich und neutral, keine Wertung, keine Bilder echter Menschen. Das Video zeigt nur, was die AfD laut Programm will, was eine Regierung allein umsetzen könnte und was nicht. Menschen erscheinen nur als schlichte, gesichtslose Figuren.
+Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–100 s, deshalb gekürzt: Klimaabkommen gestrichen, Sätze gestrafft), Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlich und neutral, keine Wertung, keine Bilder echter Menschen. Das Video zeigt nur, was die AfD laut Programm will, was eine Regierung allein umsetzen könnte und was nicht. Menschen erscheinen nur als schlichte, gesichtslose Figuren.
 
 ## A Drei Hook-Varianten
 
@@ -10,50 +10,51 @@ Länge etwa 85 Sekunden plus Outro, Sprecher Tom (ElevenLabs „Tom Magic“). T
 
 ## B Beste Hook mit Begründung
 
-- Empfehlung: Hook 1
-- Aktueller Anlass (erster AfD-Ministerpräsident seit 8.12.2026) plus belegte Zahl (28 %) in den ersten Sekunden
-- Offene „Was wäre, wenn“-Frage hält bis zum Schluss, beide Lager fühlen sich angesprochen → viele Kommentare
-- Hook 2 ist stark als Bild (Hebelpult), hat aber keinen Nachrichtenanker; ihr Bild übernehmen wir trotzdem
-- Hook 3 ist der neugierigste Satz, rückt aber ein einzelnes Thema nach vorn und wirkt dadurch schnell tendenziös; besser als Wendepunkt in der Mitte
+- Gewählt vom Nutzer am 19.12.2026: Hook 2 (Empfehlung war Hook 1)
+- Stärkstes Bild: ein Pult mit Hebeln, das man sofort versteht und das durch das ganze Video trägt
+- Die Frage „welche gehen, welche sind blockiert“ gibt dem Video eine klare Gliederung und hält bis zum Schluss
+- Der Nachrichtenanker aus Hook 1 (Siegmund, 28 %) wandert in Mehrheits- und Schlussteil
+- Hook 3 bleibt der Wendepunkt in der Mitte (ein Nein aus Berlin)
 
-## C Drehbuch (Hook 1)
+## C Drehbuch (Hook 2)
 
 | Zeit (ca.) | Sprechertext | Bild |
 |---|---|---|
-| 0–10 s | Hook 1 | Deutschlandkarte aus 16 Länderplatten, Sachsen-Anhalt hebt sich und leuchtet; daneben Umfragebalken wächst auf 28 % |
-| 10–21 s | „Zuerst bräuchte sie eine Mehrheit … 316 von 630 … etwa 200 …“ | Halbrund aus 630 Sitzpunkten, rund 200 füllen sich, rote Linie bei 316, Lücke bleibt sichtbar |
-| 21–36 s | „Laut ihrem Wahlprogramm will die AfD …“ | Hebelpult mit sechs beschrifteten Hebeln: Asyl, Atomkraft, Klimaabkommen, Russland-Sanktionen, EU, Rundfunkbeitrag |
+| 0–6 s | Hook 2 | Nahaufnahme Hebelpult, Hand einer gesichtslosen Figur am ersten Hebel; Rückfahrt zeigt die ganze Reihe, einige Hebel mit Schlössern |
+| 6–21 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … etwa 200 von 630 … 316 …“ | Halbrund aus 630 Sitzpunkten, rund 200 füllen sich, rote Linie bei 316, Lücke bleibt sichtbar |
+| 21–36 s | „Laut ihrem Wahlprogramm will die AfD …“ | Hebelpult mit beschrifteten Hebeln: Asyl, Atomkraft, Russland-Sanktionen, EU |
 | 36–48 s | „Manches davon ginge sofort …“ | Zwei Hebel lassen sich umlegen (Waffenlieferungen, Sanktionen); Tisch mit 27 Plätzen, ein „Nein“ reicht, Kette der Sanktionen löst sich |
 | 48–51 s | „Wenn du solche Erklärungen öfter sehen willst, folg uns.“ | Kurzer „+ Folgen“-Hinweis an einem freien Platz |
 | 51–69 s | „Vieles andere wäre blockiert …“ | Hebel mit Schlössern: „2/3“, „4 von 69“, „Länder“, „Rückbau“; Kamera fährt am Pult entlang |
-| 69–81 s | „Im Kleinen sieht man das in Sachsen-Anhalt …“ | Zurück zur Karte, Sachsen-Anhalt als kleines Pult: Hebel „Remigration“ geht, Hebel „Rundfunk“ braucht einen zweiten Schlüssel |
-| 81–85 s | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über Karte, Halbrund und Pult; Titel mit der Frage, danach Outro |
+| 69–83 s | „Im Kleinen sieht man das schon in Sachsen-Anhalt …“ | Deutschlandkarte aus 16 Länderplatten, Sachsen-Anhalt hebt sich als kleines Pult: Hebel „Remigration“ geht, Hebel „Rundfunk“ braucht einen zweiten Schlüssel |
+| 83–87 s | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über Pult, Halbrund und Karte; Titel mit der Frage, danach Outro |
 
 ## D Sprechertext für Tom
 
-[curious] Seit diesem Monat regiert die AfD zum ersten Mal ein Bundesland, und bundesweit liegt sie in Umfragen bei rund achtundzwanzig Prozent. [short pause] Was würde sich ändern, wenn sie ganz Deutschland regieren würde?
+[curious] Stell dir vor, die AfD stellt morgen den Kanzler. [short pause] Welche Hebel könnte sie sofort umlegen, und welche wären blockiert?
 
-[explaining] Zuerst bräuchte sie eine Mehrheit. Kanzler wird, wer dreihundertsechzehn von sechshundertdreißig Stimmen im Bundestag bekommt. Mit achtundzwanzig Prozent wären es nur etwa zweihundert, und alle anderen Fraktionen schließen eine Zusammenarbeit bisher aus.
+[explaining] Erst einmal bräuchte sie eine Mehrheit. In Umfragen liegt sie bei rund achtundzwanzig Prozent, das wären etwa zweihundert von sechshundertdreißig Sitzen. Kanzler wird aber nur, wer dreihundertsechzehn Stimmen bekommt, und alle anderen Fraktionen lehnen eine Zusammenarbeit ab.
 
-[explaining] Nehmen wir trotzdem an, es klappt. Laut ihrem Wahlprogramm will die AfD Asylanträge nur noch außerhalb Deutschlands prüfen lassen, zurück zur Atomkraft, raus aus dem Pariser Klimaabkommen und die Sanktionen gegen Russland aufheben. Die EU will sie durch einen Bund europäischer Nationen ersetzen.
+[explaining] Nehmen wir trotzdem an, es klappt. Laut ihrem Wahlprogramm will die AfD Asylanträge nur noch außerhalb Deutschlands prüfen lassen, zurück zur Atomkraft, die Sanktionen gegen Russland aufheben und die EU durch einen Bund europäischer Nationen ersetzen.
 
-[explaining] Manches davon ginge sofort. Waffenlieferungen an die Ukraine muss die Bundesregierung genehmigen, sie könnte sie also stoppen. Und die Sanktionen gegen Russland müssen alle EU-Staaten gemeinsam verlängern. Ein einziges Nein aus Berlin würde reichen, damit sie auslaufen.
+[explaining] Manches davon ginge sofort. Waffenlieferungen an die Ukraine muss die Bundesregierung genehmigen, sie könnte sie also stoppen. Und die Russland-Sanktionen müssen alle EU-Staaten gemeinsam verlängern. [short pause] Ein Nein aus Berlin, und sie laufen aus.
 
 [warm] Wenn du solche Erklärungen öfter sehen willst, folg uns.
 
-[serious] Vieles andere wäre blockiert. Das Grundgesetz lässt sich nur mit zwei Dritteln in Bundestag und Bundesrat ändern, die Menschenwürde und die Demokratie gar nicht. Im Bundesrat hätte die AfD heute nur vier von neunundsechzig Stimmen. Abschiebungen führen die Länder durch, und auch über den Rundfunkbeitrag entscheiden sie. Und die Atomkraftwerke werden längst abgebaut.
+[serious] Vieles andere wäre blockiert. Das Grundgesetz lässt sich nur mit zwei Dritteln in Bundestag und Bundesrat ändern, die Menschenwürde gar nicht. Im Bundesrat hätte die AfD heute nur vier von neunundsechzig Stimmen. Abschiebungen und Rundfunkbeitrag sind Sache der Länder. Und die Atomkraftwerke werden längst abgebaut.
 
-[explaining] Im Kleinen sieht man das in Sachsen-Anhalt, wo Ulrich Siegmund ohne eigene Mehrheit regiert. Eine Stelle für Remigration kann er selbst schaffen. Für die Kündigung der Rundfunkverträge brauchte er aber die Stimmen des BSW.
+[explaining] Im Kleinen zeigt das Sachsen-Anhalt. Dort regiert seit Dezember der erste AfD-Ministerpräsident, Ulrich Siegmund, ohne eigene Mehrheit. Eine Stelle für Remigration kann er selbst schaffen, für die Kündigung der Rundfunkverträge brauchte er aber die Stimmen des BSW.
 
 [warm] Welche Änderung hätte für dich die größten Folgen? Schreib es in die Kommentare.
 
 ## E Szenenplan
 
 - Ein durchgehendes Modell auf einer Platte, drei Stationen in einer Reihe, ruhige Fahrten dazwischen, wenige lange Einstellungen
-- Station 1: Deutschlandkarte aus 16 Länderplatten (Sachsen-Anhalt hebt sich), Umfragebalken
-- Station 2: Halbrund mit 630 Sitzpunkten, Mehrheitslinie 316
-- Station 3: langes Hebelpult (Bild aus Hook 2): Programm-Hebel, zwei gehen, vier sind verschlossen; daneben kleiner Tisch mit 27 Plätzen für das EU-Veto
-- Schluss: zurück zur Karte (Sachsen-Anhalt als Mini-Pult), Totale, Frage, Outro
+- Einstieg: Nahaufnahme am Hebelpult (Hook 2), Rückfahrt über die ganze Hebelreihe
+- Station 1: Halbrund mit 630 Sitzpunkten, Mehrheitslinie 316, Umfragebalken 28 %
+- Station 2: langes Hebelpult: Programm-Hebel, zwei gehen, vier sind verschlossen; daneben kleiner Tisch mit 27 Plätzen für das EU-Veto
+- Station 3: Deutschlandkarte aus 16 Länderplatten, Sachsen-Anhalt hebt sich als Mini-Pult
+- Schluss: Totale über alle Stationen, Frage, Outro
 - Stil folgt nach der Hook-Wahl: drei Stiltests als Standbild plus kurze Bewegung (Vorschläge: helles Architekturmodell wie „Abschiebungen“, dunkler Kontrollraum mit leuchtenden Hebeln, Miniatur des Regierungsviertels im Tilt-Shift)
 
 ## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden, Kosten vorher nennen)
@@ -100,14 +101,14 @@ Quellen: AfD-Wahlprogramm 2025, Grundgesetz, Umfragen Dezember 2026 · Stand: 19
 
 | Aussage | Wert | Quelle | Sicherheit |
 |---|---|---|---|
-| Erster AfD-Ministerpräsident seit diesem Monat | Ulrich Siegmund, gewählt am 8.12.2026 im zweiten Wahlgang mit 44 von 83 Stimmen (erster Wahlgang 41); AfD-Fraktion 39 Sitze → Minderheitsregierung | [Landtag Sachsen-Anhalt](https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident), [ZDFheute](https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html), [LTO](https://www.lto.de/recht/nachrichten/n/ministerpraesident-wahl-landtag-sachsen-anhalt-siegmund-afd-wahlgang-live) | hoch |
+| Erster AfD-Ministerpräsident seit Dezember | Ulrich Siegmund, gewählt am 8.12.2026 im zweiten Wahlgang mit 44 von 83 Stimmen (erster Wahlgang 41); AfD-Fraktion 39 Sitze → Minderheitsregierung | [Landtag Sachsen-Anhalt](https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident), [ZDFheute](https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html), [LTO](https://www.lto.de/recht/nachrichten/n/ministerpraesident-wahl-landtag-sachsen-anhalt-siegmund-afd-wahlgang-live) | hoch |
 | Bundesweit rund 28 % | Mitte Dezember 2026: YouGov 28 % (15.12.), Forsa 29 %, INSA 29 %, Ipsos 27 % (10.12.), ARD-DeutschlandTrend 27 % (Anfang Dezember); Durchschnitt 28,2 % | [bundestagwahlumfrage.de](https://bundestagwahlumfrage.de/bundestag/sonntagsfrage/), [DAWUM Ipsos](https://dawum.de/Bundestag/Ipsos/2026-12-10/), [Infratest dimap](https://www.infratest-dimap.de/umfragen-analysen/bundesweit/ard-deutschlandtrend/2026/dezember/), [YouGov](https://yougov.com/de-de/artikel/56160-yougov-sonntagsfrage-abstand-zwischen-afd-und-union-schrumpft-zwei-drittel-erwarten-ein-schlechtes-jahr-2027-fur-deutschland) | hoch |
 | Kanzlermehrheit 316 von 630 | Art. 63 GG, Mehrheit der Mitglieder; Bundestag seit 2025 mit 630 Sitzen | [Bundestag](https://www.bundestag.de/parlament/aufgaben/kanzlerwahl), [bpb](https://www.bpb.de/themen/politisches-system/wahlen-in-deutschland/558547/bundeskanzlerwahl/) | hoch |
 | Mit 28 % etwa 200 Sitze | Sitzprojektion Anfang Dezember rund 200 (wahl-umfragen.de); eigene Rechnung: 28 % von rund 87 % der Stimmen über 5 % → etwa 32 % der Sitze ≈ 203 | [wahl-umfragen.de](https://wahl-umfragen.de/partei/afd) | hoch (gerundet) |
 | Alle anderen Fraktionen schließen Zusammenarbeit bisher aus | Union: Merz bekräftigt die Absage, auch keine Minderheitsregierung mit AfD-Duldung (Mai 2026); SPD, Grüne und Linke lehnen jede Zusammenarbeit ab; ein internes AfD-Papier zur Zusammenarbeit mit der Union (Sept. 2026) wurde von Merz zurückgewiesen | [Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/politik/friedrich-merz-brandmauer-afd-mhsd-79158843.html), [Euronews](https://de.euronews.com/my-europe/2026/09/22/afd-bundesregierung-internes-papier) | hoch (Union belegt, übrige Fraktionen öffentlich bekannt) |
 | Programm: Asylanträge in Zentren außerhalb Deutschlands | „Asylanträge müssen in Bearbeitungszentren außerhalb Deutschlands bearbeitet werden.“ | [web.de-Überblick](https://web.de/magazine/politik/wahlen/bundestagswahl/bundestagswahl-2025-wahlprogramm-afd-uebersicht-40579340), [Wahlprogramm 2025 (PDF)](https://www.afd.de/wp-content/uploads/2025/02/AfD_Bundestagswahlprogramm2025_web.pdf) | hoch |
 | Programm: Rückkehr zur Kernenergie | „Die Energieversorgung wollen wir durch die Rückkehr zur Kernenergie und den Ausbau von Kohlekraftwerken sichern.“ | wie oben | hoch |
-| Programm: Austritt aus dem Pariser Klimaabkommen | „Wir wollen zudem aus dem Pariser Klimaabkommen aussteigen.“ | [dpa via Börse Frankfurt](https://www.boerse-frankfurt.de/news/ROUNDUP-AfD-will-Wehrpflicht---Fuer-Austritt-aus-Pariser-Klimaabkommen-356c3dff-cc04-410f-8b6d-a5d817164e6d) | hoch |
+| Programm: Austritt aus dem Pariser Klimaabkommen (nach Kürzung nicht mehr im Sprechertext) | „Wir wollen zudem aus dem Pariser Klimaabkommen aussteigen.“ | [dpa via Börse Frankfurt](https://www.boerse-frankfurt.de/news/ROUNDUP-AfD-will-Wehrpflicht---Fuer-Austritt-aus-Pariser-Klimaabkommen-356c3dff-cc04-410f-8b6d-a5d817164e6d) | hoch |
 | Programm: Russland-Sanktionen aufheben (und Nord Stream reparieren) | laut dpa-Bericht zum beschlossenen Programm | wie oben | hoch |
 | Programm: EU durch „Bund europäischer Nationen“ ersetzen | Ziel im Bundestagswahlprogramm 2025; die ausdrückliche „Dexit“-Forderung aus dem Entwurf fiel laut dpa im Endtext weg | [bpb](https://www.bpb.de/themen/parteien/parteien-in-deutschland/afd/273132/die-programmatik-der-afd/), [Correctiv](https://correctiv.org/faktencheck/2025/02/07/irrefuehrende-entscheidungshilfe-auf-tiktok-unterstellt-parteien-vor-der-bundestagswahl-falsche-positionen/) | hoch |
 | Programm: Rundfunkbeitrag abschaffen | Abschnitt „Grundfunk statt GEZ-Zwangsabgabe“ (nur im Bild, nicht im Sprechertext) | wie oben | hoch |
