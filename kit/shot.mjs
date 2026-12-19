@@ -1,8 +1,8 @@
 // Standbilder einer Knete-Seite zu Stimm-Zeiten: node kit/shot.mjs <seite> <prefix> t1 t2 …   (z. B. blackfriday/bf.html; Server Port 8780 im Hauptordner)
 //                                                node kit/shot.mjs <seite> check   (Kollisionsprüfung, window.CHECK)
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 const [,, page, prefix, ...ts] = process.argv;
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const p = await b.newPage({viewport: {width: 1080, height: 1920}});
 p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => {if (m.type() === 'error') console.log('CON', m.text());});
 await p.goto('http://localhost:8780/' + page);

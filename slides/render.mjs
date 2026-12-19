@@ -11,4 +11,4 @@ for (const n of names) for (const s of [1, 2]) {
 await b.close();
 // 2160 × 2880 → 1440 × 1920 (Lanczos), damit Schrift und Kanten besonders sauber sind
 import {execFileSync} from 'node:child_process';
-for (const n of names) for (const s of [1, 2]) {const f = `slides/final/${n}_${s}`; execFileSync('python3', ['-c', `from PIL import Image; Image.open('${f}_2x.png').convert('RGB').resize((1440, 1920), Image.LANCZOS).save('${f}.png', optimize=True); import os; os.remove('${f}_2x.png')`]);}
+for (const n of names) for (const s of [1, 2]) {const f = `slides/final/${n}_${s}`; execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', `from PIL import Image; Image.open('${f}_2x.png').convert('RGB').resize((1440, 1920), Image.LANCZOS).save('${f}.png', optimize=True); import os; os.remove('${f}_2x.png')`]);}

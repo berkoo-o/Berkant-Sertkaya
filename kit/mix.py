@@ -1,6 +1,7 @@
 # Gemeinsamer Ton-Mischer für die Knete-Videos (Stimme im natürlichen Tempo, Musik „Radar Focus“ wie im Merz- und Gesetze-Video, Effekte nur an Schlüsselstellen).
 # Benutzung: from mix import Mix; m = Mix(OUT, END_V); m.add(...); m.write('name')  → mix_<name>_music.flac und mix_<name>_fx.flac im aktuellen Ordner
-import numpy as np, subprocess, json, os, sys
+import numpy as np, subprocess, json, os, sys, tempfile
+TMP = tempfile.gettempdir()   # /tmp in der Cloud, der Temp-Ordner unter Windows
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 SR = 48000; VO = 0.15
@@ -43,7 +44,7 @@ class Mix:
         self.pop(O + 1.3, 0.13, 0.9); self.add(rate(cut(snd(self.F['glock']), 0.0, 1.8, 0.002, 0.7), 2 ** (-3 / 12)), O + 1.32, 0.09)
     def write(self, name, voice='voice/voice.mp3', bed=None, music_start=0.0, music_db=-22):
         t, N, END = self.t, self.N, self.END; fx = self.fx * np.clip((END - t) / 0.25, 0, 1)
-        raw = f'/tmp/{name}_voice.raw'
+        raw = os.path.join(TMP, f'{name}_voice.raw')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', voice, '-ac', '1', '-ar', str(SR), '-f', 'f32le', raw], check=True)
         v = np.fromfile(raw, dtype=np.float32).astype(np.float64)
         vc = np.zeros(N); i0 = int(VO * SR); vc[i0:i0 + len(v)] = v[:N - i0]
@@ -60,7 +61,7 @@ class Mix:
         fxn = fx * 0.9 * 10 ** (-9 / 20)
         if bed is not None: fxn = fxn + bed
         for kind, mix in [('music', vo + mus + fxn), ('fx', vo + fxn)]:
-            mix = mix / max(1.0, np.max(np.abs(mix)) / 0.97); tmp = f'/tmp/mix_{name}_{kind}.wav'
+            mix = mix / max(1.0, np.max(np.abs(mix)) / 0.97); tmp = os.path.join(TMP, f'mix_{name}_{kind}.wav')
             wavfile.write(tmp, SR, mix.astype(np.float32))
             pre = 'acompressor=threshold=-20dB:ratio=2.2:attack=8:release=150:makeup=1,alimiter=limit=0.8:level=false'
             r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', pre + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr

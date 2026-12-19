@@ -1,7 +1,7 @@
 // Prüft für jede Station (window.DBG.G der Seite), wann sie im Bild ist und ob sie in ruhigen Phasen am Bildrand angeschnitten wird, dazu die größte Änderung der Kamera-Drehgeschwindigkeit.  node kit/cutcheck.mjs <seite> [schritt in s]
-import {chromium} from 'playwright';
+import {launch} from './gpu.mjs';
 const [,, page = 'dexit/video3.html', step = '0.1'] = process.argv;
-const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const b = await launch();
 const p = await b.newPage({viewport: {width: 1080, height: 1920}});
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('http://localhost:8780/' + page); await p.waitForFunction('window.ready===true', null, {timeout: 240000});

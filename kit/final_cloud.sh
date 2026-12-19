@@ -20,5 +20,5 @@ for ((a = 0; a < N; a += CH)); do
   [ -f "$f.ok" ] || { echo "ABBRUCH: Abschnitt $a-$b"; exit 1; }
 done
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$DIR/list.txt" -c:v libx264 -preset slow -crf 14 -profile:v high -level 4.2 -pix_fmt yuv420p -r $FPS "$DIR/video.mp4" || exit 1
-ffmpeg -y -loglevel error -i "$DIR/video.mp4" -i "$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -t "$(python3 -c "print(f'{$N / $FPS:.4f}')")" -movflags +faststart "$OUT" || exit 1
+ffmpeg -y -loglevel error -i "$DIR/video.mp4" -i "$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -t "$(node -e "console.log(($N / $FPS).toFixed(4))")" -movflags +faststart "$OUT" || exit 1
 echo "FERTIG: $OUT ($(date -u +%H:%M))"
