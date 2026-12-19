@@ -81,13 +81,21 @@ Abgeschoben wurden zweitausendfünfundzwanzig insgesamt zweiundzwanzigtausendsie
 - Kamera: wenige lange Fahrten (5 Stationen, 4 Übergänge), am Ende Totale
 - Einstieg (nach Hook-Prüfung 19.12.): Klappen laufen schon in Bild 0, Kamera startet nah an der Tafel, Rückfahrt in die Halle bei „Und meistens nicht am Flughafen“, Leuchten blitzen einmal bei „scheitern“, erster Satz ohne Untertitel (die Zahl oben sagt dasselbe), „gescheitert“ rot
 - Überarbeitung nach Feedback (19.12.): Halle als eine durchgehende Fahrt ohne Schnitt, nur noch ein Match-Cut (Fenster → Vorfeld)
-  - Tafel → Spielsteine: ruhige Kranfahrt (13,9–17,9 s) unter den Deckenträgern, kein Heranfahren an „GESCHEITERT“
+  - Tafel → Spielsteine: ruhige Kranfahrt (13,9–17,5 s, höchstens 27°/s) unter den Deckenträgern, kein Heranfahren an „GESCHEITERT“; „34.848“ steht bis 14,1 s, „33.031“ ab „Mehr“
   - Spielsteine hochkant von der Ausländerbehörde aus, Blick die Bahn entlang, ganze 21.341-Gruppe im Bild
   - Gestrichelter Umriss mit Abstand: Lücke zwischen Spalte 9 und 10, Umriss läuft in der Lücke
-  - Langsame Vorwärtsfahrt die Bahn entlang zu Bundespolizei und Abflug, dann ohne Schnitt zu den Koffern
+  - Langsame Vorwärtsfahrt die Bahn entlang zu Bundespolizei (Schild ganz im Bild) und Abflug; am Abflug-Tor kurzer Halt bei „Beförderung verweigert“ (34,5–35,4 s), dann ohne Schnitt zu den Koffern
+  - Koffer → Schreibtisch im weiten Bogen: Kofferfeld und Tisch kurz gemeinsam im Bild
   - Koffer → Schreibtisch halbnah (Stempel bei „ausgesetzt“ gut sichtbar) → Duldung nah (Abdruck lesbar)
-  - Schreibtisch → Balken: Kamera hebt sich, schaut die Reihe entlang, Balken wachsen direkt hinter dem Tisch
+  - Schreibtisch → Balken (nach Kamera-Prüfung): ruhiger Schwenk mit höchstens 11,5°/s, der Tisch verlässt links das Bild, die Balken wachsen rechts herein (ab „Abgeschoben“ + 1 s), alle fünf Säulen frei im Bild, 9.663 ab 60,3 s ganz zu sehen
+  - Balken mit Jahreszahl über dem Wert (2021 … 2025, 1. Hj. 2025/2026)
+  - Fenster → Flugzeug: Kamera fährt dicht an eine Scheibe (kein Pfosten vor der Nase), Glas blendet aus, Bewegung läuft über den Match-Cut gleichmäßig weiter, Rumpf danach gerade (az 0)
+  - Kabine von oben näher (Abstand 8 statt 10), Kopfzeile in zwei Schritten „33 Abgeschobene waren an Bord“ und „75 Bundespolizisten haben sie begleitet“, Hinweis-Karten zeigen auf eine bestimmte Person (Abgeschobener auf dem Mittelplatz, Bundespolizist am Fenster)
 - Hinweis-Karten einheitlich: Inter Tight 700, roter Punkt, feine Linie mit Stecknadel zum Objekt, immer nur eine Karte gleichzeitig
+- Hook: rote Linie zieht sich bei „scheitern“ unter „gescheitert“ (ohne Zoom)
+- Folgen-Knopf (52 px) ab „Wenn du solche Zahlen …“ über den Balken, wird bei „folg“ angetippt (✓ Gefolgt) und blendet vor dem Match-Cut aus
+- Keine ungesprochenen Zahlen im Bild: „Kurz vor dem Abflug“ mit „bei der Übergabe oder danach“
+- Kopfzeilen und Untertitel mit weichem hellen Schein und ausgeglichenen Zeilen (keine Ein-Wort-Zeilen)
 - Bundespolizei-Schild dunkelblau mit Stern-Emblem (vereinfacht, kein offizielles Wappen)
 - Halbjahr 2026: rot gestrichelter Fehlblock bis 11.807 mit großem „−18 %“, Wert 9.663 weiß im Balken
 - Detailaufnahmen (Leuchte, Steine, Schreibtisch) mit geringer Tiefenschärfe, Lichtstrahlen durchs Glasdach
