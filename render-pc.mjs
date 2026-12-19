@@ -34,6 +34,8 @@ const fail = msg => { console.error('\n✖ ' + msg + '\n'); process.exit(1); };
 let [, , folder, task = 'render'] = process.argv;
 if (!folder || folder === 'auto') {
   const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'pc-auftrag.json'), 'utf8'));
+  // Pause: "pause": "Grund" – es gibt gerade nichts zu rendern
+  if (a.pause) { console.log(`\n▶ Gerade gibt es keinen Render-Auftrag (${a.pause}). Claude sagt dir Bescheid, sobald es wieder etwas zu rendern gibt.`); process.exit(0); }
   // mehrere Videos nacheinander: "queue": [ { "folder": "blackfriday" }, { "folder": "brutto", "task": "render" } ]
   if (Array.isArray(a.queue) && a.queue.length) {
     console.log(`▶ Aktueller Auftrag: ${a.title || a.queue.map(q => q.folder).join(' + ')}`);
