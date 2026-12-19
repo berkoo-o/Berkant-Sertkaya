@@ -1,4 +1,4 @@
-# Übergabe: function. (Stand 16.12.2026)
+# Übergabe: function. (Stand 19.12.2026)
 
 Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: wo alles liegt, wie ein Video entsteht, welche Regeln gelten, welche Videos fertig sind und was als Nächstes ansteht. Sie ist für dich gedacht und für jede neue Claude-Sitzung, die ohne Vorwissen weitermachen soll.
 
@@ -60,11 +60,11 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 1. **Thema und Fakten:** Claude recherchiert, prüft jede Zahl mit Quellen und schreibt das Drehbuch. Du gibst Text und Hook frei.
 2. **Stimme:** Claude erzeugt Toms Stimme mit ElevenLabs in zwei Takes, nimmt den besseren und legt die Wortzeiten fest.
-3. **Stiltests:** Du bekommst drei bis vier Standbilder in wirklich verschiedenen Stilen, mit verschiedener Anordnung und nicht nur anderem Material. Du wählst einen aus, auch Mischungen gehen.
+3. **Stiltests:** Du bekommst drei Standbilder (bei Bedarf mit kurzer Bewegung) in wirklich verschiedenen Stilen, mit verschiedener Anordnung und nicht nur anderem Material. Du wählst einen aus, auch Mischungen gehen.
 4. **Szene bauen:** Claude baut die Szene in 3D (Three.js) mit Kamerafahrt, Animationen, Titeln, Untertiteln und Outro.
-5. **Ton:** Musik „Radar Focus“ und Geräusche von Epidemic, gemischt auf −14 LUFS.
-6. **Prüfung:** Claude sieht das ganze Video alle 0,3 Sekunden als Kontaktbogen durch und lässt die Kollisionsprüfung laufen. Fehler werden vorher behoben.
-7. **Rendern:** Claude trägt den Auftrag in `pc-auftrag.json` ein. Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir.
+5. **Ton:** Musik „Displaced“ (seit 17.12.2026, davor „Radar Focus“) und Geräusche von Epidemic (zurzeit gesperrt, dann Soundza), gemischt auf −14 LUFS.
+6. **Prüfung:** Claude sieht das ganze Video alle 0,3 Sekunden als Kontaktbogen durch, prüft Bild für Bild auf Sprünge und lässt zwei bis drei Prüf-Agenten laufen (Hook und Viralität, Animationsfehler, Kamera, Übergänge und Symmetrie). Fehler werden behoben, bevor du die Vorschau bekommst.
+7. **Rendern:** Erst nach deinem „Go“. Claude trägt den Auftrag in `pc-auftrag.json` ein (60 fps). Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir.
 8. **Thumbnail und Texte:** Beides bekommst du in den Chat.
 
 **Bei Korrekturen** wird nur die betroffene Stelle neu gerendert und eingesetzt, nicht das ganze Video.
@@ -73,7 +73,9 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 ### Inhalt und Texte
 - **Ziel:** möglichst schnell 10.000 Follower auf TikTok. Die ersten zwei Sekunden müssen packen, das Thema steht ganz vorn (zum Beispiel „Ordnungsruf im Bundestag.“).
+- **Qualität vor Menge** (seit 18.12.2026, dein Kanal wächst): lieber ein überzeugendes Video als mehrere schnelle. Claude arbeitet eigenständig, mit Prüf-Agenten, und der Einstieg muss der stärkste Teil sein.
 - **Länge:** normalerweise 60 bis 90 Sekunden. Kurze Videos mit 30 bis 45 Sekunden sind in Ordnung.
+- **Folgen-Aufruf:** Etwa in der Mitte sagt Tom kurz, dass man folgen soll, im Bild erscheint ein kleiner „Folgen“-Knopf (seit 18.12.2026).
 - **Schlussfrage:** Jedes Video endet mit einer Frage an die Zuschauer.
   - Bisher war das oft eine A/B-Frage (A Abzocke, B Sicherheit).
   - Beim Ordnungsruf und beim Israel-Video wolltest du stattdessen offen fragen: „Was ist eure Meinung? Schreibt es in die Kommentare.“
@@ -85,19 +87,20 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
   - Nicht belegte Zahlen werden nicht genannt, Hochrechnungen sind gekennzeichnet.
 
 ### Stimme und Ton
-- **Stimme:** „Tom Magic“, Modell eleven_v4, natürliches Tempo, nichts beschleunigen. Wichtige Zahlen spricht Tom immer aus.
+- **Stimme:** „Tom Magic“, Modell eleven_v4, natürliches Tempo, nichts beschleunigen. Wichtige Zahlen spricht Tom immer aus, und im Bild stehen keine Zahlen, die er nicht sagt. Die Kosten für neue Takes muss Claude nicht erfragen.
 - **Neu einsprechen:** Einen einzelnen Satz nachträglich einzusetzen hat beim Ordnungsruf hörbar anders geklungen und dir nicht gefallen. Wenn sich der Ton eines Satzes ändern soll, lieber die ganze Stimme in einem Stück neu erzeugen.
-- **Musik:** „Radar Focus“ (Blue Saga, Epidemic), leise unter der Stimme. Geräusche nur, wenn sich sichtbar etwas bewegt, und klar leiser als die Stimme.
+- **Musik:** „Displaced“ (Robert Ruth, Epidemic), „die Musik, die ich immer nehme“; davor „Radar Focus“. Leise unter der Stimme. Geräusche nur, wenn sich sichtbar etwas bewegt, und klar leiser als die Stimme.
 
 ### Bild
 - **Schrift:** Titel und Zahlen in Inter Tight ExtraBold, Untertitel als schlichte weiße oder dunkle Zeile in Poppins, darunter eine winzige Quellenzeile mit „Modell vereinfacht“.
 - **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links, am 17.12.2026 noch einmal ausdrücklich bestätigt. Das Logo kommt nur in der Outro. Vorsicht bei Vorlagen: `landtag/saal.html` zeigt das Logo noch, deshalb hatte das Rundfunk-Video es zuerst auch und wurde am 17.12.2026 ohne Logo neu gerendert.
 - **Outro:** Schlicht in 2D. Das Bild wird auf etwa 72 % abgedunkelt, „function“ erscheint Buchstabe für Buchstabe, dann ploppt der rote Punkt auf.
 - **Look:**
-  - In `CLAUDE.md` steht noch der Knete-Look als Standard. Bei den letzten Videos wolltest du aber fast immer etwas anderes und jedes Mal neue Stile.
+  - Es gibt keinen festen Look mehr. Für jedes Video gibt es drei Stiltests, Knete nur noch auf Wunsch (seit 19.12.2026 auch so in `CLAUDE.md`).
   - Gut angekommen sind das helle Architekturmodell (100-Tage-Plan, Reichstag in Sand und Navy) und das helle Cockpit (Blitzer).
   - Wünsche dazu: hell statt dunkel, viele Details, moderne Gebäude statt einfacher Kästen und eher wenig Bewegung, dafür flüssig.
-- **Bildrate:** 45 Bilder pro Sekunde, 1080 × 1920, gerendert auf deinem PC.
+  - **Vorgaben für jede Animation (19.12.2026):** gesichtslose, realistisch proportionierte Figuren, die im ganzen Video gleich aussehen; flüssige Kamerafahrten statt stehender Bilder; Detailaufnahmen mit geringer Tiefenschärfe; nahtlose Match-Cuts; realistische Materialien und räumliches Licht; keine übertriebene Dramatisierung.
+- **Bildrate:** 60 Bilder pro Sekunde (seit 12.12.2026), 1080 × 1920, gerendert auf deinem PC oder auf ausdrücklichen Wunsch in der Cloud.
 
 ### Fehler, die nie ins Video dürfen
 - Objekte, die ineinanderstecken, durch etwas hindurchgehen oder etwas verdecken, das man sehen muss.
@@ -112,9 +115,8 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 - **Layout „Galerie A“:** 1080 × 1920 auf warmem Hellgrau. Oben links das Thema klein in Großbuchstaben, darunter der Titel in zwei Zeilen, mittig das freigestellte Motiv und unten mittig „function.“ in Rot. Alles Wichtige steht im mittleren 4:5-Bereich, damit dieselbe Datei auf TikTok, Instagram und YouTube passt.
 - **Motiv:**
-  - Laut `CLAUDE.md` ist das ein Knetmodell (`thumbs/knete_studio.js`, `node thumbs/knete_render.mjs <name>`).
-  - Seit dem 11.12.2026 (100-Tage-Plan und Ordnungsruf) ist es auf deinen Wunsch das echte 3D-Modell aus dem Video, gerendert mit `node thumbs/modell_render.mjs <name>`.
-  - **Offen:** Ob das der neue Standard wird, hast du noch nicht entschieden.
+  - Früher ein Knetmodell (`thumbs/knete_studio.js`, `node thumbs/knete_render.mjs <name>`).
+  - Seit dem 11.12.2026 (100-Tage-Plan und Ordnungsruf) ist es auf deinen Wunsch das echte 3D-Modell aus dem Video, gerendert mit `node thumbs/modell_render.mjs <name>`. Seitdem ist jedes Thumbnail so entstanden; am 19.12.2026 als Standard in `CLAUDE.md` eingetragen. Knete nur noch, wenn du es möchtest.
 - **Fertig rendern:** `DIR=motive_modell node thumbs/render_galerie_alle.mjs <name>` (oder ohne `DIR` für Knete). Danach liegt das Bild in `thumbs/final/`, in `upload/Thumbnails_alle_Videos/` und in `<ordner>/social/`.
 - **Hinweise:**
   - Das Thumbnail kommt nie als erstes Bild ins Video.
@@ -126,6 +128,8 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 | Video | Ordner | Stand | Datei zum Hochladen |
 |---|---|---|---|
+| **Warum scheitern so viele Abschiebungen?** (Flughafenhalle als Modell, 92,8 s) | `abschiebung/` | **In Überarbeitung** (19.12.2026). Fallblatt-Tafel „59 %“, eine durchgehende Kamerafahrt durch die Halle (Spielsteine, Tore, 232.067 Koffer, Schreibtisch mit Stempel „AUSGESETZT“, Balken), Match-Cut durchs Fenster auf den Sammelflug (518.000 €, 33 + 75). Hook 1, Take 1, Musik „Displaced“, 60 fps. Nach deinem Feedback komplett überarbeitet (Kamera, Umriss, Karten, Figuren mit Uniform, Schreibtisch, Flugzeug, Ton); die neue Vorschau wird gerade gerendert und von Prüf-Agenten durchgesehen. PC-Auftrag pausiert, bis du „Go“ sagst. Thumbnail und Texte fertig. | noch keine |
+| **Was wäre, wenn die AfD Deutschland regieren würde?** | `afdregierung/` | **Wartet auf dich** (19.12.2026): Drehbuch mit Faktencheck, Hook 2, Stimme in zwei Takes und drei Stiltests mit Hebelpult (`afdregierung/stiltest.html?s=1|2|3`: Architekturmodell, Kontrollraum bei Nacht, Weißes Studio). Du wählst Stil und Take (Empfehlung: Kontrollraum, Take 1). | noch keine |
 | **Ordnungsruf im Bundestag** (96,3 s) | `ordnungsruf/` | Fertig, Fassung 4 mit ganz neu gesprochener, ruhiger Stimme. Am 11.12. vom PC gerendert, geprüft und geschickt. | `ordnungsruf/renders/Ordnungsruf_im_Bundestag_mit_Musik.mp4`, für Facebook (88,3 s) `ordnungsruf/renders/Ordnungsruf_im_Bundestag_Facebook_mit_Musik.mp4` |
 | **Siegmunds 100-Tage-Plan** (93,6 s) | `hunderttage/` | Fertig, Fassung 3 mit neuem Einstieg und Flugzeug bei „Abschiebungen“. Geprüft und geschickt. Die 100 Tage enden um den 18.03.2027. | `hunderttage/renders/Siegmunds_100_Tage_Plan_mit_Musik.mp4` |
 | **Feueralarm beim Amtseid** (Landtag Sachsen-Anhalt, 66,6 s) | `landtag/` | Fertig und geschickt. Die Ursache des Alarms war am 09.12. noch ungeklärt; meldet das LKA etwas, die Texte anpassen. | `landtag/renders/Feueralarm_Amtseid_mit_Musik.mp4` |
@@ -183,11 +187,13 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 
 1. **Israel:** fertig. Vor dem Hochladen die Social-Texte in `israel/social/Texte.md` noch einmal mit dem fertigen Video abgleichen.
 2. **Blitzer:** Die Stelle bei etwa 60 Sekunden korrigieren, wo die Ampel den Polizisten kurz verdeckt. Den Abschnitt neu rendern und einsetzen, prüfen und schicken.
-3. **Thumbnails:** entscheiden, ob künftig das 3D-Modell aus dem Video oder Knete das Motiv ist. Danach wird `CLAUDE.md` angepasst.
+3. **Abschiebungen:** neue Vorschau ansehen und „Go“ geben, dann rendert dein PC (der Auftrag ist bis dahin pausiert).
 4. **Ordnungsruf:** entscheiden, ob „Arschloch“ in der YouTube-Beschreibung ausgeschrieben bleibt.
 5. **Rundfunkverträge Sachsen-Anhalt:** fertig gerendert (17.12.2026, neu ohne Logo unten links), Thumbnail `rundfunk_la` und Texte fertig. Offen ist nur noch, wenn möglich, ein Abgleich der zwei nicht direkt belegten Punkte mit einem Artikel (wer dagegen stimmte, Termin 2029 oder 2030).
 6. **Epidemic Sound:** Seit dem 17.12.2026 meldet der Connector beim Herunterladen „keine Berechtigung“, auch bei früher genutzten Geräuschen. Bitte das Abo oder die Verbindung prüfen. Bis dahin nutzen die Videos nur Geräusche, die schon vorliegen (`israel/sfx/epidemic/`).
-7. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
+7. **PC-Render und GitHub:** Am 19.12.2026 meldete dein PC beim Abschiebungen-Auftrag einen Fehler mit GitHub. Bitte schick ein Foto der Meldung, dann kann Claude `render-pc.mjs` gezielt anpassen.
+8. **AfD-Regierung:** Stil und Take wählen.
+9. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
 
 ## 9. Ideenspeicher
 
@@ -226,7 +232,8 @@ Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
   - Eine ganze Stimme von etwa 90 bis 95 Sekunden kostet rund 800 Credits pro Take, zwei Takes also rund 1.600.
   - Ein einzelner kurzer Satz kostet etwa 30 bis 180 Credits.
   - Die Transkription für die Wortzeiten kostet nichts.
-- **Higgsfield:** Am 11.12.2026 waren noch 20 Credits übrig, ein Bild mit GPT Image 2.6 kostet 1,25 Credits. Claude nennt die Kosten immer vorher.
+- **Higgsfield:** Am 19.12.2026 waren noch 7 Credits übrig. Ein Bild mit GPT Image 2.6 kostet 1,25 Credits, ein 3D-Modell 38 Credits (deshalb wurde das Abschiebungs-Flugzeug selbst gebaut). Claude nennt die Kosten immer vorher.
+- **Claude:** Seit Mitte Dezember hast du den Max-Plan. Claude arbeitet gründlich und mit Prüf-Agenten, verschwendet aber nichts.
 - **Epidemic Sound:** läuft über dein Abo. Die Sounddateien liegen aus Lizenzgründen nicht im Repository, ihre IDs stehen in den `SOUNDS.md`.
 
 ## 11. Spickzettel für Claude (Befehle)
@@ -235,6 +242,8 @@ Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
 |---|---|
 | Lokaler Server (Port 8780) | `bash kit/server.sh` |
 | Ein Standbild | `node kit/still.mjs "<ordner>/<seite>.html?…" <bild.jpg>` |
+| Mehrere Standbilder parallel | `node kit/_stills.mjs <präfix> "<seite>?t=…" "<seite>?t=…"` (höchstens etwa 8 auf einmal) |
+| Vorschau eines Abschnitts | `node kit/preview.mjs <seite> <datei.mp4> 2 <von> <bis>` (von/bis = Bildnummern bei 30 fps) |
 | Mehrere Zeitpunkte einer Videoseite | `node kit/multi.mjs "<ordner>/<seite>.html" <ordner> "t1,t2,…"` |
 | Ganzes Video alle 0,3 s | `node kit/sample.mjs <ordner>/<seite>.html <bildordner> 0.3 4` (mit `SKIP=1` fortsetzen) |
 | Kontaktbögen (8 × 3) | `bash kit/kontaktbogen.sh <bildordner> <präfix>` |
@@ -242,6 +251,6 @@ Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
 | Fertiger Render in der Cloud (nur auf ausdrücklichen Wunsch) | `bash kit/final_cloud.sh "<ordner>/<seite>.html" <arbeitsordner> <bilder> <ordner>/mix_*_music.flac <ausgabe.mp4> 60 440` (Seite ohne `?fps=…`, nach einem Abbruch denselben Befehl noch einmal starten) |
 | Angeschnittene Stationen und ruckartige Schwenks finden | `node kit/cutcheck.mjs <ordner>/<seite>.html 0.1` |
 | Ton mischen | im Videoordner `python3 audio_*.py` (nutzt `kit/mix.py`) |
-| PC-Auftrag | `pc-auftrag.json` mit `{"title", "folder", "task": "render"}`, mehrere Videos mit `"queue"`. Einstellungen in `<ordner>/render.json` (45 fps, x264 CRF 14, Ton AAC 320 kbit/s) |
+| PC-Auftrag | `pc-auftrag.json` mit `{"title", "folder", "task": "render"}`, mehrere Videos mit `"queue"`, anhalten mit `"pause"`. Einstellungen in `<ordner>/render.json` (60 fps, x264 CRF 14, Ton AAC 320 kbit/s) |
 | Auf den PC-Render warten | `git fetch` in einer Schleife, bis ein Commit „PC-Render: …“ kommt. Danach Länge, Bildzahl, Lautheit (`ffmpeg -af ebur128`) und Kontaktbogen prüfen, „nur Effekte“ aus `mix_*_fx.flac` dazumuxen. |
 | Git | Nur auf `claude/nice-galileo-neyrpn` pushen, `kit/__pycache__` nie committen, `sfx/`-Ordner nie committen. |

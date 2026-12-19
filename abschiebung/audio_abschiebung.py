@@ -43,9 +43,11 @@ rat *= np.where(tt < 3.0, 1.0, 0.36)                      # Einstieg kräftiger,
 m.add(np.clip(rat, -1.4, 1.4), 0.0, 0.36)
 
 # ---------- Einstellungen und Match-Cuts ----------
-m.whoosh(TM['mehr'], 0.035, 0)                             # Leuchte → Spielstein
+m.whoosh(vid(15.6), 0.026, 0)                              # Kranfahrt Tafel → Spielsteine (schnellste Stelle der Fahrt)
 m.click(TM['n21'] - 0.05, 0.03, 2)                         # gestrichelter Umriss beginnt
-m.whoosh(TM['ausreise'], 0.035, 1)                         # Stein-Raster → Koffer-Raster
+STAMP_V = 45.85                                            # Videozeit, in der der Stempel auf die Duldung trifft (src/video.js)
+m.add(snd('abschiebung/sfx/stamp.48k.wav'), vid(STAMP_V) - 0.108, 0.14)  # Stempel (Soundza „Traditional Rubber Stamp“, Aufprall 108 ms nach Dateibeginn)
+m.whoosh(vid(50.4), 0.018, 1)                              # Kamera hebt sich über den Schreibtisch zu den Säulen
 m.whoosh(TM['billig'], 0.04, 0)                            # Fenster → Vorfeld
 m.whoosh(TM['an'] - 1.0, 0.022, 1)                         # Dach der Kabine hebt ab
 # ---------- Etiketten und Zahlen (nur leise) ----------

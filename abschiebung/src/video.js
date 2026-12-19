@@ -16,6 +16,8 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 import {makeBoard} from './board.js';
 import {makeHuman, bake, bakedMat} from './human.js';
+import {buildStationE} from './plane.js';
+import {makeDesk} from './desk.js';
 
 const W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B', VO = 0.15;
 const Q = new URLSearchParams(location.search);
@@ -170,24 +172,38 @@ add(HALL, rbox(1.12, 0.004, 0.98, 0.0019), INLAY3, 9.77, 0.002, 1.0, false);
   add(P, rbox(s.geometry.parameters.width + 0.02, 0.09, 0.02, 0.006), std('#2a2d34'), 0, 0.44, 0.035);
   for (const sx of [-0.2, 0.2]) add(P, new THREE.CylinderGeometry(0.004, 0.004, 0.06, 6), POLE, sx, 0.4, 0.03);}
 // Tore: Übergabe an die Bundespolizei, Abflug
-function gate(x, t1, t2) {const G = grp(HALL, x, 0, LANEZ), alu = std('#e9e8e4', {roughness: 0.35, metalness: 0.4});
+// Emblem für das Bundespolizei-Schild: silberner Stern mit stilisiertem Adler (vereinfacht, kein offizielles Wappen)
+const EMBLEM = tex(256, 256, (g, w, h) => {g.clearRect(0, 0, w, h); const cx = w / 2, cy = h / 2 + 4, pts = [];
+  for (let k = 0; k < 10; k++) {const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 54 : 120; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);}
+  g.beginPath(); pts.forEach(([px, py], k) => k ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); g.lineJoin = 'round';
+  const gr = g.createLinearGradient(0, 10, 0, 246); gr.addColorStop(0, '#f4f6f9'); gr.addColorStop(0.55, '#c9d0da'); gr.addColorStop(1, '#9aa4b2'); g.fillStyle = gr; g.fill();
+  g.lineWidth = 7; g.strokeStyle = '#e9edf3'; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 50, 0, 2 * Math.PI); g.fillStyle = '#f1c232'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1c3f78'; g.stroke();
+  // Adler: Kopf, Körper, Flügel mit Federstufen, Schwanz
+  g.fillStyle = '#16171b'; g.beginPath(); g.arc(cx, cy - 24, 9, 0, 2 * Math.PI); g.fill();
+  g.beginPath(); g.ellipse(cx, cy + 2, 11, 21, 0, 0, 2 * Math.PI); g.fill();
+  for (const sd of [-1, 1]) {g.beginPath(); g.moveTo(cx + sd * 8, cy - 12); g.lineTo(cx + sd * 40, cy - 22); g.lineTo(cx + sd * 38, cy - 10); g.lineTo(cx + sd * 33, cy - 9); g.lineTo(cx + sd * 34, cy + 1); g.lineTo(cx + sd * 27, cy + 1); g.lineTo(cx + sd * 27, cy + 10); g.lineTo(cx + sd * 18, cy + 8); g.lineTo(cx + sd * 9, cy + 12); g.closePath(); g.fill();}
+  g.beginPath(); g.moveTo(cx - 10, cy + 20); g.lineTo(cx + 10, cy + 20); g.lineTo(cx + 15, cy + 33); g.lineTo(cx - 15, cy + 33); g.closePath(); g.fill();});
+function gate(x, t1, t2, o = {}) {const G = grp(HALL, x, 0, LANEZ), alu = std('#e9e8e4', {roughness: 0.35, metalness: 0.4});
   // gelbe Haltelinie quer über den Weg, kleine Poller an den Enden
   add(G, new THREE.BoxGeometry(0.022, 0.004, 0.5), std('#e2b23a', {roughness: 0.5}), 0, 0.003, 0, false);
   for (const z of [-0.29, 0.29]) {add(G, new THREE.CylinderGeometry(0.012, 0.014, 0.09, 14), alu, 0, 0.045, z); add(G, new THREE.CylinderGeometry(0.0125, 0.0125, 0.012, 14), std('#e2b23a', {roughness: 0.5}), 0, 0.07, z);}
   // Stele mit Schild an der Fensterseite, zur Kamera gedreht
   const st = grp(G, -0.05, 0, -0.56); add(st, rbox(0.1, 0.012, 0.1, 0.004), alu, 0, 0.006, 0); add(st, new THREE.CylinderGeometry(0.008, 0.008, 0.24, 10), alu, 0, 0.12, 0);
   const sg = grp(st, 0, 0.31, 0); sg.rotation.y = -1.0;
-  const b = label3D(t1, {fs: 110, w: 700, col: '#ffffff', bg: '#2a2d34', h: 0.052}), w = Math.max(0.3, b.geometry.parameters.width + 0.04);
-  add(sg, rbox(w, t2 ? 0.15 : 0.1, 0.022, 0.008), std('#2a2d34'), 0, 0, 0); b.position.set(0, t2 ? 0.026 : 0, 0.0115); sg.add(b);
-  if (t2) {const c = label3D(t2, {fs: 90, w: 500, fam: 'Poppins', col: '#c9ccd3', bg: '#2a2d34', h: 0.036}); c.position.set(0, -0.04, 0.0115); sg.add(c);}
+  const bg = o.bg || '#2a2d34', lw = o.logo ? 0.125 : 0, b = label3D(t1, {fs: 110, w: 700, col: '#ffffff', bg, h: 0.052}), w = Math.max(0.3, b.geometry.parameters.width + 0.04 + lw);
+  add(sg, rbox(w, t2 ? 0.15 : 0.1, 0.022, 0.008), std(bg), 0, 0, 0); b.position.set(lw / 2, t2 ? 0.026 : 0, 0.0115); sg.add(b);
+  if (t2) {const c = label3D(t2, {fs: 90, w: 500, fam: 'Poppins', col: o.sub || '#c9ccd3', bg, h: 0.036}); c.position.set(lw / 2, -0.04, 0.0115); sg.add(c);}
+  if (o.logo) {const e = new THREE.Mesh(new THREE.PlaneGeometry(0.112, 0.112), new THREE.MeshStandardMaterial({map: EMBLEM, transparent: true, roughness: 0.45, metalness: 0.15, polygonOffset: true, polygonOffsetFactor: -2}));
+    e.position.set(-w / 2 + 0.072, 0, 0.0116); sg.add(e);}
   return G;}
-const G2 = gate(7.0, 'BUNDESPOLIZEI', 'Übergabe'), G3 = gate(8.9, 'ABFLUG', 'Gate B 12');
+const G2 = gate(7.0, 'BUNDESPOLIZEI', 'Übergabe', {bg: '#1c3f78', sub: '#d5deeb', logo: true}), G3 = gate(8.9, 'ABFLUG', 'Gate B 12');
 person(HALL, 7.31, 0.47, -0.5, {seed: 501, ...POLICE, pose: 'stand'}); person(HALL, 7.47, 0.64, -0.75, {seed: 502, ...POLICE, pose: 'stand'});
 add(HALL, rbox(0.16, 0.2, 0.1, 0.01), std('#2a2d34', {roughness: 0.4}), 9.2, 0.1, 0.58); person(HALL, 9.27, 0.47, -0.6, {seed: 503, top: '#7a2f3a', pants: '#2a2d34', pose: 'stand'});
 // Spielsteine (eine Instanz-Gruppe, weiß oder rot)
 const tokGeo = new THREE.LatheGeometry([[0, 0], [TOK_R - 0.006, 0], [TOK_R, 0.005], [TOK_R, TOK_H - 0.005], [TOK_R - 0.006, TOK_H], [TOK_R * 0.62, TOK_H], [TOK_R * 0.55, TOK_H - 0.003], [0, TOK_H - 0.003]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
 const TOKM = phys('#ffffff', {roughness: 0.42, clearcoat: 0.1, clearcoatRoughness: 0.35});
-const RZ = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) RZ.push({x: 4.0 + c * 0.17, z: 1.3 + r * 0.15, r, c});
+const RZ = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) RZ.push({x: 4.0 + c * 0.17 + (c >= 9 ? 0.09 : 0), z: 1.3 + r * 0.15, r, c});   // Lücke nach Spalte 9: dort läuft der gestrichelte Umriss
 const GRID = []; for (let k = 0; k < 41; k++) {const row = [0, 3, 1, 4, 2, 5][k % 6], col = 6 - Math.floor(k / 6); GRID.push({x: 9.35 + col * 0.14, z: 0.65 + row * 0.14});}
 // Pfade mit gerundeten Ecken, Bogenlänge, sanftes Abbremsen am Ziel
 function mkPath(pts, r = 0.06) {const out = [pts[0]];
@@ -220,7 +236,7 @@ function tokensAt(v) {TOKS.forEach((t, i) => {let p;
   if (!t.path) p = t.at; else {const sl = TSPD * (v - t.sp); if (sl < 0.02) {TOKI.setMatrixAt(i, Z0); return;} p = pathAt(t.path, sEff(t.path, sl));}
   MX.makeTranslation(p.x, p.y, p.z); TOKI.setMatrixAt(i, MX);}); TOKI.instanceMatrix.needsUpdate = true;}
 // gestrichelter Umriss um 36 Steine (21.341 nicht zugeführt)
-const DASH = (() => {const x0 = 3.88, x1 = 4.0 + 8 * 0.17 + 0.12, z0 = 1.18, z1 = 1.87, r = 0.08, pts = [];
+const DASH = (() => {const x0 = 3.87, x1 = 4.0 + 8 * 0.17 + 0.13, z0 = 1.17, z1 = 1.88, r = 0.08, pts = [];
   const arc = (cx, cz, a0) => {for (let k = 0; k <= 8; k++) {const a = a0 + k / 8 * PI / 2; pts.push(V3(cx + r * Math.cos(a), 0.006, cz + r * Math.sin(a)));}};
   arc(x1 - r, z0 + r, -PI / 2); arc(x1 - r, z1 - r, 0); arc(x0 + r, z1 - r, PI / 2); arc(x0 + r, z0 + r, PI); pts.push(pts[0].clone());
   const P = mkPath(pts, 0), n = Math.floor(P.L / 0.07), m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.042, 0.003, 0.013), new THREE.MeshStandardMaterial({color: RED, roughness: 0.5}), n);
@@ -255,43 +271,10 @@ add(HALL, rbox(2.2, 0.004, 1.12, 0.0019), INLAY2, SCX0 + 0.95, 0.002, SCZ0 + 0.4
 const TMPC = new THREE.Color();
 function casesAt(v) {const t0 = TM.mehr2 - 0.05;
   CASES.forEach((k, i) => {const u = k.dul ? eio(seg(v, t0 + k.c * 0.075, t0 + k.c * 0.075 + 0.5)) : 0; TMPC.copy(k.base).lerp(DULC, u); CASEI.setColorAt(i, TMPC);}); CASEI.instanceColor.needsUpdate = true;}
-// Schreibtisch: Duldung, leerer Platz für den Pass, Stempel, Stift
+// Schreibtisch: Duldung, Stempel mit Stempelkissen, Umriss für den fehlenden Pass, Sachbearbeiterin auf Bürostuhl (Aufbau in desk.js)
 const DESK = V3(13.62, 0, 1.0), DTOP = 0.152;
 const DOC_P = V3(DESK.x - 0.02, DTOP + 0.0012, DESK.z + 0.02);
-{const D = grp(HALL, DESK.x, 0, DESK.z), wood = std('#cfb593', {roughness: 0.5}), leg = std('#2e3036', {metalness: 0.5, roughness: 0.4});
-  add(D, rbox(0.42, 0.012, 0.22, 0.004), wood, 0, DTOP - 0.006, 0);
-  for (const [x, z] of [[-0.19, -0.09], [0.19, -0.09], [-0.19, 0.09], [0.19, 0.09]]) add(D, new THREE.CylinderGeometry(0.005, 0.005, DTOP - 0.012, 8), leg, x, (DTOP - 0.012) / 2, z);
-  add(D, rbox(0.38, 0.06, 0.006, 0.002), std('#e8e4dc'), 0, DTOP - 0.045, 0.1);
-  // Monitor und Tastatur auf der Rückseite
-  add(D, rbox(0.11, 0.065, 0.006, 0.002), std('#1c1d21', {roughness: 0.3}), 0.08, DTOP + 0.058, -0.075).rotation.x = -0.12;
-  add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.025, 8), leg, 0.08, DTOP + 0.013, -0.08); add(D, rbox(0.04, 0.003, 0.025, 0.001), leg, 0.08, DTOP + 0.0015, -0.08);
-  add(D, rbox(0.085, 0.05, 0.012, 0.006), std('#585b63', {roughness: 0.55}), 0.08, DTOP + 0.058, -0.069).rotation.x = -0.12;   // Gehäuserückseite zum Betrachter
-  add(D, rbox(0.075, 0.003, 0.025, 0.001), std('#d9d6d0'), 0.0, DTOP + 0.0015, -0.094);   // Tastatur vor der Mitarbeiterin
-  // Akten
-  for (let k = 0; k < 3; k++) {const f = add(D, rbox(0.05, 0.005, 0.066, 0.001), std(['#b7c4cf', '#d4c08e', '#a9b79a'][k], {roughness: 0.8}), -0.15 + k * 0.004, DTOP + 0.0025 + k * 0.005, -0.04 + k * 0.003); f.rotation.y = (k - 1) * 0.08;}
-  // Duldung (Papier mit Text, gesichtslos)
-  const doc = tex(600, 848, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d1e22';
-    g.font = '500 26px Poppins'; g.fillText('Bescheinigung über die Aussetzung', 44, 70); g.fillText('der Abschiebung', 44, 104);
-    g.font = '800 92px "Inter Tight"'; g.fillText('DULDUNG', 44, 214); g.fillStyle = '#d9d6cf'; g.fillRect(44, 246, 180, 220); g.fillStyle = '#b9b5ad'; g.beginPath(); g.arc(134, 330, 42, 0, 7); g.fill(); g.fillRect(84, 382, 100, 84);
-    g.fillStyle = '#c9c6bf'; for (let i = 0; i < 6; i++) g.fillRect(250, 256 + i * 36, 300 - (i % 3) * 50, 14); for (let i = 0; i < 7; i++) g.fillRect(44, 510 + i * 34, 510 - (i % 4) * 60, 13);
-    g.strokeStyle = 'rgba(60,82,140,.75)'; g.lineWidth = 7; g.beginPath(); g.arc(440, 750, 62, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(440, 750, 48, 0, 7); g.stroke();
-    g.fillStyle = 'rgba(60,82,140,.75)'; g.font = '700 22px Poppins'; g.textAlign = 'center'; g.fillText('BEHÖRDE', 440, 758);});
-  const dm = add(D, new THREE.PlaneGeometry(0.06, 0.0848), std('#ffffff', {map: doc, roughness: 0.85}), DOC_P.x - DESK.x, DTOP + 0.0012, DOC_P.z - DESK.z, false); dm.rotation.set(-PI / 2, 0, 0.06);
-  // gestrichelter Umriss: hier fehlt der Pass
-  const pp = tex(256, 352, (g, w, h) => {g.clearRect(0, 0, w, h); g.strokeStyle = RED; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.roundRect(10, 10, w - 20, h - 20, 22); g.stroke();
-    g.setLineDash([]); g.fillStyle = RED; g.font = '700 30px Poppins'; g.textAlign = 'center'; g.fillText('PASS', w / 2, h / 2 + 10);});
-  const pm = add(D, new THREE.PlaneGeometry(0.03, 0.0412), new THREE.MeshStandardMaterial({map: pp, transparent: true, roughness: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), 0.07, DTOP + 0.0013, 0.045, false);
-  pm.rotation.set(-PI / 2, 0, -0.08);
-  // Stempel und Stift
-  const sp = grp(D, -0.09, DTOP, 0.06); add(sp, new THREE.CylinderGeometry(0.012, 0.013, 0.008, 20), std('#2a2c31', {roughness: 0.4}), 0, 0.004, 0); add(sp, new THREE.CylinderGeometry(0.004, 0.006, 0.022, 14), std('#8a5a3a', {roughness: 0.5}), 0, 0.019, 0);
-  add(sp, new THREE.SphereGeometry(0.008, 14, 10), std('#8a5a3a', {roughness: 0.5}), 0, 0.033, 0);
-  const pen = add(D, new THREE.CylinderGeometry(0.0018, 0.0018, 0.05, 10), std('#1f3a66', {roughness: 0.3, metalness: 0.3}), 0.03, DTOP + 0.002, 0.07); pen.rotation.set(0, 0, PI / 2); pen.rotation.y = 0.5;
-  // Stuhl, Mitarbeiterin dahinter
-  add(D, rbox(0.09, 0.012, 0.09, 0.006), std('#2b2d33'), 0.0, 0.092, -0.2); add(D, rbox(0.09, 0.1, 0.012, 0.006), std('#2b2d33'), 0.0, 0.15, -0.25);
-  add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.085, 8), leg, 0, 0.045, -0.2);
-  const oh = makeHuman({seed: 611, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun', pose: 'sit'}); for (const k of ['shL', 'shR']) oh.J[k].rotation.x = -0.72; for (const k of ['elL', 'elR']) oh.J[k].rotation.x = -0.68;
-  const off = new THREE.Mesh(bake(oh), BMAT); off.position.set(0, 0, -0.2); off.rotation.y = 0.35; off.castShadow = true; D.add(off);   // Unterarme liegen auf dem Tisch
-  }   // kein Besucher vor dem Tisch: er stand beim Rückzug der Kamera groß im Bild
+const DESKM = makeDesk({THREE, HALL, V3, add, grp, rbox, std, tex, makeHuman, RED, PI, DESK, DTOP, DOC_P, TM, clamp, seg, eio, eo});   // kein Besucher vor dem Tisch
 
 // ---------- Station D: Säulen der Abschiebungen ----------
 const YEARS = [['2021', 11982], ['2022', 12945], ['2023', 16430], ['2024', 20084], ['2025', 22787]], H1 = [['1. Hj. 2025', 11807], ['1. Hj. 2026', 9663]];
@@ -322,7 +305,7 @@ function ghostAt(v) {const k = eio(seg(v, TM.fuenftel - 0.15, TM.fuenftel + 0.55
   GHOST.items.forEach((it, i) => {if (it.u >= k) {GHOST.m.setMatrixAt(i, Z0); return;} Mq.makeRotationZ(it.ang).setPosition(it.p); GHOST.m.setMatrixAt(i, Mq);}); GHOST.m.instanceMatrix.needsUpdate = true;
   GHOST.fillM.opacity = 0.16 * k; GHOST.fill.visible = k > 0.001; GHOST.k = eio(seg(v, TM.fuenftel - 0.35, TM.fuenftel + 0.05));}
 // Betrachter neben den Säulen
-person(HALL, 14.35, 0.5, PI - 0.9, {seed: 701, top: CASUAL[3], bag: 'roller', pose: 'hold'});
+person(HALL, 18.05, 0.55, 0.9 - PI, {seed: 701, top: CASUAL[3], bag: 'roller', pose: 'hold'});   // rechts neben dem letzten Balken, nicht im Weg der Kamera
 
 // ---------- Vorfeld, Flugzeuge, Fahrzeuge ----------
 const apTex = tex(1024, 1024, (g, w, h) => {const R = rng(31); g.fillStyle = '#a3a39f'; g.fillRect(0, 0, w, h);
@@ -365,89 +348,9 @@ function plane3D(par, o) {   // Flugzeug an Gate A, Rumpf entlang x, Bug bei +x 
   add(tw, new THREE.CylinderGeometry(0.62, 0.62, 0.06, 24), std('#f6f5f2'), 0, 4.73, 0);
   add(scene, new THREE.BoxGeometry(30, 0.9, 1.6), std('#e6e3dd'), 6, 0.27, -26);}
 
-// ---------- Station E: Sammelflug, Rumpf entlang z, Bug zum Terminal (+z), Kabine aufschneidbar ----------
+// ---------- Station E: Sammelflug (plane.js): detailliertes Flugzeug, Rumpf entlang z, Bug zum Terminal (+z), Kabine aufschneidbar, Treppe, Bundespolizei ----------
 const PEX = 19.6, PL = 5.9, PR = 0.4, FY = 0.78, NOSEZ = -5.0, PEZ = NOSEZ - PL / 2 - 0.62;   // Rumpfmitte
-const PLANE = grp(scene, PEX, -0.18, PEZ), ROOF = grp(PLANE), CABIN = grp(PLANE);
-const PBODY = std('#f6f6f4', {roughness: 0.32}), PBELLY = std('#e9e8e5', {roughness: 0.4}), PSTRIPE = std('#3d5a86', {roughness: 0.4}), PDARK = std('#22262d', {roughness: 0.25});
-const ROOFM = std('#f6f6f4', {roughness: 0.32, transparent: true, opacity: 1}), ROOFDARK = std('#22262d', {roughness: 0.25, transparent: true, opacity: 1});
-const half = (r, len, t0, tl, segs = 40) => {const gg = new THREE.CylinderGeometry(r, r, len, segs, 1, true, t0, tl); gg.rotateX(PI / 2); return gg;};
-add(PLANE, half(PR, PL, -PI / 2, PI), new THREE.MeshStandardMaterial({color: '#f6f6f4', roughness: 0.32, side: THREE.DoubleSide}), 0, FY, 0);
-add(ROOF, half(PR, PL, PI / 2, PI), ROOFM, 0, FY, 0);
-for (const sx of [-1, 1]) {const a = sx > 0 ? PI / 2 - 0.14 : -PI / 2 + 0.14 - 0.06; add(PLANE, half(PR + 0.0015, PL, a, 0.06, 4), PSTRIPE, 0, FY, 0, false);}
-// Kabinenfenster (gehören zum Dach)
-{const n = 30, wg = rbox(0.004, 0.044, 0.03, 0.0019), wm = new THREE.InstancedMesh(wg, ROOFDARK, 2 * n); let k = 0;
-  for (const sx of [-1, 1]) for (let i = 0; i < n; i++) {const y = 0.1, x = sx * Math.sqrt(PR * PR - y * y); MX.makeRotationZ(sx * Math.asin(y / PR)); MX.setPosition(x + sx * 0.0015, FY + y, PL / 2 - 0.5 - i * 0.152); wm.setMatrixAt(k++, MX);}
-  ROOF.add(wm);}
-// Bug mit Cockpitfenstern, Heck mit Leitwerk
-{const LN = 0.86, DR = 0.1, ng = new THREE.SphereGeometry(PR, 56, 32, 0, PI * 2, 0, PI / 2); ng.rotateX(PI / 2); ng.scale(1, 1, LN / PR);
-  const ps = ng.attributes.position, nn = ng.attributes.normal;
-  for (let i = 0; i < ps.count; i++) {const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i), n = V3(x / (PR * PR), y / (PR * PR), z / (LN * LN)).normalize();
-    nn.setXYZ(i, n.x, n.y, n.z + 2 * DR * z / (LN * LN) * n.y); ps.setY(i, y - DR * (z / LN) ** 2);}   // Spitze leicht abgesenkt, am Rumpf tangential
-  for (let i = 0; i < nn.count; i++) {const n = V3(nn.getX(i), nn.getY(i), nn.getZ(i)).normalize(); nn.setXYZ(i, n.x, n.y, n.z);}
-  add(PLANE, ng, PBODY, 0, FY, PL / 2);
-  const surf = (lx, ly) => {const f = z => (lx * lx + (ly + DR * (z / LN) ** 2) ** 2) / (PR * PR) + (z / LN) ** 2 - 1; let a = 0, b = LN; for (let k = 0; k < 40; k++) {const m = (a + b) / 2; if (f(m) < 0) a = m; else b = m;} return a;};
-  PLANE.updateMatrixWorld(true); for (const [lx, ly, ww] of [[-0.052, 0.15, 0.094], [0.052, 0.15, 0.094], [-0.15, 0.135, 0.088], [0.15, 0.135, 0.088], [-0.236, 0.11, 0.07], [0.236, 0.11, 0.07]]) {
-    const lz = surf(lx, ly), y0 = ly + DR * (lz / LN) ** 2, cw = add(PLANE, rbox(ww, 0.052, 0.004, 0.008), PDARK, lx, FY + ly, PL / 2 + lz + 0.0015, false);
-    const n0 = V3(lx / (PR * PR), y0 / (PR * PR), lz / (LN * LN)).normalize(), nrm = V3(n0.x, n0.y, n0.z + 2 * DR * lz / (LN * LN) * n0.y).normalize(); cw.lookAt(cw.getWorldPosition(V3(0, 0, 0)).add(nrm));}
-  const tg = new THREE.CylinderGeometry(0.07, PR, 1.7, 40, 1, true); tg.rotateX(-PI / 2); const pos = tg.attributes.position;
-  for (let i = 0; i < pos.count; i++) {const z = pos.getZ(i); pos.setY(i, pos.getY(i) + 0.2 * clamp((-z + 0.85) / 1.7) ** 1.6);} tg.computeVertexNormals();
-  add(PLANE, tg, PBODY, 0, FY, -PL / 2 - 0.85);
-  const fin = new THREE.Shape([[0, 0], [1.0, -0.08], [1.45, 1.2], [1.08, 1.2]].map(([a, b]) => new THREE.Vector2(a, b)));
-  const fg = new THREE.ExtrudeGeometry(fin, {depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2}); fg.translate(0, 0, -0.025); fg.rotateY(PI / 2);
-  add(PLANE, fg, std('#3d5a86', {roughness: 0.35}), 0, FY + PR - 0.08, -PL / 2 - 0.25);
-  for (const sx of [-1, 1]) {const hs = new THREE.Shape([[0, 0], [0, 0.62], [sx * 1.05, 0.95], [sx * 1.05, 0.62]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const hg = new THREE.ExtrudeGeometry(hs, {depth: 0.025, bevelEnabled: false}); hg.rotateX(-PI / 2); add(PLANE, hg, std('#f2f2f0', {roughness: 0.35, side: THREE.DoubleSide}), sx * 0.04, FY + 0.12, -PL / 2 - 0.9);
-    const ws = new THREE.Shape([[0, 0], [0, 1.3], [sx * 3.0, 1.85], [sx * 3.0, 1.45]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const wg = new THREE.ExtrudeGeometry(ws, {depth: 0.05, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 1}); wg.rotateX(-PI / 2);
-    add(PLANE, wg, std('#f2f2f0', {roughness: 0.35, side: THREE.DoubleSide}), sx * 0.2, FY - 0.3, 0.55);
-    const en = grp(PLANE, sx * 1.15, FY - 0.52, 0.72); add(en, new THREE.CylinderGeometry(0.17, 0.15, 0.68, 32), std('#eef0f2', {roughness: 0.3}), 0, 0, 0).rotation.x = PI / 2;
-    add(en, new THREE.CylinderGeometry(0.135, 0.135, 0.02, 32), std('#2a2c31', {roughness: 0.5}), 0, 0, 0.345).rotation.x = PI / 2; add(en, rbox(0.05, 0.16, 0.42, 0.02), std('#f2f2f0'), 0, 0.15, -0.1);
-    add(PLANE, new THREE.CylinderGeometry(0.02, 0.02, 0.4, 10), MM('#8a8d93', 0.3, {metalness: 0.7}), sx * 0.42, 0.28, -0.3);
-    for (const dz of [-0.07, 0.07]) add(PLANE, new THREE.CylinderGeometry(0.085, 0.085, 0.07, 20), MM('#1a1b1e', 0.8), sx * 0.42, 0.085, -0.3 + dz).rotation.z = PI / 2;}
-  add(PLANE, new THREE.CylinderGeometry(0.016, 0.016, 0.33, 10), MM('#8a8d93', 0.3, {metalness: 0.7}), 0, 0.225, PL / 2 - 0.1);
-  for (const dx of [-0.04, 0.04]) add(PLANE, new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), MM('#1a1b1e', 0.8), dx, 0.06, PL / 2 - 0.1).rotation.z = PI / 2;
-  // offene vordere Tür (links = +x) und Treppe
-  const dz = PL / 2 - 0.3, dlo = Math.acos(0.17 / PR), dhi = Math.acos(-0.19 / PR);
-  add(PLANE, half(PR + 0.002, 0.16, dlo, PI / 2 - dlo, 6), std('#1b1d22', {roughness: 0.9}), 0, FY, dz, false);
-  add(ROOF, half(PR + 0.002, 0.16, PI / 2, dhi - PI / 2, 6), ROOFDARK, 0, FY, dz, false);
-  const ST = grp(PLANE, 0.37, 0, dz), stm = std('#e8e6e1', {roughness: 0.5, metalness: 0.3}), top = FY - 0.17, stepH = top / 12;
-  add(ST, rbox(0.1, 0.012, 0.17, 0.003), stm, 0.05, top - 0.006, 0);
-  for (let i = 0; i < 12; i++) add(ST, rbox(0.075, 0.008, 0.16, 0.002), stm, 0.135 + i * 0.07, top - (i + 1) * stepH + 0.004, 0);
-  const a0 = V3(0.1, top, 0), a1 = V3(0.135 + 11 * 0.07 + 0.04, 0.0, 0), dir = a1.clone().sub(a0), len = dir.length(), rz = Math.atan2(-dir.x, dir.y);
-  for (const z of [-0.088, 0.088]) {const sd = add(ST, new THREE.BoxGeometry(0.014, len, 0.008), stm, (a0.x + a1.x) / 2, (a0.y + a1.y) / 2 - 0.01, z); sd.rotation.z = rz;
-    const rl = add(ST, new THREE.CylinderGeometry(0.0045, 0.0045, len, 8), stm, (a0.x + a1.x) / 2, (a0.y + a1.y) / 2 + 0.17, z); rl.rotation.z = rz;
-    for (let k = 0; k < 4; k++) {const u = (k + 0.5) / 4, px = a0.x + dir.x * u, py = a0.y + dir.y * u; add(ST, new THREE.CylinderGeometry(0.003, 0.003, 0.17, 6), stm, px, py + 0.085, z);}
-    add(ST, new THREE.CylinderGeometry(0.03, 0.03, 0.025, 14), MM('#1a1b1e', 0.8), a1.x - 0.03, 0.03, z * 1.25).rotation.x = PI / 2;}
-  for (const z of [-0.088, 0.088]) add(ST, new THREE.CylinderGeometry(0.004, 0.004, 0.17, 6), stm, 0.02, top + 0.085, z);}
-ROOF.traverse(m => {if (m.isMesh) m.castShadow = false;});
-// Kabine: Boden, 30 Reihen à 6 Sitze, 33 Abgeschobene zwischen je zwei Polizisten, dazu 9 weitere Polizisten
-const CFL = FY - 0.17;
-{const fw = 2 * Math.sqrt(PR * PR - 0.17 * 0.17); add(CABIN, new THREE.PlaneGeometry(fw, PL - 0.2), std('#d5d7db', {roughness: 0.9}), 0, CFL + 0.001, -0.05, false).rotation.x = -PI / 2;
-  add(CABIN, new THREE.PlaneGeometry(0.1, PL - 0.6), std('#aeb4bf', {roughness: 0.9}), 0, CFL + 0.002, -0.05, false).rotation.x = -PI / 2;}
-const SEATX = [-0.275, -0.185, -0.095, 0.095, 0.185, 0.275], ROW0 = PL / 2 - 0.62, RP = 0.152;
-add(CABIN, rbox(0.7, 0.25, 0.014, 0.005), std('#e9e8e5', {roughness: 0.7}), 0, CFL + 0.125, ROW0 + 0.115);   // Trennwand vor Reihe 1 (verdeckt die Beine der ersten Reihe)
-{const cush = rbox(0.084, 0.02, 0.08, 0.006), back = rbox(0.084, 0.13, 0.02, 0.008), seatM = std('#8593ab', {roughness: 0.8}), headM = std('#f1f2f4', {roughness: 0.8});
-  const n = 30 * 6, ci = new THREE.InstancedMesh(cush, seatM, n), bi = new THREE.InstancedMesh(back, seatM, n), hi = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.03, 0.006), headM, n); let k = 0;
-  for (let r = 0; r < 30; r++) for (const x of SEATX) {const z = ROW0 - r * RP; MX.makeTranslation(x, CFL + 0.085, z); ci.setMatrixAt(k, MX);
-    MX.makeRotationX(-0.16); MX.setPosition(x, CFL + 0.15, z - 0.05); bi.setMatrixAt(k, MX); MX.makeRotationX(-0.16); MX.setPosition(x, CFL + 0.2, z - 0.053); hi.setMatrixAt(k, MX); k++;}
-  for (const m of [ci, bi, hi]) {m.castShadow = true; m.receiveShadow = true; CABIN.add(m);}}
-const SEATED = (() => {const dep = [], pol = []; let row = 0, side = 0;
-  for (let i = 0; i < 33; i++) {const base = side ? 3 : 0; pol.push([row, base]); dep.push([row, base + 1]); pol.push([row, base + 2]); side ^= 1; if (!side) row++;}
-  const rest = []; for (let r = row; rest.length < 9; r++) for (let s = (r === row ? 3 * side : 0); s < 6 && rest.length < 9; s++) rest.push([r, s]);
-  return {dep, pol: pol.concat(rest)};})();
-const VAR = (arr, specs) => {const groups = specs.map(o => ({o, list: []})); arr.forEach((p, i) => groups[i % specs.length].list.push(p)); return groups;};
-const DEPV = VAR(SEATED.dep, [{seed: 801, top: '#d2c3a6', pants: '#5a5f66'}, {seed: 802, top: '#8a6a4a', pants: '#2a2f3a'}, {seed: 803, top: '#9aa58a', pants: '#3b3631'}, {seed: 804, top: '#b46a4a', pants: '#24364f', hairStyle: 'long'}, {seed: 805, top: '#e5e0d6', pants: '#4a4038'}, {seed: 806, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun'}]);
-const POLV = VAR(SEATED.pol, [{seed: 821, ...POLICE}, {seed: 822, ...POLICE, hairStyle: 'bun'}, {seed: 823, ...POLICE, hair: '#a8a29a'}]);
-for (const g of [...DEPV, ...POLV]) {const geo = bake(makeHuman({...g.o, lod: 0.55, pose: 'sit'})), m = new THREE.InstancedMesh(geo, BMAT, g.list.length);
-  g.list.forEach(([r, s], i) => {MX.makeTranslation(SEATX[s], CFL, ROW0 - r * RP - 0.012); m.setMatrixAt(i, MX);}); m.castShadow = true; m.receiveShadow = true; CABIN.add(m);}
-const DEP_C = (() => {let x = 0, z = 0; SEATED.dep.forEach(([r, s]) => {x += SEATX[s]; z += ROW0 - r * RP;}); return V3(PEX + x / 33, -0.18 + CFL + 0.2, PEZ + z / 33);})();
-// Polizeifahrzeuge an der Treppe
-function van(x, z, ry) {const g = grp(scene, x, -0.18, z); g.rotation.y = ry; const wb = std('#f4f4f2', {roughness: 0.35}), bl = std('#2c4a8a', {roughness: 0.4});
-  add(g, rbox(0.4, 0.17, 0.17, 0.03), wb, 0, 0.13, 0); add(g, rbox(0.12, 0.1, 0.16, 0.02), wb, 0.25, 0.1, 0); add(g, new THREE.BoxGeometry(0.52, 0.025, 0.172), bl, 0.04, 0.1, 0);
-  add(g, rbox(0.06, 0.06, 0.15, 0.01), std('#2a3240', {roughness: 0.15}), 0.27, 0.17, 0); for (const sx of [-0.1, 0.06]) add(g, new THREE.PlaneGeometry(0.1, 0.05), std('#2a3240', {roughness: 0.15}), sx, 0.18, 0.0855, false);
-  add(g, rbox(0.06, 0.012, 0.05, 0.004), glow('#4a7dff', 1.2), 0.05, 0.222, 0);
-  for (const sx of [-0.12, 0.22]) for (const sz of [-0.075, 0.075]) add(g, new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), MM('#1a1b1e', 0.8), sx, 0.035, sz).rotation.x = PI / 2;}
-van(PEX + 1.55, NOSEZ + 0.3, -0.25); van(PEX + 1.95, NOSEZ - 0.4, -0.15);
+const {PLANE, ROOF, CABIN, ROOFM, ROOFDARK, ROOFMATS, CFL, SEATX, ROW0, RP, SEATED, DEP_C} = buildStationE({scene, makeHuman, bake, BMAT, POLICE, PEX, PL, PR, FY, NOSEZ, PEZ});
 
 // ---------- Fußgänger: geschlossene Runde hinter den Stationen (nicht vor den Hauptobjekten) ----------
 const LOOP = (() => {const xa = -3.2, xb = 14.2, za = -0.7, zb = -0.45, r = (zb - za) / 2, zc = (za + zb) / 2, L1 = xb - xa, La = PI * r, L = 2 * L1 + 2 * La;
@@ -500,36 +403,46 @@ const LED_R = 0.0165, D_LED = 0.44, D_TOK = D_LED * TOK_R / LED_R;
 // Match-Cut 2: Stein-Raster (Abstand 0,14) → Koffer-Raster (Abstand 0,10) in gleicher Bildteilung
 const D_GRID = 1.55, D_CASE = D_GRID * SPX / 0.14;
 // Match-Cut 3: durchs Fenster auf den Bug → draußen auf derselben Sichtlinie, Bildgröße über die Brennweite gehalten
-const CAM_IN = V3(19.3, 1.55, 4.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.length(), NOSE_AZ = Math.atan2(NV.x, NV.z) * 180 / PI, NOSE_EL = Math.asin(NV.y / D_IN) * 180 / PI;
-const FOV_IN = 14, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
+const CAM_IN = V3(19.67, 0.95, 0.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.length(), NOSE_AZ = Math.atan2(NV.x, NV.z) * 180 / PI, NOSE_EL = Math.asin(NV.y / D_IN) * 180 / PI;
+const FOV_IN = 18, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
 const T1 = TM.mehr, T2 = TM.ausreise, T3 = TM.billig;
 const SHOTS = [
+  // eine durchgehende Fahrt durch die Halle: Tafel → Spielsteine → Tore → Koffer → Schreibtisch → Balken → Blick aufs Flugzeug
   [K(0, HB.t, -17, 7, HB.d), K(TM.und - 0.1, HB.t, -14.5, 6, HB.d * 0.97), K(TM.hafen + 0.75, HOOK.t, -12, 5, HOOK.d), K(8.8, HOOK.t.clone().lerp(ROW5, 0.35), -9, 4, HOOK.d * 0.93), K(12.5, HOOK.t.clone().lerp(ROW5, 0.6), -6, 3.5, HOOK.d * 0.86, 30, 0),
-    K(13.65, boardPt(14, 6), -9, 3, 4.6, 30, 0.001), K(T1 - 0.35, LED6, -24, 2, D_LED * 1.02, 30, 0.02), K(T1, LED6, -25, 2, D_LED, 30, 0.02)],
-  [K(T1, TK, 0, 89, D_TOK, 30, 0.008), K(T1 + 0.6, TK, -2, 88.5, D_TOK * 1.05, 30, 0.008), K(18.9, V3(5.0, 0.02, 1.35), -58, 41, 4.3, 30, 0.002),
-    K(TM.in21 + 0.5, V3(4.7, 0.02, 1.5), -52, 42, 3.1, 30, 0.0025), K(TM.andere - 0.5, V3(4.95, 0.02, 1.45), -56, 40, 3.3, 30, 0.002),
-    K(TM.andere + 2.3, V3(7.0, 0.24, 0.7), -48, 30, 3.3, 30, 0.0015), K(TM.flug - 0.7, V3(7.1, 0.24, 0.72), -52, 30, 3.2, 30, 0.0015), K(TM.flug + 0.45, V3(8.85, 0.24, 0.76), -56, 32, 3.3, 30, 0.0015),
-    K(TM.flug + 1.3, V3(9.05, 0.2, 0.8), -62, 40, 3.1, 30, 0.0012),
-    K(T2 - 0.5, GRIDC, -88, 80, D_GRID * 1.1, 30, 0.0006), K(T2, GRIDC, -90, 88, D_GRID, 30, 0.0008)],
-  [K(T2, SCA, -90, 88, D_CASE, 30, 0.002), K(T2 + 0.55, SCA, -88, 87.5, D_CASE * 1.04, 30, 0.002), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001),
-    K(TM.ihre - 0.6, V3(11.8, 0.06, 1.06), -44, 38, 3.7, 30, 0.001), K(TM.ihre + 0.55, V3(12.85, 0.08, 1.02), -36, 34, 5.0, 30, 0), K(TM.ihre + 2.0, DOC_P.clone().add(V3(0, 0.065, 0)), -20, 32, 0.98, 30, 0.05, DOC_P), K(TM.abgeschoben - 0.9, DOC_P.clone().add(V3(0, 0.06, 0)), 6, 28, 0.92, 30, 0.05, DOC_P),
-    K(TM.abgeschoben + 0.9, V3(14.35, 0.3, 1.0), -24, 22, 5.6, 30, 0), K(TM.abgeschoben + 2.4, V3(16.1, 0.55, 1.0), -38, 14, 5.0, 30, 0), K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
-    K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0.0015)],
+    K(TM.fast2 + 1.45, HOOK.t.clone().lerp(ROW5, 0.7), -7.8, 4.3, HOOK.d * 0.79, 30, 0),
+    // Tafel → Spielsteine: ruhige Kranfahrt nach rechts, ohne an die Schrift heranzufahren und unter den Deckenträgern
+    K(15.9, V3(2.6, 0.62, 0.9), -40, 20, 6.0, 30, 0.0005), K(17.9, V3(4.8, 0.02, 1.45), -77, 37, 4.55, 30, 0.002),
+    // Spielsteine hochkant: Blick von der Ausländerbehörde die Bahn entlang, die ganze 21.341-Gruppe im Bild
+    K(19.6, V3(4.74, 0.02, 1.47), -78.5, 35.5, 4.6, 30, 0.002), K(TM.in21 + 0.6, V3(4.58, 0.02, 1.52), -80, 34, 4.75, 30, 0.0022), K(TM.andere - 0.5, V3(4.6, 0.02, 1.5), -81.5, 33.5, 4.7, 30, 0.0022),
+    // langsam die Bahn entlang nach vorn zu den Toren
+    K(TM.andere + 2.0, V3(7.0, 0.18, 0.62), -73, 30, 3.62, 30, 0.0015), K(TM.flug - 0.8, V3(7.25, 0.18, 0.62), -71, 29.5, 3.58, 30, 0.0015), K(TM.flug + 0.6, V3(8.8, 0.2, 0.7), -68, 30.5, 3.3, 30, 0.0015),
+    // weiter zu den Koffern, ohne Schnitt
+    K(T2 + 0.3, V3(10.4, 0.1, 1.0), -61, 37, 3.7, 30, 0.001), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001), K(TM.duldung - 0.45, V3(11.82, 0.06, 1.06), -45, 38, 3.7, 30, 0.001),
+    // Koffer → Schreibtisch: weiter Bogen, Kofferfeld und Tisch sind kurz zusammen im Bild statt leerem Boden
+    K(TM.duldung + 0.4, V3(12.3, 0.07, 1.04), -41, 36, 3.5, 30, 0.001), K(TM.ihre + 0.12, V3(13.05, 0.1, 1.02), -34, 33, 2.55, 30, 0.004),
+    // Schreibtisch halbnah, damit der Stempel bei „ausgesetzt“ gut zu sehen ist, dann langsam auf die Duldung
+    K(TM.ihre + 0.85, V3(13.6, 0.13, 1.0), -28, 30, 1.6, 30, 0.012), K(TM.pass - 0.3, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -18, 32, 0.74, 30, 0.035, DOC_P), K(TM.abgeschoben - 0.8, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -11, 30, 0.68, 30, 0.035, DOC_P),
+    // Schreibtisch → Balken: die Kamera hebt sich und schaut die Reihe entlang, die Balken stehen direkt hinter dem Tisch, dann schwenkt sie auf die Balken
+    K(TM.abgeschoben + 0.5, V3(14.3, 0.2, 1.0), -80, 22, 2.4, 30, 0.003), K(TM.abgeschoben + 2.2, V3(16.0, 0.55, 1.0), -52, 15, 5.0, 30, 0),
+    K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
+    K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0)],
   [K(T3, NOSE, NOSE_AZ, NOSE_EL, D_OUT, FOV_OUT, 0), K(T3 + 2.8, NOSE.clone().add(V3(0.1, 0.06, -0.5)), -8, 14, 4.8, 34, 0), K(TM.n518 + 0.5, V3(PEX, 0.5, PEZ + 0.8), 8, 40, 8.5, 32, 0),
     K(TM.an - 1.4, V3(PEX, 0.45, PEZ + 0.9), 2, 74, 10.4, 30, 0), K(TM.an + 0.4, V3(PEX, 0.42, PEZ + 0.95), 0, 88, 10.2, 30, 0), K(TM.liegt - 0.2, V3(PEX, 0.42, PEZ + 1.0), 0, 88.5, 10.0, 30, 0),
     K(TM.schreib, V3(PEX, 0.45, PEZ + 0.35), -4, 86, 10.6, 30, 0), K(END_V, V3(PEX, 0.45, PEZ + 0.2), -9, 85, 11.6, 30, 0)]];
-const SHOT_T = [0, T1, T2, T3, 1e9];
+const SHOT_T = [0, T3, 1e9];
 // monotone kubische Interpolation je Kanal (keine Überschwinger, an Einstellungsgrenzen Stillstand)
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
   let i = 0; while (t > ts[i + 1]) i++; const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u;
   return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * m[i + 1];}
-function camKeyAt(v) {const si = SHOT_T.findIndex((t, i) => v >= t && v < SHOT_T[i + 1]), ks = SHOTS[Math.max(0, Math.min(3, si))], ts = ks.map(k => k.t);
+function camKeyAt(v) {const si = SHOT_T.findIndex((t, i) => v >= t && v < SHOT_T[i + 1]), ks = SHOTS[Math.max(0, Math.min(SHOTS.length - 1, si))], ts = ks.map(k => k.t);
   const f = g => mono(ts, ks.map(g), v);
   return {tg: V3(f(k => k.tg.x), f(k => k.tg.y), f(k => k.tg.z)), az: f(k => k.az), el: f(k => k.el), d: Math.exp(f(k => Math.log(k.d))), fov: f(k => k.fov), ap: f(k => k.ap),
     foc: V3(f(k => k.foc.x), f(k => k.foc.y), f(k => k.foc.z)), shot: si};}
-function camAt(v) {const k = camKeyAt(v), A = k.az * PI / 180, E = k.el * PI / 180;
+const CAMQ = Q.get('cam') ? Q.get('cam').split(',').map(Number) : null;   // Prüfkamera: ?cam=x,y,z,az,el,d[,fov]
+function camAt(v) {const k = camKeyAt(v); if (CAMQ) {k.tg = V3(CAMQ[0], CAMQ[1], CAMQ[2]); k.az = CAMQ[3]; k.el = CAMQ[4]; k.d = CAMQ[5]; k.fov = CAMQ[6] || 30; k.ap = 0; k.foc = k.tg;}
+  const A = k.az * PI / 180, E = k.el * PI / 180;
   cam.position.copy(k.tg).add(V3(Math.cos(E) * Math.sin(A), Math.sin(E), Math.cos(E) * Math.cos(A)).multiplyScalar(k.d)); cam.fov = k.fov;
   cam.near = clamp(0.03 * k.d, 0.004, 0.5); cam.far = 400; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(k.tg); cam.updateMatrixWorld(); return k;}
 
@@ -564,16 +477,18 @@ const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebunge
   [TM.an - 0.05, TM.liegt - 0.3, 'num', '33 + 75<small>Abgeschobene und Bundespolizisten an Bord</small>'],
   [TM.liegt - 0.05, OUT0 + 0.3, 'title', 'Bei der Abschiebung selbst oder schon davor?<small>Schreib deine Meinung in die Kommentare.</small>']];
 const mkLab = (html, cls = '') => {const d = document.createElement('div'); d.className = 'lab ' + cls; d.innerHTML = html; $('ov').appendChild(d); return d;};
-const LAB = {grund: mkLab('Gründe: nicht erfasst'), pap: mkLab('ungültige Papiere'), med: mkLab('medizinische Gründe'), bef: mkLab('Beförderung verweigert'),
+const RD = '<i style="background:#E01E2B"></i>';
+const LAB = {grund: mkLab(RD + 'Gründe nicht erfasst'), pap: mkLab(RD + 'ungültige Papiere'), med: mkLab(RD + 'medizinische Gründe'), bef: mkLab(RD + 'Beförderung verweigert'),
   dul: mkLab('<i style="background:#5d82ad"></i>Duldung'), ohne: mkLab('<i style="background:#8a8d93"></i>ohne Duldung'), pass: mkLab('Pass fehlt'),
   cta: mkLab('<i class="plus">+</i>Folgen', 'cta'), m18: mkLab('−18 %', 'm18'), dep: mkLab('<i style="background:#d2c3a6"></i>33 Abgeschobene'), pol: mkLab('<i style="background:#1f2b44"></i>75 Bundespolizisten')};
 const _wp = V3(0, 0, 0), edgeFade = o => {o.getWorldPosition(_wp).project(cam); const x = (_wp.x + 1) / 2 * W, y = (1 - _wp.y) / 2 * H; return seg(Math.min(x, W - x), 45, 140) * (1 - seg(y, 1330, 1395)) * (_wp.z < 1 ? 1 : 0);};
-function place(d, p, a, dy = 16, al = 'c') {const q = p.clone().project(cam), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
+function place(d, p, a, dy = 44, al = 'c') {const q = p.clone().project(cam), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
   a *= (1 - seg(y - dy, 1290, 1370)) * seg(Math.min(x, W - x), 20, 90);   // nie in die Untertitelzeile oder über den Bildrand rutschen
   d.style.visibility = a > 0.002 ? 'visible' : 'hidden'; if (a <= 0.002) return;
   const w = d.offsetWidth, off = al === 'l' ? w - 34 : al === 'r' ? 34 : w / 2;
   const x0 = clamp(x - off, 50, W - 50 - w); d.style.setProperty('--px', (x - x0) + 'px');
-  d.style.opacity = a; d.style.transform = `translate(${x0}px, ${y - d.offsetHeight - dy - 10 * (1 - a)}px)`;}
+  const ly = dy + 10 * (1 - a); d.style.setProperty('--lh', ly + 'px');
+  d.style.opacity = a; d.style.transform = `translate(${x0}px, ${y - d.offsetHeight - ly}px)`;}
 const SRCS = [[2.5, T2 - 0.3, 'Quelle: Bundespolizei, Bundesregierung · Stand 2025 · Modell vereinfacht'], [T2, TM.abgeschoben - 0.3, 'Quelle: BT-Drucksache 21/7371 · Stand Ende 2025 · Modell vereinfacht'],
   [TM.abgeschoben, T3 - 0.3, 'Quelle: Bundestag (hib 112/2026, BT-Drs. 21/7637) · Modell vereinfacht'], [T3, OUT0, 'Quelle: BT-Drucksache 21/5562 · Modell vereinfacht']];
 const SUBS = (() => {const groups = [['', 6], ['', 3], ['Und meistens nicht am Flughafen.', 5], ['2025 hat die Bundespolizei', 4],
@@ -610,6 +525,9 @@ function setT(v) {
   sunFollow(k.tg, clamp(k.d * 0.8, 2.2, 18));
   if (k.ap > 1e-5 && !Q.has('noap')) {bokeh.enabled = true; bokeh.uniforms.nearClip.value = cam.near; bokeh.uniforms.farClip.value = cam.far; bokeh.uniforms.focus.value = cam.position.distanceTo(k.foc); bokeh.uniforms.aperture.value = k.ap;} else bokeh.enabled = false;
   BOARD.setT(v); tokensAt(v); dashAt(v); casesAt(v); walkersAt(v); ghostAt(v);
+  DESKM.update(v);
+  // Kamera steht kurz vor T3 direkt vor einer Scheibe: Glasschleier ausblenden, damit der Schnitt nach draußen nahtlos ist
+  GLASS.opacity = 0.12 * (1 - eio(seg(v, T3 - 0.7, T3 - 0.08)));
   {const pu = Math.sin(PI * seg(v, TM.scheitern, TM.scheitern + 0.5)); if (pu > 0) for (const l of BOARD.leds) l.m.emissiveIntensity *= 1 + 1.6 * pu;}
   $('shade2').style.opacity = eio(seg(v, TM.andere - 0.4, TM.andere + 0.2)) * (1 - eio(seg(v, TM.ihre - 0.2, TM.ihre + 0.4)));
   // Säulen wachsen nacheinander, die Halbjahre später
@@ -618,7 +536,7 @@ function setT(v) {
   for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); if (o === b.yl) {o.material.opacity = e; o.visible = e > 0.01;} else {o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}}
   GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k * edgeFade(GHOST.vw); GHOST.vw.visible = GHOST.vw.material.opacity > 0.01;
   // Dach der Kabine hebt sich ab
-  const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; ROOFM.opacity = ROOFDARK.opacity = 1 - ro; ROOF.visible = ro < 0.995; ROOFM.depthWrite = ROOFDARK.depthWrite = ro < 0.02;
+  const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; for (const m of ROOFMATS) m.opacity = 1 - ro; ROOF.visible = ro < 0.995; for (const m of ROOFMATS) m.depthWrite = ro < 0.02;
   CABIN.visible = ro > 0.001 || v > TM.an + 3;
   // Kopfzeile oben
   const hh = HEAD.find(q => v >= q[0] && v < q[1]);
@@ -626,19 +544,19 @@ function setT(v) {
     const i_ = eo(seg(v, hh[0], hh[0] + 0.35)), o_ = eio(seg(v, hh[1] - 0.3, hh[1])); el.style.opacity = i_ * (1 - o_); el.style.transform = `translateY(${12 * (1 - i_) - 12 * o_}px)`;} else el.style.opacity = 0;}
   // Etiketten
   scene.updateMatrixWorld();
-  place(LAB.grund, V3(4.68, 0.02, 1.87), eo(seg(v, TM.warum - 0.1, TM.warum + 0.25)) * (1 - eio(seg(v, TM.andere - 0.4, TM.andere - 0.1))), 18);
-  place(LAB.pap, V3(6.84, 0.05, 0.8), eo(seg(v, TM.papiere - 0.05, TM.papiere + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 74, 'r');
-  place(LAB.med, V3(6.84, 0.05, 0.8), eo(seg(v, TM.medi - 0.05, TM.medi + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 14, 'r');
-  place(LAB.bef, V3(8.74, 0.05, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, TM.flug + 1.0, TM.flug + 1.3))), 16, 'l');
-  place(LAB.dul, V3(SCX0 + 0.75, CASEH + 0.08, SCZ0 + 0.44), eo(seg(v, TM.mehr2 + 0.9, TM.mehr2 + 1.2)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 14);
-  place(LAB.ohne, V3(SCX0 + 1.8, CASEH + 0.08, SCZ0 + 0.4), eo(seg(v, TM.mehr2 + 1.2, TM.mehr2 + 1.5)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 14);
-  place(LAB.pass, V3(DESK.x + 0.07, DTOP + 0.01, DESK.z + 0.045), eo(seg(v, TM.pass - 0.05, TM.pass + 0.3)) * (1 - eio(seg(v, TM.abgeschoben - 0.6, TM.abgeschoben - 0.3))), 22);
+  place(LAB.grund, V3(4.68, 0.03, 1.88), eo(seg(v, TM.warum - 0.1, TM.warum + 0.25)) * (1 - eio(seg(v, TM.andere - 0.4, TM.andere - 0.1))));
+  place(LAB.pap, V3(6.84, 0.03, 0.8), eo(seg(v, TM.papiere - 0.05, TM.papiere + 0.3)) * (1 - eio(seg(v, TM.medi - 0.4, TM.medi - 0.12))), 44, 'r');
+  place(LAB.med, V3(6.84, 0.03, 0.8), eo(seg(v, TM.medi - 0.05, TM.medi + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 44, 'r');
+  place(LAB.bef, V3(8.74, 0.03, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, TM.flug + 1.0, TM.flug + 1.3))), 44, 'l');
+  place(LAB.dul, V3(SCX0 + 0.75, CASEH + 0.08, SCZ0 + 0.44), eo(seg(v, TM.mehr2 + 0.9, TM.mehr2 + 1.2)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 44);
+  place(LAB.ohne, V3(SCX0 + 1.8, CASEH + 0.08, SCZ0 + 0.4), eo(seg(v, TM.mehr2 + 1.2, TM.mehr2 + 1.5)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 44);
+  place(LAB.pass, V3(DESK.x + 0.07, DTOP + 0.01, DESK.z + 0.045), eo(seg(v, TM.pass - 0.05, TM.pass + 0.3)) * (1 - eio(seg(v, TM.abgeschoben - 0.6, TM.abgeschoben - 0.3))), 44);
   place(LAB.m18, V3(17.6, GHOST.top + 0.06, CH_Z), eo(seg(v, TM.fuenftel - 0.1, TM.fuenftel + 0.25)) * (1 - eio(seg(v, TM.wenn + 0.3, TM.wenn + 0.6))), 14);
   {const a = eo(seg(v, TM.folg - 0.15, TM.folg + 0.2)) * (1 - eio(seg(v, TM.uns + 0.5, TM.uns + 0.8))), c = LAB.cta, pop = backC(seg(v, TM.folg - 0.15, TM.folg + 0.3), 1.6);
     c.style.visibility = a > 0.002 ? 'visible' : 'hidden'; c.style.opacity = a; c.style.setProperty('--px', '-999px');
     c.style.transform = `translate(${(W - c.offsetWidth) / 2}px, ${1185 - 16 * (1 - a)}px) scale(${0.85 + 0.15 * pop})`;}
-  place(LAB.dep, DEP_C.clone().add(V3(0.0, 0, 0.6)), eo(seg(v, TM.n33 - 0.05, TM.n33 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 14, 'r');
-  place(LAB.pol, DEP_C.clone().add(V3(0.0, 0, -0.6)), eo(seg(v, TM.n75 - 0.05, TM.n75 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 14, 'l');
+  place(LAB.dep, DEP_C.clone().add(V3(0.0, 0, 0.6)), eo(seg(v, TM.n33 - 0.05, TM.n33 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'r');
+  place(LAB.pol, DEP_C.clone().add(V3(0.0, 0, -0.6)), eo(seg(v, TM.n75 - 0.05, TM.n75 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'l');
   // Untertitel und Quelle
   const si = SUBS.findIndex(q => v >= q[0] && v < q[1]), sb = SUBS[si], st_ = sb ? sb[2] : '';
   const jA = sb && si > 0 && sb[0] - SUBS[si - 1][1] < 0.001, jB = sb && si < SUBS.length - 1 && SUBS[si + 1][0] - sb[1] < 0.001; if (st_ !== lastSub) {subEl.textContent = st_; lastSub = st_;}

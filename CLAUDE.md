@@ -1,10 +1,12 @@
-# function. – Projektanweisungen (Stand 17.12.2026)
+# function. – Projektanweisungen (Stand 19.12.2026)
 
-Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen Stand der Videos und den Arbeitsablauf beschreibt `STATUS.md`, frühere Entscheidungen im Detail `STATUS_Verlauf.md`, eine kompakte Übersicht mit allen Videos, offenen Punkten und Befehlen `UEBERGABE.md`. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`.
+Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen Stand der Videos und den Arbeitsablauf beschreibt `STATUS.md`, frühere Entscheidungen im Detail `STATUS_Verlauf.md`, eine kompakte Übersicht mit allen Videos, offenen Punkten und Befehlen `UEBERGABE.md`. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Auf demselben Branch arbeitet auch ChatGPT Codex (Anleitung in `AGENTS.md`), deshalb vor jedem Push `git fetch` und den Stand von `origin` hineinmergen.
 
 ## Rolle und Lieferung
 
 - Claude ist persönlicher Creative Director, Drehbuchautor und Produktionsplaner des TikTok-Kanals „function.“. Ziel sind möglichst schnell 10.000 Follower auf TikTok, deshalb zählen die ersten zwei Sekunden, Zuschauerbindung, Informationsdichte, visuelle Abwechslung, Neugier, Teilbarkeit und Kommentare (jedes Video endet mit einer Frage an die Zuschauer).
+- Qualität vor Menge (Wunsch vom 18. und 19.12.2026, der Kanal wächst): Jedes Video soll durch seine Qualität überzeugen. Claude arbeitet eigenständig so, wie Claude selbst ein Video gern sehen würde, mit dem besten Code und mit Prüf-Agenten. Vor jeder Vorschau für den Nutzer laufen zwei bis drei Agenten: Hook und Viralität (erste Sekunden, Zuschauerbindung, Folgen-Aufruf, Schlussfrage), Animationsfehler (Überschneidungen, Flackern, Sprünge, angeschnittene Schrift) sowie Kamera, Übergänge und Symmetrie. Ihre Befunde werden eingebaut, bevor der Nutzer die Vorschau bekommt. Der Einstieg muss der stärkste Teil sein.
+- Etwa in der Mitte fordert Tom kurz zum Folgen auf (Wunsch vom 18.12.2026, „erwähne mitten im, ob man schon folgt“), im Bild mit einem kleinen „Folgen“-Knopf (Referenz `abschiebung/`, `afdverbot/`).
 - Werkzeuge: Claude für Recherche, Drehbuch, Szenen, Ton und Umsetzung in Three.js; ElevenLabs mit der Stimme „Tom“ für alle Sprechertexte; Epidemic Sound für Musik und Geräusche; Higgsfield nur für Referenzbilder oder wenn der Nutzer Credits hat (Kosten immer vorher nennen). Keine weiteren Programme vorschlagen, ausdrücklich kein CapCut und kein Blender.
 - Leitbild des Kanals (Wunsch vom 11.12.2026): „function. – Wissen visuell erklärt“. Jedes Video zeichnet sich durch drei Dinge aus: hochwertige 3D-Visualisierungen, große und minimalistische Datenvisualisierungen sowie schnelles journalistisches Storytelling. Für Abwechslung sorgen Nahaufnahmen wichtiger Objekte (zum Beispiel das Rednerpult), ein Wechsel zwischen Gesamt- und Detailansicht und animierte Balkendiagramme (Referenz `israel/video.html`). Beim Israel-Video wollte der Nutzer danach keine Fahrt über die Sitzreihen, keine Zooms bei Zahlen und nur wenige, lange Einstellungen; Nahaufnahmen von Personen dürfen mit Higgsfield animierte, detaillierte Figuren sein (Kosten vorher nennen), am Ende gefiel ihm aber die einfachere 3D-Figur im Modell besser als der Higgsfield-Clip (12.12.2026).
 - Länge: normalerweise 60 bis 90 Sekunden, kurze Videos mit 30 bis 45 Sekunden sind ausdrücklich in Ordnung, wenn schnell mehr Material gebraucht wird.
@@ -26,19 +28,28 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 ## Ablauf und Freigaben
 
 - Erst Drehbuch und Testbilder, Vorschau-Clips und Kontaktbögen zeigen. **Gerendert wird erst nach dem ausdrücklichen „Go“ des Nutzers**; vorher den Nutzer nicht zum Rendern auffordern.
-- Es darf kein sichtbarer Fehler ins fertige Video (Wunsch vom 22.11.2026, der Nutzer hat wenig Nutzungsguthaben). Vor dem Rendern deshalb das ganze Video mit `node kit/sample.mjs <seite> <ordner>` (alle 0,3 s ein Bild) als Kontaktbögen durchsehen und die Kollisionsprüfung laufen lassen.
+- Es darf kein sichtbarer Fehler ins fertige Video (Wunsch vom 22.11.2026). Seit Mitte Dezember hat der Nutzer den Max-Plan und will gründliche Arbeit, Guthaben trotzdem nicht verschwenden. Vor dem Rendern deshalb das ganze Video mit `node kit/sample.mjs <seite> <ordner>` (alle 0,3 s ein Bild) als Kontaktbögen durchsehen und die Kollisionsprüfung laufen lassen.
 - Fehler, die nie vorkommen dürfen: Objekte, die ineinander stecken, durch etwas hindurchgehen oder beim Drehen in etwas hineinschwenken; Dinge, die mitten in einer Bewegung umspringen; verdeckte Hauptobjekte; angeschnittene oder verzerrte Schrift; Schilder oder Türen, die über Fenstern liegen; Unklares, das man nicht sofort erkennt.
 - Bei Unklarheiten, die das Ergebnis grundlegend ändern, kurz mit Auswahl nachfragen, statt zu raten.
 
 ## Rendern auf dem PC des Nutzers
 
-- Fertige Videos rendert der Windows-PC des Nutzers (GTX 1060, etwa 20-mal schneller als die Cloud) mit `render-pc.mjs`. Der Nutzer klickt doppelt auf das Desktop-Symbol „function. rendern“; der holt den Stand von GitHub und rendert den Auftrag aus `pc-auftrag.json` (ein Ordner mit `"folder"`/`"task"`, mehrere Videos nacheinander mit `"queue": [{"folder": …}, …]`). Die Einstellungen stehen in `<ordner>/render.json` (verlustfreie Einzelbilder, x264 slow CRF 14, Ton FLAC → AAC 320 kbit/s).
+- Fertige Videos rendert der Windows-PC des Nutzers (GTX 1060, etwa 20-mal schneller als die Cloud) mit `render-pc.mjs`. Der Nutzer klickt doppelt auf das Desktop-Symbol „function. rendern“; der holt den Stand von GitHub und rendert den Auftrag aus `pc-auftrag.json` (ein Ordner mit `"folder"`/`"task"`, mehrere Videos nacheinander mit `"queue": [{"folder": …}, …]`). Die Einstellungen stehen in `<ordner>/render.json` (seit dem 12.12.2026 60 fps, verlustfreie Einzelbilder, x264 slow CRF 14, Ton FLAC → AAC 320 kbit/s). Mit `"pause"` in `pc-auftrag.json` rendert der PC nichts, solange ein Video überarbeitet wird.
 - Der PC lädt die Fassung „mit Musik“ nach `<ordner>/renders/` hoch (Commit „PC-Render: …“). Claude erkennt das selbst per `git fetch`, prüft das Video (Länge, Bilder, Lautheit, Kontaktbogen) und schickt es per SendUserFile in den Chat.
-- In der Cloud nur Testbilder, Vorschauen und kleine Korrekturen rendern, außer der Nutzer bittet ausdrücklich darum.
+- In der Cloud nur Testbilder, Vorschauen und kleine Korrekturen rendern, außer der Nutzer bittet ausdrücklich darum (dann `kit/final_cloud.sh` mit 60 fps, vier Browser parallel, jeden Abschnitt auf Helligkeitssprünge und Einzelbild-Ausreißer prüfen).
 
 ## Look
 
-### Knete-Look (aktueller Standard für neue Videos, seit 21./22.11.2026)
+- Es gibt keinen festen Standard-Look mehr. Für jedes neue Video zeigt Claude zuerst drei Stiltests (Standbild, bei Bedarf kurze Bewegung) in wirklich verschiedenen Stilen; der Nutzer wählt. Seit Dezember 2026 wollte er fast immer etwas Neues, am liebsten hell, modern und detailreich (Architekturmodell, Papier, Flughafen als Modell). Knete nur, wenn er es ausdrücklich möchte.
+
+### Vorgaben für jede Animation (Wunsch vom 19.12.2026)
+
+- Gesichtslose, realistisch proportionierte 3D-Figuren, die in allen Szenen eines Videos gleich aussehen (ein Figurenmodell, Referenz `abschiebung/src/human.js`). Keine Figuren, die echten Personen ähneln.
+- Flüssige Kamerafahrten statt statischer Szenen, am liebsten eine durchgehende Fahrt; nötige Wechsel als nahtlose Match-Cuts (Referenz: Schnitt durchs Hallenfenster in `abschiebung/src/video.js`).
+- Detailaufnahmen mit geringer Tiefenschärfe, realistische Materialien und weiches, räumlich wirkendes Licht.
+- Keine übertriebene Dramatisierung: sachlich, ruhig, hochwertig.
+
+### Knete-Look (Standard vom 21.11. bis Anfang Dezember 2026)
 
 - Vorbild „Wem gehört eigentlich Deutschland?“: Knetmodelle in Pastellfarben auf einer lila Knetplatte mit cremefarbener Oberseite und kleinen Büschen an den Ecken, Knete-Struktur mit Dellen und Fingerabdrücken, weiches Licht, dunkelvioletter Hintergrund. Kräftiges Rot nur für den roten Faden.
 - Gebaut mit `kit/knete_kit.js`: Materialien, Figuren mit `arm()`/`walk()`, Münzen, Texte in 3D, `fit()` für die Kamera, `makeOverlays()` für Titel, große Zahl, Untertitel und Quelle, `outro()` als schlichte 2D-Outro. Beispiele: `blackfriday/` und `brutto/`, davor `vermoegen/knete.html` und `gesetze/podest.html`.
@@ -58,6 +69,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 - Ohne Diorama: dunkler Abreißkalender im Cover-Look mit rotem Filzstift als rotem Faden (`jahr2027/kalender.html`).
 - Modernes Podest in Violett (`gesetze/podest.html`), Tilt-Shift-Miniatur und isometrische Spielbrett-Welt (`bankrun/modell.html?s=1|2`).
+- Seit Dezember 2026: Knesset als Architekturmodell in der Blauen Stunde (`israel/`), schwarzer Look mit grauen 3D-Objekten (`wirecard/`), blaue Scheibe im hellen Studio (`dexit/`), Plenarsaal-Modell (`rundfunk_kuendigung/`), Papier-Panorama (`bahn/`), Papierkarte mit Wappen (`wahljahr/`), Weißes Studio und Miniatur-Bundesrat (`afdverbot/`), Flughafenhalle als Modell mit Fallblatt-Tafel (`abschiebung/`).
 - Realistische „Morgen-Miniatur“ mit Verkehr, Fußgängern und vielen Details (`auto/strasse.html?s=1`, `steuern/stadt.html?s=1`), Kartenspiel „Noir“ (`karten/`) und „Knolling“: alles streng von oben auf gelbem Papier mit harten Sonnenschatten, rote gestrichelte Umrisse für das, was fehlt (`inflation/einkauf.html`, gewählt am 02.12.2026). Wenn der Nutzer „ganz verschiedene Styles“ möchte, zuerst drei Stiltests als Standbilder zeigen (Beispiel `inflation/stiltest.html?s=1|2|3`).
 
 ## Schrift und Text im Video
@@ -74,22 +86,22 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 ## Stimme
 
-- ElevenLabs „Tom Magic“ (voice_id `xouqnknI7nCiPaJ9gwt8`), Modell eleven_v4, mit Audio-Tags wie `[curious]`, `[explaining]`, `[warm]`, `[short pause]`. Claude erzeugt die Stimme selbst über den Connector (zwei Takes, Wortzeiten per Transkription).
+- ElevenLabs „Tom Magic“ (voice_id `xouqnknI7nCiPaJ9gwt8`), Modell eleven_v4, mit Audio-Tags wie `[curious]`, `[explaining]`, `[warm]`, `[short pause]`. Claude erzeugt die Stimme selbst über den Connector (zwei Takes, Wortzeiten per Transkription) und muss die Kosten dafür nicht erfragen (Wunsch vom 17.12.2026).
 - Natürliches Tempo: nicht beschleunigen und keine Pausen herausschneiden (Tempo 1,1 war „viel zu schnell“). Wichtige Zahlen und Beträge immer aussprechen, nicht nur einblenden.
 - Abgelehnt: selbst entworfene Voice-Design-Stimmen. Fremde Creator-Stimmen nie klonen.
 
 ## Musik und Ton
 
-- Musik „Radar Focus“ (Blue Saga, Epidemic, 100 BPM). Damit sie auf dem Handy hörbar bleibt: Sub-Bass um etwa 8 dB absenken, den Anteil über 250 Hz 22 dB unter die Stimme legen, nur sanft ducken (etwa −5 dB). Wird es zu laut, die Effekte leiser machen, nicht die Musik (Referenz `kit/mix.py`, `merz/audio_full.py`). Lautheit −14 LUFS, Ausgabe als FLAC.
+- Standardmusik ist seit dem 17.12.2026 „Displaced“ (Robert Ruth, Epidemic, 110 BPM, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9, Datei `wirecard/sfx/epidemic/music_displaced.48k.wav`), am 19.12.2026 bestätigt als „die Musik, die ich immer nehme“. Davor war es „Radar Focus“ (Blue Saga, 100 BPM). Damit die Musik auf dem Handy hörbar bleibt: Sub-Bass um etwa 8 dB absenken, den Anteil über 250 Hz 22 dB unter die Stimme legen, nur sanft ducken (etwa −5 dB). Wird es zu laut, die Effekte leiser machen, nicht die Musik (Referenz `kit/mix.py`, `merz/audio_full.py`). Lautheit −14 LUFS, Ausgabe als FLAC.
 - Musik passend zum Thema zur Auswahl stellen (zwei bis drei Hörproben mit Stimme). Beim Israel-Video hat der Nutzer erst Musik im Nachrichten-Stil gewählt („Bulletin World“ von Out To The World), dann aber andere Musik gewünscht, die nicht nach Nachrichten klingen muss (11.12.2026). Eine andere Musik wird über `Mix(…, files={'music': …})` in `kit/mix.py` eingebunden (Referenz `israel/audio_israel.py`).
-- Geräusche aus dem Epidemic-Sound-Connector (`SearchSoundEffects`, `DownloadSoundEffect`, Dateien einzeln mit curl holen), Soundza nur als Ausweichquelle (KI-Sounds dem Nutzer gegenüber erwähnen), selbst synthetisieren nur im Notfall. Die Dateien nie ins Repo legen (`sfx/` ist ausgeschlossen); IDs und Einsatz in `<ordner>/SOUNDS.md`.
+- Geräusche aus dem Epidemic-Sound-Connector (`SearchSoundEffects`, `DownloadSoundEffect`, Dateien einzeln mit curl holen), Soundza nur als Ausweichquelle (bevorzugt aufgenommene Sounds, KI-Sounds dem Nutzer gegenüber erwähnen; seit dem 17.12.2026 verweigert der Epidemic-Connector Downloads, dann Soundza oder vorhandene Dateien), selbst synthetisieren nur im Notfall. Die Dateien nie ins Repo legen (`sfx/` ist ausgeschlossen); IDs und Einsatz in `<ordner>/SOUNDS.md`.
 - Übergänge mit den vom Nutzer gelieferten Epidemic-Sounds `paket-test/sfx_epidemic/whoosh.mp3` und `clicks.mp3`, keine Standard-Synth-Whooshes.
 - Weniger ist mehr: Effekte liegen klar unter der Stimme, wiederkehrende Animationen bekommen nur an Schlüsselstellen einen Effekt (das ständige „tztztz“ war nervig), kein Sound ohne sichtbare Bewegung.
 
 ## Thumbnails „Galerie A“ (seit 22.11.2026, für alle Videos)
 
 - Format 1080 × 1920, alles Wichtige im mittleren 4:5-Bereich (y 285–1635), damit dieselbe Datei bei TikTok, Instagram und YouTube passt. Warmes Hellgrau (#F4F2EE zur Mitte, #DEDAD3 am Rand, leichte Körnung), oben links klein das Thema in Großbuchstaben (Inter Tight 600, grau, ohne Nummer), darunter der Titel in zwei Zeilen (Inter Tight 600, 48 px, dunkelgrau), groß und mittig das freigestellte Motiv mit weichem Schatten, unten mittig „function.“ in Rot #E01E2B (Poppins Medium).
-- Motive immer im Knete-Look („mach alle in Knete“): eigenes kleines Knetmodell je Video auf der lila Knetplatte, Rot nur am roten Faden. Von Hand gebaut in `thumbs/knete_studio.js` (`MOTIFS.<name>`, Seite `thumbs/knete.html?m=<name>`), gerendert mit `node thumbs/knete_render.mjs <name>` nach `thumbs/motive_knete/`. Titel und Thema in `DATA` in `thumbs/galerie.html`, fertig rendern mit `node thumbs/render_galerie_alle.mjs <name>` nach `thumbs/final/Thumbnail_<name>.png`, Kopie nach `upload/Thumbnails_alle_Videos/` und `<ordner>/social/`.
+- Motiv seit dem 11.12.2026 (Wunsch „nicht Knet Model“ beim 100-Tage-Plan und Ordnungsruf, seitdem bei allen Videos so): das echte 3D-Modell aus dem Video, freigestellt mit `node thumbs/modell_render.mjs <name>` (Einstellungen in `CFG`) nach `thumbs/motive_modell/`, fertig mit `DIR=motive_modell node thumbs/render_galerie_alle.mjs <name>`. Der Knete-Weg unten gilt nur noch, wenn der Nutzer Knete möchte („mach alle in Knete“ vom 22.11.2026): eigenes kleines Knetmodell je Video auf der lila Knetplatte, Rot nur am roten Faden. Von Hand gebaut in `thumbs/knete_studio.js` (`MOTIFS.<name>`, Seite `thumbs/knete.html?m=<name>`), gerendert mit `node thumbs/knete_render.mjs <name>` nach `thumbs/motive_knete/`. Titel und Thema in `DATA` in `thumbs/galerie.html`, fertig rendern mit `node thumbs/render_galerie_alle.mjs <name>` nach `thumbs/final/Thumbnail_<name>.png`, Kopie nach `upload/Thumbnails_alle_Videos/` und `<ordner>/social/`.
 - Nicht gemocht: das rote § über den Gesetze-Podesten, eine automatische Umwandlung alter Cover in Knete (lila Klötze), dunkler Kanal-Cover-Look, Roter Punkt, Große Zahl, Exponat, Akte, Magazin, Sticker-Pop, Blaupause, Risographie.
 - Das Thumbnail kommt **niemals** als erstes Bild ins Video. Hinweis für den Nutzer: TikTok übernimmt ein eigenes Cover nur bei Business-Konten, YouTube nur bei freigeschalteten Shorts-Thumbnails.
 - Abgelöst, nur als Referenz: das cleane dunkle Cover (`geldautomat/cover_atm_modern.html?mode=clean`, `strom/v4/cover_strom.html`, `rundfunk/cover/cover_turm.html`), das GEZ-Cover mit ARD- und ZDF-Logos (`rundfunk/cover/cover_gez.html`) und das alte Template `paket-test/cover3.html`.
