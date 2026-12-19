@@ -16,6 +16,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 import {makeBoard} from './board.js';
 import {makeHuman, bake, bakedMat} from './human.js';
+import {buildStationE} from './plane.js';
 import {makeDesk} from './desk.js';
 
 const W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B', VO = 0.15;
@@ -347,89 +348,9 @@ function plane3D(par, o) {   // Flugzeug an Gate A, Rumpf entlang x, Bug bei +x 
   add(tw, new THREE.CylinderGeometry(0.62, 0.62, 0.06, 24), std('#f6f5f2'), 0, 4.73, 0);
   add(scene, new THREE.BoxGeometry(30, 0.9, 1.6), std('#e6e3dd'), 6, 0.27, -26);}
 
-// ---------- Station E: Sammelflug, Rumpf entlang z, Bug zum Terminal (+z), Kabine aufschneidbar ----------
+// ---------- Station E: Sammelflug (plane.js): detailliertes Flugzeug, Rumpf entlang z, Bug zum Terminal (+z), Kabine aufschneidbar, Treppe, Bundespolizei ----------
 const PEX = 19.6, PL = 5.9, PR = 0.4, FY = 0.78, NOSEZ = -5.0, PEZ = NOSEZ - PL / 2 - 0.62;   // Rumpfmitte
-const PLANE = grp(scene, PEX, -0.18, PEZ), ROOF = grp(PLANE), CABIN = grp(PLANE);
-const PBODY = std('#f6f6f4', {roughness: 0.32}), PBELLY = std('#e9e8e5', {roughness: 0.4}), PSTRIPE = std('#3d5a86', {roughness: 0.4}), PDARK = std('#22262d', {roughness: 0.25});
-const ROOFM = std('#f6f6f4', {roughness: 0.32, transparent: true, opacity: 1}), ROOFDARK = std('#22262d', {roughness: 0.25, transparent: true, opacity: 1});
-const half = (r, len, t0, tl, segs = 40) => {const gg = new THREE.CylinderGeometry(r, r, len, segs, 1, true, t0, tl); gg.rotateX(PI / 2); return gg;};
-add(PLANE, half(PR, PL, -PI / 2, PI), new THREE.MeshStandardMaterial({color: '#f6f6f4', roughness: 0.32, side: THREE.DoubleSide}), 0, FY, 0);
-add(ROOF, half(PR, PL, PI / 2, PI), ROOFM, 0, FY, 0);
-for (const sx of [-1, 1]) {const a = sx > 0 ? PI / 2 - 0.14 : -PI / 2 + 0.14 - 0.06; add(PLANE, half(PR + 0.0015, PL, a, 0.06, 4), PSTRIPE, 0, FY, 0, false);}
-// Kabinenfenster (gehören zum Dach)
-{const n = 30, wg = rbox(0.004, 0.044, 0.03, 0.0019), wm = new THREE.InstancedMesh(wg, ROOFDARK, 2 * n); let k = 0;
-  for (const sx of [-1, 1]) for (let i = 0; i < n; i++) {const y = 0.1, x = sx * Math.sqrt(PR * PR - y * y); MX.makeRotationZ(sx * Math.asin(y / PR)); MX.setPosition(x + sx * 0.0015, FY + y, PL / 2 - 0.5 - i * 0.152); wm.setMatrixAt(k++, MX);}
-  ROOF.add(wm);}
-// Bug mit Cockpitfenstern, Heck mit Leitwerk
-{const LN = 0.86, DR = 0.1, ng = new THREE.SphereGeometry(PR, 56, 32, 0, PI * 2, 0, PI / 2); ng.rotateX(PI / 2); ng.scale(1, 1, LN / PR);
-  const ps = ng.attributes.position, nn = ng.attributes.normal;
-  for (let i = 0; i < ps.count; i++) {const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i), n = V3(x / (PR * PR), y / (PR * PR), z / (LN * LN)).normalize();
-    nn.setXYZ(i, n.x, n.y, n.z + 2 * DR * z / (LN * LN) * n.y); ps.setY(i, y - DR * (z / LN) ** 2);}   // Spitze leicht abgesenkt, am Rumpf tangential
-  for (let i = 0; i < nn.count; i++) {const n = V3(nn.getX(i), nn.getY(i), nn.getZ(i)).normalize(); nn.setXYZ(i, n.x, n.y, n.z);}
-  add(PLANE, ng, PBODY, 0, FY, PL / 2);
-  const surf = (lx, ly) => {const f = z => (lx * lx + (ly + DR * (z / LN) ** 2) ** 2) / (PR * PR) + (z / LN) ** 2 - 1; let a = 0, b = LN; for (let k = 0; k < 40; k++) {const m = (a + b) / 2; if (f(m) < 0) a = m; else b = m;} return a;};
-  PLANE.updateMatrixWorld(true); for (const [lx, ly, ww] of [[-0.052, 0.15, 0.094], [0.052, 0.15, 0.094], [-0.15, 0.135, 0.088], [0.15, 0.135, 0.088], [-0.236, 0.11, 0.07], [0.236, 0.11, 0.07]]) {
-    const lz = surf(lx, ly), y0 = ly + DR * (lz / LN) ** 2, cw = add(PLANE, rbox(ww, 0.052, 0.004, 0.008), PDARK, lx, FY + ly, PL / 2 + lz + 0.0015, false);
-    const n0 = V3(lx / (PR * PR), y0 / (PR * PR), lz / (LN * LN)).normalize(), nrm = V3(n0.x, n0.y, n0.z + 2 * DR * lz / (LN * LN) * n0.y).normalize(); cw.lookAt(cw.getWorldPosition(V3(0, 0, 0)).add(nrm));}
-  const tg = new THREE.CylinderGeometry(0.07, PR, 1.7, 40, 1, true); tg.rotateX(-PI / 2); const pos = tg.attributes.position;
-  for (let i = 0; i < pos.count; i++) {const z = pos.getZ(i); pos.setY(i, pos.getY(i) + 0.2 * clamp((-z + 0.85) / 1.7) ** 1.6);} tg.computeVertexNormals();
-  add(PLANE, tg, PBODY, 0, FY, -PL / 2 - 0.85);
-  const fin = new THREE.Shape([[0, 0], [1.0, -0.08], [1.45, 1.2], [1.08, 1.2]].map(([a, b]) => new THREE.Vector2(a, b)));
-  const fg = new THREE.ExtrudeGeometry(fin, {depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2}); fg.translate(0, 0, -0.025); fg.rotateY(PI / 2);
-  add(PLANE, fg, std('#3d5a86', {roughness: 0.35}), 0, FY + PR - 0.08, -PL / 2 - 0.25);
-  for (const sx of [-1, 1]) {const hs = new THREE.Shape([[0, 0], [0, 0.62], [sx * 1.05, 0.95], [sx * 1.05, 0.62]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const hg = new THREE.ExtrudeGeometry(hs, {depth: 0.025, bevelEnabled: false}); hg.rotateX(-PI / 2); add(PLANE, hg, std('#f2f2f0', {roughness: 0.35, side: THREE.DoubleSide}), sx * 0.04, FY + 0.12, -PL / 2 - 0.9);
-    const ws = new THREE.Shape([[0, 0], [0, 1.3], [sx * 3.0, 1.85], [sx * 3.0, 1.45]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const wg = new THREE.ExtrudeGeometry(ws, {depth: 0.05, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 1}); wg.rotateX(-PI / 2);
-    add(PLANE, wg, std('#f2f2f0', {roughness: 0.35, side: THREE.DoubleSide}), sx * 0.2, FY - 0.3, 0.55);
-    const en = grp(PLANE, sx * 1.15, FY - 0.52, 0.72); add(en, new THREE.CylinderGeometry(0.17, 0.15, 0.68, 32), std('#eef0f2', {roughness: 0.3}), 0, 0, 0).rotation.x = PI / 2;
-    add(en, new THREE.CylinderGeometry(0.135, 0.135, 0.02, 32), std('#2a2c31', {roughness: 0.5}), 0, 0, 0.345).rotation.x = PI / 2; add(en, rbox(0.05, 0.16, 0.42, 0.02), std('#f2f2f0'), 0, 0.15, -0.1);
-    add(PLANE, new THREE.CylinderGeometry(0.02, 0.02, 0.4, 10), MM('#8a8d93', 0.3, {metalness: 0.7}), sx * 0.42, 0.28, -0.3);
-    for (const dz of [-0.07, 0.07]) add(PLANE, new THREE.CylinderGeometry(0.085, 0.085, 0.07, 20), MM('#1a1b1e', 0.8), sx * 0.42, 0.085, -0.3 + dz).rotation.z = PI / 2;}
-  add(PLANE, new THREE.CylinderGeometry(0.016, 0.016, 0.33, 10), MM('#8a8d93', 0.3, {metalness: 0.7}), 0, 0.225, PL / 2 - 0.1);
-  for (const dx of [-0.04, 0.04]) add(PLANE, new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), MM('#1a1b1e', 0.8), dx, 0.06, PL / 2 - 0.1).rotation.z = PI / 2;
-  // offene vordere Tür (links = +x) und Treppe
-  const dz = PL / 2 - 0.3, dlo = Math.acos(0.17 / PR), dhi = Math.acos(-0.19 / PR);
-  add(PLANE, half(PR + 0.002, 0.16, dlo, PI / 2 - dlo, 6), std('#1b1d22', {roughness: 0.9}), 0, FY, dz, false);
-  add(ROOF, half(PR + 0.002, 0.16, PI / 2, dhi - PI / 2, 6), ROOFDARK, 0, FY, dz, false);
-  const ST = grp(PLANE, 0.37, 0, dz), stm = std('#e8e6e1', {roughness: 0.5, metalness: 0.3}), top = FY - 0.17, stepH = top / 12;
-  add(ST, rbox(0.1, 0.012, 0.17, 0.003), stm, 0.05, top - 0.006, 0);
-  for (let i = 0; i < 12; i++) add(ST, rbox(0.075, 0.008, 0.16, 0.002), stm, 0.135 + i * 0.07, top - (i + 1) * stepH + 0.004, 0);
-  const a0 = V3(0.1, top, 0), a1 = V3(0.135 + 11 * 0.07 + 0.04, 0.0, 0), dir = a1.clone().sub(a0), len = dir.length(), rz = Math.atan2(-dir.x, dir.y);
-  for (const z of [-0.088, 0.088]) {const sd = add(ST, new THREE.BoxGeometry(0.014, len, 0.008), stm, (a0.x + a1.x) / 2, (a0.y + a1.y) / 2 - 0.01, z); sd.rotation.z = rz;
-    const rl = add(ST, new THREE.CylinderGeometry(0.0045, 0.0045, len, 8), stm, (a0.x + a1.x) / 2, (a0.y + a1.y) / 2 + 0.17, z); rl.rotation.z = rz;
-    for (let k = 0; k < 4; k++) {const u = (k + 0.5) / 4, px = a0.x + dir.x * u, py = a0.y + dir.y * u; add(ST, new THREE.CylinderGeometry(0.003, 0.003, 0.17, 6), stm, px, py + 0.085, z);}
-    add(ST, new THREE.CylinderGeometry(0.03, 0.03, 0.025, 14), MM('#1a1b1e', 0.8), a1.x - 0.03, 0.03, z * 1.25).rotation.x = PI / 2;}
-  for (const z of [-0.088, 0.088]) add(ST, new THREE.CylinderGeometry(0.004, 0.004, 0.17, 6), stm, 0.02, top + 0.085, z);}
-ROOF.traverse(m => {if (m.isMesh) m.castShadow = false;});
-// Kabine: Boden, 30 Reihen à 6 Sitze, 33 Abgeschobene zwischen je zwei Polizisten, dazu 9 weitere Polizisten
-const CFL = FY - 0.17;
-{const fw = 2 * Math.sqrt(PR * PR - 0.17 * 0.17); add(CABIN, new THREE.PlaneGeometry(fw, PL - 0.2), std('#d5d7db', {roughness: 0.9}), 0, CFL + 0.001, -0.05, false).rotation.x = -PI / 2;
-  add(CABIN, new THREE.PlaneGeometry(0.1, PL - 0.6), std('#aeb4bf', {roughness: 0.9}), 0, CFL + 0.002, -0.05, false).rotation.x = -PI / 2;}
-const SEATX = [-0.275, -0.185, -0.095, 0.095, 0.185, 0.275], ROW0 = PL / 2 - 0.62, RP = 0.152;
-add(CABIN, rbox(0.7, 0.25, 0.014, 0.005), std('#e9e8e5', {roughness: 0.7}), 0, CFL + 0.125, ROW0 + 0.115);   // Trennwand vor Reihe 1 (verdeckt die Beine der ersten Reihe)
-{const cush = rbox(0.084, 0.02, 0.08, 0.006), back = rbox(0.084, 0.13, 0.02, 0.008), seatM = std('#8593ab', {roughness: 0.8}), headM = std('#f1f2f4', {roughness: 0.8});
-  const n = 30 * 6, ci = new THREE.InstancedMesh(cush, seatM, n), bi = new THREE.InstancedMesh(back, seatM, n), hi = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.03, 0.006), headM, n); let k = 0;
-  for (let r = 0; r < 30; r++) for (const x of SEATX) {const z = ROW0 - r * RP; MX.makeTranslation(x, CFL + 0.085, z); ci.setMatrixAt(k, MX);
-    MX.makeRotationX(-0.16); MX.setPosition(x, CFL + 0.15, z - 0.05); bi.setMatrixAt(k, MX); MX.makeRotationX(-0.16); MX.setPosition(x, CFL + 0.2, z - 0.053); hi.setMatrixAt(k, MX); k++;}
-  for (const m of [ci, bi, hi]) {m.castShadow = true; m.receiveShadow = true; CABIN.add(m);}}
-const SEATED = (() => {const dep = [], pol = []; let row = 0, side = 0;
-  for (let i = 0; i < 33; i++) {const base = side ? 3 : 0; pol.push([row, base]); dep.push([row, base + 1]); pol.push([row, base + 2]); side ^= 1; if (!side) row++;}
-  const rest = []; for (let r = row; rest.length < 9; r++) for (let s = (r === row ? 3 * side : 0); s < 6 && rest.length < 9; s++) rest.push([r, s]);
-  return {dep, pol: pol.concat(rest)};})();
-const VAR = (arr, specs) => {const groups = specs.map(o => ({o, list: []})); arr.forEach((p, i) => groups[i % specs.length].list.push(p)); return groups;};
-const DEPV = VAR(SEATED.dep, [{seed: 801, top: '#d2c3a6', pants: '#5a5f66'}, {seed: 802, top: '#8a6a4a', pants: '#2a2f3a'}, {seed: 803, top: '#9aa58a', pants: '#3b3631'}, {seed: 804, top: '#b46a4a', pants: '#24364f', hairStyle: 'long'}, {seed: 805, top: '#e5e0d6', pants: '#4a4038'}, {seed: 806, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun'}]);
-const POLV = VAR(SEATED.pol, [{seed: 821, ...POLICE}, {seed: 822, ...POLICE, hairStyle: 'bun'}, {seed: 823, ...POLICE, hair: '#a8a29a'}]);
-for (const g of [...DEPV, ...POLV]) {const geo = bake(makeHuman({...g.o, lod: 0.55, pose: 'sit'})), m = new THREE.InstancedMesh(geo, BMAT, g.list.length);
-  g.list.forEach(([r, s], i) => {MX.makeTranslation(SEATX[s], CFL, ROW0 - r * RP - 0.012); m.setMatrixAt(i, MX);}); m.castShadow = true; m.receiveShadow = true; CABIN.add(m);}
-const DEP_C = (() => {let x = 0, z = 0; SEATED.dep.forEach(([r, s]) => {x += SEATX[s]; z += ROW0 - r * RP;}); return V3(PEX + x / 33, -0.18 + CFL + 0.2, PEZ + z / 33);})();
-// Polizeifahrzeuge an der Treppe
-function van(x, z, ry) {const g = grp(scene, x, -0.18, z); g.rotation.y = ry; const wb = std('#f4f4f2', {roughness: 0.35}), bl = std('#2c4a8a', {roughness: 0.4});
-  add(g, rbox(0.4, 0.17, 0.17, 0.03), wb, 0, 0.13, 0); add(g, rbox(0.12, 0.1, 0.16, 0.02), wb, 0.25, 0.1, 0); add(g, new THREE.BoxGeometry(0.52, 0.025, 0.172), bl, 0.04, 0.1, 0);
-  add(g, rbox(0.06, 0.06, 0.15, 0.01), std('#2a3240', {roughness: 0.15}), 0.27, 0.17, 0); for (const sx of [-0.1, 0.06]) add(g, new THREE.PlaneGeometry(0.1, 0.05), std('#2a3240', {roughness: 0.15}), sx, 0.18, 0.0855, false);
-  add(g, rbox(0.06, 0.012, 0.05, 0.004), glow('#4a7dff', 1.2), 0.05, 0.222, 0);
-  for (const sx of [-0.12, 0.22]) for (const sz of [-0.075, 0.075]) add(g, new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), MM('#1a1b1e', 0.8), sx, 0.035, sz).rotation.x = PI / 2;}
-van(PEX + 1.55, NOSEZ + 0.3, -0.25); van(PEX + 1.95, NOSEZ - 0.4, -0.15);
+const {PLANE, ROOF, CABIN, ROOFM, ROOFDARK, ROOFMATS, CFL, SEATX, ROW0, RP, SEATED, DEP_C} = buildStationE({scene, makeHuman, bake, BMAT, POLICE, PEX, PL, PR, FY, NOSEZ, PEZ});
 
 // ---------- Fußgänger: geschlossene Runde hinter den Stationen (nicht vor den Hauptobjekten) ----------
 const LOOP = (() => {const xa = -3.2, xb = 14.2, za = -0.7, zb = -0.45, r = (zb - za) / 2, zc = (za + zb) / 2, L1 = xb - xa, La = PI * r, L = 2 * L1 + 2 * La;
@@ -611,7 +532,7 @@ function setT(v) {
   for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); if (o === b.yl) {o.material.opacity = e; o.visible = e > 0.01;} else {o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}}
   GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k * edgeFade(GHOST.vw); GHOST.vw.visible = GHOST.vw.material.opacity > 0.01;
   // Dach der Kabine hebt sich ab
-  const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; ROOFM.opacity = ROOFDARK.opacity = 1 - ro; ROOF.visible = ro < 0.995; ROOFM.depthWrite = ROOFDARK.depthWrite = ro < 0.02;
+  const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; for (const m of ROOFMATS) m.opacity = 1 - ro; ROOF.visible = ro < 0.995; for (const m of ROOFMATS) m.depthWrite = ro < 0.02;
   CABIN.visible = ro > 0.001 || v > TM.an + 3;
   // Kopfzeile oben
   const hh = HEAD.find(q => v >= q[0] && v < q[1]);
