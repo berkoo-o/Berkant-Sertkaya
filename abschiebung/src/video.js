@@ -31,7 +31,7 @@ const TM = {fast: wt('Fast'), j2025: wt('Zweitausendfünfundzwanzig'), n59: wt('
   duldung: wt('Duldung'), ihre: wt('Ihre'), pass: wt('Pass'), herkunft: wt('Herkunftsland'), abgeschoben: wt('Abgeschoben'),
   n22: wt('zweiundzwanzigtausendsiebenhundertsiebenundachtzig'), fuenfte: wt('fünfte'), im: wt('Im'), n9: wt('neuntausendsechshundertdreiundsechzig'),
   fuenftel: wt('Fünftel'), wenn: wt('Wenn'), folg: wt('folg'), uns: wt('uns', 0, true), billig: wt('Billig'), sammel: wt('Sammelflug'), n518: wt('fünfhundertachtzehntausend'),
-  frontex: wt('Frontex'), an: wt('An'), n33: wt('dreiunddreißig'), n75: wt('fünfundsiebzig'), liegt: wt('Liegt'), schreib: wt('Schreib'), end: wt('Kommentare', 0, true)};
+  frontex: wt('Frontex'), und: wt('Und'), hafen: wt('Flughafen'), scheitern: wt('scheitern'), an: wt('An'), n33: wt('dreiunddreißig'), n75: wt('fünfundsiebzig'), liegt: wt('Liegt'), schreib: wt('Schreib'), end: wt('Kommentare', 0, true)};
 const OUT0 = TM.end + 0.5, END_V = +(Q.get('end') || (OUT0 + 3.0));
 
 // ---------- Renderer und Helfer ----------
@@ -73,7 +73,7 @@ const ROWS = [['06:10', 'ISTANBUL', 1], ['06:25', 'TIFLIS', 0], ['06:40', 'SKOPJ
 const line = (a, b, c) => pad(a, 5) + pad(b, 9) + pad(c, 11);
 const STATES = [
   {t: -99, lines: ROWS.map(r => [line(r.time, r.dest, 'GEPLANT'), ''])},
-  {t: 0.35, stagger: 0.13, lines: ROWS.map(r => [line(r.time, r.dest, r.fail ? 'GESCHEITERT' : 'ABGEFLOGEN'), r.fail ? ' '.repeat(14) + 'r'.repeat(11) : ''])},
+  {t: -1.0, stagger: 0.17, lines: ROWS.map(r => [line(r.time, r.dest, r.fail ? 'GESCHEITERT' : 'ABGEFLOGEN'), r.fail ? ' '.repeat(14) + 'r'.repeat(11) : ''])},
   {t: TM.j2025 - 0.2, stagger: 0.05, cs: 0.012, c0: 0, lines: ROWS.map((r, i) => i === 4 ? [line('2025', padL('58.795', 8), 'GEPLANT'), ''] : ['', ''])},
   {t: TM.fast2 - 0.12, stagger: 0.05, cs: 0.012, c0: 0, lines: ROWS.map((r, i) => i === 4 ? [line('2025', padL('58.795', 8), 'GEPLANT'), ''] : i === 6 ? [line('', padL('34.848', 8), 'GESCHEITERT'), ' '.repeat(5) + 'r'.repeat(20)] : ['', ''])}];
 const BOARDLOOK = {flap: '#1e2026', flapHi: '#2b2e36', flapLo: '#16181d', gap: '#08090b', pin: '#3a3d45', ink: '#f4f1ea', red: '#ff3341', headBg: '#121318', headInk: '#f4f1ea', headSub: '#8b8f99', glow: '#ffffff', glowI: 0.05, rough: 0.4, ledI: 0.9, ledCol: '#ff0716', ledBase: '#3a0206'};
@@ -182,7 +182,7 @@ function gate(x, t1, t2) {const G = grp(HALL, x, 0, LANEZ), alu = std('#e9e8e4',
   if (t2) {const c = label3D(t2, {fs: 90, w: 500, fam: 'Poppins', col: '#c9ccd3', bg: '#2a2d34', h: 0.036}); c.position.set(0, -0.04, 0.0115); sg.add(c);}
   return G;}
 const G2 = gate(7.0, 'BUNDESPOLIZEI', 'Übergabe'), G3 = gate(8.9, 'ABFLUG', 'Gate B 12');
-person(HALL, 7.2, 0.47, -0.5, {seed: 501, ...POLICE, pose: 'stand'}); person(HALL, 7.36, 0.64, -0.75, {seed: 502, ...POLICE, pose: 'stand'});
+person(HALL, 7.31, 0.47, -0.5, {seed: 501, ...POLICE, pose: 'stand'}); person(HALL, 7.47, 0.64, -0.75, {seed: 502, ...POLICE, pose: 'stand'});
 add(HALL, rbox(0.16, 0.2, 0.1, 0.01), std('#2a2d34', {roughness: 0.4}), 9.2, 0.1, 0.58); person(HALL, 9.27, 0.47, -0.6, {seed: 503, top: '#7a2f3a', pants: '#2a2d34', pose: 'stand'});
 // Spielsteine (eine Instanz-Gruppe, weiß oder rot)
 const tokGeo = new THREE.LatheGeometry([[0, 0], [TOK_R - 0.006, 0], [TOK_R, 0.005], [TOK_R, TOK_H - 0.005], [TOK_R - 0.006, TOK_H], [TOK_R * 0.62, TOK_H], [TOK_R * 0.55, TOK_H - 0.003], [0, TOK_H - 0.003]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
@@ -265,7 +265,8 @@ const DOC_P = V3(DESK.x - 0.02, DTOP + 0.0012, DESK.z + 0.02);
   // Monitor und Tastatur auf der Rückseite
   add(D, rbox(0.11, 0.065, 0.006, 0.002), std('#1c1d21', {roughness: 0.3}), 0.08, DTOP + 0.058, -0.075).rotation.x = -0.12;
   add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.025, 8), leg, 0.08, DTOP + 0.013, -0.08); add(D, rbox(0.04, 0.003, 0.025, 0.001), leg, 0.08, DTOP + 0.0015, -0.08);
-  add(D, rbox(0.075, 0.003, 0.025, 0.001), std('#d9d6d0'), 0.07, DTOP + 0.0015, -0.03);
+  add(D, rbox(0.085, 0.05, 0.012, 0.006), std('#585b63', {roughness: 0.55}), 0.08, DTOP + 0.058, -0.069).rotation.x = -0.12;   // Gehäuserückseite zum Betrachter
+  add(D, rbox(0.075, 0.003, 0.025, 0.001), std('#d9d6d0'), 0.0, DTOP + 0.0015, -0.094);   // Tastatur vor der Mitarbeiterin
   // Akten
   for (let k = 0; k < 3; k++) {const f = add(D, rbox(0.05, 0.005, 0.066, 0.001), std(['#b7c4cf', '#d4c08e', '#a9b79a'][k], {roughness: 0.8}), -0.15 + k * 0.004, DTOP + 0.0025 + k * 0.005, -0.04 + k * 0.003); f.rotation.y = (k - 1) * 0.08;}
   // Duldung (Papier mit Text, gesichtslos)
@@ -285,11 +286,12 @@ const DOC_P = V3(DESK.x - 0.02, DTOP + 0.0012, DESK.z + 0.02);
   const sp = grp(D, -0.09, DTOP, 0.06); add(sp, new THREE.CylinderGeometry(0.012, 0.013, 0.008, 20), std('#2a2c31', {roughness: 0.4}), 0, 0.004, 0); add(sp, new THREE.CylinderGeometry(0.004, 0.006, 0.022, 14), std('#8a5a3a', {roughness: 0.5}), 0, 0.019, 0);
   add(sp, new THREE.SphereGeometry(0.008, 14, 10), std('#8a5a3a', {roughness: 0.5}), 0, 0.033, 0);
   const pen = add(D, new THREE.CylinderGeometry(0.0018, 0.0018, 0.05, 10), std('#1f3a66', {roughness: 0.3, metalness: 0.3}), 0.03, DTOP + 0.002, 0.07); pen.rotation.set(0, 0, PI / 2); pen.rotation.y = 0.5;
-  // Stuhl, Mitarbeiterin dahinter, Besucher davor
+  // Stuhl, Mitarbeiterin dahinter
   add(D, rbox(0.09, 0.012, 0.09, 0.006), std('#2b2d33'), 0.0, 0.092, -0.2); add(D, rbox(0.09, 0.1, 0.012, 0.006), std('#2b2d33'), 0.0, 0.15, -0.25);
   add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.085, 8), leg, 0, 0.045, -0.2);
-  const off = new THREE.Mesh(bake(makeHuman({seed: 611, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun', pose: 'sit'})), BMAT); off.position.set(0, 0, -0.2); off.rotation.y = 0.35; off.castShadow = true; D.add(off);
-  person(D, 0.24, 0.27, PI + 0.5, {seed: 612, top: '#8a6a4a', pants: '#3b3631', hairStyle: 'short', pose: 'stand'});}
+  const oh = makeHuman({seed: 611, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun', pose: 'sit'}); for (const k of ['shL', 'shR']) oh.J[k].rotation.x = -0.72; for (const k of ['elL', 'elR']) oh.J[k].rotation.x = -0.68;
+  const off = new THREE.Mesh(bake(oh), BMAT); off.position.set(0, 0, -0.2); off.rotation.y = 0.35; off.castShadow = true; D.add(off);   // Unterarme liegen auf dem Tisch
+  }   // kein Besucher vor dem Tisch: er stand beim Rückzug der Kamera groß im Bild
 
 // ---------- Station D: Säulen der Abschiebungen ----------
 const YEARS = [['2021', 11982], ['2022', 12945], ['2023', 16430], ['2024', 20084], ['2025', 22787]], H1 = [['1. Hj. 2025', 11807], ['1. Hj. 2026', 9663]];
@@ -299,14 +301,28 @@ add(HALL, rbox(3.15, PLY, 0.5, 0.008), std('#f1eee8', {roughness: 0.55}), 16.35,
 const barMat = phys('#ece7df', {roughness: 0.35, clearcoat: 0.4}), barMat2 = phys('#3d434e', {roughness: 0.35, clearcoat: 0.4}), barMat3 = phys('#c9cfd8', {roughness: 0.35, clearcoat: 0.4});
 const barGeo = rbox(BARW, 1, BARW, 0.012); barGeo.translate(0, 0.5, 0);
 const fmt = n => n.toLocaleString('de-DE');
-function mkBar(x, val, mat, yl, w = BARW) {const m = add(HALL, barGeo, mat, x, PLY, CH_Z); m.scale.set(w / BARW, 0.001, 1); const h = BMAX * val / 22787;
+function mkBar(x, val, mat, yl, w = BARW) {const m = add(HALL, barGeo, mat, x, PLY, CH_Z); m.receiveShadow = false; m.scale.set(w / BARW, 0.001, 1); const h = BMAX * val / 22787;
   const vl = label3D(fmt(val), {fs: 120, w: 800, col: '#1b1b22', h: 0.06}); vl.position.set(x, PLY + h + 0.05, CH_Z); vl.material.depthTest = false; vl.renderOrder = 10; HALL.add(vl);
   const yl3 = label3D(yl, {fs: 100, w: 600, col: '#5a5d66', h: 0.042}); yl3.position.set(x, PLY / 2 + 0.002, CH_Z + 0.2511); HALL.add(yl3); yl3.material.polygonOffsetFactor = -4;
-  const b = {m, h, vl, x}; BARS.push(b); return b;}
+  const b = {m, h, vl, x, yl: yl3}; BARS.push(b); return b;}
 YEARS.forEach(([y, v], i) => mkBar(CH_X0 + i * CH_DX, v, i === 4 ? barMat2 : barMat, y));
 H1.forEach(([y, v], i) => mkBar(17.24 + i * 0.36, v, i === 1 ? barMat2 : barMat3, y.replace('1. Hj. ', 'H1 ')));
+// rot gestrichelt: was dem Halbjahr 2026 gegenüber dem Halbjahr 2025 fehlt (−18 %)
+const GHOST = (() => {const x = 17.6, y0 = PLY + BMAX * 9663 / 22787 + 0.002, y1 = PLY + BMAX * 11807 / 22787, zf = CH_Z + BARW / 2 + 0.004, hw = BARW / 2 - 0.002;
+  const pts = [V3(x - hw, y0, zf), V3(x - hw, y1, zf), V3(x + hw, y1, zf), V3(x + hw, y0, zf)], segs = []; let L = 0;
+  for (let k = 0; k < 3; k++) {const l = pts[k].distanceTo(pts[k + 1]); segs.push({a: pts[k], b: pts[k + 1], l, s0: L}); L += l;}
+  const n = Math.round(L / 0.036), m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.022, 0.0062, 0.004), new THREE.MeshStandardMaterial({color: RED, roughness: 0.5, emissive: RED, emissiveIntensity: 0.2}), n), items = [];
+  m.frustumCulled = false; m.castShadow = false;
+  for (let k = 0; k < n; k++) {const s = (k + 0.5) * L / n, sg = segs.find(q => s <= q.s0 + q.l + 1e-9) || segs[2], p = sg.a.clone().lerp(sg.b, (s - sg.s0) / sg.l); items.push({p, ang: Math.atan2(sg.b.y - sg.a.y, sg.b.x - sg.a.x), u: k / n});}
+  HALL.add(m); const fillM = new THREE.MeshStandardMaterial({color: RED, transparent: true, opacity: 0, depthWrite: false, roughness: 0.6});
+  const fill = add(HALL, rbox(BARW - 0.006, y1 - y0, BARW - 0.006, 0.008), fillM, x, (y0 + y1) / 2, CH_Z, false);
+  const vw = label3D('9.663', {fs: 120, w: 800, col: '#ffffff', h: 0.06}); vw.material.depthTest = false; vw.renderOrder = 11; vw.position.set(x, y0 - 0.06, CH_Z); HALL.add(vw);   // Wert wandert weiß in den Balken, damit er nicht im Fehlblock steht
+  return {m, items, n, fillM, fill, top: y1, vw, k: 0};})();
+function ghostAt(v) {const k = eio(seg(v, TM.fuenftel - 0.15, TM.fuenftel + 0.55)), Mq = new THREE.Matrix4();
+  GHOST.items.forEach((it, i) => {if (it.u >= k) {GHOST.m.setMatrixAt(i, Z0); return;} Mq.makeRotationZ(it.ang).setPosition(it.p); GHOST.m.setMatrixAt(i, Mq);}); GHOST.m.instanceMatrix.needsUpdate = true;
+  GHOST.fillM.opacity = 0.16 * k; GHOST.fill.visible = k > 0.001; GHOST.k = eio(seg(v, TM.fuenftel - 0.35, TM.fuenftel + 0.05));}
 // Betrachter neben den Säulen
-person(HALL, 14.55, 1.55, PI - 0.5, {seed: 701, top: CASUAL[3], bag: 'roller', pose: 'hold'}); person(HALL, 18.05, 1.6, PI + 0.6, {seed: 702, top: CASUAL[8], pose: 'look'});
+person(HALL, 14.35, 0.5, PI - 0.9, {seed: 701, top: CASUAL[3], bag: 'roller', pose: 'hold'});
 
 // ---------- Vorfeld, Flugzeuge, Fahrzeuge ----------
 const apTex = tex(1024, 1024, (g, w, h) => {const R = rng(31); g.fillStyle = '#a3a39f'; g.fillRect(0, 0, w, h);
@@ -363,10 +379,16 @@ for (const sx of [-1, 1]) {const a = sx > 0 ? PI / 2 - 0.14 : -PI / 2 + 0.14 - 0
   for (const sx of [-1, 1]) for (let i = 0; i < n; i++) {const y = 0.1, x = sx * Math.sqrt(PR * PR - y * y); MX.makeRotationZ(sx * Math.asin(y / PR)); MX.setPosition(x + sx * 0.0015, FY + y, PL / 2 - 0.5 - i * 0.152); wm.setMatrixAt(k++, MX);}
   ROOF.add(wm);}
 // Bug mit Cockpitfenstern, Heck mit Leitwerk
-{const nose = add(PLANE, new THREE.SphereGeometry(PR, 40, 24, 0, PI * 2, 0, PI / 2), PBODY, 0, FY, PL / 2); nose.rotation.x = PI / 2; nose.scale.set(1, 1.7, 1);
-  PLANE.updateMatrixWorld(true); for (const [lx, ly, ww] of [[-0.052, 0.17, 0.094], [0.052, 0.17, 0.094], [-0.15, 0.155, 0.088], [0.15, 0.155, 0.088], [-0.238, 0.13, 0.07], [0.238, 0.13, 0.07]]) {
-    const lz = 0.68 * Math.sqrt(Math.max(0, 1 - (lx * lx + ly * ly) / (PR * PR))), cw = add(PLANE, rbox(ww, 0.056, 0.004, 0.008), PDARK, lx, FY + ly, PL / 2 + lz, false);
-    const nrm = V3(lx / (PR * PR), ly / (PR * PR), lz / (0.68 * 0.68)).normalize(); cw.lookAt(cw.getWorldPosition(V3(0, 0, 0)).add(nrm));}
+{const LN = 0.86, DR = 0.1, ng = new THREE.SphereGeometry(PR, 56, 32, 0, PI * 2, 0, PI / 2); ng.rotateX(PI / 2); ng.scale(1, 1, LN / PR);
+  const ps = ng.attributes.position, nn = ng.attributes.normal;
+  for (let i = 0; i < ps.count; i++) {const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i), n = V3(x / (PR * PR), y / (PR * PR), z / (LN * LN)).normalize();
+    nn.setXYZ(i, n.x, n.y, n.z + 2 * DR * z / (LN * LN) * n.y); ps.setY(i, y - DR * (z / LN) ** 2);}   // Spitze leicht abgesenkt, am Rumpf tangential
+  for (let i = 0; i < nn.count; i++) {const n = V3(nn.getX(i), nn.getY(i), nn.getZ(i)).normalize(); nn.setXYZ(i, n.x, n.y, n.z);}
+  add(PLANE, ng, PBODY, 0, FY, PL / 2);
+  const surf = (lx, ly) => {const f = z => (lx * lx + (ly + DR * (z / LN) ** 2) ** 2) / (PR * PR) + (z / LN) ** 2 - 1; let a = 0, b = LN; for (let k = 0; k < 40; k++) {const m = (a + b) / 2; if (f(m) < 0) a = m; else b = m;} return a;};
+  PLANE.updateMatrixWorld(true); for (const [lx, ly, ww] of [[-0.052, 0.15, 0.094], [0.052, 0.15, 0.094], [-0.15, 0.135, 0.088], [0.15, 0.135, 0.088], [-0.236, 0.11, 0.07], [0.236, 0.11, 0.07]]) {
+    const lz = surf(lx, ly), y0 = ly + DR * (lz / LN) ** 2, cw = add(PLANE, rbox(ww, 0.052, 0.004, 0.008), PDARK, lx, FY + ly, PL / 2 + lz + 0.0015, false);
+    const n0 = V3(lx / (PR * PR), y0 / (PR * PR), lz / (LN * LN)).normalize(), nrm = V3(n0.x, n0.y, n0.z + 2 * DR * lz / (LN * LN) * n0.y).normalize(); cw.lookAt(cw.getWorldPosition(V3(0, 0, 0)).add(nrm));}
   const tg = new THREE.CylinderGeometry(0.07, PR, 1.7, 40, 1, true); tg.rotateX(-PI / 2); const pos = tg.attributes.position;
   for (let i = 0; i < pos.count; i++) {const z = pos.getZ(i); pos.setY(i, pos.getY(i) + 0.2 * clamp((-z + 0.85) / 1.7) ** 1.6);} tg.computeVertexNormals();
   add(PLANE, tg, PBODY, 0, FY, -PL / 2 - 0.85);
@@ -403,6 +425,7 @@ const CFL = FY - 0.17;
 {const fw = 2 * Math.sqrt(PR * PR - 0.17 * 0.17); add(CABIN, new THREE.PlaneGeometry(fw, PL - 0.2), std('#d5d7db', {roughness: 0.9}), 0, CFL + 0.001, -0.05, false).rotation.x = -PI / 2;
   add(CABIN, new THREE.PlaneGeometry(0.1, PL - 0.6), std('#aeb4bf', {roughness: 0.9}), 0, CFL + 0.002, -0.05, false).rotation.x = -PI / 2;}
 const SEATX = [-0.275, -0.185, -0.095, 0.095, 0.185, 0.275], ROW0 = PL / 2 - 0.62, RP = 0.152;
+add(CABIN, rbox(0.7, 0.25, 0.014, 0.005), std('#e9e8e5', {roughness: 0.7}), 0, CFL + 0.125, ROW0 + 0.115);   // Trennwand vor Reihe 1 (verdeckt die Beine der ersten Reihe)
 {const cush = rbox(0.084, 0.02, 0.08, 0.006), back = rbox(0.084, 0.13, 0.02, 0.008), seatM = std('#8593ab', {roughness: 0.8}), headM = std('#f1f2f4', {roughness: 0.8});
   const n = 30 * 6, ci = new THREE.InstancedMesh(cush, seatM, n), bi = new THREE.InstancedMesh(back, seatM, n), hi = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.03, 0.006), headM, n); let k = 0;
   for (let r = 0; r < 30; r++) for (const x of SEATX) {const z = ROW0 - r * RP; MX.makeTranslation(x, CFL + 0.085, z); ci.setMatrixAt(k, MX);
@@ -446,7 +469,7 @@ function sunFollow(c, halfS) {const sc = sun.shadow.camera; sc.left = -halfS; sc
   const p = SR.clone().multiplyScalar(a).addScaledVector(SU, b).addScaledVector(SUN_DIR, d); sun.target.position.copy(p); sun.position.copy(p).addScaledVector(SUN_DIR, 40); sun.target.updateMatrixWorld();}
 
 // ---------- Lichtstrahlen durchs Dach (additiv, weich, verblassen in Kameranähe) ----------
-const shaftMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {uCol: {value: new THREE.Color('#fff1d6')}, uOp: {value: 0.07}},
+const shaftMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {uCol: {value: new THREE.Color('#fff1d6')}, uOp: {value: 0.12}},
   vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vL; uniform float uLen; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = mv.xyz; vL = position.y; gl_Position = projectionMatrix * mv; }',
   fragmentShader: 'varying vec3 vN; varying vec3 vV; varying float vL; uniform vec3 uCol; uniform float uOp; void main(){ float f = abs(dot(normalize(vN), normalize(-vV))); float e = pow(f, 2.2); float l = smoothstep(-0.5, 0.05, vL) * (1.0 - smoothstep(0.38, 0.5, vL)); float nr = smoothstep(0.8, 2.6, length(vV)); gl_FragColor = vec4(uCol * uOp * e * l * nr, 1.0); }'});
 const SHAFTS = [];
@@ -468,7 +491,7 @@ function fitCam(az, el, pts, band, fov = 30) {const A = az * PI / 180, E = el * 
     const right = V3(1, 0, 0).applyQuaternion(cam.quaternion), up = V3(0, 1, 0).applyQuaternion(cam.quaternion);
     t = t.clone().addScaledVector(right, ((x0 + x1) / 2 - (bx0 + bx1) / 2) / H * vh * 0.8).addScaledVector(up, -((y0 + y1) / 2 - (by0 + by1) / 2) / H * vh * 0.8); d *= 1 + (s - 1) * 0.6;}
   return {t, d};}
-const HOOK = fitCam(-12, 5, FIT, [64, 1016, 470, 1385]);
+const HOOK = fitCam(-12, 5, FIT, [64, 1016, 470, 1385]), HB = fitCam(-15.5, 6.5, FIT.slice(0, 4), [92, 988, 575, 1395]);
 const K = (t, tg, az, el, d, fov = 30, ap = 0, foc = null) => ({t, tg, az, el, d, fov, ap, foc: foc || tg});
 const ROW5 = boardPt(15, 5).add(V3(0, 0.0, 0)), RZC = V3(5.1, 0.02, 1.52), Z36C = V3(4.68, 0.02, 1.52), GATEC = V3(7.95, 0.2, 1.0), GRIDC = V3(9.77, 0.02, 1.0);
 const SCA = V3(11.2, CASEH + 0.03, 1.06), SCC = V3(11.7, 0.07, 1.06), CHC = V3(16.25, 0.6, 1.0), H1C = V3(17.36, 0.42, 1.0), NOSE = V3(PEX, -0.18 + FY + 0.02, NOSEZ - 0.35);
@@ -481,20 +504,20 @@ const CAM_IN = V3(19.3, 1.55, 4.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.len
 const FOV_IN = 14, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
 const T1 = TM.mehr, T2 = TM.ausreise, T3 = TM.billig;
 const SHOTS = [
-  [K(0, HOOK.t, -17, 7, HOOK.d * 1.08), K(4, HOOK.t, -12, 5, HOOK.d), K(8.8, HOOK.t.clone().lerp(ROW5, 0.35), -9, 4, HOOK.d * 0.93), K(12.5, HOOK.t.clone().lerp(ROW5, 0.6), -6, 3.5, HOOK.d * 0.86, 30, 0),
+  [K(0, HB.t, -17, 7, HB.d), K(TM.und - 0.1, HB.t, -14.5, 6, HB.d * 0.97), K(TM.hafen + 0.75, HOOK.t, -12, 5, HOOK.d), K(8.8, HOOK.t.clone().lerp(ROW5, 0.35), -9, 4, HOOK.d * 0.93), K(12.5, HOOK.t.clone().lerp(ROW5, 0.6), -6, 3.5, HOOK.d * 0.86, 30, 0),
     K(13.65, boardPt(14, 6), -9, 3, 4.6, 30, 0.001), K(T1 - 0.35, LED6, -24, 2, D_LED * 1.02, 30, 0.02), K(T1, LED6, -25, 2, D_LED, 30, 0.02)],
-  [K(T1, TK, 0, 89, D_TOK, 30, 0.008), K(T1 + 0.6, TK, -2, 88.5, D_TOK * 1.05, 30, 0.008), K(18.9, V3(5.0, 0.02, 1.35), -58, 36, 4.3, 30, 0.002),
+  [K(T1, TK, 0, 89, D_TOK, 30, 0.008), K(T1 + 0.6, TK, -2, 88.5, D_TOK * 1.05, 30, 0.008), K(18.9, V3(5.0, 0.02, 1.35), -58, 41, 4.3, 30, 0.002),
     K(TM.in21 + 0.5, V3(4.7, 0.02, 1.5), -52, 42, 3.1, 30, 0.0025), K(TM.andere - 0.5, V3(4.95, 0.02, 1.45), -56, 40, 3.3, 30, 0.002),
-    K(TM.andere + 2.3, V3(7.0, 0.24, 0.7), -48, 30, 3.3, 30, 0.0015), K(TM.medi + 0.45, V3(7.1, 0.24, 0.72), -52, 30, 3.2, 30, 0.0015), K(TM.flug + 0.3, V3(8.85, 0.24, 0.76), -56, 32, 3.3, 30, 0.0015),
-    K(TM.flug + 1.15, V3(9.05, 0.2, 0.8), -62, 40, 3.1, 30, 0.0012),
+    K(TM.andere + 2.3, V3(7.0, 0.24, 0.7), -48, 30, 3.3, 30, 0.0015), K(TM.flug - 0.7, V3(7.1, 0.24, 0.72), -52, 30, 3.2, 30, 0.0015), K(TM.flug + 0.45, V3(8.85, 0.24, 0.76), -56, 32, 3.3, 30, 0.0015),
+    K(TM.flug + 1.3, V3(9.05, 0.2, 0.8), -62, 40, 3.1, 30, 0.0012),
     K(T2 - 0.5, GRIDC, -88, 80, D_GRID * 1.1, 30, 0.0006), K(T2, GRIDC, -90, 88, D_GRID, 30, 0.0008)],
   [K(T2, SCA, -90, 88, D_CASE, 30, 0.002), K(T2 + 0.55, SCA, -88, 87.5, D_CASE * 1.04, 30, 0.002), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001),
-    K(TM.ihre - 0.6, V3(11.8, 0.06, 1.06), -44, 38, 3.7, 30, 0.001), K(TM.ihre + 1.6, DOC_P.clone().add(V3(0, 0.065, 0)), -20, 32, 0.98, 30, 0.025, DOC_P), K(TM.abgeschoben - 0.4, DOC_P.clone().add(V3(0, 0.06, 0)), 6, 28, 0.92, 30, 0.025, DOC_P),
-    K(TM.abgeschoben + 2.4, V3(16.1, 0.55, 1.0), -38, 14, 5.0, 30, 0), K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
+    K(TM.ihre - 0.6, V3(11.8, 0.06, 1.06), -44, 38, 3.7, 30, 0.001), K(TM.ihre + 0.55, V3(12.85, 0.08, 1.02), -36, 34, 5.0, 30, 0), K(TM.ihre + 2.0, DOC_P.clone().add(V3(0, 0.065, 0)), -20, 32, 0.98, 30, 0.05, DOC_P), K(TM.abgeschoben - 0.9, DOC_P.clone().add(V3(0, 0.06, 0)), 6, 28, 0.92, 30, 0.05, DOC_P),
+    K(TM.abgeschoben + 0.9, V3(14.35, 0.3, 1.0), -24, 22, 5.6, 30, 0), K(TM.abgeschoben + 2.4, V3(16.1, 0.55, 1.0), -38, 14, 5.0, 30, 0), K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
     K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0.0015)],
   [K(T3, NOSE, NOSE_AZ, NOSE_EL, D_OUT, FOV_OUT, 0), K(T3 + 2.8, NOSE.clone().add(V3(0.1, 0.06, -0.5)), -8, 14, 4.8, 34, 0), K(TM.n518 + 0.5, V3(PEX, 0.5, PEZ + 0.8), 8, 40, 8.5, 32, 0),
     K(TM.an - 1.4, V3(PEX, 0.45, PEZ + 0.9), 2, 74, 10.4, 30, 0), K(TM.an + 0.4, V3(PEX, 0.42, PEZ + 0.95), 0, 88, 10.2, 30, 0), K(TM.liegt - 0.2, V3(PEX, 0.42, PEZ + 1.0), 0, 88.5, 10.0, 30, 0),
-    K(TM.schreib, V3(PEX, 0.45, PEZ + 0.35), 0, 60, 10.6, 30, 0), K(END_V, V3(PEX, 0.45, PEZ + 0.2), 0, 56, 11.6, 30, 0)]];
+    K(TM.schreib, V3(PEX, 0.45, PEZ + 0.35), -4, 86, 10.6, 30, 0), K(END_V, V3(PEX, 0.45, PEZ + 0.2), -9, 85, 11.6, 30, 0)]];
 const SHOT_T = [0, T1, T2, T3, 1e9];
 // monotone kubische Interpolation je Kanal (keine Überschwinger, an Einstellungsgrenzen Stillstand)
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
@@ -525,9 +548,9 @@ composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShad
 // ---------- Overlay ----------
 document.body.classList.add('light');
 const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src');
-const HEAD = [[0, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebungen sind 2025 gescheitert</small>'],
+const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebungen sind 2025 <b style="color:#E01E2B;font-weight:600">gescheitert</b></small>'],
   [TM.j2025 - 0.05, TM.fast2 - 0.25, 'num', '58.795<small>Rückführungen hat die Bundespolizei 2025 geplant</small>'],
-  [TM.fast2 - 0.05, T1 - 0.35, 'num', '34.848<small>davon sind gescheitert</small>'],
+  [TM.fast2 - 0.05, 13.3, 'num', '34.848<small>davon sind gescheitert</small>'],   // endet, bevor die Tafel bei der Fahrt auf die Leuchte unter die Zahl wächst
   [T1 + 0.35, TM.in21 - 0.25, 'num', '33.031<small>scheiterten schon vor der Übergabe an die Bundespolizei</small>'],
   [TM.in21 - 0.05, TM.andere - 0.3, 'num', '21.341<small>Personen wurden gar nicht erst zur Bundespolizei gebracht</small>'],
   [TM.andere + 1.9, T2 - 0.4, 'title', 'Kurz vor<br>dem Abflug<small>464 scheiterten bei der Übergabe, 1.353 danach</small>'],
@@ -543,14 +566,17 @@ const HEAD = [[0, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebungen
 const mkLab = (html, cls = '') => {const d = document.createElement('div'); d.className = 'lab ' + cls; d.innerHTML = html; $('ov').appendChild(d); return d;};
 const LAB = {grund: mkLab('Gründe: nicht erfasst'), pap: mkLab('ungültige Papiere'), med: mkLab('medizinische Gründe'), bef: mkLab('Beförderung verweigert'),
   dul: mkLab('<i style="background:#5d82ad"></i>Duldung'), ohne: mkLab('<i style="background:#8a8d93"></i>ohne Duldung'), pass: mkLab('Pass fehlt'),
-  cta: mkLab('<i class="plus">+</i>Folgen', 'cta'), m18: mkLab('−18 %'), dep: mkLab('<i style="background:#d2c3a6"></i>33 Abgeschobene'), pol: mkLab('<i style="background:#1f2b44"></i>75 Bundespolizisten')};
-function place(d, p, a, dy = 16, al = 'c') {d.style.visibility = a > 0.002 ? 'visible' : 'hidden'; if (a <= 0.002) return;
-  const q = p.clone().project(cam), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H, w = d.offsetWidth, off = al === 'l' ? w - 34 : al === 'r' ? 34 : w / 2;
+  cta: mkLab('<i class="plus">+</i>Folgen', 'cta'), m18: mkLab('−18 %', 'm18'), dep: mkLab('<i style="background:#d2c3a6"></i>33 Abgeschobene'), pol: mkLab('<i style="background:#1f2b44"></i>75 Bundespolizisten')};
+const _wp = V3(0, 0, 0), edgeFade = o => {o.getWorldPosition(_wp).project(cam); const x = (_wp.x + 1) / 2 * W, y = (1 - _wp.y) / 2 * H; return seg(Math.min(x, W - x), 45, 140) * (1 - seg(y, 1330, 1395)) * (_wp.z < 1 ? 1 : 0);};
+function place(d, p, a, dy = 16, al = 'c') {const q = p.clone().project(cam), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
+  a *= (1 - seg(y - dy, 1290, 1370)) * seg(Math.min(x, W - x), 20, 90);   // nie in die Untertitelzeile oder über den Bildrand rutschen
+  d.style.visibility = a > 0.002 ? 'visible' : 'hidden'; if (a <= 0.002) return;
+  const w = d.offsetWidth, off = al === 'l' ? w - 34 : al === 'r' ? 34 : w / 2;
   const x0 = clamp(x - off, 50, W - 50 - w); d.style.setProperty('--px', (x - x0) + 'px');
   d.style.opacity = a; d.style.transform = `translate(${x0}px, ${y - d.offsetHeight - dy - 10 * (1 - a)}px)`;}
-const SRCS = [[0.4, T2 - 0.3, 'Quelle: Bundespolizei, Bundesregierung · Stand 2025 · Modell vereinfacht'], [T2, TM.abgeschoben - 0.3, 'Quelle: BT-Drucksache 21/7371 · Stand Ende 2025 · Modell vereinfacht'],
+const SRCS = [[2.5, T2 - 0.3, 'Quelle: Bundespolizei, Bundesregierung · Stand 2025 · Modell vereinfacht'], [T2, TM.abgeschoben - 0.3, 'Quelle: BT-Drucksache 21/7371 · Stand Ende 2025 · Modell vereinfacht'],
   [TM.abgeschoben, T3 - 0.3, 'Quelle: Bundestag (hib 112/2026, BT-Drs. 21/7637) · Modell vereinfacht'], [T3, OUT0, 'Quelle: BT-Drucksache 21/5562 · Modell vereinfacht']];
-const SUBS = (() => {const groups = [['Fast 60 Prozent aller geplanten Abschiebungen', 6], ['in Deutschland scheitern.', 3], ['Und meistens nicht am Flughafen.', 5], ['2025 hat die Bundespolizei', 4],
+const SUBS = (() => {const groups = [['', 6], ['', 3], ['Und meistens nicht am Flughafen.', 5], ['2025 hat die Bundespolizei', 4],
   ['knapp 59.000 Rückführungen geplant.', 4], ['Fast 35.000 davon sind gescheitert.', 5], ['Mehr als 33.000 scheitern schon,', 5], ['bevor die Polizei die Person überhaupt übernimmt.', 7],
   ['In über 21.000 Fällen wurde sie', 6], ['gar nicht erst zur Bundespolizei gebracht,', 6], ['und warum, erfasst die Bundesregierung nicht.', 6], ['Andere scheitern erst kurz vor dem Abflug,', 7],
   ['zum Beispiel an ungültigen Papieren,', 5], ['aus medizinischen Gründen', 3], ['oder weil die Fluggesellschaft', 4], ['die Beförderung verweigert.', 3], ['Ausreisepflichtig waren Ende 2025', 4],
@@ -583,10 +609,14 @@ function setT(v) {
   const k = camAt(v);
   sunFollow(k.tg, clamp(k.d * 0.8, 2.2, 18));
   if (k.ap > 1e-5 && !Q.has('noap')) {bokeh.enabled = true; bokeh.uniforms.nearClip.value = cam.near; bokeh.uniforms.farClip.value = cam.far; bokeh.uniforms.focus.value = cam.position.distanceTo(k.foc); bokeh.uniforms.aperture.value = k.ap;} else bokeh.enabled = false;
-  BOARD.setT(v); tokensAt(v); dashAt(v); casesAt(v); walkersAt(v);
+  BOARD.setT(v); tokensAt(v); dashAt(v); casesAt(v); walkersAt(v); ghostAt(v);
+  {const pu = Math.sin(PI * seg(v, TM.scheitern, TM.scheitern + 0.5)); if (pu > 0) for (const l of BOARD.leds) l.m.emissiveIntensity *= 1 + 1.6 * pu;}
+  $('shade2').style.opacity = eio(seg(v, TM.andere - 0.4, TM.andere + 0.2)) * (1 - eio(seg(v, TM.ihre - 0.2, TM.ihre + 0.4)));
   // Säulen wachsen nacheinander, die Halbjahre später
   BARS.forEach((b, i) => {const t0 = i < 5 ? TM.abgeschoben + 0.2 + i * 0.32 : TM.im + 0.2 + (i - 5) * 0.45, e = backC(seg(v, t0, t0 + 0.85), 0.6); b.m.scale.y = Math.max(0.001, b.h * e); b.m.visible = e > 0.001;
-    b.vl.position.y = PLY + b.h * e + 0.045; b.vl.quaternion.copy(cam.quaternion); b.vl.material.opacity = seg(v, t0 + 0.5, t0 + 0.8); b.vl.visible = b.vl.material.opacity > 0.01;});
+    b.vl.position.y = PLY + b.h * e + 0.045; b.vl.quaternion.copy(cam.quaternion); b.vl.material.opacity = seg(v, t0 + 0.5, t0 + 0.8) * (i === 6 ? 1 - GHOST.k : 1); b.vl.visible = b.vl.material.opacity > 0.01;});
+  for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); if (o === b.yl) {o.material.opacity = e; o.visible = e > 0.01;} else {o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}}
+  GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k; GHOST.vw.visible = GHOST.k > 0.01;
   // Dach der Kabine hebt sich ab
   const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; ROOFM.opacity = ROOFDARK.opacity = 1 - ro; ROOF.visible = ro < 0.995; ROOFM.depthWrite = ROOFDARK.depthWrite = ro < 0.02;
   CABIN.visible = ro > 0.001 || v > TM.an + 3;
@@ -597,13 +627,13 @@ function setT(v) {
   // Etiketten
   scene.updateMatrixWorld();
   place(LAB.grund, V3(4.68, 0.02, 1.87), eo(seg(v, TM.warum - 0.1, TM.warum + 0.25)) * (1 - eio(seg(v, TM.andere - 0.4, TM.andere - 0.1))), 18);
-  place(LAB.pap, V3(6.84, 0.05, 0.8), eo(seg(v, TM.papiere - 0.05, TM.papiere + 0.3)) * (1 - eio(seg(v, TM.flug - 0.5, TM.flug - 0.2))), 74, 'r');
-  place(LAB.med, V3(6.84, 0.05, 0.8), eo(seg(v, TM.medi - 0.05, TM.medi + 0.3)) * (1 - eio(seg(v, TM.flug - 0.5, TM.flug - 0.2))), 14, 'r');
-  place(LAB.bef, V3(8.74, 0.05, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, T2 - 1.25, T2 - 0.95))), 16, 'l');
+  place(LAB.pap, V3(6.84, 0.05, 0.8), eo(seg(v, TM.papiere - 0.05, TM.papiere + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 74, 'r');
+  place(LAB.med, V3(6.84, 0.05, 0.8), eo(seg(v, TM.medi - 0.05, TM.medi + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 14, 'r');
+  place(LAB.bef, V3(8.74, 0.05, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, TM.flug + 1.0, TM.flug + 1.3))), 16, 'l');
   place(LAB.dul, V3(SCX0 + 0.75, CASEH + 0.08, SCZ0 + 0.44), eo(seg(v, TM.mehr2 + 0.9, TM.mehr2 + 1.2)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 14);
   place(LAB.ohne, V3(SCX0 + 1.8, CASEH + 0.08, SCZ0 + 0.4), eo(seg(v, TM.mehr2 + 1.2, TM.mehr2 + 1.5)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 14);
   place(LAB.pass, V3(DESK.x + 0.07, DTOP + 0.01, DESK.z + 0.045), eo(seg(v, TM.pass - 0.05, TM.pass + 0.3)) * (1 - eio(seg(v, TM.abgeschoben - 0.6, TM.abgeschoben - 0.3))), 22);
-  place(LAB.m18, V3(17.6, PLY + BARS[6].h + 0.12, CH_Z), eo(seg(v, TM.fuenftel - 0.1, TM.fuenftel + 0.25)) * (1 - eio(seg(v, TM.wenn + 0.3, TM.wenn + 0.6))), 14);
+  place(LAB.m18, V3(17.6, GHOST.top + 0.06, CH_Z), eo(seg(v, TM.fuenftel - 0.1, TM.fuenftel + 0.25)) * (1 - eio(seg(v, TM.wenn + 0.3, TM.wenn + 0.6))), 14);
   {const a = eo(seg(v, TM.folg - 0.15, TM.folg + 0.2)) * (1 - eio(seg(v, TM.uns + 0.5, TM.uns + 0.8))), c = LAB.cta, pop = backC(seg(v, TM.folg - 0.15, TM.folg + 0.3), 1.6);
     c.style.visibility = a > 0.002 ? 'visible' : 'hidden'; c.style.opacity = a; c.style.setProperty('--px', '-999px');
     c.style.transform = `translate(${(W - c.offsetWidth) / 2}px, ${1185 - 16 * (1 - a)}px) scale(${0.85 + 0.15 * pop})`;}
