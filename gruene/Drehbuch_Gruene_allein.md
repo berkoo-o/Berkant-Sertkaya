@@ -77,6 +77,8 @@ Länge etwa 88 Sekunden plus Outro, Sprecher Tom (ElevenLabs „Tom Magic“). D
 - Baden-Württemberg: kleines Länderplättchen als Briefbeschwerer auf dem Schreibtisch oder Ausschnitt im Modell (wird mit der ersten Vorschau entschieden)
 - Farben im Modellland: blasse, gedeckte Landschaftstöne (Salbeigrün, Stroh, Sand, blasser Ziegelton); kräftiges Grün bleibt der stärkste Akzent, Rot nur am Ring der Tafel und an den Banderolen
 
+**Endgültige Wahl (20.12.2026, später am Tag): Das ganze Video läuft nur im Modellland (Stil 1). Fassung A mit dem Schreibtisch entfällt; unten gilt die Spalte „Fassung B“.**
+
 ### Zwei Fassungen (Wunsch vom 20.12.2026) und Zeitplan
 
 - Fassung A (`video.html?v=a`): Modellland und Schreibtisch im Wechsel; Fassung B (`?v=b`): nur Modellland
