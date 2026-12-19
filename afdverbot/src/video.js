@@ -380,9 +380,12 @@ for (let i = 0; i < 8; i++) {const g = grp(S6, -0.365 + i * 0.07, 0, 0.84), sc =
   const f = person(sc, {stand: true, seed: 300 + i * 7, style: STYLE === 2 ? 'studio' : null, suitC: PM.robe});
   const robe = M(PM.robe, 'h', {roughness: 0.65}); add(sc, new THREE.CylinderGeometry(0.029, 0.037, 0.15, 16), robe, 0, 0.078, 0);
   add(sc, new THREE.CylinderGeometry(0.0172, 0.019, 0.013, 18), robe, 0, 0.298, 0.001); add(sc, new THREE.BoxGeometry(0.013, 0.018, 0.004), M('#f7f5f0', 'h'), 0, 0.231, 0.0215, false);
-  f.arms.forEach(a => {a.sh.rotation.x = -0.25; a.el.rotation.x = -0.75;}); JUDGES.push({g, f, yes: ![2, 6].includes(i)});}
+  f.arms.forEach(a => {a.sh.rotation.x = -0.25; a.el.rotation.x = -0.75;});
+  // Zustimmung ohne Armbewegung (ein gehobener Arm könnte wie ein Gruß wirken): türkise Scheibe unter den Füßen, Figur hebt sich leicht darauf
+  const disc = add(g, new THREE.CylinderGeometry(0.033, 0.033, 0.006, 40), M(PAL.J, 'h', {roughness: 0.45}), 0, 0.0035, 0); disc.scale.setScalar(0.001);
+  JUDGES.push({g, f, sc, disc, yes: ![2, 6].includes(i)});}
 // Roter Faden vom Bundesrat nach Karlsruhe (zeichnet sich ab „Bundesrat“)
-const THREAD_C = new THREE.CatmullRomCurve3([V3(0.555, YM + 0.115, -0.405), V3(0.5, YM + 0.36, -0.2), V3(0.3, YM + 0.48, 0.08), V3(0.04, YM + 0.36, 0.38), V3(-0.12, YM + 0.11, 0.53)]);
+const THREAD_C = new THREE.CatmullRomCurve3([V3(0.555, YM + 0.115, -0.405), V3(0.5, YM + 0.36, -0.2), V3(0.3, YM + 0.48, 0.08), V3(-0.06, YM + 0.37, 0.38), V3(-0.29, YM + 0.095, 0.53)]);   // endet auf dem westlichen Bau, also bei Karlsruhe
 const THREAD = add(scene, new THREE.TubeGeometry(THREAD_C, 220, 0.0058, 8), new THREE.MeshBasicMaterial({color: RED, toneMapped: false}), 0, 0, 0, true);
 const THREAD_N = THREAD.geometry.index.count;
 
@@ -392,7 +395,7 @@ const TLD = [['1952', 'SRP', 'verboten', '', true], ['1956', 'KPD', 'verboten', 
 const TL = TLD.map(([y, p, r, r2, dark], i) => {const a = TLA[i], g = grp(scene); g.position.copy(P(TLR, a, DAIS_H)).add(V3(0, 0, MZ)); g.rotation.y = -a;
   add(g, rbox(TLW + 0.02, 0.008, 0.03, 0.002), PM.base, 0, 0.004, 0.0);
   const hinge = grp(g, 0, 0.009, -0.004);
-  const t = tex(520, 400, (c, w, h) => {c.fillStyle = dark ? PM.cardDark : PM.cardLight; c.fillRect(0, 0, w, h); const fg = dark ? '#ffffff' : INK, fg2 = dark ? 'rgba(255,255,255,0.7)' : 'rgba(36,50,74,0.62)';
+  const t = tex(520, 400, (c, w, h) => {c.fillStyle = dark ? PM.cardDark : PM.cardLight; c.fillRect(0, 0, w, h); const fg = dark ? '#ffffff' : INK, fg2 = dark ? 'rgba(255,255,255,0.82)' : 'rgba(36,50,74,0.86)';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fg;
     if (y === '?') {c.font = FONT(800, 220); c.fillText('?', w / 2, 168); c.font = FONT(600, 40, 'Poppins'); c.fillStyle = fg2; c.fillText(r, w / 2, 338); return;}
     c.font = FONT(800, 132); c.fillText(y, w / 2, 98); c.font = FONT(800, 70); c.fillText(p, w / 2, 210);
@@ -437,10 +440,13 @@ const pose = (pts, az, el, band) => {const f = fitCam(az, el, pts, band); return
 const P_END = {t: END.t.clone(), az: 0, el: look.el, d: END.d, fov: look.fov};
 const P_DOC = pose([V3(-0.6, YM, -0.24), V3(0.6, YM, -0.24), V3(-0.6, YM, 0.2), V3(0.6, YM, 0.2), V3(0.44, YM + 0.3, -0.58), V3(0.3, YM, -0.6), V3(0.6, YM, -0.6)], 0, 56, [80, 1000, 600, 1360]);
 const P_MAP = pose([V3(-0.08, YM + 0.16, -0.5), V3(0.68, YM + 0.16, -0.5), V3(-0.08, YM, -0.34), V3(0.68, YM, -0.34), V3(-0.4, YM, 0.4), V3(0.16, YM, 0.4), V3(-0.4, YM + 0.2, 0.88), V3(0.16, YM + 0.2, 0.88), V3(0.3, YM + 0.5, 0.08)], -8, 46, [70, 1010, 660, 1360]);
-const tlPose = u => {const a = lerp(-22, 25, u) * PI / 180; return {t: P(TLR - 0.02, a, DAIS_H + 0.1).add(V3(0, 0, MZ)), az: lerp(9, -10, u), el: 21, d: 2.55, fov: look.fov};};   // endet zwischen 2017 und „?“, damit die letzte Tafel ganz im Bild ist
+const tlPose = u => {const a = lerp(-22, 25, u) * PI / 180; return {t: P(TLR - 0.02, a, DAIS_H + 0.1).add(V3(0, 0, MZ)), az: lerp(9, -10, u), el: 28, d: 2.5, fov: look.fov};};   // endet zwischen 2017 und „?“, damit die letzte Tafel ganz im Bild ist
 const P_TL0 = tlPose(0), P_TL1 = tlPose(1);
+// Debatte und Folgen (35–50 s): ganz langsam näher und leicht seitlich, damit die lange Totale lebt (kein Schnitt)
+const P_DEB0 = {t: END.t.clone(), az: -2, el: look.el + 2, d: END.d * 0.96, fov: look.fov}, P_DEB1 = {t: END.t.clone().add(V3(0.04, 0, 0)), az: 3, el: look.el + 5, d: END.d * 0.84, fov: look.fov};
 const CAM_T1 = 22.55;
-const CAMSEQ = [[CAM_T1, 24.15, P_END, P_DOC], [33.75, 35.3, P_DOC, P_END], [50.7, 52.3, P_END, P_MAP], [61.45, 63.15, P_MAP, P_TL0], [63.15, 73.55, P_TL0, P_TL1], [73.7, 75.5, P_TL1, P_END]];
+// Fahrten 1,9 bis 2,3 s lang (Prüf-Agent 19.12.2026: kürzere Fahrten wirkten wie ein Ruck)
+const CAMSEQ = [[CAM_T1, 24.45, P_END, P_DOC], [33.65, 35.6, P_DOC, P_DEB0], [35.6, 50.5, P_DEB0, P_DEB1], [50.55, 52.6, P_DEB1, P_MAP], [61.3, 63.6, P_MAP, P_TL0], [63.6, 73.55, P_TL0, P_TL1], [73.95, 75.8, P_TL1, P_END]];
 function poseAt(v) {let a = CAMSEQ[0][2], b = a, k = 0;
   for (const [t0, t1, A, B] of CAMSEQ) {if (v >= t1) {a = b = B; k = 1;} else if (v >= t0) {a = A; b = B; k = eio(seg(v, t0, t1)); break;} else break;}
   const t = a.t.clone().lerp(b.t, k), az = lerp(a.az, b.az, k), el = lerp(a.el, b.el, k), d = a.d * Math.pow(b.d / a.d, k), fov = lerp(a.fov, b.fov, k);
@@ -490,10 +496,11 @@ const mkCard = (cls, name, role, quote) => {const d = document.createElement('di
 const CARD_L = mkCard('l', 'Ulrich Siegmund', 'AfD<br>Ministerpräsident Sachsen-Anhalt', '„Angriff auf unsere Demokratie“'), CARD_R = mkCard('r', 'Andreas Bovenschulte', 'SPD<br>Bürgermeister von Bremen', '„Prüfen heißt nicht verbieten“');
 const HOOK_T = titleEl.innerHTML;
 const TITLES = [[TM.verboten2 + 0.15, TM.ulrich - 0.35, 'Noch kein<br>Verbotsantrag<small>Arbeitsgruppe prüft bis 1. November 2027</small>'],
+  [TM.wir + 0.1, TM.verpasst + 0.45, 'Wir bleiben<br>dran<small>Folg uns, damit du nichts verpasst</small>'],
   [TM.btag - 1.9, TM.sechs - 0.35, 'Der Weg nach<br>Karlsruhe<small>Antrag nur durch Bundestag, Bundesregierung oder Bundesrat</small>'],
   [TM.sechs - 0.15, 61.4, '6 von 8<small>Richterinnen und Richtern müssten zustimmen</small>'],
   [62.0, TM.findest - 0.35, 'Nur zwei<br>Parteiverbote<small>seit Gründung der Bundesrepublik 1949</small>'],
-  [TM.findest + 0.05, OUT0 + 0.4, 'Ja oder Nein?<small>Ist es richtig, ein AfD-Verbot zu prüfen? Schreib es in die Kommentare.</small>']];
+  [TM.findest + 0.05, OUT0 + 0.4, 'Ja oder Nein?<small>Schreib Ja oder Nein in die Kommentare.</small>']];
 let lastTitle = '';
 const setTitle = h => {if (h !== lastTitle) {titleEl.innerHTML = h; lastTitle = h;}};
 for (const k of ['BY', 'ST', 'HE', 'SN']) {const L = LAND.find(l => l.k === k); LAB[k] = mkLab(`<i style="background:${PAL[L.s]}"></i>${NAME[k]}`);}
@@ -587,19 +594,20 @@ function setT(v) {
   showG(CI, eback(seg(v, TM.bverfg - 0.05, TM.bverfg + 0.45)) * (1 - s6Out));
   let yi = 0; JUDGES.forEach((J, i) => {showG(J.g, eback(seg(v, TM.bverfg + 0.45 + i * 0.07, TM.bverfg + 0.85 + i * 0.07)) * (1 - s6Out));
     const up = J.yes ? eback(seg(v, TM.sechs - 0.12 + yi * 0.09, TM.sechs + 0.4 + yi * 0.09)) * (1 - eio(seg(v, 61.2, 61.8))) : 0; if (J.yes) yi++;
-    const a = J.f.arms[0]; a.sh.rotation.x = -0.25 - 2.5 * up; a.sh.rotation.z = 0.12 * up; a.el.rotation.x = -0.75 + 0.6 * up;});
+    J.disc.scale.set(Math.max(0.001, up), Math.max(0.001, Math.min(1, up)), Math.max(0.001, up)); J.disc.visible = up > 0.002; J.sc.position.y = 0.0065 * Math.min(1, up);});
   // ---------- Szene 7: Tafeln des Zeitstrahls klappen hoch ----------
-  [TM.zwei - 0.05, TM.parteien - 0.05, TM.npd - 0.05, TM.j2017 + 0.1, TM.verbot - 0.1].forEach((t0, i) => {const e = eback(seg(v, t0, t0 + 0.6));
-    TL[i].g.visible = v >= t0; TL[i].hinge.rotation.x = -PI / 2 * (1 - e);});
+  [TM.zwei - 0.05, TM.parteien - 0.05, TM.npd - 0.05, TM.j2017 + 0.1, TM.verbot - 0.9].forEach((t0, i) => {const e = eback(seg(v, t0, t0 + 0.6)) * (1 - eio(seg(v, 74.9, 75.6)));   // in der Schlusstotale wieder flach
+    TL[i].g.visible = v >= t0 && v < 75.6; TL[i].hinge.rotation.x = -PI / 2 * (1 - e);});
   // Titel (Hook) und Grafik oben
   if (v < T_OUT + 0.4) {setTitle(HOOK_T); titleEl.style.opacity = 1 - eio(seg(v, T_OUT, T_OUT + 0.3)); titleEl.style.transform = `translateY(${-12 * eio(seg(v, T_OUT, T_OUT + 0.3))}px)`;
     titleEl.querySelector('small').style.opacity = eo(seg(v, TM.genau - 0.15, TM.genau + 0.25));}
   else {const tt = TITLES.find(q => v >= q[0] && v < q[1]); if (tt) {setTitle(tt[2]); const i_ = eo(seg(v, tt[0], tt[0] + 0.35)), o_ = eio(seg(v, tt[1] - 0.3, tt[1]));
     titleEl.style.opacity = i_ * (1 - o_); titleEl.style.transform = `translateY(${12 * (1 - i_) - 12 * o_}px)`;} else titleEl.style.opacity = 0;}
-  for (const [c, t0, tq] of [[CARD_L, TM.ulrich - 0.1, TM.ulrich + 0.4], [CARD_R, TM.bremens - 0.1, TM.bremens + 0.4]]) {const i_ = eo(seg(v, t0, t0 + 0.4));
+  for (const [c, t0, tq] of [[CARD_L, TM.ulrich - 0.1, TM.angriff - 0.1], [CARD_R, TM.ulrich + 0.05, TM.pruefen - 0.1]]) {const i_ = eo(seg(v, t0, t0 + 0.4));
     c.style.opacity = i_ * (1 - eio(seg(v, TM.wir - 0.3, TM.wir + 0.05))); c.style.transform = `translateY(${16 * (1 - i_)}px)`;
     const q = c.querySelector('q'), qa = eo(seg(v, tq, tq + 0.35)); q.style.opacity = qa; q.style.transform = `translateY(${10 * (1 - qa)}px)`;}
-  // Zitat erscheint kurz nach der Karte, damit keine halb leere Karte stehen bleibt
+  // beide Karten erscheinen gemeinsam (Symmetrie, Neutralität), das Zitat jeweils, wenn es gesprochen wird
+  {const pd = v >= CAM_T1 ? poseAt(v).d : END.d, cu = clamp((END.d - pd) / (END.d * 0.35), 0, 1); $('shadeT2').style.opacity = cu; $('shadeB2').style.opacity = cu;}   // je näher die Kamera, desto mehr Ruhe hinter Titel und Untertitel
   shadeB.style.opacity = 0.3 + 0.7 * eio(seg(v, 2.3, 2.9));   // unten erst dunkler, wenn die Untertitel beginnen: im Einstieg bleibt das Mikrofon frei
   OVL.update(v); OVL.root.style.opacity = +OVL.root.style.opacity * (1 - eio(seg(v, TM.sich + 0.05, TM.sich + 0.35)));
   // Etiketten

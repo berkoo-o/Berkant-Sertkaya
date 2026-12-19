@@ -12,7 +12,11 @@
 @font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#07070b}
 canvas{position:absolute;left:0;top:0}
-#shade,#shadeB{position:absolute;inset:0;pointer-events:none}
+#shade,#shadeB,#shadeT2,#shadeB2{position:absolute;inset:0;pointer-events:none}
+#shadeT2{opacity:0;background:linear-gradient(to bottom,rgba(8,9,14,.55) 0,rgba(8,9,14,.45) 560px,rgba(8,9,14,0) 720px)}
+#shadeB2{opacity:0;background:linear-gradient(to top,rgba(8,9,14,0) 0,rgba(8,9,14,0) 200px,rgba(8,9,14,.45) 270px,rgba(8,9,14,.45) 460px,rgba(8,9,14,0) 530px)}
+body.light #shadeT2{background:linear-gradient(to bottom,rgba(244,242,238,.7) 0,rgba(244,242,238,.55) 560px,rgba(244,242,238,0) 720px)}
+body.light #shadeB2{background:linear-gradient(to top,rgba(244,242,238,0) 0,rgba(244,242,238,0) 200px,rgba(244,242,238,.55) 270px,rgba(244,242,238,.55) 460px,rgba(244,242,238,0) 530px)}
 #shade{background:linear-gradient(to bottom,rgba(8,9,14,.9) 0,rgba(8,9,14,.8) 430px,rgba(8,9,14,.45) 640px,rgba(8,9,14,0) 780px)}
 #shadeB{background:linear-gradient(to top,rgba(8,9,14,.95) 0,rgba(8,9,14,.86) 330px,rgba(8,9,14,.55) 470px,rgba(8,9,14,0) 600px)}
 body.light #shade{background:linear-gradient(to bottom,rgba(244,242,238,.88) 0,rgba(244,242,238,.66) 420px,rgba(244,242,238,0) 680px)}
@@ -37,8 +41,8 @@ body.light .lab::after{border-top-color:rgba(255,255,255,.94)}
 .lab.big{padding:16px 24px;border-radius:22px;text-align:left}
 .lab.big b{display:block;font-family:'Inter Tight';font-weight:700;font-size:33px;letter-spacing:-.3px;margin-bottom:7px}
 .lab.big span{display:block;font-weight:500;font-size:23px;opacity:.72}
-.lab.cta{font-size:30px;padding:10px 24px 10px 12px}
-.lab.cta .plus{display:inline-block;width:34px;height:34px;border-radius:50%;background:#E01E2B;color:#fff;font-style:normal;font-weight:700;font-size:30px;line-height:33px;text-align:center;margin-right:12px;top:0}
+.lab.cta{font-size:42px;padding:12px 30px 12px 14px;border-radius:40px}
+.lab.cta .plus{display:inline-block;width:48px;height:48px;border-radius:50%;background:#E01E2B;color:#fff;font-style:normal;font-weight:700;font-size:40px;line-height:47px;text-align:center;margin-right:12px;top:0}
 /* Debatte: zwei gleich große Karten links und rechts */
 .card{position:absolute;top:292px;width:440px;height:252px;box-sizing:border-box;padding:30px 32px;border-radius:26px;background:rgba(14,15,20,.84);color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.3);opacity:0}
 .card.l{left:80px} .card.r{left:560px}
@@ -50,7 +54,7 @@ body.light .card{background:rgba(255,255,255,.95);color:#17181c;box-shadow:0 10p
 </style>
 </head><body>
 <canvas id="gl" width="1080" height="1920"></canvas>
-<div id="shade"></div><div id="shadeB"></div>
+<div id="shade"></div><div id="shadeB"></div><div id="shadeT2"></div><div id="shadeB2"></div>
 <div id="ov"><div id="title"></div><div id="subw"><span id="sub"></span></div><div id="src"></div></div>
 <canvas id="end" width="1080" height="1920"></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
