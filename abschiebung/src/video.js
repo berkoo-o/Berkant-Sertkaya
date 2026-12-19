@@ -286,10 +286,10 @@ const barGeo = rbox(BARW, 1, BARW, 0.012); barGeo.translate(0, 0.5, 0);
 const fmt = n => n.toLocaleString('de-DE');
 function mkBar(x, val, mat, yl, w = BARW) {const m = add(HALL, barGeo, mat, x, PLY, CH_Z); m.receiveShadow = false; m.scale.set(w / BARW, 0.001, 1); const h = BMAX * val / 22787;
   const vl = label3D(fmt(val), {fs: 120, w: 800, col: '#1b1b22', h: 0.06}); vl.position.set(x, PLY + h + 0.05, CH_Z); vl.material.depthTest = false; vl.renderOrder = 10; HALL.add(vl);
-  const yl3 = label3D(yl, {fs: 100, w: 600, col: '#5a5d66', h: 0.042}); yl3.position.set(x, PLY / 2 + 0.002, CH_Z + 0.2511); HALL.add(yl3); yl3.material.polygonOffsetFactor = -4;
+  const yl3 = label3D(yl, {fs: 100, w: 600, col: '#4f535c', h: 0.05}); yl3.position.set(x, PLY + h + 0.105, CH_Z); yl3.material.depthTest = false; yl3.renderOrder = 10; HALL.add(yl3);
   const b = {m, h, vl, x, yl: yl3}; BARS.push(b); return b;}
 YEARS.forEach(([y, v], i) => mkBar(CH_X0 + i * CH_DX, v, i === 4 ? barMat2 : barMat, y));
-H1.forEach(([y, v], i) => mkBar(17.24 + i * 0.36, v, i === 1 ? barMat2 : barMat3, y.replace('1. Hj. ', 'H1 ')));
+H1.forEach(([y, v], i) => mkBar(17.24 + i * 0.36, v, i === 1 ? barMat2 : barMat3, y));
 // rot gestrichelt: was dem Halbjahr 2026 gegenüber dem Halbjahr 2025 fehlt (−18 %)
 const GHOST = (() => {const x = 17.6, y0 = PLY + BMAX * 9663 / 22787 + 0.002, y1 = PLY + BMAX * 11807 / 22787, zf = CH_Z + BARW / 2 + 0.004, hw = BARW / 2 - 0.002;
   const pts = [V3(x - hw, y0, zf), V3(x - hw, y1, zf), V3(x + hw, y1, zf), V3(x + hw, y0, zf)], segs = []; let L = 0;
@@ -357,7 +357,7 @@ const LOOP = (() => {const xa = -3.2, xb = 14.2, za = -0.7, zb = -0.45, r = (zb 
   return {L, at(s) {s = ((s % L) + L) % L; if (s < L1) return {x: xa + s, z: za, h: 0}; s -= L1; if (s < La) {const a = -PI / 2 + s / r; return {x: xb + r * Math.cos(a), z: zc + r * Math.sin(a), h: -a};}
     s -= La; if (s < L1) return {x: xb - s, z: zb, h: PI}; s -= L1; const a = PI / 2 + s / r; return {x: xa + r * Math.cos(a), z: zc + r * Math.sin(a), h: -a};}};})();
 const WALKERS = Array.from({length: 16}, (_, i) => {const h = makeHuman({seed: 900 + i * 13, top: CASUAL[(i * 7 + 3) % CASUAL.length], bag: i % 3 === 0 ? 'roller' : i % 3 === 1 ? 'backpack' : null, lod: 0.8});
-  h.g.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = true;}}); scene.add(h.g); return {h, s0: i * LOOP.L / 16 + (i % 2) * 0.4, spd: 0.25 + (i % 4) * 0.012};});
+  h.g.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = true;}}); scene.add(h.g); return {h, s0: i * LOOP.L / 16 + (i % 2) * 0.4, spd: 0.262};});
 function walkersAt(v) {for (const w of WALKERS) {const s = w.s0 + w.spd * v, p = LOOP.at(s), q = LOOP.at(s + 0.02); w.h.g.position.set(p.x, 0, p.z);
   w.h.g.rotation.y = Math.atan2(q.x - p.x, q.z - p.z); w.h.pose('walk', s / 0.3 * 2 * PI);}}
 
@@ -406,29 +406,34 @@ const D_GRID = 1.55, D_CASE = D_GRID * SPX / 0.14;
 const CAM_IN = V3(19.67, 0.95, 0.2), NV = CAM_IN.clone().sub(NOSE), D_IN = NV.length(), NOSE_AZ = Math.atan2(NV.x, NV.z) * 180 / PI, NOSE_EL = Math.asin(NV.y / D_IN) * 180 / PI;
 const FOV_IN = 18, D_OUT = 4.0, FOV_OUT = 2 * Math.atan(Math.tan(FOV_IN / 2 * PI / 180) * D_IN / D_OUT) * 180 / PI;
 const T1 = TM.mehr, T2 = TM.ausreise, T3 = TM.billig;
+// Etiketten in der Kabine zeigen auf eine bestimmte Person: Abgeschobener auf einem Mittelplatz rechts, Bundespolizist am Fenster links
+const seatZ = q => ROW0 - q[0] * RP, seatP = q => V3(PEX + SEATX[q[1]], -0.18 + CFL + 0.2, PEZ + seatZ(q));
+const nearSeat = (list, zt) => list.reduce((b, q) => Math.abs(seatZ(q) - zt) < Math.abs(seatZ(b) - zt) ? q : b);
+const DEP_P = seatP(nearSeat(SEATED.dep.filter(q => q[1] === 4), DEP_C.z - PEZ + 0.55)), POL_P = seatP(nearSeat(SEATED.pol.filter(q => q[1] === 0), DEP_C.z - PEZ - 0.55));
 const SHOTS = [
   // eine durchgehende Fahrt durch die Halle: Tafel → Spielsteine → Tore → Koffer → Schreibtisch → Balken → Blick aufs Flugzeug
   [K(0, HB.t, -17, 7, HB.d), K(TM.und - 0.1, HB.t, -14.5, 6, HB.d * 0.97), K(TM.hafen + 0.75, HOOK.t, -12, 5, HOOK.d), K(8.8, HOOK.t.clone().lerp(ROW5, 0.35), -9, 4, HOOK.d * 0.93), K(12.5, HOOK.t.clone().lerp(ROW5, 0.6), -6, 3.5, HOOK.d * 0.86, 30, 0),
     K(TM.fast2 + 1.45, HOOK.t.clone().lerp(ROW5, 0.7), -7.8, 4.3, HOOK.d * 0.79, 30, 0),
     // Tafel → Spielsteine: ruhige Kranfahrt nach rechts, ohne an die Schrift heranzufahren und unter den Deckenträgern
-    K(15.9, V3(2.6, 0.62, 0.9), -40, 20, 6.0, 30, 0.0005), K(17.9, V3(4.8, 0.02, 1.45), -77, 37, 4.55, 30, 0.002),
+    K(15.55, V3(2.6, 0.62, 0.9), -40, 20, 6.0, 30, 0.0005), K(17.45, V3(4.8, 0.02, 1.45), -77, 37, 4.55, 30, 0.002),
     // Spielsteine hochkant: Blick von der Ausländerbehörde die Bahn entlang, die ganze 21.341-Gruppe im Bild
     K(19.6, V3(4.74, 0.02, 1.47), -78.5, 35.5, 4.6, 30, 0.002), K(TM.in21 + 0.6, V3(4.58, 0.02, 1.52), -80, 34, 4.75, 30, 0.0022), K(TM.andere - 0.5, V3(4.6, 0.02, 1.5), -81.5, 33.5, 4.7, 30, 0.0022),
     // langsam die Bahn entlang nach vorn zu den Toren
-    K(TM.andere + 2.0, V3(7.0, 0.18, 0.62), -73, 30, 3.62, 30, 0.0015), K(TM.flug - 0.8, V3(7.25, 0.18, 0.62), -71, 29.5, 3.58, 30, 0.0015), K(TM.flug + 0.6, V3(8.8, 0.2, 0.7), -68, 30.5, 3.3, 30, 0.0015),
+    K(TM.andere + 2.0, V3(7.0, 0.18, 0.62), -73, 30, 3.62, 30, 0.0006), K(TM.flug - 0.8, V3(7.25, 0.18, 0.62), -71, 29.5, 3.58, 30, 0.0006), K(TM.flug + 0.6, V3(8.8, 0.2, 0.7), -68, 30.5, 3.3, 30, 0.0006),
     // weiter zu den Koffern, ohne Schnitt
-    K(T2 + 0.3, V3(10.4, 0.1, 1.0), -61, 37, 3.7, 30, 0.001), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001), K(TM.duldung - 0.45, V3(11.82, 0.06, 1.06), -45, 38, 3.7, 30, 0.001),
+    K(TM.flug + 1.7, V3(8.95, 0.18, 0.72), -66, 31.5, 3.25, 30, 0.0015), K(T2 + 1.2, V3(10.6, 0.1, 1.0), -60, 37.5, 3.75, 30, 0.001), K(TM.n232 + 0.9, V3(11.75, 0.06, 1.06), -50, 40, 3.9, 30, 0.001), K(TM.duldung - 0.45, V3(11.82, 0.06, 1.06), -45, 38, 3.7, 30, 0.001),
     // Koffer → Schreibtisch: weiter Bogen, Kofferfeld und Tisch sind kurz zusammen im Bild statt leerem Boden
     K(TM.duldung + 0.4, V3(12.3, 0.07, 1.04), -41, 36, 3.5, 30, 0.001), K(TM.ihre + 0.12, V3(13.05, 0.1, 1.02), -34, 33, 2.55, 30, 0.004),
     // Schreibtisch halbnah, damit der Stempel bei „ausgesetzt“ gut zu sehen ist, dann langsam auf die Duldung
     K(TM.ihre + 0.85, V3(13.6, 0.13, 1.0), -28, 30, 1.6, 30, 0.012), K(TM.pass - 0.3, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -18, 32, 0.74, 30, 0.035, DOC_P), K(TM.abgeschoben - 0.8, DOC_P.clone().add(V3(0.03, 0.035, 0.01)), -11, 30, 0.68, 30, 0.035, DOC_P),
     // Schreibtisch → Balken: die Kamera hebt sich und schaut die Reihe entlang, die Balken stehen direkt hinter dem Tisch, dann schwenkt sie auf die Balken
-    K(TM.abgeschoben + 0.5, V3(14.3, 0.2, 1.0), -80, 22, 2.4, 30, 0.003), K(TM.abgeschoben + 2.2, V3(16.0, 0.55, 1.0), -52, 15, 5.0, 30, 0),
-    K(TM.im - 0.2, V3(16.4, 0.55, 1.0), -32, 12, 4.8, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
-    K(TM.wenn + 0.3, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0)],
-  [K(T3, NOSE, NOSE_AZ, NOSE_EL, D_OUT, FOV_OUT, 0), K(T3 + 2.8, NOSE.clone().add(V3(0.1, 0.06, -0.5)), -8, 14, 4.8, 34, 0), K(TM.n518 + 0.5, V3(PEX, 0.5, PEZ + 0.8), 8, 40, 8.5, 32, 0),
-    K(TM.an - 1.4, V3(PEX, 0.45, PEZ + 0.9), 2, 74, 10.4, 30, 0), K(TM.an + 0.4, V3(PEX, 0.42, PEZ + 0.95), 0, 88, 10.2, 30, 0), K(TM.liegt - 0.2, V3(PEX, 0.42, PEZ + 1.0), 0, 88.5, 10.0, 30, 0),
-    K(TM.schreib, V3(PEX, 0.45, PEZ + 0.35), -4, 86, 10.6, 30, 0), K(END_V, V3(PEX, 0.45, PEZ + 0.2), -9, 85, 11.6, 30, 0)]];
+    K(TM.abgeschoben + 1.0, V3(14.5, 0.35, 1.0), -26, 22, 3.6, 30, 0.0015), K(TM.abgeschoben + 2.8, V3(15.72, 0.55, 1.0), -36, 17, 6.3, 30, 0),
+    K(TM.im - 0.2, V3(15.8, 0.55, 1.0), -33, 16, 6.4, 30, 0), K(TM.n9 - 1.0, V3(16.95, 0.5, 1.0), -19, 11, 5.5, 30, 0), K(TM.fuenftel - 0.3, V3(17.15, 0.5, 1.0), -12, 10, 5.6, 30, 0),
+    K(TM.wenn + 0.7, V3(17.3, 0.62, 1.0), -8, 8, 6.0, 30, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_IN, FOV_IN, 0), K(T3 + 0.6, NOSE, NOSE_AZ, NOSE_EL, D_IN * 0.94, FOV_IN, 0)],   // letzter Key wird nie erreicht, setzt nur die Steigung am Schnitt
+  [K(T3 - 0.6, NOSE, NOSE_AZ, NOSE_EL, D_OUT / 0.94, FOV_OUT, 0), K(T3, NOSE, NOSE_AZ, NOSE_EL, D_OUT, FOV_OUT, 0), K(T3 + 1.2, NOSE.clone().add(V3(0, 0.02, -0.1)), 0, 7, D_OUT * 0.95, FOV_OUT, 0),
+    K(T3 + 3.0, NOSE.clone().add(V3(0, 0.06, -0.5)), 0, 15, 4.8, 30, 0), K(TM.n518 + 0.5, V3(PEX, 0.5, PEZ + 0.8), 0, 40, 8.5, 32, 0),
+    K(TM.an - 1.4, V3(PEX, 0.45, PEZ + 0.9), 0, 74, 10.4, 30, 0), K(TM.an + 0.4, V3(PEX, 0.42, DEP_C.z + 0.05), 0, 88, 8.2, 30, 0), K(TM.liegt - 0.2, V3(PEX, 0.42, DEP_C.z), 0, 88.5, 8.0, 30, 0),
+    K(TM.schreib, V3(PEX, 0.45, DEP_C.z - 0.1), 0, 86, 8.9, 30, 0), K(END_V, V3(PEX, 0.45, DEP_C.z - 0.25), 0, 85, 10.0, 30, 0)]];
 const SHOT_T = [0, T3, 1e9];
 // monotone kubische Interpolation je Kanal (keine Überschwinger, an Einstellungsgrenzen Stillstand)
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
@@ -461,12 +466,12 @@ composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShad
 // ---------- Overlay ----------
 document.body.classList.add('light');
 const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src');
-const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebungen sind 2025 <b style="color:#E01E2B;font-weight:600">gescheitert</b></small>'],
+const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebungen sind 2025 <b class="u" style="color:#E01E2B;font-weight:600">gescheitert</b></small>'],
   [TM.j2025 - 0.05, TM.fast2 - 0.25, 'num', '58.795<small>Rückführungen hat die Bundespolizei 2025 geplant</small>'],
-  [TM.fast2 - 0.05, 13.3, 'num', '34.848<small>davon sind gescheitert</small>'],   // endet, bevor die Tafel bei der Fahrt auf die Leuchte unter die Zahl wächst
-  [T1 + 0.35, TM.in21 - 0.25, 'num', '33.031<small>scheiterten schon vor der Übergabe an die Bundespolizei</small>'],
+  [TM.fast2 - 0.05, 14.1, 'num', '34.848<small>davon sind gescheitert</small>'],   // endet, bevor die Tafel bei der Fahrt auf die Leuchte unter die Zahl wächst
+  [TM.mehr - 0.05, TM.in21 - 0.25, 'num', '33.031<small>scheiterten schon vor der Übergabe an die Bundespolizei</small>'],
   [TM.in21 - 0.05, TM.andere - 0.3, 'num', '21.341<small>Personen wurden gar nicht erst zur Bundespolizei gebracht</small>'],
-  [TM.andere + 1.9, T2 - 0.4, 'title', 'Kurz vor<br>dem Abflug<small>464 scheiterten bei der Übergabe, 1.353 danach</small>'],
+  [TM.andere + 1.9, T2 - 0.4, 'title', 'Kurz vor<br>dem Abflug<small>bei der Übergabe oder danach</small>'],
   [T2 + 0.35, TM.mehr2 - 0.25, 'num', '232.067<small>Menschen waren Ende 2025 ausreisepflichtig</small>'],
   [TM.mehr2 - 0.05, TM.ihre - 0.3, 'num', '82 %<small>von ihnen hatten eine Duldung</small>'],
   [TM.ihre - 0.05, TM.abgeschoben - 0.3, 'title', 'Duldung<small>Die Abschiebung ist ausgesetzt, oft weil ein Pass fehlt</small>'],
@@ -474,7 +479,8 @@ const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebunge
   [TM.im - 0.05, TM.wenn - 0.3, 'num', '9.663<small>im ersten Halbjahr 2026, fast ein Fünftel weniger</small>'],
   [T3 + 0.25, TM.n518 - 0.3, 'title', 'Sammelflug<br>Leipzig – Pakistan<small>Mai 2026</small>'],
   [TM.n518 - 0.05, TM.an - 0.3, 'num', '518.000 €<small>bezahlt von der EU-Grenzschutzagentur Frontex</small>'],
-  [TM.an - 0.05, TM.liegt - 0.3, 'num', '33 + 75<small>Abgeschobene und Bundespolizisten an Bord</small>'],
+  [TM.an - 0.05, TM.n75 - 0.25, 'num', '33<small>Abgeschobene waren an Bord</small>'],
+  [TM.n75 - 0.05, TM.liegt - 0.3, 'num', '75<small>Bundespolizisten haben sie begleitet</small>'],
   [TM.liegt - 0.05, OUT0 + 0.3, 'title', 'Bei der Abschiebung selbst oder schon davor?<small>Schreib deine Meinung in die Kommentare.</small>']];
 const mkLab = (html, cls = '') => {const d = document.createElement('div'); d.className = 'lab ' + cls; d.innerHTML = html; $('ov').appendChild(d); return d;};
 const RD = '<i style="background:#E01E2B"></i>';
@@ -531,9 +537,10 @@ function setT(v) {
   {const pu = Math.sin(PI * seg(v, TM.scheitern, TM.scheitern + 0.5)); if (pu > 0) for (const l of BOARD.leds) l.m.emissiveIntensity *= 1 + 1.6 * pu;}
   $('shade2').style.opacity = eio(seg(v, TM.andere - 0.4, TM.andere + 0.2)) * (1 - eio(seg(v, TM.ihre - 0.2, TM.ihre + 0.4)));
   // Säulen wachsen nacheinander, die Halbjahre später
-  BARS.forEach((b, i) => {const t0 = i < 5 ? TM.abgeschoben + 0.2 + i * 0.32 : TM.im + 0.2 + (i - 5) * 0.45, e = backC(seg(v, t0, t0 + 0.85), 0.6); b.m.scale.y = Math.max(0.001, b.h * e); b.m.visible = e > 0.001;
-    b.vl.position.y = PLY + b.h * e + 0.045; b.vl.quaternion.copy(cam.quaternion); b.vl.material.opacity = seg(v, t0 + 0.5, t0 + 0.8) * (i === 6 ? 1 - GHOST.k : 1); b.vl.visible = b.vl.material.opacity > 0.01;});
-  for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); if (o === b.yl) {o.material.opacity = e; o.visible = e > 0.01;} else {o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}}
+  BARS.forEach((b, i) => {const t0 = i < 5 ? TM.abgeschoben + 1.0 + i * 0.32 : TM.im + 0.9 + (i - 5) * 0.45, e = backC(seg(v, t0, t0 + 0.85), 0.6); b.m.scale.y = Math.max(0.001, b.h * e); b.m.visible = e > 0.001;
+    b.vl.position.y = PLY + b.h * e + 0.045; b.vl.quaternion.copy(cam.quaternion); b.vl.material.opacity = seg(v, t0 + 0.5, t0 + 0.8) * (i === 6 ? 1 - GHOST.k : 1); b.vl.visible = b.vl.material.opacity > 0.01;
+    b.yl.position.y = PLY + b.h * e + 0.105; b.yl.quaternion.copy(cam.quaternion); b.yl.material.opacity = seg(v, t0 + 0.55, t0 + 0.85) * (i === 6 ? 1 - GHOST.k : 1); b.yl.visible = b.yl.material.opacity > 0.01;});
+  for (const b of BARS) for (const o of [b.vl, b.yl]) if (o.visible !== false) {const e = edgeFade(o); o.material.opacity *= e; o.visible = o.material.opacity > 0.01;}
   GHOST.vw.quaternion.copy(cam.quaternion); GHOST.vw.material.opacity = GHOST.k * edgeFade(GHOST.vw); GHOST.vw.visible = GHOST.vw.material.opacity > 0.01;
   // Dach der Kabine hebt sich ab
   const ro = eio(seg(v, TM.an - 1.2, TM.an - 0.1)); ROOF.position.y = 1.2 * ro; for (const m of ROOFMATS) m.opacity = 1 - ro; ROOF.visible = ro < 0.995; for (const m of ROOFMATS) m.depthWrite = ro < 0.02;
@@ -542,21 +549,23 @@ function setT(v) {
   const hh = HEAD.find(q => v >= q[0] && v < q[1]);
   for (const [el, kd] of [[numEl, 'num'], [titleEl, 'title']]) {if (hh && hh[2] === kd) {if (el.dataset.h !== hh[3]) {el.innerHTML = hh[3]; el.dataset.h = hh[3];}
     const i_ = eo(seg(v, hh[0], hh[0] + 0.35)), o_ = eio(seg(v, hh[1] - 0.3, hh[1])); el.style.opacity = i_ * (1 - o_); el.style.transform = `translateY(${12 * (1 - i_) - 12 * o_}px)`;} else el.style.opacity = 0;}
+  numEl.style.setProperty('--u', (100 * eio(seg(v, TM.scheitern - 0.05, TM.scheitern + 0.4))).toFixed(1) + '%');
   // Etiketten
   scene.updateMatrixWorld();
   place(LAB.grund, V3(4.68, 0.03, 1.88), eo(seg(v, TM.warum - 0.1, TM.warum + 0.25)) * (1 - eio(seg(v, TM.andere - 0.4, TM.andere - 0.1))));
   place(LAB.pap, V3(6.84, 0.03, 0.8), eo(seg(v, TM.papiere - 0.05, TM.papiere + 0.3)) * (1 - eio(seg(v, TM.medi - 0.4, TM.medi - 0.12))), 44, 'r');
   place(LAB.med, V3(6.84, 0.03, 0.8), eo(seg(v, TM.medi - 0.05, TM.medi + 0.3)) * (1 - eio(seg(v, TM.flug - 0.75, TM.flug - 0.45))), 44, 'r');
-  place(LAB.bef, V3(8.74, 0.03, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, TM.flug + 1.0, TM.flug + 1.3))), 44, 'l');
+  place(LAB.bef, V3(8.74, 0.03, 0.8), eo(seg(v, TM.flug - 0.05, TM.flug + 0.3)) * (1 - eio(seg(v, TM.flug + 1.65, TM.flug + 1.95))), 44, 'l');
   place(LAB.dul, V3(SCX0 + 0.75, CASEH + 0.08, SCZ0 + 0.44), eo(seg(v, TM.mehr2 + 0.9, TM.mehr2 + 1.2)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 44);
   place(LAB.ohne, V3(SCX0 + 1.8, CASEH + 0.08, SCZ0 + 0.4), eo(seg(v, TM.mehr2 + 1.2, TM.mehr2 + 1.5)) * (1 - eio(seg(v, TM.ihre + 0.2, TM.ihre + 0.5))), 44);
   place(LAB.pass, V3(DESK.x + 0.07, DTOP + 0.01, DESK.z + 0.045), eo(seg(v, TM.pass - 0.05, TM.pass + 0.3)) * (1 - eio(seg(v, TM.abgeschoben - 0.6, TM.abgeschoben - 0.3))), 44);
-  place(LAB.m18, V3(17.6, GHOST.top + 0.06, CH_Z), eo(seg(v, TM.fuenftel - 0.1, TM.fuenftel + 0.25)) * (1 - eio(seg(v, TM.wenn + 0.3, TM.wenn + 0.6))), 14);
-  {const a = eo(seg(v, TM.folg - 0.15, TM.folg + 0.2)) * (1 - eio(seg(v, TM.uns + 0.5, TM.uns + 0.8))), c = LAB.cta, pop = backC(seg(v, TM.folg - 0.15, TM.folg + 0.3), 1.6);
+  place(LAB.m18, V3(17.6, GHOST.top + 0.06, CH_Z), eo(seg(v, TM.fuenftel - 0.1, TM.fuenftel + 0.25)) * (1 - eio(seg(v, TM.folg - 0.45, TM.folg - 0.15))), 14);
+  {const a = eo(seg(v, TM.wenn + 0.05, TM.wenn + 0.4)) * (1 - eio(seg(v, T3 - 0.38, T3 - 0.06))), c = LAB.cta, tap = seg(v, TM.folg - 0.05, TM.folg + 0.12), pop = backC(seg(v, TM.wenn + 0.05, TM.wenn + 0.5), 1.6) - 0.08 * Math.sin(PI * tap);
+    const done = v >= TM.folg + 0.04; if (c.dataset.d !== String(done)) {c.dataset.d = String(done); c.classList.toggle('done', done); c.innerHTML = done ? '<i class="plus">✓</i>Gefolgt' : '<i class="plus">+</i>Folgen';}
     c.style.visibility = a > 0.002 ? 'visible' : 'hidden'; c.style.opacity = a; c.style.setProperty('--px', '-999px');
     c.style.transform = `translate(${(W - c.offsetWidth) / 2}px, ${1185 - 16 * (1 - a)}px) scale(${0.85 + 0.15 * pop})`;}
-  place(LAB.dep, DEP_C.clone().add(V3(0.0, 0, 0.6)), eo(seg(v, TM.n33 - 0.05, TM.n33 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'r');
-  place(LAB.pol, DEP_C.clone().add(V3(0.0, 0, -0.6)), eo(seg(v, TM.n75 - 0.05, TM.n75 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'l');
+  place(LAB.dep, DEP_P, eo(seg(v, TM.n33 - 0.05, TM.n33 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'r');
+  place(LAB.pol, POL_P, eo(seg(v, TM.n75 - 0.05, TM.n75 + 0.3)) * (1 - eio(seg(v, TM.liegt + 0.5, TM.liegt + 0.8))), 44, 'l');
   // Untertitel und Quelle
   const si = SUBS.findIndex(q => v >= q[0] && v < q[1]), sb = SUBS[si], st_ = sb ? sb[2] : '';
   const jA = sb && si > 0 && sb[0] - SUBS[si - 1][1] < 0.001, jB = sb && si < SUBS.length - 1 && SUBS[si + 1][0] - sb[1] < 0.001; if (st_ !== lastSub) {subEl.textContent = st_; lastSub = st_;}
