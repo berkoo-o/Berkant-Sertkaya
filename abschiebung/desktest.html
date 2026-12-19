@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/">
+<title>Prüfseite Schreibtisch (Abschiebungen)</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#eee}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Prüfseite für abschiebung/src/desk.js: ?t=<s>&cam=az,el,d[,tx,ty,tz][&hs=Schattenbreite] (Ziel standardmäßig die Duldung)
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {makeHuman} from './abschiebung/src/human.js';
+import {makeDesk} from './abschiebung/src/desk.js';
+const Q = new URLSearchParams(location.search), W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B';
+await Promise.all(['800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins'].map(f => document.fonts.load(f)));
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = 0.88;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#e9e4dc');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.6;
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const tex = (w, h, draw, srgb = true) => {const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;};
+const add = (par, geo, m, x = 0, y = 0, z = 0, cast = true) => {const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; par.add(o); return o;};
+const grp = (par, x = 0, y = 0, z = 0) => {const g = new THREE.Group(); g.position.set(x, y, z); par.add(g); return g;};
+const rbox = (w, h, d, r = 0.004) => new RoundedBoxGeometry(w, h, d, 2, Math.max(0.0005, Math.min(r, w / 2 - 0.0005, h / 2 - 0.0005, d / 2 - 0.0005)));
+const std = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: 0.6, metalness: 0, ...o});
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = x => 1 - Math.pow(1 - x, 3);
+const HALL = grp(scene);
+const fl = add(HALL, new THREE.PlaneGeometry(40, 40), std('#e2dcd2', {roughness: 0.45}), 13, 0, 1, false); fl.rotation.x = -PI / 2;
+const DESK = V3(13.62, 0, 1.0), DTOP = 0.152, DOC_P = V3(DESK.x - 0.02, DTOP + 0.0012, DESK.z + 0.02), TM = {pass: 47.27, herkunft: 48.39};
+const DK = makeDesk({THREE, HALL, V3, add, grp, rbox, std, tex, makeHuman, RED, PI, DESK, DTOP, DOC_P, TM, clamp, seg, eio, eo});
+scene.add(new THREE.HemisphereLight('#ffffff', '#cfc5b6', 0.8));
+const SUN_DIR = V3(-0.35, 0.62, -0.7).normalize(), sun = new THREE.DirectionalLight('#fff3e2', 4.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.006;
+const hs = +(Q.get('hs') || 2.2); Object.assign(sun.shadow.camera, {near: 1, far: 80, left: -hs, right: hs, top: hs, bottom: -hs}); sun.target.position.copy(DOC_P); sun.position.copy(DOC_P).addScaledVector(SUN_DIR, 40); scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight('#eef3ff', 1.5); fill.position.set(2.5, 3.5, 8); scene.add(fill);
+const c = (Q.get('cam') || '-20,32,0.9').split(',').map(Number), tg = c.length >= 6 ? V3(c[3], c[4], c[5]) : DOC_P.clone();
+const cam = new THREE.PerspectiveCamera(+(Q.get('fov') || 30), W / H, 0.004, 100), A = c[0] * PI / 180, E = c[1] * PI / 180;
+cam.position.copy(tg).add(V3(Math.cos(E) * Math.sin(A), Math.sin(E), Math.cos(E) * Math.cos(A)).multiplyScalar(c[2])); cam.near = clamp(0.03 * c[2], 0.004, 0.5); cam.updateProjectionMatrix(); cam.lookAt(tg);
+const t = +(Q.get('t') || 45.85); DK.update(t);
+renderer.render(scene, cam);
+const L = window.DESKDBG.L, R = window.DESKDBG.R, f = v => v.toArray().map(x => +x.toFixed(4));
+console.error('DBG t=' + t, 'reachL', L.reach.toFixed(3), 'elbowL', JSON.stringify(f(L.E)), 'wristL', JSON.stringify(f(L.T)), 'reachR', R.reach.toFixed(3), 'elbowR', JSON.stringify(f(R.E)));
+window.ready = true;
+</script></body></html>

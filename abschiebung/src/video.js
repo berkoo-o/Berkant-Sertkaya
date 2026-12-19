@@ -16,6 +16,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 import {makeBoard} from './board.js';
 import {makeHuman, bake, bakedMat} from './human.js';
+import {makeDesk} from './desk.js';
 
 const W = 1080, H = 1920, PI = Math.PI, RED = '#E01E2B', VO = 0.15;
 const Q = new URLSearchParams(location.search);
@@ -269,43 +270,10 @@ add(HALL, rbox(2.2, 0.004, 1.12, 0.0019), INLAY2, SCX0 + 0.95, 0.002, SCZ0 + 0.4
 const TMPC = new THREE.Color();
 function casesAt(v) {const t0 = TM.mehr2 - 0.05;
   CASES.forEach((k, i) => {const u = k.dul ? eio(seg(v, t0 + k.c * 0.075, t0 + k.c * 0.075 + 0.5)) : 0; TMPC.copy(k.base).lerp(DULC, u); CASEI.setColorAt(i, TMPC);}); CASEI.instanceColor.needsUpdate = true;}
-// Schreibtisch: Duldung, leerer Platz für den Pass, Stempel, Stift
+// Schreibtisch: Duldung, Stempel mit Stempelkissen, Umriss für den fehlenden Pass, Sachbearbeiterin auf Bürostuhl (Aufbau in desk.js)
 const DESK = V3(13.62, 0, 1.0), DTOP = 0.152;
 const DOC_P = V3(DESK.x - 0.02, DTOP + 0.0012, DESK.z + 0.02);
-{const D = grp(HALL, DESK.x, 0, DESK.z), wood = std('#cfb593', {roughness: 0.5}), leg = std('#2e3036', {metalness: 0.5, roughness: 0.4});
-  add(D, rbox(0.42, 0.012, 0.22, 0.004), wood, 0, DTOP - 0.006, 0);
-  for (const [x, z] of [[-0.19, -0.09], [0.19, -0.09], [-0.19, 0.09], [0.19, 0.09]]) add(D, new THREE.CylinderGeometry(0.005, 0.005, DTOP - 0.012, 8), leg, x, (DTOP - 0.012) / 2, z);
-  add(D, rbox(0.38, 0.06, 0.006, 0.002), std('#e8e4dc'), 0, DTOP - 0.045, 0.1);
-  // Monitor und Tastatur auf der Rückseite
-  add(D, rbox(0.11, 0.065, 0.006, 0.002), std('#1c1d21', {roughness: 0.3}), 0.08, DTOP + 0.058, -0.075).rotation.x = -0.12;
-  add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.025, 8), leg, 0.08, DTOP + 0.013, -0.08); add(D, rbox(0.04, 0.003, 0.025, 0.001), leg, 0.08, DTOP + 0.0015, -0.08);
-  add(D, rbox(0.085, 0.05, 0.012, 0.006), std('#585b63', {roughness: 0.55}), 0.08, DTOP + 0.058, -0.069).rotation.x = -0.12;   // Gehäuserückseite zum Betrachter
-  add(D, rbox(0.075, 0.003, 0.025, 0.001), std('#d9d6d0'), 0.0, DTOP + 0.0015, -0.094);   // Tastatur vor der Mitarbeiterin
-  // Akten
-  for (let k = 0; k < 3; k++) {const f = add(D, rbox(0.05, 0.005, 0.066, 0.001), std(['#b7c4cf', '#d4c08e', '#a9b79a'][k], {roughness: 0.8}), -0.15 + k * 0.004, DTOP + 0.0025 + k * 0.005, -0.04 + k * 0.003); f.rotation.y = (k - 1) * 0.08;}
-  // Duldung (Papier mit Text, gesichtslos)
-  const doc = tex(600, 848, (g, w, h) => {g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d1e22';
-    g.font = '500 26px Poppins'; g.fillText('Bescheinigung über die Aussetzung', 44, 70); g.fillText('der Abschiebung', 44, 104);
-    g.font = '800 92px "Inter Tight"'; g.fillText('DULDUNG', 44, 214); g.fillStyle = '#d9d6cf'; g.fillRect(44, 246, 180, 220); g.fillStyle = '#b9b5ad'; g.beginPath(); g.arc(134, 330, 42, 0, 7); g.fill(); g.fillRect(84, 382, 100, 84);
-    g.fillStyle = '#c9c6bf'; for (let i = 0; i < 6; i++) g.fillRect(250, 256 + i * 36, 300 - (i % 3) * 50, 14); for (let i = 0; i < 7; i++) g.fillRect(44, 510 + i * 34, 510 - (i % 4) * 60, 13);
-    g.strokeStyle = 'rgba(60,82,140,.75)'; g.lineWidth = 7; g.beginPath(); g.arc(440, 750, 62, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(440, 750, 48, 0, 7); g.stroke();
-    g.fillStyle = 'rgba(60,82,140,.75)'; g.font = '700 22px Poppins'; g.textAlign = 'center'; g.fillText('BEHÖRDE', 440, 758);});
-  const dm = add(D, new THREE.PlaneGeometry(0.06, 0.0848), std('#ffffff', {map: doc, roughness: 0.85}), DOC_P.x - DESK.x, DTOP + 0.0012, DOC_P.z - DESK.z, false); dm.rotation.set(-PI / 2, 0, 0.06);
-  // gestrichelter Umriss: hier fehlt der Pass
-  const pp = tex(256, 352, (g, w, h) => {g.clearRect(0, 0, w, h); g.strokeStyle = RED; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.roundRect(10, 10, w - 20, h - 20, 22); g.stroke();
-    g.setLineDash([]); g.fillStyle = RED; g.font = '700 30px Poppins'; g.textAlign = 'center'; g.fillText('PASS', w / 2, h / 2 + 10);});
-  const pm = add(D, new THREE.PlaneGeometry(0.03, 0.0412), new THREE.MeshStandardMaterial({map: pp, transparent: true, roughness: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), 0.07, DTOP + 0.0013, 0.045, false);
-  pm.rotation.set(-PI / 2, 0, -0.08);
-  // Stempel und Stift
-  const sp = grp(D, -0.09, DTOP, 0.06); add(sp, new THREE.CylinderGeometry(0.012, 0.013, 0.008, 20), std('#2a2c31', {roughness: 0.4}), 0, 0.004, 0); add(sp, new THREE.CylinderGeometry(0.004, 0.006, 0.022, 14), std('#8a5a3a', {roughness: 0.5}), 0, 0.019, 0);
-  add(sp, new THREE.SphereGeometry(0.008, 14, 10), std('#8a5a3a', {roughness: 0.5}), 0, 0.033, 0);
-  const pen = add(D, new THREE.CylinderGeometry(0.0018, 0.0018, 0.05, 10), std('#1f3a66', {roughness: 0.3, metalness: 0.3}), 0.03, DTOP + 0.002, 0.07); pen.rotation.set(0, 0, PI / 2); pen.rotation.y = 0.5;
-  // Stuhl, Mitarbeiterin dahinter
-  add(D, rbox(0.09, 0.012, 0.09, 0.006), std('#2b2d33'), 0.0, 0.092, -0.2); add(D, rbox(0.09, 0.1, 0.012, 0.006), std('#2b2d33'), 0.0, 0.15, -0.25);
-  add(D, new THREE.CylinderGeometry(0.004, 0.004, 0.085, 8), leg, 0, 0.045, -0.2);
-  const oh = makeHuman({seed: 611, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun', pose: 'sit'}); for (const k of ['shL', 'shR']) oh.J[k].rotation.x = -0.72; for (const k of ['elL', 'elR']) oh.J[k].rotation.x = -0.68;
-  const off = new THREE.Mesh(bake(oh), BMAT); off.position.set(0, 0, -0.2); off.rotation.y = 0.35; off.castShadow = true; D.add(off);   // Unterarme liegen auf dem Tisch
-  }   // kein Besucher vor dem Tisch: er stand beim Rückzug der Kamera groß im Bild
+const DESKM = makeDesk({THREE, HALL, V3, add, grp, rbox, std, tex, makeHuman, RED, PI, DESK, DTOP, DOC_P, TM, clamp, seg, eio, eo});   // kein Besucher vor dem Tisch
 
 // ---------- Station D: Säulen der Abschiebungen ----------
 const YEARS = [['2021', 11982], ['2022', 12945], ['2023', 16430], ['2024', 20084], ['2025', 22787]], H1 = [['1. Hj. 2025', 11807], ['1. Hj. 2026', 9663]];
@@ -634,6 +602,7 @@ function setT(v) {
   sunFollow(k.tg, clamp(k.d * 0.8, 2.2, 18));
   if (k.ap > 1e-5 && !Q.has('noap')) {bokeh.enabled = true; bokeh.uniforms.nearClip.value = cam.near; bokeh.uniforms.farClip.value = cam.far; bokeh.uniforms.focus.value = cam.position.distanceTo(k.foc); bokeh.uniforms.aperture.value = k.ap;} else bokeh.enabled = false;
   BOARD.setT(v); tokensAt(v); dashAt(v); casesAt(v); walkersAt(v); ghostAt(v);
+  DESKM.update(v);
   {const pu = Math.sin(PI * seg(v, TM.scheitern, TM.scheitern + 0.5)); if (pu > 0) for (const l of BOARD.leds) l.m.emissiveIntensity *= 1 + 1.6 * pu;}
   $('shade2').style.opacity = eio(seg(v, TM.andere - 0.4, TM.andere + 0.2)) * (1 - eio(seg(v, TM.ihre - 0.2, TM.ihre + 0.4)));
   // Säulen wachsen nacheinander, die Halbjahre später
