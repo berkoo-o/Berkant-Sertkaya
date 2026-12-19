@@ -562,7 +562,7 @@ const HEAD = [[-1, TM.j2025 - 0.3, 'num', '59 %<small>der geplanten Abschiebunge
   [T3 + 0.25, TM.n518 - 0.3, 'title', 'Sammelflug<br>Leipzig – Pakistan<small>Mai 2026</small>'],
   [TM.n518 - 0.05, TM.an - 0.3, 'num', '518.000 €<small>bezahlt von der EU-Grenzschutzagentur Frontex</small>'],
   [TM.an - 0.05, TM.liegt - 0.3, 'num', '33 + 75<small>Abgeschobene und Bundespolizisten an Bord</small>'],
-  [TM.liegt - 0.05, OUT0 + 0.3, 'title', 'Was meinst du?<small>Schreib deine Meinung in die Kommentare.</small>']];
+  [TM.liegt - 0.05, OUT0 + 0.3, 'title', 'Bei der Abschiebung selbst oder schon davor?<small>Schreib deine Meinung in die Kommentare.</small>']];
 const mkLab = (html, cls = '') => {const d = document.createElement('div'); d.className = 'lab ' + cls; d.innerHTML = html; $('ov').appendChild(d); return d;};
 const LAB = {grund: mkLab('Gründe: nicht erfasst'), pap: mkLab('ungültige Papiere'), med: mkLab('medizinische Gründe'), bef: mkLab('Beförderung verweigert'),
   dul: mkLab('<i style="background:#5d82ad"></i>Duldung'), ohne: mkLab('<i style="background:#8a8d93"></i>ohne Duldung'), pass: mkLab('Pass fehlt'),
