@@ -80,7 +80,15 @@ Abgeschoben wurden zweitausendfünfundzwanzig insgesamt zweiundzwanzigtausendsie
 - Rumpfdach blendet aus statt durch Objekte zu fahren
 - Kamera: wenige lange Fahrten (5 Stationen, 4 Übergänge), am Ende Totale
 - Einstieg (nach Hook-Prüfung 19.12.): Klappen laufen schon in Bild 0, Kamera startet nah an der Tafel, Rückfahrt in die Halle bei „Und meistens nicht am Flughafen“, Leuchten blitzen einmal bei „scheitern“, erster Satz ohne Untertitel (die Zahl oben sagt dasselbe), „gescheitert“ rot
-- Match-Cuts: rote Leuchte → roter Stein, Stein-Raster → Koffer-Raster, Fenster → Vorfeld; Schwenks führen über beide Stationen zugleich (kein leerer Boden)
+- Überarbeitung nach Feedback (19.12.): Halle als eine durchgehende Fahrt ohne Schnitt, nur noch ein Match-Cut (Fenster → Vorfeld)
+  - Tafel → Spielsteine: ruhige Kranfahrt (13,9–17,9 s) unter den Deckenträgern, kein Heranfahren an „GESCHEITERT“
+  - Spielsteine hochkant von der Ausländerbehörde aus, Blick die Bahn entlang, ganze 21.341-Gruppe im Bild
+  - Gestrichelter Umriss mit Abstand: Lücke zwischen Spalte 9 und 10, Umriss läuft in der Lücke
+  - Langsame Vorwärtsfahrt die Bahn entlang zu Bundespolizei und Abflug, dann ohne Schnitt zu den Koffern
+  - Koffer → Schreibtisch halbnah (Stempel bei „ausgesetzt“ gut sichtbar) → Duldung nah (Abdruck lesbar)
+  - Schreibtisch → Balken: Kamera hebt sich, schaut die Reihe entlang, Balken wachsen direkt hinter dem Tisch
+- Hinweis-Karten einheitlich: Inter Tight 700, roter Punkt, feine Linie mit Stecknadel zum Objekt, immer nur eine Karte gleichzeitig
+- Bundespolizei-Schild dunkelblau mit Stern-Emblem (vereinfacht, kein offizielles Wappen)
 - Halbjahr 2026: rot gestrichelter Fehlblock bis 11.807 mit großem „−18 %“, Wert 9.663 weiß im Balken
 - Detailaufnahmen (Leuchte, Steine, Schreibtisch) mit geringer Tiefenschärfe, Lichtstrahlen durchs Glasdach
 - Etiketten und 3D-Werte blenden vor Bildrand und Untertitelzeile aus
@@ -88,7 +96,8 @@ Abgeschoben wurden zweitausendfünfundzwanzig insgesamt zweiundzwanzigtausendsie
 
 ## H Übergänge und Sounddesign
 
-- Whoosh (Nutzer-Sound `whoosh.mp3`) nur bei den vier Stationswechseln
+- Whoosh (Nutzer-Sound `whoosh.mp3`) nur bei der Kranfahrt Tafel → Spielsteine, beim Anheben über dem Schreibtisch und beim Match-Cut Fenster → Vorfeld, alle leise
+- Stempel bei 45,85 s: Soundza „Traditional Rubber Stamp“ (echte Aufnahme, nicht KI)
 - Fallblatt-Klappern nur im Hook und beim Hochzählen, leise
 - Kurzer Klick bei „gescheitert“-Zeilen nur an zwei Schlüsselstellen, nicht bei jeder Zeile
 - Weiches „Pop“ beim Pass-Umriss und beim Preisschild
