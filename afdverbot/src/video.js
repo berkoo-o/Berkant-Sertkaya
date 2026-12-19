@@ -220,12 +220,13 @@ function lacquer(map) {const m = std('#d4c2a6', {map, roughness: 0.62, envMapInt
   m.onBeforeCompile = sh => {sh.uniforms.uPaint = m.userData.paint; sh.uniforms.uMix = m.userData.mix;
     sh.fragmentShader = 'uniform vec3 uPaint; uniform float uMix;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uPaint * (0.86 + 0.14 * diffuseColor.r / max(0.2, diffuseColor.r)), uMix);');};
   m.customProgramCacheKey = () => 'lacquer'; return m;}
+let OUTER = null;   // äußere Bodenplatte im Miniatur-Stil (siehe Schutz am Ende von setT)
 function buildMiniature() {
   scene.background = new THREE.Color('#2a2420');
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
   const ct = carpet(); ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(7, 7);
   const fl = add(scene, new THREE.CircleGeometry(4.2, 96), std('#ffffff', {map: ct, roughness: 0.95}), 0, 0, -0.2, false); fl.rotation.x = -PI / 2;
-  const outer = add(scene, new THREE.PlaneGeometry(40, 40), std('#2d2925', {roughness: 0.9}), 0, -0.03, 0, false); outer.rotation.x = -PI / 2;
+  const outer = add(scene, new THREE.PlaneGeometry(40, 40), std('#2d2925', {roughness: 0.9}), 0, -0.03, 0, false); outer.rotation.x = -PI / 2; OUTER = outer;
   const WR = 3.45, wallM = std('#e6e0d4', {roughness: 0.85}), panelM = std('#8a6446', {map: wood('#8a6446', '#3b2617', 5), roughness: 0.55});
   const nW = 15; for (let i = 0; i <= nW; i++) {const a = -1.62 + i * 3.24 / nW; const pier = grp(scene); pier.position.copy(P(WR, a)); pier.rotation.y = -a;
     add(pier, new THREE.BoxGeometry(0.42, 1.55, 0.14), wallM, 0, 0.775, 0); add(pier, new THREE.BoxGeometry(0.44, 0.28, 0.16), panelM, 0, 0.14, 0.012);}
@@ -625,6 +626,11 @@ function setT(v) {
   subEl.style.opacity = sb ? (jA ? 1 : seg(v, sb[0], sb[0] + 0.15)) * (jB ? 1 : 1 - seg(v, sb[1] - 0.12, sb[1])) : 0;
   const r_ = SRCS.find(q => v >= q[0] && v < q[1]), rt_ = r_ ? r_[2] : ''; if (rt_ !== lastSrc) {srcEl.textContent = rt_; lastSrc = rt_;} srcEl.style.opacity = r_ ? seg(v, r_[0], r_[0] + 0.3) * (1 - seg(v, r_[1] - 0.3, r_[1])) : 0;
   outro(v);
+  // Schutz: Liegt eine Ecke der großen Bodenplatte genau in der Kameraebene, zeichnet SwiftShader für ein Bild ein riesiges Dreieck
+  // (Stil 3, Bild 2873 bei 60 fps). Dann wird die Platte minimal größer gemacht; ihr Rand liegt weit außerhalb des Bildes.
+  if (OUTER) {cam.updateMatrixWorld(); const f = cam.getWorldDirection(V3(0, 0, 0)), cp = cam.getWorldPosition(V3(0, 0, 0)); let s = 1;
+    for (let it = 0; it < 8; it++) {let hit = false; for (const [x, z] of [[-20, -20], [20, -20], [-20, 20], [20, 20]]) if (Math.abs(V3(x * s, -0.03, z * s).sub(cp).dot(f)) < 0.05) hit = true; if (!hit) break; s *= 1.01;}
+    OUTER.scale.set(s, s, 1);}
   return k;}
 
 // ---------- Render-Vertrag ----------
