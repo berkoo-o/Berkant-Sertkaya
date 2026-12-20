@@ -89,14 +89,20 @@ const WAVE = {uC: {value: new THREE.Vector2()}, uW: {value: 0.3}, uCol: {value: 
 const WAVEFRAG = '{float dd = length(vWP.xz - uC); float bb = (dd - uR) / uW; totalEmissiveRadiance += uCol * exp(-bb * bb) * uAmp;}';
 const geoData = await (await fetch(new URL('../data/bundeslaender.geo.json', import.meta.url))).json();   // Umrisse der Länder (gemeinfrei, wie in gruene/)
 const LAND = [], byId = {};
+// Berlin: Umriss mit mehr Punkten (Ecken zweimal abgerundet), damit er in der Nahaufnahme nicht zackig wirkt.
+// Das Loch in Brandenburg wird aus demselben Umriss abgeleitet, so bleibt die Fuge ringsum gleich breit.
+const chaikin = p => {const o = [], n = p.length; for (let i = 0; i < n; i++) {const a = p[i], b = p[(i + 1) % n]; o.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);} return o;};
+const BER = (() => {const f = geoData.features.find(f => f.properties.id === 'DE-BE'); let p = f.geometry.coordinates[0].map(prj); if (Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 1e-9) p.pop(); return p;})(), berRing = d => chaikin(chaikin(insetRing(BER, d)));   // erst versetzen, dann runden: keine Schleifen an engen Ecken
+const BASE_BE = 0.05;   // Berlin steht als flacher Sockel etwas über dem Umland
 for (const f of geoData.features) {
   const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], shapes = [], parts = [], ribs = [];
-  for (const pl of polys) {const o = ringOf(pl[0], INSET); if (!o || Math.abs(sArea(o)) < 0.004) continue;
-    const holes = pl.slice(1).map(hr => ringOf(hr, -INSET)).filter(hp => hp && Math.abs(sArea(hp)) > 0.004);
+  const isBE = f.properties.id === 'DE-BE', isBB = f.properties.id === 'DE-BB';
+  for (const pl of polys) {const o = isBE ? berRing(INSET) : ringOf(pl[0], INSET); if (!o || Math.abs(sArea(o)) < 0.004) continue;
+    const holes = isBB && pl.length > 1 ? [berRing(-INSET)] : pl.slice(1).map(hr => ringOf(hr, -INSET)).filter(hp => hp && Math.abs(sArea(hp)) > 0.004);
     const sh = new THREE.Shape(o.map(q => new THREE.Vector2(q[0], q[1]))); for (const hp of holes) sh.holes.push(new THREE.Path(hp.map(q => new THREE.Vector2(q[0], q[1]))));
     shapes.push(sh); parts.push({o, holes});
-    // feine helle Grenzlinie auf der Oberseite, knapp innerhalb der Fase
-    for (const [r, s] of [[o, 1], ...holes.map(hp => [hp, -1])]) {const a = insetRing(r, s * (BT + 0.005)), b = insetRing(r, s * (BT + 0.0155)), n = r.length, pos = [], idx = [];
+    // feine helle Grenzlinie auf der Oberseite, knapp innerhalb der Fase (rund um Berlin keine Linie: in der Nahaufnahme wäre sie ein breites Band)
+    for (const [r, s] of isBE ? [] : isBB ? [[o, 1]] : [[o, 1], ...holes.map(hp => [hp, -1])]) {const a = insetRing(r, s * (BT + 0.005)), b = insetRing(r, s * (BT + 0.0155)), n = r.length, pos = [], idx = [];
       for (let i = 0; i < n; i++) pos.push(a[i][0], SH + 0.0035, -a[i][1], b[i][0], SH + 0.0035, -b[i][1]);
       for (let i = 0; i < n; i++) {const j = (i + 1) % n; idx.push(i * 2, i * 2 + 1, j * 2, j * 2, i * 2 + 1, j * 2 + 1);}
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); ribs.push(g);}}
@@ -104,7 +110,7 @@ for (const f of geoData.features) {
   const uni = {uR: {value: 0}, uAmp: {value: 0}};
   const top = withWorld(std(C_SLATE.clone(), {roughness: 0.78, map: mottleT, bumpMap: noiseT, bumpScale: 1.4, emissive: new THREE.Color(0, 0, 0)}), {...WAVE, ...uni}, WAVEFRAG), side = std(C_SIDE0.clone(), {roughness: 0.55, metalness: 0.15});
   const g = new THREE.Group(), slab = new THREE.Mesh(eg, [top, side]); slab.castShadow = slab.receiveShadow = true; g.add(slab);
-  const edge = new THREE.MeshBasicMaterial({color: C_EDGE0.clone(), side: THREE.DoubleSide}), rib = new THREE.Mesh(BGU.mergeGeometries(ribs), edge); g.add(rib);
+  const edge = new THREE.MeshBasicMaterial({color: C_EDGE0.clone(), side: THREE.DoubleSide}); if (ribs.length) g.add(new THREE.Mesh(BGU.mergeGeometries(ribs), edge));
   scene.add(g);
   // Schwerpunkt (nach Fläche gewichtet) für die Reihenfolge der Welle
   let A = 0, cx = 0, cy = 0; for (const {o} of parts) {const a = Math.abs(sArea(o)); let sx = 0, sy = 0; for (const q of o) {sx += q[0]; sy += q[1];} A += a; cx += sx / o.length * a; cy += sy / o.length * a;}
@@ -188,7 +194,7 @@ const RT = new THREE.Group(); let DOME_Y = 0, RS = 0.00098;
   let cx = BE.c[0], cn = BE.c[1], ok = false;
   for (; RS > 0.0005 && !ok; RS *= ok ? 1 : 0.96) for (const dx of [0.02, 0.04, 0, 0.06, -0.02]) {for (const dn of [0, 0.02, -0.02, 0.04, -0.04]) if (fits(RS, BE.c[0] + dx, BE.c[1] + dn)) {cx = BE.c[0] + dx; cn = BE.c[1] + dn; ok = true; break;} if (ok) break;}
   if (!ok) console.warn('Reichstag passt nicht auf die Berliner Platte');
-  RT.scale.setScalar(RS); RT.rotation.y = -PI / 2; RT.position.set(cx, SH, -cn); BE.g.add(RT); DOME_Y = SH + (DY + 1 + DR * DSY * 0.55) * RS;
+  RT.scale.setScalar(RS); RT.rotation.y = -PI / 2; RT.position.set(cx, SH, -cn); BE.g.add(RT); DOME_Y = SH + BASE_BE + (DY + 1 + DR * DSY * 0.55) * RS;
   // warmes Licht an der Westfront und kühles Licht aus der Kuppel
   const wl = (c, i, dist, lx, ly, lz) => {const l = new THREE.PointLight(c, i, dist, 2); l.position.set(lx, ly, lz); RT.add(l);};
   wl('#ffc98a', 0.017, 0.7, 0, 30, 105); wl('#ffc98a', 0.008, 0.6, -100, 26, 10); wl('#ffc98a', 0.008, 0.6, 100, 26, 10); wl('#ffc98a', 0.006, 0.6, 0, 26, -75); wl('#cfe2ff', 0.007, 0.4, 0, 72, 0);}
@@ -198,7 +204,8 @@ const DOME = V3(RT.position.x, DOME_Y, RT.position.z);
 const KEY = (t, tg, az, el, d, ap) => ({t, tg, az, el, d, ap});
 const STC = V3(ST.c[0] + 0.02, SH, -ST.c[1] + 0.12);
 const KEYS = [KEY(0, STC, 15, 25, 4.15, 0.0034), KEY(1.5, STC.clone().add(V3(-0.03, 0, 0.06)), 11.5, 28.5, 4.75, 0.003),
-  KEY(3.55, V3(-0.05, 0.1, 0.3), -3, 55, 28.2, 0.0), KEY(4.35, V3(0.0, 0.1, 0.22), -7, 54, 26.6, 0.0),
+  KEY(3.55, V3(-0.05, 0.1, 0.3), -3, 55, 28.2, 0.0), KEY(4.25, V3(0.0, 0.1, 0.22), -7, 54, 26.6, 0.0),
+  KEY(5.85, DOME.clone().add(V3(0, -0.02, 0)), -36, 27, 2.1, 0.008),   // das Blickziel liegt früh auf dem Reichstag, danach nur noch näher heran
   KEY(7.5, DOME.clone().add(V3(0, -0.006, 0)), -57, 14, 0.56, 0.045), KEY(8.6, DOME.clone(), -66, 11, 0.27, 0.06)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
@@ -228,22 +235,28 @@ composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShad
       x += (hash(floor(vUv * vec2(1080.0, 1920.0))) - 0.5) * (1.6 / 255.0); gl_FragColor = vec4(clamp(x, 0.0, 1.0), c.a); }`}));   // das Raster steht still (hängt nur vom Bildpunkt ab)
 {const vg = new ShaderPass(VignetteShader); vg.uniforms.offset.value = 0.9; vg.uniforms.darkness.value = 0.95; composer.addPass(vg);}
 
+// Nur für diesen Einstieg: kräftigerer, höher reichender dunkler Verlauf hinter dem zweizeiligen Untertitel (blendet mit dem Anflug ein)
+const SUBSHADE = document.createElement('div');
+SUBSHADE.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to top,rgba(6,7,14,.9) 0,rgba(6,7,14,.86) 330px,rgba(6,7,14,.78) 470px,rgba(6,7,14,.5) 600px,rgba(6,7,14,0) 780px)';
+document.getElementById('ov').before(SUBSHADE);
+
 // ---------- Zeit: der ganze Zustand aus t ----------
 const T_UP0 = WT.afd, LIFT_ST = 0.095, LIFT = 0.1;
 function setT(t) {
-  const near = smooth(seg(t, 4.9, 6.7));   // Anflug auf Berlin: Grenzlinien etwas zurücknehmen, Unschärfe weiter öffnen
+  const near = smooth(seg(t, 4.6, 6.0));   // Anflug auf Berlin: Grenzlinien etwas zurücknehmen, Unschärfe weiter öffnen
   const ring = VWAVE * (t - T_WAVE), ringA = smooth(seg(t, T_WAVE, T_WAVE + 0.18)) * (1 - smooth(seg(t, T_WAVE + 1.45, T_WAVE + 1.95))) * 0.4;
   for (const L of LAND) {let k, y, glow = 0;
     if (L === ST) {   // Sachsen-Anhalt: von Anfang an blau, hebt sich bei „AfD.“ und senkt sich wieder, sobald die Welle läuft
       k = 1; y = LIFT_ST * (eio(seg(t, T_UP0, T_UP0 + 0.8)) - eio(seg(t, T_WAVE + 0.5, T_WAVE + 1.5))); glow = 0.2 * bell(seg(t, T_UP0, T_UP0 + 1.25));
       const p = seg(t, T_UP0 + 0.05, T_UP0 + 1.0); L.uni.uR.value = t < T_WAVE ? -0.2 + p * 1.75 : ring; L.uni.uAmp.value = t < T_WAVE ? 0.42 * bell(p) : ringA;
     } else {const a = t - L.t0; k = smooth(seg(a, 0, 0.45)); y = LIFT * bell(a / 0.85); glow = 0.14 * bell(a / 0.9); L.uni.uR.value = ring; L.uni.uAmp.value = ringA;}
-    L.g.position.y = y; L.top.color.lerpColors(C_SLATE, C_BLUE, k); L.top.emissive.copy(C_EM).multiplyScalar(k * (0.11 + glow));
+    L.g.position.y = y + (L === BE ? BASE_BE : 0); L.top.color.lerpColors(C_SLATE, C_BLUE, k); L.top.emissive.copy(C_EM).multiplyScalar(k * (0.11 + glow));
     L.side.color.lerpColors(C_SIDE0, C_SIDE1, k); L.edge.color.lerpColors(C_EDGE0, C_EDGE1, k).lerp(_c.copy(C_BLUE).multiplyScalar(1.22), near * 0.88);}
   const k = camAt(t);
   bokeh.uniforms.focus.value = cam.position.distanceTo(k.tg); bokeh.uniforms.aperture.value = k.ap; bokeh.uniforms.maxblur.value = 0.0085 + 0.0075 * near;
   scene.fog.near = 1.3 * k.d + 1.2; scene.fog.far = 6.2 * k.d + 12;   // Dunst rückt mit der Kamera heran: Tiefe in den Nahaufnahmen, klare Sicht in der Totale
-  overlay(t, {big: true, bigOut: 1.72, titleIn: 1.80, src: 'Modell vereinfacht'});}
+  SUBSHADE.style.opacity = smooth(seg(t, 3.9, 4.7)).toFixed(3);
+  overlay(t, {big: true, bigOut: 1.62, titleIn: 1.82, src: 'Modell vereinfacht'});}
 window.TOTAL = TOTAL_S * 30;
 window.renderFrame = f => {setT(f / 30); composer.render();};
 window.DBG = {renderer, scene, cam, THREE, LAND, RT, setT, camAt, KEYS, RS};

@@ -123,8 +123,8 @@ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 1.9, 4.0, 64, 1, tr
 
 // ---------- Kamera: eine durchgehende Fahrt ----------
 const K = (t, tg, az, el, d, fov, ap) => ({t, tg, az, el, d, fov, ap});
-const KEYS = [K(0.0, V3(0, 0.02, -0.5), 0, 62, 5.3, 42, 0.0016), K(1.8, V3(0, 0.02, -0.5), 0, 60, 4.8, 42, 0.0016),
-  K(3.8, V3(0.0, 0.04, -0.27), 0, 62, 5.6, 42, 0.0008), K(5.65, V3(0.3, 0.05, -0.23), -10, 55, 4.55, 42, 0.0011), K(7.5, V3(0.56, 0.06, -0.19), -20, 47, 3.65, 42, 0.0016)];
+const KEYS = [K(0.0, V3(0, 0.02, -0.5), 0, 62, 5.3, 42, 0.0016), K(1.8, V3(0, 0.02, -0.5), 0, 60, 5.0, 42, 0.0016),
+  K(3.8, V3(0.0, 0.04, -0.3), 0, 60, 6.5, 42, 0.0008), K(5.65, V3(0, 0.05, -0.36), 0, 53, 7.2, 42, 0.0008), K(7.5, V3(0, 0.05, -0.42), 0, 46, 7.7, 42, 0.0009)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -175,7 +175,7 @@ function setT(t) {
   const dl = eio(seg(t, 3.2, 5.0)); dome.intensity = 9 * dl; coneMat.uniforms.k.value = 0.055 * dl;
   const kk = camAt(t);
   bokeh.uniforms.focus.value = cam.position.distanceTo(kk.tg); bokeh.uniforms.aperture.value = kk.ap;
-  overlay(t, {big: false, titleIn: 1.85});
+  overlay(t, {big: true, bigOut: 1.62, titleIn: 1.82, src: '200 von 630 Sitzen: Szenario bei 28 % in Umfragen · Modell vereinfacht'});
   window.GLOW = glowSum;}
 window.TOTAL = Math.round(TOTAL_S * 30);
 window.renderFrame = f => {setT(f / 30); composer.render();};
