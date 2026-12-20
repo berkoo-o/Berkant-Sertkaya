@@ -20,6 +20,8 @@ const CFG = {
   afd_s3: {url: 'afdverbot/video.html?s=3&thumb=1.5&t=22.4', hideX: 99, minY: 0.01, cam: {dir: [-0.12, 1.25, 1.0], fov: 26}},
   // Abschiebungen: Fallblatt-Tafel mit roten „GESCHEITERT“-Zeilen über dem Check-in, Reisende, auf einem Terrazzo-Sockel (v = 3,2)
   abschiebung: {url: 'abschiebung/video.html?thumb&t=3.2', hideX: 99, cam: {dir: [-0.3, 0.42, 1.0], fov: 26}},
+  // Grüne allein: nur die Landschaftsplatte (Tafel „130“ mit Haken, Windräder, Kühltürme mit Dampf, Solarfeld, Mindestlohn- und Ticket-Schild), v ≈ 45
+  gruene: {url: 'gruene/video.html?thumb&t=45.2', hideX0: -8.2, hideX: 8.2, cam: {dir: [-0.42, 0.78, 1.0], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
@@ -29,7 +31,8 @@ const b = await launch();
 const p = await b.newPage({viewport: {width: S, height: S}, deviceScaleFactor: 1}); p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('http://localhost:8780/' + cfg.url); await p.waitForFunction('window.ready===true', null, {timeout: 300000});
 const info = await p.evaluate(async ({cfg, S, PR}) => {
-  const {renderer, scene, cam} = window.DBG, THREE = window.DBG.THREE || (await import('three'));
+  const {renderer, scene, cam} = {...window.DBG, ...(window.LAND || {})},   // LAND: Szenen, die Szene und Kamera selbst verwalten (gruene/src/land.js)
+    THREE = window.DBG.THREE || (await import('three'));
   document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:transparent!important;overflow:hidden}body>*:not(#gl){display:none!important}#gl{left:0;top:0}</style>');
   scene.background = null; scene.fog = null; let hidden = 0;
   const box = new THREE.Box3(), c = new THREE.Vector3();
@@ -44,10 +47,14 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
       continue;}
     box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(c);
     if (cfg.minY !== undefined && box.max.y < cfg.minY) {o.visible = false; hidden++; continue;}
-    if (c.x > cfg.hideX) {o.visible = false; hidden++; continue;}
+    if (c.x > cfg.hideX || c.x < (cfg.hideX0 ?? -Infinity)) {o.visible = false; hidden++; continue;}
     // flache Bodenschilder (Beschriftungen auf dem Weg) weglassen
     if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.rotation.x + Math.PI / 2) < 1e-3 && o.position.y < 0.03 && o.position.y > 0) {o.visible = false; hidden++;}
   }
+  // hideX0: Szenen mit mehreren Platten nebeneinander; Instanzen (Bäume, Autos), die über mehrere Platten reichen, einzeln ausblenden
+  if (cfg.hideX0 !== undefined) {const m = new THREE.Matrix4(), w = new THREE.Vector3(), Z = new THREE.Matrix4().makeScale(0, 0, 0); scene.updateMatrixWorld(true);
+    scene.traverse(o => {if (!o.isInstancedMesh) return; let n = 0; for (let i = 0; i < o.count; i++) {o.getMatrixAt(i, m); w.setFromMatrixPosition(m.premultiply(o.matrixWorld));
+      if (w.x < cfg.hideX0 || w.x > cfg.hideX) {o.setMatrixAt(i, Z); n++;}} if (n) {o.instanceMatrix.needsUpdate = true; o.computeBoundingBox?.(); o.computeBoundingSphere?.(); hidden += n;}});}
   renderer.setPixelRatio(PR); renderer.setSize(S, S, true);
   cam.aspect = 1; cam.fov = cfg.cam.fov; cam.updateProjectionMatrix(); scene.updateMatrixWorld(true);
   // Kamera so weit zurücksetzen, dass alle sichtbaren Teile mit Rand ins Bild passen, und das Modell mittig rücken
