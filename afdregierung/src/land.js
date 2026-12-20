@@ -17,6 +17,7 @@ import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s, Take neu_take1); dieselben Werte stehen in afdregierung/events.json für das Tonskript.
 export const EVENTS = {blende0: 7.35, blende1: 7.85, n200: 12.95, n316: 17.2, luecke: 17.75, ablehnen: 20.55,
@@ -29,8 +30,10 @@ const E = EVENTS;
 export async function create({renderer, W = 1080, H = 1920, hook = null}) {
 const PI = Math.PI, RED = '#E01E2B', AFD = '#1a8fdc', INK = '#1d1d1b', GOLD = '#e2b443', BSW = '#7d3b8f';
 const Q = new URLSearchParams(location.search);
+// Stil: dunkles Studio wie der Einstieg (Standard seit 20.12.2026); ?look=hell zeigt das verworfene helle Modellland
+const DARK = Q.get('look') !== 'hell';
 await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins'].map(f => document.fonts.load(f)));
-const setRenderer = () => {renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = 1.0;
+const setRenderer = () => {renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = DARK ? 1.05 : 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true; renderer.autoClear = true;};
 setRenderer();
 // N8AO: video.html kennt in seiner Importmap weder "n8ao" noch dessen Abhängigkeiten. Wenn der direkte Import scheitert, wird die Datei geladen und mit aufgelösten Pfaden als Modul eingebunden.
@@ -38,6 +41,7 @@ const {N8AOPass} = await import('n8ao').catch(async () => {const nm = new URL('.
   src = src.replace('from "three/examples/jsm/postprocessing/Pass.js"', 'from "three/addons/postprocessing/Pass.js"').replace('from "postprocessing"', 'from "' + nm + 'postprocessing/build/index.js"').replace(/\/\/# sourceMappingURL=.*/, '');
   const url = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})); try {return await import(url);} finally {URL.revokeObjectURL(url);}});
 const scene = new THREE.Scene();
+const DROP = [], KIDS = () => scene.children.length;   // Landschaft, Platten und Stadtdetails: im dunklen Studio am Ende aus der Szene genommen
 const GEO = await (await fetch(new URL('../data/bundeslaender.geo.json', import.meta.url))).json();   // Umrisse: isellsoap/deutschlandGeoJSON (gemeinfrei)
 const cam = new THREE.PerspectiveCamera(28, W / H, 1, 1500);
 
@@ -96,6 +100,8 @@ const M = {
   sand: std('#e3dac8', {roughness: 0.9}), wood: std('#dcc59c', {roughness: 0.7}), grey: std('#c8c3b9', {roughness: 0.7}), steel: std('#bdbab3', {roughness: 0.45, metalness: 0.35}),
   dark: std('#55534f', {roughness: 0.7}), glass: std('#4b525b', {roughness: 0.25, metalness: 0.2}), afd: std(AFD, {roughness: 0.55}), pv: std('#3d4b5e', {roughness: 0.35, metalness: 0.2}),
   white: std('#fbfaf6', {roughness: 0.6}), tyre: std('#3b3a39', {roughness: 0.8})};
+if (DARK) {M.card2 = std('#232a3a', {roughness: 0.62, metalness: 0.06}); M.glass = std('#1a2030', {roughness: 0.22, metalness: 0.35});
+  for (const m of [M.card2, M.glass]) m.userData.keep = true;}
 const TREEC = ['#a3c47e', '#8db56b', '#b5cf8e', '#7ea663'];   // Laub: gelbliches Grün
 
 // ---------- Texturen ----------
@@ -145,6 +151,7 @@ const PLATES = [[XL, -8.45], [-7.95, 7.95], [8.45, 24.75], [25.25, XR]];
 const BG = '#e1dcd2', MID = '#b3ada1'; scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(MID, 300, 760);
 const mixHex = (a, b, u) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), u).getHexString();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
+const D0 = KIDS();
 {const FL0 = '#ddd7cc', FL1 = '#9e988d', RF = 280;   // der Boden nimmt keine Schatten an: neben den Platten liegt nur ihr eigener weicher Schatten
   const ft = tex(1024, 1024, (g, w) => {const c = w / 2, gr = g.createRadialGradient(c, c, 0, c, c, c); for (let i = 0; i <= 12; i++) gr.addColorStop(0.14 + i / 12 * 0.5, mixHex(FL0, FL1, smooth(i / 12))); g.fillStyle = gr; g.fillRect(0, 0, w, w);});
   const fi = add(scene, new THREE.CircleGeometry(RF, 128), std('#ffffff', {map: ft, roughness: 0.95}), XC, -0.98, 0, false); fi.rotation.x = -PI / 2; fi.receiveShadow = false;
@@ -159,11 +166,13 @@ for (const [x0, x1] of PLATES) {const w = x1 - x0, cx = (x0 + x1) / 2, vt = vene
 {const SX = XR - XL + 18, SZ = 32, st = tex(2048, 1024, (g, w, h) => {const kx = w / SX, kz = h / SZ, cx = w / 2, cz = h / 2; g.clearRect(0, 0, w, h); g.fillStyle = '#ffffff';   // weicher Schatten der Plattenreihe auf dem Boden
     for (const [bl, ox, oz, al, gr] of [[26, 0.5, -0.4, 0.62, 0.1], [8, 0.16, -0.12, 0.55, 0]]) {g.filter = `blur(${bl}px)`; g.globalAlpha = al; g.fillRect(cx + (ox - (XR - XL) / 2 - gr) * kx, cz + (oz - BD / 2 - gr) * kz, (XR - XL + 2 * gr) * kx, (BD + 2 * gr) * kz);} g.filter = 'none'; g.globalAlpha = 1;});
   const sp = add(scene, new THREE.PlaneGeometry(SX, SZ), new THREE.MeshBasicMaterial({color: '#8b867d', map: st, transparent: true, depthWrite: false}), XC, -0.972, BCZ, false); sp.rotation.x = -PI / 2; sp.receiveShadow = false;}
+if (DARK) DROP.push(...scene.children.slice(D0));
 // Grundstücke auf der Landschaftsplatte (Autobahn-Koordinaten a, b): Betrieb am Dorfrand und Bahnhof an der Strecke. Dort stehen weder Häuser noch Bäume.
 const LOTS = [{a0: 2.84, a1: 5.04, b0: -1.97, b1: -0.47}, {a0: -4.55, a1: -2.98, b0: 0.1, b1: 3.7}];
 const inLot = (x, z, m = 0) => {const [a, b] = Lp(x, z); return LOTS.some(L => a > L.a0 - m && a < L.a1 + m && b > L.b0 - m && b < L.b1 + m);};
 const WAG = [];
 
+const D1 = KIDS();
 // Maßstabsbalken, Beschriftung, Nordpfeil auf dem Holzrand vorn
 {const sx = 1.2, sz = BZ + 0.72, n = 5, sl = 0.6;
   for (let i = 0; i < n; i++) add(scene, new THREE.BoxGeometry(sl, 0.03, 0.11), i % 2 ? M.white : M.dark, sx + sl * (i + 0.5), 0.015, sz);
@@ -183,7 +192,7 @@ function hillH(x, z) {let best = 0; for (const h of HILLS) {const dx = (x - h.cx
   for (const h of HILLS) for (let k = 0; k < h.n; k++) {const pts = []; for (let i = 0; i < 96; i++) {const th = i / 96 * PI * 2, r = blobR(h, th) * layerF(h, k); pts.push([h.cx + Math.cos(th) * r * h.rx, h.cz + Math.sin(th) * r * h.rz]);}
     const c = clip(pts); if (c.length > 2) geos[k % 2].push(slab(c, G, G + (k + 1) * LAYER));}
   add(scene, merge(geos[0]), std('#d3e2b4', {roughness: 0.92})); add(scene, merge(geos[1]), std('#c2d6a0', {roughness: 0.92}));}
-const gy = (x, z) => G + hillH(x, z);
+const gy = (x, z) => G + (DARK ? 0 : hillH(x, z));
 
 // ---------- Autobahn ----------
 const HY = G + 0.05;   // Oberkante Fahrbahn
@@ -309,6 +318,7 @@ const ROTORS = [];
     add(g, nac, M.gips, 0, TH + 0.04, -0.02); add(g, hub, M.white, 0, TH + 0.04, 0.235);
     const r = add(g, rot, M.white, 0, TH + 0.04, 0.25); ROTORS.push({r, ph});});}
 
+if (DARK) DROP.push(...scene.children.slice(D1));
 // ---------- Ring der 27 EU-Staaten (Kartonscheibe über den Feldern, runder Tisch in der Mitte; die Stifte folgen unten) ----------
 {const [cx, cz] = EUP, Y = G + 0.075, cp = []; for (let i = 0; i < 96; i++) {const a = i / 96 * PI * 2; cp.push([cx + Math.cos(a) * EUR, cz + Math.sin(a) * EUR]);}
   add(scene, slab(cp, G, Y), M.card2);
@@ -343,6 +353,7 @@ const STEAM = [], NSTEAM = 0;   // kein Dampf: das Kraftwerk ist abgeschaltet
   const fp = []; for (let i = 0; i <= 26; i++) {const z = PLANT.z0 + 0.12 + i * (PLANT.z1 - PLANT.z0 - 0.24) / 26; fp.push({p: [PLANT.x1 - 0.1, Y + 0.05, z]});}   // Zaun zur Bahn hin
   inst(scene, new THREE.BoxGeometry(0.014, 0.1, 0.014), M.grey, fp);
   add(scene, new THREE.BoxGeometry(0.006, 0.07, PLANT.z1 - PLANT.z0 - 0.24), M.grey, PLANT.x1 - 0.1, Y + 0.075, (PLANT.z0 + PLANT.z1) / 2, false);}
+const D2 = KIDS();
 // ---------- Dorf ----------
 const HOUSES = [], STREETS = [[[3.0, 6.3], [3.85, 4.75]], [[3.85, 4.75], [5.0, 3.9]], [[5.0, 3.9], [6.3, 3.5]], [[6.3, 3.5], [7.8, 3.3]], [[5.0, 3.9], [4.75, 2.75]]];
 const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - az, u = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); return Math.hypot(x - ax - dx * u, z - az - dz * u);};
@@ -393,6 +404,7 @@ const SIGNPOS = [P_ASYL, P_AKW, P_SANKT, P_BEN, P_SIG];
   inst(scene, cgm, tm, con.map(t => ({p: [t.x, gy(t.x, t.z) + t.th * 0.6, t.z], s: [t.r * 0.72, t.r * 3.3, t.r * 0.72], c: t.c})));
   inst(scene, new THREE.CylinderGeometry(0.014, 0.018, 1, 6), std('#b7a585', {roughness: 0.8}), shown.map(t => ({p: [t.x, gy(t.x, t.z) + t.th / 2, t.z], s: [1, t.th + 0.04, 1]})));}
 
+if (DARK) DROP.push(...scene.children.slice(D2));
 // ================= Ergänzungen zum Stiltest =================
 const back = x => {const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);};
 const pop = (t, T, d = 0.42) => {const u = seg(t, T, T + d); return u <= 0 ? 0 : back(u);};   // Aufploppen mit leichtem Überschwingen
@@ -408,6 +420,7 @@ function halle(par, w, d, h, n, wall, roof) {add(par, new THREE.BoxGeometry(w, h
   for (let i = 0; i < n; i++) {const r = add(par, sawG, roof, -w / 2 + i * tw, h, 0); r.scale.set(tw, tw * 0.5, d); add(par, new THREE.BoxGeometry(0.012, tw * 0.3, d * 0.84), M.glass, -w / 2 + (i + 1) * tw + 0.005, h + tw * 0.27, 0, false);}}
 
 // ---------- Schilder der Vorhaben: Asyl, Atomkraft, Sanktionen, Bund europäischer Nationen, Waffenlieferungen; Haken-Fähnchen, „Nein“ ----------
+const keep = m => {m.userData.keep = true; return m;};
 const lockIcon = (g, cx, cy, sz, open = false) => {g.save(); g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = sz * 0.16; g.lineCap = 'round';
   g.beginPath(); if (open) g.arc(cx + sz * 0.55, cy - sz * 0.35, sz * 0.42, PI, PI * 1.98); else g.arc(cx, cy - sz * 0.35, sz * 0.42, PI, 0); g.stroke();
   if (!open) {g.beginPath(); g.moveTo(cx - sz * 0.42, cy - sz * 0.35); g.lineTo(cx - sz * 0.42, cy - sz * 0.05); g.moveTo(cx + sz * 0.42, cy - sz * 0.35); g.lineTo(cx + sz * 0.42, cy - sz * 0.05); g.stroke();}
@@ -465,6 +478,7 @@ let WAFF, BOOM;
   BOOM = grp(g, -0.56, 0.2, 0.24); add(BOOM, new THREE.CylinderGeometry(0.013, 0.013, 0.5, 12).rotateX(PI / 2), std('#ffffff', {map: bt, roughness: 0.5}), 0, 0, 0.27);
   const q = Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: -22};}
 
+const D3 = KIDS();
 // ---------- Bahnhof an der Strecke ----------
 let SIGR, SIGG; const TS = 1.9;   // Halt des Zuges (Zugmitte): steht am roten Signal, bis die Sanktionen auslaufen
 {const Y = G + 0.05, PY = RY + 0.05; add(scene, slab(rectL(-4.5, -3.0, 0.15, 3.65), G, Y), M.card2); add(scene, slab(rectL(-3.44, -3.02, 0.2, 3.6), G, PY), std('#dbd5c9', {roughness: 0.9}));
@@ -480,6 +494,7 @@ let SIGR, SIGG; const TS = 1.9;   // Halt des Zuges (Zugmitte): steht am roten S
   add(sg, new THREE.CylinderGeometry(0.075, 0.075, 0.012, 24).rotateX(PI / 2), M.dark, 0, 0.62, 0.035);
   SIGR = std('#5a1a1c', {roughness: 0.3, emissive: RED, emissiveIntensity: 0}); SIGG = std('#183a24', {roughness: 0.3, emissive: '#3fd07a', emissiveIntensity: 0});
   for (const [m, y] of [[SIGR, 0.665], [SIGG, 0.575]]) for (const z of [0.033, -0.033]) add(sg, new THREE.SphereGeometry(0.024, 16, 10), m, 0, y, z, false);}
+if (DARK) DROP.push(...scene.children.slice(D3));
 const [TB0, TB1] = lineRange(RA, 0);
 function trainB(t) {const u = Math.max(0, t - E.frei - 0.35); return TS + (u < 3.2 ? 0.22 * u * u : 2.2528 + 1.408 * (u - 3.2));}   // steht bis kurz nach Grün, fährt dann an und aus der Platte
 
@@ -493,7 +508,8 @@ const EUS = mastSign(EUP[0], G + 0.075 + 0.2, EUP[1] - 0.25, 0, 0.95, 0.6, 0.55,
 
 // ================= Stifte =================
 const pinG = (r, h) => merge([moved(new THREE.CylinderGeometry(r, r * 1.06, h - r * 0.6, 16), 0, (h - r * 0.6) / 2, 0), moved(new THREE.SphereGeometry(r, 16, 8, 0, PI * 2, 0, PI / 2).scale(1, 0.6, 1), 0, h - r * 0.6, 0)]);
-const pinM = std('#ffffff', {roughness: 0.5}), C_N = new THREE.Color('#d9d4ca'), C_G = new THREE.Color(AFD), C_GREY = new THREE.Color('#a39f97'), C_EU = new THREE.Color('#b9c5d8'), tmpC = new THREE.Color();
+const pinM = keep(std('#ffffff', {roughness: 0.5})), C_N = new THREE.Color(DARK ? '#c9ced8' : '#d9d4ca'), C_G = new THREE.Color(AFD), C_GREY = new THREE.Color('#a39f97'), C_EU = new THREE.Color('#b9c5d8'), tmpC = new THREE.Color();
+if (DARK) pinM.onBeforeCompile = sh => {sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vColor.rgb * 0.16 * smoothstep(0.25, 0.6, vColor.b - vColor.r);\n#endif');};
 const pins = (geo, n) => {const m = new THREE.InstancedMesh(geo, pinM, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m;};
 const setPin = (m, i, x, y, z, kg, c0, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, tmpC.copy(c0).lerp(C_G, kg));};
 const done = m => {m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;};
@@ -517,18 +533,19 @@ const PCX = -13.5, PCZ = 1.6, PROWS = 14, PR0 = 1.45, PDR = 0.2, PRO = PR0 + PDR
   SEATS.sort((p, q) => p.ang - q.ang || p.k - q.k);}
 const SEATM = pins(pinG(0.056, 0.17), SEATS.length);
 let CORD, CORDL;
-{const tone = std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.75;   // Ränge als Kartonstufen, dahinter die halbrunde Saalwand
+{const tone = DARK ? keep(std('#2a3142', {roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide})) : std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.75;   // Ränge als Kartonstufen, dahinter die halbrunde Saalwand
   const pts = [new THREE.Vector2(PRO + 0.12, 0), new THREE.Vector2(PRO + 0.12, WT), new THREE.Vector2(PRO, WT)];
   for (let k = PROWS - 1; k >= 0; k--) {const y = tierY(k) - G; pts.push(new THREE.Vector2(PR0 + PDR * (k + 0.5), y), new THREE.Vector2(PR0 + PDR * (k - 0.5), y));}
   pts.push(new THREE.Vector2(PR0 - PDR / 2, 0));
   const lg = new THREE.LatheGeometry(pts, 144, PI / 2, PI).toNonIndexed(); lg.computeVertexNormals(); add(scene, lg, tone, PCX, G, PCZ);
-  const pw = PRO + 0.12 - (PR0 - PDR / 2); for (const s of [-1, 1]) {add(scene, new THREE.BoxGeometry(pw, 0.5, 0.09), M.gips, PCX + s * (PR0 - PDR / 2 + pw / 2), G + 0.25, PCZ + 0.045);
-    add(scene, rbox(0.24, WT + 0.1, 0.24, 0.012), M.gips, PCX + s * (PRO + 0.06), G + (WT + 0.1) / 2, PCZ + 0.03);}
+  const pw = PRO + 0.12 - (PR0 - PDR / 2); for (const s of [-1, 1]) {add(scene, new THREE.BoxGeometry(pw, 0.5, 0.09), DARK ? tone : M.gips, PCX + s * (PR0 - PDR / 2 + pw / 2), G + 0.25, PCZ + 0.045);
+    add(scene, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), G + (WT + 0.1) / 2, PCZ + 0.03);}
   const fl = []; for (let i = 0; i <= 48; i++) {const a = i / 48 * PI; fl.push([PCX - Math.cos(a) * (PR0 - PDR / 2), PCZ - Math.sin(a) * (PR0 - PDR / 2)]);}
-  const fm = std('#e6e0d4', {roughness: 0.92}); add(scene, slab(fl, G, G + 0.012), fm); add(scene, new THREE.BoxGeometry(2.7, 0.03, 1.15), fm, PCX, G + 0.015, PCZ + 0.62);
-  add(scene, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, G + 0.08, PCZ + 0.74); add(scene, rbox(1.5, 0.24, 0.24, 0.014), M.gips, PCX, G + 0.25, PCZ + 0.8);   // Präsidium
-  add(scene, rbox(0.3, 0.3, 0.2, 0.014), M.gips, PCX, G + 0.18, PCZ + 0.2);                                                                                  // Rednerpult
-  for (const s of [-1, 1]) {const o = add(scene, rbox(0.7, 0.18, 0.18, 0.014), M.gips, PCX + s * 0.78, G + 0.102, PCZ - 0.42); o.rotation.y = s * 0.5;}        // Regierungs- und Bundesratsbank
+  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(scene, slab(fl, G, G + 0.012), fm); add(scene, new THREE.BoxGeometry(2.7, 0.03, 1.15), fm, PCX, G + 0.015, PCZ + 0.62);
+  const PM = DARK ? keep(std('#3a4254', {roughness: 0.5})) : M.gips;
+  add(scene, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, G + 0.08, PCZ + 0.74); add(scene, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, G + 0.25, PCZ + 0.8);   // Präsidium
+  add(scene, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, G + 0.18, PCZ + 0.2);                                                                                  // Rednerpult
+  for (const s of [-1, 1]) {const o = add(scene, rbox(0.7, 0.18, 0.18, 0.014), PM, PCX + s * 0.78, G + 0.102, PCZ - 0.42); o.rotation.y = s * 0.5;}        // Regierungs- und Bundesratsbank
   // rote Schnur an der Schwelle 316: vom Pfosten vor der ersten Reihe über den Mittelgang zum Pfosten auf der Saalwand
   const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15, A.z); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06, B.z);
   for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y, q.z);
@@ -572,7 +589,7 @@ function akwModel(g, b, Y0) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(g, new THREE.CylinderGeometry(0.016, 0.018, 0.44, 10), M.grey, sx * (b.W / 2 + 0.03), Y0 + 0.22, sz * (b.D / 2 + 0.03));
 }
 {const tapeG = new THREE.BoxGeometry(1, 0.11, 0.014); tapeG.translate(0.5, 0, 0); const tapeM = std(RED, {roughness: 0.5}), sealM = std(RED, {roughness: 0.45});
-  const win = (g, x, y, w, h) => {g.fillStyle = '#aab2ba'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + w / 2 - 1.5, y, 3, h); g.fillRect(x, y + h * 0.45, w, 3); g.strokeStyle = '#e2ddd1'; g.lineWidth = 5; g.strokeRect(x, y, w, h);};
+  const win = (g, x, y, w, h) => {g.fillStyle = DARK ? '#4a5366' : '#aab2ba'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + w / 2 - 1.5, y, 3, h); g.fillRect(x, y + h * 0.45, w, 3); g.strokeStyle = '#e2ddd1'; g.lineWidth = 5; g.strokeRect(x, y, w, h);};
   const sideT = tex(600, 500, (g, w, h) => {g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9e4d9'; g.fillRect(0, h - 40, w, 40); for (const x of [120, 300, 480]) for (const y of [90, 280]) win(g, x - 36, y, 72, 110);}), sideM = c => std(c, {map: sideT, roughness: 0.85});
   for (const b of BLD) {const g = grp(scene, b.x, G, b.z ?? BZ0), S = 400, Y0 = 0.05; b.g = g;
     if (b.akw) akwModel(g, b, Y0);
@@ -599,10 +616,10 @@ function akwModel(g, b, Y0) {
     const d = add(scene, new THREE.SphereGeometry(0.11, 24, 12, 0, PI * 2, 0, PI / 2.6), M.white, x + 0.42, y + 0.02, z + 0.1); d.rotation.x = -0.9;}
 }
 const LAENDER = [['BW', 6], ['BY', 6], ['BE', 4], ['BB', 4], ['HB', 3], ['HH', 3], ['HE', 5], ['MV', 3], ['NI', 6], ['NW', 6], ['RP', 4], ['SL', 3], ['SN', 4], ['ST', 4], ['SH', 4], ['TH', 4]];
-const BRX = 17.7, BRZ = -1.0, TRAYS = [], BRP = [], C_CARD = new THREE.Color('#f4f0e7'), C_MARK = new THREE.Color('#bcd6ec');
-{LAENDER.forEach(([kz, n], i) => {const gr = kz === 'ST' ? 1 : 0, x = BRX + (i % 4 - 1.5) * 1.38, z = BRZ + (Math.floor(i / 4) - 1.5) * 1.25, mat = std('#f4f0e7', {roughness: 0.9});
-    const top = std('#f4f0e7', {roughness: 0.9, map: tex(520, 328, (g, w, h) => {g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(62,56,46,0.78)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = IT7.replace('#', 118); g.fillText(kz, w / 2, 282);
-      g.strokeStyle = 'rgba(70,62,50,0.16)'; g.lineWidth = 3; g.strokeRect(12, 12, w - 24, h - 24);})});
+const BRX = 17.7, BRZ = -1.0, TRAYS = [], BRP = [], C_CARD = new THREE.Color(DARK ? '#d3d8e0' : '#f4f0e7'), C_MARK = new THREE.Color('#bcd6ec');
+{LAENDER.forEach(([kz, n], i) => {const gr = kz === 'ST' ? 1 : 0, x = BRX + (i % 4 - 1.5) * 1.38, z = BRZ + (Math.floor(i / 4) - 1.5) * 1.25, mat = keep(std('#f4f0e7', {roughness: 0.9}));
+    const top = keep(std('#f4f0e7', {roughness: 0.9, map: tex(520, 328, (g, w, h) => {g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(62,56,46,0.78)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = IT7.replace('#', 118); g.fillText(kz, w / 2, 282);
+      g.strokeStyle = 'rgba(70,62,50,0.16)'; g.lineWidth = 3; g.strokeRect(12, 12, w - 24, h - 24);})}));
     const g = grp(scene, x, G, z); add(g, new THREE.BoxGeometry(1.3, 0.07, 0.82), [mat, mat, top, mat, mat, mat], 0, 0.035, 0); TRAYS.push({g, mat, top, gr, x, z});
     for (let q = 0; q < n; q++) BRP.push({tr: i, x: x + (q - (n - 1) / 2) * 0.2, z: z - 0.17, gr});});
   let q = 0; for (const p of BRP) p.q = p.gr ? q++ : -1;}
@@ -622,14 +639,14 @@ const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let STM = null, STH = 0, STP
     const sg = Math.sign(sArea(p)) || 1, n = p.length;   // Kante leicht nach innen versetzen: zwischen den Länderplatten bleibt eine feine Fuge
     return p.map((q, i) => {const a = p[(i + n - 1) % n], b = p[(i + 1) % n]; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; return new THREE.Vector2(q[0] + nx / l * sg * inset, q[1] + ny / l * sg * inset);});};
   add(scene, new THREE.BoxGeometry(5.2, 0.05, 6.9), M.card2, MX, G + 0.025, MZ);
-  const tones = ['#f3ead6', '#e9dcc0', '#efe4cc', '#e2d3b5'], BT = 0.012;
+  const tones = DARK ? ['#e4e7ec', '#d3d8e0', '#dcdfe6', '#c9ced8'] : ['#f3ead6', '#e9dcc0', '#efe4cc', '#e2d3b5'], BT = 0.012;
   GEO.features.forEach((f, i) => {const id = f.properties.id, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], shapes = []; let ca = 0, cx = 0, cy = 0;
     for (const pl of polys) {const o = ring(pl[0], 0.013); if (!o || Math.abs(sArea(o.map(v => [v.x, v.y]))) < 0.012) continue; const sh = new THREE.Shape(o);
       const ar = Math.abs(sArea(o.map(v => [v.x, v.y]))); if (ar > ca) {ca = ar; cx = o.reduce((s, v) => s + v.x, 0) / o.length; cy = o.reduce((s, v) => s + v.y, 0) / o.length;}
       for (const hr of pl.slice(1)) {const hp = ring(hr, -0.013); if (hp && Math.abs(sArea(hp.map(v => [v.x, v.y]))) > 0.01) sh.holes.push(new THREE.Path(hp));} shapes.push(sh);}
     const city = ['DE-BE', 'DE-HB', 'DE-HH'].includes(id), h = city ? 0.17 : 0.09 + (i * 7 % 4) * 0.018;
     const eg = new THREE.ExtrudeGeometry(shapes, {depth: h, bevelEnabled: true, bevelThickness: BT, bevelSize: 0.01, bevelOffset: -0.01, bevelSegments: 1, curveSegments: 1}); eg.rotateX(-PI / 2);
-    const m = add(scene, eg, std(tones[i % 4], {roughness: 0.85}), MX, G + 0.05 + BT, MZ); LANDM.push(m); if (id === 'DE-ST') {STM = m; STH = h + BT; STP = [MX + cx, MZ - cy];}});
+    const m = add(scene, eg, keep(std(tones[i % 4], {roughness: 0.85})), MX, G + 0.05 + BT, MZ); LANDM.push(m); if (id === 'DE-ST') {STM = m; STH = h + BT; STP = [MX + cx, MZ - cy];}});
   if (!STM) throw new Error('Karte: Sachsen-Anhalt fehlt');}
 // auf der gehobenen Länderplatte: kleines Amtsgebäude und Schild „Stelle für Remigration“ mit Fähnchen (erscheinen bei E.stelle)
 const STG = grp(scene, STP[0], G, STP[1]), STW = grp(STG, 0, 0, 0);
@@ -649,7 +666,7 @@ const LCX = 33.0, LCZ = 4.3, LROWS = 5, LR0 = 0.72, LDR = 0.19, LRO = LR0 + LDR 
   LSEATS.sort((p, q) => p.ang - q.ang || p.k - q.k);}
 const LTM = pins(pinG(0.052, 0.16), LSEATS.length), LCB = PI / 2;
 let LCORD, LCORDL;
-{const tone = std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.34;
+{const tone = DARK ? keep(std('#2a3142', {roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide})) : std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.34;
   const pts = [new THREE.Vector2(LRO + 0.07, 0), new THREE.Vector2(LRO + 0.07, WT), new THREE.Vector2(LRO, WT)];
   for (let k = LROWS - 1; k >= 0; k--) {const y = ltY(k) - G; pts.push(new THREE.Vector2(LR0 + LDR * (k + 0.5), y), new THREE.Vector2(LR0 + LDR * (k - 0.5), y));}
   pts.push(new THREE.Vector2(LR0 - LDR / 2, 0));
@@ -657,7 +674,7 @@ let LCORD, LCORDL;
   const pw = LRO + 0.07 - (LR0 - LDR / 2); for (const s of [-1, 1]) {add(scene, new THREE.BoxGeometry(pw, 0.2, 0.05), M.gips, LCX + s * (LR0 - LDR / 2 + pw / 2), G + 0.1, LCZ + 0.025);
     add(scene, rbox(0.12, WT + 0.06, 0.12, 0.01), M.gips, LCX + s * (LRO + 0.035), G + (WT + 0.06) / 2, LCZ + 0.02);}
   const fl = []; for (let i = 0; i <= 32; i++) {const a = i / 32 * PI; fl.push([LCX - Math.cos(a) * (LR0 - LDR / 2), LCZ - Math.sin(a) * (LR0 - LDR / 2)]);}
-  const fm = std('#e6e0d4', {roughness: 0.92}); add(scene, slab(fl, G, G + 0.03), fm); add(scene, new THREE.BoxGeometry(1.5, 0.03, 0.7), fm, LCX, G + 0.015, LCZ + 0.35);
+  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(scene, slab(fl, G, G + 0.03), fm); add(scene, new THREE.BoxGeometry(1.5, 0.03, 0.7), fm, LCX, G + 0.015, LCZ + 0.35);
   add(scene, rbox(1.0, 0.08, 0.3, 0.01), M.card2, LCX, G + 0.07, LCZ + 0.48); add(scene, rbox(0.8, 0.16, 0.14, 0.012), M.gips, LCX, G + 0.11, LCZ + 0.52);   // Präsidium
   add(scene, rbox(0.18, 0.18, 0.12, 0.01), M.gips, LCX, G + 0.12, LCZ + 0.14);                                                                                  // Rednerpult
   // Schnur an der Mehrheit 42: vom Pfosten in der Saalmitte über die Reihen zum Pfosten auf der Wand
@@ -670,6 +687,7 @@ let LCORD, LCORDL;
   boardMesh(sg, 1.1, 0.32, tex(1040, 288, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'Landtag', IT8, 170, w - 110); c.fillText('Landtag', w / 2, 200);}), 0, 0.16, 0, 0.025);
 }
 
+const D4 = KIDS();
 // ================= Details auf den drei Modellplatten: Plätze, Straßen, Häuser, Grün, Verkehr =================
 // Alles Unbewegte wird eingefärbt gesammelt und am Ende zu einem einzigen Netz verschmolzen; Bäume und Fahrzeuge sind Instanzen.
 const DECO = [], TREES = [], VEH = {car: [], bus: [], truck: []}, RD = rng(151), pick = a => a[Math.floor(RD() * a.length)];
@@ -801,15 +819,16 @@ const cityI = {car: mk(carGeo, VEH.car), bus: mk(busGeo, VEH.bus), truck: mk(tru
 function driveCity(t) {for (const k in VEH) {const I = cityI[k]; VEH[k].forEach((c, i) => {if (c.P) {const p = c.P.at(c.s0 + c.v * t); dum.position.set(p.x, c.y, p.z); dum.rotation.set(0, p.yaw, 0);} else {dum.position.set(c.fix[0], c.fix[1], c.fix[2]); dum.rotation.set(0, c.fix[3], 0);}
     dum.scale.setScalar(1); dum.updateMatrix(); I[0].setMatrixAt(i, dum.matrix); I[1].setMatrixAt(i, dum.matrix);}); I[0].instanceMatrix.needsUpdate = true; I[1].instanceMatrix.needsUpdate = true;}}
 
+if (DARK) DROP.push(...scene.children.slice(D4));
 // ---------- Zählungen nachrechnen (bricht ab, wenn eine nicht stimmt) ----------
 const COUNTS = {sitze: SEATS.length, afd: 200, rechts_der_schnur: SEATS.filter(s => s.ang > PI / 2).length, bundesrat: BRP.length, laendergruppen: TRAYS.length, st: BRP.filter(p => p.gr).length,
   eu: EUN, karte: LANDM.length, landtag: LSEATS.length, landtag_afd: 39, landtag_bsw: 4, mehrheit: LSEATS.filter(s => s.ang > LCB).length};
 if (COUNTS.sitze !== 630 || COUNTS.rechts_der_schnur !== 316 || COUNTS.bundesrat !== 69 || COUNTS.laendergruppen !== 16 || COUNTS.st !== 4 || COUNTS.eu !== 27 || COUNTS.karte !== 16 || COUNTS.landtag !== 83 || COUNTS.mehrheit !== 42) throw new Error('Zählung stimmt nicht: ' + JSON.stringify(COUNTS));
 
 // ---------- Licht: der Schattenbereich folgt der Kamera (auf Texel gerastet, damit Schattenkanten nicht wandern) ----------
-scene.add(new THREE.HemisphereLight('#f4f6ff', '#cfc4b0', 0.5));
-const key = new THREE.DirectionalLight('#fff0db', 3.4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3.5; scene.add(key, key.target);
-const fill = new THREE.DirectionalLight('#e6eeff', 0.35); fill.position.set(9, 6, 6); scene.add(fill);
+scene.add(DARK ? new THREE.HemisphereLight('#4a5a8c', '#0d0b10', 0.55) : new THREE.HemisphereLight('#f4f6ff', '#cfc4b0', 0.5));
+const key = new THREE.DirectionalLight(DARK ? '#fff1dc' : '#fff0db', DARK ? 2.6 : 3.4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3.5; scene.add(key, key.target);
+const fill = DARK ? new THREE.DirectionalLight('#7f9cff', 1.1) : new THREE.DirectionalLight('#e6eeff', 0.35); if (DARK) fill.position.set(10, 9, -16); else fill.position.set(9, 6, 6); scene.add(fill);   // dunkel: kühles Gegenlicht von hinten rechts wie im Einstieg
 const LDIR = V3(-11, 17, 8.5).normalize(), LR = V3().crossVectors(V3(0, 1, 0), LDIR).normalize(), LU = V3().crossVectors(LDIR, LR).normalize();
 function aimLight(c, S) {const tx = 2 * S / 4096, a = c.dot(LR), b = c.dot(LU), p = c.clone().addScaledVector(LR, Math.round(a / tx) * tx - a).addScaledVector(LU, Math.round(b / tx) * tx - b);
   key.target.position.copy(p); key.position.copy(p).addScaledVector(LDIR, 70); const sc = key.shadow.camera; sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 5; sc.far = 150; sc.updateProjectionMatrix(); key.target.updateMatrixWorld(); key.updateMatrixWorld();}
@@ -824,9 +843,9 @@ const HSC = (PR0 + PDR * (PROWS - 1)) / HOOK.outer;
 const HK = HOOK.keys.filter(k => k.t > 3).map(k => K(k.t, PCX + HSC * k.tg.x, G + HSC * k.tg.y, PCZ + HSC * (k.tg.z - HOOK.R0), k.az, k.el, k.d * HSC, k.ap / HSC, k.fov));
 const KEYS = [...HK,                                                                                                                        // 1 Plenarsaal, genau mittig (Fortsetzung des Einstiegs)
   K(15.5, PCX, 0.28, -1.16, 0, 41, 25.5, 0.0003, 42), K(21.6, PCX, 0.28, -1.22, 0, 39.5, 26.3, 0.0003, 42),
-  K(24.4, -1.3, 1.6, 2.8, -16, 28, 30, 0.0005, 28), K(27.6, -1.5, 1.6, 2.7, -17, 28.5, 29, 0.0005, 28),                                    // 2 Programm: Asyl
-  K(29.6, -4.6, 1.5, 0.3, -20, 27, 25, 0.0006, 28), K(31.6, -4.9, 1.5, 0.4, -21, 27.5, 24, 0.0006, 28),                                     //   Atomkraft, Sanktionen
-  K(33.4, 3.8, 1.3, 0.1, -20, 29, 22.5, 0.0006, 28), K(35.9, 3.85, 1.3, 0.15, -19, 29.5, 21.7, 0.0006, 28),                                   //   EU, Bund europäischer Nationen
+  K(24.4, -1.0, 1.6, 3.3, -16, 28, 20, 0.0007, 28), K(27.6, -1.15, 1.6, 3.25, -17, 28.5, 19.3, 0.0007, 28),                                    // 2 Programm: Asyl
+  K(29.6, -5.75, 1.35, -0.7, -12, 28, 21.5, 0.0007, 28), K(31.6, -5.95, 1.35, -0.6, -13, 28.5, 20.6, 0.0007, 28),                                     //   Atomkraft, Sanktionen
+  K(33.4, 4.5, 1.05, 0.0, 12, 35, 19.5, 0.0007, 28), K(35.9, 4.55, 1.05, 0.05, 13, 35.5, 18.8, 0.0007, 28),                                   //   EU, Bund europäischer Nationen
   K(37.8, 2.9, 1.4, 2.1, -16, 29, 18, 0.0008, 28), K(42.9, 2.95, 1.4, 2.1, -15, 29.5, 17.2, 0.0008, 28),                                    // 3 Waffenlieferungen: Schild, Schranke
   K(44.5, 4.4, 0.75, 0.15, 16, 41, 17.2, 0.0008, 28), K(48.2, 4.37, 0.75, 0.2, 13.5, 42, 16.4, 0.0008, 28),                                    //   Ring der 27, „Nein“
   K(49.6, -0.9, 1.3, 1.2, -3, 31, 41, 0.0002, 28),                                  //   Signal, Zug (kurze Totale)
@@ -851,17 +870,59 @@ function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (
   cam.position.copy(tg).add(V3(Math.cos(El) * Math.sin(A), Math.sin(El), Math.cos(El) * Math.cos(A)).multiplyScalar(d)); cam.fov = f('fov');
   cam.near = clamp(d * 0.25, 1.5, 30); cam.far = 1500; cam.updateProjectionMatrix(); cam.lookAt(tg); cam.updateMatrixWorld(); return {tg, d, ap: Math.exp(f('la'))};}
 
+// ---------- Dunkles Studio wie im Einstieg ----------
+// Hintergrund und Nebel aus dem Einstieg; der Boden ist ein dunkler, leicht glänzender Saalboden mit einer helleren Insel unter jedem Exponat.
+// Die Insel unter dem Plenarsaal ist genau die Bodenscheibe des Einstiegs (maßstäblich), damit die Überblendung nahtlos bleibt.
+const NODEPTH = [];
+if (DARK) {
+  for (const o of DROP) scene.remove(o);
+  scene.background = tex(16, 512, (g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h);
+    [[0, '#05070f'], [0.35, '#0a1028'], [0.62, '#16204a'], [0.8, '#263266'], [1, '#121a3a']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
+  scene.fog = new THREE.Fog('#0b1126', 20, 50); scene.environmentIntensity = 0.12;
+  const FX0 = -36, FX1 = 52, FZ0 = -22, FZ1 = 22, PXU = 44, pc = (x, z) => [(x - FX0) * PXU, (z - FZ0) * PXU];
+  const isl = [[PCX, PCZ + HSC * (-0.25 - HOOK.R0), 4.2 * HSC]];   // Plenarsaal: Bodenscheibe des Einstiegs
+  const pos = o => {const v = new THREE.Vector3(); o.getWorldPosition(v); return v;};
+  for (const [o, r] of [[ASYL.g, 3.2], [AKWS.g, 3.0], [SANKT.g, 2.6], [BEN.g, 2.4], [WAFFS.g, 2.6]]) {const v = pos(o); isl.push([v.x, v.z, r]);}
+  isl.push([(PLANT.x0 + PLANT.x1) / 2, (PLANT.z0 + PLANT.z1) / 2, 3.6], [EUP[0], EUP[1], 3.4]);
+  {const v = pos(BOOM); isl.push([v.x, v.z, 2.6]);}
+  for (const b of BLD) isl.push([b.x, b.z ?? BZ0, 2.9]);
+  isl.push([BRX, BRZ, 4.6], [MX, MZ, 5.2], [LCX, LCZ - 0.4, 3.4]);
+  const ft = tex((FX1 - FX0) * PXU, (FZ1 - FZ0) * PXU, (g, w, h) => {g.fillStyle = '#0b0f19'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'lighten';
+    for (const [x, z, r] of isl) {const [u, v] = pc(x, z), R = r * PXU, gr = g.createRadialGradient(u, v, 0, u, v, R);
+      gr.addColorStop(0, '#2a3146'); gr.addColorStop(0.45, '#1b2132'); gr.addColorStop(0.97, '#0d111c'); gr.addColorStop(1, '#0b0f19'); g.fillStyle = gr; g.beginPath(); g.arc(u, v, R, 0, PI * 2); g.fill();}
+    g.globalCompositeOperation = 'source-over';
+    const id = g.getImageData(0, 0, w, h), d = id.data, R = rng(77); for (let i = 0; i < d.length; i += 4) {const n = (R() - 0.5) * 2.2; d[i] += n; d[i + 1] += n; d[i + 2] += n;} g.putImageData(id, 0, 0);});   // feines Rauschen gegen Stufen im Verlauf
+  const fl = add(scene, new THREE.PlaneGeometry(FX1 - FX0, FZ1 - FZ0), std('#ffffff', {map: ft, roughness: 0.62, metalness: 0.06}), (FX0 + FX1) / 2, G, (FZ0 + FZ1) / 2, false); fl.rotation.x = -PI / 2;
+  const fo = add(scene, new THREE.PlaneGeometry(3000, 3000), std('#0b0f19', {roughness: 0.9}), (FX0 + FX1) / 2, G - 0.004, 0, false); fo.rotation.x = -PI / 2;
+  for (const o of [fl, fo]) o.material.userData.keep = true;
+  // Kuppellicht über dem Plenarsaal mit sichtbarem Lichtkegel (wie im Einstieg, maßstäblich)
+  const S = HSC, X = x => PCX + S * x, Y = y => G + S * y, Z = z => PCZ + S * (z - HOOK.R0);
+  const dome = new THREE.SpotLight('#ffe6c4', 9 * Math.pow(S, 1.2), 9 * S, 0.5, 0.7, 1.2); dome.position.set(X(0), Y(4.2), Z(-0.2)); dome.target.position.set(X(0), G, Z(-0.2)); scene.add(dome, dome.target);
+  const coneMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: {c: {value: new THREE.Color('#ffe2b8')}, k: {value: 0.055}},
+    vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; uniform float k; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float e = pow(abs(dot(vN, vV)), 1.8); float a = k * e * smoothstep(0.0, 0.5, vY) * (0.25 + 0.75 * vY); gl_FragColor = vec4(c * a, a); }'});
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.35 * S, 1.9 * S, 4.0 * S, 64, 1, true), coneMat); cone.position.set(X(0), Y(2.05), Z(-0.2)); scene.add(cone); NODEPTH.push(cone);
+  // Umfärben: alles Unbunte wird kühler Modellgips (hell) oder dunkles Grau; die Signalfarben Rot, Blau, Gold, Lila und Leuchtendes bleiben
+  const ACC = new Set([RED, AFD, GOLD, BSW, '#1667a6'].map(h => new THREE.Color(h).getHex())), lo = new THREE.Color('#1e2433'), hi = new THREE.Color('#eef0f4'), hsl = {}, seen = new Set();
+  scene.traverse(o => {if (!o.isMesh) return; for (const m of [].concat(o.material)) {if (!m || seen.has(m) || !m.isMeshStandardMaterial) continue; seen.add(m);
+    if (m.userData.keep || ACC.has(m.color.getHex()) || (m.emissiveIntensity > 0 && m.emissive.getHex())) continue;
+    if (m.map && m.color.getHex() === 0xffffff) continue;
+    m.color.getHSL(hsl, THREE.SRGBColorSpace); const u = smooth(clamp((hsl.l - 0.18) / 0.74)); m.color.lerpColors(lo, hi, m.map ? Math.max(u, 0.9) : u);}});
+}
+
 // ---------- Nachbearbeitung: Kontaktschatten (N8AO), Tiefenschärfe, leichte Vignette; doppelte Auflösung gegen Treppchen ----------
 const SS = +(Q.get('ss') || 2);
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * SS, H * SS, {type: THREE.HalfFloatType})); composer.setPixelRatio(SS); composer.setSize(W, H);
-const ao = new N8AOPass(scene, cam, W * SS, H * SS); Object.assign(ao.configuration, {aoRadius: 0.55, distanceFalloff: 1, intensity: 3.4, aoSamples: 16, denoiseSamples: 8, denoiseRadius: 10, gammaCorrection: false, color: new THREE.Color('#3a2f22')});
+const ao = new N8AOPass(scene, cam, W * SS, H * SS); Object.assign(ao.configuration, {aoRadius: 0.55, distanceFalloff: 1, intensity: 3.4, aoSamples: 16, denoiseSamples: 8, denoiseRadius: 10, gammaCorrection: false, color: new THREE.Color(DARK ? '#04060c' : '#3a2f22')});
 composer.addPass(ao);
 const BOKEH = [0, 1].map(() => {const b = new BokehPass(scene, cam, {focus: 10, aperture: 0, maxblur: 0.015}); composer.addPass(b);
-  const r0 = b.render.bind(b); b.render = (...a) => {const bg = scene.background; scene.background = null; r0(...a); scene.background = bg;}; return b;});
+  const r0 = b.render.bind(b); b.render = (...a) => {const bg = scene.background, hid = NODEPTH.filter(o => o.visible); hid.forEach(o => o.visible = false); scene.background = null; r0(...a); scene.background = bg; hid.forEach(o => o.visible = true);}; return b;});
+if (DARK) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.55, 0.8));
 composer.addPass(new OutputPass());
 composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 x = clamp((c.rgb - 0.5) * 1.06 + 0.5, 0.0, 1.0); float l = dot(x, vec3(0.2126, 0.7152, 0.0722)); x = mix(vec3(l), x, 1.15); gl_FragColor = vec4(clamp(x, 0.0, 1.0), c.a); }'}));
-{const vg = new ShaderPass(VignetteShader); vg.uniforms.offset.value = 0.85; vg.uniforms.darkness.value = 0.55; composer.addPass(vg);}
+{const vg = new ShaderPass(VignetteShader); vg.uniforms.offset.value = DARK ? 0.95 : 0.85; vg.uniforms.darkness.value = DARK ? 1.05 : 0.55; composer.addPass(vg);}
 
 // ---------- Zeit: der ganze Zustand aus t ----------
 const STC = new THREE.Color(AFD), ST0 = STM.material.color.clone(), CENTER = V3(XC, 0, 0.5);
@@ -903,7 +964,7 @@ function setT(t) {
     setPinC(LTM, i, s.x, s.y, s.z, tmpC2, bp);}); done(LTM);
   {const c = eio(seg(t, E.mehrheit, E.mehrheit + 0.6)); LCORD.visible = c > 1e-3; LCORD.scale.set(1, Math.max(1e-3, LCORDL * c), 1);}
   // Kamera, Licht, Schärfe
-  const k = camAt(t), w = smooth(seg(k.d, 60, 110)); aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
+  const k = camAt(t), w = smooth(seg(k.d, 60, 110)); if (DARK) {scene.fog.near = 0.91 * k.d; scene.fog.far = 2.08 * k.d;} aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
   for (const b of BOKEH) {b.uniforms.focus.value = cam.position.distanceTo(k.tg); b.uniforms.aperture.value = k.ap * 0.7;}}
 function render(t) {setRenderer(); renderer.setRenderTarget(null); setT(t); composer.render();}
 globalThis.LAND = {scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS, SHOTS, VEH, BLD, EVENTS};

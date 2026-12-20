@@ -80,6 +80,7 @@ const OUT0 = LAST + VO + TL.hold, END_V = +(Q.get('end') || (OUT0 + TL.outro)); 
 // ---------- Segmente ----------
 const SEG = TL.seg.map(([t0, name], i, all) => ({name, t0, t1: i < all.length - 1 ? all[i + 1][0] : END_V - VO, v0: i ? +(t0 + VO).toFixed(4) : 0, v1: i < all.length - 1 ? +(all[i + 1][0] + VO).toFixed(4) : END_V}));
 const segAt = v => {let s = SEG[0]; for (const q of SEG) if (v >= q.v0 - 1e-9) s = q; return s;};
+const LIGHT = new URLSearchParams(location.search).get('look') === 'hell';   // helle Schrift nur beim verworfenen hellen Modellland
 const mixAt = t => sm(seg(t, TL.mix[0], TL.mix[1]));   // 0 = Einstieg, 1 = Modellland (Sprechzeit)
 
 // ---------- Renderer (einer, die Module bekommen ihn übergeben) ----------
@@ -129,7 +130,7 @@ const CTA = {a: TL.cta.from + VO, tap: TL.cta.tap + VO, b: TL.cta.to + VO};
 const mixC = (a, b, L) => a.map((x, i) => Math.round(x + (b[i] - x) * L));
 function overlays(v) {
   // Farbwelt: dunkel im Einstieg, hell im Modellland; Verläufe, Schrift und Schatten gehen während der Überblendung stetig über
-  const L = mixAt(v - VO), f4 = x => x.toFixed(4);
+  const L = LIGHT ? mixAt(v - VO) : 0, f4 = x => x.toFixed(4);   // dunkles Studio: Schrift und Verläufe bleiben das ganze Video über dunkel
   document.body.classList.toggle('light', L > 0.5);
   shD.style.opacity = f4(1 - L); shL.style.opacity = f4(L);
   ovEl.style.color = `rgb(${mixC([255, 255, 255], [27, 27, 34], L).join(',')})`;
