@@ -18,7 +18,7 @@ import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s); dieselben Werte stehen in gruene/events.json für das Tonskript.
 export const EVENTS = {tafel: 2.9, rueckfahrt: 3.2, n110: 16.3, n316: 20.7, programm: 30.4, lohn: 31.3, kohle: 34.2, ticket: 37.1, haken1: 41.4, haken2: 43.1, umstritten: 48.9,
-  siegel1: 58.55, siegel2: 59.85, siegel3: 66.45, n31: 74.4, eu: 77.3, bw_fahrt: 79.45, bw: 80.6, totale: 89.85};
+  siegel1: 58.55, siegel2: 59.85, siegel3: 66.45, n31: 74.4, eu: 77.3, bw_fahrt: 79.45, bw: 80.6, totale: 89.05};
 const E = EVENTS;
 
 export async function create({renderer, W = 1080, H = 1920}) {
@@ -464,7 +464,7 @@ const TAG = grp(GAN, 0, BEAM - 0.33, 0.17);
 const pinG = (r, h) => merge([moved(new THREE.CylinderGeometry(r, r * 1.06, h - r * 0.6, 16), 0, (h - r * 0.6) / 2, 0), moved(new THREE.SphereGeometry(r, 16, 8, 0, PI * 2, 0, PI / 2).scale(1, 0.6, 1), 0, h - r * 0.6, 0)]);
 const pinM = std('#ffffff', {roughness: 0.5}), C_N = new THREE.Color('#d9d4ca'), C_G = new THREE.Color(GREEN), C_GREY = new THREE.Color('#a39f97'), C_EU = new THREE.Color('#b9c5d8'), tmpC = new THREE.Color();
 const pins = (geo, n) => {const m = new THREE.InstancedMesh(geo, pinM, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m;};
-const setPin = (m, i, x, y, z, kg, c0, bump = 0) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(1, 1 + bump, 1); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, tmpC.copy(c0).lerp(C_G, kg));};
+const setPin = (m, i, x, y, z, kg, c0, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, tmpC.copy(c0).lerp(C_G, kg));};
 const done = m => {m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;};
 const turn = (t, T, d = 0.26) => {const k = seg(t, T, T + d); return [smooth(k), k > 0 && k < 1 ? 0.45 * Math.sin(PI * k) : 0];};   // Stift wird grün und hüpft dabei kurz
 const lawn = (x0, x1, z0, z1) => add(scene, slab([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], G, G + 0.018), std('#dde5ca', {roughness: 0.93}));
@@ -479,7 +479,7 @@ const PCX = -13.5, PCZ = 1.6, PROWS = 14, PR0 = 1.45, PDR = 0.2, PRO = PR0 + PDR
     for (let i = 0; i < c; i++) {const th = t0 + (i + 0.5) / c * (t1 - t0), ang = side < 0 ? th : PI - th; SEATS.push({x: PCX - r * Math.cos(ang), y: tierY(k), z: PCZ - r * Math.sin(ang), ang, k});}}
   SEATS.sort((p, q) => p.ang - q.ang || p.k - q.k);}
 const SEATM = pins(pinG(0.056, 0.17), SEATS.length);
-let CORD, CORDL, T316;
+let CORD, CORDL;
 {const tone = std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.75;   // Ränge als Kartonstufen, dahinter die halbrunde Saalwand
   const pts = [new THREE.Vector2(PRO + 0.12, 0), new THREE.Vector2(PRO + 0.12, WT), new THREE.Vector2(PRO, WT)];
   for (let k = PROWS - 1; k >= 0; k--) {const y = tierY(k) - G; pts.push(new THREE.Vector2(PR0 + PDR * (k + 0.5), y), new THREE.Vector2(PR0 + PDR * (k - 0.5), y));}
@@ -496,8 +496,6 @@ let CORD, CORDL, T316;
   const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15, A.z); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06, B.z);
   for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y, q.z);
   const d = B.clone().sub(A); CORDL = d.length(); const cg = new THREE.CylinderGeometry(0.05, 0.05, 1, 12); cg.translate(0, 0.5, 0); CORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z); CORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
-  T316 = grp(scene, PCX + 0.42, G + WT, PCZ - PRO - 0.03); for (const s of [-1, 1]) add(T316, new THREE.BoxGeometry(0.025, 0.1, 0.025), M.steel, s * 0.18, 0.05, -0.028);
-  boardMesh(T316, 0.56, 0.3, tex(280, 150, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.textAlign = 'center'; fit(g, '316', IT8, 112, w - 60); g.fillText('316', w / 2, 114);}), 0, 0.2, 0, 0.024);
   lawn(-17.9, -14.7, 3.5, 5.6); lawn(-12.3, -9.1, 3.5, 5.6); lawn(-17.9, -9.1, -5.7, -3.4);}
 
 // ================= Platte R1: drei blockierte Vorhaben, Bundesrat =================
@@ -519,7 +517,7 @@ const BZ0 = 1.0, BLD = [
     boardMesh(g, 2.1, 0.68, tex(1050, 340, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; const px = Math.min(...b.name.map(s => fit(c, s, IT8, 150, w - 110))); c.font = IT8.replace('#', px); c.fillText(b.name[0], w / 2, 146); c.fillText(b.name[1], w / 2, 296);}), 0, sy + 0.12 + 0.34, zs, 0.035);
     const ty = Y0 + 0.55, off = 0.03; b.tape = [[-b.W / 2 - off, b.D / 2 + off, 0, b.W + 2 * off], [b.W / 2 + off, b.D / 2 + off, PI / 2, b.D + 2 * off], [b.W / 2 + off, -b.D / 2 - off, PI, b.W + 2 * off], [-b.W / 2 - off, -b.D / 2 - off, -PI / 2, b.D + 2 * off]]
       .map(([x, z, r, len]) => {const m = add(g, tapeG, tapeM, x, ty, z); m.rotation.y = r; m.userData.len = len; return m;});
-    const SRd = 0.46, sg = grp(g, 0, Y0 + 0.59, b.D / 2 + off + 0.008); sg.rotation.z = -0.09; b.sg = sg; b.sz = sg.position.z;   // rundes Siegel auf Band und Tür
+    const SRd = 0.56, sg = grp(g, 0, Y0 + 0.59, b.D / 2 + off + 0.008); sg.rotation.z = -0.09; b.sg = sg; b.sz = sg.position.z;   // rundes Siegel auf Band und Tür
     const sc = new THREE.CylinderGeometry(SRd, SRd, 0.05, 56); sc.rotateX(PI / 2); add(sg, sc, sealM, 0, 0, 0.025);
     add(sg, new THREE.CircleGeometry(SRd, 56), std('#ffffff', {roughness: 0.45, map: tex(512, 512, (c, w) => {const m = w / 2; c.fillStyle = RED; c.fillRect(0, 0, w, w); c.strokeStyle = '#ffffff'; c.lineWidth = 9; c.beginPath(); c.arc(m, m, m * 0.86, 0, PI * 2); c.stroke();
       c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const px = fit(c, b.seal, IT8, 250, w * 0.8); c.fillText(b.seal, m, m + px * 0.355);})}), 0, 0, 0.0505, false);}
@@ -530,8 +528,8 @@ const BZ0 = 1.0, BLD = [
   {const hm = std('#c3d4ab', {roughness: 0.95}), x = BLD[2].x, z = BZ0 + BLD[2].D / 2 + 0.5; for (const s of [-1, 1]) {add(scene, rbox(0.62, 0.17, 0.17, 0.04), hm, x + s * 0.8, G + 0.085, z); const c = new THREE.ConeGeometry(0.09, 0.52, 14); add(scene, c, hm, x + s * 1.3, G + 0.26, BZ0 - 0.3);}}
   lawn(9.3, 17.2, -5.6, -1.0); lawn(18.2, 23.9, 3.2, 5.6);}
 const LAENDER = [['BW', 6, 1], ['BY', 6, 0], ['BE', 4, 0], ['BB', 4, 0], ['HB', 3, 1], ['HH', 3, 1], ['HE', 5, 0], ['MV', 3, 1], ['NI', 6, 1], ['NW', 6, 1], ['RP', 4, 0], ['SL', 3, 0], ['SN', 4, 0], ['ST', 4, 0], ['SH', 4, 1], ['TH', 4, 0]];
-const BRX = 21.0, BRZ = -1.0, TRAYS = [], BRP = [], C_CARD = new THREE.Color('#f4f0e7'), C_MARK = new THREE.Color('#bcdcb4');
-{let mk = 0; LAENDER.forEach(([kz, n, gr], i) => {const x = BRX + (i % 4 - 1.5) * 1.45, z = BRZ + (Math.floor(i / 4) - 1.5) * 1.05, mat = std('#f4f0e7', {roughness: 0.9});
+const BRX = 21.0, BRZ = -1.0, TRAYS = [], BRP = [], C_CARD = new THREE.Color('#f4f0e7'), C_MARK = new THREE.Color('#7fcf93');
+{let mk = 0; LAENDER.forEach(([kz, n, gr], i) => {const x = BRX + (i % 4 - 1.5) * 1.38, z = BRZ + (Math.floor(i / 4) - 1.5) * 1.25, mat = std('#f4f0e7', {roughness: 0.9});
     const top = std('#f4f0e7', {roughness: 0.9, map: tex(520, 328, (g, w, h) => {g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(70,62,50,0.5)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = IT7.replace('#', 118); g.fillText(kz, w / 2, 282);
       g.strokeStyle = 'rgba(70,62,50,0.16)'; g.lineWidth = 3; g.strokeRect(12, 12, w - 24, h - 24);})});
     const g = grp(scene, x, G, z); add(g, new THREE.BoxGeometry(1.3, 0.07, 0.82), [mat, mat, top, mat, mat, mat], 0, 0.035, 0); TRAYS.push({g, mat, top, gr, j: gr ? mk++ : -1, x, z});
@@ -577,6 +575,11 @@ const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let BWM = null;
 // zwei gleich große Sitzblöcke (je 7 × 8 = 56 Stifte): einer wird grün, der graue rückt heran – allein reicht es auch dort nicht
 const BKZ = 3.6, BKN = 56, BKG = pins(pinG(0.056, 0.17), BKN), BKP = pins(pinG(0.056, 0.17), BKN), TRL = add(scene, new THREE.BoxGeometry(1.75, 0.07, 1.95), M.card, MX - 0.92, G + 0.035, BKZ), TRR = add(scene, new THREE.BoxGeometry(1.75, 0.07, 1.95), M.card, MX + 0.92, G + 0.035, BKZ);
 
+// kleine, schräg liegende Schilder hinter den Blöcken (zwischen Karte und Block)
+const blockSign = (txt, col) => {const g = grp(scene, MX, G + 0.016, BKZ - 1.5); g.rotation.x = -PI / 3;
+  boardMesh(g, 1.5, 0.5, tex(750, 250, (c, w, h) => {paper(c, w, h); c.fillStyle = col; c.textAlign = 'center'; fit(c, txt, IT8, 150, w - 110); c.fillText(txt, w / 2, 172);}), 0, 0.25, 0, 0.03); return g;};
+const LBG = blockSign('Grüne', GREEN), LBP = blockSign('Partner', '#6f6b64');
+
 // ---------- einzelne Modellbäume auf den Rasenflächen der neuen Platten ----------
 {const R = rng(63), list = [], spots = [[26.6, -4.6], [27.7, -3.6], [28.9, -4.7], [9.9, -4.8], [10.9, -3.9], [9.8, -2.6]];
   for (const [x, z] of spots) {const r = 0.15 + R() * 0.07; list.push({x, z, r, th: 0.12 + R() * 0.08, c: R() < 0.5 ? '#b9cf9e' : '#a4c189'});}
@@ -600,17 +603,17 @@ function aimLight(c, S) {const tx = 2 * S / 4096, a = c.dot(LR), b = c.dot(LU), 
 const END = V3(-0.1, 0.85, 0.39), MIDP = SIGN.clone().lerp(END, 0.7), sx = SIGN.x, sy = SIGN.y, sz = SIGN.z;
 const K = (t, x, y, z, az, el, d, ap, fov = 26) => ({t, x, y, z, az, el, ld: Math.log(d), la: Math.log(ap), fov});
 const KEYS = [
-  K(-0.2, sx, sy - 0.42, sz, -37, 2.5, 14.2, 0.005, 28), K(3.1, sx + 0.05, sy - 0.45, sz, -36, 5, 16.2, 0.004, 28), K(4.6, MIDP.x, MIDP.y, MIDP.z, -32, 23, 38, 0.0003, 27),   // 1 Einstieg an der Tafel, Rückfahrt
-  K(6.4, END.x, END.y, END.z, -29, 31, 68, 0.00002), K(10.3, -0.5, 0.85, 0.39, -27.5, 31.5, 66.5, 0.00002),
-  K(13.6, -13.5, 0.3, 0.45, -5, 42, 38.5, 0.0008), K(19.6, -13.5, 0.3, 0.4, -3, 44, 38, 0.0007), K(23.7, -13.5, 0.3, 0.3, 0, 48, 37.5, 0.0004), K(26.3, -13.5, 0.3, 0.3, 1, 48.5, 38, 0.0004),   // 2 Plenarsaal
-  K(29.9, 1.3, 1.9, 2.3, -30, 22, 31, 0.0006), K(31.8, 1.4, 1.9, 2.3, -29, 22.5, 31, 0.0006), K(33.9, -5.0, 1.6, -1.6, -18, 27, 30, 0.0006), K(37.7, -4.9, 1.6, -1.5, -16.5, 27.5, 30, 0.0006),      // 3 Programm
-  K(40.8, -0.9, 1.5, -0.3, -12, 33, 42, 0.0001), K(44.4, -0.8, 1.5, -0.2, -13.5, 32.5, 41.5, 0.0001),                                                                                             // 4 ginge sofort
-  K(48.3, sx, sy - 1.56, sz, -34, 7, 19.2, 0.003), K(51.5, sx, sy - 1.56, sz, -33, 7.3, 19.3, 0.003), K(55.0, sx + 0.03, sy - 1.56, sz, -32.2, 7.6, 19.35, 0.003),                                  // Anhänger, 5 ruhig
-  K(57.9, 13.2, 1.1, 1.5, -4, 24, 33, 0.0007), K(63.0, 13.28, 1.1, 1.5, -2.5, 24.3, 32.6, 0.0007), K(68.3, 13.35, 1.1, 1.5, -1, 24.6, 32.2, 0.0007),  // 6 blockiert
-  K(70.3, 21.0, 0.1, -1.4, -4, 52, 23.5, 0.0006), K(75.9, 21.0, 0.1, -1.45, -2.5, 53, 24, 0.0006),                                                                                               // 7 Bundesrat
-  K(77.4, 27.9, 0.4, 0.3, -6, 42, 21, 0.0008), K(79.4, 28.0, 0.4, 0.3, -5, 42.5, 21.2, 0.0008),                                                                                                                                                  // 8 EU
-  K(80.9, 33.0, 0.2, -1.95, -3, 54, 24, 0.0006), K(84.6, 33.0, 0.2, -1.9, -2, 54.5, 24.4, 0.0006), K(86.4, 33.2, 0.2, 0.5, -1, 50, 32, 0.0004), K(89.7, 33.2, 0.2, 0.55, -0.5, 50, 32.3, 0.0004), // 9 Karte
-  K(93.6, 4.6, 0, 0.5, -74, 30, 136, 0.00002), K(97.6, 4.6, 0, 0.5, -73, 30.4, 135, 0.00002)];                                                                                                    // 10 Totale
+  K(-3.3, sx, sy - 0.42, sz, -37.5, 2.5, 16.4, 0.005, 28), K(3.1, sx + 0.05, sy - 0.45, sz, -36, 5, 14.0, 0.004, 28), K(4.6, MIDP.x, MIDP.y + 1.3, MIDP.z, -32, 23, 38, 0.0003, 27),   // 1 Einstieg: Zufahrt auf die Tafel von Bild 0 an, Rückfahrt
+  K(6.4, END.x, END.y, END.z, -29, 31, 68, 0.00002), K(10.3, -0.5, 0.85, 0.39, -27.5, 31.5, 65, 0.00002),
+  K(13.6, -13.5, 0.3, 0.35, 0, 43, 42, 0.0008), K(19.6, -13.5, 0.3, 0.35, 0, 44.5, 41.2, 0.0007), K(23.7, -13.5, 0.3, 0.3, 0, 46.5, 40.6, 0.0004), K(26.3, -13.5, 0.3, 0.3, 0, 47.5, 40.2, 0.0004),   // 2 Plenarsaal, genau mittig
+  K(28.3, -5.5, 4.4, 1.2, -16, 34, 36.5, 0.0005), K(29.9, 0.9, 3.15, 2.3, -30, 22, 32, 0.0006), K(31.8, 1.0, 3.15, 2.3, -29, 22.5, 31, 0.0006), K(33.9, -5.85, 3.3, -1.6, -18, 27, 30.5, 0.0006), K(37.7, -5.75, 3.3, -1.5, -16.5, 27.5, 29.6, 0.0006),      // 3 Programm
+  K(40.8, -1.6, 2.0, -0.3, -12, 33, 47.5, 0.0001), K(44.4, -1.5, 2.0, -0.2, -13, 32.5, 46.2, 0.0001),                                                                                             // 4 ginge sofort
+  K(48.3, sx + 0.5, sy - 1.42, sz + 0.47, -43, 5, 22.4, 0.003), K(51.5, sx + 0.5, sy - 1.42, sz + 0.47, -43.2, 5.2, 22.0, 0.003), K(55.0, sx + 0.5, sy - 1.42, sz + 0.47, -43.4, 5.4, 21.6, 0.003),                                        // Anhänger, 5 ruhig
+  K(57.9, 11.45, 1.85, 1.5, -3, 24, 24.6, 0.0005), K(63.6, 11.48, 1.85, 1.5, -2, 24.3, 23.6, 0.0005), K(65.7, 15.05, 1.85, 1.5, -1, 24.5, 24.0, 0.0005), K(68.3, 15.1, 1.85, 1.5, 0, 24.6, 23.2, 0.0005),  // 6 blockiert: erst Haus 1 und 2, dann Haus 2 und 3
+  K(70.3, 21.0, 0.1, -0.95, 0, 58, 26.0, 0.0006), K(75.4, 21.0, 0.1, -0.95, 0, 59, 25.2, 0.0006),                                                                                                // 7 Bundesrat
+  K(77.5, 27.9, 0.4, 0.3, -6, 42, 21.4, 0.0008), K(79.4, 28.0, 0.4, 0.3, -5, 42.5, 20.8, 0.0008),                                                                                                 // 8 EU
+  K(80.9, 33.0, 0.2, -1.4, -2, 54, 27.4, 0.0006), K(84.6, 33.0, 0.2, -1.4, -1, 54.5, 26.6, 0.0006), K(86.1, 33.1, 0.2, 0.0, -0.5, 50, 35.8, 0.0004), K(88.9, 33.1, 0.2, 0.0, 0, 50, 35.2, 0.0004),   // 9 Karte
+  K(93.8, 3.8, 0, 0.5, -68, 33, 139, 0.00002), K(97.6, 3.8, 0, 0.5, -67.4, 33.3, 136.5, 0.00002)];                                                                                                    // 10 Totale
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -648,7 +651,7 @@ function setT(t) {
   {const a = t - E.umstritten; show(TAG, pop(t, E.umstritten, 0.3)); TAG.rotation.x = a > 0 ? -0.6 * Math.exp(-a * 1.9) * Math.cos(a * 5.4) : 0;}
   // Plenarsaal: 110 Sitze werden von links her grün, dann spannt sich die rote Schnur an der Schwelle 316
   SEATS.forEach((s, i) => {const [kg, bp] = i < 110 ? turn(t, E.n110 + i * 0.0145) : [0, 0]; setPin(SEATM, i, s.x, s.y, s.z, kg, C_N, bp);}); done(SEATM);
-  {const c = eio(seg(t, E.n316, E.n316 + 0.6)); CORD.visible = c > 1e-3; CORD.scale.set(1, Math.max(1e-3, CORDL * c), 1); show(T316, pop(t, E.n316 + 0.55, 0.36));}
+  {const c = eio(seg(t, E.n316, E.n316 + 0.6)); CORD.visible = c > 1e-3; CORD.scale.set(1, Math.max(1e-3, CORDL * c), 1);}
   // Gebäude: Absperrband legt sich herum, dann setzt das Siegel auf
   for (const b of BLD) {const U = seg(t, b.T - 0.95, b.T - 0.2) * 4; b.tape.forEach((m, i) => {const k = clamp(U - i); m.visible = k > 1e-3; m.scale.x = Math.max(1e-3, m.userData.len * k);});
     const us = seg(t, b.T - 0.3, b.T), a = t - b.T; b.sg.visible = us > 0; b.sg.position.z = b.sz + 0.9 * (1 - us * us); b.sg.scale.setScalar((0.6 + 0.4 * us) * (1 + (a > 0 ? 0.1 * Math.exp(-a * 11) * Math.cos(a * 24) : 0)));}
@@ -657,8 +660,9 @@ function setT(t) {
   BRP.forEach((p, i) => {const [kg, bp] = p.gr ? turn(t, E.n31 + p.q * 0.024) : [0, 0]; setPin(BRM, i, p.x, G + 0.07 + TRAYS[p.tr].lift, p.z, kg, C_N, bp);}); done(BRM);
   // Karte: Baden-Württemberg hebt sich und wird grün; Sitzblöcke
   {const k = eio(seg(t, E.bw, E.bw + 0.9)); BWM.position.y = G + 0.05 + 0.012 + 0.34 * k; BWM.material.color.copy(BW0).lerp(BWG, smooth(seg(t, E.bw + 0.15, E.bw + 0.8)));
-    const sl = 0.6 * (1 - eio(seg(t, 87.9, 89.1))); TRR.position.x = MX + 0.92 + sl;
-    for (let i = 0; i < BKN; i++) {const c = i % 7, r = Math.floor(i / 7), lx = (c - 3) * 0.215, z = BKZ + (r - 3.5) * 0.215, [kg, bp] = turn(t, 86.5 + i * 0.016); setPin(BKG, i, MX - 0.92 + lx, G + 0.07, z, kg, C_N, bp); setPin(BKP, i, MX + 0.92 + sl + lx, G + 0.07, z, 0, C_GREY);} done(BKG); done(BKP);}
+    const sl = 0.6 * (1 - eio(seg(t, 87.9, 89.1))), bs = pop(t, 85.85, 0.45), bv = bs > 1e-3, xl = MX - 0.92, xr = MX + 0.92 + sl;   // die Blöcke erscheinen erst, wenn die Kamera von der Karte zurückfährt
+    TRL.position.x = LBG.position.x = xl; TRR.position.x = LBP.position.x = xr; for (const o of [TRL, TRR, LBG, LBP]) show(o, bs); BKG.visible = BKP.visible = bv;
+    for (let i = 0; i < BKN; i++) {const c = i % 7, r = Math.floor(i / 7), lx = (c - 3) * 0.215 * bs, z = BKZ + (r - 3.5) * 0.215 * bs, [kg, bp] = turn(t, 86.5 + i * 0.016), sc = Math.max(bs, 1e-3); setPin(BKG, i, xl + lx, G + 0.07, z, kg, C_N, bp, sc); setPin(BKP, i, xr + lx, G + 0.07, z, 0, C_GREY, 0, sc);} done(BKG); done(BKP);}
   // Kamera, Licht, Schärfe
   const k = camAt(t), w = smooth(seg(k.d, 60, 110)); aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
   for (const b of BOKEH) {b.uniforms.focus.value = cam.position.distanceTo(k.tg); b.uniforms.aperture.value = k.ap * 0.7;}}

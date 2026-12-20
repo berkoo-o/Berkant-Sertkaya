@@ -33,7 +33,8 @@ const TL = {
     [0,    10.3, 'title', 'Was wäre, wenn die Grünen allein regieren?'],
     [14.4, 16.3, 'num',   '15&nbsp;%', 'in Umfragen, Dezember 2026'],
     [16.3, 20.7, 'num',   '110 <i>von</i> 630', 'Sitze wären das im Bundestag'],
-    [20.7, 26.2, 'num',   '316', 'Sitze für die Kanzlermehrheit'],
+    [20.7, 25.2, 'num',   '316', 'Sitze für die Kanzlermehrheit'],
+    [25.2, 26.4, 'num',   '60+ <i>Jahre</i>', 'ohne Alleinregierung im Bund'],
     [26.5, 38.4, 'title', 'Was die Grünen wollen', 'laut Wahlprogramm 2025'],
     [38.6, 51.4, 'title', 'Ginge sofort', 'einfache Mehrheit im Bundestag'],
     [55.2, 62.9, 'title', 'Trotzdem blockiert'],
@@ -42,10 +43,10 @@ const TL = {
     [74.4, 76.7, 'num',   '31 <i>von</i> 69', 'Stimmen im Bundesrat'],
     [77.3, 79.3, 'title', '<span class="nb">Verbrenner-Aus:</span> Sache der EU'],
     [80.6, 89.8, 'title', '<span class="nb">Baden-Württemberg</span>', 'seit 2011 grüner Ministerpräsident, nie allein'],
-    [89.9, END,  'title', 'Welche Änderung hätte für dich die größten Folgen?'],
+    [92.6, END,  'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // erst nach der gesprochenen Frage, sonst stünde sie doppelt (Titel und Untertitel)
   ],
   // „+ Folgen“-Knopf: sichtbar von–bis, bei tap angetippt (Plus wird zum Haken); y = Oberkante im Bild
-  cta: {from: 52.0, tap: 54.2, to: 55.0, y: 1180},
+  cta: {from: 52.0, tap: 54.2, to: 55.5, y: 1180},
   src: 'Quellen: Regierungsprogramm B90/Grüne 2025 · Grundgesetz · Umfragen Dez. 2026 (DAWUM) · Modell vereinfacht',
   // Untertitel: [Text, Zahl der gesprochenen Wörter]. Die Zeiten kommen aus voice/words.json, Zahlen stehen als Ziffern.
   subGap: 0.45,    // folgt der nächste Block höchstens so lange nach dem Ausklang (0,25 s), bleibt der alte stehen: kein Blinken
@@ -136,9 +137,8 @@ const LW = endG.measureText('function').width, DOT = endG.measureText('.'), DW_ 
 const LX = W / 2 - (LW + DW_) / 2, DOTX = LX + LW + (DOT.actualBoundingBoxRight - DOT.actualBoundingBoxLeft) / 2, DOTR = (DOT.actualBoundingBoxAscent + DOT.actualBoundingBoxDescent) / 2, DOTY = LOGO_Y - DOT.actualBoundingBoxAscent + DOTR;
 const LETX = []; for (let i = 0; i < 8; i++) LETX.push(LX + endG.measureText('function'.slice(0, i)).width);
 function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) return;
-  const f = sm(seg(u, 0, 0.45)); const bg = endG.createRadialGradient(W / 2, 980, 60, W / 2, 980, 1250); bg.addColorStop(0, '#2a2c38'); bg.addColorStop(0.55, '#191a23'); bg.addColorStop(1, '#08080c');
-  endG.globalAlpha = 0.72 * f; endG.fillStyle = bg; endG.fillRect(0, 0, W, H); endG.globalAlpha = 1;
-  {const g = endG.createRadialGradient(W / 2, LOGO_Y - 55, 40, W / 2, LOGO_Y - 55, 560); g.addColorStop(0, `rgba(10,10,16,${0.6 * f})`); g.addColorStop(1, 'rgba(10,10,16,0)'); endG.fillStyle = g; endG.fillRect(0, 0, W, H);}
+  const f = sm(seg(u, 0, 0.45));
+  endG.globalAlpha = 0.72 * f; endG.fillStyle = '#16171f'; endG.fillRect(0, 0, W, H); endG.globalAlpha = 1;   // gleichmäßig auf etwa 72 %, ohne dunklen Fleck hinter dem Logo
   const land = seg(u, 1.28, 1.62), dp = backC(land, 1.9), sq = land > 0 && land < 1 ? Math.sin(PI * land) * 0.18 : 0;
   if (dp > 0) {endG.save(); endG.fillStyle = RED; endG.beginPath(); endG.ellipse(DOTX, DOTY, DOTR * dp * (1 + sq), DOTR * dp * (1 - sq), 0, 0, PI * 2); endG.fill(); endG.restore();}
   endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px'; endG.fillStyle = RED; endG.textAlign = 'left'; endG.textBaseline = 'alphabetic';
