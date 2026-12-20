@@ -12,7 +12,8 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 
 - Gewählt vom Nutzer am 20.12.2026: neue Hook „Die AfD. Was wäre, wenn sie regiert?“ (Wunsch: das Video beginnt mit „Die AfD.“, und dazu ein fesselndes Bild statt eines Gegenstands)
 - Einstieg A: dunkles Mosaik aus Sitzen, das in den ersten Sekunden die Worte „Die AfD.“ trägt und sich dann als Plenarsaal entpuppt
-- Danach weiche Überblendung ins helle Modellland wie beim Grünen-Video; das Modellland ist die gemeinsame Grundlage der Serie „Was wäre, wenn … regiert“, je Partei ändern sich nur die Farbakzente
+- Danach weiche Überblendung in dasselbe dunkle Studio: Das ganze Video bleibt im Look des Einstiegs (Wunsch vom 20.12.2026, das helle Modellland sah dem Grünen-Video zu ähnlich)
+- Jede Station ist ein eigenes weißes Exponat auf einer Lichtinsel im dunkelblauen Raum, Akzente nur in AfD-Blau, Rot, Gold und Lila
 - Die Frage „Was ginge sofort, was wäre blockiert?“ gliedert das ganze Video und hält bis zum Schluss
 
 ## C Drehbuch (Take 1 ohne Folgen-Satz, 87,5 s Sprechzeit plus Outro)
@@ -20,15 +21,15 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 | Zeit (Sprechzeit) | Sprechertext | Bild |
 |---|---|---|
 | 0–7,4 s | „Die AfD. Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?“ | Dunkles Sitzmosaik, große Zeile „Die AfD.“, Kamera hebt sich |
-| 7,4–7,9 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal im hellen Modellland |
+| 7,4–7,9 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal im dunklen Studio, Kuppellicht bleibt |
 | 7,9–22,4 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 …“ | 630 Sitze, 200 blaue hüpfen auf, rote Schnur bei 316, die Lücke wird blass und leert sich |
-| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt durchs Modellland: Schild Asyl, Atomkraftwerk, Sanktionen am Güterzug, EU-Ring mit „Bund europäischer Nationen“ |
-| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Rüstungsbetrieb, Schranke schließt, Haken; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“; Signal grün, Zug fährt ab |
+| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt durchs dunkle Studio von Exponat zu Exponat: Schild Asyl, Atomkraftwerk mit Schild Sanktionen, EU-Ring mit „Bund europäischer Nationen“ |
+| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Rüstungsbetrieb, Schranke schließt, Haken; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“, die übrigen Stifte verblassen |
 | 49,4–52,6 s | – | Kleine Blase „Folgen“ rechts über dem TikTok-Profilbild (kein gesprochener Aufruf) |
 | 49,8–65,3 s | „Vieles andere wäre blockiert …“ | Häuser Grundgesetz (Siegel 2/3) und Menschenwürde (Siegel NIE), Bundesrat mit 16 Ländertabletts, nur Sachsen-Anhalt hat 4 blaue Stifte, Häuser Abschiebungen und Rundfunkbeitrag mit Siegel LÄNDER |
 | 65,3–68,3 s | „Und die Atomkraftwerke werden längst abgebaut.“ | AKW-Modell im Rückbau mit Kran, Siegel RÜCKBAU |
 | 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte, Sachsen-Anhalt hebt sich und wird blau; Landtag 39 von 83, rote Schnur bei 42; Stelle für Remigration mit Haken; 4 Sitze des BSW werden lila, 43 von 83 |
-| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über das ganze Modellland, Frage als Titel, danach Outro |
+| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über alle Exponate im dunklen Studio, Frage als Titel, danach Outro |
 
 ## D Sprechertext für Tom
 
@@ -51,10 +52,11 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 ## E Szenenplan
 
 - Einstieg A (`src/einstieg.js`): dunkles Sitzmosaik, 0–7,35 s
-- Überblendung 7,35–7,85 s: gleiche Kamera, auf den Plenarsaal im Modellland umgerechnet
-- Modellland (`src/land.js`), eine durchgehende Fahrt ohne Schnitt:
-- Platte P: Plenarsaal mit 630 Sitzen und Mehrheitsschnur
-- Landschaft L: Asyl, Atomkraftwerk, Güterzug mit Signal, Rüstungsbetrieb mit Schranke, EU-Ring mit 27 Stiften
+- Überblendung 7,35–7,85 s: gleiche Kamera, auf den Plenarsaal im Studio umgerechnet; Bodenscheibe und Kuppellicht des Einstiegs liegen maßstäblich darunter
+- Dunkles Studio (`src/land.js`, Standard; `?look=hell` zeigt das verworfene helle Modellland), eine durchgehende Fahrt ohne Schnitt:
+- Lichtinseln auf dem dunklen Boden unter jedem Exponat, Hintergrund und Nebel wie im Einstieg
+- Plenarsaal mit 630 Sitzen und Mehrheitsschnur, dunkle Ränge
+- Programm: Asyl, Atomkraftwerk mit Sanktionen, Rüstungsbetrieb mit Schranke, EU-Ring mit 27 Stiften
 - Reihe R1: Häuser Grundgesetz und Menschenwürde, Bundesrat mit 16 Tabletts, Häuser Abschiebungen und Rundfunkbeitrag
 - Reihe R2: AKW im Rückbau, Deutschlandkarte, Stelle für Remigration auf Sachsen-Anhalt, Landtag mit 83 Sitzen
 - Schluss: Totale über alles, Frage, Outro
@@ -68,15 +70,16 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 - Eine durchgehende Kamerafahrt, Wechsel nur über die Überblendung nach dem Einstieg
 - Stifte und Sitze springen nur senkrecht auf, Farben wechseln weich, nichts durchdringt etwas
 - Siegel und Absperrband erscheinen um die blockierten Häuser, ohne in Wände zu ragen
-- Schranke klappt über die waagerechte Achse, der Zug fährt erst nach dem grünen Signal
-- Geringe Tiefenschärfe auf der jeweiligen Station, Fokuslicht folgt der Kamera
+- Schranke klappt über die waagerechte Achse
+- Geringe Tiefenschärfe auf der jeweiligen Station, Nebel beginnt knapp hinter dem Ziel und lässt Hintergrund-Exponate im Dunkel verschwinden
+- Licht wie im Einstieg: warmes Hauptlicht von vorn links, kühles Gegenlicht, Kuppelkegel über dem Plenarsaal, leichtes Glühen der blauen Stifte
 - AfD-Sitze im neutralen Blau der Wahlgrafiken, BSW lila, Rot nur für Schnur, „Nein“ und Akzente; keine Parteilogos, keine echten Personen
 - „Folgen“-Blase: ploppt aus ihrer Spitze auf, nickt zweimal zum Profilbild, Plus wird zum Haken, blendet aus
 
 ## H Übergänge und Sounddesign
 
 - Whoosh (`paket-test/sfx_epidemic/whoosh.mp3`) nur bei der Überblendung und den großen Stationswechseln
-- Leises Klacken bei Schranke und Signal, weiches Pop bei der „Folgen“-Blase
+- Leises Klacken bei der Schranke und beim Verblassen der EU-Stifte, weiches Pop bei der „Folgen“-Blase
 - Siegel: dezenter Stempel nur beim ersten und letzten Siegel
 - Musik „Displaced“, Lautheit −14 LUFS
 
