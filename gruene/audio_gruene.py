@@ -54,6 +54,8 @@ m.pop(ev('eu', at('EU')) + 0.05, 0.03, 0.9)                            # Schild 
 m.whoosh(ev('bw_fahrt', at('Im')) + 0.5, 0.02, 1)                      # Fahrt zur Länderkarte
 m.pop(ev('bw', at('Baden-Württemberg')) + 0.3, 0.035, 1.1)             # Baden-Württemberg hebt sich
 m.whoosh(ev('totale', at('Welche')) + 0.3, 0.022, 0)                   # Schlussfahrt zur Totale
+for k, v in sorted(EV.items()):                                         # Schnitte zwischen den Modellen: nur ein sehr leiser Whoosh
+    if k.startswith('cut_'): m.whoosh(v, 0.018, int(k[4:] or 0) % 2)
 m.outro()
 m.write('gruene', voice='voice/voice.mp3')
 _TMP = os.path.join(tempfile.gettempdir(), '_gruene.flac')

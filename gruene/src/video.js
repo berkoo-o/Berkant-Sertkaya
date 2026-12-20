@@ -46,7 +46,7 @@ const TL = {
     [92.6, END,  'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // erst nach der gesprochenen Frage, sonst stünde sie doppelt (Titel und Untertitel)
   ],
   // „+ Folgen“-Knopf: sichtbar von–bis, bei tap angetippt (Plus wird zum Haken); y = Oberkante im Bild
-  cta: {from: 52.0, tap: 54.2, to: 55.5, y: 1180},
+  cta: {from: 52.0, tap: 54.2, to: 55.2, y: 1180},   // vor dem Schnitt cut_1 (55,25) ganz ausgeblendet
   src: 'Quellen: Regierungsprogramm B90/Grüne 2025 · Grundgesetz · Umfragen Dez. 2026 (DAWUM) · Modell vereinfacht',
   // Untertitel: [Text, Zahl der gesprochenen Wörter]. Die Zeiten kommen aus voice/words.json, Zahlen stehen als Ziffern.
   subGap: 0.45,    // folgt der nächste Block höchstens so lange nach dem Ausklang (0,25 s), bleibt der alte stehen: kein Blinken

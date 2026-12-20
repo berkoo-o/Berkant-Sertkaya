@@ -18,7 +18,8 @@ import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s); dieselben Werte stehen in gruene/events.json für das Tonskript.
 export const EVENTS = {tafel: 2.9, rueckfahrt: 3.2, n110: 16.3, n316: 20.7, programm: 30.4, lohn: 31.3, kohle: 34.2, ticket: 37.1, haken1: 41.4, haken2: 43.1, umstritten: 48.9,
-  siegel1: 58.55, siegel2: 59.85, siegel3: 66.45, n31: 74.4, eu: 77.3, bw_fahrt: 79.45, bw: 80.6, totale: 89.05};
+  siegel1: 58.55, siegel2: 59.85, siegel3: 66.45, n31: 74.4, eu: 77.3, bw_fahrt: 79.45, bw: 80.6, totale: 89.05,
+  cut_1: 55.25, cut_2: 76.85, cut_3: 79.45};   // cut_n: harte Schnitte zwischen zwei Einstellungen (genau auf einer Bildgrenze)
 const E = EVENTS;
 
 export async function create({renderer, W = 1080, H = 1920}) {
@@ -90,6 +91,7 @@ const M = {
   sand: std('#e3dac8', {roughness: 0.9}), wood: std('#dcc59c', {roughness: 0.7}), grey: std('#c8c3b9', {roughness: 0.7}), steel: std('#bdbab3', {roughness: 0.45, metalness: 0.35}),
   dark: std('#55534f', {roughness: 0.7}), glass: std('#4b525b', {roughness: 0.25, metalness: 0.2}), green: std(GREEN, {roughness: 0.55}), greenL: std('#35b35c', {roughness: 0.5}),
   white: std('#fbfaf6', {roughness: 0.6}), tyre: std('#3b3a39', {roughness: 0.8})};
+const TREEC = ['#a3c47e', '#8db56b', '#b5cf8e', '#7ea663'];   // Laub: gelbliches Grün, deutlich matter als das Grün der Regierung
 
 // ---------- Texturen ----------
 const R0 = rng(11);
@@ -175,7 +177,7 @@ function hillH(x, z) {let best = 0; for (const h of HILLS) {const dx = (x - h.cx
 {const geos = [[], []];
   for (const h of HILLS) for (let k = 0; k < h.n; k++) {const pts = []; for (let i = 0; i < 96; i++) {const th = i / 96 * PI * 2, r = blobR(h, th) * layerF(h, k); pts.push([h.cx + Math.cos(th) * r * h.rx, h.cz + Math.sin(th) * r * h.rz]);}
     const c = clip(pts); if (c.length > 2) geos[k % 2].push(slab(c, G, G + (k + 1) * LAYER));}
-  add(scene, merge(geos[0]), std('#e4e9d6', {roughness: 0.92})); add(scene, merge(geos[1]), std('#d8e0c8', {roughness: 0.92}));}
+  add(scene, merge(geos[0]), std('#d3e2b4', {roughness: 0.92})); add(scene, merge(geos[1]), std('#c2d6a0', {roughness: 0.92}));}
 const gy = (x, z) => G + hillH(x, z);
 
 // ---------- Autobahn ----------
@@ -193,13 +195,13 @@ for (const a of [-0.985, 0.985]) {longBox(a, HY + 0.07, 0.012, 0.03, M.steel);  
 
 // ---------- Felder ----------
 const SOLAR = {a0: 1.75, a1: 3.95, b0: -5.25, b1: -2.75}, PLANT = {x0: -7.2, x1: -4.3, z0: -4.6, z1: -1.0};
-{const R = rng(5), geos = [], tones = ['#dde5ca', '#cddab6', '#ecdcae', '#e9e0cb', '#e2cd98', '#d5dfc0', '#ded2b6', '#eee2bb', '#e6dcc4'];
+{const R = rng(5), geos = [], tones = ['#cfe0a8', '#b9d391', '#ecd58c', '#e6d9b4', '#dfc070', '#c5d99c', '#d9c594', '#f0dd9a', '#a8cc8a'];
   const cols = [[-4.7, -3.05], [-6.6, -4.75], [-8.7, -6.65], [-11.5, -8.75], [1.32, 2.9], [2.95, 4.9], [4.95, 7.0], [7.05, 9.3], [9.35, 12]];
   cols.forEach(([a0, a1], ci) => {let b = -13 + R() * 1.5; while (b < 11) {const len = 1.5 + R() * 2.1, p = rectL(a0, a1, b, b + len - 0.055); b += len;
     if (p.length < 3 || area(p) < 0.25) {R(); R(); R(); continue;}
     const hgt = 0.018 + Math.floor(R() * 4) * 0.009, dir = R() < 0.5, f = [0, 2.2, 3.2, 4.4][Math.floor(R() * 4)], tone = tones[Math.floor(R() * tones.length)];
     geos.push(paint(slab(p, G, G + hgt, f ? (x, z) => {const q = Lp(x, z); return dir ? [q[0] * 0.5, q[1] * f] : [q[1] * 0.5, q[0] * f];} : () => [0.5, 0.02]), tone));}});
-  geos.push(paint(slab(rectL(-2.42, -1.27, -14, 12), G, G + 0.034, () => [0.5, 0.02]), '#dae2c8'));   // Streifen zwischen Autobahn und Bahn
+  geos.push(paint(slab(rectL(-2.42, -1.27, -14, 12), G, G + 0.034, () => [0.5, 0.02]), '#c6dba6'));   // Streifen zwischen Autobahn und Bahn
   add(scene, merge(geos), std('#ffffff', {vertexColors: true, map: furrowT, bumpMap: furrowT, bumpScale: 0.6, roughness: 0.93}));}
 
 // ---------- Bahntrasse mit Oberleitung und Zug ----------
@@ -273,9 +275,14 @@ const truckGeo = (() => {const cyl = (x, z) => {const g = new THREE.CylinderGeom
     ...[[-0.085, 0.33], [0.085, 0.33], [-0.085, -0.2], [0.085, -0.2], [-0.085, -0.31], [0.085, -0.31]].map(([x, z]) => paint(cyl(x, z), '#3a3938')),
     ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.02, 0.01), x, 0.078, 0.417), '#fff3c4'))]);
   return {body, det};})();
+const busGeo = (() => {const cyl = (x, z) => {const g = new THREE.CylinderGeometry(0.04, 0.04, 0.036, 14); g.rotateZ(PI / 2); g.translate(x, 0.04, z); return g;};
+  const body = merge([moved(rbox(0.2, 0.2, 0.8, 0.03, 3), 0, 0.15, 0)]);
+  const det = merge([paint(moved(new THREE.BoxGeometry(0.204, 0.07, 0.7), 0, 0.185, -0.01), '#454b53'), paint(moved(new THREE.BoxGeometry(0.17, 0.085, 0.012), 0, 0.175, 0.397), '#454b53'), paint(moved(new THREE.BoxGeometry(0.18, 0.012, 0.74), 0, 0.045, 0), '#55524e'),
+    ...[[-0.085, 0.27], [0.085, 0.27], [-0.085, -0.25], [0.085, -0.25]].map(([x, z]) => paint(cyl(x, z), '#3a3938')), ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.036, 0.018, 0.01), x, 0.085, 0.398), '#fff3c4'))]);
+  return {body, det};})();
 const LANES = [{a: -0.245, dir: 1, v: 2.5}, {a: -0.5, dir: 1, v: 1.95}, {a: -0.757, dir: 1, v: 1.4}, {a: 0.245, dir: -1, v: 2.5}, {a: 0.5, dir: -1, v: 1.95}, {a: 0.757, dir: -1, v: 1.4}];
 const CARS = [], TRUCKS = [];
-{const R = rng(23), cc = ['#fbfaf6', '#f3efe6', '#e6e1d6', '#d9d4c8', '#c7c9ca', '#b7babc', '#fbfaf6', '#eeeae0', '#c7c9ca', '#4d4f53', '#44464a', '#35445c', '#e6e1d6', '#d0b55f', '#6c879d', '#f3efe6'];
+{const R = rng(23), cc = ['#fbfaf6', '#f3efe6', '#5b7fa3', '#d9d4c8', '#c7c9ca', '#d6a84a', '#fbfaf6', '#6f9c9a', '#c7c9ca', '#4d4f53', '#44464a', '#35445c', '#e6e1d6', '#d0b55f', '#6c879d', '#cf8a55'];
   LANES.forEach((L, li) => {const [b0, b1] = lineRange(L.a, 0); L.b0 = b0; L.b1 = b1; L.per = b1 - b0 + 1.2; let p = R() * 1.5;
     while (p < L.per - 1.6) {const truck = li % 3 === 2 && R() < 0.26; (truck ? TRUCKS : CARS).push({L, p: p + (truck ? 0.2 : 0), c: truck ? ['#fbfaf6', '#ece7dc', '#ddd6c7'][Math.floor(R() * 3)] : cc[Math.floor(R() * cc.length)]});
       p += (truck ? 1.7 : 1.05) + R() * (li % 3 === 0 ? 3.2 : 1.9);}});}
@@ -319,9 +326,9 @@ const ROTORS = [];
   inst(scene, new THREE.BoxGeometry(0.014, 0.09, 0.014), M.grey, fp);}
 
 // ---------- Kohlekraftwerk ----------
-const STEAM = [], NSTEAM = 6;
+const STEAM = [], NSTEAM = 9;
 {add(scene, slab([[PLANT.x0, PLANT.z0], [PLANT.x1, PLANT.z0], [PLANT.x1, PLANT.z1], [PLANT.x0, PLANT.z1]], G, G + 0.07), M.card2);
-  const Y = G + 0.07, wall = std('#d6d0c5', {roughness: 0.85}), pl = std('#dcd6cb', {roughness: 0.8}), pd = std('#c4beb2', {roughness: 0.9});
+  const Y = G + 0.07, wall = std('#dccbb4', {roughness: 0.85}), pl = std('#dcd6cb', {roughness: 0.8}), pd = std('#c4beb2', {roughness: 0.9});
   const tower = (x, z, Ht, sc) => {const g = grp(scene, x, Y, z), yt = Ht * 0.72, rt = 0.5 * sc, c = yt / Math.sqrt((0.88 * sc / rt) ** 2 - 1), pts = [];
     for (let i = 0; i <= 40; i++) {const y = Ht * i / 40; pts.push(new THREE.Vector2(rt * Math.sqrt(1 + ((y - yt) / c) ** 2), y));}
     add(g, new THREE.LatheGeometry(pts, 72), std('#dad4c9', {roughness: 0.8, side: THREE.DoubleSide}));
@@ -331,9 +338,9 @@ const STEAM = [], NSTEAM = 6;
     const n = 28; inst(g, new THREE.BoxGeometry(0.02, 0.1, 0.03), pl, Array.from({length: n}, (_, i) => {const a = i / n * PI * 2, r = pts[0].x + 0.028; return {p: [Math.cos(a) * r, 0.05, Math.sin(a) * r], r: [0, -a, 0]};}));
     return {x, y: Y + Ht, z, r: rTop};};
   const t1 = tower(-6.2, -3.55, 2.15, 1), t2 = tower(-6.35, -1.85, 1.8, 0.82);
-  // Dampf: je Turm wenige weiche, leicht durchscheinende Bäusche, die gestaffelt aufsteigen und nach oben kleiner werden
+  // Dampf: je Turm weiche, leicht durchscheinende Bäusche, die das ganze Video über gestaffelt aufsteigen, dabei wachsen, mit dem Wind abtreiben und sich oben auflösen (ohne Schlagschatten)
   const sm = std('#ffffff', {roughness: 1, transparent: true, opacity: 0.86}), R = rng(77);
-  for (const tw of [t1, t2]) for (let i = 0; i < NSTEAM; i++) {const s = add(scene, new THREE.SphereGeometry(1, 28, 18), sm, 0, 0, 0, false); STEAM.push({s, tw, i, a: R() * 6.28, k: 0.94 + R() * 0.12});}
+  for (const tw of [t1, t2]) for (let i = 0; i < NSTEAM; i++) {const s = add(scene, new THREE.SphereGeometry(1, 28, 18), sm, 0, 0, 0, false); s.receiveShadow = false; STEAM.push({s, tw, i, a: R() * 6.28, k: 0.9 + R() * 0.2, w: R() * 6.28});}
   // Kesselhaus, Maschinenhaus, Bunker, Schornstein, Förderband, Kohlehalde
   add(scene, rbox(0.85, 1.55, 1.05, 0.015), wall, -4.95, Y + 0.775, -3.45); add(scene, rbox(0.6, 0.12, 0.8, 0.01), pd, -4.95, Y + 1.61, -3.45);
   for (let i = 0; i < 5; i++) add(scene, new THREE.BoxGeometry(0.03, 1.3, 0.012), pd, -5.27 + i * 0.16, Y + 0.72, -2.92);
@@ -355,9 +362,9 @@ const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - a
     const p = clip([[ax - ex + nx, az - ez + nz], [bx + ex + nx, bz + ez + nz], [bx + ex - nx, bz + ez - nz], [ax - ex - nx, az - ez - nz]]); if (p.length > 2) sg.push(slab(p, G, G + 0.056));}
   add(scene, merge(sg), sm);
   const R = rng(41), roofG = (() => {const s = new THREE.Shape([new THREE.Vector2(-0.5, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, 1)]); const g = new THREE.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -0.5); g.rotateY(PI / 2); return g;})();
-  const wallM = std('#ffffff', {map: wallT, roughness: 0.85}), roofM = [std('#d3a48c', {roughness: 0.85}), std('#c99a84', {roughness: 0.85}), std('#dcb39d', {roughness: 0.85})];
-  const house = (x, z, rot, w, d, hw, hr, solar, rm) => {const g = grp(scene, x, G, z); g.rotation.y = rot; HOUSES.push([x, z]);
-    add(g, new THREE.BoxGeometry(w, hw, d), [M.gips, M.gips, M.gips, M.gips, wallM, wallM], 0, hw / 2, 0);
+  const roofM = ['#c8805f', '#b86f52', '#d69a78', '#8a929b'].map(c => std(c, {roughness: 0.85})), FAC = ['#f7f5f0', '#f1e5cb', '#ead2a0', '#d8e0e7', '#efd8d0'].map(c => ({p: std(c, {roughness: 0.85}), w: std(c, {map: wallT, roughness: 0.85})}));
+  const house = (x, z, rot, w, d, hw, hr, solar, rm) => {const g = grp(scene, x, G, z), fc = FAC[HOUSES.length * 3 % FAC.length]; g.rotation.y = rot; HOUSES.push([x, z]); rm = (rm + HOUSES.length) % roofM.length;
+    add(g, new THREE.BoxGeometry(w, hw, d), [fc.p, fc.p, fc.p, fc.p, fc.w, fc.w], 0, hw / 2, 0);
     const rf = add(g, roofG, roofM[rm], 0, hw, 0); rf.scale.set(w + 0.05, hr, d + 0.06);
     add(g, new THREE.BoxGeometry(0.05, hr * 0.7, 0.05), M.gips, w * 0.25, hw + hr * 0.75, -d * 0.12);
     if (solar) {const half = d / 2 + 0.03, phi = Math.atan2(hr, half), sl = Math.hypot(hr, half), side = Math.cos(rot) >= 0 ? 1 : -1;
@@ -380,7 +387,7 @@ const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - a
     if (x > PLANT.x0 - 0.1 - r && x < PLANT.x1 + 0.1 + r && z > PLANT.z0 - 0.1 - r && z < PLANT.z1 + 0.1 + r) return false;
     if (HOUSES.some(h => Math.hypot(h[0] - x, h[1] - z) < 0.46 + r) || STREETS.some(s => segDist(x, z, s) < 0.17 + r) || TURB0.some(t => Math.hypot(t[0] - x, t[1] - z) < 0.42 + r)) return false;
     return !trees.some(t => Math.hypot(t.x - x, t.z - z) < (t.r + r) * 0.82);};
-  const put = (x, z, r, con) => {if (ok(x, z, r)) trees.push({x, z, r, con, th: 0.1 + R() * 0.1, c: ['#b9cf9e', '#a4c189', '#b9cf9e', '#a4c189'][Math.floor(R() * 4)]});};
+  const put = (x, z, r, con) => {if (ok(x, z, r)) trees.push({x, z, r, con, th: 0.1 + R() * 0.1, c: TREEC[Math.floor(R() * 4)]});};
   const cluster = (cx, cz, rad, n, con = 0.3, rz = rad) => {for (let i = 0; i < n * 3 && n > 0; i++) {const a = R() * PI * 2, d = Math.sqrt(R()), k = trees.length; put(cx + Math.cos(a) * d * rad, cz + Math.sin(a) * d * rz, 0.12 + R() * 0.1, R() < con); if (trees.length > k) n--;}};
   for (const b of along(-1.86, 0.52, 0.3)) put(...Wp(-1.86 + (R() - 0.5) * 0.3, b + (R() - 0.5) * 0.2), 0.13 + R() * 0.06, false);   // Baumreihe zwischen Autobahn und Bahn
   for (const b of along(1.56, 0.74, 0.3)) if (R() < 0.75) put(...Wp(1.56 + (R() - 0.5) * 0.14, b), 0.12 + R() * 0.05, false);
@@ -432,7 +439,7 @@ function mastSign(x, y, z, rot, w, h, y0, t, flag) {const g = grp(scene, x, y, z
 // ---------- Betrieb am Dorfrand (Werkhalle mit Sheddach, Büro, Tank) ----------
 let LOHN;
 {const L = LOTS[0], ca = (L.a0 + L.a1) / 2, cb = (L.b0 + L.b1) / 2, Y = G + 0.07; add(scene, slab(rectL(L.a0 + 0.1, L.a1 - 0.1, L.b0 + 0.1, L.b1 - 0.1), G, Y), M.card2);
-  const p = Wp(ca, cb), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const wall = std('#ece7dc', {roughness: 0.85}), roof = std('#d6d0c4', {roughness: 0.85});
+  const p = Wp(ca, cb), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const wall = std('#efe0bf', {roughness: 0.85}), roof = std('#9aa4ad', {roughness: 0.85});
   halle(grp(g, 0.25, 0, -0.15), 1.35, 0.8, 0.4, 4, wall, roof); add(g, new THREE.BoxGeometry(0.34, 0.3, 0.012), std('#a9a498'), 0.1, 0.15, 0.257, false);
   add(g, rbox(0.5, 0.3, 0.45, 0.012), M.gips, -0.72, 0.15, 0.05); add(g, rbox(0.54, 0.03, 0.49, 0.01), roof, -0.72, 0.315, 0.05);
   add(g, new THREE.CylinderGeometry(0.11, 0.11, 0.46, 24), M.gips, 0.78, 0.23, 0.46); add(g, new THREE.SphereGeometry(0.11, 24, 10, 0, PI * 2, 0, PI / 2), M.card2, 0.78, 0.46, 0.46);
@@ -443,8 +450,8 @@ let LOHN;
 let TICKET; const TS = 1.9;   // Halt des Zuges (Zugmitte)
 {const Y = G + 0.05, PY = RY + 0.05; add(scene, slab(rectL(-4.5, -3.0, 0.15, 3.65), G, Y), M.card2); add(scene, slab(rectL(-3.44, -3.02, 0.2, 3.6), G, PY), std('#dbd5c9', {roughness: 0.9}));
   {const o = add(scene, new THREE.BoxGeometry(0.03, 0.004, 3.3), M.white, 0, PY + 0.002, 0, false); o.position.copy(W3(-3.07, PY + 0.002, 1.9)); o.rotation.y = HA;}
-  const p = Wp(-3.9, 1.9), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const rt = std('#d3a48c', {roughness: 0.85});
-  add(g, new THREE.BoxGeometry(0.44, 0.36, 1.05), M.gips, 0, 0.18, 0); const rf = add(g, prism, rt, 0, 0.36, 0); rf.scale.set(0.52, 0.2, 1.13);
+  const p = Wp(-3.9, 1.9), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const rt = std('#c8805f', {roughness: 0.85});
+  add(g, new THREE.BoxGeometry(0.44, 0.36, 1.05), std('#f1e5cb', {roughness: 0.85}), 0, 0.18, 0); const rf = add(g, prism, rt, 0, 0.36, 0); rf.scale.set(0.52, 0.2, 1.13);
   for (const z of [-0.33, 0.33]) add(g, new THREE.BoxGeometry(0.008, 0.13, 0.17), M.glass, 0.223, 0.2, z, false); add(g, new THREE.BoxGeometry(0.008, 0.22, 0.13), std('#a9a498'), 0.223, 0.11, 0, false);
   add(g, new THREE.BoxGeometry(0.4, 0.022, 2.4), M.white, 0.67, 0.5, 0.1); for (const z of [-0.9, 0.1, 1.1]) add(g, new THREE.BoxGeometry(0.03, 0.429, 0.03), M.steel, 0.55, 0.2745, z);
   for (const z of [-0.5, 0.6]) add(g, new THREE.BoxGeometry(0.07, 0.035, 0.26), M.wood, 0.5, PY - Y + 0.05, z);
@@ -496,23 +503,23 @@ let CORD, CORDL;
   const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15, A.z); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06, B.z);
   for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y, q.z);
   const d = B.clone().sub(A); CORDL = d.length(); const cg = new THREE.CylinderGeometry(0.05, 0.05, 1, 12); cg.translate(0, 0.5, 0); CORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z); CORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
-  lawn(-17.9, -14.7, 3.5, 5.6); lawn(-12.3, -9.1, 3.5, 5.6); lawn(-17.9, -9.1, -5.7, -3.4);}
+}
 
 // ================= Platte R1: drei blockierte Vorhaben, Bundesrat =================
 const BZ0 = 1.0, BLD = [
-  {x: 10.5, W: 2.5, D: 1.5, H: 1.45, name: ['SCHULDEN-', 'BREMSE'], seal: '2/3', T: E.siegel1, cols: [0.68, 0.9, 1.12], ww: 0.13, rows: [[0.16, 0.4], [0.64, 0.9], [1.04, 1.3]]},
-  {x: 13.3, W: 2.3, D: 1.5, H: 1.08, name: ['WAHLALTER', '16'], seal: '2/3', T: E.siegel2, cols: [0.74, 1.0], ww: 0.19, rows: [[0.14, 0.4], [0.64, 0.94]]},
-  {x: 16.0, W: 2.3, D: 1.5, H: 1.24, name: ['VERMÖGEN-', 'STEUER'], seal: 'BUNDESRAT', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]}];
+  {x: 10.5, W: 2.5, D: 1.5, H: 1.45, name: ['SCHULDEN-', 'BREMSE'], tint: '#f3e7cc', roof: '#8a929b', seal: '2/3', T: E.siegel1, cols: [0.68, 0.9, 1.12], ww: 0.13, rows: [[0.16, 0.4], [0.64, 0.9], [1.04, 1.3]]},
+  {x: 13.3, W: 2.3, D: 1.5, H: 1.08, name: ['WAHLALTER', '16'], tint: '#dde6ee', roof: '#a59488', seal: '2/3', T: E.siegel2, cols: [0.74, 1.0], ww: 0.19, rows: [[0.14, 0.4], [0.64, 0.94]]},
+  {x: 16.0, W: 2.3, D: 1.5, H: 1.24, name: ['VERMÖGEN-', 'STEUER'], tint: '#efdcae', roof: '#737d88', seal: 'BUNDESRAT', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]}];
 {const tapeG = new THREE.BoxGeometry(1, 0.11, 0.014); tapeG.translate(0.5, 0, 0); const tapeM = std(RED, {roughness: 0.5}), sealM = std(RED, {roughness: 0.45});
   const win = (g, x, y, w, h) => {g.fillStyle = '#aab2ba'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + w / 2 - 1.5, y, 3, h); g.fillRect(x, y + h * 0.45, w, 3); g.strokeStyle = '#e2ddd1'; g.lineWidth = 5; g.strokeRect(x, y, w, h);};
-  const sideT = tex(600, 500, (g, w, h) => {g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9e4d9'; g.fillRect(0, h - 40, w, 40); for (const x of [120, 300, 480]) for (const y of [90, 280]) win(g, x - 36, y, 72, 110);}), sideM = std('#ffffff', {map: sideT, roughness: 0.85});
+  const sideT = tex(600, 500, (g, w, h) => {g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9e4d9'; g.fillRect(0, h - 40, w, 40); for (const x of [120, 300, 480]) for (const y of [90, 280]) win(g, x - 36, y, 72, 110);}), sideM = c => std(c, {map: sideT, roughness: 0.85});
   for (const b of BLD) {const g = grp(scene, b.x, G, BZ0), S = 400, Y0 = 0.05; b.g = g;
     const ft = tex(Math.round(b.W * S), Math.round(b.H * S), (c, w, h) => {const X = x => (x + b.W / 2) * S, Yp = y => h - y * S; c.fillStyle = '#f6f3ec'; c.fillRect(0, 0, w, h); c.fillStyle = '#e9e4d9'; c.fillRect(0, Yp(0.1), w, 0.1 * S);
       c.fillStyle = '#e2ddd1'; c.fillRect(X(-0.31), Yp(0.68), 0.62 * S, 0.68 * S); c.fillStyle = '#a9a498'; c.fillRect(X(-0.25), Yp(0.62), 0.5 * S, 0.62 * S); c.fillStyle = '#e2ddd1'; c.fillRect(X(0) - 2.5, Yp(0.62), 5, 0.62 * S);   // Tür im freien Mittelfeld
       for (const s of [-1, 1]) for (const x of b.cols) for (const [y0, y1] of b.rows) win(c, X(s * x - b.ww / 2), Yp(y1), b.ww * S, (y1 - y0) * S);});
     add(g, new THREE.BoxGeometry(b.W + 0.24, Y0, b.D + 0.24), M.card2, 0, Y0 / 2, 0);
-    add(g, new THREE.BoxGeometry(b.W, b.H, b.D), [sideM, sideM, M.gips, M.gips, std('#ffffff', {map: ft, roughness: 0.85}), M.gips], 0, Y0 + b.H / 2, 0);
-    add(g, rbox(b.W + 0.12, 0.07, b.D + 0.12, 0.01), M.card2, 0, Y0 + b.H + 0.035, 0);
+    const sm = sideM(b.tint), pm = std(b.tint, {roughness: 0.85}); add(g, new THREE.BoxGeometry(b.W, b.H, b.D), [sm, sm, pm, pm, std(b.tint, {map: ft, roughness: 0.85}), pm], 0, Y0 + b.H / 2, 0);
+    add(g, rbox(b.W + 0.12, 0.07, b.D + 0.12, 0.01), std(b.roof, {roughness: 0.85}), 0, Y0 + b.H + 0.035, 0);
     const sy = Y0 + b.H + 0.07, zs = b.D / 2 - 0.14; for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.05, 0.56, 0.05), M.grey, s * 0.78, sy + 0.28, zs - 0.0426);   // Namensschild auf dem Dach
     boardMesh(g, 2.1, 0.68, tex(1050, 340, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; const px = Math.min(...b.name.map(s => fit(c, s, IT8, 150, w - 110))); c.font = IT8.replace('#', px); c.fillText(b.name[0], w / 2, 146); c.fillText(b.name[1], w / 2, 296);}), 0, sy + 0.12 + 0.34, zs, 0.035);
     const ty = Y0 + 0.55, off = 0.03; b.tape = [[-b.W / 2 - off, b.D / 2 + off, 0, b.W + 2 * off], [b.W / 2 + off, b.D / 2 + off, PI / 2, b.D + 2 * off], [b.W / 2 + off, -b.D / 2 - off, PI, b.W + 2 * off], [-b.W / 2 - off, -b.D / 2 - off, -PI / 2, b.D + 2 * off]]
@@ -526,7 +533,7 @@ const BZ0 = 1.0, BLD = [
   {const u = grp(scene, BLD[1].x - 0.78, G, BZ0 + BLD[1].D / 2 + 0.6); add(u, rbox(0.4, 0.4, 0.4, 0.02), M.gips, 0, 0.2, 0); add(u, rbox(0.44, 0.05, 0.44, 0.012), M.grey, 0, 0.425, 0); add(u, new THREE.BoxGeometry(0.24, 0.006, 0.03), M.dark, 0, 0.452, 0, false);
     const z = add(u, new THREE.BoxGeometry(0.2, 0.26, 0.008), M.white, 0, 0.56, 0.012); z.rotation.x = 0.16;}
   {const hm = std('#c3d4ab', {roughness: 0.95}), x = BLD[2].x, z = BZ0 + BLD[2].D / 2 + 0.5; for (const s of [-1, 1]) {add(scene, rbox(0.62, 0.17, 0.17, 0.04), hm, x + s * 0.8, G + 0.085, z); const c = new THREE.ConeGeometry(0.09, 0.52, 14); add(scene, c, hm, x + s * 1.3, G + 0.26, BZ0 - 0.3);}}
-  lawn(9.3, 17.2, -5.6, -1.0); lawn(18.2, 23.9, 3.2, 5.6);}
+}
 const LAENDER = [['BW', 6, 1], ['BY', 6, 0], ['BE', 4, 0], ['BB', 4, 0], ['HB', 3, 1], ['HH', 3, 1], ['HE', 5, 0], ['MV', 3, 1], ['NI', 6, 1], ['NW', 6, 1], ['RP', 4, 0], ['SL', 3, 0], ['SN', 4, 0], ['ST', 4, 0], ['SH', 4, 1], ['TH', 4, 0]];
 const BRX = 21.0, BRZ = -1.0, TRAYS = [], BRP = [], C_CARD = new THREE.Color('#f4f0e7'), C_MARK = new THREE.Color('#7fcf93');
 {let mk = 0; LAENDER.forEach(([kz, n, gr], i) => {const x = BRX + (i % 4 - 1.5) * 1.38, z = BRZ + (Math.floor(i / 4) - 1.5) * 1.25, mat = std('#f4f0e7', {roughness: 0.9});
@@ -543,13 +550,13 @@ const EUX = 27.9, EUZ = 0.3, EUN = 27; let EUS;
   add(scene, lg, std('#ebe6da', {roughness: 0.9, side: THREE.DoubleSide}), EUX, G, EUZ);
   const cp = []; for (let i = 0; i < 72; i++) {const a = i / 72 * PI * 2; cp.push([EUX + Math.cos(a) * 1.62, EUZ + Math.sin(a) * 1.62]);} add(scene, slab(cp, G, G + 0.02), M.card2);
   const em = pins(pinG(0.06, 0.2), EUN); for (let i = 0; i < EUN; i++) {const a = i / EUN * PI * 2; setPin(em, i, EUX + Math.sin(a) * 1.8, G + 0.07, EUZ + Math.cos(a) * 1.8, 0, C_EU);} done(em);
-  const g = grp(scene, EUX, G + 0.02, EUZ); halle(grp(g, -0.3, 0, -0.45), 1.6, 0.85, 0.42, 4, std('#ece7dc', {roughness: 0.85}), std('#d6d0c4', {roughness: 0.85})); add(g, new THREE.BoxGeometry(0.4, 0.3, 0.012), std('#a9a498'), -0.3, 0.15, -0.019, false);
-  const cc = ['#fbfaf6', '#e6e1d6', '#c7c9ca', '#f3efe6', '#d9d4c8'], cb = new THREE.InstancedMesh(carGeo.body, vMat, 5), cd = new THREE.InstancedMesh(carGeo.det, dMat, 5);   // geparkte Autos an Ladesäulen
+  const g = grp(scene, EUX, G + 0.02, EUZ); halle(grp(g, -0.3, 0, -0.45), 1.6, 0.85, 0.42, 4, std('#dde6ee', {roughness: 0.85}), std('#9aa4ad', {roughness: 0.85})); add(g, new THREE.BoxGeometry(0.4, 0.3, 0.012), std('#a9a498'), -0.3, 0.15, -0.019, false);
+  const cc = ['#fbfaf6', '#5b7fa3', '#d6a84a', '#f3efe6', '#6f9c9a'], cb = new THREE.InstancedMesh(carGeo.body, vMat, 5), cd = new THREE.InstancedMesh(carGeo.det, dMat, 5);   // geparkte Autos an Ladesäulen
   for (let i = 0; i < 5; i++) {dum.position.set(EUX - 1.0 + i * 0.36, G + 0.02, EUZ + 0.62); dum.rotation.set(0, PI, 0); dum.scale.setScalar(1); dum.updateMatrix(); cb.setMatrixAt(i, dum.matrix); cd.setMatrixAt(i, dum.matrix); cb.setColorAt(i, new THREE.Color(cc[i]));
     add(g, rbox(0.06, 0.2, 0.05, 0.012), M.white, -1.0 + i * 0.36, 0.1, 0.27); add(g, new THREE.BoxGeometry(0.036, 0.04, 0.004), M.glass, -1.0 + i * 0.36, 0.15, 0.297, false);}
   for (const m of [cb, cd]) {m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m);}
   EUS = mastSign(EUX - 1.3, G + 0.02, EUZ - 0.5, -6, 0.95, 0.6, 0.78, tex(475, 300, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'EU', IT8, 230, w - 120); c.fillText('EU', w / 2, 232);}), false);
-  lawn(26.0, 29.8, 3.2, 5.6); lawn(26.0, 29.8, -5.6, -2.6);}
+}
 const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let BWM = null;
 {const geo = await (await fetch(new URL('../data/bundeslaender.geo.json', import.meta.url))).json();   // Umrisse: isellsoap/deutschlandGeoJSON (gemeinfrei), siehe data/QUELLE.txt
   const k = MAPH / (55.06 - 47.27), c0 = Math.cos(51.2 * PI / 180), prj = ([lo, la]) => [(lo - 10.45) * c0 * k, (la - 51.165) * k];
@@ -564,7 +571,7 @@ const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let BWM = null;
     const sg = Math.sign(sArea(p)) || 1, n = p.length;   // Kante leicht nach innen versetzen: zwischen den Länderplatten bleibt eine feine Fuge
     return p.map((q, i) => {const a = p[(i + n - 1) % n], b = p[(i + 1) % n]; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; return new THREE.Vector2(q[0] + nx / l * sg * inset, q[1] + ny / l * sg * inset);});};
   add(scene, new THREE.BoxGeometry(5.2, 0.05, 6.9), M.card2, MX, G + 0.025, MZ);
-  const tones = ['#f2eee5', '#e6e1d5', '#ece8de', '#ddd7ca'], BT = 0.012;
+  const tones = ['#f3ead6', '#e9dcc0', '#efe4cc', '#e2d3b5'], BT = 0.012;
   geo.features.forEach((f, i) => {const id = f.properties.id, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], shapes = [];
     for (const pl of polys) {const o = ring(pl[0], 0.013); if (!o || Math.abs(sArea(o.map(v => [v.x, v.y]))) < 0.012) continue; const sh = new THREE.Shape(o);
       for (const hr of pl.slice(1)) {const hp = ring(hr, -0.013); if (hp && Math.abs(sArea(hp.map(v => [v.x, v.y]))) > 0.01) sh.holes.push(new THREE.Path(hp));} shapes.push(sh);}
@@ -580,11 +587,127 @@ const blockSign = (txt, col) => {const g = grp(scene, MX, G + 0.016, BKZ - 1.5);
   boardMesh(g, 1.5, 0.5, tex(750, 250, (c, w, h) => {paper(c, w, h); c.fillStyle = col; c.textAlign = 'center'; fit(c, txt, IT8, 150, w - 110); c.fillText(txt, w / 2, 172);}), 0, 0.25, 0, 0.03); return g;};
 const LBG = blockSign('Grüne', GREEN), LBP = blockSign('Partner', '#6f6b64');
 
-// ---------- einzelne Modellbäume auf den Rasenflächen der neuen Platten ----------
-{const R = rng(63), list = [], spots = [[26.6, -4.6], [27.7, -3.6], [28.9, -4.7], [9.9, -4.8], [10.9, -3.9], [9.8, -2.6]];
-  for (const [x, z] of spots) {const r = 0.15 + R() * 0.07; list.push({x, z, r, th: 0.12 + R() * 0.08, c: R() < 0.5 ? '#b9cf9e' : '#a4c189'});}
-  inst(scene, new THREE.IcosahedronGeometry(1, 3), std('#ffffff', {roughness: 0.95}), list.map(t => ({p: [t.x, G + 0.018 + t.th + t.r * 0.82, t.z], s: [t.r, t.r * 0.95, t.r], c: t.c})));
-  inst(scene, new THREE.CylinderGeometry(0.014, 0.018, 1, 6), std('#b7a585', {roughness: 0.8}), list.map(t => ({p: [t.x, G + 0.018 + t.th / 2, t.z], s: [1, t.th + 0.04, 1]})));}
+// ================= Details auf den drei Modellplatten: Plätze, Straßen, Häuser, Grün, Verkehr =================
+// Alles Unbewegte wird eingefärbt gesammelt und am Ende zu einem einzigen Netz verschmolzen; Bäume und Fahrzeuge sind Instanzen.
+const DECO = [], TREES = [], VEH = {car: [], bus: [], truck: []}, RD = rng(151), pick = a => a[Math.floor(RD() * a.length)];
+const COL = {asph: '#9d978d', pave: '#ded4c2', plaza: '#e6dbc6', lot: '#cbc3b5', lawn: '#c7dca3', hedge: '#9dbd78', water: '#a6d0df', wood: '#c7a06c', iron: '#6f6c66', white: '#fbfaf5', stone: '#ece5d8'};
+const WALLS = ['#f4efe4', '#f0e3c8', '#e9cf9c', '#d6dee6', '#e6e8da', '#eed6ce'], ROOFS = ['#c8805f', '#b86f52', '#d69a78', '#8a929b', '#a59488', '#737d88'];
+const CITY = ['#fbfaf6', '#e6e1d6', '#5b7fa3', '#c7c9ca', '#d6a84a', '#6f9c9a', '#4d4f53', '#35445c', '#cf8a55', '#f3efe6', '#8aa0b4', '#d9d4c8'];
+const YR = G + 0.03, YS = G + 0.042, YP = G + 0.02, YL = G + 0.018, YI = G + 0.027;   // Oberkanten: Fahrbahn, Gehweg, Pflaster, Rasen, Raseninsel
+const dk = (geo, col, x = 0, y = 0, z = 0, ry = 0) => {const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (ry) g.rotateY(ry); g.translate(x, y, z); DECO.push(paint(g, col));};
+const bx = (w, h, d, col, x, y, z, ry = 0) => dk(new THREE.BoxGeometry(w, h, d), col, x, y + h / 2, z, ry);     // y = Unterkante
+const rect = (x0, x1, z0, z1, y1, col) => bx(x1 - x0, y1 - G, z1 - z0, col, (x0 + x1) / 2, G, (z0 + z1) / 2);   // Fläche auf dem Karton
+const loc = (x, z, ry, lx, lz) => [x + lx * Math.cos(ry) + lz * Math.sin(ry), z - lx * Math.sin(ry) + lz * Math.cos(ry)];
+const tree = (x, z, r = 0.14, con = false, y = YL) => {TREES.push({x, y, z, r, con, th: 0.1 + RD() * 0.07, c: pick(TREEC)});};
+const lamp = (x, z, ry = 0, y = YP) => {dk(new THREE.CylinderGeometry(0.008, 0.011, 0.4, 6), COL.iron, x, y + 0.2, z); const a = loc(x, z, ry, 0.035, 0), b = loc(x, z, ry, 0.06, 0);
+  bx(0.1, 0.012, 0.028, COL.iron, a[0], y + 0.4, a[1], ry); bx(0.045, 0.008, 0.024, '#fff6d8', b[0], y + 0.392, b[1], ry);};
+const bench = (x, z, ry = 0, y = YP) => {bx(0.24, 0.014, 0.075, COL.wood, x, y + 0.045, z, ry); for (const s of [-1, 1]) {const p = loc(x, z, ry, s * 0.09, 0); bx(0.014, 0.045, 0.06, COL.iron, p[0], y, p[1], ry);}
+  const q = loc(x, z, ry, 0, -0.034); bx(0.24, 0.05, 0.012, COL.wood, q[0], y + 0.065, q[1], ry);};
+const rack = (x, z, ry = 0, y = YP) => {for (let i = -2; i <= 2; i++) {const p = loc(x, z, ry, i * 0.055, 0); bx(0.008, 0.065, 0.1, COL.iron, p[0], y, p[1], ry);}};
+const hedge = (x0, x1, z0, z1, h = 0.12) => dk(rbox(x1 - x0, h, z1 - z0, 0.035), COL.hedge, (x0 + x1) / 2, G + h / 2, (z0 + z1) / 2);
+const fountain = (x, z, r, y) => {dk(new THREE.CylinderGeometry(r, r * 1.05, 0.07, 40), COL.stone, x, y + 0.035, z); dk(new THREE.CylinderGeometry(r * 0.86, r * 0.86, 0.01, 40), COL.water, x, y + 0.07, z);
+  dk(new THREE.CylinderGeometry(0.03, 0.045, 0.17, 12), COL.stone, x, y + 0.155, z); dk(new THREE.CylinderGeometry(0.075, 0.03, 0.02, 16), COL.stone, x, y + 0.25, z); dk(new THREE.SphereGeometry(0.03, 12, 8), COL.water, x, y + 0.27, z);};
+const pond = (x, z, rx, rz, y = YL) => dk(new THREE.CylinderGeometry(1, 1, 0.008, 48).scale(rx, 1, rz), COL.water, x, y + 0.004, z);
+const gable = prism.clone().rotateY(PI / 2), pult = sawG.clone().translate(-0.5, 0, 0), hip = (() => {const g = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).toNonIndexed(); g.computeVertexNormals(); g.rotateY(PI / 4); g.translate(0, 0.5, 0); return g;})();
+function haus(x, z, ry, w, d, h, kind, wall, roof, y = G) {bx(w, h, d, wall, x, y, z, ry);   // kind: 0 Satteldach, 1 Flachdach, 2 Walmdach, 3 Pultdach
+  if (kind === 1) {bx(w + 0.05, 0.03, d + 0.05, roof, x, y + h, z, ry); const a = loc(x, z, ry, w * 0.2, 0); bx(w * 0.25, 0.05, d * 0.35, COL.stone, a[0], y + h + 0.03, a[1], ry);}
+  else dk([gable, null, hip, pult][kind].clone().scale(w + 0.06, kind === 3 ? h * 0.32 : 0.16 + d * 0.22, d + 0.06), roof, x, y + h, z, ry);
+  const n = Math.max(1, Math.floor(w / 0.19)), rows = h > 0.4 ? 2 : 1;
+  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) for (const s of [-1, 1]) {const p = loc(x, z, ry, (i - (n - 1) / 2) * (w / n), s * (d / 2 + 0.001)); bx(0.07, 0.085, 0.01, '#8f9ba6', p[0], y + (rows === 2 ? 0.09 + r * (h - 0.26) : h * 0.42), p[1], ry);}}
+// Bänder entlang eines geschlossenen Wegs (Fahrbahn, Gehwege): Oberseite und beide Kanten
+function ribbon(pts, o0, o1, y0, y1) {const P = [], N = [], U = [], tri = (a, b, c, n) => {const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const f = (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2]; for (const p of f >= 0 ? [a, b, c] : [a, c, b]) {P.push(p[0], p[1], p[2]); N.push(n[0], n[1], n[2]); U.push(0, 0);}};
+  const quad = (a, b, c, d, n) => {tri(a, b, c, n); tri(a, c, d, n);}, m = pts.length;
+  for (let i = 0; i < m; i++) {const a = pts[i], b = pts[(i + 1) % m], A0 = [a.x + a.nx * o0, a.z + a.nz * o0], A1 = [a.x + a.nx * o1, a.z + a.nz * o1], B0 = [b.x + b.nx * o0, b.z + b.nz * o0], B1 = [b.x + b.nx * o1, b.z + b.nz * o1];
+    quad([A0[0], y1, A0[1]], [A1[0], y1, A1[1]], [B1[0], y1, B1[1]], [B0[0], y1, B0[1]], [0, 1, 0]);
+    quad([A1[0], y0, A1[1]], [B1[0], y0, B1[1]], [B1[0], y1, B1[1]], [A1[0], y1, A1[1]], [a.nx, 0, a.nz]); quad([A0[0], y0, A0[1]], [B0[0], y0, B0[1]], [B0[0], y1, B0[1]], [A0[0], y1, A0[1]], [-a.nx, 0, -a.nz]);}
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); return g;}
+// Geschlossene Runde als abgerundetes Rechteck (Mittellinie); gefahren wird gegen den Uhrzeigersinn (Rechtsverkehr um die Insel). n zeigt nach außen.
+function loopPath(cx, cz, hx, hz, r) {const pts = [];
+  [[cx + hx - r, cz + hz - r], [cx + hx - r, cz - hz + r], [cx - hx + r, cz - hz + r], [cx - hx + r, cz + hz - r]].forEach(([ox, oz], k) => {for (let i = 0; i <= 14; i++) {const a = (k + i / 14) * PI / 2, p = {x: ox + Math.sin(a) * r, z: oz + Math.cos(a) * r, nx: Math.sin(a), nz: Math.cos(a)}, q = pts[pts.length - 1];
+    if (!q || Math.hypot(q.x - p.x, q.z - p.z) > 1e-6) pts.push(p);}});
+  if (Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].z - pts[pts.length - 1].z) < 1e-6) pts.pop();
+  const m = pts.length, S = [0]; for (let i = 0; i < m; i++) {const a = pts[i], b = pts[(i + 1) % m]; S.push(S[i] + Math.hypot(b.x - a.x, b.z - a.z));} const L = S[m];
+  const at = s => {s = ((s % L) + L) % L; let i = 0; while (i < m - 1 && S[i + 1] < s) i++; const a = pts[i], b = pts[(i + 1) % m], u = (s - S[i]) / (S[i + 1] - S[i]); let nx = a.nx + (b.nx - a.nx) * u, nz = a.nz + (b.nz - a.nz) * u; const l = Math.hypot(nx, nz); nx /= l; nz /= l;
+    return {x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u, nx, nz, yaw: Math.atan2(nz, -nx)};};
+  const near = (x, z) => {let bs = 0, bd = 1e9; for (let i = 0; i < 800; i++) {const s = i / 800 * L, p = at(s), d = Math.hypot(p.x - x, p.z - z); if (d < bd) {bd = d; bs = s;}} return bs;};
+  return {pts, L, at, near};}
+function street(P, w, sw = 0.14) {dk(ribbon(P.pts, -w / 2, w / 2, G, YR), COL.asph); dk(ribbon(P.pts, w / 2, w / 2 + sw, G, YS), COL.pave); dk(ribbon(P.pts, -w / 2 - sw, -w / 2, G, YS), COL.pave);
+  dk(slab(P.pts.map(p => [p.x - p.nx * (w / 2 + sw), p.z - p.nz * (w / 2 + sw)]), G, YI), COL.lawn);}   // Raseninsel in der Mitte
+const zebra = (P, x, z, w) => {const p = P.at(P.near(x, z)); for (let k = -2; k <= 2; k++) bx(0.042, 0.004, 0.2, COL.white, p.x + p.nx * k * w / 5.4, YR - 0.001, p.z + p.nz * k * w / 5.4, p.yaw);};
+// Fahrzeuge einer Runde fahren alle gleich schnell: die Abstände bleiben das ganze Video über gleich
+const drive = (P, kinds, v, seed) => {const R = rng(seed), n = kinds.length; kinds.forEach((k, i) => VEH[k].push({P, s0: (i + (R() - 0.5) * 0.3) * P.L / n, v, y: YR, c: k === 'bus' ? pick(['#e3bd55', '#6f9c9a']) : k === 'truck' ? pick(['#fbfaf6', '#ece7dc']) : pick(CITY)}));};
+const park = (x, z, yaw, y = YP, c = pick(CITY), k = 'car') => {VEH[k].push({fix: [x, y, z, yaw], c});};
+const lot = (x0, n, z, yaw, y, fill) => {for (let i = 0; i < n; i++) {const x = x0 + i * 0.31; if (i) bx(0.012, 0.003, 0.5, COL.white, x - 0.155, y, z); if (RD() < fill) park(x, z, yaw === null ? (RD() < 0.5 ? 0 : PI) : yaw, y);}};
+
+{ // ---------- Platte P: Gebäuderahmen um den Saal, Vorplatz mit Vorfahrt und Brunnen, Park hinter dem Haus ----------
+  const X0 = -17.92, X1 = -9.08, ZB = -2.82, Rw = PRO + 0.112, HF = 0.78, sh = new THREE.Shape();
+  sh.moveTo(X0, -PCZ); sh.lineTo(X0, -ZB); sh.lineTo(X1, -ZB); sh.lineTo(X1, -PCZ); sh.lineTo(PCX + Rw, -PCZ); sh.absarc(PCX, -PCZ, Rw, 0, PI, false); sh.closePath();
+  for (const [h, y, c] of [[HF, G, '#eadfc8'], [0.018, G + HF, '#a9b3bc']]) {const g = new THREE.ExtrudeGeometry(sh, {depth: h, bevelEnabled: false, curveSegments: 72}); g.rotateX(-PI / 2); dk(g, c, 0, y, 0);}
+  for (const s of [-1, 1]) {bx(0.5, 0.09, 0.34, '#dcd6ca', PCX + s * 3.85, G + HF + 0.018, -2.3); bx(0.22, 0.06, 0.22, '#c9d3da', PCX + s * 3.3, G + HF + 0.018, -2.55);}
+  rect(X0, PCX - 1.35, PCZ, 5.92, YP, COL.plaza); rect(PCX + 1.35, X1, PCZ, 5.92, YP, COL.plaza); rect(PCX - 1.35, PCX + 1.35, PCZ + 1.195, 5.92, YP, COL.plaza);
+  const P1 = loopPath(PCX, 4.6, 3.7, 0.8, 0.8); street(P1, 0.42);
+  dk(new THREE.CylinderGeometry(0.42, 0.42, 0.034, 40), COL.plaza, PCX, G + 0.017, 4.6); fountain(PCX, 4.6, 0.27, G + 0.034);
+  zebra(P1, PCX, 3.8, 0.42); zebra(P1, PCX, 5.4, 0.42); zebra(P1, PCX - 2.4, 3.8, 0.42); zebra(P1, PCX + 2.4, 3.8, 0.42);
+  drive(P1, ['car', 'car', 'bus', 'car', 'car'], 0.85, 31);
+  for (const s of [-1, 1]) {
+    for (const o of [0.95, 1.65, 2.35, 3.05]) tree(PCX + s * o, 4.6, 0.15, false, YI); for (const o of [1.3, 2.7]) lamp(PCX + s * o, 4.6, s > 0 ? 0 : PI, YI);
+    const xa = PCX + s * 3.2; rect(xa - 0.82, xa + 0.82, 2.84, 3.4, G + 0.024, COL.lot); lot(xa - 0.62, 5, 3.12, null, G + 0.024, 0.8);
+    for (const o of [2.0, 2.8, 3.6]) {dk(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 16), '#cfc6b4', PCX + s * o, YP + 0.015, 2.3); tree(PCX + s * o, 2.3, 0.15, false, YP + 0.03);}
+    bench(PCX + s * 2.4, 2.75); lamp(PCX + s * 1.62, 3.22, s > 0 ? PI : 0); rack(PCX + s * 1.0, 3.12); lamp(PCX + s * 4.2, 2.6, s > 0 ? PI : 0);
+    for (const o of [0.9, 2.7]) lamp(PCX + s * o, 5.7, PI / 2, YS);
+    tree(PCX + s * 4.1, 5.62, 0.15, false, YP); tree(PCX + s * 4.15, 3.78, 0.13, false, YP);
+    for (let k = 0; k < 5; k++) for (const dz of [-0.4, 0.4]) tree(PCX + s * (1.05 + 0.75 * k), -4.4 + dz, 0.15 + RD() * 0.02);
+    for (const o of [1.42, 2.92]) lamp(PCX + s * o, -4.62, PI / 2, YL); for (const o of [2.17, 3.67]) bench(PCX + s * o, -4.2, 0, YL);
+    hedge(PCX + s * 2.4 - 1.8, PCX + s * 2.4 + 1.8, -3.16, -3.02); tree(PCX + s * 4.15, -5.6, 0.13, true); tree(PCX + s * 3.7, -5.72, 0.11, true);}
+  rect(X0, X1, -5.9, -2.8, YL, COL.lawn); rect(X0 + 0.2, X1 - 0.2, -4.51, -4.29, G + 0.024, COL.pave); rect(PCX - 0.11, PCX + 0.11, -4.29, -2.82, G + 0.024, COL.pave);
+  dk(new THREE.CylinderGeometry(0.6, 0.6, 0.03, 48), COL.plaza, PCX, G + 0.015, -4.4); dk(new THREE.CylinderGeometry(0.2, 0.22, 0.07, 24), COL.stone, PCX, G + 0.065, -4.4); tree(PCX, -4.4, 0.2, false, G + 0.1);
+  pond(PCX - 2.3, -5.36, 0.8, 0.3);
+  {const x = PCX + 2.3, z = -5.38, y = YL; bx(1.3, 0.006, 0.62, '#d9a57c', x, y, z); for (const s of [-1, 1]) {bx(1.2, 0.003, 0.012, COL.white, x, y + 0.006, z + s * 0.26); bx(0.012, 0.003, 0.532, COL.white, x + s * 0.6, y + 0.006, z);} bx(0.012, 0.003, 0.508, COL.white, x, y + 0.006, z);}
+}
+{ // ---------- Platte R1: Straße mit Mittelstreifen vor den drei Häusern, Parkplatz und Wohnstraße dahinter, Bundesrat als gefasster Platz ----------
+  rect(9.02, 17.52, 0, 4.3, YP, COL.plaza); rect(9.02, 17.52, 4.3, 5.9, YL, COL.lawn); rect(9.02, 17.52, -2.6, 0, G + 0.022, COL.lot); rect(9.02, 17.52, -5.9, -2.6, YL, COL.lawn);
+  const PA = loopPath(13.25, 3.425, 3.9, 0.475, 0.475); street(PA, 0.4, 0.12);
+  for (let k = 0; k < 9; k++) tree(9.85 + 0.85 * k, 3.425, 0.125, false, YI); for (let k = 0; k < 4; k++) lamp(10.275 + 1.7 * k, 3.425, PI / 2, YI);
+  for (const x of [10.5, 13.3, 16.0]) zebra(PA, x, 2.95, 0.4); zebra(PA, 13.3, 3.9, 0.4);
+  drive(PA, ['car', 'car', 'car', 'car', 'car', 'car'], 0.8, 32);
+  bench(9.5, 2.3); bench(11.62, 2.3); bench(14.25, 2.3); rack(11.95, 2.05); for (const x of [9.2, 11.95, 14.65, 17.35]) lamp(x, 2.5, -PI / 2);
+  lot(9.75, 24, -0.6, 0, G + 0.022, 0.62); lot(9.75, 24, -2.0, PI, G + 0.022, 0.62);
+  tree(9.3, -1.3, 0.14, false, G + 0.022); tree(17.25, -1.3, 0.14, false, G + 0.022); for (const x of [11.5, 13.25, 15.0]) lamp(x, -1.3, 0, G + 0.022); hedge(9.2, 17.3, -2.72, -2.6, 0.1);
+  const PB = loopPath(13.25, -4.1, 3.7, 0.75, 0.6); street(PB, 0.4, 0.12); zebra(PB, 13.25, -3.35, 0.4); zebra(PB, 13.25, -4.85, 0.4); drive(PB, ['car', 'car', 'car', 'car'], 0.75, 33);
+  for (let k = 0; k < 7; k++) haus(10.45 + 0.95 * k, -4.1, 0, 0.5 + RD() * 0.12, 0.42, 0.3 + RD() * 0.14, [0, 2, 0, 3, 1][k % 5], WALLS[(k * 2 + 1) % 5], ROOFS[(k * 5 + 3) % 6], YI);
+  for (let k = 0; k < 8; k++) {const x = 9.8 + 1.02 * k; haus(x, -5.52, 0, 0.52 + RD() * 0.14, 0.4, 0.3 + RD() * 0.16, [2, 0, 1, 0, 3][k % 5], WALLS[(k * 3) % 5], ROOFS[(k * 2) % 6], YL); if (k < 7) tree(x + 0.51, -5.5, 0.11, k % 3 === 1);}
+  for (const x of [10.9, 13.9, 15.6]) lamp(x, -3.07, PI / 2, YS);
+  rect(17.95, 24.1, -3.62, 2.2, YP, COL.plaza); rect(17.52, 24.25, -5.9, -3.88, YL, COL.lawn); rect(17.7, 24.25, 2.2, 5.9, YL, COL.lawn);
+  hedge(17.95, 24.1, -3.85, -3.71); hedge(17.74, 17.88, -3.85, 2.2); hedge(24.14, 24.26, -3.85, 2.2);
+  for (let k = 0; k < 7; k++) tree(18.3 + 0.9 * k, -4.25, 0.13);
+  rect(19.6, 22.4, 2.2, 2.42, G + 0.03, COL.stone); pond(21.0, 4.6, 1.25, 0.42);
+  bench(19.3, 1.9); bench(22.7, 1.9); for (const [x, z] of [[18.1, 1.9], [23.95, 1.9], [18.1, -3.45], [23.95, -3.45]]) lamp(x, z, x < 21 ? 0 : PI);
+  for (const [x, z] of [[18.4, 5.3], [19.3, 5.5], [22.7, 5.5], [23.6, 5.3]]) tree(x, z, 0.15);
+}
+{ // ---------- Platte R2: Werkhof mit Parkdeck und Laderampe, Ringstraße, Platz um die Länderkarte ----------
+  rect(25.85, 29.9, -5.9, -3.35, YL, COL.lawn); rect(25.85, 29.9, -3.35, -2.08, YP, COL.plaza); rect(25.85, 35.72, 2.5, 5.92, YP, COL.plaza); rect(29.95, 35.72, -5.75, 2.5, YP, COL.plaza);
+  // die Rasenfläche hinter dem Werkhof bleibt frei: dort liegt in der EU-Einstellung der Titel
+  {const cx = 27.0, cz = -2.68, y = YP; for (let i = 0; i < 6; i++) for (const s of [-1, 1]) bx(0.04, 0.2, 0.04, COL.stone, cx - 0.8 + i * 0.32, y, cz + s * 0.33);   // Parkdeck: Stützen, Deck, Brüstung, Rampe
+    bx(1.74, 0.03, 0.76, '#d9d2c5', cx, y + 0.2, cz); for (const s of [-1, 1]) bx(1.74, 0.06, 0.02, COL.stone, cx, y + 0.23, cz + s * 0.37); bx(0.02, 0.06, 0.72, COL.stone, cx - 0.86, y + 0.23, cz);
+    for (let i = 0; i < 5; i++) if (RD() < 0.8) park(cx - 0.62 + i * 0.32, cz, RD() < 0.5 ? 0 : PI, y); for (let i = 0; i < 4; i++) if (RD() < 0.8) park(cx - 0.6 + i * 0.36, cz, RD() < 0.5 ? 0 : PI, y + 0.23);
+    const rg = new THREE.BoxGeometry(0.64, 0.02, 0.3); rg.rotateZ(-0.36); dk(rg, '#d9d2c5', cx + 1.16, y + 0.113, cz);}
+  haus(29.3, -2.72, 0, 1.0, 0.55, 0.36, 1, WALLS[1], ROOFS[4], YP);
+  bx(0.09, 0.1, 0.34, '#cfc8bb', EUX + 0.545, G + 0.02, EUZ - 0.45); park(EUX + 1.0, EUZ - 0.45, PI / 2, G + 0.02, '#fbfaf6', 'truck');   // Lkw an der Laderampe der Werkhalle
+  rect(25.95, 30.3, 2.95, 5.8, YI, COL.lawn); pond(28.1, 4.45, 1.3, 0.45, YI);   // ruhiger Park mit Teich: hier liegt in der EU-Einstellung der Untertitel, deshalb keine Fahrzeuge
+  for (const [x, z] of [[26.25, 3.3], [30.0, 3.3], [26.3, 5.4], [27.2, 5.6], [29.0, 5.6], [29.95, 5.35]]) tree(x, z, 0.15, false, YI);
+  hedge(26.3, 27.5, 2.56, 2.68, 0.09); hedge(28.3, 29.5, 2.56, 2.68, 0.09); bench(27.9, 2.62); for (const x of [26.5, 29.3]) lamp(x, 2.84, -PI / 2);
+  for (let k = 0; k < 10; k++) tree(30.17, -5.3 + k * 0.8, 0.11, false, YP);
+  fountain(30.78, 3.55, 0.22, YP); bench(30.72, 2.8, PI / 2); bench(30.72, 4.35, PI / 2); lamp(30.6, 1.95, 0); lamp(35.55, 1.95, PI);
+}
+{const tm = std('#ffffff', {roughness: 0.95}), rd = TREES.filter(t => !t.con), cn = TREES.filter(t => t.con), cg = new THREE.ConeGeometry(1, 1, 14); cg.translate(0, 0.5, 0);
+  inst(scene, new THREE.IcosahedronGeometry(1, 3), tm, rd.map(t => ({p: [t.x, t.y + t.th + t.r * 0.82, t.z], s: [t.r, t.r * 0.95, t.r], c: t.c})));
+  inst(scene, cg, tm, cn.map(t => ({p: [t.x, t.y + t.th * 0.6, t.z], s: [t.r * 0.72, t.r * 3.3, t.r * 0.72], c: t.c})));
+  inst(scene, new THREE.CylinderGeometry(0.014, 0.018, 1, 6), std('#b7a585', {roughness: 0.8}), TREES.map(t => ({p: [t.x, t.y + t.th / 2, t.z], s: [1, t.th + 0.04, 1]})));
+  add(scene, merge(DECO), std('#ffffff', {vertexColors: true, roughness: 0.86}));}
+const cityI = {car: mk(carGeo, VEH.car), bus: mk(busGeo, VEH.bus), truck: mk(truckGeo, VEH.truck)};
+function driveCity(t) {for (const k in VEH) {const I = cityI[k]; VEH[k].forEach((c, i) => {if (c.P) {const p = c.P.at(c.s0 + c.v * t); dum.position.set(p.x, c.y, p.z); dum.rotation.set(0, p.yaw, 0);} else {dum.position.set(c.fix[0], c.fix[1], c.fix[2]); dum.rotation.set(0, c.fix[3], 0);}
+    dum.scale.setScalar(1); dum.updateMatrix(); I[0].setMatrixAt(i, dum.matrix); I[1].setMatrixAt(i, dum.matrix);}); I[0].instanceMatrix.needsUpdate = true; I[1].instanceMatrix.needsUpdate = true;}}
 
 // ---------- Zählungen nachrechnen (bricht ab, wenn eine nicht stimmt) ----------
 const COUNTS = {sitze: SEATS.length, gruen: 110, links_der_schnur: SEATS.filter(s => s.ang < PI / 2).length, bundesrat: BRP.length, laendergruppen: TRAYS.length, gruene_laender: TRAYS.filter(t => t.gr).length, bundesrat_gruen: BRP.filter(p => p.gr).length,
@@ -599,28 +722,31 @@ const LDIR = V3(-11, 17, 8.5).normalize(), LR = V3().crossVectors(V3(0, 1, 0), L
 function aimLight(c, S) {const tx = 2 * S / 4096, a = c.dot(LR), b = c.dot(LU), p = c.clone().addScaledVector(LR, Math.round(a / tx) * tx - a).addScaledVector(LU, Math.round(b / tx) * tx - b);
   key.target.position.copy(p); key.position.copy(p).addScaledVector(LDIR, 70); const sc = key.shadow.camera; sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 5; sc.far = 150; sc.updateProjectionMatrix(); key.target.updateMatrixWorld(); key.updateMatrixWorld();}
 
-// ---------- Kamera: eine durchgehende Fahrt (Stützpunkte: Zeit, Ziel, Azimut, Höhenwinkel, Abstand, Blende, Bildwinkel) ----------
+// ---------- Kamera: Fahrten mit drei harten Schnitten (Stützpunkte: Zeit, Ziel, Azimut, Höhenwinkel, Abstand, Blende, Bildwinkel) ----------
+// CUT(…) beginnt eine neue Einstellung: bis zu diesem Zeitpunkt gilt die alte (ihr letzter Stützpunkt liegt auf demselben Zeitpunkt), ab ihm die neue.
 const END = V3(-0.1, 0.85, 0.39), MIDP = SIGN.clone().lerp(END, 0.7), sx = SIGN.x, sy = SIGN.y, sz = SIGN.z;
-const K = (t, x, y, z, az, el, d, ap, fov = 26) => ({t, x, y, z, az, el, ld: Math.log(d), la: Math.log(ap), fov});
+const K = (t, x, y, z, az, el, d, ap, fov = 26) => ({t, x, y, z, az, el, ld: Math.log(d), la: Math.log(ap), fov}), CUT = k => {k.cut = true; return k;};
 const KEYS = [
   K(-3.3, sx, sy - 0.42, sz, -37.5, 2.5, 16.4, 0.005, 28), K(3.1, sx + 0.05, sy - 0.45, sz, -36, 5, 14.0, 0.004, 28), K(4.6, MIDP.x, MIDP.y + 1.3, MIDP.z, -32, 23, 38, 0.0003, 27),   // 1 Einstieg: Zufahrt auf die Tafel von Bild 0 an, Rückfahrt
   K(6.4, END.x, END.y, END.z, -29, 31, 68, 0.00002), K(10.3, -0.5, 0.85, 0.39, -27.5, 31.5, 65, 0.00002),
   K(13.6, -13.5, 0.3, 0.35, 0, 43, 42, 0.0008), K(19.6, -13.5, 0.3, 0.35, 0, 44.5, 41.2, 0.0007), K(23.7, -13.5, 0.3, 0.3, 0, 46.5, 40.6, 0.0004), K(26.3, -13.5, 0.3, 0.3, 0, 47.5, 40.2, 0.0004),   // 2 Plenarsaal, genau mittig
   K(28.3, -5.5, 4.4, 1.2, -16, 34, 36.5, 0.0005), K(29.9, 0.9, 3.15, 2.3, -30, 22, 32, 0.0006), K(31.8, 1.0, 3.15, 2.3, -29, 22.5, 31, 0.0006), K(33.9, -5.85, 3.3, -1.6, -18, 27, 30.5, 0.0006), K(37.7, -5.75, 3.3, -1.5, -16.5, 27.5, 29.6, 0.0006),      // 3 Programm
   K(40.8, -1.6, 2.0, -0.3, -12, 33, 47.5, 0.0001), K(44.4, -1.5, 2.0, -0.2, -13, 32.5, 46.2, 0.0001),                                                                                             // 4 ginge sofort
-  K(48.3, sx + 0.5, sy - 1.42, sz + 0.47, -43, 5, 22.4, 0.003), K(51.5, sx + 0.5, sy - 1.42, sz + 0.47, -43.2, 5.2, 22.0, 0.003), K(55.0, sx + 0.5, sy - 1.42, sz + 0.47, -43.4, 5.4, 21.6, 0.003),                                        // Anhänger, 5 ruhig
-  K(57.9, 11.45, 1.85, 1.5, -3, 24, 24.6, 0.0005), K(63.6, 11.48, 1.85, 1.5, -2, 24.3, 23.6, 0.0005), K(65.7, 15.05, 1.85, 1.5, -1, 24.5, 24.0, 0.0005), K(68.3, 15.1, 1.85, 1.5, 0, 24.6, 23.2, 0.0005),  // 6 blockiert: erst Haus 1 und 2, dann Haus 2 und 3
-  K(70.3, 21.0, 0.1, -0.95, 0, 58, 26.0, 0.0006), K(75.4, 21.0, 0.1, -0.95, 0, 59, 25.2, 0.0006),                                                                                                // 7 Bundesrat
-  K(77.5, 27.9, 0.4, 0.3, -6, 42, 21.4, 0.0008), K(79.4, 28.0, 0.4, 0.3, -5, 42.5, 20.8, 0.0008),                                                                                                 // 8 EU
-  K(80.9, 33.0, 0.2, -1.4, -2, 54, 27.4, 0.0006), K(84.6, 33.0, 0.2, -1.4, -1, 54.5, 26.6, 0.0006), K(86.1, 33.1, 0.2, 0.0, -0.5, 50, 35.8, 0.0004), K(88.9, 33.1, 0.2, 0.0, 0, 50, 35.2, 0.0004),   // 9 Karte
+  K(48.3, sx + 0.5, sy - 1.42, sz + 0.47, -43, 5, 22.4, 0.003), K(51.5, sx + 0.5, sy - 1.42, sz + 0.47, -43.2, 5.2, 22.0, 0.003), K(E.cut_1, sx + 0.5, sy - 1.42, sz + 0.47, -43.4, 5.4, 21.6, 0.003),                                    // Anhänger, 5 ruhig
+  CUT(K(E.cut_1, 11.42, 1.85, 1.8, -4.2, 23.8, 25.5, 0.0005)), K(57.9, 11.45, 1.85, 1.8, -3, 24, 24.6, 0.0005), K(63.6, 11.48, 1.85, 1.8, -2, 24.3, 23.6, 0.0005), K(65.7, 15.05, 1.85, 1.8, -1, 24.5, 24.0, 0.0005), K(68.3, 15.1, 1.85, 1.8, 0, 24.6, 23.2, 0.0005),  // Schnitt 1 → 6 blockiert: erst Haus 1 und 2, dann Haus 2 und 3
+  K(70.3, 21.0, 0.1, -0.95, 0, 58, 26.0, 0.0006), K(75.4, 21.0, 0.1, -0.95, 0, 59, 25.2, 0.0006), K(E.cut_2, 21.0, 0.1, -0.95, 0, 59.3, 24.97, 0.0006),                                                                                 // 7 Bundesrat
+  CUT(K(E.cut_2, 27.9, 0.4, 0.3, -6.6, 41.7, 21.9, 0.0008)), K(E.cut_3, 28.0, 0.4, 0.3, -5, 42.5, 20.8, 0.0008),                                                                                  // Schnitt 2 → 8 EU
+  CUT(K(E.cut_3, 33.0, 0.2, -1.4, -2.4, 53.7, 27.9, 0.0006)), K(80.9, 33.0, 0.2, -1.4, -2, 54, 27.4, 0.0006), K(84.6, 33.0, 0.2, -1.4, -1, 54.5, 26.6, 0.0006), K(86.1, 33.1, 0.2, 0.0, -0.5, 50, 35.8, 0.0004), K(88.9, 33.1, 0.2, 0.0, 0, 50, 35.2, 0.0004),   // Schnitt 3 → 9 Karte
   K(93.8, 3.8, 0, 0.5, -68, 33, 139, 0.00002), K(97.6, 3.8, 0, 0.5, -67.4, 33.3, 136.5, 0.00002)];                                                                                                    // 10 Totale
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
   let i = 0; while (t > ts[i + 1]) i++; const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u;
   return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * m[i + 1];}
-const KT = KEYS.map(k => k.t), KCH = {}; for (const c of ['x', 'y', 'z', 'az', 'el', 'ld', 'la', 'fov']) KCH[c] = KEYS.map(k => k[c]);
-function camAt(t) {const f = c => mono(KT, KCH[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
+const SHOTS = []; for (const k of KEYS) {if (!SHOTS.length || k.cut) SHOTS.push({t0: k.t, ks: []}); SHOTS[SHOTS.length - 1].ks.push(k);}
+for (const S of SHOTS) {S.T = S.ks.map(k => k.t); S.ch = {}; for (const c of ['x', 'y', 'z', 'az', 'el', 'ld', 'la', 'fov']) S.ch[c] = S.ks.map(k => k[c]);}
+function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (t >= SHOTS[i].t0 - 1e-4) S = SHOTS[i];
+  const f = c => mono(S.T, S.ch[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
   cam.position.copy(tg).add(V3(Math.cos(El) * Math.sin(A), Math.sin(El), Math.cos(El) * Math.cos(A)).multiplyScalar(d)); cam.fov = f('fov');
   cam.near = clamp(d * 0.25, 1.5, 30); cam.far = 1500; cam.updateProjectionMatrix(); cam.lookAt(tg); cam.updateMatrixWorld(); return {tg, d, ap: Math.exp(f('la'))};}
 
@@ -633,7 +759,7 @@ const BOKEH = [0, 1].map(() => {const b = new BokehPass(scene, cam, {focus: 10, 
   const r0 = b.render.bind(b); b.render = (...a) => {const bg = scene.background; scene.background = null; r0(...a); scene.background = bg;}; return b;});
 composer.addPass(new OutputPass());
 composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 x = clamp((c.rgb - 0.5) * 1.06 + 0.5, 0.0, 1.0); float l = dot(x, vec3(0.2126, 0.7152, 0.0722)); x = mix(vec3(l), x, 1.08); gl_FragColor = vec4(clamp(x, 0.0, 1.0), c.a); }'}));
+  fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 x = clamp((c.rgb - 0.5) * 1.06 + 0.5, 0.0, 1.0); float l = dot(x, vec3(0.2126, 0.7152, 0.0722)); x = mix(vec3(l), x, 1.15); gl_FragColor = vec4(clamp(x, 0.0, 1.0), c.a); }'}));
 {const vg = new ShaderPass(VignetteShader); vg.uniforms.offset.value = 0.85; vg.uniforms.darkness.value = 0.55; composer.addPass(vg);}
 
 // ---------- Zeit: der ganze Zustand aus t ----------
@@ -641,11 +767,11 @@ const BWG = new THREE.Color(GREEN), BW0 = BWM.material.color.clone(), CENTER = V
 function setT(t) {
   // Landschaft: Klapptafel kippt 2,1–2,9 s über die waagerechte Achse und federt kurz nach; Verkehr, Windräder, Zug, Dampf
   const u = seg(t, 2.1, E.tafel), af = t - E.tafel; FLAP.rotation.x = PI * eio(u) + (af > 0 ? 0.09 * Math.exp(-af * 7) * Math.sin(af * 19) : 0);
-  driveAll(t); for (const o of ROTORS) o.r.rotation.z = o.ph - t * 1.5;
+  driveAll(t); driveCity(t); for (const o of ROTORS) o.r.rotation.z = o.ph - t * 1.5;
   {const b = trainB(t), p = Wp(RA, b); TRAIN.position.set(p[0], 0, p[1]); for (const w of WAG) {const bw = b + w.position.z; w.scale.setScalar(Math.max(1e-4, smooth(clamp(Math.min(bw - TB0 - 0.62, TB1 - 0.62 - bw) / 0.25)))); w.visible = w.scale.x > 1e-3;}}
-  const ks = 1 - smooth(seg(t, E.kohle, E.kohle + 2.6));   // Dampf versiegt mit dem Kohleausstieg
-  for (const s of STEAM) {const ph = (((s.i + 0.3) / NSTEAM + t * 0.04) % 1 + 1) % 1, r = s.tw.r * (0.6 - 0.34 * ph) * s.k, w = s.tw.r * (0.12 + 0.14 * ph);
-    s.s.position.set(s.tw.x + Math.cos(s.a) * w - ph * ph * 0.3, s.tw.y + ph * 1.25, s.tw.z + Math.sin(s.a) * w - ph * ph * 0.1); const q = Math.max(1e-4, ks * r * smooth(clamp((1 - ph) * 3.5)) * smooth(clamp(ph * 7 + 0.45))); s.s.scale.set(q, q * 0.9, q); s.s.visible = ks > 0.002;}
+  for (const s of STEAM) {const ph = (((s.i + 0.3) / NSTEAM + t * 0.075) % 1 + 1) % 1, r = s.tw.r * (0.5 + 0.26 * ph) * s.k * (1 + 0.05 * Math.sin(t * 1.3 + s.w)), w = s.tw.r * (0.1 + 0.18 * ph);   // Dampf steigt das ganze Video über
+    s.s.position.set(s.tw.x + Math.cos(s.a) * w - 0.8 * Math.pow(ph, 1.4) + 0.04 * ph * Math.sin(t * 0.9 + s.w), s.tw.y - 0.06 + ph * 1.9, s.tw.z + Math.sin(s.a) * w - ph * ph * 0.12);
+    const q = Math.max(1e-4, r * smooth(clamp((1 - ph) * 2.6)) * smooth(clamp(ph * 6 + 0.4))); s.s.scale.set(q, q * 0.9, q); s.s.visible = q > 2e-3;}
   show(LOHN.g, pop(t, E.lohn)); show(KAL.g, pop(t, E.kohle)); show(TICKET.g, pop(t, E.ticket)); show(EUS.g, pop(t, E.eu, 0.5));
   for (const [s, T] of [[LOHN, E.haken1], [KAL, E.haken2]]) {show(s.fg, pop(t, T, 0.36)); s.fl.scale.x = Math.max(1e-3, back(seg(t, T + 0.14, T + 0.56)));}
   {const a = t - E.umstritten; show(TAG, pop(t, E.umstritten, 0.3)); TAG.rotation.x = a > 0 ? -0.6 * Math.exp(-a * 1.9) * Math.cos(a * 5.4) : 0;}
@@ -667,7 +793,7 @@ function setT(t) {
   const k = camAt(t), w = smooth(seg(k.d, 60, 110)); aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
   for (const b of BOKEH) {b.uniforms.focus.value = cam.position.distanceTo(k.tg); b.uniforms.aperture.value = k.ap * 0.7;}}
 function render(t) {setRenderer(); renderer.setRenderTarget(null); setT(t); composer.render();}
-globalThis.LAND = {scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS};
+globalThis.LAND = {scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS, SHOTS, VEH};
 setT(0);
 return {render};
 }
