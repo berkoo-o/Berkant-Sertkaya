@@ -47,7 +47,7 @@ const key = new THREE.DirectionalLight('#fff4e6', 2.6); key.castShadow = true; k
 Object.assign(key.shadow.camera, {left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120}); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.03; key.shadow.radius = 3; scene.add(key, key.target);
 key.target.position.set(-1.3, 0, -17); key.position.copy(key.target.position).addScaledVector(V3(-0.42, 0.78, 0.46).normalize(), 60);   // ein Schattenbereich für Buchstaben und Saal
 const fill = new THREE.DirectionalLight('#e9f0ff', 0.7); fill.position.set(6, 3, 5); scene.add(fill);
-const back = new THREE.DirectionalLight('#ffffff', 0.9); back.position.set(1.5, 5, -8); scene.add(back);   // Tageslicht von der Fensterseite
+const back = new THREE.DirectionalLight('#f4f8ff', 1.5); back.position.set(1.5, 5, -8); scene.add(back);   // Tageslicht von der Fensterseite
 // weicher Lichtstreifen, der in den ersten Sekunden über die Buchstaben wandert
 const sweep = new THREE.SpotLight('#ffffff', 0, 0, 0.2, 1, 2); sweep.castShadow = true; sweep.shadow.mapSize.set(2048, 2048); sweep.shadow.bias = -0.0004; sweep.shadow.normalBias = 0.03; sweep.shadow.radius = 4;
 sweep.shadow.camera.near = 2; sweep.shadow.camera.far = 40; scene.add(sweep, sweep.target);
@@ -77,7 +77,8 @@ const BLOCK = new THREE.Box3().setFromObject(LET);
 const HOLE = (() => {const sh = FONT.generateShapes('A', SIZE).find(s => s.holes.length), pts = sh.holes[0].getPoints(8), G = GLY.A;
   const P = pts.map(p => [p.x + G.x, (p.y - G.b0) * G.sy + G.lo]); let a = 0, cx = 0, cy = 0;
   for (let i = 0; i < P.length; i++) {const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], k = x1 * y2 - x2 * y1; a += k; cx += (x1 + x2) * k; cy += (y1 + y2) * k;}
-  cx /= 3 * a; cy /= 3 * a; let r = 1e9;
+  cx /= 3 * a; cy /= 3 * a; cy += 0.05;   // etwas über dem Schwerpunkt durchfliegen
+  let r = 1e9;
   for (let i = 0; i < P.length; i++) {const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], dx = x2 - x1, dy = y2 - y1, u = clamp(((cx - x1) * dx + (cy - y1) * dy) / (dx * dx + dy * dy || 1)); r = Math.min(r, Math.hypot(cx - x1 - u * dx, cy - y1 - u * dy));}
   return {x: cx, y: cy, r};})();
 
@@ -86,14 +87,14 @@ const Z0 = -32, RX = HOLE.x, ROOM = grp(scene, RX, 0, Z0);
 const TA = 4.5, TB = 1.55, TN = 2.7, TOPY = 0.76, CARPET = 0.02;   // Tisch: Halbachsen, Form (Superellipse), Höhe der Platte
 const sup = (a, b, n, N = 96) => {const s = new THREE.Shape(); for (let i = 0; i < N; i++) {const q = i / N * 2 * PI, c = Math.cos(q), d = Math.sin(q), x = a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), y = b * Math.sign(d) * Math.pow(Math.abs(d), 2 / n); i ? s.lineTo(x, y) : s.moveTo(x, y);} s.closePath(); return s;};
 const slab = (shape, h, bev = 0) => {const g = new THREE.ExtrudeGeometry(shape, {depth: h - 2 * bev, bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: 3, curveSegments: 4}); g.translate(0, 0, bev); g.rotateX(-PI / 2); return g;};   // liegt flach, Unterkante bei y = 0
-const oak = tex(2048, 1024, (g, w, h) => {g.fillStyle = '#d8c3a2'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 1100; i++) {const y = R() * h, l = 300 + R() * 1200, x = R() * w - 200; g.strokeStyle = `rgba(${R() < 0.5 ? '120,88,52' : '255,240,214'},${0.03 + R() * 0.05})`; g.lineWidth = 1 + R() * 2.5; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * 0.3, y + R() * 6 - 3, x + l * 0.7, y + R() * 6 - 3, x + l, y + R() * 4 - 2); g.stroke();}});
+const oak = tex(2048, 1024, (g, w, h) => {g.fillStyle = '#c9a676'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1100; i++) {const y = R() * h, l = 300 + R() * 1200, x = R() * w - 200; g.strokeStyle = `rgba(${R() < 0.6 ? '96,62,30' : '255,236,200'},${0.05 + R() * 0.09})`; g.lineWidth = 1 + R() * 2.5; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * 0.3, y + R() * 6 - 3, x + l * 0.7, y + R() * 6 - 3, x + l, y + R() * 4 - 2); g.stroke();}});
 oak.repeat.set(1 / (2 * TA), 1 / (2 * TB)); oak.offset.set(0.5, 0.5);   // eine Textur über die ganze Platte, ohne Naht
-add(ROOM, slab(sup(9.5, 5.6, 4), CARPET), std('#8d97a6', {roughness: 0.95}), 0, 0, 0, false);                                   // Teppich
+add(ROOM, slab(sup(9.5, 5.6, 4), CARPET), std('#66758c', {roughness: 0.95}), 0, 0, 0, false);                                   // Teppich
 add(ROOM, slab(sup(TA - 0.75, TB - 0.55, TN), TOPY - 0.07 - CARPET), std('#f3f0ea', {roughness: 0.7}), 0, CARPET, 0);             // Sockel
 add(ROOM, slab(sup(TA, TB, TN), 0.07, 0.012), std('#ffffff', {map: oak, roughness: 0.42}), 0, TOPY - 0.07, 0);                   // Platte
 // Stühle: 17 gleiche und der Platz des Kanzlers mit höherer Lehne in der Mitte der hinteren Längsseite
-const M_SEAT = std('#a3a9b3', {roughness: 0.6}), M_LEG = std('#6f747c', {roughness: 0.35, metalness: 0.6});
+const M_SEAT = std('#3f4857', {roughness: 0.55}), M_LEG = std('#6f747c', {roughness: 0.35, metalness: 0.6});
 function chair(x, z, ry, hb) {const C = grp(ROOM, x, CARPET, z); C.rotation.y = ry;
   add(C, new THREE.CylinderGeometry(0.26, 0.27, 0.025, 40), M_LEG, 0, 0.0125, 0);
   add(C, new THREE.CylinderGeometry(0.028, 0.028, 0.395, 20), M_LEG, 0, 0.025 + 0.1975, 0);
@@ -106,9 +107,9 @@ function chair(x, z, ry, hb) {const C = grp(ROOM, x, CARPET, z); C.rotation.y = 
     const p = {x: x + nx * OFF, z: z + nz * OFF, nx, nz}; if (i) len += Math.hypot(p.x - pts[i - 1].x, p.z - pts[i - 1].z); p.s = len; pts.push(p);}
   for (let k = 0; k < 18; k++) {const s = k / 18 * len, p = pts.find(p => p.s >= s); chair(p.x, p.z, Math.atan2(-p.nx, -p.nz), k === 0 ? 0.84 : 0.62);}}
 // Rückwand mit hohen Fenstern (weiches Tageslicht)
-{const WZ = -6.4, WH = 7.2, M_WALL = std('#d8d4cc', {roughness: 0.9}), M_FR = std('#fbfaf7', {roughness: 0.6}), M_GL = new THREE.MeshStandardMaterial({color: '#000', emissive: new THREE.Color('#ffffff'), emissiveIntensity: 1.3, emissiveMap: tex(8, 256, (g, w, h) => {const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#cfe3f7'); l.addColorStop(0.75, '#f3f7fb'); l.addColorStop(1, '#fbfaf6'); g.fillStyle = l; g.fillRect(0, 0, w, h);})});
+{const WZ = -6.4, WH = 7.2, M_WALL = std('#cfc8bc', {roughness: 0.9}), M_FR = std('#fbfaf7', {roughness: 0.6}), M_GL = new THREE.MeshStandardMaterial({color: '#000', emissive: new THREE.Color('#ffffff'), emissiveIntensity: 1.7, emissiveMap: tex(8, 256, (g, w, h) => {const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#cfe3f7'); l.addColorStop(0.75, '#f3f7fb'); l.addColorStop(1, '#fbfaf6'); g.fillStyle = l; g.fillRect(0, 0, w, h);})});
   add(ROOM, new THREE.BoxGeometry(22, WH, 0.4), M_WALL, 0, WH / 2, WZ - 0.2);
-  add(ROOM, rbox(22, 0.16, 0.05, 0.01), M_FR, 0, 0.08 + CARPET * 0, WZ + 0.025);   // Fußleiste
+  add(ROOM, new THREE.BoxGeometry(22, 0.7, 0.05), std('#b08d5f', {roughness: 0.55}), 0, 0.35, WZ + 0.025);   // Holzsockel an der Wand
   for (let i = -3; i <= 3; i++) {const x = i * 3.0, w = 1.7, h = 4.9, y = 0.85 + h / 2, G = grp(ROOM, x, y, WZ);
     add(G, new THREE.PlaneGeometry(w, h), M_GL, 0, 0, 0.02, false);
     for (const s of [-1, 1]) {add(G, rbox(0.09, h + 0.18, 0.07, 0.01), M_FR, s * (w / 2 + 0.045), 0, 0.035); add(G, rbox(w, 0.09, 0.07, 0.01), M_FR, 0, s * (h / 2 + 0.045), 0.035);}
@@ -145,17 +146,18 @@ const orbit = (az, d, y) => [Math.sin(az * PI / 180) * d, y, Math.cos(az * PI / 
 const CY = (BLOCK.min.y + BLOCK.max.y) / 2, hx = HOLE.x, hy = HOLE.y;
 // t, Position, Blickpunkt, Brennweite (fov), Blende
 const KEYS = [
-  [-0.7, orbit(-50, 23, 0.85), [0.3, CY + 0.2, 0], 30, 0.0005],
-  [0.0, orbit(-40, 25.5, 0.9), [0.1, CY + 0.25, 0], 30, 0.0005],
-  [0.75, orbit(-11, 31.5, 1.1), [-0.1, CY + 0.3, 0], 30, 0.0005],
-  [1.8, orbit(-1, 30.5, 1.2), [-0.1, CY + 0.28, 0], 30, 0.0004],
-  [2.5, [hx, hy, 2.4], [hx, hy, -22], 38, 0],                 // gerade durch das Dreieck im „A“ …
-  [2.62, [hx, hy, -2.4], [hx, hy, -34], 38, 0],               // … und dahinter weiter
-  [3.45, [hx, 11, Z0 + 13], [hx, 0.8, Z0 - 0.3], 44, 0.0005],   // von oben: der ganze ovale Tisch mit den 18 Stühlen
-  [4.6, [hx, 8.2, Z0 + 8.2], [hx, 0.85, Z0 - 0.35], 38, 0.001],
-  [6.4, [hx, 4.15, Z0 + 3.42], [hx, 0.95, Z0 - 0.42], 32, 0.002],
-  [7.5, [hx, 4.05, Z0 + 3.24], [hx, 0.95, Z0 - 0.44], 32, 0.002],
-  [8.6, [hx, 3.99, Z0 + 3.13], [hx, 0.95, Z0 - 0.45], 32, 0.002]];
+  [-0.7, orbit(-50, 24, 0.85), [-0.5, CY + 0.2, 0], 30, 0.0005],
+  [0.0, orbit(-40, 26.5, 0.9), [-0.45, CY + 0.25, 0], 30, 0.0005],
+  [0.75, orbit(-11, 31.5, 1.1), [-0.12, CY + 0.3, 0], 30, 0.0005],
+  [1.8, orbit(-2, 30.8, 1.2), [-0.12, CY + 0.28, 0], 30, 0.0004],
+  [2.27, [hx, hy + 0.04, 11], [hx, hy + 0.1, 0], 36, 0],       // schon vor dem „A“ auf seiner Achse: gerade Anfahrt
+  [2.5, [hx, hy, 2.4], [hx, hy, -22], 38, 0],                  // gerade durch das Dreieck im „A“ …
+  [2.62, [hx, hy, -2.4], [hx, hy, -34], 38, 0],                // … und dahinter weiter
+  [3.3, [hx, 10.5, Z0 + 12.5], [hx, 0.8, Z0 - 0.3], 44, 0.0005],   // von oben: der ganze ovale Tisch mit den 18 Stühlen
+  [4.0, [hx, 2.95, Z0 + 4.45], [hx, 0.9, Z0 - 0.7], 34, 0.0012],   // über die vordere Stuhlreihe hinweg, ab hier liegt nur noch Tisch unten im Bild
+  [5.0, [hx, 2.58, Z0 + 3.98], [hx, 0.9, Z0 - 0.8], 32, 0.002],
+  [7.5, [hx, 2.44, Z0 + 3.75], [hx, 0.9, Z0 - 0.8], 32, 0.002],    // langsame, gleichmäßige Fahrt auf die beiden Stapel bis zum Schluss
+  [8.6, [hx, 2.378, Z0 + 3.649], [hx, 0.9, Z0 - 0.8], 32, 0.002]];
 const KT = KEYS.map(k => k[0]), kf = (g, t) => mono(KT, KEYS.map(g), t);
 function camAt(t) {
   cam.position.set(kf(k => k[1][0], t), kf(k => k[1][1], t), kf(k => k[1][2], t)); const tg = V3(kf(k => k[2][0], t), kf(k => k[2][1], t), kf(k => k[2][2], t));
@@ -181,12 +183,12 @@ function setT(t) {
   // Lichtstreifen: wandert von links nach rechts über die Vorderseiten und blendet weich aus
   const sx = -4.6 + 5.4 * t; sweep.position.set(sx - 1.5, 4.2, 11); sweep.target.position.set(sx, CY - 0.1, DEPTH / 2); sweep.target.updateMatrixWorld();
   sweep.intensity = 520 * sm(seg(t, -0.5, 0.1) + 0.55 * (1 - seg(t, -0.5, 0.1))) * (1 - sm(seg(t, 1.5, 2.1)));
-  const fd = t < 2.2 ? cam.position.distanceTo(V3(0, CY, DEPTH / 2)) : cam.position.distanceTo(k.tg.clone().lerp(FOCUS_END, sm(seg(t, 3.4, 5.5))));
+  const fd = t < 2.2 ? cam.position.distanceTo(V3(0, CY, DEPTH / 2)) : cam.position.distanceTo(k.tg.clone().lerp(FOCUS_END, sm(seg(t, 3.3, 4.6))));
   bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = k.ap;
-  overlay(t, {big: false, light: true, titleIn: 1.85});}
+  overlay(t, {big: false, light: true, titleIn: 2.9});}   // Titel erst nach dem Durchflug durchs „A“
 window.TOTAL = TOTAL_S * 30;
 window.renderFrame = f => {setT(f / 30); composer.render();};
-window.DBG = {THREE, scene, cam, renderer, composer, setT, camAt, HOLE, BLOCK, GLY, LET, ROOM, Z0, DEPTH, STACKTOP, SX, SZ, TOPY, FD};
+window.DBG = {RX, THREE, scene, cam, renderer, composer, setT, camAt, HOLE, BLOCK, GLY, LET, ROOM, Z0, DEPTH, STACKTOP, SX, SZ, TOPY, FD};
 setT(Q.has('t') ? +Q.get('t') : 0); composer.render();
 if (Q.has('bench')) {const gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); for (let i = 0; i < 4; i++) {setT(i * 1.7); composer.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);} console.warn('ms je Bild', ((performance.now() - t0) / 4).toFixed(0)); setT(+Q.get('t') || 0); composer.render();}
 window.ready = true;
