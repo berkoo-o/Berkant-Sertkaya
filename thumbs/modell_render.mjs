@@ -20,6 +20,8 @@ const CFG = {
   afd_s3: {url: 'afdverbot/video.html?s=3&thumb=1.5&t=22.4', hideX: 99, minY: 0.01, cam: {dir: [-0.12, 1.25, 1.0], fov: 26}},
   // Abschiebungen: Fallblatt-Tafel mit roten „GESCHEITERT“-Zeilen über dem Check-in, Reisende, auf einem Terrazzo-Sockel (v = 3,2)
   abschiebung: {url: 'abschiebung/video.html?thumb&t=3.2', hideX: 99, cam: {dir: [-0.3, 0.42, 1.0], fov: 26}},
+  // Grüne allein: nur die Landschaftsplatte (Autobahn mit „130“, Windräder, Kraftwerk mit „2030“, Lohnzettel „15 €“, Fahrkarte „49 €“, Haken), Szene aus globalThis.LAND
+  gruene: {url: 'gruene/video.html?t=53', glob: 'LAND', matte: true, xRange: [-8.2, 8.2], cam: {dir: [-0.5, 0.9, 0.85], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
@@ -29,13 +31,17 @@ const b = await launch();
 const p = await b.newPage({viewport: {width: S, height: S}, deviceScaleFactor: 1}); p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('http://localhost:8780/' + cfg.url); await p.waitForFunction('window.ready===true', null, {timeout: 300000});
 const info = await p.evaluate(async ({cfg, S, PR}) => {
-  const {renderer, scene, cam} = window.DBG, THREE = window.DBG.THREE || (await import('three'));
+  const {renderer} = window.DBG, {scene, cam} = cfg.glob ? window[cfg.glob] : window.DBG, THREE = window.DBG.THREE || (await import('three'));   // glob: Szenen, die ihre Szene unter einem eigenen Namen ablegen (z. B. gruene → LAND)
   document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:transparent!important;overflow:hidden}body>*:not(#gl){display:none!important}#gl{left:0;top:0}</style>');
   scene.background = null; scene.fog = null; let hidden = 0;
   const box = new THREE.Box3(), c = new THREE.Vector3();
   // deep: Szenen, die alles in einer Gruppe sammeln (z. B. wahljahr), eine Ebene tiefer durchgehen
   for (const o of cfg.deep ? scene.children.flatMap(o => o.isGroup ? [...o.children] : [o]) : [...scene.children]) {
     if (o.isLight || o.isCamera) continue;
+    // xRange: bei Instanzen (Bäume, Autos über mehrere Platten) einzelne Instanzen außerhalb des Bereichs auf Größe null setzen
+    if (cfg.xRange && o.isInstancedMesh) {const m4 = new THREE.Matrix4(), pp = new THREE.Vector3(), z0 = new THREE.Matrix4().makeScale(0, 0, 0); o.updateMatrixWorld(true);
+      for (let i = 0; i < o.count; i++) {o.getMatrixAt(i, m4); pp.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld); if (pp.x < cfg.xRange[0] || pp.x > cfg.xRange[1]) o.setMatrixAt(i, z0);}
+      o.instanceMatrix.needsUpdate = true; o.boundingBox = null; o.boundingSphere = null; continue;}
     if (o.isMesh && o.material && o.material.isShadowMaterial) {o.visible = false; continue;}
     if (cfg.board && o.isMesh && o.geometry.type === 'BoxGeometry' && Math.abs(o.geometry.parameters.width - cfg.board.w) < 0.01) {
       const P = o.geometry.parameters, w = cfg.board.x1 - cfg.board.x0, k = w / P.width;
@@ -44,7 +50,7 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
       continue;}
     box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(c);
     if (cfg.minY !== undefined && box.max.y < cfg.minY) {o.visible = false; hidden++; continue;}
-    if (c.x > cfg.hideX) {o.visible = false; hidden++; continue;}
+    if (c.x > (cfg.hideX ?? 99) || (cfg.xRange && (c.x < cfg.xRange[0] || c.x > cfg.xRange[1]))) {o.visible = false; hidden++; continue;}   // xRange: nur Teile mit Mitte in diesem Bereich bleiben stehen
     // flache Bodenschilder (Beschriftungen auf dem Weg) weglassen
     if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.rotation.x + Math.PI / 2) < 1e-3 && o.position.y < 0.03 && o.position.y > 0) {o.visible = false; hidden++;}
   }
@@ -62,7 +68,20 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
   let d = fitD();
   for (let k = 0; k < 4; k++) {const e = place(d), hh = d * Math.tan(cam.fov * Math.PI / 360), right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     tgt.addScaledVector(right, (e.x0 + e.x1) / 2 * hh).addScaledVector(up, (e.y0 + e.y1) / 2 * hh); d = fitD();}
-  const e = place(d); renderer.render(scene, cam); return {hidden, d: +d.toFixed(2), tgt: tgt.toArray().map(v => +v.toFixed(2)), ext: [e.x0, e.x1, e.y0, e.y1].map(v => +v.toFixed(3))};
+  const e = place(d);
+  // Seiten ohne Alpha-Kanal (z. B. gruene): einmal vor Schwarz und einmal vor Weiß rendern, Deckkraft aus dem Unterschied (Differenz-Freistellung)
+  if (cfg.matte || !renderer.getContextAttributes().alpha) {const grab = col => {renderer.setRenderTarget(null); renderer.setClearColor(col, 1); renderer.render(scene, cam);
+      const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d'); x.drawImage(renderer.domElement, 0, 0); return x.getImageData(0, 0, c.width, c.height);};
+    const B = grab(0x000000), Wt = grab(0xffffff), o = new ImageData(B.width, B.height), b = B.data, w = Wt.data, q = o.data;
+    for (let i = 0; i < b.length; i += 4) {const a = 1 - ((w[i] - b[i]) + (w[i + 1] - b[i + 1]) + (w[i + 2] - b[i + 2])) / 765;
+      if (a <= 0.002) {q[i + 3] = 0; continue;} for (let k = 0; k < 3; k++) q[i + k] = Math.min(255, b[i + k] / a); q[i + 3] = Math.round(255 * Math.min(1, a));}
+    const c = document.createElement('canvas'); c.width = o.width; c.height = o.height; c.getContext('2d').putImageData(o, 0, 0);
+    const s2 = document.createElement('canvas'); s2.width = S; s2.height = S; const x2 = s2.getContext('2d'); x2.imageSmoothingQuality = 'high'; x2.drawImage(c, 0, 0, S, S);
+    window.__matte = s2.toDataURL('image/png');}
+  else renderer.render(scene, cam);
+  return {hidden, d: +d.toFixed(2), tgt: tgt.toArray().map(v => +v.toFixed(2)), ext: [e.x0, e.x1, e.y0, e.y1].map(v => +v.toFixed(3))};
 }, {cfg, S, PR});
-await p.screenshot({path: out, omitBackground: true, clip: {x: 0, y: 0, width: S, height: S}});
+const matte = await p.evaluate(() => window.__matte || null);
+if (matte) fs.writeFileSync(out, Buffer.from(matte.split(',')[1], 'base64'));
+else await p.screenshot({path: out, omitBackground: true, clip: {x: 0, y: 0, width: S, height: S}});
 console.log('ok', name, out, JSON.stringify(info)); await b.close();
