@@ -1,0 +1,1384 @@
+{
+ "words": [
+  {
+   "text": "[serious]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.064
+  },
+  {
+   "text": "Die",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "AfD.",
+   "type": "word",
+   "start": 0.4,
+   "end": 1.44
+  },
+  {
+   "text": "[short",
+   "type": "word",
+   "start": 1.76,
+   "end": 1.787
+  },
+  {
+   "text": "pause]",
+   "type": "word",
+   "start": 1.8,
+   "end": 1.827
+  },
+  {
+   "text": "Was",
+   "type": "word",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "wäre,",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.36
+  },
+  {
+   "text": "wenn",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "regiert?",
+   "type": "word",
+   "start": 2.8,
+   "end": 3.52
+  },
+  {
+   "text": "[curious]",
+   "type": "word",
+   "start": 3.76,
+   "end": 3.856
+  },
+  {
+   "text": "Was",
+   "type": "word",
+   "start": 3.888,
+   "end": 3.92
+  },
+  {
+   "text": "könnte",
+   "type": "word",
+   "start": 4.0,
+   "end": 4.16
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.4
+  },
+  {
+   "text": "sofort",
+   "type": "word",
+   "start": 4.48,
+   "end": 4.88
+  },
+  {
+   "text": "ändern,",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.547
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 5.653,
+   "end": 5.76
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 5.88,
+   "end": 6.0
+  },
+  {
+   "text": "wäre",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "text": "blockiert?",
+   "type": "word",
+   "start": 6.36,
+   "end": 7.12
+  },
+  {
+   "text": "[explaining]",
+   "type": "word",
+   "start": 7.143,
+   "end": 7.234
+  },
+  {
+   "text": "Erst",
+   "type": "word",
+   "start": 7.257,
+   "end": 7.36
+  },
+  {
+   "text": "einmal",
+   "type": "word",
+   "start": 7.44,
+   "end": 7.6
+  },
+  {
+   "text": "bräuchte",
+   "type": "word",
+   "start": 7.68,
+   "end": 8.0
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "eine",
+   "type": "word",
+   "start": 8.213,
+   "end": 8.32
+  },
+  {
+   "text": "Mehrheit.",
+   "type": "word",
+   "start": 8.4,
+   "end": 9.2
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "Umfragen",
+   "type": "word",
+   "start": 9.44,
+   "end": 9.84
+  },
+  {
+   "text": "liegt",
+   "type": "word",
+   "start": 9.92,
+   "end": 10.08
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 10.12,
+   "end": 10.16
+  },
+  {
+   "text": "bei",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "rund",
+   "type": "word",
+   "start": 10.36,
+   "end": 10.56
+  },
+  {
+   "text": "achtundzwanzig",
+   "type": "word",
+   "start": 10.64,
+   "end": 11.2
+  },
+  {
+   "text": "Prozent,",
+   "type": "word",
+   "start": 11.28,
+   "end": 12.08
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "wären",
+   "type": "word",
+   "start": 12.28,
+   "end": 12.48
+  },
+  {
+   "text": "etwa",
+   "type": "word",
+   "start": 12.56,
+   "end": 12.8
+  },
+  {
+   "text": "zweihundert",
+   "type": "word",
+   "start": 12.88,
+   "end": 13.44
+  },
+  {
+   "text": "von",
+   "type": "word",
+   "start": 13.6,
+   "end": 13.76
+  },
+  {
+   "text": "sechshundertdreißig",
+   "type": "word",
+   "start": 13.84,
+   "end": 14.64
+  },
+  {
+   "text": "Sitzen.",
+   "type": "word",
+   "start": 14.72,
+   "end": 15.68
+  },
+  {
+   "text": "Kanzler",
+   "type": "word",
+   "start": 15.76,
+   "end": 16.16
+  },
+  {
+   "text": "wird",
+   "type": "word",
+   "start": 16.213,
+   "end": 16.32
+  },
+  {
+   "text": "aber",
+   "type": "word",
+   "start": 16.44,
+   "end": 16.56
+  },
+  {
+   "text": "nur,",
+   "type": "word",
+   "start": 16.64,
+   "end": 16.84
+  },
+  {
+   "text": "wer",
+   "type": "word",
+   "start": 16.88,
+   "end": 17.04
+  },
+  {
+   "text": "dreihundertsechzehn",
+   "type": "word",
+   "start": 17.12,
+   "end": 18.08
+  },
+  {
+   "text": "Stimmen",
+   "type": "word",
+   "start": 18.16,
+   "end": 18.4
+  },
+  {
+   "text": "bekommt,",
+   "type": "word",
+   "start": 18.52,
+   "end": 19.04
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 19.16,
+   "end": 19.28
+  },
+  {
+   "text": "alle",
+   "type": "word",
+   "start": 19.36,
+   "end": 19.52
+  },
+  {
+   "text": "anderen",
+   "type": "word",
+   "start": 19.64,
+   "end": 19.84
+  },
+  {
+   "text": "Fraktionen",
+   "type": "word",
+   "start": 19.92,
+   "end": 20.48
+  },
+  {
+   "text": "lehnen",
+   "type": "word",
+   "start": 20.56,
+   "end": 20.8
+  },
+  {
+   "text": "eine",
+   "type": "word",
+   "start": 20.88,
+   "end": 21.04
+  },
+  {
+   "text": "Zusammenarbeit",
+   "type": "word",
+   "start": 21.08,
+   "end": 21.76
+  },
+  {
+   "text": "ab.",
+   "type": "word",
+   "start": 21.84,
+   "end": 22.32
+  },
+  {
+   "text": "[explaining]",
+   "type": "word",
+   "start": 22.33,
+   "end": 22.37
+  },
+  {
+   "text": "Nehmen",
+   "type": "word",
+   "start": 22.38,
+   "end": 22.48
+  },
+  {
+   "text": "wir",
+   "type": "word",
+   "start": 22.533,
+   "end": 22.64
+  },
+  {
+   "text": "trotzdem",
+   "type": "word",
+   "start": 22.72,
+   "end": 23.04
+  },
+  {
+   "text": "an,",
+   "type": "word",
+   "start": 23.12,
+   "end": 23.253
+  },
+  {
+   "text": "es",
+   "type": "word",
+   "start": 23.307,
+   "end": 23.36
+  },
+  {
+   "text": "klappt.",
+   "type": "word",
+   "start": 23.44,
+   "end": 24.16
+  },
+  {
+   "text": "Laut",
+   "type": "word",
+   "start": 24.213,
+   "end": 24.32
+  },
+  {
+   "text": "ihrem",
+   "type": "word",
+   "start": 24.36,
+   "end": 24.56
+  },
+  {
+   "text": "Wahlprogramm",
+   "type": "word",
+   "start": 24.64,
+   "end": 25.2
+  },
+  {
+   "text": "will",
+   "type": "word",
+   "start": 25.28,
+   "end": 25.36
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 25.44,
+   "end": 25.52
+  },
+  {
+   "text": "AfD",
+   "type": "word",
+   "start": 25.56,
+   "end": 26.0
+  },
+  {
+   "text": "Asylanträge",
+   "type": "word",
+   "start": 26.08,
+   "end": 26.96
+  },
+  {
+   "text": "nur",
+   "type": "word",
+   "start": 27.013,
+   "end": 27.12
+  },
+  {
+   "text": "noch",
+   "type": "word",
+   "start": 27.24,
+   "end": 27.36
+  },
+  {
+   "text": "außerhalb",
+   "type": "word",
+   "start": 27.44,
+   "end": 27.84
+  },
+  {
+   "text": "Deutschlands",
+   "type": "word",
+   "start": 27.88,
+   "end": 28.24
+  },
+  {
+   "text": "prüfen",
+   "type": "word",
+   "start": 28.32,
+   "end": 28.56
+  },
+  {
+   "text": "lassen,",
+   "type": "word",
+   "start": 28.64,
+   "end": 29.12
+  },
+  {
+   "text": "zurück",
+   "type": "word",
+   "start": 29.16,
+   "end": 29.44
+  },
+  {
+   "text": "zur",
+   "type": "word",
+   "start": 29.48,
+   "end": 29.56
+  },
+  {
+   "text": "Atomkraft,",
+   "type": "word",
+   "start": 29.6,
+   "end": 30.56
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 30.6,
+   "end": 30.64
+  },
+  {
+   "text": "Sanktionen",
+   "type": "word",
+   "start": 30.72,
+   "end": 31.2
+  },
+  {
+   "text": "gegen",
+   "type": "word",
+   "start": 31.24,
+   "end": 31.36
+  },
+  {
+   "text": "Russland",
+   "type": "word",
+   "start": 31.44,
+   "end": 31.84
+  },
+  {
+   "text": "aufheben",
+   "type": "word",
+   "start": 31.96,
+   "end": 32.32
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 32.56,
+   "end": 32.72
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 32.8,
+   "end": 32.88
+  },
+  {
+   "text": "EU",
+   "type": "word",
+   "start": 32.96,
+   "end": 33.28
+  },
+  {
+   "text": "durch",
+   "type": "word",
+   "start": 33.32,
+   "end": 33.52
+  },
+  {
+   "text": "einen",
+   "type": "word",
+   "start": 33.6,
+   "end": 33.76
+  },
+  {
+   "text": "Bund",
+   "type": "word",
+   "start": 33.84,
+   "end": 34.08
+  },
+  {
+   "text": "europäischer",
+   "type": "word",
+   "start": 34.28,
+   "end": 34.72
+  },
+  {
+   "text": "Nationen",
+   "type": "word",
+   "start": 34.92,
+   "end": 35.2
+  },
+  {
+   "text": "ersetzen.",
+   "type": "word",
+   "start": 35.28,
+   "end": 36.08
+  },
+  {
+   "text": "[explaining]",
+   "type": "word",
+   "start": 36.103,
+   "end": 36.194
+  },
+  {
+   "text": "Manches",
+   "type": "word",
+   "start": 36.217,
+   "end": 36.4
+  },
+  {
+   "text": "davon",
+   "type": "word",
+   "start": 36.48,
+   "end": 36.72
+  },
+  {
+   "text": "ginge",
+   "type": "word",
+   "start": 36.8,
+   "end": 37.0
+  },
+  {
+   "text": "sofort.",
+   "type": "word",
+   "start": 37.04,
+   "end": 37.92
+  },
+  {
+   "text": "Waffenlieferungen",
+   "type": "word",
+   "start": 37.96,
+   "end": 38.72
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 38.76,
+   "end": 38.8
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 38.88,
+   "end": 38.92
+  },
+  {
+   "text": "Ukraine",
+   "type": "word",
+   "start": 38.96,
+   "end": 39.52
+  },
+  {
+   "text": "muss",
+   "type": "word",
+   "start": 39.6,
+   "end": 39.76
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 39.8,
+   "end": 39.84
+  },
+  {
+   "text": "Bundesregierung",
+   "type": "word",
+   "start": 39.92,
+   "end": 40.56
+  },
+  {
+   "text": "genehmigen,",
+   "type": "word",
+   "start": 40.68,
+   "end": 41.28
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 41.36,
+   "end": 41.44
+  },
+  {
+   "text": "könnte",
+   "type": "word",
+   "start": 41.467,
+   "end": 41.68
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 41.76,
+   "end": 41.84
+  },
+  {
+   "text": "also",
+   "type": "word",
+   "start": 41.96,
+   "end": 42.08
+  },
+  {
+   "text": "stoppen.",
+   "type": "word",
+   "start": 42.2,
+   "end": 42.96
+  },
+  {
+   "text": "Und",
+   "type": "word",
+   "start": 43.0,
+   "end": 43.04
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 43.12,
+   "end": 43.2
+  },
+  {
+   "text": "Russland-Sanktionen",
+   "type": "word",
+   "start": 43.32,
+   "end": 44.16
+  },
+  {
+   "text": "müssen",
+   "type": "word",
+   "start": 44.24,
+   "end": 44.56
+  },
+  {
+   "text": "alle",
+   "type": "word",
+   "start": 44.64,
+   "end": 44.8
+  },
+  {
+   "text": "EU-Staaten",
+   "type": "word",
+   "start": 44.88,
+   "end": 45.52
+  },
+  {
+   "text": "gemeinsam",
+   "type": "word",
+   "start": 45.6,
+   "end": 46.08
+  },
+  {
+   "text": "verlängern.",
+   "type": "word",
+   "start": 46.16,
+   "end": 46.64
+  },
+  {
+   "text": "[short",
+   "type": "word",
+   "start": 46.96,
+   "end": 47.006
+  },
+  {
+   "text": "pause]",
+   "type": "word",
+   "start": 47.029,
+   "end": 47.074
+  },
+  {
+   "text": "Ein",
+   "type": "word",
+   "start": 47.097,
+   "end": 47.12
+  },
+  {
+   "text": "Nein",
+   "type": "word",
+   "start": 47.2,
+   "end": 47.36
+  },
+  {
+   "text": "aus",
+   "type": "word",
+   "start": 47.44,
+   "end": 47.52
+  },
+  {
+   "text": "Berlin,",
+   "type": "word",
+   "start": 47.6,
+   "end": 48.24
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 48.28,
+   "end": 48.32
+  },
+  {
+   "text": "sie",
+   "type": "word",
+   "start": 48.4,
+   "end": 48.48
+  },
+  {
+   "text": "laufen",
+   "type": "word",
+   "start": 48.52,
+   "end": 48.72
+  },
+  {
+   "text": "aus.",
+   "type": "word",
+   "start": 48.8,
+   "end": 49.32
+  },
+  {
+   "text": "[serious]",
+   "type": "word",
+   "start": 49.74,
+   "end": 49.788
+  },
+  {
+   "text": "Vieles",
+   "type": "word",
+   "start": 49.804,
+   "end": 50.06
+  },
+  {
+   "text": "andere",
+   "type": "word",
+   "start": 50.14,
+   "end": 50.54
+  },
+  {
+   "text": "wäre",
+   "type": "word",
+   "start": 50.62,
+   "end": 50.86
+  },
+  {
+   "text": "blockiert.",
+   "type": "word",
+   "start": 51.02,
+   "end": 51.5
+  },
+  {
+   "text": "Das",
+   "type": "word",
+   "start": 51.9,
+   "end": 51.98
+  },
+  {
+   "text": "Grundgesetz",
+   "type": "word",
+   "start": 52.06,
+   "end": 52.7
+  },
+  {
+   "text": "lässt",
+   "type": "word",
+   "start": 52.74,
+   "end": 52.94
+  },
+  {
+   "text": "sich",
+   "type": "word",
+   "start": 52.993,
+   "end": 53.1
+  },
+  {
+   "text": "nur",
+   "type": "word",
+   "start": 53.14,
+   "end": 53.26
+  },
+  {
+   "text": "mit",
+   "type": "word",
+   "start": 53.34,
+   "end": 53.42
+  },
+  {
+   "text": "zwei",
+   "type": "word",
+   "start": 53.5,
+   "end": 53.66
+  },
+  {
+   "text": "Dritteln",
+   "type": "word",
+   "start": 53.82,
+   "end": 54.14
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 54.22,
+   "end": 54.3
+  },
+  {
+   "text": "Bundestag",
+   "type": "word",
+   "start": 54.38,
+   "end": 54.94
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 54.98,
+   "end": 55.02
+  },
+  {
+   "text": "Bundesrat",
+   "type": "word",
+   "start": 55.1,
+   "end": 55.58
+  },
+  {
+   "text": "ändern,",
+   "type": "word",
+   "start": 55.66,
+   "end": 56.3
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 56.34,
+   "end": 56.38
+  },
+  {
+   "text": "Menschenwürde",
+   "type": "word",
+   "start": 56.46,
+   "end": 57.1
+  },
+  {
+   "text": "gar",
+   "type": "word",
+   "start": 57.18,
+   "end": 57.26
+  },
+  {
+   "text": "nicht.",
+   "type": "word",
+   "start": 57.34,
+   "end": 57.9
+  },
+  {
+   "text": "Im",
+   "type": "word",
+   "start": 58.22,
+   "end": 58.3
+  },
+  {
+   "text": "Bundesrat",
+   "type": "word",
+   "start": 58.38,
+   "end": 58.94
+  },
+  {
+   "text": "hätte",
+   "type": "word",
+   "start": 58.98,
+   "end": 59.14
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 59.18,
+   "end": 59.26
+  },
+  {
+   "text": "AfD",
+   "type": "word",
+   "start": 59.34,
+   "end": 59.74
+  },
+  {
+   "text": "heute",
+   "type": "word",
+   "start": 59.82,
+   "end": 60.06
+  },
+  {
+   "text": "nur",
+   "type": "word",
+   "start": 60.14,
+   "end": 60.3
+  },
+  {
+   "text": "vier",
+   "type": "word",
+   "start": 60.38,
+   "end": 60.54
+  },
+  {
+   "text": "von",
+   "type": "word",
+   "start": 60.62,
+   "end": 60.86
+  },
+  {
+   "text": "neunundsechzig",
+   "type": "word",
+   "start": 60.9,
+   "end": 61.5
+  },
+  {
+   "text": "Stimmen.",
+   "type": "word",
+   "start": 61.58,
+   "end": 62.14
+  },
+  {
+   "text": "Abschiebungen",
+   "type": "word",
+   "start": 62.38,
+   "end": 63.02
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 63.1,
+   "end": 63.18
+  },
+  {
+   "text": "Rundfunkbeitrag",
+   "type": "word",
+   "start": 63.22,
+   "end": 64.06
+  },
+  {
+   "text": "sind",
+   "type": "word",
+   "start": 64.1,
+   "end": 64.22
+  },
+  {
+   "text": "Sache",
+   "type": "word",
+   "start": 64.26,
+   "end": 64.46
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 64.54,
+   "end": 64.62
+  },
+  {
+   "text": "Länder.",
+   "type": "word",
+   "start": 64.727,
+   "end": 65.02
+  },
+  {
+   "text": "Und",
+   "type": "word",
+   "start": 65.5,
+   "end": 65.58
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 65.62,
+   "end": 65.66
+  },
+  {
+   "text": "Atomkraftwerke",
+   "type": "word",
+   "start": 65.74,
+   "end": 66.62
+  },
+  {
+   "text": "werden",
+   "type": "word",
+   "start": 66.78,
+   "end": 67.02
+  },
+  {
+   "text": "längst",
+   "type": "word",
+   "start": 67.1,
+   "end": 67.34
+  },
+  {
+   "text": "abgebaut.",
+   "type": "word",
+   "start": 67.42,
+   "end": 67.98
+  },
+  {
+   "text": "[explaining]",
+   "type": "word",
+   "start": 68.3,
+   "end": 68.353
+  },
+  {
+   "text": "Im",
+   "type": "word",
+   "start": 68.367,
+   "end": 68.38
+  },
+  {
+   "text": "Kleinen",
+   "type": "word",
+   "start": 68.46,
+   "end": 68.86
+  },
+  {
+   "text": "zeigt",
+   "type": "word",
+   "start": 68.94,
+   "end": 69.1
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 69.18,
+   "end": 69.26
+  },
+  {
+   "text": "Sachsen-Anhalt.",
+   "type": "word",
+   "start": 69.3,
+   "end": 70.14
+  },
+  {
+   "text": "Dort",
+   "type": "word",
+   "start": 70.46,
+   "end": 70.62
+  },
+  {
+   "text": "regiert",
+   "type": "word",
+   "start": 70.7,
+   "end": 70.94
+  },
+  {
+   "text": "seit",
+   "type": "word",
+   "start": 71.02,
+   "end": 71.14
+  },
+  {
+   "text": "Dezember",
+   "type": "word",
+   "start": 71.18,
+   "end": 71.66
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 71.74,
+   "end": 71.82
+  },
+  {
+   "text": "erste",
+   "type": "word",
+   "start": 71.9,
+   "end": 72.22
+  },
+  {
+   "text": "AfD-Ministerpräsident,",
+   "type": "word",
+   "start": 72.3,
+   "end": 73.82
+  },
+  {
+   "text": "Ulrich",
+   "type": "word",
+   "start": 73.9,
+   "end": 74.14
+  },
+  {
+   "text": "Siegmund,",
+   "type": "word",
+   "start": 74.22,
+   "end": 74.86
+  },
+  {
+   "text": "ohne",
+   "type": "word",
+   "start": 74.94,
+   "end": 75.18
+  },
+  {
+   "text": "eigene",
+   "type": "word",
+   "start": 75.22,
+   "end": 75.5
+  },
+  {
+   "text": "Mehrheit.",
+   "type": "word",
+   "start": 75.58,
+   "end": 76.26
+  },
+  {
+   "text": "Eine",
+   "type": "word",
+   "start": 76.54,
+   "end": 76.7
+  },
+  {
+   "text": "Stelle",
+   "type": "word",
+   "start": 76.74,
+   "end": 76.94
+  },
+  {
+   "text": "für",
+   "type": "word",
+   "start": 77.02,
+   "end": 77.18
+  },
+  {
+   "text": "Remigration",
+   "type": "word",
+   "start": 77.26,
+   "end": 77.98
+  },
+  {
+   "text": "kann",
+   "type": "word",
+   "start": 78.06,
+   "end": 78.14
+  },
+  {
+   "text": "er",
+   "type": "word",
+   "start": 78.22,
+   "end": 78.3
+  },
+  {
+   "text": "selbst",
+   "type": "word",
+   "start": 78.38,
+   "end": 78.62
+  },
+  {
+   "text": "schaffen,",
+   "type": "word",
+   "start": 78.66,
+   "end": 79.26
+  },
+  {
+   "text": "für",
+   "type": "word",
+   "start": 79.3,
+   "end": 79.34
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 79.42,
+   "end": 79.5
+  },
+  {
+   "text": "Kündigung",
+   "type": "word",
+   "start": 79.54,
+   "end": 79.98
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 80.02,
+   "end": 80.06
+  },
+  {
+   "text": "Rundfunkverträge",
+   "type": "word",
+   "start": 80.1,
+   "end": 81.02
+  },
+  {
+   "text": "brauchte",
+   "type": "word",
+   "start": 81.1,
+   "end": 81.5
+  },
+  {
+   "text": "er",
+   "type": "word",
+   "start": 81.58,
+   "end": 81.66
+  },
+  {
+   "text": "aber",
+   "type": "word",
+   "start": 81.74,
+   "end": 81.82
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 81.9,
+   "end": 81.98
+  },
+  {
+   "text": "Stimmen",
+   "type": "word",
+   "start": 82.06,
+   "end": 82.3
+  },
+  {
+   "text": "des",
+   "type": "word",
+   "start": 82.38,
+   "end": 82.46
+  },
+  {
+   "text": "BSW.",
+   "type": "word",
+   "start": 82.54,
+   "end": 83.26
+  },
+  {
+   "text": "[warm]",
+   "type": "word",
+   "start": 83.5,
+   "end": 83.596
+  },
+  {
+   "text": "Welche",
+   "type": "word",
+   "start": 83.628,
+   "end": 83.74
+  },
+  {
+   "text": "Änderung",
+   "type": "word",
+   "start": 83.82,
+   "end": 84.14
+  },
+  {
+   "text": "hätte",
+   "type": "word",
+   "start": 84.22,
+   "end": 84.38
+  },
+  {
+   "text": "für",
+   "type": "word",
+   "start": 84.46,
+   "end": 84.62
+  },
+  {
+   "text": "dich",
+   "type": "word",
+   "start": 84.673,
+   "end": 84.78
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 84.86,
+   "end": 84.94
+  },
+  {
+   "text": "größten",
+   "type": "word",
+   "start": 85.02,
+   "end": 85.34
+  },
+  {
+   "text": "Folgen?",
+   "type": "word",
+   "start": 85.42,
+   "end": 86.14
+  },
+  {
+   "text": "Schreib",
+   "type": "word",
+   "start": 86.18,
+   "end": 86.3
+  },
+  {
+   "text": "es",
+   "type": "word",
+   "start": 86.38,
+   "end": 86.46
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 86.5,
+   "end": 86.54
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 86.58,
+   "end": 86.62
+  },
+  {
+   "text": "Kommentare.",
+   "type": "word",
+   "start": 86.7,
+   "end": 87.58
+  }
+ ],
+ "schnitt": {
+  "von": 49.5,
+  "bis": 52.56,
+  "delta": 3.06,
+  "hinweis": "Folgen-Satz entfernt (Wunsch 20.12.2026); Zeiten ab bis um delta verschoben"
+ }
+}

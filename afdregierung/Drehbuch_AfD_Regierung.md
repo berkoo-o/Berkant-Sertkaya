@@ -1,4 +1,4 @@
-# Was wäre, wenn die AfD Deutschland regieren würde? (Drehbuch, Stand 19.12.2026)
+# Was wäre, wenn die AfD Deutschland regieren würde? (Drehbuch, Stand 20.12.2026)
 
 Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–100 s, deshalb gekürzt: Klimaabkommen gestrichen, Sätze gestrafft), Sprecher Tom (ElevenLabs „Tom Magic“). Ton: sachlich und neutral, keine Wertung, keine Bilder echter Menschen. Das Video zeigt nur, was die AfD laut Programm will, was eine Regierung allein umsetzen könnte und was nicht. Menschen erscheinen nur als schlichte, gesichtslose Figuren.
 
@@ -10,36 +10,37 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 
 ## B Beste Hook mit Begründung
 
-- Gewählt vom Nutzer am 19.12.2026: Hook 2 (Empfehlung war Hook 1)
-- Stärkstes Bild: ein Pult mit Hebeln, das man sofort versteht und das durch das ganze Video trägt
-- Die Frage „welche gehen, welche sind blockiert“ gibt dem Video eine klare Gliederung und hält bis zum Schluss
-- Der Nachrichtenanker aus Hook 1 (Siegmund, 28 %) wandert in Mehrheits- und Schlussteil
-- Hook 3 bleibt der Wendepunkt in der Mitte (ein Nein aus Berlin)
+- Gewählt vom Nutzer am 20.12.2026: neue Hook „Die AfD. Was wäre, wenn sie regiert?“ (Wunsch: das Video beginnt mit „Die AfD.“, und dazu ein fesselndes Bild statt eines Gegenstands)
+- Einstieg A: dunkles Mosaik aus Sitzen, das in den ersten Sekunden die Worte „Die AfD.“ trägt und sich dann als Plenarsaal entpuppt
+- Danach weiche Überblendung ins helle Modellland wie beim Grünen-Video; das Modellland ist die gemeinsame Grundlage der Serie „Was wäre, wenn … regiert“, je Partei ändern sich nur die Farbakzente
+- Die Frage „Was ginge sofort, was wäre blockiert?“ gliedert das ganze Video und hält bis zum Schluss
 
-## C Drehbuch (Hook 2)
+## C Drehbuch (Take 1 ohne Folgen-Satz, 87,5 s Sprechzeit plus Outro)
 
-| Zeit (ca.) | Sprechertext | Bild |
+| Zeit (Sprechzeit) | Sprechertext | Bild |
 |---|---|---|
-| 0–6 s | Hook 2 | Nahaufnahme Hebelpult, Hand einer gesichtslosen Figur am ersten Hebel; Rückfahrt zeigt die ganze Reihe, einige Hebel mit Schlössern |
-| 6–21 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … etwa 200 von 630 … 316 …“ | Halbrund aus 630 Sitzpunkten, rund 200 füllen sich, rote Linie bei 316, Lücke bleibt sichtbar |
-| 21–36 s | „Laut ihrem Wahlprogramm will die AfD …“ | Hebelpult mit beschrifteten Hebeln: Asyl, Atomkraft, Russland-Sanktionen, EU |
-| 36–48 s | „Manches davon ginge sofort …“ | Zwei Hebel lassen sich umlegen (Waffenlieferungen, Sanktionen); Tisch mit 27 Plätzen, ein „Nein“ reicht, Kette der Sanktionen löst sich |
-| 48–51 s | „Wenn du solche Erklärungen öfter sehen willst, folg uns.“ | Kurzer „+ Folgen“-Hinweis an einem freien Platz |
-| 51–69 s | „Vieles andere wäre blockiert …“ | Hebel mit Schlössern: „2/3“, „4 von 69“, „Länder“, „Rückbau“; Kamera fährt am Pult entlang |
-| 69–83 s | „Im Kleinen sieht man das schon in Sachsen-Anhalt …“ | Deutschlandkarte aus 16 Länderplatten, Sachsen-Anhalt hebt sich als kleines Pult: Hebel „Remigration“ geht, Hebel „Rundfunk“ braucht einen zweiten Schlüssel |
-| 83–87 s | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über Pult, Halbrund und Karte; Titel mit der Frage, danach Outro |
+| 0–7,4 s | „Die AfD. Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?“ | Dunkles Sitzmosaik, große Zeile „Die AfD.“, Kamera hebt sich |
+| 7,4–7,9 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal im hellen Modellland |
+| 7,9–22,4 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 …“ | 630 Sitze, 200 blaue hüpfen auf, rote Schnur bei 316, die Lücke wird blass und leert sich |
+| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt durchs Modellland: Schild Asyl, Atomkraftwerk, Sanktionen am Güterzug, EU-Ring mit „Bund europäischer Nationen“ |
+| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Rüstungsbetrieb, Schranke schließt, Haken; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“; Signal grün, Zug fährt ab |
+| 49,4–52,6 s | – | Kleine Blase „Folgen“ rechts über dem TikTok-Profilbild (kein gesprochener Aufruf) |
+| 49,8–65,3 s | „Vieles andere wäre blockiert …“ | Häuser Grundgesetz (Siegel 2/3) und Menschenwürde (Siegel NIE), Bundesrat mit 16 Ländertabletts, nur Sachsen-Anhalt hat 4 blaue Stifte, Häuser Abschiebungen und Rundfunkbeitrag mit Siegel LÄNDER |
+| 65,3–68,3 s | „Und die Atomkraftwerke werden längst abgebaut.“ | AKW-Modell im Rückbau mit Kran, Siegel RÜCKBAU |
+| 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte, Sachsen-Anhalt hebt sich und wird blau; Landtag 39 von 83, rote Schnur bei 42; Stelle für Remigration mit Haken; 4 Sitze des BSW werden lila, 43 von 83 |
+| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über das ganze Modellland, Frage als Titel, danach Outro |
 
 ## D Sprechertext für Tom
 
-[curious] Stell dir vor, die AfD stellt morgen den Kanzler. [short pause] Welche Hebel könnte sie sofort umlegen, und welche wären blockiert?
+Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erklärungen öfter sehen willst, folg uns.“ ist seit dem 20.12.2026 herausgeschnitten (`voice/neu_take1_ohnefolgen.flac`, Schnitt 49,50–52,56 s), weil ein gesprochener Folgen-Aufruf zu viele Zuschauer abspringen lässt.
+
+[curious] Die AfD. [short pause] Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?
 
 [explaining] Erst einmal bräuchte sie eine Mehrheit. In Umfragen liegt sie bei rund achtundzwanzig Prozent, das wären etwa zweihundert von sechshundertdreißig Sitzen. Kanzler wird aber nur, wer dreihundertsechzehn Stimmen bekommt, und alle anderen Fraktionen lehnen eine Zusammenarbeit ab.
 
 [explaining] Nehmen wir trotzdem an, es klappt. Laut ihrem Wahlprogramm will die AfD Asylanträge nur noch außerhalb Deutschlands prüfen lassen, zurück zur Atomkraft, die Sanktionen gegen Russland aufheben und die EU durch einen Bund europäischer Nationen ersetzen.
 
 [explaining] Manches davon ginge sofort. Waffenlieferungen an die Ukraine muss die Bundesregierung genehmigen, sie könnte sie also stoppen. Und die Russland-Sanktionen müssen alle EU-Staaten gemeinsam verlängern. [short pause] Ein Nein aus Berlin, und sie laufen aus.
-
-[warm] Wenn du solche Erklärungen öfter sehen willst, folg uns.
 
 [serious] Vieles andere wäre blockiert. Das Grundgesetz lässt sich nur mit zwei Dritteln in Bundestag und Bundesrat ändern, die Menschenwürde gar nicht. Im Bundesrat hätte die AfD heute nur vier von neunundsechzig Stimmen. Abschiebungen und Rundfunkbeitrag sind Sache der Länder. Und die Atomkraftwerke werden längst abgebaut.
 
@@ -49,39 +50,35 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 
 ## E Szenenplan
 
-- Ein durchgehendes Modell auf einer Platte, drei Stationen in einer Reihe, ruhige Fahrten dazwischen, wenige lange Einstellungen
-- Einstieg: Nahaufnahme am Hebelpult (Hook 2), Rückfahrt über die ganze Hebelreihe
-- Station 1: Halbrund mit 630 Sitzpunkten, Mehrheitslinie 316, Umfragebalken 28 %
-- Station 2: langes Hebelpult: Programm-Hebel, zwei gehen, vier sind verschlossen; daneben kleiner Tisch mit 27 Plätzen für das EU-Veto
-- Station 3: Deutschlandkarte aus 16 Länderplatten, Sachsen-Anhalt hebt sich als Mini-Pult
-- Schluss: Totale über alle Stationen, Frage, Outro
-- Stil folgt nach der Hook-Wahl: drei Stiltests als Standbild plus kurze Bewegung (Vorschläge: helles Architekturmodell wie „Abschiebungen“, dunkler Kontrollraum mit leuchtenden Hebeln, Miniatur des Regierungsviertels im Tilt-Shift)
+- Einstieg A (`src/einstieg.js`): dunkles Sitzmosaik, 0–7,35 s
+- Überblendung 7,35–7,85 s: gleiche Kamera, auf den Plenarsaal im Modellland umgerechnet
+- Modellland (`src/land.js`), eine durchgehende Fahrt ohne Schnitt:
+- Platte P: Plenarsaal mit 630 Sitzen und Mehrheitsschnur
+- Landschaft L: Asyl, Atomkraftwerk, Güterzug mit Signal, Rüstungsbetrieb mit Schranke, EU-Ring mit 27 Stiften
+- Reihe R1: Häuser Grundgesetz und Menschenwürde, Bundesrat mit 16 Tabletts, Häuser Abschiebungen und Rundfunkbeitrag
+- Reihe R2: AKW im Rückbau, Deutschlandkarte, Stelle für Remigration auf Sachsen-Anhalt, Landtag mit 83 Sitzen
+- Schluss: Totale über alles, Frage, Outro
 
-## F Higgsfield-Prompts (nur falls Referenzbilder gebraucht werden, Kosten vorher nennen)
+## F Higgsfield-Prompts
 
-1. Start image: "Minimal architectural model of Germany made of 16 separate state tiles on a large matte board, one tile (Saxony-Anhalt) slightly raised and softly lit, clean warm grey materials, red only as a single accent, 9:16, tilt-shift, no text, no people." Motion: "One tile rises slowly while a slim bar grows beside the map."
-2. Start image: "Semicircular parliament model made of 630 small matte dots on a white board, about a third of them filled, a thin red line marking the majority, top-down 45 degree view, 9:16." Motion: "Dots fill row by row, the gap to the red line stays visible."
-3. Start image: "Long vintage railway signal-box lever frame as a clean product model, six large levers with small blank labels, two levers free, four levers locked with small brass padlocks, soft studio light, 9:16, no people." Motion: "Two levers are pulled smoothly, camera glides along the frame to the locked levers."
-4. Start image: "Small round conference table with 27 identical chairs on a white board, one chair highlighted, a thin chain on the table opening, minimal style, 9:16, no flags, no logos." Motion: "The chain opens link by link after the highlighted chair lights up."
+- Nicht genutzt: alles ist in Three.js gebaut, deshalb keine Kosten
 
 ## G Animation und Kamera
 
-- Länderplatten heben sich nur senkrecht, nichts schwenkt in Nachbarplatten
-- Sitzpunkte füllen sich reihenweise ohne Zoom, Zahl oben statt Kamerafahrt auf die Zahl
-- Hebel drehen über ihre eigene Achse, Schlösser hängen frei, nichts steckt im Pult
-- Kette löst sich Glied für Glied und fällt sanft auf den Tisch, kein Durchdringen
-- Kamera: wenige lange Fahrten (Karte → Halbrund → Pult → Karte), Match-Cuts über Form (leuchtende Platte → Sitzpunkt, Mehrheitslinie → Pultkante)
-- Detailaufnahmen (Schloss, Hebelgriff, Kette) mit geringer Tiefenschärfe, weiches Volumenlicht
-- Keine Parteilogos; AfD-Sitze im neutralen Hellblau der Wahlgrafiken, Rot nur für Mehrheitslinie und Akzente
-- Etiketten und 3D-Werte blenden vor Bildrand und Untertitelzeile aus, Fokuslicht folgt der Kamera
+- Eine durchgehende Kamerafahrt, Wechsel nur über die Überblendung nach dem Einstieg
+- Stifte und Sitze springen nur senkrecht auf, Farben wechseln weich, nichts durchdringt etwas
+- Siegel und Absperrband erscheinen um die blockierten Häuser, ohne in Wände zu ragen
+- Schranke klappt über die waagerechte Achse, der Zug fährt erst nach dem grünen Signal
+- Geringe Tiefenschärfe auf der jeweiligen Station, Fokuslicht folgt der Kamera
+- AfD-Sitze im neutralen Blau der Wahlgrafiken, BSW lila, Rot nur für Schnur, „Nein“ und Akzente; keine Parteilogos, keine echten Personen
+- „Folgen“-Blase: ploppt aus ihrer Spitze auf, nickt zweimal zum Profilbild, Plus wird zum Haken, blendet aus
 
 ## H Übergänge und Sounddesign
 
-- Whoosh (Nutzer-Sound `whoosh.mp3`) nur bei den drei Stationswechseln
-- Leises mechanisches Klacken nur bei den zwei Hebeln, die sich umlegen lassen
-- Kurzes Rasseln, wenn die Schlösser zu sehen sind, einmal, nicht bei jedem Hebel
-- Weiches „Pop“ beim „+ Folgen“-Hinweis
-- Musik wie zuletzt („Displaced“), Lautheit −14 LUFS
+- Whoosh (`paket-test/sfx_epidemic/whoosh.mp3`) nur bei der Überblendung und den großen Stationswechseln
+- Leises Klacken bei Schranke und Signal, weiches Pop bei der „Folgen“-Blase
+- Siegel: dezenter Stempel nur beim ersten und letzten Siegel
+- Musik „Displaced“, Lautheit −14 LUFS
 
 ## I Social-Texte
 

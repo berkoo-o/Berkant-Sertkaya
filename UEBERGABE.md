@@ -75,7 +75,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 - **Ziel:** möglichst schnell 10.000 Follower auf TikTok. Die ersten zwei Sekunden müssen packen, das Thema steht ganz vorn (zum Beispiel „Ordnungsruf im Bundestag.“).
 - **Qualität vor Menge** (seit 18.12.2026, dein Kanal wächst): lieber ein überzeugendes Video als mehrere schnelle. Claude arbeitet eigenständig, mit Prüf-Agenten, und der Einstieg muss der stärkste Teil sein.
 - **Länge:** normalerweise 60 bis 90 Sekunden. Kurze Videos mit 30 bis 45 Sekunden sind in Ordnung.
-- **Folgen-Aufruf:** Etwa in der Mitte sagt Tom kurz, dass man folgen soll, im Bild erscheint ein kleiner „Folgen“-Knopf (seit 18.12.2026).
+- **Folgen-Aufruf (seit 20.12.2026):** Tom sagt nichts mehr zum Folgen, weil dann zu viele Zuschauer abspringen. Etwa in der Mitte erscheint nur eine kleine „Folgen“-Blase rechts über dem TikTok-Profilbild (weiß, rotes Plus, Spitze zum Profilbild; Referenz `afdregierung/`).
 - **Schlussfrage:** Jedes Video endet mit einer Frage an die Zuschauer.
   - Bisher war das oft eine A/B-Frage (A Abzocke, B Sicherheit).
   - Beim Ordnungsruf und beim Israel-Video wolltest du stattdessen offen fragen: „Was ist eure Meinung? Schreibt es in die Kommentare.“
