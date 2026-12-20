@@ -128,7 +128,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 | Video | Ordner | Stand | Datei zum Hochladen |
 |---|---|---|---|
-| **Warum scheitern so viele Abschiebungen?** (Flughafenhalle als Modell, 92,8 s) | `abschiebung/` | **In Überarbeitung** (19.12.2026). Fallblatt-Tafel „59 %“, eine durchgehende Kamerafahrt durch die Halle (Spielsteine, Tore, 232.067 Koffer, Schreibtisch mit Stempel „AUSGESETZT“, Balken), Match-Cut durchs Fenster auf den Sammelflug (518.000 €, 33 + 75). Hook 1, Take 1, Musik „Displaced“, 60 fps. Nach deinem Feedback komplett überarbeitet (Kamera, Umriss, Karten, Figuren mit Uniform, Schreibtisch, Flugzeug, Ton); die neue Vorschau wird gerade gerendert und von Prüf-Agenten durchgesehen. PC-Auftrag pausiert, bis du „Go“ sagst. Thumbnail und Texte fertig. | noch keine |
+| **Warum scheitern so viele Abschiebungen?** (Flughafenhalle als Modell, 92,8 s) | `abschiebung/` | **Fertig** (19.12.2026). Fallblatt-Tafel „59 %“, eine durchgehende Kamerafahrt durch die Halle (Spielsteine, Tore, 232.067 Koffer, Schreibtisch mit Stempel „AUSGESETZT“, Balken), Match-Cut durchs Fenster auf den Sammelflug (518.000 €, 33 + 75). Hook 1, Take 1, Musik „Displaced“, 60 fps. Nach deinem Feedback komplett überarbeitet (Kamera, Umriss, Karten, Figuren mit Uniform, Schreibtisch, Flugzeug, Ton); danach von drei Prüf-Agenten durchgesehen, auf dem PC mit 60 fps gerendert, geprüft und geschickt. Thumbnail und Texte fertig. | `abschiebung/renders/Warum_scheitern_so_viele_Abschiebungen_mit_Musik.mp4` (zwei Teile, mit `cat` zusammensetzen) |
 | **Was wäre, wenn die AfD Deutschland regieren würde?** | `afdregierung/` | **Wartet auf dich** (19.12.2026): Drehbuch mit Faktencheck, Hook 2, Stimme in zwei Takes und drei Stiltests mit Hebelpult (`afdregierung/stiltest.html?s=1|2|3`: Architekturmodell, Kontrollraum bei Nacht, Weißes Studio). Du wählst Stil und Take (Empfehlung: Kontrollraum, Take 1). | noch keine |
 | **Ordnungsruf im Bundestag** (96,3 s) | `ordnungsruf/` | Fertig, Fassung 4 mit ganz neu gesprochener, ruhiger Stimme. Am 11.12. vom PC gerendert, geprüft und geschickt. | `ordnungsruf/renders/Ordnungsruf_im_Bundestag_mit_Musik.mp4`, für Facebook (88,3 s) `ordnungsruf/renders/Ordnungsruf_im_Bundestag_Facebook_mit_Musik.mp4` |
 | **Siegmunds 100-Tage-Plan** (93,6 s) | `hunderttage/` | Fertig, Fassung 3 mit neuem Einstieg und Flugzeug bei „Abschiebungen“. Geprüft und geschickt. Die 100 Tage enden um den 18.03.2027. | `hunderttage/renders/Siegmunds_100_Tage_Plan_mit_Musik.mp4` |
@@ -187,11 +187,11 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 
 1. **Israel:** fertig. Vor dem Hochladen die Social-Texte in `israel/social/Texte.md` noch einmal mit dem fertigen Video abgleichen.
 2. **Blitzer:** Die Stelle bei etwa 60 Sekunden korrigieren, wo die Ampel den Polizisten kurz verdeckt. Den Abschnitt neu rendern und einsetzen, prüfen und schicken.
-3. **Abschiebungen:** neue Vorschau ansehen und „Go“ geben, dann rendert dein PC (der Auftrag ist bis dahin pausiert).
+3. **Abschiebungen:** fertig. Hochladen mit den Texten aus `abschiebung/social/Texte.md`.
 4. **Ordnungsruf:** entscheiden, ob „Arschloch“ in der YouTube-Beschreibung ausgeschrieben bleibt.
 5. **Rundfunkverträge Sachsen-Anhalt:** fertig gerendert (17.12.2026, neu ohne Logo unten links), Thumbnail `rundfunk_la` und Texte fertig. Offen ist nur noch, wenn möglich, ein Abgleich der zwei nicht direkt belegten Punkte mit einem Artikel (wer dagegen stimmte, Termin 2029 oder 2030).
 6. **Epidemic Sound:** Seit dem 17.12.2026 meldet der Connector beim Herunterladen „keine Berechtigung“, auch bei früher genutzten Geräuschen. Bitte das Abo oder die Verbindung prüfen. Bis dahin nutzen die Videos nur Geräusche, die schon vorliegen (`israel/sfx/epidemic/`).
-7. **PC-Render und GitHub:** Am 19.12.2026 meldete dein PC beim Abschiebungen-Auftrag einen Fehler mit GitHub. Bitte schick ein Foto der Meldung, dann kann Claude `render-pc.mjs` gezielt anpassen.
+7. **PC-Render und GitHub:** erledigt. Der PC hat Abschiebungen am 19.12.2026 um 20:43 Uhr fehlerfrei gerendert und hochgeladen.
 8. **AfD-Regierung:** Stil und Take wählen.
 9. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
 
