@@ -93,7 +93,7 @@ const CUTS = SEG.slice(1).map(s => ({v: s.v0, to: s.name}));
 function fadeAt(v) {let fade = 0; for (const c of CUTS) {const d = Math.abs(v - c.v) / TL.fade; if (d < 1) fade = sm(1 - d);} return fade;}
 
 // ---------- Renderer (einer, die Module bekommen ihn übergeben) ----------
-const renderer = new THREE.WebGLRenderer({canvas: $('gl'), antialias: true, preserveDrawingBuffer: true});
+const renderer = new THREE.WebGLRenderer({canvas: $('gl'), antialias: true, preserveDrawingBuffer: true, alpha: new URLSearchParams(location.search).has('thumb')});   // ?thumb: durchsichtiger Hintergrund für thumbs/modell_render.mjs
 renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 // Jedes Modul darf den Renderer in create() einstellen (Belichtung, Schatten, Hintergrund). Der Rahmen merkt sich den Stand je Modul
 // und stellt ihn vor jedem render(t) wieder her, damit sich die beiden Module nicht gegenseitig verstellen.

@@ -1,15 +1,17 @@
 # Was wäre, wenn die Grünen allein regieren? (20.12.2026)
 
-TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschrift. Kurzfassung nach dem Wunsch vom 19.12.2026. Geprüft am 20.12.2026: In Berlin wird noch verhandelt (die Grünen stimmen am 16.01.2027 ab), deshalb stimmen „7 Länder“ und „31 von 69“.
+TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschrift. Kurzfassung nach dem Wunsch vom 19.12.2026 („zu viel Text“), Vorlage `afdverbot/social/Texte.md`.
+
+Vor dem Hochladen prüfen: In Berlin verhandeln SPD, Grüne und Linke über eine Koalition, der Vertrag soll am 4. Januar 2027 vorgestellt werden. Steht der neue Senat, regieren die Grünen in 8 Ländern mit 35 von 69 Stimmen im Bundesrat statt in 7 Ländern mit 31 Stimmen, und das Video ist an dieser Stelle veraltet.
 
 ## TikTok
 
 ```text
-Was wäre, wenn die Grünen allein regieren würden? 🏛️ Mindestlohn und Kohleausstieg gingen sofort, beim Tempolimit ist es umstritten, und manches bliebe trotzdem blockiert.
+Was wäre, wenn die Grünen allein regieren würden? 🌱 15 Euro Mindestlohn und der Kohleausstieg 2030 gingen sofort, die Schuldenbremse und das Wahlalter 16 wären trotzdem blockiert.
 
-Welche Änderung hätte für dich die größten Folgen? Schreib es in die Kommentare.
+Tempolimit, Mindestlohn oder Kohleausstieg: Was hätte für dich die größten Folgen?
 
-Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Umfragen Dez. 2026 · Stand: 20.12.2026
+Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, DAWUM · Stand: 20.12.2026
 
 #function #Grüne #Politik #Bundestag #Tempolimit
 ```
@@ -17,11 +19,11 @@ Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Umfragen Dez. 2026 ·
 ## Instagram
 
 ```text
-In Umfragen liegen die Grünen bei rund 15 Prozent, für eine eigene Mehrheit bräuchten sie 316 von 630 Sitzen. Selbst dann wären Schuldenbremse und Wahlalter 16 blockiert, denn dafür braucht es zwei Drittel in Bundestag und Bundesrat.
+Die Grünen stehen in Umfragen bei rund 15 Prozent, für eine eigene Mehrheit bräuchten sie 316 Sitze. Selbst dann ginge nicht alles: Für die Schuldenbremse und das Wahlalter 16 bräuchte es zwei Drittel in Bundestag und Bundesrat.
 
-Welche Änderung hätte für dich die größten Folgen? Schreib es in die Kommentare.
+Tempolimit, Mindestlohn oder Kohleausstieg: Was hätte für dich die größten Folgen?
 
-Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Umfragen Dez. 2026 · Stand: 20.12.2026
+Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, DAWUM · Stand: 20.12.2026
 
 #function #Grüne #Politik #Bundestag #Tempolimit
 ```
@@ -29,11 +31,11 @@ Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Umfragen Dez. 2026 ·
 ## Facebook
 
 ```text
-Tempo 130, 15 Euro Mindestlohn, Kohleausstieg 2030 und das Deutschlandticket für 49 Euro: Was davon könnten die Grünen mit eigener Mehrheit durchsetzen? Einiges ginge sofort, anderes bräuchte die Länder oder die EU.
+Was könnten die Grünen ändern, wenn sie allein im Bund regieren würden? Mindestlohn und Kohleausstieg ließen sich mit eigener Mehrheit regeln, beim Tempolimit ist umstritten, ob der Bundesrat zustimmen müsste. Über das Verbrenner-Aus entscheidet ohnehin die EU.
 
-Welche Änderung hätte für dich die größten Folgen? Schreib es in die Kommentare.
+Tempolimit, Mindestlohn oder Kohleausstieg: Was hätte für dich die größten Folgen?
 
-Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Umfragen Dez. 2026 · Stand: 20.12.2026
+Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, DAWUM · Stand: 20.12.2026
 
 #function #Grüne #Politik #Bundestag #Tempolimit
 ```
@@ -47,19 +49,19 @@ Was wäre, wenn die Grünen allein regieren würden?
 ## YouTube-Beschreibung
 
 ```text
-Mindestlohn und Kohleausstieg könnten die Grünen mit eigener Mehrheit sofort ändern, beim Tempolimit ist umstritten, ob der Bundesrat zustimmen muss. Schuldenbremse, Wahlalter 16 und Vermögensteuer bräuchten trotzdem die Länder.
+Die Grünen stehen in Umfragen bei rund 15 Prozent, das wären etwa 110 von 630 Sitzen. Wir nehmen trotzdem an, sie hätten die Mehrheit: 15 Euro Mindestlohn und der Kohleausstieg 2030 gingen per einfachem Bundesgesetz, beim Tempolimit ist das umstritten. Die Schuldenbremse und das Wahlalter 16 ließen sich nur mit zwei Dritteln in Bundestag und Bundesrat ändern.
 
-Welche Änderung hätte für dich die größten Folgen? Schreib es in die Kommentare.
+Tempolimit, Mindestlohn oder Kohleausstieg: Was hätte für dich die größten Folgen?
 
-Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz, Bundesrat, Umfragen Dez. 2026 (DAWUM) · Stand: 20.12.2026
+Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz (Art. 38, 63, 79, 105, 115), DAWUM, Bundesrat · Stand: 20.12.2026
 
-#function #Grüne #Politik #Bundestag #Tempolimit #Mindestlohn #Bundesrat #Deutschland
+#function #Grüne #Politik #Bundestag #Tempolimit #Mindestlohn #Schuldenbremse #Deutschland
 ```
 
 ## Angepinnter Kommentar
 
 ```text
-Welche Änderung hätte für dich die größten Folgen? 🏛️ Beim Tempolimit ist übrigens umstritten, ob der Bundesrat zustimmen müsste.
+Tempolimit, Mindestlohn oder Kohleausstieg: Was hätte für dich die größten Folgen? Bleib bitte sachlich. 🌱 Ob das Tempolimit die Zustimmung des Bundesrats braucht, ist unter Fachleuten umstritten.
 
 Quellen: Regierungsprogramm der Grünen 2025, Grundgesetz · Stand: 20.12.2026 #function
 ```
