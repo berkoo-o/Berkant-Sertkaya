@@ -66,7 +66,7 @@ def build(w, h, spp):
     for x in (-1.5, -.5, .5, 1.5): box('bar', (.06, 26, .13), (x, -4, 7.2), cream, .01)
     for sx in (-1, 1): box('beam', (.16, 26, .55), (sx * (XW - 1.62), -4, 7.0), cream, .02)
     # Bilderrahmen an der Rückwand und den Seiten
-    framed('p7', plates.dubai, -2.55, YB, 2.75, 0, 1.35, gold); framed('bl', plates.newyork, 2.55, YB, 2.75, 0, 1.35, gold)
+    framed('p7', plates.dubai, -2.1, YB, 3.72, 0, 1.35, gold); framed('bl', plates.newyork, 2.1, YB, 3.72, 0, 1.35, gold)
     for sx, fn in ((-1, plates.bund01), (1, plates.zurich)): framed(f's{sx}', fn, sx * XW, 1.6, 2.6, -sx * math.pi/2, 1.5, gold)
     for sx, fn in ((-1, plates.japan), (1, plates.california)): framed(f't{sx}', fn, sx * XW, -1.4, 2.6, -sx * math.pi/2, 1.5, gold)
     # Podest und Bär
@@ -77,8 +77,9 @@ def build(w, h, spp):
     for x in (-88, 28*2): 
         q = cyl('rod', .028, .16, (x * WB / 310 * 1.0, .1, .90), brass, bevel=.004)
     # Vorhangstange
-    ZS = 3.62; YC = -.62; cyl('stange', .026, 4.5, (0, YC, ZS), brass, rot=(0, math.pi/2, 0))
+    ZS = 3.62; YC = -.62; ST = link(bpy.data.objects.new('zug', None)); n0 = set(bpy.data.objects); cyl('stange', .026, 4.5, (0, YC, ZS), brass, rot=(0, math.pi/2, 0))
     for sx in (-1, 1): cyl('seil', .008, 3.6, (sx * 2.0, YC, ZS + 1.8), brass, verts=12); bpy.ops.mesh.primitive_uv_sphere_add(radius=.05, location=(sx * 2.28, YC, ZS), segments=24, ring_count=12); bpy.context.object.data.materials.append(brass)
+    for o in set(bpy.data.objects) - n0: o.parent = ST       # Stange wird nach dem Fall an den Seilen aus dem Bild gezogen
     # Seide
     CW, CH, nx, ny = 4.2, 3.28, 130, 100; r = np.random.RandomState(1); X = np.linspace(-CW/2, CW/2, nx); Z = np.linspace(0, -CH, ny); co = np.zeros((ny, nx, 3))
     fold = lambda x: .050 * np.sin(x * 10.5 + .7 * np.sin(x * 2.3)) + .018 * np.sin(x * 23 + 1.3)
@@ -119,7 +120,7 @@ def build(w, h, spp):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     sub = silk.modifiers.new('sub', 'SUBSURF'); sub.levels = sub.render_levels = 1
     # Besucher
-    fa, ka = figure('fa', F['a']); fa.scale = (5,) * 3; fa.location = (-1.38, -3.4, 0); fa.rotation_euler = (0, 0, math.pi - .22); fb, kb = figure('fb', F['b']); fb.location = (1.46, -2.9, 0); fb.rotation_euler = (0, 0, math.pi + .24); fb.scale = (5.2,) * 3
+    fa, ka = figure('fa', F['a']); fa.scale = (5,) * 3; fa.location = (-1.55, -3.4, 0); fa.rotation_euler = (0, 0, math.pi - .22); fb, kb = figure('fb', F['b']); fb.location = (1.36, -2.9, 0); fb.rotation_euler = (0, 0, math.pi + .24); fb.scale = (5.2,) * 3
     fw, kw = figure('fw', F['w']); fw.scale = (4.9,) * 3; fw.hide_render = True   # liefe hinter dem Schild durch und verwirrte
     # Licht
     world('hall', .10, rot=.6); area('sky1', (0, -2, 6.9), (0, -2, 0), 3.4, 330, (.80, .90, 1), size_y=10)
@@ -132,9 +133,9 @@ def build(w, h, spp):
         # Spaziergängerin hinten: geht ruhig von links nach rechts vor der Rückwand
         v = 1.05; xw = -3.3 + v * t; fw.location = (xw, 3.2, 0); fw.rotation_euler = (0, 0, math.pi/2); ph = (xw / 1.32) % 1 * 16; i = int(ph); u = ph - i
         for j, k in enumerate(kw): k.value = (1 - u) if j + 1 == i else u if j + 1 == i + 1 else 0
-        pos = spline([(0, (-.55, -9.6, 1.55)), (REL, (-.18, -8.7, 1.60)), (4.3, (.42, -7.0, 1.62)), (DUR, (.95, -6.35, 1.66))], t); tgt = spline([(0, (0, 0, 2.62)), (REL, (0, 0, 2.55)), (4.3, (0, 0, 2.36)), (DUR, (0, 0, 2.34))], t)
-        look(cam, pos, tgt, 0, (0, .05, 1.8))
-    MOV = [bl, fa, fb, fw, cam]
+        pos = spline([(0, (-.62, -9.75, 1.55)), (REL, (-.36, -8.7, 1.60)), (4.3, (-.10, -7.15, 1.62)), (DUR, (0, -6.6, 1.64))], t); tgt = spline([(0, (0, 0, 2.62)), (REL, (0, 0, 2.55)), (4.3, (0, 0, 2.36)), (DUR, (0, 0, 2.34))], t)
+        ST.location = (0, 0, 3.0 * s5(REL + .10, REL + 1.75, t)); look(cam, pos, tgt, 0, (0, .05, 1.8))
+    MOV = [bl, fa, fb, fw, ST, cam]
     def keys(f):
         for o in MOV: o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion' if o is cam else 'rotation_euler', frame=f)
         for l in (bl, ky, ky2, sky): l.data.keyframe_insert('energy', frame=f)

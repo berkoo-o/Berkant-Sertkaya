@@ -6,10 +6,12 @@ BW, BH, BD = 3.4, 1.9, .42      # Stein: Breite, Höhe, Tiefe
 def path(s):
     """S-Kurve; s = Bogenlänge → (x, y, Richtung)"""
     return P_X(s), P_Y(s), P_A(s)
-_y = np.linspace(-40, 60, 6000); _x = 2.35 * np.sin(_y * .150) * (1 / (1 + np.exp(-(_y - 1.5) * .9))); _s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(_x), np.diff(_y)))]); _s -= np.interp(0, _y, _s); _a = np.arctan2(np.gradient(_x), np.gradient(_y))
+_y = np.linspace(-40, 60, 6000); _q = np.where(_y < 10.47, _y, np.where(_y < 18, 10.47, _y - 7.53)); _g = np.gradient(1.6 * np.sin(_y * .150) * (1 / (1 + np.exp(-(_y - 1.5) * .9))), _y)
+_g = gaussian_filter(np.interp(_q, _y, _g), 40); _x = np.concatenate([[0], np.cumsum((_g[1:] + _g[:-1]) / 2 * np.diff(_y))]); _x -= np.interp(0, _y, _x)      # flache S-Kurve; die letzten zwei Steine stehen auf gerader Strecke und damit parallel
+_s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(_x), np.diff(_y)))]); _s -= np.interp(0, _y, _s); _a = np.arctan2(np.gradient(_x), np.gradient(_y))
 P_X = lambda s: float(np.interp(s, _s, _x)); P_Y = lambda s: float(np.interp(s, _s, _y)); P_A = lambda s: float(np.interp(s, _s, _a))
 ORDER = [('dubai', '#ff4d2e'), ('japan', '#ffc21a'), ('zurich', '#3f6bff'), ('bear', '#ff6fb0'), ('bundeswehr', '#19b89c'), ('california', '#ffb000'), ('bund01', '#8a4dff'), ('newyork', '#ff4d2e')]
-LASTGAP = 1.25
+LASTGAP = 1.60
 GAP = 1.95
 def build(w, h, spp):
     s = reset(w, h, spp); r = np.random.RandomState(3)
@@ -31,10 +33,10 @@ def build(w, h, spp):
     B = []; cols = {}
     for i, (nm, c) in enumerate(ORDER):
         last = i == len(ORDER) - 1; k = 1.0 if not last else 1.12
-        im, mk = plates.ALL[nm](); wmm, hmm = im.width / PX, im.height / PX; m = cols.setdefault(c, mat('c' + c, c, .28, 0, coat=.6))
+        im, mk = plates.ALL[nm](); wmm, hmm = im.width / PX, im.height / PX; m = cols.setdefault(c, mat('c' + c, c, .34, 0, coat=.4))
         b = box(f'B{i}', (BW * k, BD * (1 if not last else 1.9), BH * k), (0, 0, 0), m, .09, 5)
         f = (BW * k - .26) / wmm * 100; f = min(f, (BH * k - .26) / hmm * 100); q = 2; a = np.asarray(im.resize((im.width // q, im.height // q), Image.LANCZOS)) / 255.
-        pm = bpy.data.materials.get('pl_' + nm) or plate_mat('pl_' + nm, a, rough=.26, coat=.5)
+        pm = bpy.data.materials.get('pl_' + nm) or plate_mat('pl_' + nm, a, rough=.46, coat=.12)
         if nm == 'japan' and not pm.get('glow'):    # Leuchtschild: grüne Zeichen glimmen
             pm['glow'] = 1; nt = pm.node_tree; bb = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = img_to_blender(np.asarray(mk.resize((mk.width // q, mk.height // q))) / 255., 'jm', 'Non-Color'); mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = 1.1; nt.links.new(ti.outputs[0], mm.inputs[0]); nt.links.new(mm.outputs[0], bb.inputs['Emission Strength']); bb.inputs['Emission Color'].default_value = srgb('#19d36b')
         p = sheet(f'P{i}', wmm, hmm, 9, mask_height(np.asarray(mk) / 255., 2.0, .8), [pm, bpy.data.materials.get('al') or mat('al', '#d5d9de', .25, 1.)], res=1.6, thick=1.6)
@@ -93,23 +95,28 @@ def build(w, h, spp):
     ti = Image.new('RGB', (300, 460), (255, 152, 34)); d = ImageDraw.Draw(ti); d.rectangle([0, 0, 300, 86], fill=(24, 26, 32)); f1 = ImageFont.truetype(f'{D}/font_IT800.ttf', 40); d.text((150, 43), 'STRAFZETTEL', font=ImageFont.truetype(f'{D}/font_IT800.ttf', 38), fill=(255, 255, 255), anchor='mm'); d.text((150, 175), '$', font=ImageFont.truetype(f'{D}/font_IT800.ttf', 120), fill=(24, 26, 32), anchor='mm')
     for q in range(5): d.rectangle([34, 270 + q*34, 266 - (q % 3)*44, 282 + q*34], fill=(120, 62, 8))
     tm = bpy.data.materials.new('zettel'); nt, bb = nodes(tm); tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img_to_blender(np.asarray(ti) / 255., 'zt'); nt.links.new(tx.outputs[0], bb.inputs['Base Color']); bb.inputs['Roughness'].default_value = .6
-    ZT = []; end = len(B) - 1; lx, ly, la = path(end * GAP + LASTGAP); rz = np.random.RandomState(11)
-    for i in range(64):
-        n = 7; v = []; fc = []; zw, zh = .46, .70; cu = rz.uniform(.05, .14) * rz.choice([-1, 1])
+    # Zettel fallen nur hinter dem Schild (das Wort bleibt frei), halten Abstand voneinander und bleiben am Boden flach liegen
+    ZT = []; end = len(B) - 1; lx, ly, la = path(end * GAP + LASTGAP); rz = np.random.RandomState(11); ca, sa = math.cos(la), math.sin(la); TG = np.arange(2.0, DUR + .2, .05)
+    def zpos(z, t):
+        o, sx, dp, t0, v, ph, om, am = z; a = t - t0; h = 7.9 - v * a; aa = min(max(a, -2), (7.9 - .05) / v); return sx + .25 * am * math.sin(om[0] * aa * 2 + ph[0]), dp + .4 * am * math.sin(om[1] * aa * 2 + ph[1]), max(h, .05), aa
+    TR = []
+    for i in range(46):
+        n = 7; v = []; zw, zh = .46, .70; cu = rz.uniform(.05, .14) * rz.choice([-1, 1])
         for a in range(n):
             for b_ in range(2): v.append(((b_ - .5) * zw, (a/(n-1) - .5) * zh, cu * math.sin(a/(n-1) * math.pi)))
         fc = [(2*a, 2*a+1, 2*a+3, 2*a+2) for a in range(n-1)]; me = bpy.data.meshes.new('z'); me.from_pydata(v, [], fc); uv = me.uv_layers.new(name='UVMap')
         for l in me.loops: q = l.vertex_index; uv.data[l.index].uv = (q % 2, (q // 2)/(n-1))
-        me.polygons.foreach_set('use_smooth', np.ones(n-1, bool)); me.materials.append(tm); o = link(bpy.data.objects.new('z', me)); side = rz.uniform(-3.1, 3.1); dep = rz.uniform(-2.9, -.95) if abs(side) < 2.35 else rz.uniform(-2.9, 1.5)
-        ZT.append((o, side, dep, rz.uniform(2.75, 5.0), rz.uniform(2.4, 3.6), rz.uniform(0, 6.28, 4), rz.uniform(.8, 1.8, 3), rz.uniform(.15, .45)))
-    ca, sa = math.cos(la), math.sin(la)
-    ZT = [(o, sx, dp, 5.30 + 1.05 * ((i * .618) % 1) - (7.6 - 3.3) / v if abs(sx) < 2.5 else t0 - .25, v, ph, om, am) for i, (o, sx, dp, t0, v, ph, om, am) in enumerate(ZT)]   # vor dem Schild erst nach „Und zwar das hier“
-    ZT = [(o, sx, .95 + 2.2 * ((i * .37) % 1), 2.35 + 2.0 * ((i * .731) % 1), v, ph, om, am) if i % 5 in (0, 2) else (o, sx, dp, t0, v, ph, om, am) for i, (o, sx, dp, t0, v, ph, om, am) in enumerate(ZT)]   # ein Teil rieselt früher, hinter dem Schild
+        me.polygons.foreach_set('use_smooth', np.ones(n-1, bool)); me.materials.append(tm); o = link(bpy.data.objects.new('z', me)); best = None
+        for k in range(160):
+            z = (o, rz.uniform(-3.4, 3.4), rz.uniform(1.0, 3.6), 2.15 + 3.75 * (i + rz.rand()) / 46, rz.uniform(2.3, 3.4), rz.uniform(0, 6.28, 4), rz.uniform(.8, 1.7, 3), rz.uniform(.2, .5)); tr = np.array([zpos(z, t)[:3] for t in TG]); m = min([float(np.linalg.norm(tr - u, axis=1).min()) for u in TR] or [9])
+            if best is None or m > best[0]: best = (m, z, tr)
+            if m > .95: break
+        ZT.append(best[1]); TR.append(best[2])
+    print('Zettel, kleinster Abstand', round(min(float(np.linalg.norm(TR[a] - TR[b], axis=1).min()) for a in range(46) for b in range(a)), 2), flush=True)
     def tickets(t):
-        for o, sx, dp, t0, v, ph, om, am in ZT:
-            a = t - t0; z = 7.6 - v * a; rest = z < .62; z = max(z, .62); aa = min(a, (7.6 - .62) / v); wob = am * math.sin(om[0] * aa * 2 + ph[0]); X = sx + wob * (.5 if abs(sx) < 2.4 else .25); Y = dp + am * .5 * math.sin(om[1] * aa * 2 + ph[1])
-            if abs(X) < 2.45: Y = min(Y, -.95) if dp < 0 else max(Y, .95)
-            o.location = (lx + X*ca + Y*sa, ly - X*sa + Y*ca, z if a > 0 else 30); o.rotation_euler = (.9 + .8 * math.sin(om[1] * aa * 2.2 + ph[2]), .7 * math.sin(om[2] * aa * 2 + ph[3]), ph[0] + aa * om[0] * .6)
+        for z in ZT:
+            o, sx, dp, t0, v, ph, om, am = z; X, Y, h, aa = zpos(z, t); fl = cl((h - .05) / .9)
+            o.location = (lx + X*ca + Y*sa, ly - X*sa + Y*ca, h); o.rotation_euler = ((.9 + .8 * math.sin(om[1] * aa * 2.2 + ph[2])) * fl, .7 * math.sin(om[2] * aa * 2 + ph[3]) * fl, ph[0] + aa * om[0] * .6)
     # Licht: harte Sonne, blauer Himmel
     world(None, .95, color='#7cc8ff'); su = bpy.data.lights.new('sun', 'SUN'); su.energy = 3.6; su.angle = math.radians(1.2); su.color = (1, .93, .80); so = link(bpy.data.objects.new('sun', su)); so.rotation_euler = (math.radians(48), math.radians(8), math.radians(-38))
     s.view_settings.view_transform = 'Khronos PBR Neutral'; s.view_settings.look = 'None'; s.view_settings.exposure = .08; area('fr', (0, -8, 7), (0, 4, 1), 6, 90, (1, .96, .92))
@@ -126,10 +133,10 @@ def build(w, h, spp):
             prev[i] = q; b.location = m.translation; b.rotation_quaternion = q
         yc = car_y(t); car.location = (x0, yc, .02); car.rotation_euler = (0, 0, 0)
         for t_ in WH: t_.rotation_euler = (-(yc) / .31, math.pi/2, 0)
-        tickets(t); q = float(np.interp(t, ts, wv)); end = len(B) - 1; k = s5(2.7, 4.35, t); sc = q - 3.6 - .75 * ss(.7, 1.7, t); x, y, an = path(sc); xt, yt, at = path(q + 1.5)
-        lx, ly, la = path(end * GAP + LASTGAP)
-        p0 = Vector((x * .8, y - 1.4 + .6 * ss(0, 1.2, t), 3.9)); xq, yq, _ = path(q + .1); xa = p0.x + (xq - p0.x) * (yt - p0.y) / max(1., yq - p0.y); t0 = Vector((lerp(xt * .92, xa, .8 * ss(.2, 1.1, t)), yt, .75)); d = Vector((-math.sin(-la), math.cos(-la), 0)); p1 = Vector((lx, ly, 0)) - d * lerp(6.7, 6.0, ss(4.0, DUR, t)) + Vector((0, 0, 2.9)); t1 = Vector((lx, ly, 2.0))
-        look(cam, p0.lerp(p1, k), t0.lerp(t1, k), 0, Vector((xt, yt, .9)).lerp(Vector((lx, ly, 1.1)) - d * .5, k))
+        tickets(t); q = float(np.interp(t, ts, wv)); end = len(B) - 1; k = s5(1.9, 4.3, t); w0 = 1 - ss(.1, 1.25, t); sc = q - 3.6 - .75 * ss(.7, 1.7, t); x, y, an = path(sc); xt, yt, at = path(q + 1.5)
+        lx, ly, la = path(end * GAP + LASTGAP); FZ = Vector((*path((end - 1) * GAP - .3)[:2], .45))
+        p0 = Vector((x * .8 - .2 * w0, y - 1.4 - .8 * w0 + .6 * ss(0, 1.2, t), 3.9)); xq, yq, _ = path(q + .1); xa = p0.x + (xq - p0.x) * (yt - p0.y) / max(1., yq - p0.y); t0 = Vector((lerp(xt * .92, xa, .8 * ss(.2, 1.1, t)) - .2 * w0, yt, .75 + .25 * w0)); d = Vector((-math.sin(-la), math.cos(-la), 0)); p1 = Vector((lx, ly, 0)) - d * lerp(6.85, 6.6, ss(3.6, DUR, t)) + Vector((0, 0, 3.1)); t1 = Vector((lx, ly, 2.0))
+        look(cam, p0.lerp(p1, k), t0.lerp(t1, k), 0, Vector((xt, yt, .9)).lerp(FZ, ss(2.2, 2.9, t)).lerp(Vector((lx, ly, 1.1)) - d * .5, s5(4.32, 4.82, t)))   # Schärfe springt erst mit „das hier“ auf BLANK
     MOV = B + [car, cam]
     def keys(f):
         for o in MOV: o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=f)

@@ -10,9 +10,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 .t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-1.8px;max-width:920px;text-shadow:0 3px 22px rgba(0,0,0,.5);text-wrap:balance}
 .t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25;opacity:.94}
 .n{position:absolute;left:76px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:136px;line-height:1;letter-spacing:-4px;white-space:nowrap;text-shadow:0 3px 22px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
-.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 .12em 0 0}.n i.r{margin:0 0 0 .1em}
+.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 .2em 0 0}.n i.f{margin-right:0}.n i.r{margin:0 0 0 .24em}.n b{display:inline-block;text-align:right}
 #subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
-#sub{display:inline-block;max-width:900px;font-weight:400;font-size:43px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:43px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
 #src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .t,.n{opacity:0}
 </style><img id="bg"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div>
@@ -20,22 +20,23 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 // Textebene der drei Stiltests (durchsichtig über den Blender-Bildern). setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein.
 const C = {
  A: { c: '6,7,12', a: [.86, .92], src: 'Quelle: Guinness World Records · Modell vereinfacht',
-  blocks: [{ k: 't', a: -1, b: 1.62, h: 'Das teuerste Kennzeichen der Welt' }, { k: 'n', a: 1.70, b: 99, h: '<i>fast</i><b>0</b><i class="r">Mio. €</i><small>55 Millionen Dirham, versteigert 2023 in Dubai</small>', num: [1.72, 2.5, 14] }],
-  sub: [[-.2, 3.95, 'Dieses Stück Blech hat fast 14 Millionen Euro gekostet.'], [4.12, 6.1, 'Darauf stehen nur zwei Zeichen.']] },
+  blocks: [{ k: 't', a: -1, b: 1.62, h: 'Das teuerste Kennzeichen der Welt' }, { k: 'n', a: 1.70, b: 99, h: '<i class="f">fast</i><b style="min-width:calc(2ch - 8px)">0</b><i class="r">Mio. €</i><small>55 Millionen Dirham, versteigert 2023 in Dubai</small>', num: [1.72, 2.5, 14] }],
+  sub: [[-.2, 1.16, 'Dieses Stück Blech'], [1.2, 3.95, 'hat fast 14 Millionen Euro gekostet.'], [4.12, 6.1, 'Darauf stehen nur zwei Zeichen.']] },
  B: { c: '8,8,12', a: [.72, .86], src: 'Quelle: CBC · Modell vereinfacht',
-  blocks: [{ k: 't', a: -1, b: 2.26, h: 'Das hier ist ein Nummernschild' }, { k: 't', a: 2.72, b: 99, h: 'Das Eisbär-Schild<small>Northwest Territories, Kanada, seit 1970</small>' }],
+  blocks: [{ k: 't', a: -1, b: 1.74, h: 'Das hier ist ein Nummernschild' }, { k: 't', a: 2.10, b: 99, h: 'Echt zugelassen<small>Northwest Territories, Kanada, seit 1970</small>' }],
   sub: [[-.2, 2.5, 'Dieses Kennzeichen sieht aus wie ein Eisbär.'], [2.66, 5.4, 'Und in Kanada hängt es wirklich an Autos.']] },
- C: { c: '8,24,56', a: [.60, .80], src: 'Quelle: Newser, November 2026 · Modell vereinfacht',
-  blocks: [{ k: 't', a: -1, b: 1.30, h: 'Die ungewöhnlichsten Kennzeichen' }, { k: 'n', a: 1.38, b: 99, h: '<i>über</i><b>0</b><small>fremde Strafzettel wegen dieses Wortes</small>', num: [1.40, 2.3, 400] }],
+ C: { c: '8,24,56', a: [.72, .92], m: .75, a0: [.48, .10, .52], src: 'Quelle: Newser, November 2026 · Modell vereinfacht',
+  blocks: [{ k: 't', a: -1, b: 1.30, h: 'Welches davon sammelt fremde Strafzettel?' }, { k: 'n', a: 1.38, b: 99, h: '<i>über</i><b style="min-width:calc(3ch - 12px)">0</b><small>fremde Strafzettel<span id="w"> wegen dieses Wortes</span></small>', num: [1.40, 2.3, 400] }],
   sub: [[-.2, 4.08, 'Eines dieser Kennzeichen hat über 400 fremde Strafzettel kassiert.'], [4.22, 5.6, 'Und zwar das hier.']] } };
 const P = new URLSearchParams(location.search), S = C[P.get('c') || 'A'], $ = i => document.getElementById(i);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3);
-$('shade').style.background = `linear-gradient(to bottom,rgba(${S.c},${S.a[0]}) 0,rgba(${S.c},${S.a[0] * .82}) 330px,rgba(${S.c},${S.a[0] * .4}) 490px,rgba(${S.c},0) 640px),linear-gradient(to top,rgba(${S.c},${S.a[1]}) 0,rgba(${S.c},${S.a[1] * .86}) 330px,rgba(${S.c},${S.a[1] * .5}) 480px,rgba(${S.c},0) 640px)`;
-$('src').textContent = S.src; const EL = S.blocks.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e });
+const shade = A1 => $('shade').style.background = `linear-gradient(to bottom,rgba(${S.c},${S.a[0]}) 0,rgba(${S.c},${S.a[0] * .82}) 330px,rgba(${S.c},${S.a[0] * .4}) 490px,rgba(${S.c},0) 640px),linear-gradient(to top,rgba(${S.c},${A1}) 0,rgba(${S.c},${A1 * .86}) 330px,rgba(${S.c},${A1 * (S.m || .5)}) 480px,rgba(${S.c},0) 640px)`;
+shade(S.a[1]); $('src').textContent = S.src; const EL = S.blocks.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e });
 window.setT = t => {
+  if (S.a0) shade(S.a0[0] + (S.a[1] - S.a0[0]) * ss(S.a0[1], S.a0[2], t)); if ($('w')) $('w').style.opacity = ss(4.26, 4.6, t);
   S.blocks.forEach((b, i) => { const a = b.a < 0 ? 1 : ss(b.a, b.a + .26, t), z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = a * z; EL[i].style.transform = `translateY(${(1 - (b.a < 0 ? 1 : out((t - b.a) / .4))) * 26 - (1 - z) * 14}px)`;
     if (b.num) EL[i].querySelector('b').textContent = Math.round(b.num[2] * out((t - b.num[0]) / (b.num[1] - b.num[0]))) });
   const s = S.sub.find(s => t >= s[0] - .06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - .06, s[0] + .1, t), 1 - ss(s[1] - .12, s[1], t)) : 0;
 };
-window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '400 43px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
+window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '500 43px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
 </script>
