@@ -194,7 +194,7 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 5. **Rundfunkverträge Sachsen-Anhalt:** fertig gerendert (17.12.2026, neu ohne Logo unten links), Thumbnail `rundfunk_la` und Texte fertig. Offen ist nur noch, wenn möglich, ein Abgleich der zwei nicht direkt belegten Punkte mit einem Artikel (wer dagegen stimmte, Termin 2029 oder 2030).
 6. **Epidemic Sound:** Seit dem 17.12.2026 meldet der Connector beim Herunterladen „keine Berechtigung“, auch bei früher genutzten Geräuschen. Bitte das Abo oder die Verbindung prüfen. Bis dahin nutzen die Videos nur Geräusche, die schon vorliegen (`israel/sfx/epidemic/`).
 7. **PC-Render und GitHub:** erledigt. Der PC hat Abschiebungen am 19.12.2026 um 20:43 Uhr fehlerfrei gerendert und hochgeladen.
-8. **AfD-Regierung:** Der Auftrag ist eingetragen. Klicke doppelt auf „function. rendern“; sobald dein PC das Video hochgeladen hat, prüft Claude es und schickt es dir. Thumbnail (`afdregierung/social/Thumbnail_afdreg.png`) und Texte (`afdregierung/social/Texte.md`) sind fertig.
+8. **AfD-Regierung:** Der Auftrag ist eingetragen, und zusätzlich rendert die Cloud (etwa 6 Stunden, seit 21.12.2026, 15:12 UTC). Schneller geht es über deinen PC: doppelt auf „function. rendern“ klicken oder in der Claude-App die Sitzung auf dem PC öffnen und schreiben, dass sie `afdregierung` rendern soll (etwa 30 Minuten). Was zuerst fertig ist, prüft Claude und schickt es dir. Thumbnail (`afdregierung/social/Thumbnail_afdreg.png`) und Texte (`afdregierung/social/Texte.md`) sind fertig.
 9. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
 
 ## 9. Ideenspeicher
