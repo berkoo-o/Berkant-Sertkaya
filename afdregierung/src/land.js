@@ -574,7 +574,7 @@ let CORD, CORDL, PG;
   for (const s of [-1, 1]) add(PG, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), (WT + 0.1) / 2, PCZ + 0.03);
   const fl = []; for (let i = 0; i <= 48; i++) {const a = i / 48 * PI; fl.push([PCX - Math.cos(a) * (PR0 - PDR / 2), PCZ - Math.sin(a) * (PR0 - PDR / 2)]);}
   const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(PG, slab(fl, 0, 0.012), fm); add(PG, new THREE.BoxGeometry(3.3, 0.03, 1.15), fm, PCX, 0.015, PCZ + 0.62);
-  const PM = M.gips;   // Präsidium, Pult und Bänke in hellem Gips (dunkel auf dunkel war kaum zu erkennen)
+  const PM = DARK ? keep(std('#8e8a83', {roughness: 0.86})) : M.gips;   // Präsidium, Pult und Bänke: im dunklen Studio mattes Mittelgrau (Gips glühte unter dem Kuppellicht wie eine Lampe)
   add(PG, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, 0.08, PCZ + 0.74); add(PG, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, 0.25, PCZ + 0.8);   // Präsidium
   add(PG, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, 0.18, PCZ + 0.2);                                                                           // Rednerpult
   for (const s of [-1, 1]) {const o = add(PG, rbox(0.62, 0.18, 0.2, 0.014), PM, PCX + s * 1.2, 0.102, PCZ + 0.78); o.rotation.y = -s * 0.14;}   // Regierungs- und Bundesratsbank neben dem Präsidium (wie im Bundestag)
@@ -699,7 +699,7 @@ const LCX = 33.0, LCZ = 4.3, LROWS = 5, LR0 = 0.72, LDR = 0.19, LRO = LR0 + LDR 
     for (let i = 0; i < nR[k]; i++) {const ang = tb + (i + 0.5) / nR[k] * (PI - t0 - tb); LSEATS.push({x: LCX - r * Math.cos(ang), y: ltY(k), z: LCZ - r * Math.sin(ang), ang, k});}}
   LSEATS.sort((p, q) => p.ang - q.ang || p.k - q.k);}
 const LTM = pins(pinG(0.052, 0.16), LSEATS.length), LCB = PI / 2;
-let LCORD, LCORDL;
+let LCORD, LCORDL; const LSIGN = [];
 {const tone = DARK ? keep(std('#2a3142', {roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide})) : std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.34;
   const pts = [new THREE.Vector2(LRO + 0.07, 0), new THREE.Vector2(LRO + 0.07, WT), new THREE.Vector2(LRO, WT)];
   for (let k = LROWS - 1; k >= 0; k--) {const y = ltY(k) - G; pts.push(new THREE.Vector2(LR0 + LDR * (k + 0.5), y), new THREE.Vector2(LR0 + LDR * (k - 0.5), y));}
@@ -717,12 +717,12 @@ let LCORD, LCORDL;
   for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.026, 12, 8), M.steel, q.x, q.y, q.z);
   const d = B.clone().sub(A); LCORDL = d.length(); const cg = new THREE.CylinderGeometry(0.022, 0.022, 1, 10); cg.translate(0, 0.5, 0); LCORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z);
   LCORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
-  const sg = grp(scene, LCX, G + WT + 0.2, LCZ - LRO - 0.035); sg.rotation.x = -0.35;   // Namensschild über der Rückwand (die Schnur endet darunter), leicht zur Kamera geneigt
-  for (const s of [-1, 1]) add(scene, new THREE.BoxGeometry(0.035, 0.24, 0.035), M.grey, LCX + s * 0.4, G + WT + 0.12, LCZ - LRO - 0.035);
+  const sg = grp(scene, LCX, G + WT + 0.2, LCZ - LRO - 0.035); sg.rotation.x = -0.35; LSIGN.push(sg); LSIGN.base = V3(LCX, G + WT, LCZ - LRO - 0.035);   // Namensschild über der Rückwand (die Schnur endet darunter), leicht zur Kamera geneigt
+  for (const s of [-1, 1]) LSIGN.push(add(scene, new THREE.BoxGeometry(0.035, 0.24, 0.035), M.grey, LCX + s * 0.4, G + WT + 0.12, LCZ - LRO - 0.035));
   boardMesh(sg, 1.1, 0.32, tex(1040, 288, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'Landtag', IT8, 170, w - 110); c.fillText('Landtag', w / 2, 200);}), 0, 0.16, 0, 0.025);
 }
 
-const LTFAB = scene.children.slice(LT0).filter(o => o !== LCORD);
+const LTFAB = scene.children.slice(LT0).filter(o => o !== LCORD && !LSIGN.includes(o));
 const D4 = KIDS();
 // ================= Details auf den drei Modellplatten: Plätze, Straßen, Häuser, Grün, Verkehr =================
 // Alles Unbewegte wird eingefärbt gesammelt und am Ende zu einem einzigen Netz verschmolzen; Bäume und Fahrzeuge sind Instanzen.
@@ -896,7 +896,7 @@ const KEYS = [...HK,                                                            
   K(66.7, 29.2, 0.75, 1.1, -4, 31, 14.4, 0.0010), K(68.0, 29.3, 0.75, 1.1, -3.5, 31.5, 13.9, 0.0010),                                        //   Atomkraft im Rückbau, mittig
   K(69.5, 33.4, 0.2, -1.4, -2, 50, 25.5, 0.0006), K(70.4, 33.35, 0.2, -1.25, -1.5, 50.5, 25.0, 0.0006),                                      // 5 Sachsen-Anhalt
   K(72.2, 33.0, 0.25, 3.0, 0, 59, 17.3, 0.0007), K(75.0, 33.0, 0.2, 3.3, 0, 60, 16.2, 0.0008),                                               //   erst kippen, dann wächst der Landtag: 39 von 83, Schnur bei 42
-  K(77.0, 33.35, 0.45, 0.1, 0, 54, 22.4, 0.0006), K(80.4, 33.4, 0.45, 0.2, 0, 54.5, 21.7, 0.0006),                                         //   Stelle für Remigration: Karte oben, Landtag unten in einem Bild (kein Schwenk durch die Untertitel)
+  K(77.0, 33.6, 0.45, -2.1, 0, 55, 14.0, 0.0008), K(80.0, 33.6, 0.45, -2.25, 0, 55.5, 13.3, 0.0008),                                        //   Stelle für Remigration: Nahaufnahme Sachsen-Anhalt (der Landtag bleibt unten aus dem Bild)
   K(82.0, 33.0, 0.2, 3.4, 0, 60, 16.0, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 15.6, 0.0008),                                            //   AfD und BSW: 43
   // 6 Schluss: ruhiger Kran hoch und zurück über Sachsen-Anhalt (statt Rückflug zur Totale, Prüfung 21.12.2026)
   K(87.8, 31.9, 0.3, 0.95, -6, 54, 34, 0.0003), K(91.44, 31.8, 0.3, 0.85, -7.5, 54.5, 35.6, 0.0003)];
@@ -987,7 +987,8 @@ function setT(t) {
   TRUCK.position.x = TRUCK.userData.x0 + 0.34 * (1 - eio(seg(t, 39.6, 41.9))); TRUCK.userData.lamp.emissiveIntensity = 1.6 * smooth(seg(t, 38.6, 39.4));   // Lkw rollt zur Ausfahrt, Schranke schließt vor ihm
   setSankt(seg(t, E.frei, E.frei + 0.62));
   if (DARK) {grow(WFAB, eio(seg(t, 37.25, 38.15))); grow(AKFAB, eio(seg(t, E.akw - 0.85, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 71.55, 72.45)));
-    const dl = smooth(seg(t, 70.5, 71.6)) * (1 - smooth(seg(t, 75.2, 76.6))) + smooth(seg(t, 80.2, 81.6));   // Karte gedimmt, solange der Landtag im Blick ist (auch in der Totale, dort steht die Frage darüber)
+    {const k = Math.max(pop(t, 72.55, 0.4), 1e-3), b = LSIGN.base; for (const o of LSIGN) {const u = o.userData; u.p0 ??= o.position.clone(); o.visible = k > 2e-3; o.scale.setScalar(k); o.position.copy(u.p0).sub(b).multiplyScalar(k).add(b);}}
+    const dl = smooth(seg(t, 70.5, 71.6)) * (1 - smooth(seg(t, 75.2, 76.6))) + smooth(seg(t, 79.9, 81.3));   // Karte gedimmt, solange der Landtag im Blick ist (auch in der Totale, dort steht die Frage darüber)
     for (const m of LANDM) if (m !== STM) m.material.color.copy(m.userData.c0).multiplyScalar(1 - 0.85 * dl);}   // Schranke schließt vor dem Lkw mit den Kisten
   // Ring der 27: alle werden gold (verlängern), Deutschland zuletzt; dann wird Deutschland rot („Nein“) und die übrigen verblassen (laufen aus)
   {const fade = smooth(seg(t, E.frei, E.frei + 0.7));
