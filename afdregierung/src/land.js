@@ -325,7 +325,7 @@ const ROTORS = [];
     add(g, new THREE.CylinderGeometry(0.14, 0.16, 0.035, 24), M.gips, 0, 0.0175, 0);
     add(g, new THREE.CylinderGeometry(0.036, 0.078, TH, 24), M.gips, 0, TH / 2, 0);
     add(g, nac, M.gips, 0, TH + 0.04, -0.02); add(g, hub, M.white, 0, TH + 0.04, 0.235);
-    const r = add(g, rot, M.white, 0, TH + 0.04, 0.25); ROTORS.push({r, ph});});}
+    const r = add(g, rot, M.white, 0, TH + 0.04, 0.25); ROTORS.push({r, ph, g});});}
 
 DROP.push(...scene.children.slice(D1));
 // ---------- Ring der 27 EU-Staaten (Kartonscheibe über den Feldern, runder Tisch in der Mitte; die Stifte folgen unten) ----------
@@ -1061,6 +1061,7 @@ const grow = (list, r) => {if (list.H === undefined) {const B = new THREE.Box3()
 function setT(t) {
   // Landschaft: Verkehr, Windräder; der Güterzug steht am roten Signal, bis die Sanktionen auslaufen
   driveAll(t); driveCity(t); for (const o of ROTORS) o.r.rotation.z = o.ph - t * 1.5;
+  ROTORS[3].g.visible = !(t > 42.6 && t < 60.5); ROTORS[2].g.visible = !(t > 31.0 && t < 60.5);   // das Windrad vor dem EU-Ring stünde in der Aufsicht im Vordergrund vor Schild und Ring, das zweite zöge bei der Fahrt zum Grundgesetz hinter dem Titel vorbei; beide verschwinden und kommen wieder, während sie samt Schatten außerhalb des Bildes liegen (Kraftwerk bzw. Werkstor, Bundesrat)
   {const b = trainB(t), p = Wp(RA, b); TRAIN.position.set(p[0], 0, p[1]); for (const w of WAG) {const bw = b + w.position.z; w.scale.setScalar(Math.max(1e-4, smooth(clamp(Math.min(bw - TB0 - 0.62, TB1 - 0.62 - bw) / 0.25)))); w.visible = w.scale.x > 1e-3;}}
   {const g = smooth(seg(t, E.frei, E.frei + 0.25)); SIGR.emissiveIntensity = 2.4 * (1 - g); SIGG.emissiveIntensity = 2.4 * g;}
   // Vorhaben: Schilder ploppen auf; Haken-Fähnchen für das, was ginge
@@ -1071,7 +1072,7 @@ function setT(t) {
   setSankt(seg(t, E.frei, E.frei + 0.62));
   if (DARK) {grow(WFAB, eio(seg(t, 36.7, 38.1))); grow(AKFAB, eio(seg(t, E.akw - 0.85, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 70.9, 72.4)));
     {const k = Math.max(pop(t, 72.5, 0.4), 1e-3), b = LSIGN.base; for (const o of LSIGN) {const u = o.userData; u.p0 ??= o.position.clone(); o.visible = k > 2e-3; o.scale.setScalar(k); o.position.copy(u.p0).sub(b).multiplyScalar(k).add(b);}}
-    const dl = Math.max(smooth(seg(t, 71.0, 72.2)), 1 - smooth(seg(t, 67.9, 69.3)));   // Karte dunkel, bis die Kamera zu ihr fährt (sie lenkte am Kraftwerk ab), und wieder, sobald der Landtag im Blick ist (auch in der Totale)
+    const dl = Math.max(smooth(seg(t, 70.55, 71.45)), 1 - smooth(seg(t, 67.9, 69.3)));   // Karte dunkel, bis die Kamera zu ihr fährt (sie lenkte am Kraftwerk ab), und wieder, sobald der Landtag im Blick ist (auch in der Totale)
     for (const m of LANDM) if (m !== STM) m.material.color.copy(m.userData.c0).multiplyScalar(1 - 0.85 * dl);}   // Schranke schließt vor dem Lkw mit den Kisten
   // Ring der 27: alle werden gold (verlängern), Deutschland zuletzt; dann wird Deutschland rot („Nein“) und die übrigen verblassen (laufen aus)
   {for (let i = 0; i < EUN; i++) {const [kg, bg] = turn(t, E.eu27 + (i ? i - 1 : 26) * 0.053); tmpC2.copy(C_EU).lerp(C_GOLD, kg); let bp = bg;
@@ -1101,7 +1102,7 @@ function setT(t) {
   BRP.forEach((p, i) => {const [kg, bp] = p.gr ? turn(t, E.st4 + p.q * 0.07) : [0, 0]; setPin(BRM, i, p.x, G + 0.07 + TRAYS[p.tr].lift, p.z, kg, C_N, bp);}); done(BRM);
   // Karte: Sachsen-Anhalt hebt sich und wird blau; darauf erscheint die Stelle für Remigration, das Fähnchen folgt
   {const k = eio(seg(t, E.st, E.st + 0.9)); STM.position.y = G + 0.05 + 0.012 + 0.34 * k; STM.material.color.copy(ST0).lerp(STC, smooth(seg(t, E.st + 0.15, E.st + 0.8)));
-    STM.material.color.multiplyScalar(1 - 0.85 * (1 - smooth(seg(t, 67.9, 69.3)))); show(STW, pop(t, E.stelle)); show(STS.fg, pop(t, E.haken3, 0.36)); STS.fl.scale.x = Math.max(1e-3, back(seg(t, E.haken3 + 0.14, E.haken3 + 0.56)));}
+    STM.material.color.multiplyScalar((1 - 0.85 * (1 - smooth(seg(t, 67.9, 69.3)))) * (1 - 0.62 * smooth(seg(t, 71.3, 71.9)) * (1 - smooth(seg(t, 73.3, 73.9))))); show(STW, pop(t, E.stelle)); show(STS.fg, pop(t, E.haken3, 0.36)); STS.fl.scale.x = Math.max(1e-3, back(seg(t, E.haken3 + 0.14, E.haken3 + 0.56)));}   // beim Schwenk zum Landtag wandert die Karte unter den Titel: so lange ist auch Sachsen-Anhalt gedimmt (wieder hell, sobald es oben aus dem Bild ist)
   // Landtag: 39 Stifte der AfD werden von rechts blau, die Schnur zeigt die Mehrheit 42, dann kommen die 4 des BSW dazu (43)
   LSEATS.forEach((s, i) => {let bp = 0; tmpC2.copy(C_N);
     if (i >= 44) {const [kg, b] = turn(t, E.landtag + (82 - i) * 0.03); tmpC2.lerp(C_G, kg); bp = b;}

@@ -28,7 +28,7 @@ const TL = {
     [17.1, 22.3, 'num',   '316', 'Stimmen braucht die Kanzlerwahl'],
     [24.15, 35.9, 'title', 'Was die AfD will', 'laut Wahlprogramm 2025'],
     [38.5, 43.5, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
-    [43.8, 49.6, 'title', 'Russland-Sanktionen', 'verlängern nur alle 27 EU-Staaten zusammen'],
+    [44.9, 49.6, 'title', 'Russland-Sanktionen', 'verlängern nur alle 27 EU-Staaten zusammen'],
     [49.8, 53.44, 'title', 'Vieles wäre blockiert'],
     [53.44, 56.34, 'num',   '2/3', 'in Bundestag und Bundesrat'],
     [56.34, 58.24, 'title', 'Menschenwürde', 'unabänderlich, Artikel 79 Grundgesetz'],

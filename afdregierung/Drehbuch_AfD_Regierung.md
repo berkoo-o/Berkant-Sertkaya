@@ -76,6 +76,7 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 - Kraftwerk, Rüstungsbetrieb und Landtag schieben sich ganz aus dem Boden (keine Stauchung, nichts schwebt); Pop nur mit leichtem Nachfedern
 - Werkstor als Nahaufnahme: Lkw rollt mit Scheinwerfern an, Schranke schließt bei „stoppen“, danach springt die rote Plakette „Stopp“ auf das Schild; EU-Ring: nach dem „Nein“ erlöschen die übrigen 26 Stifte als Welle
 - Lichtwelle über die 200 AfD-Sitze bei „200 von 630“
+- Titel „Russland-Sanktionen“ erst nach der Ankunft am EU-Ring (44,9 s Sprechzeit); die zwei Windräder am Ring sind von 31,0 bzw. 42,6 bis 60,5 s ausgeblendet (geschaltet wird nur außerhalb des Bildes), damit nichts vor Ring, Schild oder Titel dreht; die Karte wird ab 70,55 s dunkel, bevor sie beim Schwenk zum Landtag unter den Titel wandert
 - Titel nie über bewegten Schildern; der Landtag wächst erst nach dem Neigen, nie in der Untertitelzone, sein Namensschild klappt erst danach auf der Rückwand auf
 - Stifte und Sitze springen nur senkrecht auf, Farben wechseln weich, nichts durchdringt etwas
 - Siegel und Absperrband erscheinen um die blockierten Häuser, ohne in Wände zu ragen
