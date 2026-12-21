@@ -20,16 +20,16 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 
 | Zeit (Sprechzeit) | Sprechertext | Bild |
 |---|---|---|
-| 0–7,4 s | „Die AfD. Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?“ | Dunkles Sitzmosaik, ab Bild 0 große Zeile „Die AfD.“ mit „Was wäre, wenn sie regiert?“ darunter; die Buchstaben heben sich mit einer Lichtwelle, Kamera fährt vom ersten Bild an zurück |
-| 7,4–7,9 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal, die Modellwelt blendet um ihn herum ein, Kuppellicht bleibt |
-| 7,9–22,4 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 …“ | Plenarsaal frontal und ganz im Bild: Mittelgang öffnet sich, Saalwand und mattgraues Pult wachsen aus dem Boden, Bänke neben dem Präsidium, 200 blaue Sitze heben sich mit einer Lichtwelle, rote Schnur bei 316, die Lücke pulsiert blass, die übrigen Fraktionen dimmen ab; bei „es klappt“ füllt sich die Lücke hypothetisch |
-| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt über die Landschaftsplatte: Schild Asyl an der Autobahn, dann zurück auf das Atomkraftwerk, das sich aus dem Boden schiebt, mit Schild Sanktionen am Bahnhof (Asyl bleibt im Bild), danach EU-Ring mit „statt EU – Bund europäischer Nationen“ |
-| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Titel „Ginge sofort“; Bogen um den EU-Ring zum Rüstungsbetrieb, der sich aus dem Boden schiebt, Lkw mit Kisten rollt mit Licht an, die Schranke schließt vor ihm, Haken; Titel „Russland-Sanktionen“; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“; Fahrt zurück zum Schild „Sanktionen“: das Schloss springt auf, Haken darüber, Signal auf Grün, der Zug fährt an |
-| 53,5–56,6 s | – | Kleine Blase „Folgen“ rechts über dem TikTok-Profilbild während des ruhigen Halts am Grundgesetz (kein gesprochener Aufruf) |
-| 49,8–65,3 s | „Vieles andere wäre blockiert …“ | Bogen über die Landschaftsplatte (Überblick mit Haken und „Nein“) zu den Häusern Grundgesetz (Siegel 2/3) und Menschenwürde (Siegel NIE), Bundesrat mit 16 Ländertabletts, nur Sachsen-Anhalt hat 4 blaue Stifte, Häuser Abschiebungen und Rundfunkbeitrag mit Siegel LÄNDER |
-| 65,3–68,3 s | „Und die Atomkraftwerke werden längst abgebaut.“ | AKW-Modell im Rückbau mit Kran, Siegel RÜCKBAU |
-| 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte, Sachsen-Anhalt hebt sich und wird blau; die Kamera neigt sich, dann wächst der Landtag vor der Karte aus dem Boden, die Karte dunkelt ab; 39 von 83, rote Schnur bei 42; Nahaufnahme Sachsen-Anhalt mit der Stelle für Remigration und Haken; zurück zum Landtag; 4 Sitze des BSW werden lila, 43 von 83 |
-| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über alle vier Platten mit LED-Kante, Frage als großer Titel, danach Outro |
+| 0–6,9 s | „Die AfD. Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?“ | Dunkles Sitzmosaik, ab Bild 0 große Zeile „Die AfD.“ mit „Was wäre, wenn sie regiert?“ darunter; die Buchstaben heben sich mit einer Lichtwelle, Kamera fährt vom ersten Bild an zurück |
+| 6,55–7,05 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal, die Modellwelt blendet um ihn herum ein, Kuppellicht bleibt |
+| 7,1–24,3 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 … Nehmen wir trotzdem an, es klappt.“ | Plenarsaal: Saalwand und mattgraues Pult wachsen aus dem Boden; Nahfahrt auf den blauen Block, 200 Sitze heben sich mit einer Lichtwelle; Detail an der roten Schnur bei 316, im Mittelgang liegt eine Treppe; Totale frontal bei „lehnen ab“, die übrigen Fraktionen dimmen ab; bei „es klappt“ füllt sich die Lücke im ruhigen Bild |
+| 24,3–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt ins Land: Schild Asyl an der Autobahn; Atomkraftwerk mit Schild Atomkraft und Schild Sanktionen am Bahnhof in einem Bild; EU-Ring mittig mit „statt EU – Bund europäischer Nationen“ |
+| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Titel „Ginge sofort“; Rüstungsbetrieb schiebt sich aus dem Boden, Lkw mit Kisten rollt mit Licht an; Nahaufnahme Werkstor: die Schranke schließt vor ihm, rote Plakette „Stopp“ springt auf das Schild Waffenlieferungen, Haken; Titel „Russland-Sanktionen“; EU-Ring mittig von oben: 27 goldene Stifte, Deutschland wird rot, Schild „Nein“, die übrigen Stifte erlöschen als Welle (kein Abstecher mehr zum Schild Sanktionen) |
+| 54,4–57,0 s | – | Kleine Blase „Folgen“ rechts über dem TikTok-Profilbild, zwischen den Siegeln am Grundgesetz und an der Menschenwürde (kein gesprochener Aufruf) |
+| 49,8–65,3 s | „Vieles andere wäre blockiert …“ | Eine ruhige Fahrt vom Ring zu den Häusern Grundgesetz (Siegel 2/3) und Menschenwürde (Siegel NIE), frontal und symmetrisch; Bundesrat mittig von oben mit 16 Ländertabletts, nur Sachsen-Anhalt hat 4 blaue Stifte; Häuser Abschiebungen und Rundfunkbeitrag als Paar mit Siegel LÄNDER |
+| 65,3–68,3 s | „Und die Atomkraftwerke werden längst abgebaut.“ | Nahaufnahme AKW-Modell im Rückbau mit Kran, Siegel RÜCKBAU; die Karte dahinter bleibt noch dunkel |
+| 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte frontal und mittig, wird erst jetzt hell, Sachsen-Anhalt hebt sich und wird blau; der Landtag wächst vor der Karte aus dem Boden, die Karte dunkelt ab; 39 von 83, rote Schnur bei 42; Nahaufnahme neben dem Landtag: kleines Amtsgebäude und Schild „Stelle für Remigration“, Fähnchen mit Haken; zurück zur Landtag-Totale; 4 Sitze des BSW werden lila, 43 von 83 |
+| 83,6–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über alle vier Platten mit LED-Kante, Frage als großer Titel, danach Outro |
 
 ## D Sprechertext für Tom
 
@@ -51,14 +51,14 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 
 ## E Szenenplan
 
-- Einstieg A (`src/einstieg.js`): dunkles Sitzmosaik, 0–7,35 s
-- Überblendung 7,35–7,85 s: gleiche Kamera, auf den Plenarsaal umgerechnet; die Modellwelt blendet um den Saal herum ein, Kuppellicht des Einstiegs liegt maßstäblich darüber
+- Einstieg A (`src/einstieg.js`): dunkles Sitzmosaik, 0–6,55 s
+- Überblendung 6,55–7,05 s (Videozeit 6,7–7,2 s): gleiche Kamera, auf den Plenarsaal umgerechnet; die Modellwelt blendet um den Saal herum ein, Kuppellicht des Einstiegs liegt maßstäblich darüber
 - Dunkles Modellland (`src/land.js`, Standard; `?look=studio` zeigt die verworfene Fassung mit einzelnen Exponaten im leeren Studio, `?look=hell` das verworfene helle Modellland), eine durchgehende Fahrt ohne Schnitt:
 - Vier Platten mit blauer LED-Kante auf dunklem Boden, Nachtlook mit beleuchteten Fenstern, Scheinwerfern und Laternen, Hintergrund und Nebel wie im Einstieg
-- Plenarsaal mit 630 Sitzen und Mehrheitsschnur, dunkle Ränge
-- Programm: Asyl, Atomkraftwerk, Sanktionen, EU-Ring mit 27 Stiften und „statt EU“; Rüstungsbetrieb mit Schranke davor
+- Plenarsaal mit 630 Sitzen und Mehrheitsschnur, dunkle Ränge, Treppe im Mittelgang
+- Programm: Asyl, Atomkraftwerk, Sanktionen, EU-Ring mit 27 Stiften und „statt EU“; Rüstungsbetrieb mit Werkstor, Schranke, Schild Waffenlieferungen und roter Plakette „Stopp“
 - Reihe R1: Häuser Grundgesetz und Menschenwürde, Bundesrat mit 16 Tabletts, Häuser Abschiebungen und Rundfunkbeitrag
-- Reihe R2: AKW im Rückbau, Deutschlandkarte, Stelle für Remigration auf Sachsen-Anhalt, Landtag mit 83 Sitzen
+- Reihe R2: AKW im Rückbau, Deutschlandkarte mit Windrose, Landtag mit 83 Sitzen, daneben Amtsgebäude und Schild „Stelle für Remigration“
 - Schluss: Totale über alle vier Platten, Frage, Outro
 
 ## F Higgsfield-Prompts
@@ -68,11 +68,13 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 ## G Animation und Kamera
 
 - Eine durchgehende Kamerafahrt, Wechsel nur über die Überblendung nach dem Einstieg; Kamera bewegt sich ab dem ersten Bild
-- In den Halten driftet die Kamera leicht weiter, kein Stop-and-go; vom EU-Ring zurück zu den Sanktionen, dann ein Bogen über die ganze Landschaftsplatte zum Grundgesetz
+- In den Halten driftet die Kamera leicht in Ankunftsrichtung weiter, ohne seitliches Gegenpendeln; alle Fahrten zusätzlich geglättet (Hann-Fenster ±0,34 s), kein Reißschwenk
+- Wechsel zwischen Gesamt- und Detailansicht: blauer Block, Schnur, Werkstor, AKW im Rückbau und Stelle für Remigration als Nahaufnahmen; Plenarsaal, EU-Ring, Bundesrat, Karte und Landtag mittig und symmetrisch
+- Pointen erst nach der Ankunft der Kamera, danach mindestens 0,7 s Ruhe; die Kamera bleibt in Sachsen-Anhalt am Landtag (kein Pendeln mehr zwischen Karte und Landtag)
 - Atomkraftwerk, Rüstungsbetrieb und Landtag wachsen aus dem Boden, wenn sie zum ersten Mal genannt werden
 - Schluss als Totale über alle vier Platten (im Nachtlook mit LED-Kante gut lesbar)
 - Kraftwerk, Rüstungsbetrieb und Landtag schieben sich ganz aus dem Boden (keine Stauchung, nichts schwebt); Pop nur mit leichtem Nachfedern
-- Schloss auf dem Schild „Sanktionen“ öffnet sich bei „laufen aus“; Lkw rollt mit Scheinwerfern an, Schranke schließt bei „stoppen“
+- Werkstor als Nahaufnahme: Lkw rollt mit Scheinwerfern an, Schranke schließt bei „stoppen“, danach springt die rote Plakette „Stopp“ auf das Schild; EU-Ring: nach dem „Nein“ erlöschen die übrigen 26 Stifte als Welle
 - Lichtwelle über die 200 AfD-Sitze bei „200 von 630“
 - Titel nie über bewegten Schildern; der Landtag wächst erst nach dem Neigen, nie in der Untertitelzone, sein Namensschild klappt erst danach auf der Rückwand auf
 - Stifte und Sitze springen nur senkrecht auf, Farben wechseln weich, nichts durchdringt etwas
@@ -81,13 +83,13 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 - Geringe Tiefenschärfe auf der jeweiligen Station, Nebel beginnt knapp hinter dem Ziel und lässt die Ferne im Dunkel verschwinden
 - Licht wie im Einstieg: warmes Hauptlicht von vorn links, kühles Gegenlicht, Kuppelkegel über dem Plenarsaal, leichtes Glühen der blauen Stifte; Fenster, Scheinwerfer und Laternen als kleine warme Lichtpunkte
 - AfD-Sitze im neutralen Blau der Wahlgrafiken, BSW lila, Rot nur für Schnur, „Nein“ und Akzente; keine Parteilogos, keine echten Personen
-- „Folgen“-Blase: ploppt aus ihrer Spitze auf, nickt zweimal zum Profilbild, Plus wird zum Haken, blendet aus
-- Outro: Bild auf etwa 72 % abgedunkelt, hinter dem Logo etwas tiefer, feines Rauschen gegen Farbstufen
+- „Folgen“-Blase: ploppt aus ihrer Spitze auf, nickt zweimal zum Profilbild, Plus blendet weich zum Haken über, blendet aus
+- Outro: Bild auf etwa 60 % abgedunkelt (das Modell bleibt sichtbar), hinter dem Logo etwas tiefer, feines Rauschen gegen Farbstufen
 
 ## H Übergänge und Sounddesign
 
 - Whoosh (`paket-test/sfx_epidemic/whoosh.mp3`) nur bei der Überblendung und den großen Stationswechseln
-- Leises Klacken bei der Schranke und beim Verblassen der EU-Stifte, weiches Pop bei der „Folgen“-Blase
+- Leises Klacken bei Schranke und Plakette „Stopp“ sowie beim Erlöschen der EU-Stifte, weiches Pop bei der „Folgen“-Blase
 - Siegel: dezenter Stempel nur beim ersten und letzten Siegel
 - Musik „Displaced“, Lautheit −14 LUFS
 

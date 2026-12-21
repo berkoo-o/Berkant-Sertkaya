@@ -7,7 +7,7 @@
 //   R2 „Rundfunk“ (Siegel LÄNDER), Atomkraftwerk im Rückbau (Siegel RÜCKBAU), Reliefkarte der Länder (Sachsen-Anhalt hebt sich),
 //      kleiner Landtag mit 83 Stiften (39 AfD, 4 BSW, Schnur an der Mehrheit 42)
 // create({renderer, W, H, hook}) → {render(t), camAt}; t = Sprechzeit in Sekunden (Take neu_take1). Der ganze Zustand hängt nur von t ab.
-// hook = {keys, R0, outer} aus einstieg.js: die Kamera setzt dessen Fahrt maßstäblich über dem Plenarsaal fort (Überblendung 7,35–7,85 s).
+// hook = {keys, R0, outer} aus einstieg.js: die Kamera setzt dessen Fahrt maßstäblich über dem Plenarsaal fort (Überblendung 6,7–7,2 s Videozeit).
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -20,11 +20,11 @@ import {VignetteShader} from 'three/addons/shaders/VignetteShader.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s, Take neu_take1); dieselben Werte stehen in afdregierung/events.json für das Tonskript.
-export const EVENTS = {blende0: 7.35, blende1: 7.85, n200: 12.95, n316: 17.2, luecke: 17.75, ablehnen: 20.55,
-  klappt: 23.44, asyl: 25.9, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
-  waffen: 38.05, stopp: 42.2, haken1: 42.45, eu27: 44.65, nein: 47.25, frei: 48.3, haken2: 48.75,
-  siegel1: 53.89, siegel2: 57.29, st4a: 59.39, st4: 60.39, siegel3: 64.29, siegel4: 64.79, siegel5: 67.44,
-  st: 69.39, landtag: 72.5, mehrheit: 75.04, stelle: 77.05, haken3: 78.69, bsw: 82.14, totale: 83.84};
+export const EVENTS = {blende0: 6.55, blende1: 7.05, n200: 12.95, n316: 17.2, luecke: 17.75, ablehnen: 20.55,
+  klappt: 23.15, asyl: 25.9, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
+  waffen: 38.05, stopp: 42.2, haken1: 42.75, eu27: 44.9, nein: 47.1, frei: 48.35, haken2: 49.0,
+  siegel1: 53.89, siegel2: 57.15, st4a: 59.6, st4: 60.39, siegel3: 64.2, siegel4: 64.6, siegel5: 67.44,
+  st: 69.5, landtag: 72.6, mehrheit: 74.95, stelle: 76.95, haken3: 78.69, bsw: 82.14, totale: 83.84};
 const E = EVENTS;
 
 export async function create({renderer, W = 1080, H = 1920, hook = null}) {
@@ -188,8 +188,11 @@ const D1 = KIDS();
   const lp = add(scene, new THREE.PlaneGeometry(3.42, 3.42 / 8), new THREE.MeshBasicMaterial({map: lt, transparent: true, depthWrite: false}), sx + n * sl / 2 + 0.16, 0.004, sz - 0.36, false); lp.rotation.x = -PI / 2; lp.receiveShadow = false;
   const ng = grp(scene, -6.9, 0, BZ + 0.66);   // Nordpfeil: Ring mit Dreieck
   const ring = add(ng, new THREE.TorusGeometry(0.3, 0.018, 8, 48), M.dark, 0, 0.012, 0); ring.rotation.x = PI / 2;
-  const tri = new THREE.Shape([new THREE.Vector2(0, 0.26), new THREE.Vector2(0.13, -0.2), new THREE.Vector2(0, -0.1), new THREE.Vector2(-0.13, -0.2)]);
-  const tm = add(ng, new THREE.ExtrudeGeometry(tri, {depth: 0.02, bevelEnabled: false}), M.dark, 0, 0.001, 0); tm.rotation.x = -PI / 2; tm.rotation.z = 0.5;}
+  // Kompassrose statt eines einzelnen Dreiecks (das wirkte im Durchzug wie ein Mauszeiger, Prüfung 21.12.2026): lange Nord-Süd-Raute, kurze Ost-West-Raute, Nordhälfte hell
+  const dia = (a, b) => new THREE.Shape([new THREE.Vector2(0, a), new THREE.Vector2(b, 0), new THREE.Vector2(0, -a), new THREE.Vector2(-b, 0)]);
+  const ns = add(ng, new THREE.ExtrudeGeometry(dia(0.26, 0.06), {depth: 0.016, bevelEnabled: false}), M.grey, 0, 0.001, 0); ns.rotation.x = -PI / 2;
+  const ew = add(ng, new THREE.ExtrudeGeometry(dia(0.045, 0.19), {depth: 0.012, bevelEnabled: false}), M.dark, 0, 0.001, 0); ew.rotation.x = -PI / 2;
+  const nh = add(ng, new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(0, 0.26), new THREE.Vector2(0.06, 0), new THREE.Vector2(-0.06, 0)]), {depth: 0.02, bevelEnabled: false}), M.white, 0, 0.001, 0); nh.rotation.x = -PI / 2;}
 // ---------- Gelände: Hügel aus Kartonschichten ----------
 const HILLS = [{cx: -2.3, cz: -5.35, rx: 2.6, rz: 1.5, n: 4, p1: 0.4, p2: 1.9}, {cx: 7.45, cz: -1.6, rx: 1.3, rz: 4.4, n: 3, p1: 2.1, p2: 0.3}, {cx: -6.95, cz: 1.35, rx: 1.35, rz: 1.6, n: 3, p1: 1.2, p2: 2.6}];
 const LAYER = 0.1, blobR = (h, th) => 1 + 0.07 * Math.sin(2 * th + h.p1) + 0.05 * Math.sin(3 * th + h.p2), layerF = (h, k) => 1 - k * 0.72 / h.n;
@@ -525,6 +528,11 @@ const AKWS = mastSign(P_AKW[0], G + 0.07, P_AKW[1], -14, 1.2, 1.32, 1.45, akwT, 
 const SANKT = mastSign(P_SANKT[0], gy(P_SANKT[0], P_SANKT[1]), P_SANKT[1], -18, 1.6, 0.98, 0.8, sanktT, true);
 const BEN = mastSign(P_BEN[0], G + 0.03, P_BEN[1], -2, 1.8, 1.22, 0.9, benT, false);
 const WAFFS = mastSign(WAFF.q[0], G + (STUDIO ? 0.03 : 0.07), WAFF.q[1], WAFF.rot, 1.3, 1.52, 1.0, waffT, true);
+// rotes „Stopp“ legt sich quer über die Kiste, sobald die Schranke zu ist (sonst liest sich der Haken wie „Waffenlieferungen: ja“; Prüfung 21.12.2026)
+const STOPP = grp(WAFFS.g, 0, 1.0 + 1.52 * 0.226, 0.087); STOPP.rotation.z = 0.04;   // deckt die Kiste ganz ab
+{const st = tex(550, 260, (g, w, h) => {g.fillStyle = RED; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.strokeRect(13, 13, w - 26, h - 26); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    fit(g, 'Stopp', IT8, 170, w - 110); g.fillText('Stopp', w / 2, 188);}), rm = keep(std(RED, {roughness: 0.55}));
+  add(STOPP, new THREE.BoxGeometry(1.1, 0.52, 0.03), [rm, rm, rm, rm, faceM(st), rm], 0, 0, 0);}
 const EUS = mastSign(EUP[0], G + 0.075 + 0.2, EUP[1] - 0.25, 0, 0.95, 0.6, 0.55, tex(475, 300, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'EU', IT8, 230, w - 120); c.fillText('EU', w / 2, 232);}), false);
 
 // ================= Stifte =================
@@ -535,7 +543,7 @@ const pins = (geo, n) => {const m = new THREE.InstancedMesh(geo, pinM, n); m.cas
 const setPin = (m, i, x, y, z, kg, c0, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, tmpC.copy(c0).lerp(C_G, kg));};
 const done = m => {m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;};
 const turn = (t, T, d = 0.26) => {const k = seg(t, T, T + d); return [smooth(k), k > 0 && k < 1 ? 0.45 * Math.sin(PI * k) : 0];};   // Stift wird grün und hüpft dabei kurz
-const C_GOLD = new THREE.Color(GOLD), C_RED = new THREE.Color(RED), C_BSW = new THREE.Color(BSW), C_PALE = new THREE.Color('#8fd3ff'), C_OFF = new THREE.Color('#596071'), C_HYP = new THREE.Color('#6aa9dc'), C_PLG = new THREE.Color('#2a3142'), C_PLB = new THREE.Color('#2a3142').lerp(new THREE.Color('#1667a6'), 0.35), tmpC2 = new THREE.Color();
+const C_EUOFF = new THREE.Color('#4b5164'), C_GOLD = new THREE.Color(GOLD), C_RED = new THREE.Color(RED), C_BSW = new THREE.Color(BSW), C_PALE = new THREE.Color('#8fd3ff'), C_OFF = new THREE.Color('#596071'), C_HYP = new THREE.Color('#6aa9dc'), C_PLG = new THREE.Color('#2a3142'), C_PLB = new THREE.Color('#2a3142').lerp(new THREE.Color('#1667a6'), 0.35), tmpC2 = new THREE.Color();
 const setPinC = (m, i, x, y, z, col, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, col);};
 // Ring der 27: Deutschland (Stift 0) steht vorn zur Kamera hin; über ihm erscheint später das „Nein“ auf einem Stäbchen
 const EUN = 27, EUA0 = -18 * PI / 180, EUPIN = Array.from({length: EUN}, (_, i) => {const a = EUA0 + i / EUN * PI * 2; return [EUP[0] + Math.sin(a) * 1.46, EUP[1] + Math.cos(a) * 1.46];}), EUM = pins(pinG(0.062, 0.2), EUN);
@@ -548,7 +556,7 @@ const lawn = (x0, x1, z0, z1) => add(scene, slab([[x0, z0], [x1, z0], [x1, z1], 
 // Nach der Blende öffnet sich der Mittelgang (die inneren Sitze rücken nach außen, der äußerste bleibt stehen): rechts vom Gang 316 Sitze (Kanzlermehrheit), links 314.
 const ER0 = 0.417, EDR = 0.068, EDX = 0.06, PROWS = 14, HS0 = 4.05 / (ER0 + EDR * (PROWS - 1));
 const PCX = -13.5, PCZ = 1.6, PR0 = ER0 * HS0, PDR = EDR * HS0, PRO = PR0 + PDR * (PROWS - 0.5), SEATS = [];
-const GANG = 0.16, AISLE = [8.7, 9.9];   // halbe Gangbreite bis zur Sitzmitte; Öffnen des Gangs (Sprechzeit)
+const GANG = 0.16, AISLE = [16.2, 17.0];   // halbe Gangbreite bis zur Sitzmitte; Öffnen des Gangs (Sprechzeit)
 {const NJ = []; for (let j = 0; j < PROWS; j++) {let n = Math.round(PI * (ER0 + j * EDR) / EDX); if (n % 2 === 0) n += (PI * (ER0 + j * EDR) / EDX > n ? 1 : -1); NJ.push(n);}
   {let tot = NJ.reduce((a, b) => a + b, 0), j = PROWS - 1; while (tot !== 630) {const d = tot > 630 ? -2 : 2; NJ[j] += d; tot += d; j = j > 4 ? j - 1 : PROWS - 1;}}
   const CR = j => j % 2 === 0 || j === 13;   // Mittelsitz geht nach rechts (8 Reihen) oder links (6 Reihen): 308 + 8 = 316
@@ -590,6 +598,10 @@ let CORD, CORDL, PG;
   for (const q of [A, B]) add(PG, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y + g0, q.z);
   const d = B.clone().sub(A); CORDL = d.length(); const cg = new THREE.CylinderGeometry(0.05, 0.05, 1, 12); cg.translate(0, 0.5, 0); CORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z); CORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
 }
+// Treppe im Mittelgang: füllt den Graben zwischen den hohen Sockeln, sobald sich der Gang öffnet (sonst stünde dort ein schwarzes Loch, Prüfung 21.12.2026)
+const STEPS = grp(scene, PCX, G, PCZ);
+{const sm = keep(std('#5a658f', {roughness: 0.82})), sw = 2 * GANG - 0.052 * HS0 - 0.012;
+  for (let j = 0; j < PROWS; j++) {const h = HS0 * (0.008 + 0.017 * j) - 0.016; if (h < 0.008) continue; add(STEPS, new THREE.BoxGeometry(sw, h, PDR + 0.002), sm, 0, h / 2, -(PR0 + PDR * j));}}
 
 // ================= Platte R1: Grundgesetz (2/3) und Menschenwürde (nie) blockiert, Bundesrat mit 69 Stimmen (4 aus Sachsen-Anhalt), Abschiebungen (Länder) =================
 // Die Reihe geht auf R2 weiter: Rundfunkbeitrag (Länder) und das Atomkraftwerk im Rückbau. Alle bekommen dasselbe Absperrband mit rundem Siegel.
@@ -687,8 +699,9 @@ const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let STM = null, STH = 0, STP
     const eg = new THREE.ExtrudeGeometry(shapes, {depth: h, bevelEnabled: true, bevelThickness: BT, bevelSize: 0.01, bevelOffset: -0.01, bevelSegments: 1, curveSegments: 1}); eg.rotateX(-PI / 2);
     const m = add(scene, eg, keep(std(tones[i % 4], {roughness: 0.85})), MX, G + 0.05 + BT, MZ); m.userData.c0 = new THREE.Color(tones[i % 4]); LANDM.push(m); if (id === 'DE-ST') {STM = m; STH = h + BT; STP = [MX + cx, MZ - cy];}});
   if (!STM) throw new Error('Karte: Sachsen-Anhalt fehlt');}
-// auf der gehobenen Länderplatte: kleines Amtsgebäude und Schild „Stelle für Remigration“ mit Fähnchen (erscheinen bei E.stelle)
-const STG = grp(scene, STP[0], G, STP[1]), STW = grp(STG, 0, 0, 0);
+// neben dem Landtag: kleines Amtsgebäude und Schild „Stelle für Remigration“ mit Fähnchen (erscheinen bei E.stelle)
+const YP0 = G + 0.02;   // Pflasterhöhe (wie YP weiter unten)
+const STG = grp(scene, 34.2, YP0, 2.3), STW = grp(STG, 0, 0, 0);   // rechts hinter dem Landtag (Prüfung 21.12.2026: vorher auf der Karte, die Kamera pendelte dreimal zwischen Karte und Landtag)
 {const bg = grp(STW, -0.3, 0, 0.12); add(bg, rbox(0.36, 0.22, 0.26, 0.012), M.gips, 0, 0.11, 0); add(bg, rbox(0.4, 0.03, 0.3, 0.008), std('#8a929b', {roughness: 0.85}), 0, 0.235, 0);
   for (const x of [-0.12, 0, 0.12]) add(bg, new THREE.BoxGeometry(0.06, 0.045, 0.004), M.glass, x, 0.172, 0.131, false);
   for (const x of [-0.12, 0.12]) add(bg, new THREE.BoxGeometry(0.06, 0.045, 0.004), M.glass, x, 0.095, 0.131, false); add(bg, new THREE.BoxGeometry(0.1, 0.11, 0.004), std('#a9a498'), 0, 0.055, 0.131, false);}
@@ -850,7 +863,7 @@ const lot = (x0, n, z, yaw, y, fill) => {for (let i = 0; i < n; i++) {const x = 
   rect(25.95, 30.3, 2.95, 5.8, YI, COL.lawn); pond(28.1, 4.45, 1.3, 0.45, YI);
   for (const [x, z] of [[26.25, 3.3], [30.0, 3.3], [26.3, 5.4], [27.2, 5.6], [29.0, 5.6], [29.95, 5.35]]) tree(x, z, 0.15, false, YI);
   hedge(26.3, 27.5, 2.56, 2.68, 0.09); hedge(28.3, 29.5, 2.56, 2.68, 0.09); bench(27.9, 2.62); for (const x of [26.5, 29.3]) lamp(x, 2.84, -PI / 2);
-  for (let k = 0; k < 9; k++) tree(30.2, -5.3 + k * 0.8, 0.11, false, YP);
+  for (let k = 0; k < 9; k++) {if (k < 6) tree(30.2, -5.3 + k * 0.8, 0.11, false, YP); else tree(26.3, 3.85 + (k - 6) * 0.53, 0.13, false, YI);}   // die letzten drei standen direkt am Absperrband des Kraftwerks: jetzt am Rand der Wiese
   fountain(30.78, 3.55, 0.22, YP); bench(30.72, 2.8, PI / 2); bench(30.72, 4.35, PI / 2); lamp(30.6, 1.95, 0); lamp(35.55, 1.95, PI);
   for (const x of [32.0, 34.0]) lamp(x, 5.65, PI / 2); for (const [x, z] of [[35.2, 3.0], [35.25, 5.1], [31.0, 5.4]]) tree(x, z, 0.14, false, YP);
 }
@@ -879,7 +892,7 @@ function aimLight(c, S) {const tx = 2 * S / 4096, a = c.dot(LR), b = c.dot(LU), 
 
 // ---------- Kamera: eine durchgehende Fahrt ohne Schnitt (Stützpunkte: Zeit, Ziel, Azimut, Höhenwinkel, Abstand, Blende, Bildwinkel) ----------
 // Bis 8,4 s läuft genau die Fahrt des Einstiegs weiter, maßstäblich über den Plenarsaal gelegt (Sitzhalbkreis außen 1,301 → 4,05).
-// So passt das Bild während der Überblendung 7,35–7,85 s Sitz für Sitz; danach übernimmt die eigene Fahrt.
+// So passt das Bild während der Überblendung 6,7–7,2 s Sitz für Sitz; danach übernimmt die eigene Fahrt.
 const K = (t, x, y, z, az, el, d, ap, fov = 26) => ({t, x, y, z, az, el, ld: Math.log(d), la: Math.log(ap), fov}), CUT = k => {k.cut = true; return k;};
 const HOOK = hook || {R0: 0.417, outer: 0.417 + 13 * 0.068, keys: [{t: 3.8, tg: V3(0, 0.04, -0.3), az: 0, el: 60, d: 6.5, fov: 42, ap: 0.0008}, {t: 5.65, tg: V3(0, 0.05, -0.36), az: 0, el: 53, d: 7.2, fov: 42, ap: 0.0008},
   {t: 7.5, tg: V3(0, 0.05, -0.42), az: 0, el: 46, d: 7.7, fov: 42, ap: 0.0009}, {t: 8.4, tg: V3(0, 0.05, -0.45), az: 0, el: 43, d: 7.95, fov: 42, ap: 0.0009}]};
@@ -910,24 +923,27 @@ const KEYS_STUDIO = [...HK,                                                     
   K(87.8, 31.9, 0.3, 0.95, -6, 54, 34, 0.0003), K(91.44, 31.8, 0.3, 0.85, -7.5, 54.5, 35.6, 0.0003)];
 // Fahrt über das Modellland (Standard): Plenarsaal wie oben, dann die Landschaftsplatte mit Autobahn, Kraftwerk, Bahnhof und EU-Ring, die blockierten Vorhaben, Sachsen-Anhalt, am Ende die Totale
 const KEYS_LAND = [...HK,
-  K(11.0, -13.5, 0.35, -1.05, 0, 40, 25.0, 0.0004, 42), K(14.4, -13.47, 0.4, -1.2, 0.6, 38.5, 24.4, 0.0005, 42),                              // 1 Plenarsaal: 28 %, 200 von 630
-  K(17.1, -13.42, 0.45, -1.35, 1.3, 38, 23.5, 0.0005, 42), K(19.6, -13.35, 0.42, -1.3, 2.6, 39.5, 23.1, 0.0005, 42),                          //   316: Schnur im Mittelgang, Lücke
-  K(22.2, -13.2, 0.38, -1.2, 5.5, 41, 23.2, 0.0004, 42), K(23.9, -12.9, 0.42, -1.0, 7.5, 40.5, 22.6, 0.0004, 42),                             //   „lehnen ab“, „es klappt“
-  K(26.1, -1.5, 1.45, 3.4, -14, 26, 20.5, 0.0008, 28), K(28.0, -1.75, 1.45, 3.2, -12, 26.5, 21.0, 0.0008, 28),                                // 2 Programm: Asyl an der Autobahn
-  K(30.0, -3.2, 1.4, 0.5, -6, 29, 31.6, 0.0005, 28), K(32.0, -3.25, 1.4, 0.4, -5, 29.5, 30.8, 0.0005, 28),                                    //   zurück und hoch: Atomkraft wächst, Sanktionen am Bahnhof
-  K(33.7, 3.8, 1.3, 0.1, -20, 29, 22.5, 0.0006, 28), K(35.9, 3.85, 1.3, 0.15, -17, 29.5, 21.7, 0.0006, 28),                                   //   EU, Bund europäischer Nationen
-  K(38.0, 3.5, 1.3, 2.0, 6, 30, 21.6, 0.0007, 28), K(43.0, 3.65, 1.3, 2.0, 9, 30.5, 21.0, 0.0007, 28),                                        // 3 im Bogen um den Ring: Betrieb wächst, Waffenlieferungen, Lkw rollt, Schranke schließt
-  K(44.7, 4.5, 0.75, -0.1, 14, 45, 17.8, 0.0008, 28), K(47.9, 4.5, 0.75, -0.1, 16.2, 45.5, 17.0, 0.0008, 28),                                   //   Ring der 27, Nein
-  K(49.3, -4.9, 1.3, 0.9, -6, 29, 25.2, 0.0006, 28), K(50.0, -4.88, 1.3, 0.87, -5.6, 29.2, 24.9, 0.0006, 28), K(51.6, 3.4, 1.25, 1.6, -4, 31, 35, 0.0003, 28),                                     //   „und sie laufen aus“: Signal springt auf Grün, der Zug fährt an
-  K(53.2, 11.55, 2.0, 1.8, -2.5, 26, 22.6, 0.0005), K(57.4, 11.85, 2.0, 1.8, -2, 26.5, 23.4, 0.0005),                                         // 4 blockiert: Grundgesetz, Menschenwürde
-  K(59.5, 17.55, 0.1, -0.95, 0, 43, 27.3, 0.0006), K(61.6, 17.95, 0.1, -0.95, 0, 43.5, 26.6, 0.0006),                                         //   Bundesrat
-  K(63.8, 24.5, 1.6, 1.8, 0, 28, 30.6, 0.0005), K(65.1, 24.75, 1.6, 1.8, 0.5, 28.4, 29.9, 0.0005),                                             //   Sache der Länder: Abschiebungen, Rundfunkbeitrag
-  K(66.7, 29.2, 0.75, 1.1, -4, 31, 14.4, 0.0010), K(68.0, 29.3, 0.75, 1.1, -3.5, 31.5, 13.9, 0.0010),                                         //   Atomkraft im Rückbau
-  K(69.5, 33.4, 0.2, -1.4, -2, 50, 25.5, 0.0006), K(70.4, 33.35, 0.2, -1.25, -1.5, 50.5, 25.0, 0.0006),                                       // 5 Sachsen-Anhalt
-  K(72.2, 33.0, 0.25, 3.0, 0, 59, 17.3, 0.0007), K(75.0, 33.0, 0.2, 3.3, 0, 60, 16.2, 0.0008),                                                //   Landtag: 39 von 83, Schnur bei 42
-  K(77.0, 33.6, 0.45, -2.1, 0, 55, 14.0, 0.0008), K(80.0, 33.6, 0.45, -2.25, 0, 55.5, 13.3, 0.0008),                                          //   Stelle für Remigration
-  K(82.0, 33.0, 0.2, 3.4, 0, 60, 16.0, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 15.6, 0.0008),                                              //   AfD und BSW: 43
-  K(87.8, 3.8, 0, 0.5, -68, 33, 139, 0.00002), K(91.44, 3.8, 0, 0.5, -67.4, 33.3, 136.5, 0.00002)];                                           // 6 Totale: das ganze Modell bei Nacht
+  // Regeln (Prüfung 21.12.2026): im Halt läuft die Kamera in Ankunftsrichtung langsam weiter (nicht dagegen), Halte ohne seitliche Drift, nach jeder Pointe mindestens 0,7 s Ruhe
+  K(10.2, -13.5, 0.35, -1.05, 0, 40.5, 25.0, 0.0004, 42),                                                                                    // 1 Plenarsaal: Totale, 28 %
+  K(12.7, -11.45, 0.5, -0.3, 10.5, 34, 13.2, 0.0011, 42), K(16.0, -11.3, 0.5, -0.22, 12.5, 33, 12.4, 0.0011, 42),                            //   nah an den blauen Block: Welle bei „200 von 630“
+  K(17.3, -13.2, 0.55, -0.95, 10.5, 29, 9.6, 0.0018, 42), K(19.4, -13.3, 0.55, -1.0, 9, 27.5, 9.0, 0.0018, 42),                              //   Detail mit geringer Tiefenschärfe: Gang öffnet sich, Schnur bei 316, Lücke leuchtet
+  K(20.9, -13.5, 0.42, -1.2, 1.5, 39.5, 25.0, 0.0005, 42),                                                                                   //   zurück in die Totale, mittig: „lehnen ab“
+  K(22.4, -13.5, 0.4, -1.2, 0.8, 40.3, 25.2, 0.0004, 42), K(24.3, -13.5, 0.4, -1.2, 0, 41, 25.5, 0.0004, 42),                                //   „es klappt“: die Lücke füllt sich, dann erst Abfahrt
+  K(26.2, -1.75, 1.45, 3.2, -12, 26.5, 21.0, 0.0008, 28), K(28.4, -1.5, 1.45, 3.4, -14, 26, 20.5, 0.0008, 28),                                // 2 Programm: Asyl an der Autobahn
+  K(30.0, -3.95, 1.4, -0.9, -6, 29, 23.8, 0.0005, 28), K(32.0, -4.0, 1.4, -1.0, -6, 29.3, 23.8, 0.0005, 28),                                    //   zurück und hoch: Atomkraft wächst, Sanktionen am Bahnhof (Kraftwerk in der Bildmitte)
+  K(33.7, 4.15, 1.3, 0.2, -18.5, 29, 22.5, 0.0006, 28), K(35.9, 4.22, 1.3, 0.25, -20, 29.5, 21.7, 0.0006, 28),                                //   EU, Bund europäischer Nationen (Ring mittig)
+  K(38.0, 3.5, 1.3, 2.0, 6, 30, 21.6, 0.0007, 28), K(39.8, 3.45, 1.3, 2.05, 7, 30, 21.0, 0.0007, 28),                                         // 3 ginge sofort: Betrieb wächst, Waffenlieferungen
+  K(41.3, 3.2, 1.85, 2.65, -10.5, 25.5, 13.1, 0.0012, 28), K(43.6, 3.15, 1.85, 2.7, -12, 25, 12.6, 0.0012, 28),                               //   nah ans Werkstor: Lkw rollt an, Schranke zu, „Stopp“, Haken
+  K(45.0, 4.29, 0.75, -0.04, 14, 45, 17.4, 0.0008, 28), K(49.4, 4.29, 0.75, -0.04, 17.5, 45.5, 17.8, 0.0008, 28),                             //   Ring der 27 (mittig): alle golden, Nein aus Berlin, die übrigen erlöschen reihum
+  K(52.1, 11.55, 2.0, 1.8, -2, 26.5, 22.6, 0.0005), K(57.9, 11.55, 2.0, 1.8, -2.4, 26, 23.3, 0.0005),                                         // 4 blockiert: eine weiche Fahrt zu Grundgesetz und Menschenwürde (kein Abstecher zum Bahnhof mehr)
+  K(59.7, 17.72, 0.1, -0.95, 0, 43, 27.0, 0.0006), K(61.9, 17.72, 0.1, -0.95, 0, 43.4, 27.4, 0.0006),                                         //   Bundesrat, mittig
+  K(63.6, 24.6, 1.6, 1.8, 0, 28, 30.2, 0.0005), K(65.5, 24.6, 1.6, 1.8, 0, 28.4, 30.6, 0.0005),                                               //   Sache der Länder: Abschiebungen, Rundfunkbeitrag
+  K(67.0, 29.2, 0.8, 1.1, -4, 31, 11.0, 0.0013), K(68.3, 29.25, 0.8, 1.1, -4.5, 31.4, 10.7, 0.0013),                                        //   Atomkraft im Rückbau
+  K(69.7, 33.0, 0.2, -1.4, 0, 50, 25.5, 0.0006), K(71.2, 33.0, 0.2, -1.35, 0, 50.4, 25.2, 0.0006),                                            // 5 Sachsen-Anhalt: Karte frontal und mittig
+  K(72.6, 33.0, 0.25, 3.05, 0, 59, 17.2, 0.0007), K(75.9, 33.0, 0.22, 3.2, 0, 60, 16.6, 0.0008),                                              //   Landtag: 39 von 83, Schnur bei 42 in Ruhe
+  K(77.4, 34.45, 0.95, 2.3, -5, 43, 6.8, 0.0022), K(79.5, 34.5, 0.95, 2.3, -6.5, 42, 6.5, 0.0022),                                              //   Detail: Stelle für Remigration neben dem Landtag
+  K(81.0, 33.0, 0.22, 3.25, 0, 60, 16.4, 0.0008), K(83.5, 33.0, 0.2, 3.3, 0, 60.4, 16.8, 0.0008),                                             //   zurück auf den Landtag: AfD und BSW, 43
+  K(86.6, 3.8, 1.6, 0.5, -68, 33, 139, 0.00002), K(91.44, 3.8, 1.6, 0.5, -67.3, 33.3, 136.2, 0.00002)];                                       // 6 Totale: das ganze Modell bei Nacht
 const KEYS = STUDIO ? KEYS_STUDIO : KEYS_LAND;
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
@@ -937,8 +953,13 @@ function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if 
 const SHOTS = []; for (const k of KEYS) {if (!SHOTS.length || k.cut) SHOTS.push({t0: k.t, ks: []}); SHOTS[SHOTS.length - 1].ks.push(k);}
 for (const S of SHOTS) {S.T = S.ks.map(k => k.t); S.ch = {}; for (const c of ['x', 'y', 'z', 'az', 'el', 'ld', 'la', 'fov']) S.ch[c] = S.ks.map(k => k[c]);}
 let CAMO = Q.get('cam') ? Q.get('cam').split(',').map(Number) : null;   // Prüfansicht: ?cam=x,y,z,az,el,d,fov
+// Glättung: gleitendes Mittel (Hann-Fenster ±SMW) über die Schlüsselbild-Kurve. Fahrten laufen damit weich an und aus, statt einzurasten (Prüfung 21.12.2026).
+// Im Einstieg bleibt die Kurve unverändert, damit die Überblendung Sitz für Sitz deckungsgleich bleibt.
+const SMW = 0.34;
+function chan(S, c, t) {const w = SMW * smooth(seg(t, 8.6, 9.8)); if (w < 1e-3) return mono(S.T, S.ch[c], t); let a = 0, n = 0;
+  for (let i = -4; i <= 4; i++) {const k = 0.5 + 0.5 * Math.cos(PI * i / 5); a += k * mono(S.T, S.ch[c], t + w * i / 4); n += k;} return a / n;}
 function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (t >= SHOTS[i].t0 - 1e-4) S = SHOTS[i];
-  const f = CAMO ? c => ({x: CAMO[0], y: CAMO[1], z: CAMO[2], az: CAMO[3], el: CAMO[4], ld: Math.log(CAMO[5]), la: Math.log(0.0001), fov: CAMO[6]})[c] : c => mono(S.T, S.ch[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
+  const f = CAMO ? c => ({x: CAMO[0], y: CAMO[1], z: CAMO[2], az: CAMO[3], el: CAMO[4], ld: Math.log(CAMO[5]), la: Math.log(0.0001), fov: CAMO[6]})[c] : c => chan(S, c, t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
   cam.position.copy(tg).add(V3(Math.cos(El) * Math.sin(A), Math.sin(El), Math.cos(El) * Math.cos(A)).multiplyScalar(d)); cam.fov = f('fov');
   cam.near = clamp(d * 0.25, 1.5, 30); cam.far = 1500; cam.updateProjectionMatrix(); cam.lookAt(tg); cam.updateMatrixWorld(); return {tg, d, ap: Math.exp(f('la'))};}
 
@@ -1045,32 +1066,32 @@ function setT(t) {
   // Vorhaben: Schilder ploppen auf; Haken-Fähnchen für das, was ginge
   show(ASYL.g, pop(t, E.asyl)); show(AKWS.g, pop(t, E.akw)); show(SANKT.g, pop(t, E.sankt)); show(EUS.g, pop(t, E.eu, 0.5)); show(BEN.g, pop(t, E.ben)); show(WAFFS.g, pop(t, E.waffen));
   for (const [s, T] of [[WAFFS, E.haken1], [SANKT, E.haken2]]) {show(s.fg, pop(t, T, 0.36)); s.fl.scale.x = Math.max(1e-3, back(seg(t, T + 0.14, T + 0.56)));}
-  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp - 0.1, E.stopp + 0.55)));
-  TRUCK.position.x = TRUCK.userData.x0 + 0.34 * (1 - eio(seg(t, 39.6, 41.9))); TRUCK.userData.lamp.emissiveIntensity = 1.6 * smooth(seg(t, 38.6, 39.4));   // Lkw rollt zur Ausfahrt, Schranke schließt vor ihm
+  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp - 0.1, E.stopp + 0.55))); show(STOPP, pop(t, E.stopp + 0.38, 0.36));
+  TRUCK.position.x = TRUCK.userData.x0 + 0.34 * (1 - eio(seg(t, 40.2, 42.1))); TRUCK.userData.lamp.emissiveIntensity = 1.6 * smooth(seg(t, 38.6, 39.4));   // Lkw rollt zur Ausfahrt, Schranke schließt vor ihm
   setSankt(seg(t, E.frei, E.frei + 0.62));
-  if (DARK) {grow(WFAB, eio(seg(t, 37.25, 38.15))); grow(AKFAB, eio(seg(t, E.akw - 0.85, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 71.55, 72.45)));
-    {const k = Math.max(pop(t, 72.55, 0.4), 1e-3), b = LSIGN.base; for (const o of LSIGN) {const u = o.userData; u.p0 ??= o.position.clone(); o.visible = k > 2e-3; o.scale.setScalar(k); o.position.copy(u.p0).sub(b).multiplyScalar(k).add(b);}}
-    const dl = smooth(seg(t, 70.5, 71.6)) * (1 - smooth(seg(t, 75.2, 76.6))) + smooth(seg(t, 79.9, 81.3));   // Karte gedimmt, solange der Landtag im Blick ist (auch in der Totale, dort steht die Frage darüber)
+  if (DARK) {grow(WFAB, eio(seg(t, 36.7, 38.1))); grow(AKFAB, eio(seg(t, E.akw - 0.85, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 70.9, 72.4)));
+    {const k = Math.max(pop(t, 72.5, 0.4), 1e-3), b = LSIGN.base; for (const o of LSIGN) {const u = o.userData; u.p0 ??= o.position.clone(); o.visible = k > 2e-3; o.scale.setScalar(k); o.position.copy(u.p0).sub(b).multiplyScalar(k).add(b);}}
+    const dl = Math.max(smooth(seg(t, 71.0, 72.2)), 1 - smooth(seg(t, 67.9, 69.3)));   // Karte dunkel, bis die Kamera zu ihr fährt (sie lenkte am Kraftwerk ab), und wieder, sobald der Landtag im Blick ist (auch in der Totale)
     for (const m of LANDM) if (m !== STM) m.material.color.copy(m.userData.c0).multiplyScalar(1 - 0.85 * dl);}   // Schranke schließt vor dem Lkw mit den Kisten
   // Ring der 27: alle werden gold (verlängern), Deutschland zuletzt; dann wird Deutschland rot („Nein“) und die übrigen verblassen (laufen aus)
-  {const fade = smooth(seg(t, E.frei, E.frei + 0.7));
-    for (let i = 0; i < EUN; i++) {const [kg, bg] = turn(t, E.eu27 + (i ? i - 1 : 26) * 0.053); tmpC2.copy(C_EU).lerp(C_GOLD, kg); let bp = bg;
-      if (i === 0) {const [kr, br] = turn(t, E.nein, 0.3); tmpC2.lerp(C_RED, kr); bp += br;} else tmpC2.lerp(C_EU, fade);
+  {for (let i = 0; i < EUN; i++) {const [kg, bg] = turn(t, E.eu27 + (i ? i - 1 : 26) * 0.053); tmpC2.copy(C_EU).lerp(C_GOLD, kg); let bp = bg;
+      if (i === 0) {const [kr, br] = turn(t, E.nein, 0.3); tmpC2.lerp(C_RED, kr); bp += br;}
+      else {const u = E.frei + Math.min(i, EUN - i) / (EUN / 2) * 0.5; tmpC2.lerp(C_EUOFF, smooth(seg(t, u, u + 0.4)));}   // „und sie laufen aus“: die Stifte erlöschen reihum, von Deutschland aus in beide Richtungen
       setPinC(EUM, i, EUPIN[i][0], G + 0.075, EUPIN[i][1], tmpC2, bp);} done(EUM); show(NEIN, pop(t, E.nein + 0.05, 0.4));}
   // Plenarsaal: Wand, Pult und Bänke wachsen nach der Blende aus dem Boden, der Mittelgang öffnet sich; die 200 Sitze der AfD hüpfen bei „200“; rote Schnur an der Schwelle 316;
   // die 116 fehlenden Sitze leuchten hellblau und pulsieren; bei „lehnen eine Zusammenarbeit ab“ werden alle anderen Sitze dunkel
-  {grow(PRISE, eio(seg(t, 7.9, 9.1)));
+  {grow(PRISE, eio(seg(t, E.blende1 + 0.05, E.blende1 + 1.25)));
     const o = eio(seg(t, AISLE[0], AISLE[1])), gl = SEATM.geometry.attributes.aGlow;
     SEATS.forEach((s, n) => {const a = s.a0 + (s.a1 - s.a0) * o, x = PCX + s.r * Math.sin(a), z = PCZ - s.r * Math.cos(a); let bp = 0, glow = 0;
-      if (s.afd) {bp = turn(t, E.n200 + s.rank * 0.004)[1]; tmpC2.copy(C_G); const u = (t - E.n200 + 0.1 - s.rank * 0.004) / 0.55; glow = 0.14 + (u > 0 && u < 1 ? 0.34 * Math.sin(PI * u) : 0);}   // Lichtwelle bei „200“
+      if (s.afd) {bp = turn(t, E.n200 + s.rank * 0.004)[1]; tmpC2.copy(C_G); const u = (t - E.n200 + 0.1 - s.rank * 0.004) / 0.55; glow = 0.14 + (u > 0 && u < 1 ? 0.5 * Math.sin(PI * u) : 0);}   // Lichtwelle bei „200“
       else {const d0 = E.ablehnen + (s.side > 0 ? 0.3 + s.gr * 0.35 : s.or * 0.6), off = smooth(seg(t, d0, d0 + 0.35)); tmpC2.copy(C_N);
         if (s.side > 0) {const u = E.luecke + s.gr * 0.45, on = smooth(seg(t, u, u + 0.3)), pulse = 0.7 + 0.3 * Math.cos((t - u) * PI * 2 / 1.2);
           tmpC2.lerp(C_PALE, on); glow = 0.24 * on * pulse; bp = on > 0 && on < 1 ? 0.3 * Math.sin(PI * on) : 0;}
         tmpC2.lerp(C_OFF, off); glow *= 1 - off;
-        if (s.side > 0) {const u = E.klappt + s.gr * 0.5, hp = smooth(seg(t, u, u + 0.3)); tmpC2.lerp(C_HYP, hp); glow += 0.07 * hp; if (hp > 0 && hp < 1) bp = 0.3 * Math.sin(PI * hp);}}   // „Nehmen wir an, es klappt“: die Lücke füllt sich (heller als die 200)
+        if (s.side > 0) {const u = E.klappt + s.gr * 0.4, hp = smooth(seg(t, u, u + 0.3)); tmpC2.lerp(C_HYP, hp); glow += 0.07 * hp; if (hp > 0 && hp < 1) bp = 0.3 * Math.sin(PI * hp);}}   // „Nehmen wir an, es klappt“: die Lücke füllt sich (heller als die 200)
       dum.position.set(x, G, z); dum.rotation.set(0, -a, 0); dum.scale.set(1, s.h, 1); dum.updateMatrix(); PLINTHM.setMatrixAt(n, dum.matrix); PLINTHM.setColorAt(n, s.afd ? C_PLB : C_PLG);
       dum.position.set(x, G + s.h, z); dum.scale.set(1, 1 + bp, 1); dum.updateMatrix(); SEATM.setMatrixAt(n, dum.matrix); SEATM.setColorAt(n, tmpC2); gl.array[n] = glow;});
-    done(SEATM); done(PLINTHM); gl.needsUpdate = true;}
+    done(SEATM); done(PLINTHM); gl.needsUpdate = true; STEPS.visible = o > 0.02; STEPS.scale.x = Math.max(1e-3, o);}
   {const c = eio(seg(t, E.n316, E.n316 + 0.6)); CORD.visible = c > 1e-3; CORD.scale.set(1, Math.max(1e-3, CORDL * c), 1);}
   // Gebäude und Kraftwerk: Absperrband legt sich herum, dann setzt das Siegel auf
   for (const b of BLD) {const U = seg(t, b.T - 0.95, b.T - 0.2) * 4; b.tape.forEach((m, i) => {const k = clamp(U - i); m.visible = k > 1e-3; m.scale.x = Math.max(1e-3, m.userData.len * k);});
@@ -1080,7 +1101,7 @@ function setT(t) {
   BRP.forEach((p, i) => {const [kg, bp] = p.gr ? turn(t, E.st4 + p.q * 0.07) : [0, 0]; setPin(BRM, i, p.x, G + 0.07 + TRAYS[p.tr].lift, p.z, kg, C_N, bp);}); done(BRM);
   // Karte: Sachsen-Anhalt hebt sich und wird blau; darauf erscheint die Stelle für Remigration, das Fähnchen folgt
   {const k = eio(seg(t, E.st, E.st + 0.9)); STM.position.y = G + 0.05 + 0.012 + 0.34 * k; STM.material.color.copy(ST0).lerp(STC, smooth(seg(t, E.st + 0.15, E.st + 0.8)));
-    STG.position.y = STM.position.y + STH; show(STW, pop(t, E.stelle)); show(STS.fg, pop(t, E.haken3, 0.36)); STS.fl.scale.x = Math.max(1e-3, back(seg(t, E.haken3 + 0.14, E.haken3 + 0.56)));}
+    STM.material.color.multiplyScalar(1 - 0.85 * (1 - smooth(seg(t, 67.9, 69.3)))); show(STW, pop(t, E.stelle)); show(STS.fg, pop(t, E.haken3, 0.36)); STS.fl.scale.x = Math.max(1e-3, back(seg(t, E.haken3 + 0.14, E.haken3 + 0.56)));}
   // Landtag: 39 Stifte der AfD werden von rechts blau, die Schnur zeigt die Mehrheit 42, dann kommen die 4 des BSW dazu (43)
   LSEATS.forEach((s, i) => {let bp = 0; tmpC2.copy(C_N);
     if (i >= 44) {const [kg, b] = turn(t, E.landtag + (82 - i) * 0.03); tmpC2.lerp(C_G, kg); bp = b;}

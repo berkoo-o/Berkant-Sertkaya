@@ -20,7 +20,7 @@ m.whoosh(EV['blende0'] + 0.25, 0.03, 0)
 # Plenarsaal: 200 Sitze hüpfen, Schnur bei 316
 m.click(EV['n200'] + 0.08, 0.04, 0); m.click(EV['n316'] + 0.05, 0.05, 2)
 # Fahrt ins Land, Schilder des Programms (nur das erste und die EU leise)
-m.whoosh(22.9, 0.03, 1)
+m.whoosh(25.2, 0.03, 1)
 m.pop(EV['asyl'] + 0.05, 0.04, 1.0); m.pop(EV['eu'] + 0.05, 0.035, 1.08)
 # Ginge sofort: Schild, Schranke, Haken; Ring der 27, Nein, Signal
 m.pop(EV['waffen'] + 0.05, 0.04, 0.95)
@@ -29,7 +29,7 @@ m.pop(EV['nein'] + 0.08, 0.05, 0.9); m.click(EV['frei'] + 0.02, 0.035, 0)
 # „Folgen“-Blase über dem Profilbild: leises Pop beim Erscheinen, Klick beim Antippen
 m.pop(CTA['from'] + 0.06, 0.04, 1.15); m.click(CTA['tap'], 0.035, 2)
 # Vieles wäre blockiert: Fahrt zu den Häusern, Stempel nur beim ersten und letzten Siegel
-m.whoosh(50.9, 0.032, 0)
+m.whoosh(50.7, 0.032, 0)
 m.add(stamp, EV['siegel1'] + 0.12, 0.08)
 m.pop(EV['siegel2'] + 0.1, 0.04, 0.95); m.click(EV['st4'] + 0.05, 0.035, 1)
 m.pop(EV['siegel3'] + 0.1, 0.035, 1.0); m.pop(EV['siegel4'] + 0.1, 0.03, 1.05)
@@ -39,7 +39,7 @@ m.click(EV['st'] + 0.1, 0.04, 0); m.click(EV['mehrheit'] + 0.05, 0.045, 2)
 m.pop(EV['stelle'] + 0.08, 0.04, 1.0); m.pop(EV['haken3'] + 0.12, 0.03, 1.2)
 m.click(EV['bsw'] + 0.05, 0.04, 1)
 # Totale und Outro
-m.whoosh(84.6, 0.035, 1)
+m.whoosh(84.9, 0.035, 1)
 m.outro()
 m.write('afdreg', voice='voice/neu_take1_ohnefolgen.flac')
 _TMP = os.path.join(tempfile.gettempdir(), '_afdreg.flac')

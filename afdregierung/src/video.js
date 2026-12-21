@@ -1,9 +1,9 @@
 // „Was wäre, wenn die AfD regiert?“ – gemeinsamer Rahmen des Videos (1080 × 1920, Bild für Bild mit Playwright gerendert).
 // Der Rahmen hat selbst keine 3D-Szene. Er lädt zwei Szenenmodule und legt darüber Verläufe, Titel, große Zahl, Untertitel,
 // „+ Folgen“-Knopf, Quellenzeile und die schlichte 2D-Outro:
-//   einstieg.js  0–7,85 s   dunkles Sitz-Mosaik „Die AfD.“ (Einstieg A vom 20.12.2026)
-//   land.js      ab 7,35 s  helles Modellland im Stil des Grünen-Videos; es setzt die Kamerafahrt des Einstiegs maßstäblich fort
-// 7,35–7,85 s Überblendung: Einstieg und Modellland werden beide gerendert, der Einstieg liegt als Bild darüber und blendet aus.
+//   einstieg.js  0–7,2 s    dunkles Sitz-Mosaik „Die AfD.“ (Einstieg A vom 20.12.2026)
+//   land.js      ab 6,7 s   Modellland bei Nacht im Stil des Grünen-Videos; es setzt die Kamerafahrt des Einstiegs maßstäblich fort
+// 6,7–7,2 s (Videozeit) Überblendung: Einstieg und Modellland werden beide gerendert, der Einstieg liegt als Bild darüber und blendet aus.
 // Verläufe und Schriftfarbe gehen in derselben Zeit von dunkel nach hell über.
 //
 // Schnittstelle der Szenenmodule: export async function create({renderer, W, H, …}) → {render(t), …}; t = Sekunden Sprechzeit.
@@ -18,8 +18,8 @@ const TL = {
   VO: 0.15,        // Vorlauf vor dem ersten Wort
   hold: 0.5,       // Stand nach dem letzten Wort (90,64 s)
   outro: 3.0,      // Länge der Outro
-  mix: [7.35, 7.85],   // Überblendung Einstieg → Modellland
-  seg: [[0, 'einstieg'], [7.35, 'land']],
+  mix: [6.55, 7.05],   // Überblendung Einstieg → Modellland
+  seg: [[0, 'einstieg'], [6.55, 'land']],
   // Kopfzeile oben links: [von, bis, Art, Text, kleine Erklärzeile]. Titel und Zahl sind nie gleichzeitig zu sehen.
   head: [
     [0,    10.4, 'num',   'Die AfD.', '<span class="q">Was wäre, wenn sie regiert?</span>'],   // ab Bild 0 Aussage und Frage zusammen, kein Wechsel und keine Lücke (Prüfung 20.12.2026)
@@ -27,22 +27,23 @@ const TL = {
     [12.88, 17.1, 'num',  '200 <i>von</i> 630', 'Sitze wären das im Bundestag'],
     [17.1, 22.3, 'num',   '316', 'Stimmen braucht die Kanzlerwahl'],
     [24.15, 35.9, 'title', 'Was die AfD will', 'laut Wahlprogramm 2025'],
-    [38.5, 43.2, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
-    [44.9, 49.6, 'title', 'Russland-Sanktionen', 'verlängern nur alle 27 EU-Staaten zusammen'],
-    [49.79, 53.44, 'title', 'Vieles wäre blockiert'],
+    [38.5, 43.5, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
+    [43.8, 49.6, 'title', 'Russland-Sanktionen', 'verlängern nur alle 27 EU-Staaten zusammen'],
+    [49.8, 53.44, 'title', 'Vieles wäre blockiert'],
     [53.44, 56.34, 'num',   '2/3', 'in Bundestag und Bundesrat'],
     [56.34, 58.24, 'title', 'Menschenwürde', 'unabänderlich, Artikel 79 Grundgesetz'],
     [58.34, 62.24, 'num',   '4 <i>von</i> 69', 'Stimmen im Bundesrat'],
     [62.34, 65.44, 'title', 'Sache der Länder', 'Abschiebungen und Rundfunkbeitrag'],
     [65.64, 68.24, 'title', 'Atomkraft', 'der Rückbau ist längst genehmigt'],
-    [68.34, 76.9, 'title', '<span class="nb">Sachsen-Anhalt</span>', 'seit Dezember <span class="nb">AfD-Ministerpräsident</span>, ohne eigene Mehrheit'],
-    [77.0, 80.3, 'title', 'Stelle für Remigration', 'kann die Landesregierung selbst schaffen'],
+    [68.34, 73.8, 'title', '<span class="nb">Sachsen-Anhalt</span>', 'seit Dezember <span class="nb">AfD-Ministerpräsident</span>, ohne eigene Mehrheit'],
+    [73.9, 76.5, 'num',   '39 <i>von</i> 83', 'Sitze im Landtag, Mehrheit ab 42'],
+    [76.6, 80.6, 'title', 'Stelle für Remigration', 'kann die Landesregierung selbst schaffen'],
     [81.3, 83.55, 'num',   '43 <i>von</i> 83', 'Stimmen von AfD und BSW für die Kündigung'],
     [83.62, END, 'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // steht mit der gesprochenen Frage; ihr Untertitel ist dafür aus
   ],
   // „Folgen“-Blase rechts über dem Profilbild von TikTok (Wunsch 20.12.2026: kein gesprochener Folgen-Aufruf mehr, nur diese Animation).
   // sichtbar von–bis, bei tap wird das Plus zum Haken; y = Oberkante der Blase, tipX = Bildmitte der rechten Knopfleiste
-  cta: {from: 53.6, tap: 55.2, to: 56.7, y: 742, right: 26, tipX: 1004},   // während des ruhigen Halts am Grundgesetz (rechts oben frei)
+  cta: {from: 54.4, tap: 55.7, to: 57.0, y: 742, right: 26, tipX: 1004},   // während des ruhigen Halts am Grundgesetz (rechts oben frei)
   src: 'Quellen: AfD-Wahlprogramm 2025 · Grundgesetz · Bundesrat · Landtag Sachsen-Anhalt · Umfragen Dez. 2026 · Modell vereinfacht',
   // Untertitel: [Text, Zahl der gesprochenen Wörter]. Die Zeiten kommen aus den Wortzeiten, Zahlen stehen als Ziffern.
   subGap: 0.45,
@@ -119,8 +120,8 @@ const NOISE = document.createElement('canvas'); NOISE.width = W; NOISE.height = 
   for (let i = 0; i < d.data.length; i += 4) {const v = rnd() < 0.5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;} g.putImageData(d, 0, 0);}
 function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) return;
   const f = sm(seg(u, 0, 0.45));
-  endG.globalAlpha = 0.72 * f; endG.fillStyle = '#16171f'; endG.fillRect(0, 0, W, H);
-  {const r = endG.createRadialGradient(W / 2, LOGO_Y - 60, 60, W / 2, LOGO_Y - 60, 560); r.addColorStop(0, 'rgba(14,15,22,0.5)'); r.addColorStop(1, 'rgba(14,15,22,0)'); endG.globalAlpha = f; endG.fillStyle = r; endG.fillRect(0, 0, W, H);}   // ruhiger Grund hinter dem Logo
+  endG.globalAlpha = 0.6 * f; endG.fillStyle = '#16171f'; endG.fillRect(0, 0, W, H);   // Nachtmodell: 0,6 statt 0,72, sonst ist die ohnehin dunkle Szene kaum noch zu sehen (Prüfung 21.12.2026)
+  {const r = endG.createRadialGradient(W / 2, LOGO_Y - 60, 60, W / 2, LOGO_Y - 60, 560); r.addColorStop(0, 'rgba(14,15,22,0.4)'); r.addColorStop(1, 'rgba(14,15,22,0)'); endG.globalAlpha = f; endG.fillStyle = r; endG.fillRect(0, 0, W, H);}   // ruhiger Grund hinter dem Logo
   endG.globalAlpha = 0.025 * f; endG.drawImage(NOISE, 0, 0); endG.globalAlpha = 1;   // feines Rauschen gegen Farbstufen
   const land = seg(u, 1.28, 1.62), dp = backC(land, 1.9), sq = land > 0 && land < 1 ? Math.sin(PI * land) * 0.18 : 0;
   if (dp > 0) {endG.save(); endG.fillStyle = RED; endG.beginPath(); endG.ellipse(DOTX, DOTY, DOTR * dp * (1 + sq), DOTR * dp * (1 - sq), 0, 0, PI * 2); endG.fill(); endG.restore();}
@@ -128,7 +129,7 @@ function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) re
   'function'.split('').forEach((ch, i) => {const a = sm(seg(u, 0.4 + i * 0.07, 0.85 + i * 0.07)); if (a <= 0) return; endG.save(); endG.globalAlpha = a; endG.fillText(ch, LETX[i], LOGO_Y + (1 - a) * 34); endG.restore();});}
 
 // ---------- Overlays ----------
-const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), ctaEl = $('cta'), ovEl = $('ov'), shD = $('shade'), shL = $('shadeL');
+const titleEl = $('title'), numEl = $('num'), subEl = $('sub'), srcEl = $('src'), ctaEl = $('cta'), plusEl = $('cta').querySelector('.plus'), ovEl = $('ov'), shD = $('shade'), shL = $('shadeL');
 srcEl.textContent = TL.src;
 const subHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\S+-\S+/g, m => `<span class="nb">${m}</span>`);   // kein Umbruch am Bindestrich
 const CTA = {a: TL.cta.from + VO, tap: TL.cta.tap + VO, b: TL.cta.to + VO};
@@ -153,7 +154,7 @@ function overlays(v) {
   // „Folgen“-Blase rechts über dem Profilbild: ploppt aus der Spitze heraus auf, nickt zweimal sanft zum Profilbild, Plus wird zum Haken, blendet aus
   {const a = eo(seg(v, CTA.a, CTA.a + 0.3)) * (1 - eio(seg(v, CTA.b - 0.32, CTA.b))), tap = seg(v, CTA.tap - 0.06, CTA.tap + 0.14);
     const pop = backC(seg(v, CTA.a, CTA.a + 0.5), 1.7) - 0.07 * Math.sin(PI * tap), u = seg(v, CTA.a + 0.55, CTA.a + 1.55), nod = Math.sin(PI * 2 * u) ** 2 * (1 - u * 0.35);
-    ctaEl.classList.toggle('done', v >= CTA.tap + 0.04);
+    {const dn = sm(seg(v, CTA.tap - 0.03, CTA.tap + 0.17)), mx = (a, b) => Math.round(a + (b - a) * dn); ctaEl.style.setProperty('--ok', dn.toFixed(3)); plusEl.style.background = `rgb(${mx(224, 44)},${mx(30, 46)},${mx(43, 53)})`;}   // Plus wird in 0,2 s zum Haken (kein Umspringen in einem Bild)
     ctaEl.style.visibility = a > 0.002 ? 'visible' : 'hidden'; ctaEl.style.opacity = a.toFixed(4);
     const w = ctaEl.offsetWidth, h = ctaEl.offsetHeight, x = W - TL.cta.right - w;
     ctaEl.style.transformOrigin = `${(TL.cta.tipX - x).toFixed(1)}px ${(h + 15).toFixed(1)}px`;

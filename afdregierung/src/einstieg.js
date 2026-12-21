@@ -1,7 +1,7 @@
 // „Was wäre, wenn die AfD regiert?“ – Einstieg A „Sitz-Mosaik“ als Szenenmodul für das ganze Video (afdregierung/src/video.js).
 // Inhalt wie der freigegebene Test hookA.js (20.12.2026): 630 Sitze, 200 davon blau, schreiben „AfD“, biegen sich zum Halbrund,
 // das Blau fließt in den Block rechts. Hier ohne eigene Einblendungen (die legt der Rahmen darüber) und mit einer Kamera, die über
-// 7,5 s hinaus weiterfährt: Bei 7,35–7,85 s blendet der Rahmen in das helle Modellland über, dessen Kamera dort dieselbe Einstellung zeigt.
+// 7,5 s hinaus weiterfährt: Bei 6,7–7,2 s blendet der Rahmen in das helle Modellland über, dessen Kamera dort dieselbe Einstellung zeigt.
 // create({renderer, W, H}) → {render(t)}, t = Sprechzeit in Sekunden; der Zustand hängt nur von t ab.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';

@@ -36,10 +36,8 @@ canvas{position:absolute;left:0;top:0}
 .lab.cta::after{content:"";position:absolute;right:var(--tip,38px);bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
 .lab.cta .plus{display:block;width:52px;height:52px;border-radius:50%;background:#E01E2B;margin-right:13px;position:relative}
 .lab.cta .plus svg{position:absolute;inset:0;width:52px;height:52px}
-.lab.cta .plus .ok{display:none}
-.lab.cta.done .plus{background:#2c2e35}
-.lab.cta.done .plus .pl{display:none}
-.lab.cta.done .plus .ok{display:block}
+.lab.cta .plus .ok{opacity:var(--ok,0)}
+.lab.cta .plus .pl{opacity:calc(1 - var(--ok,0))}
 #end{pointer-events:none}
 </style>
 </head><body>
