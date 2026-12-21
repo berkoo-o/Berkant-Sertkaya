@@ -89,7 +89,7 @@ scene.fog = new THREE.Fog('#0b1126', 7, 16);
 {const ft = tex(1024, 1024, (g, w, h) => {const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
     gr.addColorStop(0, '#2a3146'); gr.addColorStop(0.45, '#1b2132'); gr.addColorStop(1, '#0d111c'); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
   const fl = new THREE.Mesh(new THREE.CircleGeometry(4.2, 128), std('#ffffff', {map: ft, roughness: 0.42, metalness: 0.15})); fl.rotation.x = -PI / 2; fl.position.set(0, 0, -0.25); fl.receiveShadow = true; scene.add(fl);
-  const fo = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), std('#0b0f19', {roughness: 0.9})); fo.rotation.x = -PI / 2; fo.position.y = -0.002; scene.add(fo);}
+  const fo = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), std('#0b0f19', {roughness: 0.9, depthWrite: false})); fo.rotation.x = -PI / 2; fo.position.y = -0.06; fo.renderOrder = -10; scene.add(fo);}
 
 // ---------- Sitze ----------
 // Ein Stuhl: Sitzpolster, Lehne, Fuß – zusammengeführt, Ursprung am Fuß, Sitzfläche zeigt nach +z (zum Rednerpult)
@@ -117,17 +117,18 @@ key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -1.8
 scene.add(key, key.target);
 const rim = new THREE.DirectionalLight('#7f9cff', 1.1); rim.position.set(2.5, 2.2, -4); scene.add(rim);
 // Licht aus der Kuppel: Spot von oben mit sichtbarem Lichtkegel, wird im Halbrund heller
-const dome = new THREE.SpotLight('#ffe6c4', 0, 9, 0.5, 0.7, 1.2); dome.position.set(0, 4.2, -0.2); dome.target.position.set(0, 0, -0.2); scene.add(dome, dome.target);
+const dome = new THREE.SpotLight('#dfe6ff', 0, 9, 0.5, 0.7, 1.2); dome.position.set(0, 4.2, -0.2); dome.target.position.set(0, 0, -0.2); scene.add(dome, dome.target);
 const coneMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-  uniforms: {c: {value: new THREE.Color('#ffe2b8')}, k: {value: 0}},
+  uniforms: {c: {value: new THREE.Color('#d6e0ff')}, k: {value: 0}},
   vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
   fragmentShader: 'uniform vec3 c; uniform float k; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float e = pow(abs(dot(vN, vV)), 1.8); float a = k * e * smoothstep(0.0, 0.5, vY) * (0.25 + 0.75 * vY); gl_FragColor = vec4(c * a, a); }'});
 const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 1.9, 4.0, 64, 1, true), coneMat); cone.position.set(0, 2.05, -0.2); scene.add(cone); NODEPTH.push(cone);
 
 // ---------- Kamera: eine durchgehende Fahrt ----------
 const K = (t, tg, az, el, d, fov, ap) => ({t, tg, az, el, d, fov, ap});
-const KEYS = [K(0.0, V3(0, 0.02, -0.5), 0, 62, 5.3, 42, 0.0016), K(1.8, V3(0, 0.02, -0.5), 0, 60, 5.0, 42, 0.0016),
-  K(3.8, V3(0.0, 0.04, -0.3), 0, 60, 6.5, 42, 0.0008), K(5.65, V3(0, 0.05, -0.36), 0, 53, 7.2, 42, 0.0008), K(7.5, V3(0, 0.05, -0.42), 0, 46, 7.7, 42, 0.0009), K(8.4, V3(0, 0.05, -0.45), 0, 43, 7.95, 42, 0.0009)];
+// ab Bild 0 in Bewegung: langsame Rückfahrt mit leichtem Kran nach unten; das Mosaik steht von Anfang an ganz im Bild (Prüfung 20.12.2026)
+const KEYS = [K(0.0, V3(0, 0.02, -0.5), 0, 65, 6.0, 42, 0.0016), K(1.8, V3(0, 0.02, -0.48), 0, 62.5, 6.45, 42, 0.0014),
+  K(3.8, V3(0.0, 0.04, -0.3), 0, 60, 7.25, 42, 0.0008), K(5.65, V3(0, 0.05, -0.36), 0, 53, 7.6, 42, 0.0008), K(7.5, V3(0, 0.05, -0.42), 0, 46, 7.9, 42, 0.0009), K(8.4, V3(0, 0.05, -0.45), 0, 43, 8.1, 42, 0.0009)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -156,7 +157,8 @@ const BEND0 = 1.95, BEND1 = 3.75, FLOW0 = 4.05;
 function setT(t) {
   const k = eio(seg(t, BEND0, BEND1));
   // Buchstaben-Sockel: stehen ab Bild 0 leicht erhöht, wachsen bei „AfD.“ in einer Welle von links nach rechts und senken sich beim Biegen
-  const rise = t2 => 0.012 + 0.03 * eo(seg(t, WT.afd + t2 * 0.45, WT.afd + t2 * 0.45 + 0.5));
+  const rise = t2 => 0.012 + 0.05 * eo(seg(t, 0.05 + t2 * 0.6, 0.05 + t2 * 0.6 + 0.55));
+  const sweep = t2 => {const u = (t - 0.05 - t2 * 0.6) / 0.55; return u > 0 && u < 1 ? Math.sin(PI * u) : 0;};   // Lichtwelle läuft mit dem Anheben von links nach rechts
   const down = 1 - eio(seg(t, BEND0 - 0.05, BEND0 + 0.9));
   let glowSum = 0;
   for (let n = 0; n < N; n++) {const s = SEATS[n]; seatAt(s, k, P);
@@ -171,11 +173,11 @@ function setT(t) {
     tmpM.compose(tmpP.set(P.x, 0, P.z), tmpQ, tmpS.set(1, h, 1)); plinths.setMatrixAt(n, tmpM);
     tmpM.compose(tmpP.set(P.x, h, P.z), tmpQ, tmpS.set(1, 1, 1)); chairs.setMatrixAt(n, tmpM);
     chairs.setColorAt(n, tmpC.copy(GREY).lerp(BLUE, b)); plinths.setColorAt(n, tmpC.copy(PL_G).lerp(PL_B, b * (s.L ? 0.35 + 0.65 * down : 0.35)));
-    glowAttr.array[n] = 0.14 * b; glowSum += b;}
+    glowAttr.array[n] = 0.14 * b + (s.L ? 0.22 * sweep((s.x + 1) / 2) : 0); glowSum += b;}
   chairs.instanceMatrix.needsUpdate = plinths.instanceMatrix.needsUpdate = true; chairs.instanceColor.needsUpdate = plinths.instanceColor.needsUpdate = true; glowAttr.needsUpdate = true;
   chairs.computeBoundingSphere(); plinths.computeBoundingSphere();
   // Kuppellicht
-  const dl = eio(seg(t, 3.2, 5.0)); dome.intensity = 9 * dl; coneMat.uniforms.k.value = 0.055 * dl;
+  const dl = eio(seg(t, 3.2, 5.0)); dome.intensity = 6 * dl; coneMat.uniforms.k.value = 0.055 * dl;
   const kk = camAt(t);
   bokeh.uniforms.focus.value = cam.position.distanceTo(kk.tg); bokeh.uniforms.aperture.value = kk.ap;
   return kk;}

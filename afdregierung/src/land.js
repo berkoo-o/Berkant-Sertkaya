@@ -21,14 +21,14 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s, Take neu_take1); dieselben Werte stehen in afdregierung/events.json für das Tonskript.
 export const EVENTS = {blende0: 7.35, blende1: 7.85, n200: 12.95, n316: 17.2, luecke: 17.75, ablehnen: 20.55,
-  asyl: 26.25, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
+  klappt: 23.44, asyl: 26.25, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
   waffen: 38.05, stopp: 42.2, haken1: 42.45, eu27: 44.65, nein: 47.25, frei: 48.3, haken2: 48.75,
   siegel1: 53.89, siegel2: 57.29, st4a: 59.39, st4: 60.39, siegel3: 64.29, siegel4: 64.79, siegel5: 67.44,
-  st: 69.39, landtag: 70.94, mehrheit: 75.04, stelle: 76.79, haken3: 78.69, bsw: 82.14, totale: 83.84};
+  st: 69.39, landtag: 72.5, mehrheit: 75.04, stelle: 76.79, haken3: 78.69, bsw: 82.14, totale: 83.84};
 const E = EVENTS;
 
 export async function create({renderer, W = 1080, H = 1920, hook = null}) {
-const PI = Math.PI, RED = '#E01E2B', AFD = '#1a8fdc', INK = '#1d1d1b', GOLD = '#e2b443', BSW = '#7d3b8f';
+const PI = Math.PI, RED = '#E01E2B', AFD = '#1a8fdc', INK = '#1d1d1b', GOLD = '#e2b443', BSW = '#a35bff';
 const Q = new URLSearchParams(location.search);
 // Stil: dunkles Studio wie der Einstieg (Standard seit 20.12.2026); ?look=hell zeigt das verworfene helle Modellland
 const DARK = Q.get('look') !== 'hell';
@@ -329,6 +329,7 @@ if (DARK) DROP.push(...scene.children.slice(D1));
 
 // ---------- Atomkraftwerk (abgeschaltet: die Kühltürme dampfen nicht) ----------
 const STEAM = [], NSTEAM = 0;   // kein Dampf: das Kraftwerk ist abgeschaltet
+const AK0 = KIDS(), AKDX = DARK ? 2.0 : 0;   // dunkles Studio: Kraftwerk 2 m nach rechts, damit die Stationen in Sprechreihenfolge stehen (Asyl, Atomkraft, Sanktionen, EU)
 {add(scene, slab([[PLANT.x0, PLANT.z0], [PLANT.x1, PLANT.z0], [PLANT.x1, PLANT.z1], [PLANT.x0, PLANT.z1]], G, G + 0.07), M.card2);
   const Y = G + 0.07, wall = std('#dccbb4', {roughness: 0.85}), pl = std('#dcd6cb', {roughness: 0.8}), pd = std('#c4beb2', {roughness: 0.9});
   const tower = (x, z, Ht, sc) => {const g = grp(scene, x, Y, z), yt = Ht * 0.72, rt = 0.5 * sc, c = yt / Math.sqrt((0.88 * sc / rt) ** 2 - 1), pts = [];
@@ -353,6 +354,8 @@ const STEAM = [], NSTEAM = 0;   // kein Dampf: das Kraftwerk ist abgeschaltet
   const fp = []; for (let i = 0; i <= 26; i++) {const z = PLANT.z0 + 0.12 + i * (PLANT.z1 - PLANT.z0 - 0.24) / 26; fp.push({p: [PLANT.x1 - 0.1, Y + 0.05, z]});}   // Zaun zur Bahn hin
   inst(scene, new THREE.BoxGeometry(0.014, 0.1, 0.014), M.grey, fp);
   add(scene, new THREE.BoxGeometry(0.006, 0.07, PLANT.z1 - PLANT.z0 - 0.24), M.grey, PLANT.x1 - 0.1, Y + 0.075, (PLANT.z0 + PLANT.z1) / 2, false);}
+if (AKDX) {for (const o of scene.children.slice(AK0)) o.position.x += AKDX; PLANT.x0 += AKDX; PLANT.x1 += AKDX;}
+const AKFAB = DARK ? scene.children.slice(AK0) : [];   // dunkles Studio: wächst bei „Atomkraft“ aus dem Boden
 const D2 = KIDS();
 // ---------- Dorf ----------
 const HOUSES = [], STREETS = [[[3.0, 6.3], [3.85, 4.75]], [[3.85, 4.75], [5.0, 3.9]], [[5.0, 3.9], [6.3, 3.5]], [[6.3, 3.5], [7.8, 3.3]], [[5.0, 3.9], [4.75, 2.75]]];
@@ -381,7 +384,7 @@ const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - a
 
 // ---------- Modellbäume ----------
 // Standorte der Schildermasten auf der Landschaftsplatte (dort wachsen keine Bäume): Asyl, Atomkraft, Sanktionen, Bund europäischer Nationen, Waffenlieferungen, Signal
-const P_ASYL = Wp(1.75, 2.3), P_AKW = [-4.45, -1.15], P_SANKT = Wp(-4.2, 3.4), P_BEN = [EUP[0] + 0.3, EUP[1] - 2.0], P_SIG = Wp(-3.15, 4.5);
+const P_ASYL = DARK ? [-7.6, 2.9] : Wp(1.75, 2.3), P_AKW = [-4.45 + AKDX, -1.15], P_SANKT = DARK ? [1.1, -0.45] : Wp(-4.2, 3.4), P_BEN = [EUP[0] + 0.3, EUP[1] - 2.0], P_SIG = Wp(-3.15, 4.5);
 const SIGNPOS = [P_ASYL, P_AKW, P_SANKT, P_BEN, P_SIG];
 {const R = rng(9), trees = [];
   const ok = (x, z, r) => {if (Math.abs(x) > BX - 0.25 || Math.abs(z) > BZ - 0.25) return false; const [a, b] = Lp(x, z); if (inLot(x, z, 0.14 + r)) return false;
@@ -439,25 +442,27 @@ const akwT = tex(620, 680, (g, w, h) => {paper(g, w, h); const cx = w / 2, cy = 
   g.beginPath(); g.arc(cx, cy, R * 0.19, 0, PI * 2); g.fill();
   g.textAlign = 'center'; fit(g, 'Atomkraft', IT8, 120, w - 90); g.fillText('Atomkraft', cx, 620);});
 const sanktT = tex(820, 500, (g, w, h) => {paper(g, w, h); lockIcon(g, w / 2, 130, 120); g.fillStyle = INK; g.textAlign = 'center'; fit(g, 'Sanktionen', IT8, 150, w - 100); g.fillText('Sanktionen', w / 2, 440);});
-const benT = tex(820, 560, (g, w, h) => {paper(g, w, h); g.textAlign = 'center'; g.fillStyle = '#8b857a'; g.font = PO6.replace('#', 62); g.fillText('statt EU', w / 2, 118);
-  g.fillStyle = INK; const px = Math.min(fit(g, 'Bund europäischer', IT8, 120, w - 90), fit(g, 'Nationen', IT8, 120, w - 90)); g.font = IT8.replace('#', px); g.fillText('Bund europäischer', w / 2, 300); g.fillText('Nationen', w / 2, 300 + px * 1.12);});
+const benT = tex(820, 560, (g, w, h) => {paper(g, w, h); g.textAlign = 'center'; g.fillStyle = '#444444'; g.font = PO6.replace('#', 112); g.fillText('statt EU', w / 2, 140);
+  g.fillStyle = INK; const px = Math.min(fit(g, 'Bund europäischer', IT8, 120, w - 90), fit(g, 'Nationen', IT8, 120, w - 90)); g.font = IT8.replace('#', px); g.fillText('Bund europäischer', w / 2, 318); g.fillText('Nationen', w / 2, 318 + px * 1.12);});
 const waffT = tex(700, 820, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.textAlign = 'center'; const px = Math.min(fit(g, 'Waffen-', IT8, 130, w - 100), fit(g, 'lieferungen', IT8, 130, w - 100)); g.font = IT8.replace('#', px);
-  g.fillText('Waffen-', w / 2, 170); g.fillText('lieferungen', w / 2, 170 + px * 1.08); g.fillStyle = '#8b857a'; g.font = PO6.replace('#', 56); g.fillText('an die Ukraine', w / 2, 455);
-  const bx = w / 2 - 150, by = 520, bw = 300, bh = 220; g.fillStyle = '#8a7a52'; g.fillRect(bx, by, bw, bh); g.strokeStyle = '#5e5236'; g.lineWidth = 10; g.strokeRect(bx, by, bw, bh);   // Kiste
-  g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + bw, by + bh); g.moveTo(bx + bw, by); g.lineTo(bx, by + bh); g.stroke(); g.fillStyle = '#5e5236'; g.fillRect(bx, by + bh / 2 - 6, bw, 12);});
+  g.fillText('Waffen-', w / 2, 170); g.fillText('lieferungen', w / 2, 170 + px * 1.08); g.fillStyle = '#444444'; fit(g, 'an die Ukraine', PO6, 92, w - 110); g.fillText('an die Ukraine', w / 2, 452);   // passt sicher aufs Schild
+  const bx = w / 2 - 160, by = 520, bw = 320, bh = 230; g.fillStyle = '#9a8658'; g.fillRect(bx, by, bw, bh);   // Holzkiste aus Latten
+  g.fillStyle = '#6b5a36'; for (let i = 1; i < 4; i++) g.fillRect(bx, by + i * bh / 4 - 4, bw, 8); for (const x of [bx, bx + bw - 34]) g.fillRect(x, by, 34, bh);
+  g.fillStyle = '#4c3f24'; for (const x of [bx + 17, bx + bw - 17]) for (const y of [by + 18, by + bh - 18]) {g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();}
+  g.strokeStyle = '#4c3f24'; g.lineWidth = 8; g.strokeRect(bx, by, bw, bh);});
 const neinT = tex(420, 240, (g, w, h) => {paper(g, w, h); g.fillStyle = RED; g.textAlign = 'center'; fit(g, 'Nein', IT8, 160, w - 70); g.fillText('Nein', w / 2, 178);});
 const stelleT = tex(660, 420, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.textAlign = 'center'; fit(g, 'Stelle', IT8, 170, w - 90); g.fillText('Stelle', w / 2, 200);
   g.fillStyle = '#8b857a'; g.font = PO6.replace('#', 58); g.fillText('für Remigration', w / 2, 330);});
-const flagT = tex(330, 210, (g, w, h) => {g.fillStyle = AFD; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(96, 108); g.lineTo(146, 156); g.lineTo(238, 58); g.stroke();});
+const FLAGC = DARK ? '#eef0f4' : AFD, flagT = tex(330, 210, (g, w, h) => {g.fillStyle = FLAGC; g.fillRect(0, 0, w, h); g.strokeStyle = DARK ? INK : '#ffffff'; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(96, 108); g.lineTo(146, 156); g.lineTo(238, 58); g.stroke();});
 function mastSign(x, y, z, rot, w, h, y0, t, flag, par = scene, fs = 1) {const g = grp(par, x, y, z); g.rotation.y = rot * PI / 180; const mh = y0 + h * 0.9;
   add(g, new THREE.CylinderGeometry(0.026, 0.032, mh, 12), M.steel, 0, mh / 2, 0); add(g, new THREE.CylinderGeometry(0.07, 0.085, 0.03, 16), M.grey, 0, 0.015, 0);
   boardMesh(g, w, h, t, 0, y0 + h / 2, 0.052); let fg = null, fl = null;
   if (flag) {fg = grp(g, -w / 2 + 0.14, y0 + h, 0.052); add(fg, new THREE.CylinderGeometry(0.018, 0.018, fs, 10), M.steel, 0, fs / 2, 0); fl = grp(fg, 0.018, 0.68 * fs, 0);
-    add(fl, new THREE.BoxGeometry(0.94 * fs, 0.6 * fs, 0.014), [M.afd, M.afd, M.afd, M.afd, std('#ffffff', {map: flagT, roughness: 0.5}), M.afd], 0.47 * fs, 0, 0);}
+    const fm = DARK ? keep(std(FLAGC, {roughness: 0.5})) : M.afd; add(fl, new THREE.BoxGeometry(0.94 * fs, 0.6 * fs, 0.014), [fm, fm, fm, fm, keep(std('#ffffff', {map: flagT, roughness: 0.5})), fm], 0.47 * fs, 0, 0);}
   return {g, fg, fl};}
 
 // ---------- Rüstungsbetrieb am Dorfrand: Werkhalle mit Sheddach, Büro, Kisten, Lkw an der Rampe, Schranke an der Ausfahrt ----------
-let WAFF, BOOM;
+let WAFF, BOOM; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   // dunkles Studio: Betrieb nach vorn links, frei vom EU-Ring
 {const L = LOTS[0], ca = (L.a0 + L.a1) / 2, cb = (L.b0 + L.b1) / 2, Y = G + 0.07; add(scene, slab(rectL(L.a0 + 0.1, L.a1 - 0.1, L.b0 + 0.1, L.b1 - 0.1), G, Y), M.card2);
   const p = Wp(ca, cb), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const wall = std('#e4dfd0', {roughness: 0.85}), roof = std('#9aa4ad', {roughness: 0.85});
   halle(grp(g, 0.3, 0, -0.2), 1.3, 0.7, 0.4, 4, wall, roof); add(g, new THREE.BoxGeometry(0.34, 0.3, 0.012), std('#a9a498'), 0.12, 0.15, 0.157, false);   // Hallentor
@@ -476,7 +481,8 @@ let WAFF, BOOM;
   const bt = tex(32, 512, (c, w, h) => {for (let i = 0; i < 8; i++) {c.fillStyle = i % 2 ? '#ffffff' : RED; c.fillRect(0, i * h / 8, w, h / 8 + 1);}});
   add(g, new THREE.CylinderGeometry(0.03, 0.035, 0.2, 14), M.grey, -0.56, 0.1, 0.24); add(g, rbox(0.07, 0.07, 0.07, 0.01), M.white, -0.56, 0.2, 0.24);
   BOOM = grp(g, -0.56, 0.2, 0.24); add(BOOM, new THREE.CylinderGeometry(0.013, 0.013, 0.5, 12).rotateX(PI / 2), std('#ffffff', {map: bt, roughness: 0.5}), 0, 0, 0.27);
-  const q = Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: -22};}
+  const q = DARK ? [-0.6, 6.1] : Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: DARK ? -8 : -22};}
+const WFAB = scene.children.slice(WF0); if (DARK) for (const o of WFAB) {o.position.x += WFD[0]; o.position.z += WFD[1];}   // wächst bei „Waffenlieferungen“ aus dem Boden
 
 const D3 = KIDS();
 // ---------- Bahnhof an der Strecke ----------
@@ -503,7 +509,7 @@ const ASYL = mastSign(P_ASYL[0], G + 0.03, P_ASYL[1], -18, 1.4, 1.52, 1.0, asylT
 const AKWS = mastSign(P_AKW[0], G + 0.07, P_AKW[1], -14, 1.2, 1.32, 1.45, akwT, false);
 const SANKT = mastSign(P_SANKT[0], gy(P_SANKT[0], P_SANKT[1]), P_SANKT[1], -18, 1.6, 0.98, 0.8, sanktT, true);
 const BEN = mastSign(P_BEN[0], G + 0.03, P_BEN[1], -2, 1.8, 1.22, 0.9, benT, false);
-const WAFFS = mastSign(WAFF.q[0], G + 0.07, WAFF.q[1], WAFF.rot, 1.3, 1.52, 1.0, waffT, true);
+const WAFFS = mastSign(WAFF.q[0], G + (DARK ? 0.03 : 0.07), WAFF.q[1], WAFF.rot, 1.3, 1.52, 1.0, waffT, true);
 const EUS = mastSign(EUP[0], G + 0.075 + 0.2, EUP[1] - 0.25, 0, 0.95, 0.6, 0.55, tex(475, 300, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'EU', IT8, 230, w - 120); c.fillText('EU', w / 2, 232);}), false);
 
 // ================= Stifte =================
@@ -514,41 +520,58 @@ const pins = (geo, n) => {const m = new THREE.InstancedMesh(geo, pinM, n); m.cas
 const setPin = (m, i, x, y, z, kg, c0, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, tmpC.copy(c0).lerp(C_G, kg));};
 const done = m => {m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;};
 const turn = (t, T, d = 0.26) => {const k = seg(t, T, T + d); return [smooth(k), k > 0 && k < 1 ? 0.45 * Math.sin(PI * k) : 0];};   // Stift wird grün und hüpft dabei kurz
-const C_GOLD = new THREE.Color(GOLD), C_RED = new THREE.Color(RED), C_BSW = new THREE.Color(BSW), C_PALE = new THREE.Color('#a9cbe6'), tmpC2 = new THREE.Color();
+const C_GOLD = new THREE.Color(GOLD), C_RED = new THREE.Color(RED), C_BSW = new THREE.Color(BSW), C_PALE = new THREE.Color('#8fd3ff'), C_OFF = new THREE.Color('#596071'), C_HYP = new THREE.Color('#6aa9dc'), C_PLG = new THREE.Color('#2a3142'), C_PLB = new THREE.Color('#2a3142').lerp(new THREE.Color('#1667a6'), 0.35), tmpC2 = new THREE.Color();
 const setPinC = (m, i, x, y, z, col, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, col);};
 // Ring der 27: Deutschland (Stift 0) steht vorn zur Kamera hin; über ihm erscheint später das „Nein“ auf einem Stäbchen
 const EUN = 27, EUA0 = -18 * PI / 180, EUPIN = Array.from({length: EUN}, (_, i) => {const a = EUA0 + i / EUN * PI * 2; return [EUP[0] + Math.sin(a) * 1.46, EUP[1] + Math.cos(a) * 1.46];}), EUM = pins(pinG(0.062, 0.2), EUN);
-const NEIN = grp(scene, EUP[0] + Math.sin(EUA0) * 1.6, G + 0.075, EUP[1] + Math.cos(EUA0) * 1.6); NEIN.rotation.y = EUA0;
+const NA = EUA0 - (DARK ? 17 : 0) * PI / 180, NEIN = grp(scene, EUP[0] + Math.sin(NA) * 1.62, G + 0.075, EUP[1] + Math.cos(NA) * 1.62); NEIN.rotation.y = NA;   // links neben Deutschland, verdeckt den roten Stift nicht
 add(NEIN, new THREE.CylinderGeometry(0.011, 0.011, 0.66, 10), M.steel, 0, 0.33, 0); boardMesh(NEIN, 0.66, 0.38, neinT, 0, 0.66 + 0.16, 0.026, 0.022);
 const lawn = (x0, x1, z0, z1) => add(scene, slab([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], G, G + 0.018), std('#dde5ca', {roughness: 0.93}));
 
 // ================= Platte P: Plenarsaal =================
-const PCX = -13.5, PCZ = 1.6, PROWS = 14, PR0 = 1.45, PDR = 0.2, PRO = PR0 + PDR * (PROWS - 0.5), tierY = k => G + 0.05 + 0.028 * k, SEATS = [];
-{const AIS = 0.17, EDG = 0.11, arcs = Array.from({length: PROWS}, (_, k) => (PR0 + PDR * k) * PI / 2 - AIS - EDG), tot = arcs.reduce((a, b) => a + b, 0);
-  const n = arcs.map(a => Math.floor(a / tot * 315)), rem = arcs.map((a, i) => [a / tot * 315 - n[i], i]).sort((p, q) => q[0] - p[0]);
-  for (let i = 0, m = 315 - n.reduce((a, b) => a + b, 0); i < m; i++) n[rem[i][1]]++;
-  // rechts vom Mittelgang 316 Sitze (die Kanzlermehrheit), links 314: zwei Reihen sind dafür um je einen Sitz versetzt
-  for (const side of [-1, 1]) for (let k = 0; k < PROWS; k++) {const r = PR0 + PDR * k, c = n[k] + (side > 0 && k === PROWS - 1 ? 1 : 0) - (side < 0 && k === PROWS - 2 ? 1 : 0), t0 = EDG / r, t1 = PI / 2 - AIS / r;
-    for (let i = 0; i < c; i++) {const th = t0 + (i + 0.5) / c * (t1 - t0), ang = side < 0 ? th : PI - th; SEATS.push({x: PCX - r * Math.cos(ang), y: tierY(k), z: PCZ - r * Math.sin(ang), ang, k});}}
-  SEATS.sort((p, q) => p.ang - q.ang || p.k - q.k);}
-const SEATM = pins(pinG(0.056, 0.17), SEATS.length);
-let CORD, CORDL;
-{const tone = DARK ? keep(std('#2a3142', {roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide})) : std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.75;   // Ränge als Kartonstufen, dahinter die halbrunde Saalwand
-  const pts = [new THREE.Vector2(PRO + 0.12, 0), new THREE.Vector2(PRO + 0.12, WT), new THREE.Vector2(PRO, WT)];
-  for (let k = PROWS - 1; k >= 0; k--) {const y = tierY(k) - G; pts.push(new THREE.Vector2(PR0 + PDR * (k + 0.5), y), new THREE.Vector2(PR0 + PDR * (k - 0.5), y));}
-  pts.push(new THREE.Vector2(PR0 - PDR / 2, 0));
-  const lg = new THREE.LatheGeometry(pts, 144, PI / 2, PI).toNonIndexed(); lg.computeVertexNormals(); add(scene, lg, tone, PCX, G, PCZ);
-  const pw = PRO + 0.12 - (PR0 - PDR / 2); for (const s of [-1, 1]) {add(scene, new THREE.BoxGeometry(pw, 0.5, 0.09), DARK ? tone : M.gips, PCX + s * (PR0 - PDR / 2 + pw / 2), G + 0.25, PCZ + 0.045);
-    add(scene, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), G + (WT + 0.1) / 2, PCZ + 0.03);}
+// Sitzordnung genau wie im Einstieg (14 Reihen, je Reihe dieselbe Sitzzahl und dieselben Winkel, maßstäblich HS0): Die Überblendung passt Sitz für Sitz.
+// Nach der Blende öffnet sich der Mittelgang (die inneren Sitze rücken nach außen, der äußerste bleibt stehen): rechts vom Gang 316 Sitze (Kanzlermehrheit), links 314.
+const ER0 = 0.417, EDR = 0.068, EDX = 0.06, PROWS = 14, HS0 = 4.05 / (ER0 + EDR * (PROWS - 1));
+const PCX = -13.5, PCZ = 1.6, PR0 = ER0 * HS0, PDR = EDR * HS0, PRO = PR0 + PDR * (PROWS - 0.5), SEATS = [];
+const GANG = 0.16, AISLE = [8.7, 9.9];   // halbe Gangbreite bis zur Sitzmitte; Öffnen des Gangs (Sprechzeit)
+{const NJ = []; for (let j = 0; j < PROWS; j++) {let n = Math.round(PI * (ER0 + j * EDR) / EDX); if (n % 2 === 0) n += (PI * (ER0 + j * EDR) / EDX > n ? 1 : -1); NJ.push(n);}
+  {let tot = NJ.reduce((a, b) => a + b, 0), j = PROWS - 1; while (tot !== 630) {const d = tot > 630 ? -2 : 2; NJ[j] += d; tot += d; j = j > 4 ? j - 1 : PROWS - 1;}}
+  const CR = j => j % 2 === 0 || j === 13;   // Mittelsitz geht nach rechts (8 Reihen) oder links (6 Reihen): 308 + 8 = 316
+  for (let j = 0; j < PROWS; j++) {const n = NJ[j], r = PR0 + PDR * j, c = (n - 1) / 2, aMax = PI / 2 * (n - 1) / n, ga = GANG / r, cR = CR(j);
+    for (let i = 0; i < n; i++) {const a0 = PI * (i - c) / n, side = i > c || (i === c && cR) ? 1 : -1, aIn = (side > 0) === cR ? 0 : PI / n;
+      const k = (Math.abs(a0) - aIn) / Math.max(1e-6, aMax - aIn), a1 = side * (ga + k * (aMax - ga));
+      SEATS.push({j, r, a0, a1, side, th1: a0, ang: PI / 2 + a1, h: HS0 * (0.008 + 0.017 * j)});}}
+  // AfD-Block wie im Einstieg: die 200 Sitze mit dem größten Winkel (bei gleichem Winkel die vordere Reihe zuerst); dann die 116 bis zur Mehrheit
+  const order = SEATS.map((s, k) => k).sort((a, b) => SEATS[b].th1 - SEATS[a].th1 || SEATS[a].j - SEATS[b].j); order.forEach((k, r) => {SEATS[k].afd = r < 200; SEATS[k].rank = r;});
+  const gap = SEATS.filter(q => q.side > 0 && !q.afd).sort((p, q) => q.a1 - p.a1); gap.forEach((q, r) => q.gr = r / (gap.length - 1));
+  const oth = SEATS.filter(q => q.side < 0).sort((p, q) => p.a1 - q.a1); oth.forEach((q, r) => q.or = r / (oth.length - 1));}
+// Stühle auf Sockeln wie im Einstieg (dieselbe Form, maßstäblich), Glanz der blauen Sitze über ein eigenes Attribut
+const SEATM = (() => {const S = HS0, seat = rbox(0.046 * S, 0.012 * S, 0.04 * S, 0.005 * S); seat.translate(0, 0.026 * S, 0);
+  const bk = rbox(0.046 * S, 0.042 * S, 0.01 * S, 0.004 * S); bk.rotateX(-0.12); bk.translate(0, 0.05 * S, -0.019 * S);
+  const stem = new THREE.CylinderGeometry(0.0045 * S, 0.006 * S, 0.02 * S, 10); stem.translate(0, 0.01 * S, 0); const foot = new THREE.CylinderGeometry(0.014 * S, 0.016 * S, 0.003 * S, 18); foot.translate(0, 0.0015 * S, 0);
+  const geo = merge([seat, bk, stem, foot]); geo.setAttribute('aGlow', new THREE.InstancedBufferAttribute(new Float32Array(SEATS.length), 1));
+  const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.5}); m.userData.keep = true;
+  m.onBeforeCompile = sh => {sh.vertexShader = 'attribute float aGlow;\nvarying float vGlow;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow;');
+    sh.fragmentShader = 'varying float vGlow;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vColor.rgb * vGlow;\n#endif');};
+  const o = new THREE.InstancedMesh(geo, m, SEATS.length); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; scene.add(o); return o;})();
+const PLINTHM = (() => {const g = rbox(0.052 * HS0, 1, 0.054 * HS0, 0.006 * HS0); g.translate(0, 0.5, 0); const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.55}); m.userData.keep = true;
+  const o = new THREE.InstancedMesh(g, m, SEATS.length); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; scene.add(o); return o;})();
+const PRISE = [];   // Saalwand, Präsidium, Pult, Bänke, Pfosten: wachsen nach der Überblendung aus dem Boden
+let CORD, CORDL, PG;
+{const tone = DARK ? keep(std('#2a3142', {roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide})) : std('#efeae0', {roughness: 0.9, side: THREE.DoubleSide}), WT = 0.88;   // halbrunde Saalwand hinter der letzten Reihe
+  PG = grp(scene, 0, G, 0); PRISE.push(PG); const g0 = -G;   // alles hier wächst gemeinsam aus dem Boden (y relativ zum Boden)
+  const pts = [new THREE.Vector2(PRO + 0.12, 0), new THREE.Vector2(PRO + 0.12, WT), new THREE.Vector2(PRO, WT), new THREE.Vector2(PRO, 0)];
+  const lg = new THREE.LatheGeometry(pts, 144, PI / 2, PI).toNonIndexed(); lg.computeVertexNormals(); add(PG, lg, tone, PCX, 0, PCZ);
+  for (const s of [-1, 1]) add(PG, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), (WT + 0.1) / 2, PCZ + 0.03);
   const fl = []; for (let i = 0; i <= 48; i++) {const a = i / 48 * PI; fl.push([PCX - Math.cos(a) * (PR0 - PDR / 2), PCZ - Math.sin(a) * (PR0 - PDR / 2)]);}
-  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(scene, slab(fl, G, G + 0.012), fm); add(scene, new THREE.BoxGeometry(2.7, 0.03, 1.15), fm, PCX, G + 0.015, PCZ + 0.62);
+  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(PG, slab(fl, 0, 0.012), fm); add(PG, new THREE.BoxGeometry(2.7, 0.03, 1.15), fm, PCX, 0.015, PCZ + 0.62);
   const PM = DARK ? keep(std('#3a4254', {roughness: 0.5})) : M.gips;
-  add(scene, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, G + 0.08, PCZ + 0.74); add(scene, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, G + 0.25, PCZ + 0.8);   // Präsidium
-  add(scene, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, G + 0.18, PCZ + 0.2);                                                                                  // Rednerpult
-  for (const s of [-1, 1]) {const o = add(scene, rbox(0.7, 0.18, 0.18, 0.014), PM, PCX + s * 0.78, G + 0.102, PCZ - 0.42); o.rotation.y = s * 0.5;}        // Regierungs- und Bundesratsbank
-  // rote Schnur an der Schwelle 316: vom Pfosten vor der ersten Reihe über den Mittelgang zum Pfosten auf der Saalwand
-  const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15, A.z); add(scene, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06, B.z);
-  for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y, q.z);
+  add(PG, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, 0.08, PCZ + 0.74); add(PG, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, 0.25, PCZ + 0.8);   // Präsidium
+  add(PG, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, 0.18, PCZ + 0.2);                                                                           // Rednerpult
+  for (const s of [-1, 1]) {const o = add(PG, rbox(0.7, 0.18, 0.18, 0.014), PM, PCX + s * 0.78, 0.102, PCZ - 0.42); o.rotation.y = s * 0.5;}   // Regierungs- und Bundesratsbank
+  // rote Schnur an der Schwelle 316: vom Pfosten vor der ersten Reihe durch den Mittelgang zum Pfosten auf der Saalwand
+  const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(PG, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15 + g0, A.z); add(PG, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06 + g0, B.z);
+  for (const q of [A, B]) add(PG, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y + g0, q.z);
   const d = B.clone().sub(A); CORDL = d.length(); const cg = new THREE.CylinderGeometry(0.05, 0.05, 1, 12); cg.translate(0, 0.5, 0); CORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z); CORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
 }
 
@@ -586,7 +609,7 @@ function akwModel(g, b, Y0) {
   {const m = grp(g, 0.06, Y0, -0.5); add(m, rbox(0.32, 0.12, 0.18, 0.012), std('#9d978c', {roughness: 0.7}), 0, 0.06, 0); for (const [x, z, s] of [[-0.07, 0.02, 0.06], [0.05, -0.03, 0.07], [0.09, 0.04, 0.05]]) add(m, rbox(s, s * 0.8, s, 0.008), conc, x, 0.12 + s * 0.3, z);}
   for (const [x, z, k] of [[0.62, 0.15, 0], [0.62, 0.15, 1], [0.62, -0.05, 0]]) add(g, rbox(0.22, 0.06, 0.12, 0.008), conc, x, Y0 + 0.03 + k * 0.06, z);
   // Pfosten für das Absperrband an den vier Ecken
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(g, new THREE.CylinderGeometry(0.016, 0.018, 0.44, 10), M.grey, sx * (b.W / 2 + 0.03), Y0 + 0.22, sz * (b.D / 2 + 0.03));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(g, new THREE.CylinderGeometry(0.016, 0.018, 0.34, 10), M.grey, sx * (b.W / 2 + 0.12), Y0 + 0.17, sz * (b.D / 2 + 0.12));
 }
 {const tapeG = new THREE.BoxGeometry(1, 0.11, 0.014); tapeG.translate(0.5, 0, 0); const tapeM = std(RED, {roughness: 0.5}), sealM = std(RED, {roughness: 0.45});
   const win = (g, x, y, w, h) => {g.fillStyle = DARK ? '#4a5366' : '#aab2ba'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + w / 2 - 1.5, y, 3, h); g.fillRect(x, y + h * 0.45, w, 3); g.strokeStyle = '#e2ddd1'; g.lineWidth = 5; g.strokeRect(x, y, w, h);};
@@ -601,9 +624,9 @@ function akwModel(g, b, Y0) {
       add(g, rbox(b.W + 0.12, 0.07, b.D + 0.12, 0.01), std(b.roof, {roughness: 0.85}), 0, Y0 + b.H + 0.035, 0);
       const sy = Y0 + b.H + 0.07, zs = b.D / 2 - 0.14; for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.05, 0.56, 0.05), M.grey, s * 0.78, sy + 0.28, zs - 0.0426);   // Namensschild auf dem Dach
       boardMesh(g, 2.1, 0.68, tex(1050, 340, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; const px = Math.min(...b.name.map(s => fit(c, s, IT8, 150, w - 110))); c.font = IT8.replace('#', px); c.fillText(b.name[0], w / 2, 146); c.fillText(b.name[1], w / 2, 296);}), 0, sy + 0.12 + 0.34, zs, 0.035);}
-    const ty = Y0 + (b.akw ? 0.36 : 0.55), off = 0.03; b.tape = [[-b.W / 2 - off, b.D / 2 + off, 0, b.W + 2 * off], [b.W / 2 + off, b.D / 2 + off, PI / 2, b.D + 2 * off], [b.W / 2 + off, -b.D / 2 - off, PI, b.W + 2 * off], [-b.W / 2 - off, -b.D / 2 - off, -PI / 2, b.D + 2 * off]]
+    const ty = Y0 + (b.akw ? 0.2 : 0.55), off = b.akw ? 0.12 : 0.03; b.tape = [[-b.W / 2 - off, b.D / 2 + off, 0, b.W + 2 * off], [b.W / 2 + off, b.D / 2 + off, PI / 2, b.D + 2 * off], [b.W / 2 + off, -b.D / 2 - off, PI, b.W + 2 * off], [-b.W / 2 - off, -b.D / 2 - off, -PI / 2, b.D + 2 * off]]
       .map(([x, z, r, len]) => {const m = add(g, tapeG, tapeM, x, ty, z); m.rotation.y = r; m.userData.len = len; return m;});
-    const SRd = b.akw ? 0.3 : 0.56, sg = grp(g, b.akw ? 0.42 : 0, Y0 + (b.akw ? 0.4 : 0.59), b.D / 2 + off + 0.008); sg.rotation.z = -0.09; b.sg = sg; b.sz = sg.position.z;   // rundes Siegel auf Band und Tür
+    const SRd = b.akw ? 0.27 : 0.5, sg = grp(g, b.akw ? 0.4 : 0, Y0 + (b.akw ? 0.3 : 0.66), b.D / 2 + off + (b.akw ? 0.2 : 0.008)); sg.rotation.z = -0.09; b.sg = sg; b.sz = sg.position.z;   // rundes Siegel auf Band und Tür
     const sc = new THREE.CylinderGeometry(SRd, SRd, 0.05, 56); sc.rotateX(PI / 2); add(sg, sc, sealM, 0, 0, 0.025);
     add(sg, new THREE.CircleGeometry(SRd, 56), std('#ffffff', {roughness: 0.45, map: tex(512, 512, (c, w) => {const m = w / 2; c.fillStyle = RED; c.fillRect(0, 0, w, w); c.strokeStyle = '#ffffff'; c.lineWidth = 9; c.beginPath(); c.arc(m, m, m * 0.86, 0, PI * 2); c.stroke();
       c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const px = fit(c, b.seal, IT8, 250, w * 0.74); c.fillText(b.seal, m, m + px * 0.355);})}), 0, 0, 0.0505, false);}
@@ -646,14 +669,16 @@ const MX = 33.0, MZ = -1.8, MAPH = 6.4, LANDM = []; let STM = null, STH = 0, STP
       for (const hr of pl.slice(1)) {const hp = ring(hr, -0.013); if (hp && Math.abs(sArea(hp.map(v => [v.x, v.y]))) > 0.01) sh.holes.push(new THREE.Path(hp));} shapes.push(sh);}
     const city = ['DE-BE', 'DE-HB', 'DE-HH'].includes(id), h = city ? 0.17 : 0.09 + (i * 7 % 4) * 0.018;
     const eg = new THREE.ExtrudeGeometry(shapes, {depth: h, bevelEnabled: true, bevelThickness: BT, bevelSize: 0.01, bevelOffset: -0.01, bevelSegments: 1, curveSegments: 1}); eg.rotateX(-PI / 2);
-    const m = add(scene, eg, keep(std(tones[i % 4], {roughness: 0.85})), MX, G + 0.05 + BT, MZ); LANDM.push(m); if (id === 'DE-ST') {STM = m; STH = h + BT; STP = [MX + cx, MZ - cy];}});
+    const m = add(scene, eg, keep(std(tones[i % 4], {roughness: 0.85})), MX, G + 0.05 + BT, MZ); m.userData.c0 = new THREE.Color(tones[i % 4]); LANDM.push(m); if (id === 'DE-ST') {STM = m; STH = h + BT; STP = [MX + cx, MZ - cy];}});
   if (!STM) throw new Error('Karte: Sachsen-Anhalt fehlt');}
 // auf der gehobenen Länderplatte: kleines Amtsgebäude und Schild „Stelle für Remigration“ mit Fähnchen (erscheinen bei E.stelle)
 const STG = grp(scene, STP[0], G, STP[1]), STW = grp(STG, 0, 0, 0);
 {const bg = grp(STW, -0.3, 0, 0.12); add(bg, rbox(0.36, 0.22, 0.26, 0.012), M.gips, 0, 0.11, 0); add(bg, rbox(0.4, 0.03, 0.3, 0.008), std('#8a929b', {roughness: 0.85}), 0, 0.235, 0);
-  for (const x of [-0.11, 0.11]) add(bg, new THREE.BoxGeometry(0.07, 0.07, 0.004), M.glass, x, 0.14, 0.131, false); add(bg, new THREE.BoxGeometry(0.07, 0.11, 0.004), std('#a9a498'), 0, 0.055, 0.131, false);}
+  for (const x of [-0.12, 0, 0.12]) add(bg, new THREE.BoxGeometry(0.06, 0.045, 0.004), M.glass, x, 0.172, 0.131, false);
+  for (const x of [-0.12, 0.12]) add(bg, new THREE.BoxGeometry(0.06, 0.045, 0.004), M.glass, x, 0.095, 0.131, false); add(bg, new THREE.BoxGeometry(0.1, 0.11, 0.004), std('#a9a498'), 0, 0.055, 0.131, false);}
 const STS = mastSign(0.2, 0, -0.02, 0, 0.84, 0.53, 0.42, stelleT, true, STW, 0.55);
 // Landtag von Sachsen-Anhalt im Kleinen: 83 Stifte in fünf Halbkreisreihen, rechts die 39 der AfD, links davon die 4 des BSW; rote Schnur an der Mehrheit 42
+const LT0 = KIDS();
 const LCX = 33.0, LCZ = 4.3, LROWS = 5, LR0 = 0.72, LDR = 0.19, LRO = LR0 + LDR * (LROWS - 0.5), ltY = k => G + 0.05 + 0.024 * k, LSEATS = [];
 {// Mittelgang in der Saalmitte: links 41, rechts 42 Sitze, damit die Schnur der Mehrheit im Gang liegt und keinen Stift berührt
   const EDG = 0.1, AW = 0.07, half = k => (LR0 + LDR * k) * PI / 2 - EDG - AW, tot = Array.from({length: LROWS}, (_, k) => half(k)).reduce((a, b) => a + b, 0);
@@ -683,10 +708,12 @@ let LCORD, LCORDL;
   for (const q of [A, B]) add(scene, new THREE.SphereGeometry(0.026, 12, 8), M.steel, q.x, q.y, q.z);
   const d = B.clone().sub(A); LCORDL = d.length(); const cg = new THREE.CylinderGeometry(0.022, 0.022, 1, 10); cg.translate(0, 0.5, 0); LCORD = add(scene, cg, std(RED, {roughness: 0.6}), A.x, A.y, A.z);
   LCORD.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize());
-  const sg = grp(scene, LCX, G + WT, LCZ - LRO - 0.035); sg.rotation.x = -0.35;   // Namensschild auf der Rückwand, leicht zur Kamera geneigt
+  const sg = grp(scene, LCX, G + WT + 0.2, LCZ - LRO - 0.035); sg.rotation.x = -0.35;   // Namensschild über der Rückwand (die Schnur endet darunter), leicht zur Kamera geneigt
+  for (const s of [-1, 1]) add(scene, new THREE.BoxGeometry(0.035, 0.24, 0.035), M.grey, LCX + s * 0.4, G + WT + 0.12, LCZ - LRO - 0.035);
   boardMesh(sg, 1.1, 0.32, tex(1040, 288, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'Landtag', IT8, 170, w - 110); c.fillText('Landtag', w / 2, 200);}), 0, 0.16, 0, 0.025);
 }
 
+const LTFAB = scene.children.slice(LT0).filter(o => o !== LCORD);
 const D4 = KIDS();
 // ================= Details auf den drei Modellplatten: Plätze, Straßen, Häuser, Grün, Verkehr =================
 // Alles Unbewegte wird eingefärbt gesammelt und am Ende zu einem einzigen Netz verschmolzen; Bäume und Fahrzeuge sind Instanzen.
@@ -826,7 +853,7 @@ const COUNTS = {sitze: SEATS.length, afd: 200, rechts_der_schnur: SEATS.filter(s
 if (COUNTS.sitze !== 630 || COUNTS.rechts_der_schnur !== 316 || COUNTS.bundesrat !== 69 || COUNTS.laendergruppen !== 16 || COUNTS.st !== 4 || COUNTS.eu !== 27 || COUNTS.karte !== 16 || COUNTS.landtag !== 83 || COUNTS.mehrheit !== 42) throw new Error('Zählung stimmt nicht: ' + JSON.stringify(COUNTS));
 
 // ---------- Licht: der Schattenbereich folgt der Kamera (auf Texel gerastet, damit Schattenkanten nicht wandern) ----------
-scene.add(DARK ? new THREE.HemisphereLight('#4a5a8c', '#0d0b10', 0.55) : new THREE.HemisphereLight('#f4f6ff', '#cfc4b0', 0.5));
+const HEMI = DARK ? new THREE.HemisphereLight('#4a5a8c', '#0d0b10', 0.55) : new THREE.HemisphereLight('#f4f6ff', '#cfc4b0', 0.5), HEMI0 = HEMI.intensity; scene.add(HEMI);
 const key = new THREE.DirectionalLight(DARK ? '#fff1dc' : '#fff0db', DARK ? 2.6 : 3.4); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3.5; scene.add(key, key.target);
 const fill = DARK ? new THREE.DirectionalLight('#7f9cff', 1.1) : new THREE.DirectionalLight('#e6eeff', 0.35); if (DARK) fill.position.set(10, 9, -16); else fill.position.set(9, 6, 6); scene.add(fill);   // dunkel: kühles Gegenlicht von hinten rechts wie im Einstieg
 const LDIR = V3(-11, 17, 8.5).normalize(), LR = V3().crossVectors(V3(0, 1, 0), LDIR).normalize(), LU = V3().crossVectors(LDIR, LR).normalize();
@@ -842,22 +869,28 @@ const HOOK = hook || {R0: 0.417, outer: 0.417 + 13 * 0.068, keys: [{t: 3.8, tg: 
 const HSC = (PR0 + PDR * (PROWS - 1)) / HOOK.outer;
 const HK = HOOK.keys.filter(k => k.t > 3).map(k => K(k.t, PCX + HSC * k.tg.x, G + HSC * k.tg.y, PCZ + HSC * (k.tg.z - HOOK.R0), k.az, k.el, k.d * HSC, k.ap / HSC, k.fov));
 const KEYS = [...HK,                                                                                                                        // 1 Plenarsaal, genau mittig (Fortsetzung des Einstiegs)
-  K(15.5, PCX, 0.28, -1.16, 0, 41, 25.5, 0.0003, 42), K(21.6, PCX, 0.28, -1.22, 0, 39.5, 26.3, 0.0003, 42),
-  K(24.4, -1.0, 1.6, 3.3, -16, 28, 20, 0.0007, 28), K(27.6, -1.15, 1.6, 3.25, -17, 28.5, 19.3, 0.0007, 28),                                    // 2 Programm: Asyl
-  K(29.6, -5.75, 1.35, -0.7, -12, 28, 21.5, 0.0007, 28), K(31.6, -5.95, 1.35, -0.6, -13, 28.5, 20.6, 0.0007, 28),                                     //   Atomkraft, Sanktionen
-  K(33.4, 4.5, 1.05, 0.0, 12, 35, 19.5, 0.0007, 28), K(35.9, 4.55, 1.05, 0.05, 13, 35.5, 18.8, 0.0007, 28),                                   //   EU, Bund europäischer Nationen
-  K(37.8, 2.9, 1.4, 2.1, -16, 29, 18, 0.0008, 28), K(42.9, 2.95, 1.4, 2.1, -15, 29.5, 17.2, 0.0008, 28),                                    // 3 Waffenlieferungen: Schild, Schranke
-  K(44.5, 4.4, 0.75, 0.15, 16, 41, 17.2, 0.0008, 28), K(48.2, 4.37, 0.75, 0.2, 13.5, 42, 16.4, 0.0008, 28),                                    //   Ring der 27, „Nein“
-  K(49.6, -0.9, 1.3, 1.2, -3, 31, 41, 0.0002, 28),                                  //   Signal, Zug (kurze Totale)
-  K(52.2, 11.6, 1.6, 1.8, -4, 24, 24.5, 0.0005), K(57.44, 11.65, 1.6, 1.8, -2.5, 24.4, 23.4, 0.0005),                                         // 4 blockiert: Grundgesetz, Menschenwürde
-  K(59.14, 17.7, 0.1, -0.95, 0, 48, 26, 0.0006), K(61.94, 17.7, 0.1, -0.95, 0, 49, 25.2, 0.0006),                                              //   Bundesrat
-  K(63.64, 24.68, 1.6, 1.8, 0, 26, 29.5, 0.0005), K(65.34, 24.7, 1.6, 1.8, 0.5, 26.3, 28.8, 0.0005),                                            //   Sache der Länder
-  K(66.64, 29.5, 0.75, 1.1, -8, 30, 12.6, 0.0010), K(67.94, 29.52, 0.75, 1.1, -7, 30.8, 12.2, 0.0010),                                       //   Atomkraft im Rückbau
-  K(69.44, 33.0, 0.2, -1.4, -2, 53, 27.4, 0.0006), K(70.54, 33.0, 0.2, -1.3, -1.5, 52.5, 26.8, 0.0006),                                        // 5 Sachsen-Anhalt
-  K(72.34, 33.1, 0.25, 1.0, 0, 47, 21.5, 0.0006), K(74.14, 33.05, 0.25, 2.2, 0, 49, 16.5, 0.0007), K(75.94, 33.0, 0.2, 3.5, 0, 51, 13.5, 0.0008),   //   Landtag: 39 von 83, Schnur bei 42
-  K(77.64, 33.55, 0.8, -2.3, -4, 33, 12.8, 0.0009), K(79.34, 33.58, 0.8, -2.25, -3, 33.5, 12.3, 0.0009),                                       //   Stelle für Remigration
-  K(80.94, 33.0, 0.2, 3.5, 0, 51, 13.6, 0.0008), K(83.34, 33.0, 0.2, 3.5, 0, 51.5, 13.2, 0.0008),                                               //   AfD und BSW: 43
-  K(87.54, 3.8, 0, 0.5, -68, 33, 139, 0.00002), K(91.44, 3.8, 0, 0.5, -67.4, 33.3, 136.5, 0.00002)];                                            // 6 Totale
+  K(11.0, -12.9, 0.35, -1.05, -7, 39, 22.5, 0.0004, 42), K(14.4, -12.2, 0.45, -1.25, -13, 35, 20.0, 0.0005, 42),                              //   28 %, 200 von 630: zum blauen Block
+  K(17.1, -13.3, 0.5, -1.5, -5, 37, 18.6, 0.0006, 42), K(19.6, -13.45, 0.4, -1.3, 3, 40, 21.5, 0.0005, 42),                                 //   316: Schnur im Mittelgang, Lücke
+  K(22.2, -13.4, 0.35, -1.2, 6, 42, 23.5, 0.0004, 42), K(24.4, -12.95, 0.4, -1.05, 8, 41, 22.3, 0.0004, 42),                                 //   „lehnen ab“, „es klappt“
+  K(26.4, -7.55, 1.15, 2.75, -10, 27, 14.8, 0.0008, 28), K(28.4, -7.3, 1.15, 2.7, -8, 27.5, 14.1, 0.0008, 28),                                 // 2 Programm (von links nach rechts in Sprechreihenfolge): Asyl
+  K(29.3, -4.7, 1.25, 0.6, -7, 30, 20.5, 0.0006, 28),                                                                                         //   (Weg: kurz weiter)
+  K(30.2, -2.2, 1.3, -1.1, -5, 31, 23.5, 0.0006, 28), K(32.1, 0.2, 1.25, -0.7, -1, 32, 22.0, 0.0006, 28),                                    //   Atomkraft wächst, Sanktionen daneben
+  K(34.0, 4.45, 1.05, 0.0, 12, 35, 17.6, 0.0007, 28), K(35.7, 4.6, 1.05, 0.05, 13, 35.5, 17.2, 0.0007, 28),                                     //   EU, Bund europäischer Nationen
+  K(38.2, 0.45, 0.95, 5.85, -4, 50, 15.6, 0.0008, 28), K(40.6, 0.45, 0.95, 5.85, -2.5, 50, 14.9, 0.0009, 28),                                  // 3 Waffenlieferungen: Betrieb wächst vorn, Schild links
+  K(42.3, 0.45, 0.95, 5.8, -1.5, 50, 14.2, 0.0010, 28), K(43.1, 0.45, 0.95, 5.8, -1, 50, 14.0, 0.0010, 28),                                  //   „stoppen“: Schranke schließt, Haken
+  K(45.2, 4.4, 0.75, 0.15, -16, 41, 17.4, 0.0008, 28), K(46.8, 4.0, 0.7, 0.3, -18, 40, 17.4, 0.0008, 28),                                      //   Ring der 27 wird gold
+  K(48.1, 2.5, 0.7, 0.2, -20, 44, 18.0, 0.0008, 28), K(49.4, 2.5, 0.7, 0.2, -20, 44, 17.7, 0.0008, 28),                                       //   „Nein“ und Haken an den Sanktionen in einem Bild
+  K(51.0, 7.4, 1.4, 1.2, -10, 31, 19.5, 0.0007, 28),                                                                                         //   (Weg nach rechts, ohne zurückzublicken)
+  K(52.5, 11.35, 2.1, 1.8, -4, 26, 24.0, 0.0005), K(57.0, 11.85, 2.1, 1.8, -2.5, 26.5, 22.8, 0.0005),                                        // 4 blockiert: Grundgesetz, Menschenwürde (Häuser tiefer im Bild, Platz für die Folgen-Blase)
+  K(59.0, 17.45, 0.1, -0.95, 0, 43, 26, 0.0006), K(61.6, 17.95, 0.1, -0.95, 0, 43.5, 25.0, 0.0006),                                          //   Bundesrat (Fahrt läuft im Halt weiter)
+  K(63.5, 24.45, 1.6, 1.8, 0, 31, 29.5, 0.0005), K(65.0, 24.95, 1.6, 1.8, 0.5, 31.5, 28.6, 0.0005),                                          //   Sache der Länder
+  K(66.7, 29.6, 0.75, 1.1, -4, 31, 15.5, 0.0010), K(68.0, 29.75, 0.75, 1.1, -3.5, 31.5, 15.0, 0.0010),                                       //   Atomkraft im Rückbau
+  K(69.5, 33.0, 0.2, -1.4, -2, 50, 27.0, 0.0006), K(70.6, 33.0, 0.2, -1.2, -1.5, 50.5, 26.0, 0.0006),                                        // 5 Sachsen-Anhalt (Landtag noch unter der Platte)
+  K(72.6, 33.0, 0.25, 3.0, 0, 59, 16.0, 0.0007), K(75.9, 33.0, 0.2, 3.35, 0, 60, 14.8, 0.0008),                                             //   Landtag wächst: 39 von 83, Schnur bei 42
+  K(77.9, 33.5, 0.7, -2.0, 0, 46, 16.0, 0.0009), K(79.3, 33.55, 0.7, -2.05, 0, 46.5, 15.6, 0.0009),                                         //   Stelle für Remigration
+  K(81.2, 33.0, 0.2, 3.4, 0, 60, 14.8, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 14.5, 0.0008),                                            //   AfD und BSW: 43
+  K(85.2, 22.0, 2.0, 0.0, -35, 50, 60, 0.00005),                                                                                            //   (erst nach oben und hinten)
+  K(86.6, 5.0, 0, 0.0, -68, 40, 90, 0.00002), K(91.44, 5.0, 0, 0.0, -67.4, 40.3, 87, 0.00002)];                                           // 6 Totale
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -865,8 +898,9 @@ function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if 
   return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * m[i + 1];}
 const SHOTS = []; for (const k of KEYS) {if (!SHOTS.length || k.cut) SHOTS.push({t0: k.t, ks: []}); SHOTS[SHOTS.length - 1].ks.push(k);}
 for (const S of SHOTS) {S.T = S.ks.map(k => k.t); S.ch = {}; for (const c of ['x', 'y', 'z', 'az', 'el', 'ld', 'la', 'fov']) S.ch[c] = S.ks.map(k => k[c]);}
+const CAMO = Q.get('cam') ? Q.get('cam').split(',').map(Number) : null;   // Prüfansicht: ?cam=x,y,z,az,el,d,fov
 function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (t >= SHOTS[i].t0 - 1e-4) S = SHOTS[i];
-  const f = c => mono(S.T, S.ch[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
+  const f = CAMO ? c => ({x: CAMO[0], y: CAMO[1], z: CAMO[2], az: CAMO[3], el: CAMO[4], ld: Math.log(CAMO[5]), la: Math.log(0.0001), fov: CAMO[6]})[c] : c => mono(S.T, S.ch[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
   cam.position.copy(tg).add(V3(Math.cos(El) * Math.sin(A), Math.sin(El), Math.cos(El) * Math.cos(A)).multiplyScalar(d)); cam.fov = f('fov');
   cam.near = clamp(d * 0.25, 1.5, 30); cam.far = 1500; cam.updateProjectionMatrix(); cam.lookAt(tg); cam.updateMatrixWorld(); return {tg, d, ap: Math.exp(f('la'))};}
 
@@ -893,13 +927,14 @@ if (DARK) {
     g.globalCompositeOperation = 'source-over';
     const id = g.getImageData(0, 0, w, h), d = id.data, R = rng(77); for (let i = 0; i < d.length; i += 4) {const n = (R() - 0.5) * 2.2; d[i] += n; d[i + 1] += n; d[i + 2] += n;} g.putImageData(id, 0, 0);});   // feines Rauschen gegen Stufen im Verlauf
   const fl = add(scene, new THREE.PlaneGeometry(FX1 - FX0, FZ1 - FZ0), std('#ffffff', {map: ft, roughness: 0.62, metalness: 0.06}), (FX0 + FX1) / 2, G, (FZ0 + FZ1) / 2, false); fl.rotation.x = -PI / 2;
-  const fo = add(scene, new THREE.PlaneGeometry(3000, 3000), std('#0b0f19', {roughness: 0.9}), (FX0 + FX1) / 2, G - 0.004, 0, false); fo.rotation.x = -PI / 2;
+  // Außenfläche deutlich tiefer, ohne Tiefe und zuerst gezeichnet: lag sie nur 4 mm unter dem Boden, gewann sie in einzelnen Bildern den Tiefentest (Flackern, 20.12.2026)
+  const fo = add(scene, new THREE.PlaneGeometry(3000, 3000), std('#0b0f19', {roughness: 0.9, depthWrite: false}), (FX0 + FX1) / 2, G - 0.2, 0, false); fo.rotation.x = -PI / 2; fo.renderOrder = -10;
   for (const o of [fl, fo]) o.material.userData.keep = true;
   // Kuppellicht über dem Plenarsaal mit sichtbarem Lichtkegel (wie im Einstieg, maßstäblich)
   const S = HSC, X = x => PCX + S * x, Y = y => G + S * y, Z = z => PCZ + S * (z - HOOK.R0);
-  const dome = new THREE.SpotLight('#ffe6c4', 9 * Math.pow(S, 1.2), 9 * S, 0.5, 0.7, 1.2); dome.position.set(X(0), Y(4.2), Z(-0.2)); dome.target.position.set(X(0), G, Z(-0.2)); scene.add(dome, dome.target);
+  const dome = new THREE.SpotLight('#dfe6ff', 6 * Math.pow(S, 1.2), 9 * S, 0.5, 0.7, 1.2); dome.position.set(X(0), Y(4.2), Z(-0.2)); dome.target.position.set(X(0), G, Z(-0.2)); scene.add(dome, dome.target);
   const coneMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-    uniforms: {c: {value: new THREE.Color('#ffe2b8')}, k: {value: 0.055}},
+    uniforms: {c: {value: new THREE.Color('#d6e0ff')}, k: {value: 0.055}},
     vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 c; uniform float k; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float e = pow(abs(dot(vN, vV)), 1.8); float a = k * e * smoothstep(0.0, 0.5, vY) * (0.25 + 0.75 * vY); gl_FragColor = vec4(c * a, a); }'});
   const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.35 * S, 1.9 * S, 4.0 * S, 64, 1, true), coneMat); cone.position.set(X(0), Y(2.05), Z(-0.2)); scene.add(cone); NODEPTH.push(cone);
@@ -923,6 +958,8 @@ composer.addPass(new OutputPass());
 composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 x = clamp((c.rgb - 0.5) * 1.06 + 0.5, 0.0, 1.0); float l = dot(x, vec3(0.2126, 0.7152, 0.0722)); x = mix(vec3(l), x, 1.15); gl_FragColor = vec4(clamp(x, 0.0, 1.0), c.a); }'}));
 {const vg = new ShaderPass(VignetteShader); vg.uniforms.offset.value = DARK ? 0.95 : 0.85; vg.uniforms.darkness.value = DARK ? 1.05 : 0.55; composer.addPass(vg);}
+composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } void main(){ vec4 c = texture2D(tDiffuse, vUv); float n = h(gl_FragCoord.xy) + h(gl_FragCoord.xy + 17.3) - 1.0; gl_FragColor = vec4(c.rgb + n * 1.5 / 255.0, c.a); }'}));   // feines, festes Rauschen gegen Farbstufen
 
 // ---------- Zeit: der ganze Zustand aus t ----------
 const STC = new THREE.Color(AFD), ST0 = STM.material.color.clone(), CENTER = V3(XC, 0, 0.5);
@@ -934,19 +971,30 @@ function setT(t) {
   // Vorhaben: Schilder ploppen auf; Haken-Fähnchen für das, was ginge
   show(ASYL.g, pop(t, E.asyl)); show(AKWS.g, pop(t, E.akw)); show(SANKT.g, pop(t, E.sankt)); show(EUS.g, pop(t, E.eu, 0.5)); show(BEN.g, pop(t, E.ben)); show(WAFFS.g, pop(t, E.waffen));
   for (const [s, T] of [[WAFFS, E.haken1], [SANKT, E.haken2]]) {show(s.fg, pop(t, T, 0.36)); s.fl.scale.x = Math.max(1e-3, back(seg(t, T + 0.14, T + 0.56)));}
-  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp, E.stopp + 0.6)));   // Schranke schließt vor dem Lkw mit den Kisten
+  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp, E.stopp + 0.6)));
+  if (DARK) {const grow = (list, r) => {for (const o of list) {o.userData.sy0 ??= o.scale.y; o.visible = r > 1e-3; o.scale.y = o.userData.sy0 * Math.max(1e-3, r);}};   // wächst aus dem Boden
+    grow(WFAB, eio(seg(t, E.waffen - 0.2, E.waffen + 0.45))); grow(AKFAB, eio(seg(t, E.akw - 0.8, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 70.6, 71.5)));
+    const dl = smooth(seg(t, 71.4, 72.5)) * (1 - smooth(seg(t, 76.3, 77.3))) + smooth(seg(t, 79.4, 80.6)) * (1 - smooth(seg(t, 83.4, 84.6)));   // Karte gedimmt, solange der Landtag im Blick ist
+    for (const m of LANDM) if (m !== STM) m.material.color.copy(m.userData.c0).multiplyScalar(1 - 0.85 * dl);}   // Schranke schließt vor dem Lkw mit den Kisten
   // Ring der 27: alle werden gold (verlängern), Deutschland zuletzt; dann wird Deutschland rot („Nein“) und die übrigen verblassen (laufen aus)
   {const fade = smooth(seg(t, E.frei, E.frei + 0.7));
     for (let i = 0; i < EUN; i++) {const [kg, bg] = turn(t, E.eu27 + (i ? i - 1 : 26) * 0.053); tmpC2.copy(C_EU).lerp(C_GOLD, kg); let bp = bg;
       if (i === 0) {const [kr, br] = turn(t, E.nein, 0.3); tmpC2.lerp(C_RED, kr); bp += br;} else tmpC2.lerp(C_EU, fade);
       setPinC(EUM, i, EUPIN[i][0], G + 0.075, EUPIN[i][1], tmpC2, bp);} done(EUM); show(NEIN, pop(t, E.nein + 0.05, 0.4));}
-  // Plenarsaal: die 200 Sitze der AfD (rechts) sind blau und hüpfen bei „200“; rote Schnur an der Schwelle 316; die 116 fehlenden Sitze leuchten kurz hellblau
-  {const gap = 1 - smooth(seg(t, E.ablehnen, E.ablehnen + 0.5));
-    SEATS.forEach((s, i) => {let bp = 0;
-      if (i >= 430) {bp = turn(t, E.n200 + (629 - i) * 0.004)[1]; tmpC2.copy(C_G);}
-      else if (i >= 314) {const u = E.luecke + (429 - i) * 0.005; tmpC2.copy(C_N).lerp(C_PALE, smooth(seg(t, u, u + 0.25)) * gap);}
-      else tmpC2.copy(C_N);
-      setPinC(SEATM, i, s.x, s.y, s.z, tmpC2, bp);}); done(SEATM);}
+  // Plenarsaal: Wand, Pult und Bänke wachsen nach der Blende aus dem Boden, der Mittelgang öffnet sich; die 200 Sitze der AfD hüpfen bei „200“; rote Schnur an der Schwelle 316;
+  // die 116 fehlenden Sitze leuchten hellblau und pulsieren; bei „lehnen eine Zusammenarbeit ab“ werden alle anderen Sitze dunkel
+  {const rise = eio(seg(t, 7.9, 9.0)); for (const o of PRISE) {o.visible = rise > 1e-3; o.scale.y = Math.max(1e-3, rise);}
+    const o = eio(seg(t, AISLE[0], AISLE[1])), gl = SEATM.geometry.attributes.aGlow;
+    SEATS.forEach((s, n) => {const a = s.a0 + (s.a1 - s.a0) * o, x = PCX + s.r * Math.sin(a), z = PCZ - s.r * Math.cos(a); let bp = 0, glow = 0;
+      if (s.afd) {bp = turn(t, E.n200 + s.rank * 0.004)[1]; tmpC2.copy(C_G); glow = 0.14;}
+      else {const d0 = E.ablehnen + (s.side > 0 ? 0.3 + s.gr * 0.35 : s.or * 0.6), off = smooth(seg(t, d0, d0 + 0.35)); tmpC2.copy(C_N);
+        if (s.side > 0) {const u = E.luecke + s.gr * 0.45, on = smooth(seg(t, u, u + 0.3)), pulse = 0.7 + 0.3 * Math.cos((t - u) * PI * 2 / 1.2);
+          tmpC2.lerp(C_PALE, on); glow = 0.24 * on * pulse; bp = on > 0 && on < 1 ? 0.3 * Math.sin(PI * on) : 0;}
+        tmpC2.lerp(C_OFF, off); glow *= 1 - off;
+        if (s.side > 0) {const u = E.klappt + s.gr * 0.5, hp = smooth(seg(t, u, u + 0.3)); tmpC2.lerp(C_HYP, hp); glow += 0.07 * hp; if (hp > 0 && hp < 1) bp = 0.3 * Math.sin(PI * hp);}}   // „Nehmen wir an, es klappt“: die Lücke füllt sich (heller als die 200)
+      dum.position.set(x, G, z); dum.rotation.set(0, -a, 0); dum.scale.set(1, s.h, 1); dum.updateMatrix(); PLINTHM.setMatrixAt(n, dum.matrix); PLINTHM.setColorAt(n, s.afd ? C_PLB : C_PLG);
+      dum.position.set(x, G + s.h, z); dum.scale.set(1, 1 + bp, 1); dum.updateMatrix(); SEATM.setMatrixAt(n, dum.matrix); SEATM.setColorAt(n, tmpC2); gl.array[n] = glow;});
+    done(SEATM); done(PLINTHM); gl.needsUpdate = true;}
   {const c = eio(seg(t, E.n316, E.n316 + 0.6)); CORD.visible = c > 1e-3; CORD.scale.set(1, Math.max(1e-3, CORDL * c), 1);}
   // Gebäude und Kraftwerk: Absperrband legt sich herum, dann setzt das Siegel auf
   for (const b of BLD) {const U = seg(t, b.T - 0.95, b.T - 0.2) * 4; b.tape.forEach((m, i) => {const k = clamp(U - i); m.visible = k > 1e-3; m.scale.x = Math.max(1e-3, m.userData.len * k);});
@@ -964,7 +1012,8 @@ function setT(t) {
     setPinC(LTM, i, s.x, s.y, s.z, tmpC2, bp);}); done(LTM);
   {const c = eio(seg(t, E.mehrheit, E.mehrheit + 0.6)); LCORD.visible = c > 1e-3; LCORD.scale.set(1, Math.max(1e-3, LCORDL * c), 1);}
   // Kamera, Licht, Schärfe
-  const k = camAt(t), w = smooth(seg(k.d, 60, 110)); if (DARK) {scene.fog.near = 0.91 * k.d; scene.fog.far = 2.08 * k.d;} aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
+  const k = camAt(t), w = smooth(seg(k.d, 60, 110)); HEMI.intensity = HEMI0 * (1 + 0.6 * w);   // Totale: alle Stationen gleichmäßiger ausgeleuchtet
+  if (DARK) {scene.fog.near = 0.91 * k.d; scene.fog.far = 2.08 * k.d;} aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
   for (const b of BOKEH) {b.uniforms.focus.value = cam.position.distanceTo(k.tg); b.uniforms.aperture.value = k.ap * 0.7;}}
 function render(t) {setRenderer(); renderer.setRenderTarget(null); setT(t); composer.render();}
 globalThis.LAND = {scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS, SHOTS, VEH, BLD, EVENTS};

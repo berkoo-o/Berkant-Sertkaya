@@ -22,32 +22,31 @@ const TL = {
   seg: [[0, 'einstieg'], [7.35, 'land']],
   // Kopfzeile oben links: [von, bis, Art, Text, kleine Erklärzeile]. Titel und Zahl sind nie gleichzeitig zu sehen.
   head: [
-    [0,    1.62, 'num',   'Die AfD.'],
-    [1.82, 10.4, 'title', 'Was wäre, wenn die<br>AfD regiert?'],
+    [0,    10.4, 'num',   'Die AfD.', 'Was wäre, wenn sie regiert?'],   // ab Bild 0 Aussage und Frage zusammen, kein Wechsel und keine Lücke (Prüfung 20.12.2026)
     [10.6, 12.88, 'num',  '28&nbsp;%', 'in Umfragen, Dezember 2026'],
     [12.88, 17.1, 'num',  '200 <i>von</i> 630', 'Sitze wären das im Bundestag'],
     [17.1, 22.3, 'num',   '316', 'Stimmen braucht die Kanzlerwahl'],
     [24.15, 35.9, 'title', 'Was die AfD will', 'laut Wahlprogramm 2025'],
-    [36.2, 49.3, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
+    [36.2, 46.9, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
     [49.79, 53.44, 'title', 'Vieles wäre blockiert'],
     [53.44, 56.34, 'num',   '2/3', 'in Bundestag und Bundesrat'],
     [56.34, 58.24, 'title', 'Menschenwürde', 'unabänderlich, Artikel 79 Grundgesetz'],
     [58.34, 62.24, 'num',   '4 <i>von</i> 69', 'Stimmen im Bundesrat'],
     [62.34, 65.44, 'title', 'Sache der Länder', 'Abschiebungen und Rundfunkbeitrag'],
     [65.64, 68.24, 'title', 'Atomkraft', 'der Rückbau ist längst genehmigt'],
-    [68.34, 76.44, 'title', '<span class="nb">Sachsen-Anhalt</span>', 'seit Dezember <span class="nb">AfD-Ministerpräsident</span>, ohne eigene Mehrheit'],
-    [76.54, 79.24, 'title', 'Stelle für Remigration', 'kann die Landesregierung selbst schaffen'],
-    [79.34, 83.34, 'num',   '43 <i>von</i> 83', 'Stimmen von AfD und BSW für die Kündigung'],
+    [68.34, 76.9, 'title', '<span class="nb">Sachsen-Anhalt</span>', 'seit Dezember <span class="nb">AfD-Ministerpräsident</span>, ohne eigene Mehrheit'],
+    [77.0, 80.3, 'title', 'Stelle für Remigration', 'kann die Landesregierung selbst schaffen'],
+    [81.3, 83.55, 'num',   '43 <i>von</i> 83', 'Stimmen von AfD und BSW für die Kündigung'],
     [85.54, END, 'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // erst nach der gesprochenen Frage, sonst stünde sie doppelt
   ],
   // „Folgen“-Blase rechts über dem Profilbild von TikTok (Wunsch 20.12.2026: kein gesprochener Folgen-Aufruf mehr, nur diese Animation).
   // sichtbar von–bis, bei tap wird das Plus zum Haken; y = Oberkante der Blase, tipX = Bildmitte der rechten Knopfleiste
-  cta: {from: 49.35, tap: 51.05, to: 52.55, y: 742, right: 26, tipX: 1004},
+  cta: {from: 53.6, tap: 55.2, to: 56.7, y: 742, right: 26, tipX: 1004},   // während des ruhigen Halts am Grundgesetz (rechts oben frei)
   src: 'Quellen: AfD-Wahlprogramm 2025 · Grundgesetz · Bundesrat · Landtag Sachsen-Anhalt · Umfragen Dez. 2026 · Modell vereinfacht',
   // Untertitel: [Text, Zahl der gesprochenen Wörter]. Die Zeiten kommen aus den Wortzeiten, Zahlen stehen als Ziffern.
   subGap: 0.45,
   subs: [
-    ['Die AfD.', 2], ['Was wäre, wenn sie regiert?', 5], ['Was könnte sie sofort ändern, und was wäre blockiert?', 9],
+    ['Die AfD.', 2, 'aus'], ['Was wäre, wenn sie regiert?', 5, 'aus'], ['Was könnte sie sofort ändern, und was wäre blockiert?', 9],   // die ersten beiden stehen oben als Kopfzeile
     ['Erst einmal bräuchte sie eine Mehrheit.', 6], ['In Umfragen liegt sie bei rund 28 Prozent,', 8], ['das wären etwa 200 von 630 Sitzen.', 7],
     ['Kanzler wird aber nur, wer 316 Stimmen bekommt,', 8], ['und alle anderen Fraktionen', 4], ['lehnen eine Zusammenarbeit ab.', 4],
     ['Nehmen wir trotzdem an, es klappt.', 6], ['Laut ihrem Wahlprogramm will die AfD', 6], ['Asylanträge nur noch außerhalb Deutschlands prüfen lassen,', 7],
@@ -104,8 +103,8 @@ HEAD.forEach((h, i) => {const p = HEAD[i - 1], n = HEAD[i + 1]; h.jA = !!p && Ma
 
 // ---------- Untertitel aus den Wortzeiten ----------
 const SUBS = (() => {let i = 0;
-  const out = TL.subs.map(([txt, n]) => {const a = WORDS[Math.min(WORDS.length - 1, i)].start + VO, b = WORDS[Math.min(WORDS.length, i + n) - 1].end + VO; i += n; return [a - 0.05, b + 0.25, txt];})
-    .map((s, k, all) => k < all.length - 1 ? [s[0], all[k + 1][0] - s[1] < TL.subGap ? all[k + 1][0] : s[1], s[2]] : s);
+  const out = TL.subs.map(([txt, n, aus]) => {const a = WORDS[Math.min(WORDS.length - 1, i)].start + VO, b = WORDS[Math.min(WORDS.length, i + n) - 1].end + VO; i += n; return [a - 0.05, b + 0.25, txt, aus];})
+    .map((s, k, all) => k < all.length - 1 ? [s[0], all[k + 1][0] - s[1] < TL.subGap ? all[k + 1][0] : s[1], s[2], s[3]] : s).filter(s => !s[3]).map(s => s.slice(0, 3));
   if (i !== WORDS.length) console.error('[Rahmen] Untertitel: Wortzahl passt nicht', i, WORDS.length); return out;})();
 
 // ---------- Outro: Bild auf etwa 72 % abdunkeln, „function“ Buchstabe für Buchstabe von unten, roter Punkt ploppt auf ----------
@@ -114,9 +113,14 @@ endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px';
 const LW = endG.measureText('function').width, DOT = endG.measureText('.'), DW_ = DOT.width;
 const LX = W / 2 - (LW + DW_) / 2, DOTX = LX + LW + (DOT.actualBoundingBoxRight - DOT.actualBoundingBoxLeft) / 2, DOTR = (DOT.actualBoundingBoxAscent + DOT.actualBoundingBoxDescent) / 2, DOTY = LOGO_Y - DOT.actualBoundingBoxAscent + DOTR;
 const LETX = []; for (let i = 0; i < 8; i++) LETX.push(LX + endG.measureText('function'.slice(0, i)).width);
+const NOISE = document.createElement('canvas'); NOISE.width = W; NOISE.height = H;
+{const g = NOISE.getContext('2d'), d = g.createImageData(W, H); let sd = 12345; const rnd = () => (sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648;   // fester Zufall: jedes Bild gleich
+  for (let i = 0; i < d.data.length; i += 4) {const v = rnd() < 0.5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;} g.putImageData(d, 0, 0);}
 function outro(v) {const u = v - OUT0; endG.clearRect(0, 0, W, H); if (u < 0) return;
   const f = sm(seg(u, 0, 0.45));
-  endG.globalAlpha = 0.72 * f; endG.fillStyle = '#16171f'; endG.fillRect(0, 0, W, H); endG.globalAlpha = 1;
+  endG.globalAlpha = 0.72 * f; endG.fillStyle = '#16171f'; endG.fillRect(0, 0, W, H);
+  {const r = endG.createRadialGradient(W / 2, LOGO_Y - 60, 60, W / 2, LOGO_Y - 60, 560); r.addColorStop(0, 'rgba(14,15,22,0.5)'); r.addColorStop(1, 'rgba(14,15,22,0)'); endG.globalAlpha = f; endG.fillStyle = r; endG.fillRect(0, 0, W, H);}   // ruhiger Grund hinter dem Logo
+  endG.globalAlpha = 0.025 * f; endG.drawImage(NOISE, 0, 0); endG.globalAlpha = 1;   // feines Rauschen gegen Farbstufen
   const land = seg(u, 1.28, 1.62), dp = backC(land, 1.9), sq = land > 0 && land < 1 ? Math.sin(PI * land) * 0.18 : 0;
   if (dp > 0) {endG.save(); endG.fillStyle = RED; endG.beginPath(); endG.ellipse(DOTX, DOTY, DOTR * dp * (1 + sq), DOTR * dp * (1 - sq), 0, 0, PI * 2); endG.fill(); endG.restore();}
   endG.font = `500 ${LOGO_FS}px Poppins`; endG.letterSpacing = '-7px'; endG.fillStyle = RED; endG.textAlign = 'left'; endG.textBaseline = 'alphabetic';
