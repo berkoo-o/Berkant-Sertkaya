@@ -22,12 +22,13 @@ const TL = {
   seg: [[0, 'einstieg'], [7.35, 'land']],
   // Kopfzeile oben links: [von, bis, Art, Text, kleine Erklärzeile]. Titel und Zahl sind nie gleichzeitig zu sehen.
   head: [
-    [0,    10.4, 'num',   'Die AfD.', 'Was wäre, wenn sie regiert?'],   // ab Bild 0 Aussage und Frage zusammen, kein Wechsel und keine Lücke (Prüfung 20.12.2026)
+    [0,    10.4, 'num',   'Die AfD.', '<span class="q">Was wäre, wenn sie regiert?</span>'],   // ab Bild 0 Aussage und Frage zusammen, kein Wechsel und keine Lücke (Prüfung 20.12.2026)
     [10.6, 12.88, 'num',  '28&nbsp;%', 'in Umfragen, Dezember 2026'],
     [12.88, 17.1, 'num',  '200 <i>von</i> 630', 'Sitze wären das im Bundestag'],
     [17.1, 22.3, 'num',   '316', 'Stimmen braucht die Kanzlerwahl'],
     [24.15, 35.9, 'title', 'Was die AfD will', 'laut Wahlprogramm 2025'],
-    [36.2, 46.9, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
+    [38.5, 43.2, 'title', 'Ginge sofort', 'als Bundesregierung, ohne den Bundesrat'],
+    [44.9, 49.6, 'title', 'Russland-Sanktionen', 'verlängern nur alle 27 EU-Staaten zusammen'],
     [49.79, 53.44, 'title', 'Vieles wäre blockiert'],
     [53.44, 56.34, 'num',   '2/3', 'in Bundestag und Bundesrat'],
     [56.34, 58.24, 'title', 'Menschenwürde', 'unabänderlich, Artikel 79 Grundgesetz'],
@@ -37,7 +38,7 @@ const TL = {
     [68.34, 76.9, 'title', '<span class="nb">Sachsen-Anhalt</span>', 'seit Dezember <span class="nb">AfD-Ministerpräsident</span>, ohne eigene Mehrheit'],
     [77.0, 80.3, 'title', 'Stelle für Remigration', 'kann die Landesregierung selbst schaffen'],
     [81.3, 83.55, 'num',   '43 <i>von</i> 83', 'Stimmen von AfD und BSW für die Kündigung'],
-    [85.54, END, 'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // erst nach der gesprochenen Frage, sonst stünde sie doppelt
+    [83.62, END, 'title', 'Welche Änderung hätte für dich die größten Folgen?'],   // steht mit der gesprochenen Frage; ihr Untertitel ist dafür aus
   ],
   // „Folgen“-Blase rechts über dem Profilbild von TikTok (Wunsch 20.12.2026: kein gesprochener Folgen-Aufruf mehr, nur diese Animation).
   // sichtbar von–bis, bei tap wird das Plus zum Haken; y = Oberkante der Blase, tipX = Bildmitte der rechten Knopfleiste
@@ -58,7 +59,7 @@ const TL = {
     ['Und die Atomkraftwerke werden längst abgebaut.', 6], ['Im Kleinen zeigt das Sachsen-Anhalt.', 5],
     ['Dort regiert seit Dezember', 4], ['der erste AfD-Ministerpräsident,', 3], ['Ulrich Siegmund, ohne eigene Mehrheit.', 5],
     ['Eine Stelle für Remigration', 4], ['kann er selbst schaffen,', 4], ['für die Kündigung der Rundfunkverträge', 5], ['brauchte er aber die Stimmen des BSW.', 7],
-    ['Welche Änderung hätte für dich die größten Folgen?', 8], ['Schreib es in die Kommentare.', 5],
+    ['Welche Änderung hätte für dich die größten Folgen?', 8, 'aus'], ['Schreib es in die Kommentare.', 5],
   ],
 };
 // =======================================================================

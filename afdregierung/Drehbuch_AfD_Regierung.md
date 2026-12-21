@@ -22,14 +22,14 @@ Länge etwa 87 Sekunden plus Outro (erste Fassung mit 258 Wörtern ergab 98–10
 |---|---|---|
 | 0–7,4 s | „Die AfD. Was wäre, wenn sie regiert? Was könnte sie sofort ändern, und was wäre blockiert?“ | Dunkles Sitzmosaik, ab Bild 0 große Zeile „Die AfD.“ mit „Was wäre, wenn sie regiert?“ darunter; die Buchstaben heben sich mit einer Lichtwelle, Kamera fährt vom ersten Bild an zurück |
 | 7,4–7,9 s | – | Weiche Überblendung: Mosaik wird zum Plenarsaal im dunklen Studio, Kuppellicht bleibt |
-| 7,9–22,4 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 …“ | Plenarsaal wie im Einstieg: Mittelgang öffnet sich, Saalwand und Pult wachsen aus dem Boden, 200 blaue Sitze heben sich, rote Schnur bei 316, die Lücke pulsiert blass, die übrigen Fraktionen dimmen ab; bei „es klappt“ füllt sich die Lücke hypothetisch |
-| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt durchs dunkle Studio von Exponat zu Exponat: Schild Asyl, Atomkraftwerk wächst aus dem Boden, Schild Sanktionen zwischen Kraftwerk und EU, EU-Ring mit „statt EU – Bund europäischer Nationen“ |
-| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Rüstungsbetrieb wächst vor dem EU-Ring aus dem Boden, Schranke schließt vor dem Lkw mit Kisten, Haken; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“, die übrigen Stifte verblassen, Haken über „Sanktionen“ (Nein, Schloss und Haken in einem Bild) |
+| 7,9–22,4 s | „Erst einmal bräuchte sie eine Mehrheit … 28 Prozent … 200 von 630 … 316 …“ | Plenarsaal frontal und ganz im Bild: Mittelgang öffnet sich, Saalwand und weißes Pult wachsen aus dem Boden, Bänke neben dem Präsidium, 200 blaue Sitze heben sich mit einer Lichtwelle, rote Schnur bei 316, die Lücke pulsiert blass, die übrigen Fraktionen dimmen ab; bei „es klappt“ füllt sich die Lücke hypothetisch |
+| 24–36 s | „Laut ihrem Wahlprogramm …“ | Fahrt durchs dunkle Studio von Exponat zu Exponat: Schild Asyl wächst schon während der Fahrt, Atomkraftwerk schiebt sich aus dem Boden, Schild Sanktionen zwischen Kraftwerk und EU, EU-Ring mit „statt EU – Bund europäischer Nationen“ |
+| 36–49,3 s | „Manches davon ginge sofort … Ein Nein aus Berlin, und sie laufen aus.“ | Titel „Ginge sofort“; Rüstungsbetrieb schiebt sich aus dem Boden, Lkw mit Kisten rollt mit Licht an, die Schranke schließt vor ihm, Haken; Titel „Russland-Sanktionen“; Ring aus 27 Stiften, goldene Welle, Deutschland wird rot, Schild „Nein“, die übrigen Stifte verblassen, das Schloss auf „Sanktionen“ springt auf, Haken darüber (Ring, Nein und Schloss in einem Bild) |
 | 53,5–56,6 s | – | Kleine Blase „Folgen“ rechts über dem TikTok-Profilbild während des ruhigen Halts am Grundgesetz (kein gesprochener Aufruf) |
 | 49,8–65,3 s | „Vieles andere wäre blockiert …“ | Häuser Grundgesetz (Siegel 2/3) und Menschenwürde (Siegel NIE), Bundesrat mit 16 Ländertabletts, nur Sachsen-Anhalt hat 4 blaue Stifte, Häuser Abschiebungen und Rundfunkbeitrag mit Siegel LÄNDER |
 | 65,3–68,3 s | „Und die Atomkraftwerke werden längst abgebaut.“ | AKW-Modell im Rückbau mit Kran, Siegel RÜCKBAU |
-| 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte, Sachsen-Anhalt hebt sich und wird blau; der Landtag wächst vor der Karte aus dem Boden, die Karte dunkelt ab; 39 von 83, rote Schnur bei 42; Stelle für Remigration mit Haken; 4 Sitze des BSW werden lila, 43 von 83 |
-| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Totale über alle Exponate im dunklen Studio, Frage als Titel, danach Outro |
+| 68,3–83,3 s | „Im Kleinen zeigt das Sachsen-Anhalt …“ | Deutschlandkarte, Sachsen-Anhalt hebt sich und wird blau; die Kamera neigt sich, dann wächst der Landtag vor der Karte aus dem Boden, die Karte dunkelt ab; 39 von 83, rote Schnur bei 42; Stelle für Remigration mit Haken (Karte oben, Landtag unten in einem Bild); 4 Sitze des BSW werden lila, 43 von 83 |
+| 83,8–87,6 s plus Outro | „Welche Änderung hätte für dich die größten Folgen? …“ | Ruhiger Kran hoch und zurück über Karte, Landtag und Rückbau-AKW, Frage als großer Titel, danach Outro |
 
 ## D Sprechertext für Tom
 
@@ -59,7 +59,7 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 - Programm: Asyl, Atomkraftwerk, Sanktionen, EU-Ring mit 27 Stiften und „statt EU“; Rüstungsbetrieb mit Schranke davor
 - Reihe R1: Häuser Grundgesetz und Menschenwürde, Bundesrat mit 16 Tabletts, Häuser Abschiebungen und Rundfunkbeitrag
 - Reihe R2: AKW im Rückbau, Deutschlandkarte, Stelle für Remigration auf Sachsen-Anhalt, Landtag mit 83 Sitzen
-- Schluss: Totale über alles, Frage, Outro
+- Schluss: Kran hoch über Sachsen-Anhalt, Frage, Outro
 
 ## F Higgsfield-Prompts
 
@@ -70,7 +70,11 @@ Gesprochen wurde Take 1 (`voice/neu_take1.mp3`). Der Satz „Wenn du solche Erkl
 - Eine durchgehende Kamerafahrt, Wechsel nur über die Überblendung nach dem Einstieg; Kamera bewegt sich ab dem ersten Bild
 - In den Halten driftet die Kamera leicht weiter, kein Stop-and-go; zwischen EU und Grundgesetz eine einzige Fahrt nach rechts
 - Atomkraftwerk, Rüstungsbetrieb und Landtag wachsen aus dem Boden, wenn sie zum ersten Mal genannt werden
-- Totale schräg über die ganze Reihe, vom Plenarsaal unten links bis zur Karte oben rechts, darüber leicht aufgehelltes Licht
+- Schluss als ruhiger Kran hoch und zurück über Karte, Landtag und Rückbau-AKW (die Totale über alles war zu klein und zu dunkel)
+- Exponate schieben sich ganz aus dem Boden (keine Stauchung, nichts schwebt); Pop nur mit leichtem Nachfedern
+- Schloss auf dem Schild „Sanktionen“ öffnet sich bei „laufen aus“; Lkw rollt mit Scheinwerfern an, Schranke schließt bei „stoppen“
+- Lichtwelle über die 200 AfD-Sitze bei „200 von 630“
+- Titel nie über bewegten Schildern; der Landtag wächst erst nach dem Neigen, nie in der Untertitelzone
 - Stifte und Sitze springen nur senkrecht auf, Farben wechseln weich, nichts durchdringt etwas
 - Siegel und Absperrband erscheinen um die blockierten Häuser, ohne in Wände zu ragen
 - Schranke klappt über die waagerechte Achse

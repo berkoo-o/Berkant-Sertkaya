@@ -127,7 +127,8 @@ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 1.9, 4.0, 64, 1, tr
 // ---------- Kamera: eine durchgehende Fahrt ----------
 const K = (t, tg, az, el, d, fov, ap) => ({t, tg, az, el, d, fov, ap});
 // ab Bild 0 in Bewegung: langsame Rückfahrt mit leichtem Kran nach unten; das Mosaik steht von Anfang an ganz im Bild (Prüfung 20.12.2026)
-const KEYS = [K(0.0, V3(0, 0.02, -0.5), 0, 65, 6.0, 42, 0.0016), K(1.8, V3(0, 0.02, -0.48), 0, 62.5, 6.45, 42, 0.0014),
+// ein Schlüssel vor Bild 0: die Fahrt ist schon im ersten Bild in voller Bewegung (Prüfung 21.12.2026), sichtbare Rückfahrt mit Kran
+const KEYS = [K(-0.7, V3(0, 0.02, -0.52), 0, 66.6, 5.15, 42, 0.0017), K(0.0, V3(0, 0.02, -0.5), 0, 65, 5.5, 42, 0.0016), K(1.8, V3(0, 0.02, -0.48), 0, 62.5, 6.45, 42, 0.0014),
   K(3.8, V3(0.0, 0.04, -0.3), 0, 60, 7.25, 42, 0.0008), K(5.65, V3(0, 0.05, -0.36), 0, 53, 7.6, 42, 0.0008), K(7.5, V3(0, 0.05, -0.42), 0, 46, 7.9, 42, 0.0009), K(8.4, V3(0, 0.05, -0.45), 0, 43, 8.1, 42, 0.0009)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
@@ -153,7 +154,7 @@ composer.addPass(new OutputPass());
 
 // ---------- Zeit ----------
 // Biegung: 1,95–3,75 s („Was wäre, wenn sie regiert?“), Farbwelle ins rechte Drittel: 4,05–5,7 s („… sofort ändern, und was wäre blockiert?“)
-const BEND0 = 1.95, BEND1 = 3.75, FLOW0 = 4.05;
+const BEND0 = 1.6, BEND1 = 3.45, FLOW0 = 4.0;   // Biegung beginnt direkt nach „AfD.“ (Prüfung 21.12.2026)
 function setT(t) {
   const k = eio(seg(t, BEND0, BEND1));
   // Buchstaben-Sockel: stehen ab Bild 0 leicht erhöht, wachsen bei „AfD.“ in einer Welle von links nach rechts und senken sich beim Biegen

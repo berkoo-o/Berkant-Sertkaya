@@ -21,10 +21,10 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Zeitpunkte der sichtbaren Ereignisse (Sprechzeit in s, Take neu_take1); dieselben Werte stehen in afdregierung/events.json für das Tonskript.
 export const EVENTS = {blende0: 7.35, blende1: 7.85, n200: 12.95, n316: 17.2, luecke: 17.75, ablehnen: 20.55,
-  klappt: 23.44, asyl: 26.25, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
+  klappt: 23.44, asyl: 25.9, akw: 29.7, sankt: 30.85, eu: 32.95, ben: 33.95,
   waffen: 38.05, stopp: 42.2, haken1: 42.45, eu27: 44.65, nein: 47.25, frei: 48.3, haken2: 48.75,
   siegel1: 53.89, siegel2: 57.29, st4a: 59.39, st4: 60.39, siegel3: 64.29, siegel4: 64.79, siegel5: 67.44,
-  st: 69.39, landtag: 72.5, mehrheit: 75.04, stelle: 76.79, haken3: 78.69, bsw: 82.14, totale: 83.84};
+  st: 69.39, landtag: 72.5, mehrheit: 75.04, stelle: 77.05, haken3: 78.69, bsw: 82.14, totale: 83.84};
 const E = EVENTS;
 
 export async function create({renderer, W = 1080, H = 1920, hook = null}) {
@@ -410,7 +410,7 @@ const SIGNPOS = [P_ASYL, P_AKW, P_SANKT, P_BEN, P_SIG];
 if (DARK) DROP.push(...scene.children.slice(D2));
 // ================= Ergänzungen zum Stiltest =================
 const back = x => {const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);};
-const pop = (t, T, d = 0.42) => {const u = seg(t, T, T + d); return u <= 0 ? 0 : back(u);};   // Aufploppen mit leichtem Überschwingen
+const pop = (t, T, d = 0.42) => {const u = seg(t, T - 0.12, T + d); return u <= 0 ? 0 : eio(u) * (1 + 0.035 * Math.sin(PI * u));};   // wächst weich ab 0, kaum Überschwingen (ruhiger Kanal-Stil)
 const show = (o, s) => {o.visible = s > 1e-3; if (o.visible) o.scale.setScalar(s);};
 const fit = (g, txt, tpl, px, maxW) => {g.font = tpl.replace('#', px); const w = g.measureText(txt).width; if (w > maxW) {px *= maxW / w; g.font = tpl.replace('#', px);} return px;};
 const IT8 = '800 #px "Inter Tight"', IT7 = '700 #px "Inter Tight"', PO6 = '600 #px Poppins';
@@ -441,7 +441,14 @@ const akwT = tex(620, 680, (g, w, h) => {paper(g, w, h); const cx = w / 2, cy = 
   for (const c of [-150, -30, 90]) {const a0 = (c - 30) * PI / 180, a1 = (c + 30) * PI / 180; g.beginPath(); g.arc(cx, cy, R, a0, a1); g.arc(cx, cy, R * 0.3, a1, a0, true); g.closePath(); g.fill();}
   g.beginPath(); g.arc(cx, cy, R * 0.19, 0, PI * 2); g.fill();
   g.textAlign = 'center'; fit(g, 'Atomkraft', IT8, 120, w - 90); g.fillText('Atomkraft', cx, 620);});
-const sanktT = tex(820, 500, (g, w, h) => {paper(g, w, h); lockIcon(g, w / 2, 130, 120); g.fillStyle = INK; g.textAlign = 'center'; fit(g, 'Sanktionen', IT8, 150, w - 100); g.fillText('Sanktionen', w / 2, 440);});
+// Schloss mit Bügel, der sich bei „und sie laufen aus“ hebt und zur Seite schwenkt (k = 0 zu, 1 offen)
+const lockIconK = (g, cx, cy, sz, k) => {g.save(); g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = sz * 0.16; g.lineCap = 'round';
+  const lift = sz * 0.26 * smooth(clamp(k * 1.8)), rot = 0.72 * smooth(clamp((k - 0.4) / 0.6));
+  g.save(); g.translate(cx + sz * 0.42, cy - sz * 0.05 - lift); g.rotate(rot); g.beginPath(); g.moveTo(-sz * 0.84, 0); g.lineTo(-sz * 0.84, -sz * 0.3); g.arc(-sz * 0.42, -sz * 0.3, sz * 0.42, PI, 0); g.lineTo(0, 0); g.stroke(); g.restore();
+  g.beginPath(); g.roundRect(cx - sz * 0.62, cy - sz * 0.08, sz * 1.24, sz * 0.95, sz * 0.12); g.fill(); g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(cx, cy + sz * 0.3, sz * 0.12, 0, PI * 2); g.fill(); g.fillRect(cx - sz * 0.045, cy + sz * 0.3, sz * 0.09, sz * 0.28); g.restore();};
+const drawSankt = (g, w, h, k) => {paper(g, w, h); lockIconK(g, w / 2, 158, 120, k); g.fillStyle = INK; g.textAlign = 'center'; fit(g, 'Sanktionen', IT8, 150, w - 100); g.fillText('Sanktionen', w / 2, 440);};
+const sanktT = tex(820, 500, (g, w, h) => drawSankt(g, w, h, 0)); let sanktK = 0;
+const setSankt = k => {k = Math.round(clamp(k) * 30) / 30; if (k === sanktK) return; sanktK = k; const c = sanktT.image; drawSankt(c.getContext('2d'), c.width, c.height, k); sanktT.needsUpdate = true;};
 const benT = tex(820, 560, (g, w, h) => {paper(g, w, h); g.textAlign = 'center'; g.fillStyle = '#444444'; g.font = PO6.replace('#', 112); g.fillText('statt EU', w / 2, 140);
   g.fillStyle = INK; const px = Math.min(fit(g, 'Bund europäischer', IT8, 120, w - 90), fit(g, 'Nationen', IT8, 120, w - 90)); g.font = IT8.replace('#', px); g.fillText('Bund europäischer', w / 2, 318); g.fillText('Nationen', w / 2, 318 + px * 1.12);});
 const waffT = tex(700, 820, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.textAlign = 'center'; const px = Math.min(fit(g, 'Waffen-', IT8, 130, w - 100), fit(g, 'lieferungen', IT8, 130, w - 100)); g.font = IT8.replace('#', px);
@@ -452,7 +459,7 @@ const waffT = tex(700, 820, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.t
   g.strokeStyle = '#4c3f24'; g.lineWidth = 8; g.strokeRect(bx, by, bw, bh);});
 const neinT = tex(420, 240, (g, w, h) => {paper(g, w, h); g.fillStyle = RED; g.textAlign = 'center'; fit(g, 'Nein', IT8, 160, w - 70); g.fillText('Nein', w / 2, 178);});
 const stelleT = tex(660, 420, (g, w, h) => {paper(g, w, h); g.fillStyle = INK; g.textAlign = 'center'; fit(g, 'Stelle', IT8, 170, w - 90); g.fillText('Stelle', w / 2, 200);
-  g.fillStyle = '#8b857a'; g.font = PO6.replace('#', 58); g.fillText('für Remigration', w / 2, 330);});
+  g.fillStyle = '#6f6a60'; fit(g, 'für Remigration', PO6, 86, w - 60); g.fillText('für Remigration', w / 2, 338);});   // auf dem Handy lesbar
 const FLAGC = DARK ? '#eef0f4' : AFD, flagT = tex(330, 210, (g, w, h) => {g.fillStyle = FLAGC; g.fillRect(0, 0, w, h); g.strokeStyle = DARK ? INK : '#ffffff'; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(96, 108); g.lineTo(146, 156); g.lineTo(238, 58); g.stroke();});
 function mastSign(x, y, z, rot, w, h, y0, t, flag, par = scene, fs = 1) {const g = grp(par, x, y, z); g.rotation.y = rot * PI / 180; const mh = y0 + h * 0.9;
   add(g, new THREE.CylinderGeometry(0.026, 0.032, mh, 12), M.steel, 0, mh / 2, 0); add(g, new THREE.CylinderGeometry(0.07, 0.085, 0.03, 16), M.grey, 0, 0.015, 0);
@@ -462,16 +469,17 @@ function mastSign(x, y, z, rot, w, h, y0, t, flag, par = scene, fs = 1) {const g
   return {g, fg, fl};}
 
 // ---------- Rüstungsbetrieb am Dorfrand: Werkhalle mit Sheddach, Büro, Kisten, Lkw an der Rampe, Schranke an der Ausfahrt ----------
-let WAFF, BOOM; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   // dunkles Studio: Betrieb nach vorn links, frei vom EU-Ring
+let WAFF, BOOM, TRUCK; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   // dunkles Studio: Betrieb nach vorn links, frei vom EU-Ring
 {const L = LOTS[0], ca = (L.a0 + L.a1) / 2, cb = (L.b0 + L.b1) / 2, Y = G + 0.07; add(scene, slab(rectL(L.a0 + 0.1, L.a1 - 0.1, L.b0 + 0.1, L.b1 - 0.1), G, Y), M.card2);
   const p = Wp(ca, cb), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const wall = std('#e4dfd0', {roughness: 0.85}), roof = std('#9aa4ad', {roughness: 0.85});
   halle(grp(g, 0.3, 0, -0.2), 1.3, 0.7, 0.4, 4, wall, roof); add(g, new THREE.BoxGeometry(0.34, 0.3, 0.012), std('#a9a498'), 0.12, 0.15, 0.157, false);   // Hallentor
   add(g, rbox(0.45, 0.3, 0.4, 0.012), M.gips, -0.72, 0.15, -0.2); add(g, rbox(0.49, 0.03, 0.44, 0.01), roof, -0.72, 0.315, -0.2);
   for (const z of [-0.33, -0.07]) add(g, new THREE.BoxGeometry(0.003, 0.08, 0.12), M.glass, -0.946, 0.17, z, false);
   const crate = std('#7d7350', {roughness: 0.75}), band = std('#5b5339', {roughness: 0.7});
-  for (const [x, z, k] of [[0.62, 0.36, 0], [0.8, 0.36, 0], [0.71, 0.36, 1], [0.9, 0.52, 0]]) {add(g, rbox(0.15, 0.1, 0.13, 0.008), crate, x, 0.05 + k * 0.1, z); add(g, new THREE.BoxGeometry(0.152, 0.02, 0.132), band, x, 0.05 + k * 0.1, z, false);}
+  for (const [x, z, k] of [[0.98, 0.36, 0], [1.16, 0.36, 0], [1.07, 0.36, 1], [1.2, 0.54, 0]]) {add(g, rbox(0.15, 0.1, 0.13, 0.008), crate, x, 0.05 + k * 0.1, z); add(g, new THREE.BoxGeometry(0.152, 0.02, 0.132), band, x, 0.05 + k * 0.1, z, false);}
   // Lkw mit offener Pritsche, Kisten geladen, Fahrerhaus zur Ausfahrt (−a)
-  const tk = grp(g, 0.0, 0, 0.44); tk.rotation.y = -PI / 2; const cab = std('#d9d4c8', {roughness: 0.45});
+  const tk = grp(g, 0.0, 0, 0.44); tk.rotation.y = -PI / 2; const cab = std('#d9d4c8', {roughness: 0.45}); TRUCK = tk; tk.userData.x0 = 0.0;
+  {const lamp = keep(std('#fff6dc', {emissive: '#fff1c8', emissiveIntensity: 0, roughness: 0.3})); tk.userData.lamp = lamp; for (const s of [-1, 1]) add(tk, new THREE.BoxGeometry(0.035, 0.022, 0.008), lamp, s * 0.07, 0.09, 0.397, false);}
   add(tk, merge([moved(rbox(0.2, 0.17, 0.17, 0.02, 3), 0, 0.135, 0.31)]), cab); add(tk, new THREE.BoxGeometry(0.17, 0.06, 0.012), M.glass, 0, 0.17, 0.396, false);
   add(tk, new THREE.BoxGeometry(0.18, 0.034, 0.78), std('#55524e'), 0, 0.055, 0.0); add(tk, new THREE.BoxGeometry(0.21, 0.02, 0.56), std('#8f8a80'), 0, 0.082, -0.09);
   for (const s of [-1, 1]) add(tk, new THREE.BoxGeometry(0.008, 0.05, 0.56), std('#8f8a80'), s * 0.101, 0.115, -0.09);
@@ -479,8 +487,9 @@ let WAFF, BOOM; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   // dunk
   for (const [x, z, k] of [[-0.045, -0.24, 0], [0.045, -0.24, 0], [-0.045, -0.06, 0], [0.045, -0.06, 0], [0, -0.15, 1]]) {add(tk, rbox(0.085, 0.07, 0.15, 0.006), crate, x, 0.127 + k * 0.07, z); add(tk, new THREE.BoxGeometry(0.087, 0.014, 0.152), band, x, 0.127 + k * 0.07, z, false);}
   // Schranke vor dem Lkw: Pfosten, rot-weißer Baum (dreht um die waagerechte Achse, offen = senkrecht)
   const bt = tex(32, 512, (c, w, h) => {for (let i = 0; i < 8; i++) {c.fillStyle = i % 2 ? '#ffffff' : RED; c.fillRect(0, i * h / 8, w, h / 8 + 1);}});
-  add(g, new THREE.CylinderGeometry(0.03, 0.035, 0.2, 14), M.grey, -0.56, 0.1, 0.24); add(g, rbox(0.07, 0.07, 0.07, 0.01), M.white, -0.56, 0.2, 0.24);
-  BOOM = grp(g, -0.56, 0.2, 0.24); add(BOOM, new THREE.CylinderGeometry(0.013, 0.013, 0.5, 12).rotateX(PI / 2), std('#ffffff', {map: bt, roughness: 0.5}), 0, 0, 0.27);
+  add(g, new THREE.CylinderGeometry(0.04, 0.046, 0.2, 14), M.grey, -0.56, 0.1, 0.22); add(g, rbox(0.1, 0.09, 0.1, 0.012), M.white, -0.56, 0.2, 0.22);
+  add(g, new THREE.CylinderGeometry(0.014, 0.016, 0.17, 10), M.grey, -0.56, 0.085, 0.92); add(g, rbox(0.05, 0.03, 0.05, 0.008), M.grey, -0.56, 0.17, 0.92);   // Auflage auf der anderen Seite
+  BOOM = grp(g, -0.56, 0.2, 0.22); add(BOOM, new THREE.CylinderGeometry(0.019, 0.019, 0.7, 14).rotateX(PI / 2), std('#ffffff', {map: bt, roughness: 0.5}), 0, 0, 0.36);
   const q = DARK ? [-0.6, 6.1] : Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: DARK ? -8 : -22};}
 const WFAB = scene.children.slice(WF0); if (DARK) for (const o of WFAB) {o.position.x += WFD[0]; o.position.z += WFD[1];}   // wächst bei „Waffenlieferungen“ aus dem Boden
 
@@ -524,8 +533,8 @@ const C_GOLD = new THREE.Color(GOLD), C_RED = new THREE.Color(RED), C_BSW = new 
 const setPinC = (m, i, x, y, z, col, bump = 0, sc = 1) => {dum.position.set(x, y, z); dum.rotation.set(0, 0, 0); dum.scale.set(sc, sc * (1 + bump), sc); dum.updateMatrix(); m.setMatrixAt(i, dum.matrix); m.setColorAt(i, col);};
 // Ring der 27: Deutschland (Stift 0) steht vorn zur Kamera hin; über ihm erscheint später das „Nein“ auf einem Stäbchen
 const EUN = 27, EUA0 = -18 * PI / 180, EUPIN = Array.from({length: EUN}, (_, i) => {const a = EUA0 + i / EUN * PI * 2; return [EUP[0] + Math.sin(a) * 1.46, EUP[1] + Math.cos(a) * 1.46];}), EUM = pins(pinG(0.062, 0.2), EUN);
-const NA = EUA0 - (DARK ? 17 : 0) * PI / 180, NEIN = grp(scene, EUP[0] + Math.sin(NA) * 1.62, G + 0.075, EUP[1] + Math.cos(NA) * 1.62); NEIN.rotation.y = NA;   // links neben Deutschland, verdeckt den roten Stift nicht
-add(NEIN, new THREE.CylinderGeometry(0.011, 0.011, 0.66, 10), M.steel, 0, 0.33, 0); boardMesh(NEIN, 0.66, 0.38, neinT, 0, 0.66 + 0.16, 0.026, 0.022);
+const NA = EUA0 - (DARK ? 180 / EUN : 0) * PI / 180, NR = DARK ? 1.46 : 1.62, NEIN = grp(scene, EUP[0] + Math.sin(NA) * NR, G + 0.075, EUP[1] + Math.cos(NA) * NR); NEIN.rotation.y = DARK ? 0 : NA;   // in der Lücke links neben Deutschland: verdeckt keinen Stift
+{const ph = DARK ? 0.88 : 0.66, bw = DARK ? 0.96 : 0.66, bh = DARK ? 0.55 : 0.38; add(NEIN, new THREE.CylinderGeometry(0.014, 0.014, ph, 10), M.steel, 0, ph / 2, 0); boardMesh(NEIN, bw, bh, neinT, 0, ph + bh / 2 - 0.03, 0.026, 0.022);}
 const lawn = (x0, x1, z0, z1) => add(scene, slab([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], G, G + 0.018), std('#dde5ca', {roughness: 0.93}));
 
 // ================= Platte P: Plenarsaal =================
@@ -564,11 +573,11 @@ let CORD, CORDL, PG;
   const lg = new THREE.LatheGeometry(pts, 144, PI / 2, PI).toNonIndexed(); lg.computeVertexNormals(); add(PG, lg, tone, PCX, 0, PCZ);
   for (const s of [-1, 1]) add(PG, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), (WT + 0.1) / 2, PCZ + 0.03);
   const fl = []; for (let i = 0; i <= 48; i++) {const a = i / 48 * PI; fl.push([PCX - Math.cos(a) * (PR0 - PDR / 2), PCZ - Math.sin(a) * (PR0 - PDR / 2)]);}
-  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(PG, slab(fl, 0, 0.012), fm); add(PG, new THREE.BoxGeometry(2.7, 0.03, 1.15), fm, PCX, 0.015, PCZ + 0.62);
-  const PM = DARK ? keep(std('#3a4254', {roughness: 0.5})) : M.gips;
+  const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(PG, slab(fl, 0, 0.012), fm); add(PG, new THREE.BoxGeometry(3.3, 0.03, 1.15), fm, PCX, 0.015, PCZ + 0.62);
+  const PM = M.gips;   // Präsidium, Pult und Bänke in hellem Gips (dunkel auf dunkel war kaum zu erkennen)
   add(PG, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, 0.08, PCZ + 0.74); add(PG, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, 0.25, PCZ + 0.8);   // Präsidium
   add(PG, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, 0.18, PCZ + 0.2);                                                                           // Rednerpult
-  for (const s of [-1, 1]) {const o = add(PG, rbox(0.7, 0.18, 0.18, 0.014), PM, PCX + s * 0.78, 0.102, PCZ - 0.42); o.rotation.y = s * 0.5;}   // Regierungs- und Bundesratsbank
+  for (const s of [-1, 1]) {const o = add(PG, rbox(0.62, 0.18, 0.2, 0.014), PM, PCX + s * 1.2, 0.102, PCZ + 0.78); o.rotation.y = -s * 0.14;}   // Regierungs- und Bundesratsbank neben dem Präsidium (wie im Bundestag)
   // rote Schnur an der Schwelle 316: vom Pfosten vor der ersten Reihe durch den Mittelgang zum Pfosten auf der Saalwand
   const A = V3(PCX, G + 0.012 + 0.3, PCZ - 1.1), B = V3(PCX, G + WT + 0.12, PCZ - PRO - 0.06); add(PG, new THREE.CylinderGeometry(0.02, 0.024, 0.3, 12), M.steel, A.x, A.y - 0.15 + g0, A.z); add(PG, new THREE.CylinderGeometry(0.02, 0.024, 0.12, 12), M.steel, B.x, B.y - 0.06 + g0, B.z);
   for (const q of [A, B]) add(PG, new THREE.SphereGeometry(0.036, 14, 10), M.steel, q.x, q.y + g0, q.z);
@@ -580,8 +589,8 @@ let CORD, CORDL, PG;
 const BZ0 = 1.0, BLD = [
   {x: 10.25, W: 2.4, D: 1.5, H: 1.45, name: ['GRUND-', 'GESETZ'], tint: '#f3e7cc', roof: '#8a929b', seal: '2/3', T: E.siegel1, cols: [0.66, 0.87, 1.08], ww: 0.13, rows: [[0.16, 0.4], [0.64, 0.9], [1.04, 1.3]]},
   {x: 12.95, W: 2.2, D: 1.5, H: 1.08, name: ['MENSCHEN-', 'WÜRDE'], tint: '#dde6ee', roof: '#a59488', seal: 'NIE', T: E.siegel2, cols: [0.72, 0.96], ww: 0.17, rows: [[0.14, 0.4], [0.64, 0.94]]},
-  {x: 22.45, W: 2.3, D: 1.5, H: 1.24, name: ['ABSCHIE-', 'BUNGEN'], tint: '#efdcae', roof: '#737d88', seal: 'LÄNDER', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]},
-  {x: 26.75, W: 1.9, D: 1.5, H: 1.16, name: ['RUNDFUNK-', 'BEITRAG'], tint: '#e3e8dc', roof: '#b86f52', seal: 'LÄNDER', T: E.siegel4, cols: [0.7, 0.94], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.0]]},
+  {x: 23.1, W: 2.3, D: 1.5, H: 1.24, name: ['ABSCHIE-', 'BUNGEN'], tint: '#efdcae', roof: '#737d88', seal: 'LÄNDER', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]},
+  {x: 26.05, W: 1.9, D: 1.5, H: 1.16, name: ['RUNDFUNK-', 'BEITRAG'], tint: '#e3e8dc', roof: '#b86f52', seal: 'LÄNDER', T: E.siegel4, cols: [0.7, 0.94], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.0]]},
   {x: 29.17, z: 0.9, W: 1.66, D: 1.4, akw: true, seal: 'RÜCKBAU', T: E.siegel5}];
 // Atomkraftwerk im Rückbau (Modell auf eigener Kartonplatte): Kühlturm nur noch als Stumpf, Reaktorkuppel zu einem Viertel abgetragen,
 // Turmdrehkran hebt ein Kuppelstück, Mulde mit Schutt, Betonteile; vorn am Reaktor das gelbe Strahlenzeichen
@@ -867,30 +876,30 @@ const K = (t, x, y, z, az, el, d, ap, fov = 26) => ({t, x, y, z, az, el, ld: Mat
 const HOOK = hook || {R0: 0.417, outer: 0.417 + 13 * 0.068, keys: [{t: 3.8, tg: V3(0, 0.04, -0.3), az: 0, el: 60, d: 6.5, fov: 42, ap: 0.0008}, {t: 5.65, tg: V3(0, 0.05, -0.36), az: 0, el: 53, d: 7.2, fov: 42, ap: 0.0008},
   {t: 7.5, tg: V3(0, 0.05, -0.42), az: 0, el: 46, d: 7.7, fov: 42, ap: 0.0009}, {t: 8.4, tg: V3(0, 0.05, -0.45), az: 0, el: 43, d: 7.95, fov: 42, ap: 0.0009}]};
 const HSC = (PR0 + PDR * (PROWS - 1)) / HOOK.outer;
+const TOT = (Q.get('tot') || '8,0,2,-78,50,86,26').split(',').map(Number);   // Totale: Ziel x,y,z, az, el, d, fov
 const HK = HOOK.keys.filter(k => k.t > 3).map(k => K(k.t, PCX + HSC * k.tg.x, G + HSC * k.tg.y, PCZ + HSC * (k.tg.z - HOOK.R0), k.az, k.el, k.d * HSC, k.ap / HSC, k.fov));
-const KEYS = [...HK,                                                                                                                        // 1 Plenarsaal, genau mittig (Fortsetzung des Einstiegs)
-  K(11.0, -12.9, 0.35, -1.05, -7, 39, 22.5, 0.0004, 42), K(14.4, -12.2, 0.45, -1.25, -13, 35, 20.0, 0.0005, 42),                              //   28 %, 200 von 630: zum blauen Block
-  K(17.1, -13.3, 0.5, -1.5, -5, 37, 18.6, 0.0006, 42), K(19.6, -13.45, 0.4, -1.3, 3, 40, 21.5, 0.0005, 42),                                 //   316: Schnur im Mittelgang, Lücke
-  K(22.2, -13.4, 0.35, -1.2, 6, 42, 23.5, 0.0004, 42), K(24.4, -12.95, 0.4, -1.05, 8, 41, 22.3, 0.0004, 42),                                 //   „lehnen ab“, „es klappt“
-  K(26.4, -7.55, 1.15, 2.75, -10, 27, 14.8, 0.0008, 28), K(28.4, -7.3, 1.15, 2.7, -8, 27.5, 14.1, 0.0008, 28),                                 // 2 Programm (von links nach rechts in Sprechreihenfolge): Asyl
-  K(29.3, -4.7, 1.25, 0.6, -7, 30, 20.5, 0.0006, 28),                                                                                         //   (Weg: kurz weiter)
-  K(30.2, -2.2, 1.3, -1.1, -5, 31, 23.5, 0.0006, 28), K(32.1, 0.2, 1.25, -0.7, -1, 32, 22.0, 0.0006, 28),                                    //   Atomkraft wächst, Sanktionen daneben
-  K(34.0, 4.45, 1.05, 0.0, 12, 35, 17.6, 0.0007, 28), K(35.7, 4.6, 1.05, 0.05, 13, 35.5, 17.2, 0.0007, 28),                                     //   EU, Bund europäischer Nationen
-  K(38.2, 0.45, 0.95, 5.85, -4, 50, 15.6, 0.0008, 28), K(40.6, 0.45, 0.95, 5.85, -2.5, 50, 14.9, 0.0009, 28),                                  // 3 Waffenlieferungen: Betrieb wächst vorn, Schild links
-  K(42.3, 0.45, 0.95, 5.8, -1.5, 50, 14.2, 0.0010, 28), K(43.1, 0.45, 0.95, 5.8, -1, 50, 14.0, 0.0010, 28),                                  //   „stoppen“: Schranke schließt, Haken
-  K(45.2, 4.4, 0.75, 0.15, -16, 41, 17.4, 0.0008, 28), K(46.8, 4.0, 0.7, 0.3, -18, 40, 17.4, 0.0008, 28),                                      //   Ring der 27 wird gold
-  K(48.1, 2.5, 0.7, 0.2, -20, 44, 18.0, 0.0008, 28), K(49.4, 2.5, 0.7, 0.2, -20, 44, 17.7, 0.0008, 28),                                       //   „Nein“ und Haken an den Sanktionen in einem Bild
-  K(51.0, 7.4, 1.4, 1.2, -10, 31, 19.5, 0.0007, 28),                                                                                         //   (Weg nach rechts, ohne zurückzublicken)
-  K(52.5, 11.35, 2.1, 1.8, -4, 26, 24.0, 0.0005), K(57.0, 11.85, 2.1, 1.8, -2.5, 26.5, 22.8, 0.0005),                                        // 4 blockiert: Grundgesetz, Menschenwürde (Häuser tiefer im Bild, Platz für die Folgen-Blase)
-  K(59.0, 17.45, 0.1, -0.95, 0, 43, 26, 0.0006), K(61.6, 17.95, 0.1, -0.95, 0, 43.5, 25.0, 0.0006),                                          //   Bundesrat (Fahrt läuft im Halt weiter)
-  K(63.5, 24.45, 1.6, 1.8, 0, 31, 29.5, 0.0005), K(65.0, 24.95, 1.6, 1.8, 0.5, 31.5, 28.6, 0.0005),                                          //   Sache der Länder
-  K(66.7, 29.6, 0.75, 1.1, -4, 31, 15.5, 0.0010), K(68.0, 29.75, 0.75, 1.1, -3.5, 31.5, 15.0, 0.0010),                                       //   Atomkraft im Rückbau
-  K(69.5, 33.0, 0.2, -1.4, -2, 50, 27.0, 0.0006), K(70.6, 33.0, 0.2, -1.2, -1.5, 50.5, 26.0, 0.0006),                                        // 5 Sachsen-Anhalt (Landtag noch unter der Platte)
-  K(72.6, 33.0, 0.25, 3.0, 0, 59, 16.0, 0.0007), K(75.9, 33.0, 0.2, 3.35, 0, 60, 14.8, 0.0008),                                             //   Landtag wächst: 39 von 83, Schnur bei 42
-  K(77.9, 33.5, 0.7, -2.0, 0, 46, 16.0, 0.0009), K(79.3, 33.55, 0.7, -2.05, 0, 46.5, 15.6, 0.0009),                                         //   Stelle für Remigration
-  K(81.2, 33.0, 0.2, 3.4, 0, 60, 14.8, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 14.5, 0.0008),                                            //   AfD und BSW: 43
-  K(85.2, 22.0, 2.0, 0.0, -35, 50, 60, 0.00005),                                                                                            //   (erst nach oben und hinten)
-  K(86.6, 5.0, 0, 0.0, -68, 40, 90, 0.00002), K(91.44, 5.0, 0, 0.0, -67.4, 40.3, 87, 0.00002)];                                           // 6 Totale
+// Eine durchgehende Fahrt in eine Richtung (Prüfung 21.12.2026): kein Hin und Zurück, an den Stationen bremst die Kamera nur ab und driftet weiter
+const KEYS = [...HK,                                                                                                                        // 1 Plenarsaal, frontal und symmetrisch, ganz im Bild
+  K(11.0, -13.5, 0.35, -1.05, 0, 40, 25.0, 0.0004, 42), K(14.4, -13.47, 0.4, -1.2, 0.6, 38.5, 24.4, 0.0005, 42),                              //   28 %, 200 von 630
+  K(17.1, -13.42, 0.45, -1.35, 1.3, 38, 23.5, 0.0005, 42), K(19.6, -13.35, 0.42, -1.3, 2.6, 39.5, 23.1, 0.0005, 42),                          //   316: Schnur im Mittelgang, Lücke
+  K(22.2, -13.2, 0.38, -1.2, 5.5, 41, 23.2, 0.0004, 42), K(23.9, -12.9, 0.42, -1.0, 7.5, 40.5, 22.6, 0.0004, 42),                             //   „lehnen ab“, „es klappt“: kreist nur nach rechts
+  K(26.4, -7.8, 1.15, 2.7, -10, 27, 14.8, 0.0008, 28), K(27.9, -7.4, 1.15, 2.62, -8.5, 27.5, 14.3, 0.0008, 28),                               // 2 Programm (Sprechreihenfolge, nach rechts): Asyl
+  K(30.0, -3.1, 1.3, -0.65, -6, 30, 20.5, 0.0006, 28), K(31.0, -2.0, 1.3, -0.7, -5, 30.5, 21.5, 0.0006, 28),                                 //   Atomkraft wächst
+  K(32.4, 0.6, 1.25, -0.6, -1, 32, 21.5, 0.0006, 28),                                                                                         //   Sanktionen
+  K(34.0, 4.3, 1.05, 0.0, 11, 35, 17.8, 0.0007, 28), K(35.8, 4.55, 1.05, 0.05, 13, 35.5, 17.1, 0.0007, 28),                                   //   EU, Bund europäischer Nationen
+  K(37.7, 2.3, 0.85, 2.9, 0, 47, 24.5, 0.0005, 28),                                                                                           // 3 zurück und hoch: Ring oben, Betrieb wächst unten
+  K(39.4, 0.6, 0.9, 5.7, -2, 51, 17.9, 0.0008, 28), K(43.0, 0.65, 0.9, 5.6, -1.5, 50.5, 17.0, 0.0009, 28),                                    //   Waffenlieferungen: Lkw rollt, Schranke schließt
+  K(45.4, 2.95, 0.75, -0.3, -8, 44, 24.4, 0.0007, 28), K(49.2, 3.05, 0.75, -0.3, -6.5, 43.5, 23.8, 0.0007, 28),                                 //   über den Betrieb nach vorn: Ring der 27, Nein, Sanktionen in einem Bild
+  K(53.2, 11.55, 2.0, 1.8, -2.5, 26, 22.6, 0.0005), K(57.4, 11.85, 2.0, 1.8, -2, 26.5, 23.4, 0.0005),                                           // 4 blockiert: Grundgesetz, Menschenwürde
+  K(59.5, 17.55, 0.1, -0.95, 0, 43, 27.3, 0.0006), K(61.6, 17.95, 0.1, -0.95, 0, 43.5, 26.6, 0.0006),                                        //   Bundesrat, mittig mit Rand
+  K(63.8, 24.35, 1.6, 1.8, 0, 31, 25.2, 0.0005), K(65.1, 24.75, 1.6, 1.8, 0.5, 31.5, 24.4, 0.0005),                                          //   Sache der Länder
+  K(66.7, 29.2, 0.75, 1.1, -4, 31, 14.4, 0.0010), K(68.0, 29.3, 0.75, 1.1, -3.5, 31.5, 13.9, 0.0010),                                        //   Atomkraft im Rückbau, mittig
+  K(69.5, 33.4, 0.2, -1.4, -2, 50, 25.5, 0.0006), K(70.4, 33.35, 0.2, -1.25, -1.5, 50.5, 25.0, 0.0006),                                      // 5 Sachsen-Anhalt
+  K(72.2, 33.0, 0.25, 3.0, 0, 59, 17.3, 0.0007), K(75.0, 33.0, 0.2, 3.3, 0, 60, 16.2, 0.0008),                                               //   erst kippen, dann wächst der Landtag: 39 von 83, Schnur bei 42
+  K(77.0, 33.35, 0.45, 0.1, 0, 54, 22.4, 0.0006), K(80.4, 33.4, 0.45, 0.2, 0, 54.5, 21.7, 0.0006),                                         //   Stelle für Remigration: Karte oben, Landtag unten in einem Bild (kein Schwenk durch die Untertitel)
+  K(82.0, 33.0, 0.2, 3.4, 0, 60, 16.0, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 15.6, 0.0008),                                            //   AfD und BSW: 43
+  // 6 Schluss: ruhiger Kran hoch und zurück über Sachsen-Anhalt (statt Rückflug zur Totale, Prüfung 21.12.2026)
+  K(87.8, 31.9, 0.3, 0.95, -6, 54, 34, 0.0003), K(91.44, 31.8, 0.3, 0.85, -7.5, 54.5, 35.6, 0.0003)];
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -898,7 +907,7 @@ function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if 
   return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * m[i + 1];}
 const SHOTS = []; for (const k of KEYS) {if (!SHOTS.length || k.cut) SHOTS.push({t0: k.t, ks: []}); SHOTS[SHOTS.length - 1].ks.push(k);}
 for (const S of SHOTS) {S.T = S.ks.map(k => k.t); S.ch = {}; for (const c of ['x', 'y', 'z', 'az', 'el', 'ld', 'la', 'fov']) S.ch[c] = S.ks.map(k => k[c]);}
-const CAMO = Q.get('cam') ? Q.get('cam').split(',').map(Number) : null;   // Prüfansicht: ?cam=x,y,z,az,el,d,fov
+let CAMO = Q.get('cam') ? Q.get('cam').split(',').map(Number) : null;   // Prüfansicht: ?cam=x,y,z,az,el,d,fov
 function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (t >= SHOTS[i].t0 - 1e-4) S = SHOTS[i];
   const f = CAMO ? c => ({x: CAMO[0], y: CAMO[1], z: CAMO[2], az: CAMO[3], el: CAMO[4], ld: Math.log(CAMO[5]), la: Math.log(0.0001), fov: CAMO[6]})[c] : c => mono(S.T, S.ch[c], t), tg = V3(f('x'), f('y'), f('z')), A = f('az') * PI / 180, El = f('el') * PI / 180, d = Math.exp(f('ld'));
   cam.position.copy(tg).add(V3(Math.cos(El) * Math.sin(A), Math.sin(El), Math.cos(El) * Math.cos(A)).multiplyScalar(d)); cam.fov = f('fov');
@@ -963,6 +972,9 @@ composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShad
 
 // ---------- Zeit: der ganze Zustand aus t ----------
 const STC = new THREE.Color(AFD), ST0 = STM.material.color.clone(), CENTER = V3(XC, 0, 0.5);
+// Wachsen aus dem Boden: die ganze Gruppe wird von unten durch den Boden hochgeschoben (alles Darunterliegende verdeckt der Boden), nichts wird flach gestaucht
+const grow = (list, r) => {if (list.H === undefined) {const B = new THREE.Box3(); for (const o of list) B.expandByObject(o); list.H = B.max.y - G + 0.04;}
+  for (const o of list) {o.userData.y0 ??= o.position.y; o.visible = r > 1e-3; o.position.y = o.userData.y0 - (1 - r) * list.H;}};
 function setT(t) {
   // Landschaft: Verkehr, Windräder; der Güterzug steht am roten Signal, bis die Sanktionen auslaufen
   driveAll(t); driveCity(t); for (const o of ROTORS) o.r.rotation.z = o.ph - t * 1.5;
@@ -971,10 +983,11 @@ function setT(t) {
   // Vorhaben: Schilder ploppen auf; Haken-Fähnchen für das, was ginge
   show(ASYL.g, pop(t, E.asyl)); show(AKWS.g, pop(t, E.akw)); show(SANKT.g, pop(t, E.sankt)); show(EUS.g, pop(t, E.eu, 0.5)); show(BEN.g, pop(t, E.ben)); show(WAFFS.g, pop(t, E.waffen));
   for (const [s, T] of [[WAFFS, E.haken1], [SANKT, E.haken2]]) {show(s.fg, pop(t, T, 0.36)); s.fl.scale.x = Math.max(1e-3, back(seg(t, T + 0.14, T + 0.56)));}
-  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp, E.stopp + 0.6)));
-  if (DARK) {const grow = (list, r) => {for (const o of list) {o.userData.sy0 ??= o.scale.y; o.visible = r > 1e-3; o.scale.y = o.userData.sy0 * Math.max(1e-3, r);}};   // wächst aus dem Boden
-    grow(WFAB, eio(seg(t, E.waffen - 0.2, E.waffen + 0.45))); grow(AKFAB, eio(seg(t, E.akw - 0.8, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 70.6, 71.5)));
-    const dl = smooth(seg(t, 71.4, 72.5)) * (1 - smooth(seg(t, 76.3, 77.3))) + smooth(seg(t, 79.4, 80.6)) * (1 - smooth(seg(t, 83.4, 84.6)));   // Karte gedimmt, solange der Landtag im Blick ist
+  BOOM.rotation.x = -PI / 2 * (1 - eio(seg(t, E.stopp - 0.1, E.stopp + 0.55)));
+  TRUCK.position.x = TRUCK.userData.x0 + 0.34 * (1 - eio(seg(t, 39.6, 41.9))); TRUCK.userData.lamp.emissiveIntensity = 1.6 * smooth(seg(t, 38.6, 39.4));   // Lkw rollt zur Ausfahrt, Schranke schließt vor ihm
+  setSankt(seg(t, E.frei, E.frei + 0.62));
+  if (DARK) {grow(WFAB, eio(seg(t, 37.25, 38.15))); grow(AKFAB, eio(seg(t, E.akw - 0.85, E.akw - 0.05))); grow(LTFAB, eio(seg(t, 71.55, 72.45)));
+    const dl = smooth(seg(t, 70.5, 71.6)) * (1 - smooth(seg(t, 75.2, 76.6))) + smooth(seg(t, 80.2, 81.6));   // Karte gedimmt, solange der Landtag im Blick ist (auch in der Totale, dort steht die Frage darüber)
     for (const m of LANDM) if (m !== STM) m.material.color.copy(m.userData.c0).multiplyScalar(1 - 0.85 * dl);}   // Schranke schließt vor dem Lkw mit den Kisten
   // Ring der 27: alle werden gold (verlängern), Deutschland zuletzt; dann wird Deutschland rot („Nein“) und die übrigen verblassen (laufen aus)
   {const fade = smooth(seg(t, E.frei, E.frei + 0.7));
@@ -983,10 +996,10 @@ function setT(t) {
       setPinC(EUM, i, EUPIN[i][0], G + 0.075, EUPIN[i][1], tmpC2, bp);} done(EUM); show(NEIN, pop(t, E.nein + 0.05, 0.4));}
   // Plenarsaal: Wand, Pult und Bänke wachsen nach der Blende aus dem Boden, der Mittelgang öffnet sich; die 200 Sitze der AfD hüpfen bei „200“; rote Schnur an der Schwelle 316;
   // die 116 fehlenden Sitze leuchten hellblau und pulsieren; bei „lehnen eine Zusammenarbeit ab“ werden alle anderen Sitze dunkel
-  {const rise = eio(seg(t, 7.9, 9.0)); for (const o of PRISE) {o.visible = rise > 1e-3; o.scale.y = Math.max(1e-3, rise);}
+  {grow(PRISE, eio(seg(t, 7.9, 9.1)));
     const o = eio(seg(t, AISLE[0], AISLE[1])), gl = SEATM.geometry.attributes.aGlow;
     SEATS.forEach((s, n) => {const a = s.a0 + (s.a1 - s.a0) * o, x = PCX + s.r * Math.sin(a), z = PCZ - s.r * Math.cos(a); let bp = 0, glow = 0;
-      if (s.afd) {bp = turn(t, E.n200 + s.rank * 0.004)[1]; tmpC2.copy(C_G); glow = 0.14;}
+      if (s.afd) {bp = turn(t, E.n200 + s.rank * 0.004)[1]; tmpC2.copy(C_G); const u = (t - E.n200 + 0.1 - s.rank * 0.004) / 0.55; glow = 0.14 + (u > 0 && u < 1 ? 0.34 * Math.sin(PI * u) : 0);}   // Lichtwelle bei „200“
       else {const d0 = E.ablehnen + (s.side > 0 ? 0.3 + s.gr * 0.35 : s.or * 0.6), off = smooth(seg(t, d0, d0 + 0.35)); tmpC2.copy(C_N);
         if (s.side > 0) {const u = E.luecke + s.gr * 0.45, on = smooth(seg(t, u, u + 0.3)), pulse = 0.7 + 0.3 * Math.cos((t - u) * PI * 2 / 1.2);
           tmpC2.lerp(C_PALE, on); glow = 0.24 * on * pulse; bp = on > 0 && on < 1 ? 0.3 * Math.sin(PI * on) : 0;}
@@ -1012,11 +1025,11 @@ function setT(t) {
     setPinC(LTM, i, s.x, s.y, s.z, tmpC2, bp);}); done(LTM);
   {const c = eio(seg(t, E.mehrheit, E.mehrheit + 0.6)); LCORD.visible = c > 1e-3; LCORD.scale.set(1, Math.max(1e-3, LCORDL * c), 1);}
   // Kamera, Licht, Schärfe
-  const k = camAt(t), w = smooth(seg(k.d, 60, 110)); HEMI.intensity = HEMI0 * (1 + 0.6 * w);   // Totale: alle Stationen gleichmäßiger ausgeleuchtet
+  const k = camAt(t), w = smooth(seg(k.d, 30, 80)); HEMI.intensity = HEMI0 * (1 + 1.6 * w);   // Totale: alle Stationen heller und gleichmäßiger ausgeleuchtet
   if (DARK) {scene.fog.near = 0.91 * k.d; scene.fog.far = 2.08 * k.d;} aimLight(V3(k.tg.x, 0, k.tg.z).lerp(CENTER, w), clamp(0.42 * k.d, 13, 30));
   for (const b of BOKEH) {b.uniforms.focus.value = cam.position.distanceTo(k.tg); b.uniforms.aperture.value = k.ap * 0.7;}}
 function render(t) {setRenderer(); renderer.setRenderTarget(null); setT(t); composer.render();}
-globalThis.LAND = {scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS, SHOTS, VEH, BLD, EVENTS};
+globalThis.LAND = {setCam: v => {CAMO = v;}, scene, cam, THREE, setT, camAt, composer, COUNTS, KEYS, SHOTS, VEH, BLD, EVENTS, STN: {ASYL: ASYL.g, AKWS: AKWS.g, SANKT: SANKT.g, EUS: EUS.g, BEN: BEN.g, WAFFS: WAFFS.g, NEIN, BOOM}, WFAB, AKFAB, LTFAB};
 setT(0);
 return {render, camAt};
 }
