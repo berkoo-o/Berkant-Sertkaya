@@ -127,12 +127,12 @@ def build(w, h, spp):
     ky = area('key', (-2.4, -4.6, 5.6), (0, 0, 1.8), .9, 0, (1, .95, .87)); ky2 = area('key2', (3.0, -3.2, 5.2), (0, 0, 1.8), .5, 0, (.82, .92, 1)); sky = bpy.data.objects['sky1']
     cam = camera(35, .17)
     def pose(t):
-        a_ = s5(REL + .02, REL + .75, t); bl.location = (.42 * math.sin(t * 1.5 - .5), 3.9, 1.72 + .05 * math.sin(t * 3)); bl.data.energy = lerp(430, 60, a_); ky.data.energy = 300 * a_; ky2.data.energy = 110 * a_; sky.data.energy = lerp(28, 85, a_); lmb.default_value = lerp(.35, .75, a_)
+        a_ = s5(REL + .02, REL + .75, t); bl.location = (.60 * math.sin(t * 1.5 - .5), 3.9, 1.72 + .09 * math.sin(t * 5.2)); bl.data.energy = lerp(430, 60, a_); ky.data.energy = 300 * a_; ky2.data.energy = 110 * a_; sky.data.energy = lerp(28, 85, a_); lmb.default_value = lerp(.35, .75, a_)
         lo = ss(REL - .05, REL + .8, t); ka[0].value = .25 + .75 * lo; kb[0].value = .1 + .9 * ss(REL + .1, REL + 1.0, t); fa.rotation_euler[2] = math.pi - .22 + .05 * math.sin(t * .9); fb.rotation_euler[2] = math.pi + .24 - .05 * math.sin(t * .8 + 1)
         # Spaziergängerin hinten: geht ruhig von links nach rechts vor der Rückwand
         v = 1.05; xw = -3.3 + v * t; fw.location = (xw, 3.2, 0); fw.rotation_euler = (0, 0, math.pi/2); ph = (xw / 1.32) % 1 * 16; i = int(ph); u = ph - i
         for j, k in enumerate(kw): k.value = (1 - u) if j + 1 == i else u if j + 1 == i + 1 else 0
-        pos = spline([(0, (-.55, -9.6, 1.55)), (REL, (-.18, -8.7, 1.60)), (4.3, (.16, -7.0, 1.60)), (DUR, (.24, -6.6, 1.60))], t); tgt = spline([(0, (0, 0, 2.62)), (REL, (0, 0, 2.55)), (4.3, (0, 0, 2.36)), (DUR, (0, 0, 2.34))], t)
+        pos = spline([(0, (-.55, -9.6, 1.55)), (REL, (-.18, -8.7, 1.60)), (4.3, (.42, -7.0, 1.62)), (DUR, (.95, -6.35, 1.66))], t); tgt = spline([(0, (0, 0, 2.62)), (REL, (0, 0, 2.55)), (4.3, (0, 0, 2.36)), (DUR, (0, 0, 2.34))], t)
         look(cam, pos, tgt, 0, (0, .05, 1.8))
     MOV = [bl, fa, fb, fw, cam]
     def keys(f):

@@ -9,9 +9,9 @@ def voice(k):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-t', str(L), '-i', 'voice/stiltest_take1.mp3', '-af', f'afade=t=in:d=0.006,afade=t=out:st={L - .08}:d=0.08', p], check=True); return p
 def mk(k):
     m = Mix(SEG[k][1] - 1.0, SEG[k][1], F); m.END = SEG[k][1]; return m
-# A: Presse schlägt bei 0,26 s auf · hebt ab 0,4 s · Walze 1,22–3,05 s · Schild richtet sich 3,1–4,3 s auf · Lichtstreif
+# A: Presse schlägt bei 0,26 s auf · hebt ab 0,4 s · Walze 0,7–2,2 s · Schild richtet sich 2,45–3,75 s auf · Lichtstreif
 m = mk('A'); m.add(cut(e('boom'), 0, 1.5, .002, .8), .255, .55); m.add(cut(e('safe_close'), .08, .5, .002, .2), .25, .5); m.add(cut(s('press'), .10, .8, .05, .35), .42, .10)
-m.add(rate(cut(s('press'), 1.52, 1.35, .25, .5), .72), 1.22, .085); m.whoosh(3.55, .16, 1); m.add(rate(cut(e('glock'), 0, 1.8, .002, .8), .84), 4.3, .07); m.click(1.72, .05); m.pop(2.45, .05, 1.1)
+m.add(rate(cut(s('press'), 1.52, 1.35, .25, .5), .72), .90, .085); m.whoosh(2.95, .16, 1); m.add(rate(cut(e('glock'), 0, 1.8, .002, .8), .84), 4.3, .07); m.click(1.72, .05); m.pop(2.45, .05, 1.1)
 m.write('stiltest_A', voice=voice('A'), music_start=0.0)
 # B: Vorhang fällt ab 2,28 s, liegt bei etwa 3,1 s · Licht geht an
 m = mk('B'); m.add(cut(s('cloth'), 0, .55, .002, .25), 2.27, .30); m.add(cut(s('flaps'), 3.58, .5, .01, .2), 2.36, .30); m.add(cut(s('flaps'), 1.68, .45, .01, .2), 2.72, .24)

@@ -58,24 +58,24 @@ def build(w, h, spp):
     area('fill', (3.8, -5.2, 1.0), (0, 0, .5), 2.2, 30, (.75, .86, 1)); area('hall', (0, 9, 9), (0, 14, -3), 14, 500, (1, .80, .60), size_y=5)
     sw = area('sweep', (-3, -3.2, 1.6), (0, 0, .3), .30, 0, (1, .97, .92), size_y=2.6)
     cam = camera(35, .30)
-    HIT, UP0, UP1, R0, R1 = .26, .38, 1.10, 1.22, 3.05; X0, X1 = -3.9, 4.3; ink = pm.node_tree.nodes['INK']; top = .012 + .017
+    HIT, UP0, UP1, R0, R1 = .26, .38, 1.05, .70, 3.20; X0, X1 = -3.9, 4.3; ink = pm.node_tree.nodes['INK']; top = .012 + .017
     def pose(t):
-        hz = 1.05 * (1 - (cl(t / HIT)) ** 2) if t < HIT else 2.9 * s5(UP0, UP1, t) + 3.4 * s5(2.9, 4.5, t)
+        hz = 1.05 * (1 - (cl(t / HIT)) ** 2) if t < HIT else 2.9 * s5(UP0, UP1, t) + 3.4 * s5(2.2, 3.9, t)
         H.location.z = top - .004 + hz
         flat.hide_render = t >= HIT; emb.hide_render = t < HIT
-        k = lerp(X0, X1, ss(R0, R1, t)); R.location = (k, 0, top + rr + .001); dr.rotation_euler = (math.pi/2, (k - X0)/rr, 0); vis = R0 - .3 < t < R1 + .3
+        k = lerp(X0, X1, 1 - (1 - cl((t - R0) / (R1 - R0))) ** 1.5); R.location = (k, 0, top + rr + .001); dr.rotation_euler = (math.pi/2, (k - X0)/rr, 0); vis = R0 - .3 < t < R1 + .3
         for c in R.children: c.hide_render = not vis
         # Farbe endet genau an der Berührungslinie der Walze
         u = k / 3.4 + .5; ink.inputs['From Min'].default_value = u - .002; ink.inputs['From Max'].default_value = u + .002
         # Schild hebt ab und dreht sich zur Kamera
-        g = s5(3.10, 4.30, t); fl = .035 * math.sin((t - 4.0) * 1.5) * ss(4.0, 4.8, t)
-        P.location = (0, -1.55 * g, .012 + 1.35 * ss(3.10, 4.20, t) + fl); P.rotation_euler = (math.radians(78) * g + .02 * fl, 0, 0)
+        g = s5(2.45, 3.75, t); fl = .035 * math.sin((t - 3.5) * 1.5) * ss(3.5, 4.4, t)
+        P.location = (0, -1.55 * g, .012 + 1.35 * ss(2.45, 3.65, t) + fl); P.rotation_euler = (math.radians(78) * g + .02 * fl, 0, 0)
         # Kamera: tief und nah am Schild, dann Fahrt zur Mitte
         shake = (math.exp(-(t - HIT) * 9) * math.sin((t - HIT) * 70) * .028) if t > HIT else 0
-        pos = spline([(0, (1.70, -4.9, 2.05)), (.8, (1.30, -4.75, 2.45)), (2.2, (.35, -4.6, 2.95)), (3.3, (0, -6.2, 3.0)), (4.5, (0, -8.6, 1.95)), (DUR, (0, -8.1, 1.86))], t)
-        tgt = spline([(0, (.05, 0, .60)), (.8, (.05, 0, .32)), (2.2, (.02, 0, .24)), (3.3, (0, -.5, .85)), (4.5, (0, -1.55, 1.95)), (DUR, (0, -1.55, 1.93))], t)
-        foc = spline([(0, (.4, -.8, .05)), (2.2, (.1, -.35, .02)), (3.3, (0, -.9, .6)), (4.5, (0, -1.60, 1.4)), (DUR, (0, -1.60, 1.4))], t)
+        pos = spline([(0, (1.70, -4.9, 2.05)), (.8, (1.30, -4.75, 2.45)), (1.9, (.35, -4.7, 2.95)), (2.75, (0, -6.2, 3.0)), (3.95, (0, -8.6, 1.95)), (DUR, (0, -8.1, 1.86))], t)
+        tgt = spline([(0, (.05, 0, .60)), (.8, (.05, 0, .32)), (1.9, (.02, 0, .24)), (2.75, (0, -.5, .85)), (3.95, (0, -1.55, 1.95)), (DUR, (0, -1.55, 1.93))], t)
+        foc = spline([(0, (.4, -.8, .05)), (1.9, (.1, -.35, .02)), (2.75, (0, -.9, .6)), (3.95, (0, -1.60, 1.4)), (DUR, (0, -1.60, 1.4))], t)
         look(cam, pos + Vector((0, 0, shake)), tgt + Vector((0, 0, shake * .6)), 0, foc)
-        so.data.energy = lerp(62, 150, ss(2.4, 4.2, t)); sk = ss(4.1, 5.5, t); sw.data.energy = 80 * ss(4.0, 4.4, t) * (1 - ss(5.5, 6.0, t)); sw.location = (lerp(-3.6, 3.6, sk), -4.6, 2.6); sw.rotation_euler = (Vector((lerp(-1.6, 1.6, sk), -1.55, 1.4)) - Vector(sw.location)).to_track_quat('-Z', 'Y').to_euler()
+        so.data.energy = lerp(62, 150, ss(1.9, 3.7, t)); sk = ss(4.1, 5.5, t); sw.data.energy = 80 * ss(4.0, 4.4, t) * (1 - ss(5.5, 6.0, t)); sw.location = (lerp(-3.6, 3.6, sk), -4.6, 2.6); sw.rotation_euler = (Vector((lerp(-1.6, 1.6, sk), -1.55, 1.4)) - Vector(sw.location)).to_track_quat('-Z', 'Y').to_euler()
     MOV = [H, R, dr, P, cam, sw]; pose.keys = lambda f: ([o.keyframe_insert('location', frame=f) for o in MOV], [o.keyframe_insert('rotation_quaternion' if o is cam else 'rotation_euler', frame=f) for o in MOV], cam.data.dof.keyframe_insert('focus_distance', frame=f), sw.data.keyframe_insert('energy', frame=f), so.data.keyframe_insert('energy', frame=f), [ink.inputs[k].keyframe_insert('default_value', frame=f) for k in ('From Min', 'From Max')], [o.keyframe_insert('hide_render', frame=f) for o in [flat, emb] + list(R.children)])
     return pose
