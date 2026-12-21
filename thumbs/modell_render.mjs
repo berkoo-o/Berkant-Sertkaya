@@ -22,6 +22,8 @@ const CFG = {
   abschiebung: {url: 'abschiebung/video.html?thumb&t=3.2', hideX: 99, cam: {dir: [-0.3, 0.42, 1.0], fov: 26}},
   // Grüne allein: nur die Landschaftsplatte (Tafel „130“ mit Haken, Windräder, Kühltürme mit Dampf, Solarfeld, Mindestlohn- und Ticket-Schild), v ≈ 45
   gruene: {url: 'gruene/video.html?thumb&t=45.2', hideX0: -8.2, hideX: 8.2, cam: {dir: [-0.42, 0.78, 1.0], fov: 26}},
+  // AfD-Regierung: nur der Plenarsaal aus dem Nachtmodell, ohne die große Platte (630 Sitze, 200 blau, die Lücke bis 316 hellblau, rote Schnur), v ≈ 19,6
+  afdreg: {url: 'afdregierung/video.html?thumb&t=19.6', hideX0: -99, hideX: -8.2, noShader: true, only: [-18.2, -8.8, -3.2, 3.25], cam: {dir: [-0.3, 0.5, 1.0], fov: 26}},
   israel: {url: 'israel/video.html?sky=' + (process.env.SKY || '2') + '&t=80', hideX: 99, cam: {dir: [-0.45, 1.0, 0.9], fov: 26}},
 };
 const name = process.argv[2], cfg = {...CFG[name]}; if (!cfg.url) throw new Error('unbekannt: ' + name);
@@ -40,6 +42,7 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
   for (const o of cfg.deep ? scene.children.flatMap(o => o.isGroup ? [...o.children] : [o]) : [...scene.children]) {
     if (o.isLight || o.isCamera) continue;
     if (o.isMesh && o.material && o.material.isShadowMaterial) {o.visible = false; continue;}
+    if (cfg.noShader && o.isMesh && o.material && o.material.isShaderMaterial) {o.visible = false; hidden++; continue;}   // sichtbare Lichtkegel und Ähnliches (additive Shader) weglassen
     if (cfg.board && o.isMesh && o.geometry.type === 'BoxGeometry' && Math.abs(o.geometry.parameters.width - cfg.board.w) < 0.01) {
       const P = o.geometry.parameters, w = cfg.board.x1 - cfg.board.x0, k = w / P.width;
       o.geometry = new THREE.BoxGeometry(w, P.height, P.depth); o.position.x = (cfg.board.x0 + cfg.board.x1) / 2;
@@ -48,13 +51,15 @@ const info = await p.evaluate(async ({cfg, S, PR}) => {
     box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(c);
     if (cfg.minY !== undefined && box.max.y < cfg.minY) {o.visible = false; hidden++; continue;}
     if (c.x > cfg.hideX || c.x < (cfg.hideX0 ?? -Infinity)) {o.visible = false; hidden++; continue;}
+    if (cfg.only && (box.min.x < cfg.only[0] || box.max.x > cfg.only[1] || box.min.z < cfg.only[2] || box.max.z > cfg.only[3])) {o.visible = false; hidden++; continue;}   // only: nur, was ganz in diesem Bereich liegt (Motiv ohne die große Platte)
+    if (cfg.cut && cfg.cut.some(([x0, x1, z0, z1]) => c.x > x0 && c.x < x1 && c.z > z0 && c.z < z1 && box.max.x - box.min.x < 2)) {o.visible = false; hidden++; continue;}   // cut: kleine Teile in einem Bereich weglassen (z. B. ein Fahrzeug vor dem Motiv)
     // flache Bodenschilder (Beschriftungen auf dem Weg) weglassen
     if (o.isMesh && o.geometry.type === 'PlaneGeometry' && Math.abs(o.rotation.x + Math.PI / 2) < 1e-3 && o.position.y < 0.03 && o.position.y > 0) {o.visible = false; hidden++;}
   }
   // hideX0: Szenen mit mehreren Platten nebeneinander; Instanzen (Bäume, Autos), die über mehrere Platten reichen, einzeln ausblenden
   if (cfg.hideX0 !== undefined) {const m = new THREE.Matrix4(), w = new THREE.Vector3(), Z = new THREE.Matrix4().makeScale(0, 0, 0); scene.updateMatrixWorld(true);
     scene.traverse(o => {if (!o.isInstancedMesh) return; let n = 0; for (let i = 0; i < o.count; i++) {o.getMatrixAt(i, m); w.setFromMatrixPosition(m.premultiply(o.matrixWorld));
-      if (w.x < cfg.hideX0 || w.x > cfg.hideX) {o.setMatrixAt(i, Z); n++;}} if (n) {o.instanceMatrix.needsUpdate = true; o.computeBoundingBox?.(); o.computeBoundingSphere?.(); hidden += n;}});}
+      if (w.x < cfg.hideX0 || w.x > cfg.hideX || (cfg.cut || []).some(([x0, x1, z0, z1]) => w.x > x0 && w.x < x1 && w.z > z0 && w.z < z1) || (cfg.only && (w.x < cfg.only[0] || w.x > cfg.only[1] || w.z < cfg.only[2] || w.z > cfg.only[3]))) {o.setMatrixAt(i, Z); n++;}} if (n) {o.instanceMatrix.needsUpdate = true; o.computeBoundingBox?.(); o.computeBoundingSphere?.(); hidden += n;}});}
   renderer.setPixelRatio(PR); renderer.setSize(S, S, true);
   cam.aspect = 1; cam.fov = cfg.cam.fov; cam.updateProjectionMatrix(); scene.updateMatrixWorld(true);
   // Kamera so weit zurücksetzen, dass alle sichtbaren Teile mit Rand ins Bild passen, und das Modell mittig rücken
