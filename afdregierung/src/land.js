@@ -30,8 +30,12 @@ const E = EVENTS;
 export async function create({renderer, W = 1080, H = 1920, hook = null}) {
 const PI = Math.PI, RED = '#E01E2B', AFD = '#1a8fdc', INK = '#1d1d1b', GOLD = '#e2b443', BSW = '#a35bff';
 const Q = new URLSearchParams(location.search);
-// Stil: dunkles Studio wie der Einstieg (Standard seit 20.12.2026); ?look=hell zeigt das verworfene helle Modellland
-const DARK = Q.get('look') !== 'hell';
+// Stil (21.12.2026): dunkles Modellland wie im Video über die Grünen (Platten, Autobahn, Straßen, Verkehr, Bäume, Häuser), aber im Nachtlook des Einstiegs.
+// ?look=studio zeigt die Fassung davor (einzelne Exponate im leeren dunklen Studio), ?look=hell das verworfene helle Modellland.
+const LOOK = Q.get('look'), HELL = LOOK === 'hell', STUDIO = LOOK === 'studio', DARK = !HELL, NIGHT = DARK && !STUDIO;
+// Leuchtende Details im Nachtlook (Fenster, Scheinwerfer, Laternen): Farbwerte über 1, die das Material als Eigenlicht ausgibt
+const HDR = (hex, k) => new THREE.Color(hex).multiplyScalar(k), LAMPC = NIGHT ? HDR('#ffe9b0', 3.2) : '#fff3c4', GLOW = m => {m.onBeforeCompile = sh => {sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
+  '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n{float gl = step(1.4, max(vColor.r, max(vColor.g, vColor.b))); totalEmissiveRadiance += vColor.rgb * gl * 0.55; diffuseColor.rgb *= 1.0 - gl;}\n#endif');}; return m;};
 await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '400 40px Poppins', '500 40px Poppins', '600 40px Poppins'].map(f => document.fonts.load(f)));
 const setRenderer = () => {renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = DARK ? 1.05 : 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true; renderer.autoClear = true;};
@@ -130,6 +134,8 @@ railT.wrapT = THREE.RepeatWrapping;
 const wallT = tex(256, 128, (g, w, h) => {g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#b9b2a4'; for (let i = 0; i < 3; i++) g.fillRect(30 + i * 76, 34, 44, 54); g.fillStyle = '#f6f3ec'; for (let i = 0; i < 3; i++) {g.fillRect(30 + i * 76 + 20, 34, 4, 54); g.fillRect(30 + i * 76, 58, 44, 4);}});
 const pvT = tex(512, 128, (g, w, h) => {g.fillStyle = '#1c9a43'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7fd69a'; g.lineWidth = 3; for (let i = 0; i <= 12; i++) {g.beginPath(); g.moveTo(i * w / 12, 0); g.lineTo(i * w / 12, h); g.stroke();}
   g.lineWidth = 2; g.strokeStyle = '#48b86a'; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); g.strokeStyle = '#e9f6ec'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);});
+// Nachtlook: Fenster der Dorfhäuser als Leuchtkarte (drei Fassungen, je ein oder zwei der drei Fenster erleuchtet)
+const wallE = [[1, 0, 1], [0, 1, 0], [1, 1, 0]].map(on => tex(256, 128, (g, w, h) => {g.fillStyle = '#000000'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; on.forEach((o, i) => {if (o) {g.fillRect(31 + i * 76, 35, 18, 22); g.fillRect(55 + i * 76, 35, 18, 22); g.fillRect(31 + i * 76, 63, 18, 24); g.fillRect(55 + i * 76, 63, 18, 24);}});}));
 function signTex(kind) {return tex(1024, 1024, (g, w) => {const c = w / 2, R = w / 2 - 6;
   g.clearRect(0, 0, w, w); g.fillStyle = '#fdfdfb'; g.beginPath(); g.arc(c, c, R, 0, PI * 2); g.fill();
   if (kind === 130) {   // Zeichen 274: roter Ring, schwarze Zahl
@@ -151,22 +157,22 @@ const PLATES = [[XL, -8.45], [-7.95, 7.95], [8.45, 24.75], [25.25, XR]];
 const BG = '#e1dcd2', MID = '#b3ada1'; scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(MID, 300, 760);
 const mixHex = (a, b, u) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), u).getHexString();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
-const D0 = KIDS();
+const D0 = KIDS(), BGO = [], LEDM = [];
 {const FL0 = '#ddd7cc', FL1 = '#9e988d', RF = 280;   // der Boden nimmt keine Schatten an: neben den Platten liegt nur ihr eigener weicher Schatten
   const ft = tex(1024, 1024, (g, w) => {const c = w / 2, gr = g.createRadialGradient(c, c, 0, c, c, c); for (let i = 0; i <= 12; i++) gr.addColorStop(0.14 + i / 12 * 0.5, mixHex(FL0, FL1, smooth(i / 12))); g.fillStyle = gr; g.fillRect(0, 0, w, w);});
   const fi = add(scene, new THREE.CircleGeometry(RF, 128), std('#ffffff', {map: ft, roughness: 0.95}), XC, -0.98, 0, false); fi.rotation.x = -PI / 2; fi.receiveShadow = false;
   const fo = add(scene, new THREE.RingGeometry(RF, 1100, 128, 1), std(FL1, {roughness: 0.95}), XC, -0.98, 0, false); fo.rotation.x = -PI / 2; fo.receiveShadow = false;
   const bt = tex(8, 512, (g, w, h) => {const gr = g.createLinearGradient(0, h, 0, 0); for (let i = 0; i <= 12; i++) gr.addColorStop(0.01 + i / 12 * 0.43, mixHex(MID, BG, smooth(i / 12))); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
-  const bd = new THREE.Mesh(new THREE.CylinderGeometry(760, 760, 250, 96, 1, true), new THREE.MeshBasicMaterial({map: bt, side: THREE.BackSide, fog: false})); bd.position.set(XC, 124, 0); scene.add(bd);}
+  const bd = new THREE.Mesh(new THREE.CylinderGeometry(760, 760, 250, 96, 1, true), new THREE.MeshBasicMaterial({map: bt, side: THREE.BackSide, fog: false})); bd.position.set(XC, 124, 0); scene.add(bd); BGO.push(fi, fo, bd);}
 const plyM = (rep) => {const t = plyT.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return std('#ffffff', {map: t, roughness: 0.62});};
 for (const [x0, x1] of PLATES) {const w = x1 - x0, cx = (x0 + x1) / 2, vt = veneerT.clone(); vt.repeat.set(w / 5.3, 3); vt.offset.set(cx * 0.13, 0); vt.needsUpdate = true; const vm = std('#ffffff', {map: vt, roughness: 0.6});
   add(scene, new THREE.BoxGeometry(w, 0.72, BD), [plyM(5), plyM(5), vm, vm, plyM(w / 2.65), plyM(w / 2.65)], cx, -0.36, BCZ);
-  add(scene, new THREE.BoxGeometry(w - 0.7, 0.26, BD - 0.7), std('#9c8f78', {roughness: 0.9}), cx, -0.85, BCZ);   // zurückgesetzter Sockel (Schattenfuge)
+  {const lm = std('#9c8f78', {roughness: 0.9}); LEDM.push(lm); add(scene, new THREE.BoxGeometry(w - 0.7, 0.26, BD - 0.7), lm, cx, -0.85, BCZ, false);}   // zurückgesetzter Sockel (Schattenfuge)
   add(scene, new THREE.BoxGeometry(w - 0.9, G, BZ * 2), M.card, cx, G / 2, 0);}                                    // Kartonplatte
 {const SX = XR - XL + 18, SZ = 32, st = tex(2048, 1024, (g, w, h) => {const kx = w / SX, kz = h / SZ, cx = w / 2, cz = h / 2; g.clearRect(0, 0, w, h); g.fillStyle = '#ffffff';   // weicher Schatten der Plattenreihe auf dem Boden
     for (const [bl, ox, oz, al, gr] of [[26, 0.5, -0.4, 0.62, 0.1], [8, 0.16, -0.12, 0.55, 0]]) {g.filter = `blur(${bl}px)`; g.globalAlpha = al; g.fillRect(cx + (ox - (XR - XL) / 2 - gr) * kx, cz + (oz - BD / 2 - gr) * kz, (XR - XL + 2 * gr) * kx, (BD + 2 * gr) * kz);} g.filter = 'none'; g.globalAlpha = 1;});
-  const sp = add(scene, new THREE.PlaneGeometry(SX, SZ), new THREE.MeshBasicMaterial({color: '#8b867d', map: st, transparent: true, depthWrite: false}), XC, -0.972, BCZ, false); sp.rotation.x = -PI / 2; sp.receiveShadow = false;}
-if (DARK) DROP.push(...scene.children.slice(D0));
+  const sp = add(scene, new THREE.PlaneGeometry(SX, SZ), new THREE.MeshBasicMaterial({color: '#8b867d', map: st, transparent: true, depthWrite: false}), XC, -0.972, BCZ, false); sp.rotation.x = -PI / 2; sp.receiveShadow = false; BGO.push(sp);}
+DROP.push(...scene.children.slice(D0));
 // Grundstücke auf der Landschaftsplatte (Autobahn-Koordinaten a, b): Betrieb am Dorfrand und Bahnhof an der Strecke. Dort stehen weder Häuser noch Bäume.
 const LOTS = [{a0: 2.84, a1: 5.04, b0: -1.97, b1: -0.47}, {a0: -4.55, a1: -2.98, b0: 0.1, b1: 3.7}];
 const inLot = (x, z, m = 0) => {const [a, b] = Lp(x, z); return LOTS.some(L => a > L.a0 - m && a < L.a1 + m && b > L.b0 - m && b < L.b1 + m);};
@@ -192,7 +198,7 @@ function hillH(x, z) {let best = 0; for (const h of HILLS) {const dx = (x - h.cx
   for (const h of HILLS) for (let k = 0; k < h.n; k++) {const pts = []; for (let i = 0; i < 96; i++) {const th = i / 96 * PI * 2, r = blobR(h, th) * layerF(h, k); pts.push([h.cx + Math.cos(th) * r * h.rx, h.cz + Math.sin(th) * r * h.rz]);}
     const c = clip(pts); if (c.length > 2) geos[k % 2].push(slab(c, G, G + (k + 1) * LAYER));}
   add(scene, merge(geos[0]), std('#d3e2b4', {roughness: 0.92})); add(scene, merge(geos[1]), std('#c2d6a0', {roughness: 0.92}));}
-const gy = (x, z) => G + (DARK ? 0 : hillH(x, z));
+const gy = (x, z) => G + (STUDIO ? 0 : hillH(x, z));
 
 // ---------- Autobahn ----------
 const HY = G + 0.05;   // Oberkante Fahrbahn
@@ -241,7 +247,7 @@ const TRAIN = grp(scene); TRAIN.rotation.y = HA;
       add(cg, new THREE.BoxGeometry(0.204, 0.024, CL - 0.16), M.white, 0, 0.09, -0.02);
       for (const z of [CL / 2 - 0.1, -CL / 2 + 0.06]) add(cg, new THREE.BoxGeometry(0.17, 0.06, 0.012), M.glass, 0, 0.18, z, false);
       for (const z of [-0.2, 0.0, 0.2]) add(cg, new THREE.BoxGeometry(0.12, 0.02, 0.12), M.grey, 0, 0.235, z);
-      for (const x of [-0.06, 0.06]) add(cg, new THREE.BoxGeometry(0.03, 0.016, 0.008), std('#fff3c4', {emissive: '#fff3c4', emissiveIntensity: 0.4}), x, 0.06, CL / 2 - 0.055, false);
+      for (const x of [-0.06, 0.06]) add(cg, new THREE.BoxGeometry(0.03, 0.016, 0.008), std('#fff3c4', {emissive: '#fff3c4', emissiveIntensity: NIGHT ? 2.2 : 0.4}), x, 0.06, CL / 2 - 0.055, false);
     } else {   // Containertragwagen mit zwei 20-Fuß-Containern
       add(cg, new THREE.BoxGeometry(0.19, 0.03, CL - 0.04), frame, 0, 0.015, 0);
       for (const s of [-1, 1]) {const c = new THREE.Color(CONT[Math.floor(R() * CONT.length)]), cm = std(c, {map: ribT, roughness: 0.6}), em = std(c, {roughness: 0.6});
@@ -273,18 +279,18 @@ const carGeo = (() => {const cyl = (x, z) => {const g = new THREE.CylinderGeomet
   const body = merge([moved(rbox(0.19, 0.072, 0.44, 0.028, 3), 0, 0.068, 0), moved(rbox(0.166, 0.062, 0.24, 0.026, 3), 0, 0.128, -0.02)]);
   const det = merge([paint(moved(new THREE.BoxGeometry(0.17, 0.034, 0.19), 0, 0.128, -0.02), '#454b53'), paint(moved(new THREE.BoxGeometry(0.146, 0.034, 0.244), 0, 0.128, -0.02), '#454b53'),
     ...[[-0.083, 0.135], [0.083, 0.135], [-0.083, -0.135], [0.083, -0.135]].map(([x, z]) => paint(cyl(x, z), '#3a3938')),
-    ...[-0.062, 0.062].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.02, 0.01), x, 0.078, 0.218), '#fff3c4')), ...[-0.062, 0.062].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.016, 0.01), x, 0.08, -0.218), '#8d8a85'))]);
+    ...[-0.062, 0.062].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.02, 0.01), x, 0.078, 0.218), LAMPC)), ...[-0.062, 0.062].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.016, 0.01), x, 0.08, -0.218), '#8d8a85'))]);
   return {body, det};})();
 const truckGeo = (() => {const cyl = (x, z) => {const g = new THREE.CylinderGeometry(0.044, 0.044, 0.04, 14); g.rotateZ(PI / 2); g.translate(x, 0.044, z); return g;};
   const body = merge([moved(rbox(0.2, 0.17, 0.17, 0.02, 3), 0, 0.135, 0.33), moved(rbox(0.21, 0.215, 0.62, 0.012, 2), 0, 0.172, -0.085)]);
   const det = merge([paint(moved(new THREE.BoxGeometry(0.18, 0.034, 0.78), 0, 0.055, 0.0), '#55524e'), paint(moved(new THREE.BoxGeometry(0.17, 0.06, 0.012), 0, 0.17, 0.412), '#454b53'),
     ...[[-0.085, 0.33], [0.085, 0.33], [-0.085, -0.2], [0.085, -0.2], [-0.085, -0.31], [0.085, -0.31]].map(([x, z]) => paint(cyl(x, z), '#3a3938')),
-    ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.02, 0.01), x, 0.078, 0.417), '#fff3c4'))]);
+    ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.04, 0.02, 0.01), x, 0.078, 0.417), LAMPC))]);
   return {body, det};})();
 const busGeo = (() => {const cyl = (x, z) => {const g = new THREE.CylinderGeometry(0.04, 0.04, 0.036, 14); g.rotateZ(PI / 2); g.translate(x, 0.04, z); return g;};
   const body = merge([moved(rbox(0.2, 0.2, 0.8, 0.03, 3), 0, 0.15, 0)]);
   const det = merge([paint(moved(new THREE.BoxGeometry(0.204, 0.07, 0.7), 0, 0.185, -0.01), '#454b53'), paint(moved(new THREE.BoxGeometry(0.17, 0.085, 0.012), 0, 0.175, 0.397), '#454b53'), paint(moved(new THREE.BoxGeometry(0.18, 0.012, 0.74), 0, 0.045, 0), '#55524e'),
-    ...[[-0.085, 0.27], [0.085, 0.27], [-0.085, -0.25], [0.085, -0.25]].map(([x, z]) => paint(cyl(x, z), '#3a3938')), ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.036, 0.018, 0.01), x, 0.085, 0.398), '#fff3c4'))]);
+    ...[[-0.085, 0.27], [0.085, 0.27], [-0.085, -0.25], [0.085, -0.25]].map(([x, z]) => paint(cyl(x, z), '#3a3938')), ...[-0.066, 0.066].map(x => paint(moved(new THREE.BoxGeometry(0.036, 0.018, 0.01), x, 0.085, 0.398), LAMPC))]);
   return {body, det};})();
 const LANES = [{a: -0.245, dir: 1, v: 2.5}, {a: -0.5, dir: 1, v: 1.95}, {a: -0.757, dir: 1, v: 1.4}, {a: 0.245, dir: -1, v: 2.5}, {a: 0.5, dir: -1, v: 1.95}, {a: 0.757, dir: -1, v: 1.4}];
 const CARS = [], TRUCKS = [];
@@ -292,7 +298,7 @@ const CARS = [], TRUCKS = [];
   LANES.forEach((L, li) => {const [b0, b1] = lineRange(L.a, 0); L.b0 = b0; L.b1 = b1; L.per = b1 - b0 + 1.2; let p = R() * 1.5;
     while (p < L.per - 1.6) {const truck = li % 3 === 2 && R() < 0.26; (truck ? TRUCKS : CARS).push({L, p: p + (truck ? 0.2 : 0), c: truck ? ['#fbfaf6', '#ece7dc', '#ddd6c7'][Math.floor(R() * 3)] : cc[Math.floor(R() * cc.length)]});
       p += (truck ? 1.7 : 1.05) + R() * (li % 3 === 0 ? 3.2 : 1.9);}});}
-const vMat = std('#ffffff', {roughness: 0.42}), dMat = std('#ffffff', {vertexColors: true, roughness: 0.5});
+const vMat = std('#ffffff', {roughness: 0.42}), dMat = GLOW(std('#ffffff', {vertexColors: true, roughness: 0.5}));
 const mk = (geo, list) => {const b = new THREE.InstancedMesh(geo.body, vMat, list.length), d = new THREE.InstancedMesh(geo.det, dMat, list.length);
   for (const m of [b, d]) {m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m);} list.forEach((c, i) => b.setColorAt(i, new THREE.Color(c.c))); return [b, d];};
 const carI = mk(carGeo, CARS), truckI = mk(truckGeo, TRUCKS), dum = new THREE.Object3D();
@@ -318,7 +324,7 @@ const ROTORS = [];
     add(g, nac, M.gips, 0, TH + 0.04, -0.02); add(g, hub, M.white, 0, TH + 0.04, 0.235);
     const r = add(g, rot, M.white, 0, TH + 0.04, 0.25); ROTORS.push({r, ph});});}
 
-if (DARK) DROP.push(...scene.children.slice(D1));
+DROP.push(...scene.children.slice(D1));
 // ---------- Ring der 27 EU-Staaten (Kartonscheibe über den Feldern, runder Tisch in der Mitte; die Stifte folgen unten) ----------
 {const [cx, cz] = EUP, Y = G + 0.075, cp = []; for (let i = 0; i < 96; i++) {const a = i / 96 * PI * 2; cp.push([cx + Math.cos(a) * EUR, cz + Math.sin(a) * EUR]);}
   add(scene, slab(cp, G, Y), M.card2);
@@ -329,7 +335,7 @@ if (DARK) DROP.push(...scene.children.slice(D1));
 
 // ---------- Atomkraftwerk (abgeschaltet: die Kühltürme dampfen nicht) ----------
 const STEAM = [], NSTEAM = 0;   // kein Dampf: das Kraftwerk ist abgeschaltet
-const AK0 = KIDS(), AKDX = DARK ? 2.0 : 0;   // dunkles Studio: Kraftwerk 2 m nach rechts, damit die Stationen in Sprechreihenfolge stehen (Asyl, Atomkraft, Sanktionen, EU)
+const AK0 = KIDS(), AKDX = STUDIO ? 2.0 : 0;   // dunkles Studio: Kraftwerk 2 m nach rechts, damit die Stationen in Sprechreihenfolge stehen (Asyl, Atomkraft, Sanktionen, EU)
 {add(scene, slab([[PLANT.x0, PLANT.z0], [PLANT.x1, PLANT.z0], [PLANT.x1, PLANT.z1], [PLANT.x0, PLANT.z1]], G, G + 0.07), M.card2);
   const Y = G + 0.07, wall = std('#dccbb4', {roughness: 0.85}), pl = std('#dcd6cb', {roughness: 0.8}), pd = std('#c4beb2', {roughness: 0.9});
   const tower = (x, z, Ht, sc) => {const g = grp(scene, x, Y, z), yt = Ht * 0.72, rt = 0.5 * sc, c = yt / Math.sqrt((0.88 * sc / rt) ** 2 - 1), pts = [];
@@ -365,7 +371,7 @@ const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - a
     const p = clip([[ax - ex + nx, az - ez + nz], [bx + ex + nx, bz + ez + nz], [bx + ex - nx, bz + ez - nz], [ax - ex - nx, az - ez - nz]]); if (p.length > 2) sg.push(slab(p, G, G + 0.056));}
   add(scene, merge(sg), sm);
   const R = rng(41), roofG = (() => {const s = new THREE.Shape([new THREE.Vector2(-0.5, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, 1)]); const g = new THREE.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -0.5); g.rotateY(PI / 2); return g;})();
-  const roofM = ['#c8805f', '#b86f52', '#d69a78', '#8a929b'].map(c => std(c, {roughness: 0.85})), FAC = ['#f7f5f0', '#f1e5cb', '#ead2a0', '#d8e0e7', '#efd8d0'].map(c => ({p: std(c, {roughness: 0.85}), w: std(c, {map: wallT, roughness: 0.85})}));
+  const roofM = ['#c8805f', '#b86f52', '#d69a78', '#8a929b'].map(c => std(c, {roughness: 0.85})), FAC = ['#f7f5f0', '#f1e5cb', '#ead2a0', '#d8e0e7', '#efd8d0'].map((c, i) => ({p: std(c, {roughness: 0.85}), w: std(c, {map: wallT, roughness: 0.85, ...(NIGHT ? {emissive: '#ffc46b', emissiveIntensity: 1.5, emissiveMap: wallE[i % 3]} : {})})}));
   const house = (x, z, rot, w, d, hw, hr, solar, rm) => {const g = grp(scene, x, G, z), fc = FAC[HOUSES.length * 3 % FAC.length]; g.rotation.y = rot; HOUSES.push([x, z]); rm = (rm + HOUSES.length) % roofM.length;
     add(g, new THREE.BoxGeometry(w, hw, d), [fc.p, fc.p, fc.p, fc.p, fc.w, fc.w], 0, hw / 2, 0);
     const rf = add(g, roofG, roofM[rm], 0, hw, 0); rf.scale.set(w + 0.05, hr, d + 0.06);
@@ -384,7 +390,7 @@ const segDist = (x, z, [[ax, az], [bx, bz]]) => {const dx = bx - ax, dz = bz - a
 
 // ---------- Modellbäume ----------
 // Standorte der Schildermasten auf der Landschaftsplatte (dort wachsen keine Bäume): Asyl, Atomkraft, Sanktionen, Bund europäischer Nationen, Waffenlieferungen, Signal
-const P_ASYL = DARK ? [-7.6, 2.9] : Wp(1.75, 2.3), P_AKW = [-4.45 + AKDX, -1.15], P_SANKT = DARK ? [1.1, -0.45] : Wp(-4.2, 3.4), P_BEN = [EUP[0] + 0.3, EUP[1] - 2.0], P_SIG = Wp(-3.15, 4.5);
+const P_ASYL = STUDIO ? [-7.6, 2.9] : Wp(1.75, 2.9), P_AKW = [-4.45 + AKDX, -1.15], P_SANKT = STUDIO ? [1.1, -0.45] : Wp(-4.2, 3.4), P_BEN = [EUP[0] + 0.3, EUP[1] - 2.0], P_SIG = Wp(-3.15, 4.5);
 const SIGNPOS = [P_ASYL, P_AKW, P_SANKT, P_BEN, P_SIG];
 {const R = rng(9), trees = [];
   const ok = (x, z, r) => {if (Math.abs(x) > BX - 0.25 || Math.abs(z) > BZ - 0.25) return false; const [a, b] = Lp(x, z); if (inLot(x, z, 0.14 + r)) return false;
@@ -407,7 +413,7 @@ const SIGNPOS = [P_ASYL, P_AKW, P_SANKT, P_BEN, P_SIG];
   inst(scene, cgm, tm, con.map(t => ({p: [t.x, gy(t.x, t.z) + t.th * 0.6, t.z], s: [t.r * 0.72, t.r * 3.3, t.r * 0.72], c: t.c})));
   inst(scene, new THREE.CylinderGeometry(0.014, 0.018, 1, 6), std('#b7a585', {roughness: 0.8}), shown.map(t => ({p: [t.x, gy(t.x, t.z) + t.th / 2, t.z], s: [1, t.th + 0.04, 1]})));}
 
-if (DARK) DROP.push(...scene.children.slice(D2));
+DROP.push(...scene.children.slice(D2));
 // ================= Ergänzungen zum Stiltest =================
 const back = x => {const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);};
 const pop = (t, T, d = 0.42) => {const u = seg(t, T - 0.12, T + d); return u <= 0 ? 0 : eio(u) * (1 + 0.035 * Math.sin(PI * u));};   // wächst weich ab 0, kaum Überschwingen (ruhiger Kanal-Stil)
@@ -469,7 +475,7 @@ function mastSign(x, y, z, rot, w, h, y0, t, flag, par = scene, fs = 1) {const g
   return {g, fg, fl};}
 
 // ---------- Rüstungsbetrieb am Dorfrand: Werkhalle mit Sheddach, Büro, Kisten, Lkw an der Rampe, Schranke an der Ausfahrt ----------
-let WAFF, BOOM, TRUCK; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   // dunkles Studio: Betrieb nach vorn links, frei vom EU-Ring
+let WAFF, BOOM, TRUCK; const WF0 = KIDS(), WFD = STUDIO ? [-2.0, 3.0] : [0, 0];   // dunkles Studio: Betrieb nach vorn links, frei vom EU-Ring
 {const L = LOTS[0], ca = (L.a0 + L.a1) / 2, cb = (L.b0 + L.b1) / 2, Y = G + 0.07; add(scene, slab(rectL(L.a0 + 0.1, L.a1 - 0.1, L.b0 + 0.1, L.b1 - 0.1), G, Y), M.card2);
   const p = Wp(ca, cb), g = grp(scene, p[0], Y, p[1]); g.rotation.y = HA; const wall = std('#e4dfd0', {roughness: 0.85}), roof = std('#9aa4ad', {roughness: 0.85});
   halle(grp(g, 0.3, 0, -0.2), 1.3, 0.7, 0.4, 4, wall, roof); add(g, new THREE.BoxGeometry(0.34, 0.3, 0.012), std('#a9a498'), 0.12, 0.15, 0.157, false);   // Hallentor
@@ -490,8 +496,8 @@ let WAFF, BOOM, TRUCK; const WF0 = KIDS(), WFD = DARK ? [-2.0, 3.0] : [0, 0];   
   add(g, new THREE.CylinderGeometry(0.04, 0.046, 0.2, 14), M.grey, -0.56, 0.1, 0.22); add(g, rbox(0.1, 0.09, 0.1, 0.012), M.white, -0.56, 0.2, 0.22);
   add(g, new THREE.CylinderGeometry(0.014, 0.016, 0.17, 10), M.grey, -0.56, 0.085, 0.92); add(g, rbox(0.05, 0.03, 0.05, 0.008), M.grey, -0.56, 0.17, 0.92);   // Auflage auf der anderen Seite
   BOOM = grp(g, -0.56, 0.2, 0.22); add(BOOM, new THREE.CylinderGeometry(0.019, 0.019, 0.7, 14).rotateX(PI / 2), std('#ffffff', {map: bt, roughness: 0.5}), 0, 0, 0.36);
-  const q = DARK ? [-0.6, 6.1] : Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: DARK ? -8 : -22};}
-const WFAB = scene.children.slice(WF0); if (DARK) for (const o of WFAB) {o.position.x += WFD[0]; o.position.z += WFD[1];}   // wächst bei „Waffenlieferungen“ aus dem Boden
+  const q = STUDIO ? [-0.6, 6.1] : Wp(ca - 0.9, cb + 0.55); WAFF = {q, rot: STUDIO ? -8 : -10};}
+const WFAB = scene.children.slice(WF0); if (STUDIO) for (const o of WFAB) {o.position.x += WFD[0]; o.position.z += WFD[1];}   // wächst bei „Waffenlieferungen“ aus dem Boden
 
 const D3 = KIDS();
 // ---------- Bahnhof an der Strecke ----------
@@ -509,7 +515,7 @@ let SIGR, SIGG; const TS = 1.9;   // Halt des Zuges (Zugmitte): steht am roten S
   add(sg, new THREE.CylinderGeometry(0.075, 0.075, 0.012, 24).rotateX(PI / 2), M.dark, 0, 0.62, 0.035);
   SIGR = std('#5a1a1c', {roughness: 0.3, emissive: RED, emissiveIntensity: 0}); SIGG = std('#183a24', {roughness: 0.3, emissive: '#3fd07a', emissiveIntensity: 0});
   for (const [m, y] of [[SIGR, 0.665], [SIGG, 0.575]]) for (const z of [0.033, -0.033]) add(sg, new THREE.SphereGeometry(0.024, 16, 10), m, 0, y, z, false);}
-if (DARK) DROP.push(...scene.children.slice(D3));
+DROP.push(...scene.children.slice(D3));
 const [TB0, TB1] = lineRange(RA, 0);
 function trainB(t) {const u = Math.max(0, t - E.frei - 0.35); return TS + (u < 3.2 ? 0.22 * u * u : 2.2528 + 1.408 * (u - 3.2));}   // steht bis kurz nach Grün, fährt dann an und aus der Platte
 
@@ -518,7 +524,7 @@ const ASYL = mastSign(P_ASYL[0], G + 0.03, P_ASYL[1], -18, 1.4, 1.52, 1.0, asylT
 const AKWS = mastSign(P_AKW[0], G + 0.07, P_AKW[1], -14, 1.2, 1.32, 1.45, akwT, false);
 const SANKT = mastSign(P_SANKT[0], gy(P_SANKT[0], P_SANKT[1]), P_SANKT[1], -18, 1.6, 0.98, 0.8, sanktT, true);
 const BEN = mastSign(P_BEN[0], G + 0.03, P_BEN[1], -2, 1.8, 1.22, 0.9, benT, false);
-const WAFFS = mastSign(WAFF.q[0], G + (DARK ? 0.03 : 0.07), WAFF.q[1], WAFF.rot, 1.3, 1.52, 1.0, waffT, true);
+const WAFFS = mastSign(WAFF.q[0], G + (STUDIO ? 0.03 : 0.07), WAFF.q[1], WAFF.rot, 1.3, 1.52, 1.0, waffT, true);
 const EUS = mastSign(EUP[0], G + 0.075 + 0.2, EUP[1] - 0.25, 0, 0.95, 0.6, 0.55, tex(475, 300, (c, w, h) => {paper(c, w, h); c.fillStyle = INK; c.textAlign = 'center'; fit(c, 'EU', IT8, 230, w - 120); c.fillText('EU', w / 2, 232);}), false);
 
 // ================= Stifte =================
@@ -574,6 +580,7 @@ let CORD, CORDL, PG;
   for (const s of [-1, 1]) add(PG, rbox(0.24, WT + 0.1, 0.24, 0.012), DARK ? tone : M.gips, PCX + s * (PRO + 0.06), (WT + 0.1) / 2, PCZ + 0.03);
   const fl = []; for (let i = 0; i <= 48; i++) {const a = i / 48 * PI; fl.push([PCX - Math.cos(a) * (PR0 - PDR / 2), PCZ - Math.sin(a) * (PR0 - PDR / 2)]);}
   const fm = DARK ? keep(std('#1f2534', {roughness: 0.45, metalness: 0.12})) : std('#e6e0d4', {roughness: 0.92}); add(PG, slab(fl, 0, 0.012), fm); add(PG, new THREE.BoxGeometry(3.3, 0.03, 1.15), fm, PCX, 0.015, PCZ + 0.62);
+  if (NIGHT) {add(scene, slab(fl, G, G + 0.005), fm); add(scene, new THREE.BoxGeometry(3.3, 0.005, 1.15), fm, PCX, G + 0.0025, PCZ + 0.62);}   // Nachtlook: der Hallenboden liegt von Anfang an dunkel da
   const PM = DARK ? keep(std('#8e8a83', {roughness: 0.86})) : M.gips;   // Präsidium, Pult und Bänke: im dunklen Studio mattes Mittelgrau (Gips glühte unter dem Kuppellicht wie eine Lampe)
   add(PG, rbox(1.9, 0.1, 0.6, 0.012), M.card2, PCX, 0.08, PCZ + 0.74); add(PG, rbox(1.5, 0.24, 0.24, 0.014), PM, PCX, 0.25, PCZ + 0.8);   // Präsidium
   add(PG, rbox(0.3, 0.3, 0.2, 0.014), PM, PCX, 0.18, PCZ + 0.2);                                                                           // Rednerpult
@@ -589,8 +596,8 @@ let CORD, CORDL, PG;
 const BZ0 = 1.0, BLD = [
   {x: 10.25, W: 2.4, D: 1.5, H: 1.45, name: ['GRUND-', 'GESETZ'], tint: '#f3e7cc', roof: '#8a929b', seal: '2/3', T: E.siegel1, cols: [0.66, 0.87, 1.08], ww: 0.13, rows: [[0.16, 0.4], [0.64, 0.9], [1.04, 1.3]]},
   {x: 12.95, W: 2.2, D: 1.5, H: 1.08, name: ['MENSCHEN-', 'WÜRDE'], tint: '#dde6ee', roof: '#a59488', seal: 'NIE', T: E.siegel2, cols: [0.72, 0.96], ww: 0.17, rows: [[0.14, 0.4], [0.64, 0.94]]},
-  {x: 23.1, W: 2.3, D: 1.5, H: 1.24, name: ['ABSCHIE-', 'BUNGEN'], tint: '#efdcae', roof: '#737d88', seal: 'LÄNDER', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]},
-  {x: 26.05, W: 1.9, D: 1.5, H: 1.16, name: ['RUNDFUNK-', 'BEITRAG'], tint: '#e3e8dc', roof: '#b86f52', seal: 'LÄNDER', T: E.siegel4, cols: [0.7, 0.94], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.0]]},
+  {x: STUDIO ? 23.1 : 22.45, W: 2.3, D: 1.5, H: 1.24, name: ['ABSCHIE-', 'BUNGEN'], tint: '#efdcae', roof: '#737d88', seal: 'LÄNDER', T: E.siegel3, cols: [0.72, 1.0], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.08]]},
+  {x: STUDIO ? 26.05 : 26.75, W: 1.9, D: 1.5, H: 1.16, name: ['RUNDFUNK-', 'BEITRAG'], tint: '#e3e8dc', roof: '#b86f52', seal: 'LÄNDER', T: E.siegel4, cols: [0.7, 0.94], ww: 0.16, rows: [[0.14, 0.4], [0.64, 1.0]]},
   {x: 29.17, z: 0.9, W: 1.66, D: 1.4, akw: true, seal: 'RÜCKBAU', T: E.siegel5}];
 // Atomkraftwerk im Rückbau (Modell auf eigener Kartonplatte): Kühlturm nur noch als Stumpf, Reaktorkuppel zu einem Viertel abgetragen,
 // Turmdrehkran hebt ein Kuppelstück, Mulde mit Schutt, Betonteile; vorn am Reaktor das gelbe Strahlenzeichen
@@ -726,6 +733,7 @@ const LTFAB = scene.children.slice(LT0).filter(o => o !== LCORD && !LSIGN.includ
 const D4 = KIDS();
 // ================= Details auf den drei Modellplatten: Plätze, Straßen, Häuser, Grün, Verkehr =================
 // Alles Unbewegte wird eingefärbt gesammelt und am Ende zu einem einzigen Netz verschmolzen; Bäume und Fahrzeuge sind Instanzen.
+const RW = rng(77);   // welche Fenster nachts erleuchtet sind
 const DECO = [], TREES = [], VEH = {car: [], bus: [], truck: []}, RD = rng(151), pick = a => a[Math.floor(RD() * a.length)];
 const COL = {asph: '#9d978d', pave: '#ded4c2', plaza: '#e6dbc6', lot: '#cbc3b5', lawn: '#c7dca3', hedge: '#9dbd78', water: '#a6d0df', wood: '#c7a06c', iron: '#6f6c66', white: '#fbfaf5', stone: '#ece5d8'};
 const WALLS = ['#f4efe4', '#f0e3c8', '#e9cf9c', '#d6dee6', '#e6e8da', '#eed6ce'], ROOFS = ['#c8805f', '#b86f52', '#d69a78', '#8a929b', '#a59488', '#737d88'];
@@ -737,7 +745,7 @@ const rect = (x0, x1, z0, z1, y1, col) => bx(x1 - x0, y1 - G, z1 - z0, col, (x0 
 const loc = (x, z, ry, lx, lz) => [x + lx * Math.cos(ry) + lz * Math.sin(ry), z - lx * Math.sin(ry) + lz * Math.cos(ry)];
 const tree = (x, z, r = 0.14, con = false, y = YL) => {TREES.push({x, y, z, r, con, th: 0.1 + RD() * 0.07, c: pick(TREEC)});};
 const lamp = (x, z, ry = 0, y = YP) => {dk(new THREE.CylinderGeometry(0.008, 0.011, 0.4, 6), COL.iron, x, y + 0.2, z); const a = loc(x, z, ry, 0.035, 0), b = loc(x, z, ry, 0.06, 0);
-  bx(0.1, 0.012, 0.028, COL.iron, a[0], y + 0.4, a[1], ry); bx(0.045, 0.008, 0.024, '#fff6d8', b[0], y + 0.392, b[1], ry);};
+  bx(0.1, 0.012, 0.028, COL.iron, a[0], y + 0.4, a[1], ry); bx(0.045, 0.008, 0.024, NIGHT ? HDR('#ffe2a0', 4.2) : '#fff6d8', b[0], y + 0.392, b[1], ry);};
 const bench = (x, z, ry = 0, y = YP) => {bx(0.24, 0.014, 0.075, COL.wood, x, y + 0.045, z, ry); for (const s of [-1, 1]) {const p = loc(x, z, ry, s * 0.09, 0); bx(0.014, 0.045, 0.06, COL.iron, p[0], y, p[1], ry);}
   const q = loc(x, z, ry, 0, -0.034); bx(0.24, 0.05, 0.012, COL.wood, q[0], y + 0.065, q[1], ry);};
 const rack = (x, z, ry = 0, y = YP) => {for (let i = -2; i <= 2; i++) {const p = loc(x, z, ry, i * 0.055, 0); bx(0.008, 0.065, 0.1, COL.iron, p[0], y, p[1], ry);}};
@@ -750,7 +758,7 @@ function haus(x, z, ry, w, d, h, kind, wall, roof, y = G) {bx(w, h, d, wall, x, 
   if (kind === 1) {bx(w + 0.05, 0.03, d + 0.05, roof, x, y + h, z, ry); const a = loc(x, z, ry, w * 0.2, 0); bx(w * 0.25, 0.05, d * 0.35, COL.stone, a[0], y + h + 0.03, a[1], ry);}
   else dk([gable, null, hip, pult][kind].clone().scale(w + 0.06, kind === 3 ? h * 0.32 : 0.16 + d * 0.22, d + 0.06), roof, x, y + h, z, ry);
   const n = Math.max(1, Math.floor(w / 0.19)), rows = h > 0.4 ? 2 : 1;
-  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) for (const s of [-1, 1]) {const p = loc(x, z, ry, (i - (n - 1) / 2) * (w / n), s * (d / 2 + 0.001)); bx(0.07, 0.085, 0.01, '#8f9ba6', p[0], y + (rows === 2 ? 0.09 + r * (h - 0.26) : h * 0.42), p[1], ry);}}
+  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) for (const s of [-1, 1]) {const p = loc(x, z, ry, (i - (n - 1) / 2) * (w / n), s * (d / 2 + 0.001)); bx(0.07, 0.085, 0.01, NIGHT ? (RW() < 0.55 ? HDR('#ffc46b', 2.6) : '#3a4252') : '#8f9ba6', p[0], y + (rows === 2 ? 0.09 + r * (h - 0.26) : h * 0.42), p[1], ry);}}
 // Bänder entlang eines geschlossenen Wegs (Fahrbahn, Gehwege): Oberseite und beide Kanten
 function ribbon(pts, o0, o1, y0, y1) {const P = [], N = [], U = [], tri = (a, b, c, n) => {const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     const f = (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2]; for (const p of f >= 0 ? [a, b, c] : [a, c, b]) {P.push(p[0], p[1], p[2]); N.push(n[0], n[1], n[2]); U.push(0, 0);}};
@@ -850,12 +858,12 @@ const lot = (x0, n, z, yaw, y, fill) => {for (let i = 0; i < n; i++) {const x = 
   inst(scene, new THREE.IcosahedronGeometry(1, 3), tm, rd.map(t => ({p: [t.x, t.y + t.th + t.r * 0.82, t.z], s: [t.r, t.r * 0.95, t.r], c: t.c})));
   inst(scene, cg, tm, cn.map(t => ({p: [t.x, t.y + t.th * 0.6, t.z], s: [t.r * 0.72, t.r * 3.3, t.r * 0.72], c: t.c})));
   inst(scene, new THREE.CylinderGeometry(0.014, 0.018, 1, 6), std('#b7a585', {roughness: 0.8}), TREES.map(t => ({p: [t.x, t.y + t.th / 2, t.z], s: [1, t.th + 0.04, 1]})));
-  add(scene, merge(DECO), std('#ffffff', {vertexColors: true, roughness: 0.86}));}
+  add(scene, merge(DECO), GLOW(std('#ffffff', {vertexColors: true, roughness: 0.86})));}
 const cityI = {car: mk(carGeo, VEH.car), bus: mk(busGeo, VEH.bus), truck: mk(truckGeo, VEH.truck)};
 function driveCity(t) {for (const k in VEH) {const I = cityI[k]; VEH[k].forEach((c, i) => {if (c.P) {const p = c.P.at(c.s0 + c.v * t); dum.position.set(p.x, c.y, p.z); dum.rotation.set(0, p.yaw, 0);} else {dum.position.set(c.fix[0], c.fix[1], c.fix[2]); dum.rotation.set(0, c.fix[3], 0);}
     dum.scale.setScalar(1); dum.updateMatrix(); I[0].setMatrixAt(i, dum.matrix); I[1].setMatrixAt(i, dum.matrix);}); I[0].instanceMatrix.needsUpdate = true; I[1].instanceMatrix.needsUpdate = true;}}
 
-if (DARK) DROP.push(...scene.children.slice(D4));
+DROP.push(...scene.children.slice(D4));
 // ---------- Zählungen nachrechnen (bricht ab, wenn eine nicht stimmt) ----------
 const COUNTS = {sitze: SEATS.length, afd: 200, rechts_der_schnur: SEATS.filter(s => s.ang > PI / 2).length, bundesrat: BRP.length, laendergruppen: TRAYS.length, st: BRP.filter(p => p.gr).length,
   eu: EUN, karte: LANDM.length, landtag: LSEATS.length, landtag_afd: 39, landtag_bsw: 4, mehrheit: LSEATS.filter(s => s.ang > LCB).length};
@@ -879,7 +887,7 @@ const HSC = (PR0 + PDR * (PROWS - 1)) / HOOK.outer;
 const TOT = (Q.get('tot') || '8,0,2,-78,50,86,26').split(',').map(Number);   // Totale: Ziel x,y,z, az, el, d, fov
 const HK = HOOK.keys.filter(k => k.t > 3).map(k => K(k.t, PCX + HSC * k.tg.x, G + HSC * k.tg.y, PCZ + HSC * (k.tg.z - HOOK.R0), k.az, k.el, k.d * HSC, k.ap / HSC, k.fov));
 // Eine durchgehende Fahrt in eine Richtung (Prüfung 21.12.2026): kein Hin und Zurück, an den Stationen bremst die Kamera nur ab und driftet weiter
-const KEYS = [...HK,                                                                                                                        // 1 Plenarsaal, frontal und symmetrisch, ganz im Bild
+const KEYS_STUDIO = [...HK,                                                                                                                 // 1 Plenarsaal, frontal und symmetrisch, ganz im Bild
   K(11.0, -13.5, 0.35, -1.05, 0, 40, 25.0, 0.0004, 42), K(14.4, -13.47, 0.4, -1.2, 0.6, 38.5, 24.4, 0.0005, 42),                              //   28 %, 200 von 630
   K(17.1, -13.42, 0.45, -1.35, 1.3, 38, 23.5, 0.0005, 42), K(19.6, -13.35, 0.42, -1.3, 2.6, 39.5, 23.1, 0.0005, 42),                          //   316: Schnur im Mittelgang, Lücke
   K(22.2, -13.2, 0.38, -1.2, 5.5, 41, 23.2, 0.0004, 42), K(23.9, -12.9, 0.42, -1.0, 7.5, 40.5, 22.6, 0.0004, 42),                             //   „lehnen ab“, „es klappt“: kreist nur nach rechts
@@ -900,6 +908,27 @@ const KEYS = [...HK,                                                            
   K(82.0, 33.0, 0.2, 3.4, 0, 60, 16.0, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 15.6, 0.0008),                                            //   AfD und BSW: 43
   // 6 Schluss: ruhiger Kran hoch und zurück über Sachsen-Anhalt (statt Rückflug zur Totale, Prüfung 21.12.2026)
   K(87.8, 31.9, 0.3, 0.95, -6, 54, 34, 0.0003), K(91.44, 31.8, 0.3, 0.85, -7.5, 54.5, 35.6, 0.0003)];
+// Fahrt über das Modellland (Standard): Plenarsaal wie oben, dann die Landschaftsplatte mit Autobahn, Kraftwerk, Bahnhof und EU-Ring, die blockierten Vorhaben, Sachsen-Anhalt, am Ende die Totale
+const KEYS_LAND = [...HK,
+  K(11.0, -13.5, 0.35, -1.05, 0, 40, 25.0, 0.0004, 42), K(14.4, -13.47, 0.4, -1.2, 0.6, 38.5, 24.4, 0.0005, 42),                              // 1 Plenarsaal: 28 %, 200 von 630
+  K(17.1, -13.42, 0.45, -1.35, 1.3, 38, 23.5, 0.0005, 42), K(19.6, -13.35, 0.42, -1.3, 2.6, 39.5, 23.1, 0.0005, 42),                          //   316: Schnur im Mittelgang, Lücke
+  K(22.2, -13.2, 0.38, -1.2, 5.5, 41, 23.2, 0.0004, 42), K(23.9, -12.9, 0.42, -1.0, 7.5, 40.5, 22.6, 0.0004, 42),                             //   „lehnen ab“, „es klappt“
+  K(26.1, -1.5, 1.45, 3.4, -14, 26, 20.5, 0.0008, 28), K(28.0, -1.75, 1.45, 3.2, -12, 26.5, 21.0, 0.0008, 28),                                // 2 Programm: Asyl an der Autobahn
+  K(30.0, -3.2, 1.4, 0.5, -6, 29, 31.6, 0.0005, 28), K(32.0, -3.25, 1.4, 0.4, -5, 29.5, 30.8, 0.0005, 28),                                    //   zurück und hoch: Atomkraft wächst, Sanktionen am Bahnhof
+  K(33.7, 3.8, 1.3, 0.1, -20, 29, 22.5, 0.0006, 28), K(35.9, 3.85, 1.3, 0.15, -17, 29.5, 21.7, 0.0006, 28),                                   //   EU, Bund europäischer Nationen
+  K(38.0, 3.5, 1.3, 2.0, 6, 30, 21.6, 0.0007, 28), K(43.0, 3.65, 1.3, 2.0, 9, 30.5, 21.0, 0.0007, 28),                                        // 3 im Bogen um den Ring: Betrieb wächst, Waffenlieferungen, Lkw rollt, Schranke schließt
+  K(44.7, 4.5, 0.75, -0.1, 14, 45, 17.8, 0.0008, 28), K(47.9, 4.5, 0.75, -0.1, 16.2, 45.5, 17.0, 0.0008, 28),                                   //   Ring der 27, Nein
+  K(49.3, -4.9, 1.3, 0.9, -6, 29, 25.2, 0.0006, 28), K(50.0, -4.88, 1.3, 0.87, -5.6, 29.2, 24.9, 0.0006, 28), K(51.6, 3.4, 1.25, 1.6, -4, 31, 35, 0.0003, 28),                                     //   „und sie laufen aus“: Signal springt auf Grün, der Zug fährt an
+  K(53.2, 11.55, 2.0, 1.8, -2.5, 26, 22.6, 0.0005), K(57.4, 11.85, 2.0, 1.8, -2, 26.5, 23.4, 0.0005),                                         // 4 blockiert: Grundgesetz, Menschenwürde
+  K(59.5, 17.55, 0.1, -0.95, 0, 43, 27.3, 0.0006), K(61.6, 17.95, 0.1, -0.95, 0, 43.5, 26.6, 0.0006),                                         //   Bundesrat
+  K(63.8, 24.5, 1.6, 1.8, 0, 28, 30.6, 0.0005), K(65.1, 24.75, 1.6, 1.8, 0.5, 28.4, 29.9, 0.0005),                                             //   Sache der Länder: Abschiebungen, Rundfunkbeitrag
+  K(66.7, 29.2, 0.75, 1.1, -4, 31, 14.4, 0.0010), K(68.0, 29.3, 0.75, 1.1, -3.5, 31.5, 13.9, 0.0010),                                         //   Atomkraft im Rückbau
+  K(69.5, 33.4, 0.2, -1.4, -2, 50, 25.5, 0.0006), K(70.4, 33.35, 0.2, -1.25, -1.5, 50.5, 25.0, 0.0006),                                       // 5 Sachsen-Anhalt
+  K(72.2, 33.0, 0.25, 3.0, 0, 59, 17.3, 0.0007), K(75.0, 33.0, 0.2, 3.3, 0, 60, 16.2, 0.0008),                                                //   Landtag: 39 von 83, Schnur bei 42
+  K(77.0, 33.6, 0.45, -2.1, 0, 55, 14.0, 0.0008), K(80.0, 33.6, 0.45, -2.25, 0, 55.5, 13.3, 0.0008),                                          //   Stelle für Remigration
+  K(82.0, 33.0, 0.2, 3.4, 0, 60, 16.0, 0.0008), K(83.4, 33.0, 0.2, 3.45, 0, 60.5, 15.6, 0.0008),                                              //   AfD und BSW: 43
+  K(87.8, 3.8, 0, 0.5, -68, 33, 139, 0.00002), K(91.44, 3.8, 0, 0.5, -67.4, 33.3, 136.5, 0.00002)];                                           // 6 Totale: das ganze Modell bei Nacht
+const KEYS = STUDIO ? KEYS_STUDIO : KEYS_LAND;
 function mono(ts, ys, t) {const n = ts.length; if (t <= ts[0]) return ys[0]; if (t >= ts[n - 1]) return ys[n - 1];
   const dl = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) dl.push((ys[i + 1] - ys[i]) / (ts[i + 1] - ts[i]));
   for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (ts[i + 1] - ts[i - 1]) / ((2 * ts[i + 1] - ts[i] - ts[i - 1]) / dl[i - 1] + (ts[i + 1] + ts[i] - 2 * ts[i - 1]) / dl[i]);
@@ -918,11 +947,11 @@ function camAt(t) {let S = SHOTS[0]; for (let i = 1; i < SHOTS.length; i++) if (
 // Die Insel unter dem Plenarsaal ist genau die Bodenscheibe des Einstiegs (maßstäblich), damit die Überblendung nahtlos bleibt.
 const NODEPTH = [];
 if (DARK) {
-  for (const o of DROP) scene.remove(o);
+  for (const o of STUDIO ? DROP : BGO) scene.remove(o);
   scene.background = tex(16, 512, (g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h);
     [[0, '#05070f'], [0.35, '#0a1028'], [0.62, '#16204a'], [0.8, '#263266'], [1, '#121a3a']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h);});
   scene.fog = new THREE.Fog('#0b1126', 20, 50); scene.environmentIntensity = 0.12;
-  const FX0 = -36, FX1 = 52, FZ0 = -22, FZ1 = 22, PXU = 44, pc = (x, z) => [(x - FX0) * PXU, (z - FZ0) * PXU];
+  if (STUDIO) {const FX0 = -36, FX1 = 52, FZ0 = -22, FZ1 = 22, PXU = 44, pc = (x, z) => [(x - FX0) * PXU, (z - FZ0) * PXU];
   const isl = [[PCX, PCZ + HSC * (-0.25 - HOOK.R0), 4.2 * HSC]];   // Plenarsaal: Bodenscheibe des Einstiegs
   const pos = o => {const v = new THREE.Vector3(); o.getWorldPosition(v); return v;};
   for (const [o, r] of [[ASYL.g, 3.2], [AKWS.g, 3.0], [SANKT.g, 2.6], [BEN.g, 2.4], [WAFFS.g, 2.6]]) {const v = pos(o); isl.push([v.x, v.z, r]);}
@@ -939,6 +968,39 @@ if (DARK) {
   // Außenfläche deutlich tiefer, ohne Tiefe und zuerst gezeichnet: lag sie nur 4 mm unter dem Boden, gewann sie in einzelnen Bildern den Tiefentest (Flackern, 20.12.2026)
   const fo = add(scene, new THREE.PlaneGeometry(3000, 3000), std('#0b0f19', {roughness: 0.9, depthWrite: false}), (FX0 + FX1) / 2, G - 0.2, 0, false); fo.rotation.x = -PI / 2; fo.renderOrder = -10;
   for (const o of [fl, fo]) o.material.userData.keep = true;
+  } else {
+    // ---------- Nachtlook für das Modellland: Boden, Lichtkante unter den Platten, Landschaft in gedämpftem Nachtblau ----------
+    // Farbabbildung: Helligkeit gestaucht auf einen nachtblauen Verlauf, vom Farbton bleibt ein kleiner Rest (Wiesen, Dächer, Wasser bleiben unterscheidbar)
+    const NL = +(Q.get('nl') || 1.9), NLO = [0.040, 0.058, 0.110], NHI = [0.040 + 0.215 * NL, 0.058 + 0.245 * NL, 0.110 + 0.300 * NL], NCH = +(Q.get('nch') || 0.5);
+    const nmap = (r, g, b) => {const y = 0.2126 * r + 0.7152 * g + 0.0722 * b, u = Math.pow(clamp(y), 1.3), k = NCH * (0.35 + 0.65 * u);
+      return [clamp(NLO[0] + (NHI[0] - NLO[0]) * u + (r - y) * k), clamp(NLO[1] + (NHI[1] - NLO[1]) * u + (g - y) * k), clamp(NLO[2] + (NHI[2] - NLO[2]) * u + (b - y) * k)];};
+    const tc = new THREE.Color(), rgb = {}, nightC = c => {c.getRGB(rgb, THREE.SRGBColorSpace); const q = nmap(rgb.r, rgb.g, rgb.b); return c.setRGB(q[0], q[1], q[2], THREE.SRGBColorSpace);};
+    const nightArr = a => {for (let i = 0; i < a.length; i += 3) {if (Math.max(a[i], a[i + 1], a[i + 2]) > 1.4) continue; tc.setRGB(a[i], a[i + 1], a[i + 2]); nightC(tc); a[i] = tc.r; a[i + 1] = tc.g; a[i + 2] = tc.b;}};
+    const NSRC = new Set();
+    for (const t of [plyT, veneerT, roadT, railT]) {const c = t.image, g = c.getContext('2d'), id = g.getImageData(0, 0, c.width, c.height), d = id.data;
+      for (let i = 0; i < d.length; i += 4) {const q = nmap(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255); d[i] = q[0] * 255; d[i + 1] = q[1] * 255; d[i + 2] = q[2] * 255;} g.putImageData(id, 0, 0); t.needsUpdate = true; t.source.needsUpdate = true; NSRC.add(t.source);}
+    // Boden des Studios: dunkel, unter den Platten ein weicher Lichtschein der Lichtkante
+    const SX = XR - XL + 60, SZ = 70, gt = tex(1024, 512, (g, w, h) => {const kx = w / SX, kz = h / SZ; g.fillStyle = '#000000'; g.fillRect(0, 0, w, h); g.filter = 'blur(13px)'; g.fillStyle = '#ffffff';
+      for (const [x0, x1] of PLATES) g.fillRect(w / 2 + (x0 - XC - 0.35) * kx, h / 2 - (BD / 2 + 0.35) * kz, (x1 - x0 + 0.7) * kx, (BD + 0.7) * kz); g.filter = 'none';}, false);
+    const fl = add(scene, new THREE.PlaneGeometry(SX, SZ), std('#0a0e18', {roughness: 0.6, metalness: 0.08, emissive: '#5f86ff', emissiveMap: gt, emissiveIntensity: 0.2}), XC, -0.98, BCZ, false); fl.rotation.x = -PI / 2;
+    const fo = add(scene, new THREE.PlaneGeometry(3000, 3000), std('#0a0e18', {roughness: 0.9, depthWrite: false}), XC, -1.2, 0, false); fo.rotation.x = -PI / 2; fo.renderOrder = -10;
+    for (const o of [fl, fo]) o.material.userData.keep = true;
+    for (const m of LEDM) {m.color.set('#0c1019'); m.emissive.set('#8fb0ff'); m.emissiveIntensity = 1.3; m.userData.keep = true;}   // zurückgesetzter Sockel als Lichtkante
+    // Landschaft umfärben. Materialien, die auch die Exponate nutzen, bekommen für die Landschaft eine eigene dunkle Kopie.
+    const land = new Set(); for (const o of DROP) o.traverse(q => land.add(q));
+    const outside = new Set(); scene.traverse(q => {if (q.isMesh && !land.has(q)) for (const m of [].concat(q.material)) outside.add(m);});
+    const copy = new Map(), doneM = new Set(), doneG = new Set();
+    for (const q of land) {if (!q.isMesh || !q.parent) continue; const ic = q.isInstancedMesh && q.instanceColor;
+      if (ic && !doneG.has(q)) {doneG.add(q); nightArr(q.instanceColor.array); q.instanceColor.needsUpdate = true;}
+      const vc = q.geometry.attributes.color; if (vc && [].concat(q.material).some(m => m.vertexColors) && !doneG.has(q.geometry)) {doneG.add(q.geometry); nightArr(vc.array); vc.needsUpdate = true;}
+      const ms = [].concat(q.material).map(m => {if (m.isMeshBasicMaterial) {if (!doneM.has(m)) {doneM.add(m); m.color.set('#5d6780');} return m;}
+        if (!m.isMeshStandardMaterial || m.userData.keep) return m;
+        let t = m; if (outside.has(m)) {t = copy.get(m); if (!t) {t = m.clone(); copy.set(m, t);}}
+        if (!doneM.has(t)) {doneM.add(t); const lit = t.emissiveIntensity > 0 && t.emissive.getHex() && !t.emissiveMap;
+          if (!t.vertexColors && !ic && !(t.map && NSRC.has(t.map.source)) && !lit) nightC(t.color); t.userData.keep = true;}
+        return t;});
+      q.material = Array.isArray(q.material) ? ms : ms[0];}
+  }
   // Kuppellicht über dem Plenarsaal mit sichtbarem Lichtkegel (wie im Einstieg, maßstäblich)
   const S = HSC, X = x => PCX + S * x, Y = y => G + S * y, Z = z => PCZ + S * (z - HOOK.R0);
   const dome = new THREE.SpotLight('#dfe6ff', 6 * Math.pow(S, 1.2), 9 * S, 0.5, 0.7, 1.2); dome.position.set(X(0), Y(4.2), Z(-0.2)); dome.target.position.set(X(0), G, Z(-0.2)); scene.add(dome, dome.target);
