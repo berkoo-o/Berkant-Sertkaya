@@ -124,7 +124,7 @@ Alle Thumbnails im System „Galerie A“ liegen in `thumbs/final/Thumbnail_<nam
 ## Offene Punkte
 
 - **PC-Render und GitHub:** Der Fehler vom 19.12.2026 tritt nicht mehr auf; der PC hat Abschiebungen am selben Abend fehlerfrei gerendert und hochgeladen.
-- **AfD-Regierung:** Der Auftrag steht in `pc-auftrag.json`, zusätzlich läuft seit dem 21.12.2026, 15:37 UTC ein Render in der Cloud (`kit/final_cloud_par.sh`, etwa 3 Stunden, in Zeitfenstern von zwei Stunden). Was zuerst fertig ist, prüfen und schicken; Thumbnail und Texte sind fertig.
+- **AfD-Regierung:** Der PC rendert seit dem 21.12.2026 (etwa 18 Uhr) den Auftrag aus `pc-auftrag.json`; der Cloud-Render wurde deshalb abgebrochen (er war mit SwiftShader viel zu langsam, siehe `kit/final_cloud_par.sh`). Sobald der Commit „PC-Render: …“ da ist: holen, prüfen (91,2 s, 5474 Bilder, 60 fps, Lautheit, Kontaktbogen, besonders 44–51 s und 70–73 s) und schicken. Thumbnail und Texte sind fertig.
 - **Epidemic Sound:** Downloads seit dem 17.12.2026 „keine Berechtigung“, Abo oder Verbindung prüfen lassen; bis dahin vorhandene Dateien oder Soundza.
 - **Inflation hochladen** (Upload-Paket `upload/Inflation/`, 45 fps wie Autokosten und Steuergeld), Texte in `inflation/social/Texte.md`. Läuft jederzeit.
 - **Kinderkosten hochladen** (Look 2 oder Look 3 wählen), Texte in `kind/social/Texte.md`. Läuft jederzeit.
