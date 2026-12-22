@@ -97,7 +97,7 @@ def build(w, h, spp):
         kl.rotation_euler = (0, klappe(t), 0)
         g = s5(.10, 1.22, t); fig.location = (hx, lerp(-.80, -.25, g), hz + .004); fig.rotation_euler = (0, .035 * math.sin(t * 13) * (1 - g) * ss(0, .2, t), 0); d = ss(1.12, 1.60, t) ** 1.6; tuer.rotation_euler = (0, 0, -1.95 * (1 - d) - .10 * math.sin(max(0, t - 1.60) * 26) * math.exp(-max(0, t - 1.60) * 9) * (t > 1.6))
         gb.inputs['Emission Strength'].default_value = .35 + 4.5 * min(1.2, puls(0, t)); tb.inputs['Emission Strength'].default_value = .15 + 1.6 * min(1.2, puls(1, t)); pb.inputs['Emission Strength'].default_value = .5 + 2.2 * min(1.2, puls(1, t))
-        a = s5(2.15, 5.0, t); z0 = 6.12 + .05 * t; tz = lerp(z0, 1.72, a); tx = lerp(.40, -.17, s5(1.2, 2.8, t)) + .17 * s5(3.0, 4.9, t); d_ = lerp(3.75 - .28 * ss(0, 1.7, t), 6.5, s5(1.55, 3.3, t)); yaw = lerp(-.30, .16, s5(.3, 4.9, t)) ; el = lerp(.05, .10, a)
+        a = s5(2.15, 5.0, t); z0 = 6.12 + .05 * t; tz = lerp(z0, 1.22, a); tx = lerp(.40, -.17, s5(1.2, 2.8, t)) + .17 * s5(3.0, 4.9, t); d_ = lerp(3.75 - .28 * ss(0, 1.7, t), 6.5, s5(1.55, 3.3, t)); yaw = lerp(-.30, .16, s5(.3, 4.9, t)) ; el = lerp(.05, .10, a)
         look(cam, (tx + d_ * math.sin(yaw), -d_ * math.cos(yaw), tz + d_ * el), (tx, -.15, tz), 0., (tx, lerp(-.6, -.25, ss(.5, 2.2, t)), tz)); cam.data.dof.aperture_fstop = lerp(1.2, 2.4, s5(1.7, 3.0, t))
     pose.mov = list(coins.values()) + [kl, fig, tuer, cam]; pose.vals = [(gb.inputs['Emission Strength'], 'default_value'), (tb.inputs['Emission Strength'], 'default_value'), (pb.inputs['Emission Strength'], 'default_value'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')]
     pose.info = dict(TK=TK, hit=hit, ein=ein); pose.cam = cam; return pose
