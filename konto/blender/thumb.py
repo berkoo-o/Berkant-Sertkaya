@@ -6,9 +6,12 @@ W2, FB, FH, Z1 = V.W2, V.FB, V.FH, V.Z1; y0, y1, z0, z1 = 6 * FB, 9 * FB, Z1, Z1
 for o in bpy.data.objects:
     if o.type not in ('MESH', 'CURVE', 'FONT'): continue
     p = o.matrix_world.translation; o.hide_render = not (.7 < p.x < 2.2 and y0 - .03 < p.y < y1 + .03 and z0 - .03 < p.z < z1 + .03) or o.name.startswith(('pf', 'wn', 'bo'))
+fa = [o for o in bpy.data.objects if o.name.split('.')[0] == 'fa' and not o.hide_render]; NM = list(dict.fromkeys(o.data for o in bpy.data.objects if o.name.split('.')[0] == 'fa')); random.Random(3).shuffle(NM)      # jede Fachnummer nur einmal
+for i, o in enumerate(fa): o.data = NM[i % len(NM)]
+print('Fächer', len(fa), 'Nummern', len(NM))
 def stk(sz, loc, m, bev=.006): bpy.context.view_layer.update(); return box('tb', sz, loc, M[m], bev)
-for y in (y0 - .03, y1 + .03): stk((.70, .06, z1 - z0 + .06), (W2 + .32, y, (z0 + z1) / 2), 'rahm')
-stk((.72, y1 - y0 + .12, .06), (W2 + .32, yc, z1 + .03), 'rahm'); stk((.02, y1 - y0, z1 - z0), (W2 + .66, yc, (z0 + z1) / 2), 'rahm')
+for y in (y0 - .03, y1 + .03): stk((.70, .06, z1 - z0), (W2 + .32, y, (z0 + z1) / 2), 'rahm', .002)
+stk((.72, y1 - y0 + .14, .08), (W2 + .32, yc, z1 + .02), 'rahm'); stk((.02, y1 - y0, z1 - z0), (W2 + .66, yc, (z0 + z1) / 2), 'rahm')
 stk((.80, y1 - y0 + .22, .05), (W2 + .33, yc, z1 + .085), 'messing', .015); stk((.80, y1 - y0 + .20, .20), (W2 + .33, yc, z0 - .10), 'creme', .02); stk((.84, y1 - y0 + .24, .035), (W2 + .33, yc, z0 - .215), 'messing', .012)
 me = next(o.data for o in bpy.data.objects if o.name.split('.')[0] == 'm'); sc = next(o.scale[0] for o in bpy.data.objects if o.name.split('.')[0] == 'm'); r = random.Random(4); zb = z0 - .2325
 def mz(p, q): o = bpy.data.objects.new('mt', me); bpy.context.scene.collection.objects.link(o); o.scale = (sc,) * 3; o.location = p; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
