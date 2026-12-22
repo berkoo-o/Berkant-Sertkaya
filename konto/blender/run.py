@@ -1,7 +1,7 @@
 # FPS=50 (Vorgabe 30) run.py <Szene> still <breite> <spp> <ordner> t1 t2 …   |   run.py <Szene> anim <breite> <spp> <ordner> f0 f1 [schritt]
 import sys, importlib, os, time; FPS = int(os.environ.get('FPS', 30)); sys.path.insert(0, '.'); from kzlib import *
 sc = importlib.import_module(sys.argv[1]); mode, w, spp, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; os.makedirs(out, exist_ok=True); t0 = time.time()
-pose = sc.build(w, round(w * 16 / 9), spp); S = bpy.context.scene; c = S.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'; c.denoising_input_passes = 'RGB_ALBEDO'; c.adaptive_threshold = .03
+pose = sc.build(w, round(w * 16 / 9), spp); S = bpy.context.scene; c = S.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'HIGH'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.adaptive_threshold = .02
 print('Aufbau', round(time.time() - t0, 1), 's', len(bpy.data.objects), 'Objekte', flush=True)
 def bake(f0, f1):
     """Lagen als lineare Schlüsselbilder; pose.mov = Objekte (Ort, Drehung, Größe), pose.vals = [(Datenblock, Pfad)] mit Zahlen"""

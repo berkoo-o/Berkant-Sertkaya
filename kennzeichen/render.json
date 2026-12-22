@@ -100,7 +100,8 @@
   "overlay": {
    "script": "kennzeichen/ov.mjs",
    "scene": "V"
-  }
+  },
+  "filter": 2
  },
  "jobs": [
   {

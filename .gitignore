@@ -30,3 +30,6 @@ figuren/_download/
 figuren/quaternius/base/*.png
 kennzeichen/sfx/
 konto/sfx/
+
+# Python-Zwischenspeicher
+__pycache__/
