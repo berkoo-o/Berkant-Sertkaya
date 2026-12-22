@@ -45,7 +45,7 @@ def kam(t): return [float(np.interp(t, _ts, c)) for c in _c]
 def tex(name, im): return img_to_blender(np.asarray(im.convert('RGB'), np.float32) / 255, name)
 def build(w, h, spp):
     TU, RA, IN, HE, B1, B2, ME, LI = PAL[os.environ.get('FARBE', 'smaragd')]; F8, F5, F6 = 'font_IT800.ttf', 'font_Pop500.ttf', 'font_Pop600.ttf'
-    s = reset(w, h, spp); s.cycles.max_bounces = 6; s.cycles.diffuse_bounces = 3; s.cycles.transparent_max_bounces = 10; r = np.random.RandomState(11)
+    s = reset(w, h, spp); s.cycles.max_bounces = 4; s.cycles.diffuse_bounces = 2; s.cycles.glossy_bounces = 2; s.cycles.transparent_max_bounces = 10; r = np.random.RandomState(11)
     farb = [mat(f'f{i}', c, .34, coat=.5, coat_rough=.12) for i, c in enumerate(TU)]; rahm = mat('rahm', RA, .5, coat=.2); messing = mat('messing', ME, .24, 1.); innen = mat('innen', IN, .7); creme = mat('creme', HE, .45, coat=.25); staub = mat('staub', '#cbbfa9', .95); gold = mat('gold', '#f4b52e', .30, 1.); dun = mat('dun', '#161d1a', .5); stahl = brushed('stahl', '#b4bdb6', .30); rot = mat('rot', '#d2232f', .5); weiss = mat('weiss', '#f7f4ec', .6); holz = mat('holz', '#7a4a2a', .45, coat=.4)
     VT = []; mov, vals, upd = [], [], []                  # bewegte Objekte, Zahlen, Funktionen je Bild
     def ob(name, me, loc=(0, 0, 0), rot=(0, 0, 0), par=None): o = link(bpy.data.objects.new(name, me)); o.location = loc; o.rotation_euler = rot; o.parent = par; return o
