@@ -69,6 +69,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const py = umgebung(fail); let gpu = grafik(ROOT, py);
 
   // ---- Bilder: mehrere Blender nebeneinander; fehlt danach etwas, ein zweiter Versuch einzeln und zuletzt mit dem Prozessor ----
+  const logF = path.join(OUT, 'blender.log'); fs.rmSync(logF, {force: true});
   for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], [1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']]) {
     let k0 = zahl(); if (k0 === N) break;
     if (hinweis) console.log('\n▶ ' + hinweis);
@@ -80,7 +81,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
     const log = fs.openSync(path.join(OUT, 'blender.log'), 'a');
     await Promise.all(Array.from({length: procs}, async () => { while (offen.length) { const c = offen.shift().map(x => x.replace('{OUT}', BI));
       await warte(spawn(py, c, {cwd, stdio: ['ignore', log, log], env: {...process.env, ...B.env, FUNCTION_GPU: g, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1'}})); } }));
-    clearInterval(uhr); fs.closeSync(log); process.stdout.write(`\r  ${zahl()}/${N} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
+    clearInterval(uhr); fs.closeSync(log); if (!zahl() && /KeyError|OSError|ImportError|ModuleNotFound|FileNotFound|NameError/.test(fs.readFileSync(logF, 'utf8'))) { process.stdout.write('\n'); break; }   // Fehler im Aufbau: ein zweiter Versuch hilft nicht
+    process.stdout.write(`\r  ${zahl()}/${N} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
   }
   if (zahl() < N) { const z = fs.readFileSync(path.join(OUT, 'blender.log'), 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Es fehlen ${N - zahl()} Bilder. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
 

@@ -204,8 +204,8 @@ def mask_height(mask, mm, soft):
     k = np.clip((m - lo) / (hi - lo), 0, 1); return k * k * (3 - 2 * k) * mm
 
 def hexrgb(c): c = c.lstrip('#'); return tuple(int(c[i:i+2], 16) for i in (0, 2, 4))
-def font(file, size, wght=None):
-    f = ImageFont.truetype(f'{D}/{file}', size)
+def font(file, size, wght=None, eng=None):
+    f = ImageFont.truetype(f'{D}/{file}', size, layout_engine=eng)
     if wght:
         try: ax = f.get_variation_axes(); f.set_variation_by_axes([max(a['minimum'], min(a['maximum'], wght)) if a['maximum'] > 300 else a['default'] for a in ax])
         except Exception as e: print('font', e)

@@ -5,8 +5,8 @@ def canvas(w, h, bg): return Image.new('RGB', (w*PX, h*PX), hexrgb(bg)), Image.n
 def put(im, mk, xy, txt, f, col, anchor='mm', emb=True, stroke=0, **k):
     x, y = xy; ImageDraw.Draw(im).text((x*PX, y*PX), txt, font=f, fill=hexrgb(col), anchor=anchor, stroke_width=stroke, stroke_fill=hexrgb(col), **k)
     if emb: ImageDraw.Draw(mk).text((x*PX, y*PX), txt, font=f, fill=255, anchor=anchor, stroke_width=stroke, **k)
-def capfont(file, cap_mm, wght=None, probe='H'):
-    f = font(file, 1000, wght); b = f.getbbox(probe); return font(file, round(1000 * cap_mm * PX / (b[3] - b[1])), wght)
+def capfont(file, cap_mm, wght=None, probe='H', eng=None):
+    f = font(file, 1000, wght, eng); b = f.getbbox(probe); return font(file, round(1000 * cap_mm * PX / (b[3] - b[1])), wght, eng)
 def center(im, mk, cx, cy, txt, f, col, emb=True, track=0., **k):
     """Text nach dem tatsächlichen Umriss mittig setzen"""
     d = ImageDraw.Draw(im)
@@ -38,7 +38,7 @@ def shield(im, x, y, s, kind):
 def dubai(w=340, h=160):
     im, mk = canvas(w, h, '#f5f4ef'); rim(im, mk, w, h, '#111114', 3.2, 3, 10)
     f = capfont('font_Overpass.ttf', 92, 700); center(im, mk, 74, h/2, 'P', f, '#111114'); center(im, mk, 266, h/2, '7', f, '#111114')
-    center(im, mk, 170, h/2-17, 'دبي', capfont('font_Cairo.ttf', 27, 800, 'دبي'), '#111114', direction='rtl', language='ar')
+    ar = '\uFEF2\uFE91\u062F'; fa = capfont('font_Cairo.ttf', 27, 800, ar, ImageFont.Layout.BASIC); center(im, mk, 170, h/2-17, ar, fa, '#111114')      # „Dubai“ in fertigen arabischen Buchstabenformen von links nach rechts, braucht kein libraqm (fehlt unter Windows)
     center(im, mk, 170, h/2+22, 'DUBAI', capfont('font_Overpass.ttf', 14, 800), '#111114', track=1.)
     return im, mk
 def zurich(w=300, h=160):
