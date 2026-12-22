@@ -1,8 +1,8 @@
 # Ton des ganzen Videos als nahtloser Loop: python3 audio_kennzeichen.py   (im Ordner kennzeichen/) → mix_kennzeichen_music.flac / _fx.flac
-# Alles liegt auf einem Ring von 1571 Bildern (52,367 s = 24 Takte bei 110 BPM): Was über das Ende hinausreicht, läuft am Anfang weiter.
+# Alles liegt auf einem Ring von 52,36 s (2618 Bilder bei 50 Bildern/s = 24 Takte bei 110 BPM): Was über das Ende hinausreicht, läuft am Anfang weiter.
 import sys, subprocess, os, json, numpy as np; sys.path.insert(0, '../kit'); import mix; from mix import *
 E = 'wirecard/sfx/epidemic/'; I = 'israel/sfx/epidemic/'; K = 'kennzeichen/sfx/'
-N = round(1571 / 30 * SR); V = 5 / 30                      # V: Blender-Zeit = Videozeit + 5 Bilder
+N = round(2618 / 50 * SR); V = 5 / 30                      # V: Blender-Zeit = Videozeit + 5 Bilder
 s = lambda n: snd(K + n + '.48k.wav'); e = lambda n: snd(E + n + '.48k.wav'); isr = lambda n: snd(I + n + '.48k.wav'); fx = np.zeros(N)
 def ring(buf, x, at): np.add.at(buf, (int(round(at * SR)) + np.arange(len(x))) % N, x)
 def add(x, at, g=1.): ring(fx, g * x, at)                  # at in Videosekunden

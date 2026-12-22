@@ -1,5 +1,5 @@
-# run.py <Szene> still <breite> <spp> <ordner> t1 t2 …   |   run.py <Szene> anim <breite> <spp> <ordner> f0 f1 [schritt]
-import sys, importlib, os, time; sys.path.insert(0, '.'); from kzlib import *
+# FPS=50 (Vorgabe 30) run.py <Szene> still <breite> <spp> <ordner> t1 t2 …   |   run.py <Szene> anim <breite> <spp> <ordner> f0 f1 [schritt]
+import sys, importlib, os, time; FPS = int(os.environ.get('FPS', 30)); sys.path.insert(0, '.'); from kzlib import *
 sc = importlib.import_module(sys.argv[1]); mode, w, spp, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; os.makedirs(out, exist_ok=True); t0 = time.time()
 pose = sc.build(w, round(w * 16 / 9), spp); S = bpy.context.scene; c = S.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'; c.denoising_input_passes = 'RGB_ALBEDO'; c.adaptive_threshold = .03
 print('Aufbau', round(time.time() - t0, 1), 's', len(bpy.data.objects), 'Objekte', flush=True)
@@ -7,7 +7,7 @@ def bake(f0, f1):
     """Lagen als lineare Schlüsselbilder; pose.mov = Objekte (Ort, Drehung, Größe), pose.vals = [(Datenblock, Pfad)] mit Zahlen"""
     F = list(range(f0 - 1, f1 + 2)); N = len(F); M = pose.mov; A = [[[], [], []] for _ in M]; V = [[] for _ in pose.vals]
     for f in F:
-        pose(f / 30)
+        pose(f / FPS)
         for i, o in enumerate(M):
             r = list(o.rotation_quaternion) if o.rotation_mode == 'QUATERNION' else list(o.rotation_euler)
             if o.rotation_mode == 'QUATERNION' and A[i][1] and sum(a * b for a, b in zip(r, A[i][1][-1])) < 0: r = [-q for q in r]
