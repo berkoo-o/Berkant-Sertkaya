@@ -72,7 +72,7 @@ Dieses Repository gehört zum TikTok-Kanal **„function.“**, der kurze 3D-Erk
   - `SOUNDS.md` mit den verwendeten Geräuschen
 - **`kit/`:** gemeinsame Werkzeuge.
   - `knete_kit.js` ist der Knete-Baukasten.
-  - `mix.py` ist der Tonmischer (Musik, Ducking, −14 LUFS, Outro-Sounds).
+  - `mix.py` ist der Tonmischer (Musik, Ducking, −14 LUFS).
   - `sample.mjs`, `kontaktbogen.sh`, `multi.mjs`, `still.mjs`, `shot.mjs` und `preview.mjs` dienen zum Prüfen.
 - **`thumbs/`:** Thumbnails im Layout „Galerie A“ (`galerie.html` mit Titeln in `DATA`, `render_galerie_alle.mjs`, `modell_render.mjs`, `knete_studio.js`).
 - **`render-pc.mjs`, `Video rendern.cmd`, `pc-auftrag.json`:** Rendern auf dem PC.
@@ -150,7 +150,7 @@ Alle Werte gelten für ein Bild von **1080 × 1920 Pixeln**. Die Texte liegen al
 
 **Farben:**
 - Text weiß `#ffffff` auf dunklen Szenen, `#1b1b22` auf hellen Szenen.
-- Rot `#E01E2B` nur für den roten Faden und das Logo in der Outro, sonst nirgends.
+- Rot `#E01E2B` nur für den roten Faden, sonst nirgends.
 - Seitenhintergrund `#07070b`.
 
 **Titel oben links:**
@@ -198,17 +198,14 @@ Alle Werte gelten für ein Bild von **1080 × 1920 Pixeln**. Die Texte liegen al
 ```
 - Auf hellen Szenen dieselben Stufen in `rgba(241,238,232,…)`.
 
-**Kein Logo „function.“ unten links im Video.** Das Logo erscheint nur in der Outro. Ältere Vorlagen wie `landtag/saal.html` und `makeOverlays()` in `kit/knete_kit.js` zeigen es noch, dort `#logo{display:none}` setzen.
+**Kein Logo „function.“ im Video,** weder unten links noch am Ende. Ältere Vorlagen wie `landtag/saal.html` und `makeOverlays()` in `kit/knete_kit.js` zeigen es noch, dort `#logo{display:none}` setzen.
 
 **Ränder:** Kein Text näher als 60 px am linken oder rechten Rand, nichts darf aus dem Bild ragen. Unten rechts liegen bei TikTok die Knöpfe, dort nichts Wichtiges platzieren.
 
-**Outro (die letzten etwa 3 Sekunden, auf ein 2D-Canvas über der Szene):**
-- Untertitel, Zahl und Quelle blenden in 0,3 s aus.
-- Ein radialer Verlauf (Mitte `#2a2c38`, bei 55 % `#191a23`, Rand `#08080c`, Mittelpunkt x 540, y 980, Radius 1250) blendet in 0,45 s auf **72 % Deckkraft** ein. Die Szene bleibt dahinter sichtbar, nie ganz schwarz.
-- „function“ in **Poppins 500, 170 px, letter-spacing −7 px, Rot `#E01E2B`**, waagerecht mittig, Grundlinie bei y 1010.
-- Die Buchstaben erscheinen einzeln ab 0,4 s im Abstand von 0,07 s, jeder in 0,45 s, und gleiten dabei von 34 px tiefer an ihren Platz.
-- Bei 1,28 bis 1,62 s ploppt der rote Punkt auf: Er wächst mit leichtem Überschwingen (back-ease) und wird dabei kurz um 18 % gestaucht. Position und Größe des Punkts aus der Glyphe „.“ messen (`measureText`).
-- Vorlage: `outro()` in `rundfunk_kuendigung/src/saal.js` oder `kit/knete_kit.js`.
+**Schluss: nahtloser Loop, kein Outro (seit 22.12.2026):**
+- Das „function.“ am Ende entfällt in allen Videos, auch die 2D-Outro aus älteren Vorlagen (`outro()` nicht mehr aufrufen).
+- Das letzte Bild geht ohne sichtbaren Schnitt in das erste über: gleiche Kamera, gleiche Lage und Bewegung aller Objekte, Musik und Geräusche laufen durch.
+- Der letzte Satz führt in den ersten hinein, die Frage an die Zuschauer steht davor. Referenz: `kennzeichen/`.
 
 **Kamera und Bewegung:**
 - Wenige, lange Einstellungen mit ruhigen Fahrten (ease-in-out), keine harten Schnitte, keine schnellen Zooms bei Zahlen.
@@ -247,7 +244,7 @@ Alle Werte gelten für ein Bild von **1080 × 1920 Pixeln**. Die Texte liegen al
 - **Look:**
   - Der Nutzer wollte zuletzt fast nie Knete, sondern jedes Mal neue Stile.
   - Wünsche: hell statt dunkel, viele Details, moderne Gebäude statt Kästen, eher wenig Bewegung, dafür flüssig.
-  - Kein „function.“-Logo unten links im Video, nur in der schlichten 2D-Outro.
+  - Kein „function.“-Logo im Video, kein Outro, dafür ein nahtloser Loop.
 - **Kosten:** ElevenLabs, Higgsfield und andere kostenpflichtige Dienste immer vorher mit Preis ankündigen.
 
 ### 8. Git-Regeln

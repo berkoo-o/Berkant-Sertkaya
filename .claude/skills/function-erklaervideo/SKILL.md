@@ -63,7 +63,9 @@ Der Kanal „function.“ macht ~60-Sekunden-Erklärvideos zu Themen, die ganz D
 - Logo „function.“ rot (Poppins 500, ~120 px) unten mittig.
 - Bei Poppins bleiben (Montserrat, Bebas, Space Grotesk wurden abgelehnt).
 
-## 6b. Outro (letzte ~3 s, in jedem Video gleich)
+## 6b. Outro (ENTFÄLLT seit 22.12.2026)
+**Kein Outro mehr:** Jedes Video endet stattdessen als nahtloser Loop, siehe `CLAUDE.md`, Abschnitt „Schluss“. Der folgende Text ist nur noch Archiv.
+
 Idee: Der rote Faden des Videos (das rote Akzentdetail des Hauptmotivs, z. B. der rote Flaschendeckel) wird zum Punkt im Logo „function.“.
 
 Zeitablauf ab Outro-Start (= direkt nach dem letzten gesprochenen Satz, bei 60,7 s Gesamtlänge ca. bei 57,7 s):

@@ -61,7 +61,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 1. **Thema und Fakten:** Claude recherchiert, prüft jede Zahl mit Quellen und schreibt das Drehbuch. Du gibst Text und Hook frei.
 2. **Stimme:** Claude erzeugt Toms Stimme mit ElevenLabs in zwei Takes, nimmt den besseren und legt die Wortzeiten fest.
 3. **Stiltests:** Du bekommst drei Standbilder (bei Bedarf mit kurzer Bewegung) in wirklich verschiedenen Stilen, mit verschiedener Anordnung und nicht nur anderem Material. Du wählst einen aus, auch Mischungen gehen.
-4. **Szene bauen:** Claude baut die Szene in 3D (Three.js) mit Kamerafahrt, Animationen, Titeln, Untertiteln und Outro.
+4. **Szene bauen:** Claude baut die Szene in 3D (Three.js) mit Kamerafahrt, Animationen, Titeln, Untertiteln und nahtlosem Loop (kein Outro mehr).
 5. **Ton:** Musik „Displaced“ (seit 17.12.2026, davor „Radar Focus“) und Geräusche von Epidemic (zurzeit gesperrt, dann Soundza), gemischt auf −14 LUFS.
 6. **Prüfung:** Claude sieht das ganze Video alle 0,3 Sekunden als Kontaktbogen durch, prüft Bild für Bild auf Sprünge und lässt zwei bis drei Prüf-Agenten laufen (Hook und Viralität, Animationsfehler, Kamera, Übergänge und Symmetrie). Fehler werden behoben, bevor du die Vorschau bekommst.
 7. **Rendern:** Erst nach deinem „Go“. Claude trägt den Auftrag in `pc-auftrag.json` ein (60 fps). Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir.
@@ -93,8 +93,9 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 
 ### Bild
 - **Schrift:** Titel und Zahlen in Inter Tight ExtraBold, Untertitel als schlichte weiße oder dunkle Zeile in Poppins, darunter eine winzige Quellenzeile mit „Modell vereinfacht“.
-- **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links, am 17.12.2026 noch einmal ausdrücklich bestätigt. Das Logo kommt nur in der Outro. Vorsicht bei Vorlagen: `landtag/saal.html` zeigt das Logo noch, deshalb hatte das Rundfunk-Video es zuerst auch und wurde am 17.12.2026 ohne Logo neu gerendert.
-- **Outro:** Schlicht in 2D. Das Bild wird auf etwa 72 % abgedunkelt, „function“ erscheint Buchstabe für Buchstabe, dann ploppt der rote Punkt auf.
+- **Kein Logo unten links:** Seit dem 10.12.2026 steht im Video kein „function.“ mehr unten links, am 17.12.2026 noch einmal ausdrücklich bestätigt. Seit dem 22.12.2026 gibt es auch kein Outro mit Logo mehr. Vorsicht bei Vorlagen: `landtag/saal.html` zeigt das Logo noch, deshalb hatte das Rundfunk-Video es zuerst auch und wurde am 17.12.2026 ohne Logo neu gerendert.
+- **Kein Outro mehr, dafür nahtloser Loop (Wunsch vom 22.12.2026):** Das „function.“ am Ende entfällt in allen Videos. Das letzte Bild geht ohne sichtbaren Schnitt in das erste über, Musik und Geräusche laufen durch, und der letzte Satz führt in den ersten hinein. Referenz: `kennzeichen/`.
+- **Zügig prüfen (Wunsch vom 22.12.2026):** Eine Runde mit Prüf-Agenten je Video. Behoben wird nur, was man beim normalen Ansehen bemerkt, Kleinigkeiten verzögern die Lieferung nicht.
 - **Look:**
   - Es gibt keinen festen Look mehr. Für jedes Video gibt es drei Stiltests, Knete nur noch auf Wunsch (seit 19.12.2026 auch so in `CLAUDE.md`).
   - Gut angekommen sind das helle Architekturmodell (100-Tage-Plan, Reichstag in Sand und Navy) und das helle Cockpit (Blitzer).

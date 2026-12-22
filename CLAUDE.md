@@ -1,4 +1,4 @@
-# function. – Projektanweisungen (Stand 19.12.2026)
+# function. – Projektanweisungen (Stand 22.12.2026)
 
 Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen Stand der Videos und den Arbeitsablauf beschreibt `STATUS.md`, frühere Entscheidungen im Detail `STATUS_Verlauf.md`, eine kompakte Übersicht mit allen Videos, offenen Punkten und Befehlen `UEBERGABE.md`. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Auf demselben Branch arbeitet auch ChatGPT Codex (Anleitung in `AGENTS.md`), deshalb vor jedem Push `git fetch` und den Stand von `origin` hineinmergen.
 
@@ -30,6 +30,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 - Erst Drehbuch und Testbilder, Vorschau-Clips und Kontaktbögen zeigen. **Gerendert wird erst nach dem ausdrücklichen „Go“ des Nutzers**; vorher den Nutzer nicht zum Rendern auffordern.
 - Es darf kein sichtbarer Fehler ins fertige Video (Wunsch vom 22.11.2026). Seit Mitte Dezember hat der Nutzer den Max-Plan und will gründliche Arbeit, Guthaben trotzdem nicht verschwenden. Vor dem Rendern deshalb das ganze Video mit `node kit/sample.mjs <seite> <ordner>` (alle 0,3 s ein Bild) als Kontaktbögen durchsehen und die Kollisionsprüfung laufen lassen.
 - Fehler, die nie vorkommen dürfen: Objekte, die ineinander stecken, durch etwas hindurchgehen oder beim Drehen in etwas hineinschwenken; Dinge, die mitten in einer Bewegung umspringen; verdeckte Hauptobjekte; angeschnittene oder verzerrte Schrift; Schilder oder Türen, die über Fenstern liegen; Unklares, das man nicht sofort erkennt.
+- **Zügig prüfen statt endlos** (Wunsch vom 22.12.2026: „Du tust immer überprüfen, dann siehst du immer wieder Fehler, und ich muss immer warten“): eine Runde mit den Prüf-Agenten je Video. Behoben wird nur, was ein Zuschauer beim normalen Ansehen bemerkt (Flackern, Sprünge, Durchdringen, unlesbare Schrift, unsaubere Übergänge). Kleinigkeiten bleiben, wie sie sind, und verzögern die Lieferung nicht. Übergänge müssen immer sehr sauber sein.
 - Bei Unklarheiten, die das Ergebnis grundlegend ändern, kurz mit Auswahl nachfragen, statt zu raten.
 
 ## Rendern auf dem PC des Nutzers
@@ -81,15 +82,16 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 ## Schrift und Text im Video
 
-- Titel und Zahlen in Inter Tight ExtraBold 800 (Paket `@fontsource/inter-tight`), Untertitel und Fließtext in Poppins. **Kein Logo „function.“ unten links im Video** (Wunsch seit 10.12.2026, am 17.12.2026 noch einmal ausdrücklich bestätigt); das rote Logo (Poppins Medium, #E01E2B) erscheint nur in der Outro. Vorlagen, die noch ein Logo unten links zeigen (zum Beispiel `landtag/saal.html`, `makeOverlays()` im Knete-Kit), beim Übernehmen anpassen.
+- Titel und Zahlen in Inter Tight ExtraBold 800 (Paket `@fontsource/inter-tight`), Untertitel und Fließtext in Poppins. **Kein Logo „function.“ unten links im Video** (Wunsch seit 10.12.2026, am 17.12.2026 noch einmal ausdrücklich bestätigt); seit dem 22.12.2026 gibt es auch kein Outro mit dem Logo mehr, das rote „function.“ (Poppins Medium, #E01E2B) steht nur noch auf dem Thumbnail. Vorlagen, die noch ein Logo unten links zeigen (zum Beispiel `landtag/saal.html`, `makeOverlays()` im Knete-Kit), beim Übernehmen anpassen.
 - Fetter weißer Titel oben links, der bei Zahlen durch die große Zahl mit kurzer Erklärzeile ersetzt wird; Untertitel als schlichte weiße Zeile ohne Kasten; winzige Quellenzeile mit „Modell vereinfacht“. Dezente dunkle Verläufe oben und unten für die Lesbarkeit. Text nie aus dem Bild ragen lassen.
 - Jede Schriftstärke, die auf eine Canvas-Textur gezeichnet wird, vorher mit `document.fonts.load()` laden.
 
-## Outro
+## Schluss: nahtloser Loop statt Outro (Wunsch vom 22.12.2026)
 
-- Standard für helle, bunte 3D-Szenen (Knete, Podest): schlichte 2D-Outro. Das Bild wird nur auf etwa 72 % abgedunkelt (die Szene bleibt sichtbar), „function“ blendet Buchstabe für Buchstabe von unten ein, dann ploppt der rote Punkt auf (Referenz `kit/knete_kit.js` → `outro()`, `gesetze/src/podest.js`).
-- Themen-Outros, die der Nutzer früher gewählt hat: Paket (rotes Klebeband schreibt das Logo), Strom (rote LED-Leuchtschrift, Warnlicht wird zum Punkt), Bankrun (roter Automat druckt einen Bon mit dem roten Logo). Bei neuen Themen-Outros vorher 3–4 Ideen zur Auswahl geben; wenn keine ankommt, die schlichte Logo-Variante nehmen.
-- Nicht gemocht: einfacher fliegender Punkt mit dunkler Vignette, Partikel-Outro, 3D-Konfetti-Outro, ein rotes Symbol (zum Beispiel §), das zum Punkt fliegt, und ein voll dunkler Abspann.
+- **Kein „function.“-Outro mehr, in keinem Video.** Das Logo am Ende entfällt komplett, auch die früheren Themen-Outros. Im ganzen Video steht damit kein „function.“ mehr (auf dem Thumbnail bleibt es unten mittig).
+- **Jedes Video endet als nahtloser Loop.** Das letzte Bild geht ohne sichtbaren Schnitt in das erste über, sodass man nicht merkt, dass das Video von vorn beginnt. Dazu gehören Bild (gleiche Kamera, gleiche Lage aller Objekte, gleiche Bewegung), Ton (Musik und Geräusche laufen über die Nahtstelle weiter, kein Ausblenden) und Text: Der letzte Satz führt grammatisch in den ersten hinein.
+- Referenz: `kennzeichen/` („Welches würdest du nehmen? Aber Vorsicht:“ → „Eines dieser Kennzeichen hat über 400 fremde Strafzettel kassiert.“). Die Schlussfrage an die Zuschauer bleibt Pflicht und steht vor dem Satz, der in den Anfang führt.
+- Vor dem Verschicken prüfen: letztes und erstes Bild nebeneinander legen und das Video zweimal hintereinander abspielen.
 
 ## Stimme
 
@@ -99,6 +101,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 ## Musik und Ton
 
+- Der Einstieg braucht Geräusche, die fesseln (Wunsch vom 22.12.2026): In den ersten zwei Sekunden sitzt auf jeder sichtbaren Bewegung ein kräftiges, echtes Geräusch (zum Beispiel Motor, Aufprall, fallende Steine), danach wird es ruhiger.
 - Standardmusik ist seit dem 17.12.2026 „Displaced“ (Robert Ruth, Epidemic, 110 BPM, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9, Datei `wirecard/sfx/epidemic/music_displaced.48k.wav`), am 19.12.2026 bestätigt als „die Musik, die ich immer nehme“. Davor war es „Radar Focus“ (Blue Saga, 100 BPM). Damit die Musik auf dem Handy hörbar bleibt: Sub-Bass um etwa 8 dB absenken, den Anteil über 250 Hz 22 dB unter die Stimme legen, nur sanft ducken (etwa −5 dB). Wird es zu laut, die Effekte leiser machen, nicht die Musik (Referenz `kit/mix.py`, `merz/audio_full.py`). Lautheit −14 LUFS, Ausgabe als FLAC.
 - Musik passend zum Thema zur Auswahl stellen (zwei bis drei Hörproben mit Stimme). Beim Israel-Video hat der Nutzer erst Musik im Nachrichten-Stil gewählt („Bulletin World“ von Out To The World), dann aber andere Musik gewünscht, die nicht nach Nachrichten klingen muss (11.12.2026). Eine andere Musik wird über `Mix(…, files={'music': …})` in `kit/mix.py` eingebunden (Referenz `israel/audio_israel.py`).
 - **Epidemic ohne Connector (seit 19.12.2026):** Der Connector meldet beim Download „FORBIDDEN“. Mit dem API-Schlüssel des Nutzers geht es über `node kit/epidemic.mjs` (`sfx "<begriff>"` sucht, `get <id> <ordner>` lädt, `call <Werkzeug> '<json>'` für Musik mit `SearchRecordings` und `DownloadRecording`). Der Schlüssel liegt nur auf dem PC in `~/.function-secrets/epidemic_key` und kommt nie ins Repository oder in den Chat.
