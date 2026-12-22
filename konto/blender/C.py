@@ -1,12 +1,19 @@
 # Stil C „Tresorgang“: symmetrischer Gang aus Schließfächern; die Kamera gleitet hindurch, Fächer öffnen sich, eines leuchtet golden (Loop-fähig)
 from kzlib import *
 DUR = 6.4; W2 = 1.22; FB, FH = .62, .44; NZ = 6; Z1 = .30; NY = 44; Y0 = -4.0        # halbe Gangbreite, Fachbreite, -höhe
+# Farbwelten: Türen (5), Rahmen, Fachinneres, helle Flächen, Boden hell/dunkel (Anteile), Metall, Licht oben
+FARBE = os.environ.get('FARBE', 'nachtblau'); PAL = {
+    'rosa': (('#e8817f', '#ec9486', '#e2757c', '#f0ab95', '#d9697a'), '#a9525c', '#6d2f39', '#fbe9da', (.97, .90, .84), (.56, .13, .19), '#d8a648', (1, .95, .90)),
+    'nachtblau': (('#23458f', '#2b52a3', '#1d3b7e', '#3762b4', '#19326d'), '#12224c', '#0d1738', '#f3ead9', (.95, .91, .83), (.06, .11, .27), '#e0ab45', (1, .95, .88)),
+    'smaragd': (('#1f7a5c', '#2a8d6b', '#186a50', '#3b9f7b', '#145a46'), '#0d3d30', '#0a2a22', '#f4ecd8', (.95, .92, .82), (.04, .23, .17), '#e0ab45', (1, .95, .87)),
+    'graphit': (('#3b3f47', '#454a53', '#31353c', '#525862', '#2a2d33'), '#17191d', '#121316', '#e9e7e2', (.92, .91, .88), (.075, .08, .09), '#e3b04a', (1, .96, .90))}
 def build(w, h, spp):
+    TU, RA, IN, HE, B1, B2, ME, LI = PAL[FARBE]
     s = reset(w, h, spp); s.cycles.max_bounces = 6; s.cycles.diffuse_bounces = 3; r = np.random.RandomState(11); s.view_settings.look = 'AgX - Medium High Contrast'
-    farb = [mat(f'f{i}', c, .34, coat=.5, coat_rough=.12) for i, c in enumerate(('#e8817f', '#ec9486', '#e2757c', '#f0ab95', '#d9697a'))]; rahm = mat('rahm', '#a9525c', .5, coat=.2); messing = mat('messing', '#d8a648', .24, 1.); innen = mat('innen', '#6d2f39', .7); creme = mat('creme', '#fbe9da', .45, coat=.25); staub = mat('staub', '#d8c8b6', .95); gold = mat('gold', '#f4b52e', .30, 1.); dun = mat('dun', '#2a1c22', .5)
+    farb = [mat(f'f{i}', c, .34, coat=.5, coat_rough=.12) for i, c in enumerate(TU)]; rahm = mat('rahm', RA, .5, coat=.2); messing = mat('messing', ME, .24, 1.); innen = mat('innen', IN, .7); creme = mat('creme', HE, .45, coat=.25); staub = mat('staub', '#d8c8b6', .95); gold = mat('gold', '#f4b52e', .30, 1.); dun = mat('dun', '#2a1c22', .5)
     # ---- Boden: Schachbrett aus Marmor, Decke gewölbt mit Lichtbändern ----
     S = 1024; g = np.zeros((S, S, 3)); y, x = np.mgrid[0:S, 0:S]; ch = ((x // (S//2) + y // (S//2)) % 2)[..., None]; ader = gaussian_filter(r.randn(S, S), 22, mode='wrap'); ader = np.exp(-np.abs(ader / ader.std()) * 9)[..., None]
-    g = np.where(ch, np.array([.97, .90, .84]), np.array([.56, .13, .19])) * (1 - .22 * ader * ch) + .10 * ader * (1 - ch); fuge = ((x % (S//2) < 3) | (y % (S//2) < 3))[..., None]; g = np.where(fuge, .45 * g, g)
+    g = np.where(ch, np.array(B1), np.array(B2)) * (1 - .22 * ader * ch) + .10 * ader * (1 - ch); fuge = ((x % (S//2) < 3) | (y % (S//2) < 3))[..., None]; g = np.where(fuge, .45 * g, g)
     fm = bpy.data.materials.new('boden'); nt, b = nodes(fm); ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = img_to_blender(np.clip(g, 0, 1), 'schach'); tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); k = 1 / (2 * W2 / 3); mp.inputs['Scale'].default_value = (k / 1., k / 1., 1); mp.inputs['Location'].default_value = (.25, 0, 0); nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], ti.inputs[0]); nt.links.new(ti.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .12; b.inputs['Coat Weight'].default_value = .7; b.inputs['Coat Roughness'].default_value = .03
     YE = Y0 + NY * FB; me = bpy.data.meshes.new('bo'); me.from_pydata([(-W2, Y0, 0), (W2, Y0, 0), (W2, YE, 0), (-W2, YE, 0)], [], [(0, 1, 2, 3)]); me.materials.append(fm); link(bpy.data.objects.new('bo', me))
     HT = Z1 + NZ * FH; n = 28; v = []; 
@@ -60,8 +67,12 @@ def build(w, h, spp):
     for (sd, iy, iz), (t0, wh) in OFF.items():
         c = fach(sd, iy, iz); kasten(c, sd, innen); fz = c.z - FH/2 + .021; xb = c.x + sd * .20
         if wh == 'gold':
-            for q in range(150):      # Haufen: Höhe fällt zur Seite ab
-                yy = r.uniform(-.24, .24); xx = r.uniform(.03, .46); hh = .20 * (1 - (yy / .30) ** 2) * (.45 + .55 * min(1, xx / .25)); muenze((c.x + sd * xx, c.y + yy, fz + .012 + hh * (q / 150) ** .6), (r.normal(0, .35) - .0, r.normal(0, .30) - sd * .45 * (q > 60), r.uniform(0, 6.28)))
+            G = .006; nx, ny = 86, 94; H_ = np.zeros((nx, ny)); gx, gy = np.meshgrid(np.arange(nx) * G + .015, np.arange(ny) * G - .279, indexing='ij'); R_, TH = .058, .0163      # Haufen: jede Münze legt sich auf die Fläche unter ihr
+            for q in range(420):
+                xx = r.uniform(.075, .47); yy = r.uniform(-.215, .222); mk = (gx - xx) ** 2 + (gy - yy) ** 2 < R_ ** 2; A = np.stack([gx[mk] - xx, gy[mk] - yy, np.ones(mk.sum())], 1); ab = np.linalg.lstsq(A, H_[mk], rcond=None)[0]; tl = math.hypot(ab[0], ab[1]); k_ = min(1, .75 / max(tl, 1e-6)); a_, b_ = ab[0] * k_, ab[1] * k_
+                z0 = np.percentile(H_[mk] - a_ * A[:, 0] - b_ * A[:, 1], 88)
+                if z0 > .19 * max(0, 1 - ((yy - .03) / .25) ** 2) * min(1, .25 + xx / .26): continue      # Kegel: vorn und an den Seiten flach, hinten hoch
+                H_[mk] = np.maximum(H_[mk], z0 + a_ * A[:, 0] + b_ * A[:, 1] + TH); n_ = Vector((-a_ * sd, -b_, 1)).normalized(); e_ = n_.to_track_quat('Z', 'Y').to_matrix() @ Matrix.Rotation(r.uniform(0, 6.28), 3, 'Z'); muenze(Vector((c.x + sd * xx, c.y + yy, fz + z0)) + n_ * TH / 2, e_.to_euler())
             for q in range(7): muenze((c.x + sd * .06, c.y - .19, fz + .009 + q * .0165), (0, 0, r.uniform(0, 6)))
         elif wh == 'haus':
             box('hw', (.20, .24, .16), (xb, c.y, fz + .08), creme, .006); me = bpy.data.meshes.new('d'); me.from_pydata([(-.12, -.15, 0), (-.12, .15, 0), (-.12, 0, .12), (.12, -.15, 0), (.12, .15, 0), (.12, 0, .12)], [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)]); me.materials.append(farb[4]); link(bpy.data.objects.new('d', me)).location = (xb, c.y, fz + .16); [box('f', (.01, .05, .06), (xb - sd * .102, c.y + q, fz + .09), messing) for q in (-.06, .06)]
@@ -74,7 +85,7 @@ def build(w, h, spp):
     GC = fach(*GO); gl = bpy.data.lights.new('gl', 'POINT'); gl.color = (1, .70, .28); gl.shadow_soft_size = .10; go = link(bpy.data.objects.new('gl', gl)); go.location = GC + Vector((-.32, 0, .02)); go.visible_glossy = False
     # ---- Stirnwand weit hinten: runde Tresortür ----
     box('ew', (2 * W2, .1, 5), (0, YE, 2), creme); world(None, .30, color='#fff0ea')
-    for q in range(4): o = area('decke', (0, Y0 + 3.5 + q * 6.6, HT + .42), (0, Y0 + 3.5 + q * 6.6, 0), 1.7, 105, (1, .95, .90), size_y=6.4); o.visible_camera = False; o.visible_glossy = False
+    for q in range(4): o = area('decke', (0, Y0 + 3.5 + q * 6.6, HT + .42), (0, Y0 + 3.5 + q * 6.6, 0), 1.7, 105 if FARBE == 'rosa' else 130, LI, size_y=6.4); o.visible_camera = False; o.visible_glossy = False
     for q in range(3): o = area('unten', (0, Y0 + 3 + q * 7, .02), (0, Y0 + 3 + q * 7, 3), 2.0, 18, (1, .90, .86), size_y=6.8); o.visible_camera = False; o.visible_glossy = False
     cam = camera(23, 1.6)
     def pose(t):

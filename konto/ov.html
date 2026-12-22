@@ -29,7 +29,7 @@ const C = {
  B: { c: '5,40,46', a: [.58, .80], m: .72, src: 'Quelle: ING, DKB · Modell vereinfacht',
   blocks: [{ k: 't', a: -1, b: 2.36, h: 'Dein Konto weiß es nicht' }, { k: 't', a: 2.56, b: 99, h: 'Das Geld rollt weiter<small>bis jemand die Aufträge stoppt</small>' }],
   sub: [[-.2, 2.46, 'Dein Konto merkt nicht, dass du tot bist.'], [2.52, 4.28, 'Das Geld rollt einfach weiter,'], [4.32, 99, 'Monat für Monat.']] },
- C: { c: '74,14,26', a: [.62, .84], m: .74, src: 'Quelle: ZDF · grobe Schätzungen · Modell vereinfacht',
+ C: { c: '8,16,44', a: [.62, .84], m: .74, src: 'Quelle: ZDF · grobe Schätzungen · Modell vereinfacht',
   blocks: [{ k: 't', a: -1, b: 3.72, h: 'Milliarden, nach denen niemand fragt' }, { k: 'n', a: 3.90, b: 99, h: '2 bis 9<i class="r">Mrd. €</i><small>liegen auf vergessenen Konten</small>' }],
   sub: [[-.2, 1.94, 'Auf deutschen Banken liegen Milliarden,'], [1.98, 3.80, 'nach denen niemand mehr fragt.'], [3.84, 99, 'Vielleicht gehört ein Teil davon deiner Familie.']] } };
 const P = new URLSearchParams(location.search), S = C[P.get('c') || 'A'], $ = i => document.getElementById(i);
