@@ -1,6 +1,7 @@
 // Blender-Videos auf dem PC rendern (wird von render-pc.mjs gestartet, wenn in <ordner>/render.json ein Block "blender" steht).
 //   "blender": { "cwd": "konto/blender", "pattern": "f%04d.png", "procs": 2, "env": { "FPS": "50" },
 //                "cmds": [["voll50.py", "8", "{OUT}", "0", "400"], …], "overlay": { "script": "konto/ov.mjs", "scene": "V" } }
+//   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
 // Ablauf: Python 3.13 suchen → eigene Umgebung mit bpy (Blender als Python-Modul) anlegen → Grafikkarte testen → Bilder rendern
 // (vorhandene werden übersprungen, ein Abbruch kostet also nichts) → Textebene → Zusammensetzen mit Ton.
 import {spawn, spawnSync} from 'node:child_process';
@@ -38,6 +39,13 @@ function umgebung(fail) {   // eigene Python-Umgebung außerhalb des Projekts
   return py;
 }
 
+function filterBereit(py) {   // OpenCV für den Zeitfilter
+  const ok = () => spawnSync(py, ['-c', 'import cv2, numpy'], {stdio: 'ignore'}).status === 0;
+  if (ok()) return true;
+  console.log('▶ Lade den Rauschfilter (nur beim ersten Mal) …');
+  spawnSync(py, ['-m', 'pip', 'install', '--disable-pip-version-check', '-q', 'opencv-python-headless'], {stdio: 'inherit'}); return ok();
+}
+
 function grafik(ROOT, py) {   // schnellste Karte, die wirklich ein richtiges Bild liefert
   if (process.env.FUNCTION_GPU !== undefined) return process.env.FUNCTION_GPU;
   console.log('▶ Teste die Grafikkarte (beim ersten Mal bis zu ein paar Minuten) …');
@@ -56,7 +64,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const quellen = [...fs.readdirSync(cwd).filter(f => /\.(py|json|npy)$/.test(f)).map(f => path.join(cwd, f)), path.join(ROOT, folder, 'ov.html'), ...job.audio.map(a => path.join(ROOT, folder, a.file))];
   // Fingerabdruck der Quellen: ändert sich die Szene, werden alle Bilder neu gerendert
   const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); const szene = h.digest('hex').slice(0, 10);
-  const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); const alles = h2.digest('hex') + szene;
+  const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); h2.update(String(B.filter || 0)); const alles = h2.digest('hex') + szene;
   const stampF = path.join(OUT, job.name + '.stamp.json'), stamp = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {};
   if (stamp.alles === alles && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
   const BI = path.join(OUT, `bilder_${szene}`), OV = path.join(OUT, 'text'); fs.mkdirSync(BI, {recursive: true});
@@ -64,7 +72,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const name = n => path.join(BI, B.pattern.replace('%04d', String(n).padStart(4, '0')));
   const da = n => { try { return fs.statSync(name(n)).size > 5000; } catch { return false; } };
   const zahl = () => { let k = 0; for (let n = 0; n < N; n++) if (da(n)) k++; return k; };
-  const frei = fs.statfsSync(OUT); const gb = frei.bavail * frei.bsize / 1e9, brauch = (N - zahl()) * 4e-3 + 2;
+  const frei = fs.statfsSync(OUT); const gb = frei.bavail * frei.bsize / 1e9, brauch = (N - zahl() + (B.filter ? N : 0)) * 3e-3 + 2;
   if (gb < brauch) fail(`Auf der Festplatte sind nur ${gb.toFixed(0)} GB frei, gebraucht werden etwa ${brauch.toFixed(0)} GB.`);
   const py = umgebung(fail); let gpu = grafik(ROOT, py);
 
@@ -86,16 +94,29 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   }
   if (zahl() < N) { const z = fs.readFileSync(path.join(OUT, 'blender.log'), 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Es fehlen ${N - zahl()} Bilder. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
 
+  // ---- Zeitfilter gegen „kochendes“ Restrauschen ----
+  let bilder = path.join(BI, B.pattern);
+  if (B.filter) {
+    if (!filterBereit(py)) console.log('  Hinweis: Der Rauschfilter ließ sich nicht laden, das Video entsteht ohne ihn.');
+    else {
+      const FI = path.join(OUT, 'gefiltert'), K = Math.max(1, Math.min(8, os.cpus().length - 1)), t0 = Date.now(); fs.rmSync(FI, {recursive: true, force: true}); fs.mkdirSync(FI, {recursive: true});
+      console.log('▶ Entferne das Restrauschen …'); const uhr = setInterval(() => process.stdout.write(`\r  ${fs.readdirSync(FI).length}/${N} Bilder        `), 3000), flog = fs.openSync(path.join(OUT, 'filter.log'), 'w');
+      const r = await Promise.all(Array.from({length: K}, (_, i) => warte(spawn(py, [path.join(ROOT, 'kit', 'zeitfilter.py'), bilder, path.join(FI, B.pattern), String(N), String(B.filter), String(Math.round(i * N / K)), String(Math.round((i + 1) * N / K)), '--schleife'], {stdio: ['ignore', flog, flog], env: {...process.env, PYTHONUTF8: '1'}}))));
+      clearInterval(uhr); fs.closeSync(flog); const da2 = fs.readdirSync(FI).length; process.stdout.write(`\r  ${da2}/${N} Bilder in ${minuten(Date.now() - t0)}        \n`);
+      if (r.some(c => c !== 0) || da2 < N) console.log('  Hinweis: Der Rauschfilter ist nicht durchgelaufen, das Video entsteht ohne ihn.'); else bilder = path.join(FI, B.pattern);
+    }
+  }
+
   // ---- Textebene (Untertitel, Titel, Quellen) und Zusammensetzen ----
   console.log('▶ Schreibe die Textebene …'); fs.rmSync(OV, {recursive: true, force: true});
   if (await warte(spawn(process.execPath, [path.join(ROOT, B.overlay.script), B.overlay.scene, OV, String(N), String(FPS)], {cwd: ROOT, stdio: 'inherit', env: {...process.env, OVBASE: base}})) !== 0) fail('Die Textebene hat nicht geklappt.');
   console.log('▶ Setze das Video zusammen …');
   for (const [i, a] of job.audio.entries()) {
-    const r = await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(BI, B.pattern), '-framerate', String(FPS), '-i', path.join(OV, 'o%04d.png'), '-i', path.join(ROOT, folder, a.file),
+    const r = await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', bilder, '-framerate', String(FPS), '-i', path.join(OV, 'o%04d.png'), '-i', path.join(ROOT, folder, a.file),
       '-filter_complex', '[0]scale=1080:1920:flags=lanczos,setsar=1[a];[a][1]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', String(N), '-t', (N / FPS).toFixed(4), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(cfg.crf || 16),
       '-profile:v', 'high', '-level', '4.2', '-r', String(FPS), '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
     if (r !== 0) fail('Das Zusammensetzen hat nicht geklappt.');
   }
-  fs.writeFileSync(stampF, JSON.stringify({alles, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true});
+  fs.writeFileSync(stampF, JSON.stringify({alles, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'gefiltert'), {recursive: true, force: true});
   console.log(`✔ ${job.name} fertig`); uploadNow(outs, job.name); return outs;
 }

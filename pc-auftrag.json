@@ -1,5 +1,15 @@
 {
-  "title": "Die ungewöhnlichsten Kennzeichen (Blender mit der Grafikkarte, 50 fps, 52,4 s, Musik Displaced)",
-  "folder": "kennzeichen",
-  "task": "render"
+  "title": "Kennzeichen (50 fps) und Dein Konto nach dem Tod (50 fps)",
+  "queue": [
+    {
+      "title": "Die ungewöhnlichsten Kennzeichen (52,4 s, 50 fps)",
+      "folder": "kennzeichen",
+      "task": "render"
+    },
+    {
+      "title": "Dein Konto nach dem Tod (52,4 s, 50 fps)",
+      "folder": "konto",
+      "task": "render"
+    }
+  ]
 }
