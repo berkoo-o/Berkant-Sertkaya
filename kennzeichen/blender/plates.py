@@ -58,12 +58,13 @@ def holes(im, w, h):
     d = ImageDraw.Draw(im)
     for x in (w*.2, w*.8):
         for y in (9.5, h-9.5): d.rounded_rectangle([(x-7)*PX, (y-2.6)*PX, (x+7)*PX, (y+2.6)*PX], radius=2.6*PX, fill=(52, 54, 60))
-def newyork(w=305, h=152):
+def newyork(w=305, h=152, word='BLANK'):
     im, mk = canvas(w, h, '#f7f7f4'); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w*PX, 33*PX], fill=hexrgb('#16306b')); d.rectangle([0, 33*PX, w*PX, 35.5*PX], fill=hexrgb('#e3a51a'))
     d.rectangle([0, 128*PX, w*PX, h*PX], fill=hexrgb('#16306b')); d.rectangle([0, 125.5*PX, w*PX, 128*PX], fill=hexrgb('#e3a51a'))
     center(im, mk, w/2, 18, 'NEW YORK', capfont('font_Overpass.ttf', 15, 800), '#ffffff', emb=False, track=3); center(im, mk, w/2, 140, 'EXCELSIOR', capfont('font_Overpass.ttf', 9, 800), '#ffffff', emb=False, track=3)
-    center(im, mk, w/2, 81, 'BLANK', capfont('font_BarlowCondensed-SemiBold.ttf', 66), '#16306b', track=8); return im, mk
+    center(im, mk, w/2, 81, word, capfont('font_BarlowCondensed-SemiBold.ttf', 66), '#16306b', track=8); return im, mk
+def knalb(): return newyork(word='KNALB')
 def japan(w=330, h=165):
     im, mk = canvas(w, h, '#fbfbf7'); g = '#0a7a3c'
     center(im, mk, w/2, 31, '品川 330', capfont('font_MPLUS1p-Bold.ttf', 31, None, '品'), g); center(im, mk, 34, 105, 'さ', capfont('font_MPLUS1p-Bold.ttf', 30, None, 'さ'), g)
@@ -107,7 +108,7 @@ def bear(w=310, h=160):
 def bearplate(w=340, h=178):
     im, mk, poly = bear(); im2, mk2 = canvas(w, h, '#1c4f9c'); a = np.linspace(0, 1, h*PX)[:, None, None]; bg = np.array(hexrgb('#2a6fc4'))*(1-a) + np.array(hexrgb('#123a78'))*a; im2 = Image.fromarray(np.repeat(bg, w*PX, 1).astype(np.uint8))
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon([((x+155)*PX, (y+80)*PX) for x, y in poly], fill=255); o = ((w-310)//2*PX, (h-160)//2*PX); im2.paste(im, o, m); mk2.paste(m, o); return im2, mk2
-ALL = dict(bear=bearplate, dubai=dubai, zurich=zurich, bundeswehr=bundeswehr, california=california, newyork=newyork, japan=japan, bund01=bund01)
+ALL = dict(bear=bearplate, dubai=dubai, zurich=zurich, bundeswehr=bundeswehr, california=california, newyork=newyork, knalb=knalb, japan=japan, bund01=bund01)
 if __name__ == '__main__':
     os.makedirs('pl', exist_ok=True); T = []
     for n, f in ALL.items(): im, mk = f(); T.append(im)

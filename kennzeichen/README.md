@@ -1,4 +1,13 @@
-# Die ungewöhnlichsten Kennzeichen: Stiltests in Blender (Stand 21.12.2026)
+# Die ungewöhnlichsten Kennzeichen (Blender, Stand 22.12.2026)
+
+## Ganzes Video (Stil C „Domino“, Loop)
+
+- `blender/voll.py`: Einstieg aus `C.py`, dann KNALB, sechs Inseln, P 7 und zurück zum ersten Bild. Videobild v = Blender-Bild v + 5, das Video läuft von Blender-Bild 5 bis 1575, Bild 1576 gleicht Bild 5.
+- Rendern: `venv/bin/python voll.py 810 6 vC 5 1576` (vorhandene Bilder werden übersprungen; Zettel vor der Linse, Bild 470 bis 487, mit 16 statt 6 Abtastungen). Einzelbilder: `voll.py 270 6 test still 17.6 33.1`.
+- Text: `node ov.mjs V <ordner> 1571`, Ton: `python3 audio_kennzeichen.py`, Zusammenbau wie in `comp.sh`.
+- Thumbnail-Motiv: `venv/bin/python thumb.py 1800 48 kennzeichen_welt.png`.
+
+## Stiltests (21.12.2026)
 
 Die drei Stiltests sind mit Blender 5.3 (Cycles, Pfadverfolgung) gerendert, nicht mit Three.js. Blender läuft in der Cloud als Python-Modul: `python3.13 -m venv venv && venv/bin/pip install bpy numpy scipy pillow`.
 

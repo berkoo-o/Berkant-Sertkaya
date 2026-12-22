@@ -17,7 +17,7 @@ def build(w, h, spp):
     s = reset(w, h, spp); r = np.random.RandomState(3)
     # Boden: endlose Fläche in Koralle/Türkis, Straße als Band
     ground = mat('ground', '#22b8b0', .62, coat=.1); road = mat('road', '#ff8a5c', .55, coat=.15); white = mat('white', '#fff6e6', .5, coat=.2); box('ground', (160, 160, .4), (0, 30, -.2), ground)
-    def ribbon(name, half0, half1, z, m, a=-16, b=46, dash=None):
+    def ribbon(name, half0, half1, z, m, a=-5.0, b=46, dash=None):
         S = np.arange(a, b, .25); v = []; f = []
         if dash:
             for q in np.arange(a, b, dash[0] + dash[1]):
@@ -143,4 +143,4 @@ def build(w, h, spp):
         for o in WH + [z[0] for z in ZT]: o.keyframe_insert('rotation_euler', frame=f)
         for z in ZT: z[0].keyframe_insert('location', frame=f)
         cam.data.dof.keyframe_insert('focus_distance', frame=f)
-    pose.keys = keys; return pose
+    pose.keys = keys; pose.env = dict(locals()); return pose
