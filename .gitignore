@@ -33,3 +33,5 @@ konto/sfx/
 
 # Python-Zwischenspeicher
 __pycache__/
+gruene/sfx/
+symbole/sfx/
