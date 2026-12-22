@@ -147,6 +147,8 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 | **So viel Geld verballert Deutschland an Silvester** (47,3 s) | `silvester/` | Fertig, auf TikTok viral gegangen. | `silvester/renders/Silvester_mit_Musik.mp4` |
 | **Glühwein: Wie viel von 5 € bleibt am Stand?** (58,4 s) | `gluehwein/` | Fertig (Weihnachtsmarkt in der Schneekugel). | `gluehwein/renders/Gluehwein_mit_Musik.mp4` |
 | **Dein Gutschein läuft ab** (30 s) | `gutschein/` | Fertig. | `upload/Gutschein/` |
+| **Die ungewöhnlichsten Kennzeichen** (52,4 s) | `kennzeichen/` | **Fertig** (22.12.2026): Spielzeugwelt aus Blender (Cycles, in der Cloud gerendert), erstes Video ohne Outro und mit nahtlosem Loop. Anleitung `kennzeichen/README.md`. | `kennzeichen/renders/Kennzeichen_mit_Musik.mp4` |
+| **Dein Konto nach dem Tod** | `konto/` | **In Arbeit.** Drei bewegte Stiltests (A Lebenslinie, B Münzbahn, C Tresorgang), Drehbuch-Entwurf mit Faktencheck. Es fehlt die Wahl von Stil und Hook. | – |
 
 Thumbnail und Texte liegen bei jedem Video in `<ordner>/social/`.
 

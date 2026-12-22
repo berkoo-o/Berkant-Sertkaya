@@ -267,7 +267,7 @@ def build(w, h, spp):
         # ---- Strafzettel ----
         k1 = s5(7.85, 8.85, t); u = cl((t - 10.50) / 1.05); ue = u * u * (3 - 2 * u); hp = Vector((2.6, -4.2, 6.2)).lerp(Vector((-.88, -3.62, 1.06)), k1); hp += Vector((.05 * math.sin(t * 1.9), 0, .035 * math.sin(t * 2.6))) * k1
         if u > 0: hp = Vector((lerp(hp.x, .3, ue), lerp(hp.y, 2.3, ue), lerp(hp.z, .07, ue * ue) + 4 * 3.35 * ue * (1 - ue)))
-        hero.location = LW(*hp); hero.rotation_euler = (lerp(lerp(1.9, 1.02, k1), .0, s5(.35, 1, u)) + .05 * math.sin(t * 2.2) * k1 * (1 - u) + 1.1 * math.sin(math.pi * u), .5 * (1 - k1) + .05 * math.sin(t * 1.6) * (1 - u), -la + .7 * (1 - k1) + 1.2 * ue)
+        hero.location = LW(*hp) if t > 4 else (0, 0, -40); hero.rotation_euler = (lerp(lerp(1.9, 1.02, k1), .0, s5(.35, 1, u)) + .05 * math.sin(t * 2.2) * k1 * (1 - u) + 1.1 * math.sin(math.pi * u), .5 * (1 - k1) + .05 * math.sin(t * 1.6) * (1 - u), -la + .7 * (1 - k1) + 1.2 * ue)
         kr = ss(9.46, 9.62, t); fr.scale = (lerp(.001, 1, kr) * (1 + .35 * math.sin(math.pi * cl((t - 9.46) / .34)) + .06 * math.sin(math.pi * cl((t - 9.96) / .3))),) * 3 if kr > 0 else (.001,) * 3
         for o, a, t0, tx_, ty_, ph in STR:
             u = cl((t - t0) / .95); v = u * u * (3 - 2 * u); o.location = LW(lerp(a * 1.7, tx_, v), lerp(-7.9, ty_, v), lerp(.4, .06, v) + 4 * 3.1 * v * (1 - v)); o.rotation_euler = (5.0 * v * (1 - v) + ph[0] * (1 - v), 2.2 * math.sin(3 * v + ph[1]) * (1 - v), ph[2] + 2 * v)
