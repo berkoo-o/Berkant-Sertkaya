@@ -64,7 +64,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 4. **Szene bauen:** Claude baut die Szene in 3D (Three.js) mit Kamerafahrt, Animationen, Titeln, Untertiteln und nahtlosem Loop (kein Outro mehr).
 5. **Ton:** Musik „Displaced“ (seit 17.12.2026, davor „Radar Focus“) und Geräusche von Epidemic (zurzeit gesperrt, dann Soundza), gemischt auf −14 LUFS.
 6. **Prüfung:** Claude sieht das ganze Video alle 0,3 Sekunden als Kontaktbogen durch, prüft Bild für Bild auf Sprünge und lässt zwei bis drei Prüf-Agenten laufen (Hook und Viralität, Animationsfehler, Kamera, Übergänge und Symmetrie). Fehler werden behoben, bevor du die Vorschau bekommst.
-7. **Rendern:** Erst nach deinem „Go“. Claude trägt den Auftrag in `pc-auftrag.json` ein (60 fps). Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir.
+7. **Rendern:** Erst nach deinem „Go“. Claude trägt den Auftrag in `pc-auftrag.json` ein (60 fps). Du klickst doppelt auf „function. rendern“. Dein PC rendert und lädt das Video hoch, Claude merkt das, prüft das fertige Video und schickt es dir. Bleibt das Fenster danach offen, schaut es alle zwei Minuten nach einem neuen Auftrag und startet ihn von selbst (seit 22.12.2026, `render-pc.mjs`; ein Auftrag gilt als neu, sobald sich `pc-auftrag.json` ändert, auch nach einem Fehler).
 8. **Thumbnail und Texte:** Beides bekommst du in den Chat.
 
 **Bei Korrekturen** wird nur die betroffene Stelle neu gerendert und eingesetzt, nicht das ganze Video.

@@ -33,22 +33,35 @@ const fail = msg => { console.error('\n✖ ' + msg + '\n'); process.exit(1); };
 // Ohne Angaben (Doppelklick auf „Video rendern.cmd“) gilt der aktuelle Auftrag aus pc-auftrag.json.
 let [, , folder, task = 'render'] = process.argv;
 if (!folder || folder === 'auto') {
-  const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'pc-auftrag.json'), 'utf8'));
+  const lies = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'pc-auftrag.json'), 'utf8'));
+  const git = (...a) => spawnSync('git', a, {cwd: ROOT, encoding: 'utf8'});
+  const a = lies();
   // Pause: "pause": "Grund" – es gibt gerade nichts zu rendern
-  if (a.pause) { console.log(`\n▶ Gerade gibt es keinen Render-Auftrag (${a.pause}). Claude sagt dir Bescheid, sobald es wieder etwas zu rendern gibt.`); process.exit(0); }
-  // mehrere Videos nacheinander: "queue": [ { "folder": "blackfriday" }, { "folder": "brutto", "task": "render" } ]
-  if (Array.isArray(a.queue) && a.queue.length) {
-    console.log(`▶ Aktueller Auftrag: ${a.title || a.queue.map(q => q.folder).join(' + ')}`);
-    let bad = 0;
-    for (const [i, q] of a.queue.entries()) {
-      console.log(`\n━━━ Video ${i + 1} von ${a.queue.length}: ${q.title || q.folder} ━━━`);
+  if (a.pause) console.log(`\n▶ Gerade gibt es keinen Render-Auftrag (${a.pause}).`);
+  else {
+    // ein Video ("folder"/"task") oder mehrere nacheinander: "queue": [ { "folder": "blackfriday" }, { "folder": "brutto", "task": "render" } ]
+    const liste = Array.isArray(a.queue) && a.queue.length ? a.queue : [a];
+    console.log(`▶ Aktueller Auftrag: ${a.title || liste.map(q => q.folder).join(' + ')}`);
+    for (const [i, q] of liste.entries()) {
+      if (liste.length > 1) console.log(`\n━━━ Video ${i + 1} von ${liste.length}: ${q.title || q.folder} ━━━`);
       const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), q.folder, q.task || 'render'], {cwd: ROOT, stdio: 'inherit'});
-      if (r.status !== 0) { bad++; console.log(`✖ ${q.title || q.folder} hat nicht geklappt, mache mit dem nächsten Video weiter.`); }
+      if (r.status !== 0) console.log(`✖ ${q.title || q.folder} hat nicht geklappt. Bitte ein Foto von diesem Fenster schicken.`);
     }
-    process.exit(bad ? 1 : 0);
   }
-  folder = a.folder; task = a.task || 'render';
-  console.log(`▶ Aktueller Auftrag: ${a.title || folder + ' / ' + task}`);
+  if (process.env.FUNCTION_EINMAL) process.exit(0);
+  // Danach wartet das Fenster auf den nächsten Auftrag: Ändert sich pc-auftrag.json auf GitHub, geht es von selbst weiter.
+  const branch = (git('rev-parse', '--abbrev-ref', 'HEAD').stdout || '').trim() || 'claude/nice-galileo-neyrpn', glatt = t => (t || '').replace(/\s+/g, ' ').trim();
+  const alt = glatt(fs.readFileSync(path.join(ROOT, 'pc-auftrag.json'), 'utf8')), pauseMs = +process.env.FUNCTION_WARTE || 120000;
+  console.log('\n▶ Lass dieses Fenster offen: Ich schaue alle zwei Minuten nach einem neuen Auftrag und starte ihn von selbst.\n  Zum Beenden das Fenster einfach schließen.');
+  for (;;) {
+    await new Promise(ok => setTimeout(ok, pauseMs));
+    if (git('fetch', '-q', 'origin', branch).status !== 0) continue;   // gerade kein Internet
+    const z = git('show', 'FETCH_HEAD:pc-auftrag.json'); if (z.status !== 0 || glatt(z.stdout) === alt) continue;
+    console.log(`\n▶ Neuer Auftrag (${new Date().toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})} Uhr), hole den neuesten Stand …`);
+    git('pull', '--no-rebase', '--no-edit', 'origin', branch);
+    if (glatt(fs.readFileSync(path.join(ROOT, 'pc-auftrag.json'), 'utf8')) === alt) { console.log('✖ Der neueste Stand konnte nicht geladen werden, ich versuche es gleich noch einmal.'); continue; }
+    process.exit(spawnSync(process.execPath, [fileURLToPath(import.meta.url)], {cwd: ROOT, stdio: 'inherit'}).status ?? 1);   // frisch starten, damit auch neue Skripte gelten
+  }
 }
 const sec = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
 
