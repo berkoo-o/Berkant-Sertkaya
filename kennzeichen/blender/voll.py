@@ -32,7 +32,7 @@ def usphere(rad, loc, m, sc=(1, 1, 1)):
     o = _obj('sph', _SP[k], loc); o.scale = [rad * q for q in sc]; return o
 def build(w, h, spp):
     T0 = time.time(); p0 = C.build(w, h, spp); print('Einstieg', round(time.time() - T0, 1), flush=True); E = p0.env; s = bpy.context.scene; cam = E['cam']; B = E['B']; r = np.random.RandomState(77); sphere = usphere; _SP.clear(); greens = E['greens']; trunk = E['trunk']; white = E['white']; Q = []   # Q: alles, was sich zusätzlich bewegt
-    c = s.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'; c.max_bounces = 4; c.diffuse_bounces = 2; c.adaptive_threshold = .03; c.transparent_max_bounces = 14
+    c = s.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_input_passes = 'RGB_ALBEDO'; c.denoising_quality = 'BALANCED'; c.max_bounces = 4; c.diffuse_bounces = 2; c.adaptive_threshold = .03; c.transparent_max_bounces = 14
     lx, ly, la = E['lx'], E['ly'], E['la']; ca, sa = math.cos(la), math.sin(la)
     LW = lambda a, f, z: Vector((lx + a * ca + f * sa, ly - a * sa + f * ca, z))      # rechts, vorwärts, hoch vom BLANK-Stein aus
     g2 = box('ground2', (160, 160, .4), (0, -130, -.2), E['ground'])
