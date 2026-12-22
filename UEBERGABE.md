@@ -148,7 +148,7 @@ copy /b Datei.mp4.part01 + Datei.mp4.part02 Datei.mp4
 | **Glühwein: Wie viel von 5 € bleibt am Stand?** (58,4 s) | `gluehwein/` | Fertig (Weihnachtsmarkt in der Schneekugel). | `gluehwein/renders/Gluehwein_mit_Musik.mp4` |
 | **Dein Gutschein läuft ab** (30 s) | `gutschein/` | Fertig. | `upload/Gutschein/` |
 | **Die ungewöhnlichsten Kennzeichen** (52,4 s) | `kennzeichen/` | **Fertig** (22.12.2026): Spielzeugwelt aus Blender (Cycles, in der Cloud gerendert), erstes Video ohne Outro und mit nahtlosem Loop. Anleitung `kennzeichen/README.md`. | `kennzeichen/renders/Kennzeichen_mit_Musik.mp4` |
-| **Dein Konto nach dem Tod** (52,4 s) | `konto/` | **In Arbeit.** Stil „Tresorgang“ in Grün, ganzes Video in Blender gebaut (Szene, Text, Ton, Drehbuch, Texte). Es fehlen Prüf-Agenten, Vorschau, „Go“, Render und Thumbnail. | – |
+| **Dein Konto nach dem Tod** (52,4 s) | `konto/` | **In Arbeit.** Stil „Tresorgang“ in Grün, ganzes Video in Blender gebaut (Szene, Text, Ton, Drehbuch, Texte). Prüf-Agenten eingebaut, Thumbnail fertig. Es fehlen die Vorschau für den Nutzer, sein „Go“ und der Render (`konto/render.json` für den PC liegt bereit). | – |
 
 Thumbnail und Texte liegen bei jedem Video in `<ordner>/social/`.
 

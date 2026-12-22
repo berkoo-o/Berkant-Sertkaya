@@ -25,7 +25,7 @@ def bake(f0, f1):
 if mode == 'still':
     for t in sys.argv[6:]: pose(float(t)); bpy.context.view_layer.update(); print('T', t, round(render(f'{D}/{out}/t{float(t):05.2f}.png'), 1), flush=True)
 else:
-    a, b = int(sys.argv[6]), int(sys.argv[7]); st = int(sys.argv[8]) if len(sys.argv) > 8 else 1; todo = [f for f in range(a, b, st) if not (os.path.exists(f'{D}/{out}/f{f:04d}.png') and os.path.getsize(f'{D}/{out}/f{f:04d}.png') > 5000)]
+    a, b = int(sys.argv[6]), int(sys.argv[7]); st = int(sys.argv[8]) if len(sys.argv) > 8 else 1; todo = [f for f in range(a, b, st) if not (os.path.exists(os.path.join(D, out, f'f{f:04d}.png')) and os.path.getsize(os.path.join(D, out, f'f{f:04d}.png')) > 5000)]
     if todo:
         bake(todo[0], todo[-1]); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
-        for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); print('F', f, round(render(f'{D}/{out}/f{f:04d}.png'), 1), flush=True)
+        for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); print('F', f, round(render(os.path.join(D, out, f'f{f:04d}.png')), 1), flush=True)

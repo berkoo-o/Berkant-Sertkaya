@@ -1,0 +1,115 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 50,
+ "crf": 16,
+ "upload": [
+  "_mit_Musik"
+ ],
+ "blender": {
+  "cwd": "konto/blender",
+  "pattern": "f%04d.png",
+  "procs": 2,
+  "env": {
+   "FPS": "50"
+  },
+  "cmds": [
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "0",
+    "330"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "330",
+    "660"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "660",
+    "990"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "990",
+    "1310"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "1310",
+    "1640"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "1640",
+    "1970"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "1970",
+    "2300"
+   ],
+   [
+    "run.py",
+    "voll",
+    "anim",
+    "810",
+    "8",
+    "{OUT}",
+    "2300",
+    "2618"
+   ]
+  ],
+  "overlay": {
+   "script": "konto/ov.mjs",
+   "scene": "V"
+  }
+ },
+ "jobs": [
+  {
+   "name": "Dein_Konto_nach_dem_Tod",
+   "frames": 2618,
+   "audio": [
+    {
+     "file": "mix_konto_music.flac",
+     "suffix": "_mit_Musik"
+    }
+   ]
+  }
+ ]
+}

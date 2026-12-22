@@ -21,9 +21,9 @@ def bake(pose, f0, f1):
             fc = id_.animation_data.action.fcurve_ensure_for_datablock(id_, path, index=q); fc.keyframe_points.add(N); fc.keyframe_points.foreach_set('co', np.stack([F, arr[:, q]], 1).ravel()); fc.keyframe_points.foreach_set('interpolation', np.ones(N, int)); fc.update()
     for i, o in enumerate(M): put(o, 'location', L[i]); put(o, 'rotation_quaternion' if quat[i] else 'rotation_euler', R[i]); (i in SC) and put(o, 'scale', SC[i])
     put(pose.cam.data.dof, 'focus_distance', FD[:, None]) if False else None; pose.fd = {round(q * 5): v for q, v in zip(F, FD)}; print('Schlüsselbilder', N, 'in', round(time.time() - t0, 1), 's', flush=True)
-spp, out, a, b_ = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); os.makedirs(out, exist_ok=True); pf = lambda n: f'{D}/{out}/n{n:04d}.png'
+spp, out, a, b_ = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); os.makedirs(out, exist_ok=True); pf = lambda n: os.path.join(D, out, f'n{n:04d}.png')
 for n in range(a, b_):
-    if n % 5 == 0 and not os.path.exists(pf(n)): os.symlink(f'{D}/vC/f{5 + 3 * n // 5:04d}.png', pf(n))
+    if n % 5 == 0 and os.path.isdir(f'{D}/vC') and not os.path.exists(pf(n)): os.symlink(f'{D}/vC/f{5 + 3 * n // 5:04d}.png', pf(n))
 todo = [n for n in range(a, b_) if not (os.path.exists(pf(n)) and os.path.getsize(pf(n)) > 5000)]
 if todo:
     pose = build(810, 1440, spp); S = bpy.context.scene; S.render.motion_blur_shutter = .5; bake(pose, 5 + .6 * todo[0], 5 + .6 * todo[-1])

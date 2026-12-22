@@ -91,6 +91,16 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const BASE = `http://127.0.0.1:${server.address().port}/${folder}/${cfg.page}`;
 
+// ---------- Blender-Videos (Block "blender" in render.json) gehen einen eigenen Weg ----------
+if (cfg.blender) {
+  const o = path.join(ROOT, 'pc-out', folder); fs.mkdirSync(o, {recursive: true});
+  const fertig = await (await import('./kit/blender_pc.mjs')).default({ROOT, folder, cfg, OUT: o, base: `http://127.0.0.1:${server.address().port}`, fail, uploadNow});
+  server.close(); server.closeAllConnections?.();
+  console.log(`\nAlles fertig. Die Dateien liegen in:\n  ${o}`); for (const f of fertig) console.log('  · ' + path.basename(f));
+  if (WIN) spawn('explorer', [o], {detached: true, stdio: 'ignore'}).unref();
+  process.exit(0);
+}
+
 // ---------- 3. Browser mit Grafikkarte starten ----------
 const gpuArgs = WIN ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : [];
 const args = ['--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader', ...gpuArgs];
