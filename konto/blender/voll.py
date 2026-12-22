@@ -9,28 +9,26 @@ FLACH = 2.86; WEIT = 1.92                                   # Türwinkel: fast f
 Y = lambda iy: (iy + .5) * FB; ZZ = lambda iz: Z1 + (iz + .5) * FH
 # ---- Fächer der Geschichte: Name → (Seite, Reihe, Höhe, Beginn, Winkel, Angel fern) ----
 ST = {'konto': (1, 7, 2, 1.17, FLACH, 1), 'haus': (-1, 10, 3, 3.10, FLACH, 1), 'tv': (-1, 11, 2, 4.05, WEIT, 1), 'bank': (1, 13, 2, 5.75, FLACH, 1), 'karte': (1, 16, 2, 8.95, FLACH, 0), 'handy': (1, 17, 2, 9.15, WEIT, 1), 'amt': (-1, 19, 2, 12.3, FLACH, 1),
-      'erben': (1, 22, 2, 15.45, FLACH, 1), 'partner': (1, 25, 2, 17.95, FLACH, 1), 'foto': (-1, 34, 3, 25.05, FLACH, 1), 'vertrag': (-1, 35, 2, 26.45, WEIT, 1), 'schulden': (-1, 37, 2, 28.20, FLACH, 1), 'uhr': (-1, 40, 2, 29.75, FLACH, 1), 'gold': (-1, 49, 2, 42.05, FLACH, 1)}
+      'erben': (1, 22, 2, 15.45, FLACH, 1), 'partner': (1, 25, 2, 17.95, FLACH, 1), 'foto': (-1, 34, 3, 24.45, FLACH, 1), 'vertrag': (-1, 35, 2, 26.45, WEIT, 1), 'schulden': (-1, 37, 2, 28.20, FLACH, 1), 'uhr': (-1, 40, 2, 29.75, FLACH, 1), 'gold': (-1, 49, 2, 42.05, FLACH, 1)}
 QU = [(-1, 42, 4), (-1, 44, 4), (-1, 43, 4), (-1, 42, 0), (-1, 44, 0), (-1, 43, 0)]; QT = [32.75, 33.10, 33.45, 33.75, 34.0, 34.25]      # Fächer ohne Erben
 NI = [(-1, iy, iz) for iy in (42, 43, 44) for iz in (1, 2, 3)]                                # Nische des Landes
-r_ = np.random.RandomState(4); WE = {}
-for sd in (-1, 1):
-    for iy in range(27, 33):
-        for iz in range(NZ):
-            if (iy + iz + (sd > 0)) % 3 != 2: WE[(sd, iy, iz)] = 21.46 + .17 * (iy - 27) + .035 * iz + .02 * r_.rand()     # zwei von drei springen auf
+WI = (27, 28, 29); TESTA = lambda iy, iz: (iy + 2 * iz) % 3 == 1       # Wand „zwei von drei“: in jeder Reihe zwei leere Fächer und eines mit Testament
+WE = {(-1, iy, iz): (21.78 + .13 * (iy - 27) + .055 * abs(iz - 3), (1.80, 1.66, 1.80)[iy - 27], 1 if iy == 29 else 0) for iy in WI for iz in range(NZ)}
+NG = {(-1, 48, 2): (44.70, WEIT, 0), (-1, 48, 3): (44.95, WEIT, 0), (-1, 50, 1): (45.15, WEIT, 1), (-1, 50, 3): (45.35, WEIT, 1), (-1, 48, 1): (45.55, WEIT, 0), (-1, 49, 4): (45.75, FLACH, 1), (-1, 49, 0): (45.95, FLACH, 0)}      # Nachbarn des vergessenen Goldes
 # ---- Kamera: (t, x, y, z, Zielpunkt, Blende) ----
 F_ = lambda x, y, z, d=4.: (x, y + d, z)
 def K_(name, t, d, w, dz=.03, fs=1.1, tz=.01, dy=0.):
     """Kamera d Meter vor einem Fach, w Grad seitlich versetzt (positiv = noch davor), dz höher als die Fachmitte"""
     sd, iy, iz = ST[name][:3]; w = math.radians(w); yy, z = Y(iy) + dy, ZZ(iz); return (t, sd * (W2 - d * math.cos(w)), yy - d * math.sin(w), z + dz, (sd * (W2 + .06), yy, z + tz), fs)
 KEY = [(0.00, 0, 1.35, 1.52, F_(0, 1.35, 1.52), 1.6), (.55, 0, 2.30, 1.52, F_(0, 2.42, 1.52, 3.4), 1.6), K_('konto', 1.20, 1.34, 40, .08), K_('konto', 2.72, 1.00, 22, .06),
-       (3.36, .10, 5.15, 1.62, (-.95, 6.35, 1.78), 1.4), K_('haus', 4.05, 1.26, 18), K_('haus', 4.38, 1.20, 9), K_('tv', 5.00, 1.16, 18, .05), K_('tv', 5.50, 1.10, 8, .05),
-       K_('bank', 6.45, 1.22, 22, .05), K_('bank', 8.85, 1.04, -4, .04), K_('karte', 9.80, 1.50, 16, .05, 1.2, dy=.31), K_('karte', 11.40, 1.38, 2, .04, 1.2, dy=.31),
-       K_('amt', 12.65, 1.55, 32, .14), K_('amt', 13.75, 1.16, 16, .17), K_('amt', 15.15, .98, 2, .18, tz=-.02),
-       (16.25, -.40, 13.62, 1.60, (1.22, 13.95, 1.43), 1.0), (17.45, -.44, 13.98, 1.60, (1.22, 13.98, 1.43), 1.0), (18.70, -.44, 15.44, 1.58, (1.22, 15.66, 1.42), 1.0), (20.85, -.36, 15.58, 1.57, (1.22, 15.66, 1.42), 1.0),
-       (21.75, -.02, 16.20, 1.56, F_(0, 16.20, 1.50, 2.6), 1.6), (23.35, 0, 17.35, 1.55, F_(0, 17.35, 1.48, 2.6), 1.6), (24.45, .16, 19.20, 1.60, (-.10, 21.6, 1.66), 1.6), K_('foto', 25.60, 1.25, 22), K_('foto', 26.35, 1.14, 8),
+       (3.36, .10, 5.15, 1.62, (-.95, 6.35, 1.78), 1.4), K_('haus', 4.05, 1.26, 18), K_('haus', 4.38, 1.20, 9), K_('tv', 5.00, 1.16, 18, .05), K_('tv', 5.35, 1.11, 9, .05),
+       K_('bank', 6.65, 1.20, 20, .05), K_('bank', 7.60, 1.13, 8, .045), K_('bank', 8.75, 1.04, -1, .04), K_('karte', 9.80, 1.50, 10, .05, 1.2, dy=.31), K_('karte', 10.60, 1.44, 6, .045, 1.2, dy=.31), K_('karte', 11.40, 1.38, 2, .04, 1.2, dy=.31),
+       K_('amt', 12.65, 1.55, 32, .14), K_('amt', 13.75, 1.16, 16, .17), K_('amt', 15.00, .99, 3, .18, tz=-.02),
+       (16.45, -.74, 13.86, 1.60, (1.22, 13.94, 1.43), 1.0), (17.40, -.76, 13.93, 1.60, (1.22, 13.93, 1.43), 1.0), (18.70, -.72, 15.52, 1.58, (1.22, 15.58, 1.42), 1.0), (20.72, -.64, 15.60, 1.57, (1.22, 15.60, 1.42), 1.0),
+       (22.05, .90, 17.45, 1.55, (-1.22, 17.60, 1.55), 1.6), (23.40, .84, 17.74, 1.54, (-1.22, 17.70, 1.54), 1.6), K_('foto', 25.05, 1.30, 24), K_('foto', 26.35, 1.12, 8),
        K_('vertrag', 27.05, 1.18, 17, .05), K_('vertrag', 27.80, 1.10, 6, .05), K_('schulden', 28.65, 1.80, 20, .12, 1.3), K_('schulden', 29.45, 1.74, 8, .10, 1.3),
-       K_('uhr', 30.45, 1.02, 20, .05), K_('uhr', 32.05, .84, 3, .04), (33.35, .86, 26.45, 1.52, (-1.22, 26.92, 1.56), 1.3), (34.9, .92, 26.80, 1.50, (-1.22, 26.97, 1.50), 1.3), (40.6, .70, 27.02, 1.48, (-1.30, 26.97, 1.46), 1.2),
-       (41.5, .50, 28.40, 1.50, (-1.10, 29.90, 1.46), 1.4), K_('gold', 42.75, 1.38, 32, .10), K_('gold', 44.6, 1.08, 24, .14, .9), K_('gold', 48.45, .94, -8, .11, .9),
+       K_('uhr', 30.45, 1.02, 20, .05), K_('uhr', 32.05, .84, 3, .04), (33.35, .88, 26.78, 1.51, (-1.22, 26.94, 1.53), 1.3), (34.9, .92, 26.97, 1.50, (-1.22, 26.97, 1.50), 1.3), (36.3, .90, 26.97, 1.49, (-1.22, 26.97, 1.48), 1.3), (40.55, .14, 26.97, 1.34, (-1.22, 26.97, 1.20), 1.2),
+       (41.45, .44, 28.40, 1.48, (-1.10, 29.90, 1.46), 1.4), K_('gold', 42.60, 1.34, 32, .10), K_('gold', 44.35, 1.02, 22, .13, .9), K_('gold', 46.35, 1.95, 5, .06, 1.2), K_('gold', 48.25, 2.02, -6, .06, 1.2),
        (49.55, 0, 31.55, 1.52, F_(0, 31.55, 1.52, 3.7), 1.6), (50.75, 0, 33.05, 1.52, F_(0, 33.05, 1.52, 3.4), 1.6)]
 def fahrt():
     """Lage der Kamera als glatte, periodische Kurven: PCHIP (kein Überschwingen), danach weichgezeichnet"""
@@ -107,7 +105,7 @@ def build(w, h, spp):
     def kasten_mesh(m):
         T_ = .60; return mesh_aus([box('k', (T_, FB - .03, .012), (T_/2, 0, -FH/2 + .015), m), box('k', (T_, FB - .03, .012), (T_/2, 0, FH/2 - .015), m), box('k', (T_, .012, FH - .03), (T_/2, FB/2 - .015, 0), m), box('k', (T_, .012, FH - .03), (T_/2, -FB/2 + .015, 0), m), box('k', (.012, FB, FH), (T_, 0, 0), m)])
     KA = kasten_mesh(innen); RS = mesh_aus([box('st', (.05, .0342, FH), (0, 0, 0), rahm)]); RQ = mesh_aus([box('qu', (.046, FB, .0342), (0, 0, 0), rahm)])
-    offen = {q[:3]: q[3:] for q in ST.values()}; offen.update({q: (t_, WEIT if q[1] != 43 else FLACH if q[2] == 9 else WEIT, 1) for q, t_ in zip(QU, QT)}); offen.update({q: (t_, WEIT, 1) for q, t_ in WE.items()}); TS = []
+    offen = {q[:3]: q[3:] for q in ST.values()}; offen.update({q: (t_, WEIT if q[1] != 43 else FLACH if q[2] == 9 else WEIT, 1) for q, t_ in zip(QU, QT)}); offen.update(WE); offen.update(NG); TS = []
     for sd in (-1, 1):
         for iy in range(R0, NY + 1):
             for iz in range(NZ):
@@ -190,7 +188,8 @@ def build(w, h, spp):
     from mathutils import Quaternion as Quaternion_
     def lampe(e, t0, en, farbe=(1, .88, .72), pos=(.22, 0, FH/2 - .03), aus=None, fkt=None):
         L = bpy.data.lights.new('fl', 'AREA'); L.shape = 'RECTANGLE'; L.size = .30; L.size_y = .45; L.color = farbe; o = ob('fl', L, pos, par=e); o.visible_camera = False; vals.append((L, 'energy')); upd.append(lambda t: setattr(L, 'energy', en * ss(t0 + .02, t0 + .30, t) * (fkt(t) if fkt else 1))); return L
-    def schild(e, txt, br=.40): box_ = ob('sld', mesh_aus([box('s', (.012, br, .066), (0, 0, 0), messing, .004)]), (.035, 0, FH/2 - .058), par=e); schrift(txt, .046, (.0275, 0, FH/2 - .059), dun, e)
+    schm = mat('schildm', '#e9b956', .38, .35, emit=.42)
+    def schild(e, txt, br=.40): box_ = ob('sld', mesh_aus([box('s', (.012, br, .066), (0, 0, 0), schm, .004)]), (.035, 0, FH/2 - .058), par=e); schrift(txt, .046, (.0275, 0, FH/2 - .059), dun, e)
     I = lambda e, m_, loc=(0, 0, 0), rot=(0, 0, 0): ob('i', m_, loc, rot, e)
     def Bx(sz, loc, m, bev=.004, rot=(0, 0, 0)): return box('b', sz, loc, m, bev, rot=rot)
     def fest(e, obs, loc=(0, 0, 0), rot=(0, 0, 0)): bpy.context.view_layer.update(); return I(e, mesh_aus(obs), loc, rot)
@@ -199,13 +198,13 @@ def build(w, h, spp):
     e1 = st('konto'); M1 = MW(e1); H1 = haufen(420, (.075, .47), (-.222, .222), lambda x, y: .19 * max(0, 1 - ((y - .0) / .26) ** 2) * min(1, .25 + x / .26), 11)
     for p_, R_ in H1: o = muenze(M1 @ (p_ + Vector((0, 0, FLOOR))), (M1.to_3x3() @ R_).to_euler())
     e2, e3 = st('haus'), st('tv'); M2, M3 = MW(e2), MW(e3); H2 = haufen(40, (.075, .15), (-.21, .21), lambda x, y: .05, 5); H3 = haufen(40, (.075, .15), (-.21, .21), lambda x, y: .05, 6); top = sorted(H1, key=lambda q: -q[0].z + .5 * q[0].x)[:30]; qr = lambda M, R: (M.to_3x3() @ R).to_quaternion(); hoch = Vector((0, 0, FLOOR))
-    for i in range(11): p_, R_ = top[i]; q_, R2 = H2[i]; flug(2.55 + .085 * i, 1.02, M1 @ (p_ + hoch + Vector((0, 0, .012))), qr(M1, R_), Vector((-.62, .06 * math.sin(i * 2), 0)), M2 @ (q_ + hoch), qr(M2, R2), Vector((.60, -.05, 0)), i, .30, .22)
+    for i in range(11): p_, R_ = top[i]; q_, R2 = H2[i]; flug(2.55 + .085 * i, 1.02, M1 @ (p_ + hoch + Vector((0, 0, .012))), qr(M1, R_), Vector((-.62, .06 * math.sin(i * 2), 0)), M2 @ (q_ + hoch), qr(M2, R2), Vector((.60, -.05, 0)), i, -.10, .05)
     for i in range(9): p_, R_ = top[11 + i]; q_, R2 = H3[i]; flug(3.78 + .085 * i, .98, M1 @ (p_ + hoch + Vector((0, 0, .012))), qr(M1, R_), Vector((-.62, .10, 0)), M3 @ (q_ + hoch), qr(M3, R2), Vector((.60, -.12, 0)), 40 + i, .30, .22)
     for i in range(7):                                      # Fontäne beim Aufspringen: fallen in den Gang, eine fliegt dicht an der Kamera vorbei
         p_, R_ = top[20 + i]; rr = np.random.RandomState(70 + i); zi = [Vector((-.10, 3.05, 1.50)), Vector((.35, 4.35, .012)), Vector((.05, 4.9, .012)), Vector((.55, 5.05, .012)), Vector((.2, 5.4, .012)), Vector((.62, 4.0, .012)), Vector((-.35, 4.7, .012))][i]
         flug(1.20 + .05 * i, 1.0 + .06 * i if i else 1.25, M1 @ (p_ + hoch + Vector((0, 0, .015))), qr(M1, R_), Vector((-.55, .0, 0)), zi, Euler((rr.uniform(0, 6) if not i else 0, 0, rr.uniform(0, 6))).to_quaternion(), Vector((.25, .1, 0)), 70 + i, .25, .55 if i else .10)
     puls = lambda t: .55 + .75 * sum(math.exp(-((t - q) / .10) ** 2) for q in (1.36, 1.56, 2.20, 2.40)) + .30 * ss(1.2, 1.7, t)
-    lampe(e1, 1.17, 5.0, (1, .74, .32), fkt=puls); gl = bpy.data.lights.new('gl', 'POINT'); gl.color = (1, .66, .22); gl.shadow_soft_size = .10; go = ob('gl', gl, (-.30, 0, .02), par=e1); go.visible_glossy = False; go.visible_camera = False; vals.append((gl, 'energy')); upd.append(lambda t: setattr(gl, 'energy', 16 * ss(1.19, 1.42, t) * puls(t) * (1 - .75 * ss(2.7, 3.5, t))))
+    schild(e1, 'KONTO', .26); lampe(e1, 1.17, 5.0, (1, .74, .32), fkt=puls); gl = bpy.data.lights.new('gl', 'POINT'); gl.color = (1, .66, .22); gl.shadow_soft_size = .10; go = ob('gl', gl, (-.30, 0, .02), par=e1); go.visible_glossy = False; go.visible_camera = False; vals.append((gl, 'energy')); upd.append(lambda t: setattr(gl, 'energy', 16 * ss(1.19, 1.42, t) * puls(t) * (1 - .75 * ss(2.7, 3.5, t))))
     # ==== 2 MIETE und STREAMING ====
     d_h = bpy.data.meshes.new('dach'); d_h.from_pydata([(-.12, -.165, 0), (-.12, .165, 0), (-.12, 0, .115), (.13, -.165, 0), (.13, .165, 0), (.13, 0, .115)], [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)]); d_h.materials.append(farb[3]); fen = mat('fen', '#ffd98a', .4, emit=2.2)
     fest(e2, [box('h', (.22, .28, .15), (.30, 0, FLOOR + .075), creme, .004), Bx((.045, .045, .10), (.33, -.085, FLOOR + .215), rot, .002), Bx((.012, .052, .085), (.188, 0, FLOOR + .045), holz)] + [Bx((.008, .056, .048), (.188, q, FLOOR + .088), fen, .001) for q in (-.085, .085)] + [Bx((.012, .070, .010), (.186, q, FLOOR + .060), weiss, .001) for q in (-.085, .085)]); I(e2, d_h, (.30, 0, FLOOR + .15)); lampe(e2, 3.10, 3.4); schild(e2, 'MIETE', .26)
@@ -280,7 +279,7 @@ def build(w, h, spp):
     fo = leer((.215, .055, FLOOR + .19), par=e10); fo.rotation_euler = (0, .12, 0); ob('fh', runde(.275, .372, .012, .020, dun), par=fo); ob('fb', runde(.262, .358, .001, .014, imat('profil', im, .35, .55)), (-.0014, 0, 0), par=fo)
     hz = leer(par=e10); mov.append(hz); a = np.linspace(0, 2*math.pi, 60, endpoint=False); hp_ = [(.0036 * (13*math.cos(q) - 5*math.cos(2*q) - 2*math.cos(3*q) - math.cos(4*q)), .0036 * 16*math.sin(q) ** 3) for q in a]; me = bpy.data.meshes.new('herz'); me.from_pydata([(-.012, y_, z_) for z_, y_ in hp_] + [(.012, y_, z_) for z_, y_ in hp_], [], [tuple(range(60))[::-1], tuple(range(60, 120))] + [(i, (i+1) % 60, (i+1) % 60 + 60, i + 60) for i in range(60)]); me.materials.append(mat('herz', '#ec2f4b', .3, coat=.6)); ho = ob('herz', me, par=hz); bv = ho.modifiers.new('b', 'BEVEL'); bv.width = .006; bv.segments = 3; bv.limit_method = 'ANGLE'
     def f(t): u = t - 25.78; k = 0 if u < 0 else 1 - math.exp(-u * 7) * math.cos(u * 15); k *= 1 + .10 * math.exp(-((t - 26.55) / .09) ** 2); hz.scale = (max(k, .001),) * 3; hz.location = (.10, -.165, FLOOR + .12 + .012 * math.sin(t * 2.2)); hz.rotation_euler = (0, 0, .18 * math.sin(t * 1.6))
-    upd.append(f); lampe(e10, 25.05, 3.6)
+    upd.append(f); lampe(e10, 24.45, 3.6)
     im = Image.new('RGB', (620, 860), (252, 250, 244)); d_ = ImageDraw.Draw(im); d_.text((60, 60), 'Handyvertrag', font=font(F8, 74), fill=(16, 84, 62)); d_.text((60, 160), 'Laufzeit 24 Monate', font=font(F6, 40), fill=(60, 64, 80)); [d_.rounded_rectangle([60, 250 + 44*q, 560 - (q * 67) % 150, 264 + 44*q], 7, fill=(196, 198, 208)) for q in range(9)]; d_.line([(60, 770), (330, 770)], fill=(60, 64, 80), width=4); xs = np.linspace(80, 310, 60); d_.line([(x_, 735 + 24 * math.sin(x_ * .09) * math.exp(-((x_ - 170) / 90) ** 2) - 8 * math.sin(x_ * .21)) for x_ in xs], fill=(30, 60, 170), width=7)
     ve = leer((.26, .075, FLOOR + .195), par=e11); ve.rotation_euler = (0, .12, -.05); ob('vb', blatt('ver', .265, .372, imat('vertrag', im, .7), .006), par=ve); ob('vr', mesh_aus([box('b', (.008, .285, .385), (.012, 0, 0), holz, .003)]), par=ve); im = Image.new('RGB', (440, 860), (20, 42, 34)); d_ = ImageDraw.Draw(im); d_.text((220, 250), '19:30', font=font(F8, 130), fill=(255, 255, 255), anchor='mm'); d_.text((220, 350), 'Dienstag, 22. Dezember', font=font(F5, 30), fill=(200, 208, 230), anchor='mm'); d_.rounded_rectangle([28, 470, 412, 610], 26, fill=(58, 92, 78)); d_.text((56, 492), 'Mobilfunk', font=font(F6, 34), fill=(255, 255, 255)); d_.text((56, 545), 'Rechnung: 19,99 €', font=font(F5, 32), fill=(220, 226, 240))
     ph = leer((.16, -.165, FLOOR + .15), par=e11); ph.rotation_euler = (0, .16, .16); ob('hy', runde(.150, .285, .012, .022, dun), par=ph); ob('hb', runde(.139, .274, .001, .017, imat('sperr', im, .25, .8)), (-.0014, 0, 0), par=ph); lampe(e11, 26.45, 3.6)
@@ -309,10 +308,10 @@ def build(w, h, spp):
     # ==== 9 NISCHE DES LANDES: große Flügeltür, Gebäude mit Fahne, Münzen aus Fächern ohne Erben ====
     yn = Y(43); zu_, zo_ = Z1 + FH, Z1 + 4 * FH; bn, hn = 3 * FB, 3 * FH; en = leer((-W2, yn, (zu_ + zo_) / 2), math.pi); en['sd'] = -1; Mn = MW(en); FN = -hn/2 + .021
     I(en, mesh_aus([box('k', (.90, bn - .03, .012), (.45, 0, -hn/2 + .015), innen), box('k', (.90, bn - .03, .012), (.45, 0, hn/2 - .015), innen), box('k', (.90, .012, hn), (.45, bn/2 - .015, 0), innen), box('k', (.90, .012, hn), (.45, -bn/2 + .015, 0), innen), box('k', (.012, bn, hn), (.90, 0, 0), farb[4])]))
-    o, zg, gh = tempel(1.05, .30, .46, 7); o += [cyl('mast', .007, .36, (0, 0, zg + gh + .16), messing, verts=20), cyl('wap', .058, .014, (-.165, 0, zg + gh * .36), gold, rot=(0, math.pi/2, 0), bevel=.003)]; fest(en, o, (.60, 0, FN)); 
-    fa = [(i / 16, j / 6) for i in range(17) for j in range(7)]; me = bpy.data.meshes.new('fahne'); me.from_pydata([(0, -.24 * u_, .16 * v_) for u_, v_ in fa], [], [(7*i + j, 7*i + 7 + j, 7*i + 8 + j, 7*i + 1 + j) for i in range(16) for j in range(6)]); schw, gelb = mat('schw', '#17171a', .7), mat('gelb', '#ffcf1a', .6); me.materials.append(schw); me.materials.append(gelb); me.polygons.foreach_set('material_index', [0 if j >= 3 else 1 for i in range(16) for j in range(6)]); me.polygons.foreach_set('use_smooth', np.ones(96, bool)); fo_ = ob('fahne', me, (.60, 0, FN + zg + gh + .165), par=en); fo_.shape_key_add(name='B'); K2 = []
+    o, zg, gh = tempel(1.05, .30, .46, 7); o += [cyl('mast', .009, .44, (0, 0, zg + gh + .20), messing, verts=20), cyl('wap', .058, .014, (-.165, 0, zg + gh * .36), gold, rot=(0, math.pi/2, 0), bevel=.003)]; fest(en, o, (.60, 0, FN)); 
+    fa = [(i / 16, j / 6) for i in range(17) for j in range(7)]; me = bpy.data.meshes.new('fahne'); me.from_pydata([(0, -.24 * u_, .16 * v_) for u_, v_ in fa], [], [(7*i + j, 7*i + 7 + j, 7*i + 8 + j, 7*i + 1 + j) for i in range(16) for j in range(6)]); schw, gelb = mat('schw', '#17171a', .7), mat('gelb', '#ffcf1a', .6); me.materials.append(schw); me.materials.append(gelb); me.polygons.foreach_set('material_index', [0 if j >= 3 else 1 for i in range(16) for j in range(6)]); me.polygons.foreach_set('use_smooth', np.ones(96, bool)); fo_ = ob('fahne', me, (.60, 0, FN + zg + gh + .155), par=en); fo_.scale = (1.6,) * 3; [fest(en, [Bx((.006, .20, .36), (.86, q, .30), schw, .002), Bx((.006, .20, .36), (.86, q, -.06), gelb, .002), cyl('bs', .010, .26, (.85, q, .485), messing, rot=(math.pi/2, 0, 0), verts=20)]) for q in (-.70, .70)]; fo_.shape_key_add(name='B'); K2 = []
     for ph_ in (0, math.pi/2): k = fo_.shape_key_add(name='w'); k.slider_min = -1; k.data.foreach_set('co', np.array([(.030 * u_ * math.sin(5.2 * u_ + ph_), -.24 * u_, .16 * v_ - .02 * u_) for u_, v_ in fa], np.float32).ravel()); K2.append(k); vals.append((k, 'value'))
-    upd.append(lambda t: [setattr(K2[0], 'value', math.cos(4.2 * t)), setattr(K2[1], 'value', -math.sin(4.2 * t))]); ob('sld', mesh_aus([box('s', (.014, .80, .085), (0, 0, 0), messing, .005)]), (.06, 0, hn/2 - .075), par=en); schrift('LAND BADEN-WÜRTTEMBERG', .054, (.0515, 0, hn/2 - .076), dun, en)
+    upd.append(lambda t: [setattr(K2[0], 'value', math.cos(4.2 * t)), setattr(K2[1], 'value', -math.sin(4.2 * t))]); ob('sld', mesh_aus([box('s', (.014, .80, .085), (0, 0, 0), schm, .005)]), (.06, 0, hn/2 - .075), par=en); schrift('LAND BADEN-WÜRTTEMBERG', .056, (.0515, 0, hn/2 - .076), dun, en)
     FT = {}
     for sg in (-1, 1):
         b_ = bn/2 - .02; o = [box('t', (.045, b_, hn - .035), (0, -sg * b_/2, 0), farb[0], .012), box('t2', (.014, b_ - .16, hn - .19), (-.027, -sg * b_/2, 0), farb[1], .008), cyl('ro', .055, .03, (-.045, -sg * (b_ - .13), -.02), messing, rot=(0, math.pi/2, 0), bevel=.006)] + [cyl('an', .016, .16, (-.03, -sg * .012, q), messing, verts=20, bevel=.004) for q in (-.42, .42)]; bpy.context.view_layer.update(); e = leer((0, sg * (bn/2 - .02), 0), par=en); ob('ft', mesh_aus(o, farb[0]), par=e); mov.append(e)
@@ -347,9 +346,18 @@ def build(w, h, spp):
         rr = np.random.RandomState(700 + q); o = ob('sk', SK); o.scale = (rr.uniform(.0009, .0022),) * 3; p0 = Vector((-W2 + rr.uniform(-.1, .95), Y(49) + rr.uniform(-.55, .55), 1.40 + rr.uniform(-.30, .42))); mov.append(o); a1, a2, a3 = rr.uniform(0, 6, 3)
         def f(t, o=o, p0=p0, a1=a1, a2=a2, a3=a3): o.location = p0 + Vector((.05 * math.sin(.7 * t + a1), .06 * math.sin(.5 * t + a2), .05 * math.sin(.6 * t + a3) - .03 * (t - 45))) if 41 < t < 50 else p0 + HID
         upd.append(f)
+    for q, ((sd, iy, iz), (t_, _, _)) in enumerate(NG.items()):
+        e = leer((sd * W2, Y(iy), ZZ(iz)), math.pi); e['sd'] = sd; M = MW(e)
+        for p_, R_ in haufen(150, (.075, .40), (-.215, .215), lambda x, y: .125 * max(0, 1 - (y / .26) ** 2) * min(1, .25 + x / .22), 60 + q): muenze(M @ (p_ + hoch), (M.to_3x3() @ R_).to_euler())
+        ob('spinne', cu, par=e); aus_ = 46.75 + .22 * q; lampe(e, t_, 4.2, (1, .76, .38), fkt=lambda t, aus_=aus_: 1 - .97 * ss(aus_, aus_ + .30, t))
+    im = Image.new('RGB', (520, 700), (252, 248, 236)); d_ = ImageDraw.Draw(im); d_.text((260, 110), 'Testament', font=font(F8, 86), fill=(24, 66, 50), anchor='mm'); d_.line([(90, 175), (430, 175)], fill=(200, 160, 70), width=6); [d_.rounded_rectangle([70, 235 + 50*q, 450 - (q * 71) % 130, 249 + 50*q], 7, fill=(190, 190, 186)) for q in range(6)]; d_.line([(90 + 2.6 * q, 610 + 20 * math.sin(q * .22) * math.exp(-((q - 40) / 30) ** 2) - 6 * math.sin(q * .5)) for q in range(80)], fill=(30, 60, 170), width=6); TE = blatt('testa', .235, .316, imat('testament', im, .7, .12), .006)
+    for (sd, iy, iz), (t_, _, _) in WE.items():
+        e = leer((sd * W2, Y(iy), ZZ(iz)), math.pi); e['sd'] = sd
+        if TESTA(iy, iz): v_ = leer((.17, 0, FLOOR + .168), par=e); v_.rotation_euler = (0, .10, 0); ob('tb', TE, par=v_)
+        lampe(e, t_, 4.6 if TESTA(iy, iz) else 1.1, (1, .88, .66) if TESTA(iy, iz) else (.60, .76, 1))
     # ---- Raumlicht, Kamera ----
     wn, bgn = world(None, .30, color='#f4f5ea'); vals.append((bgn.inputs[1], 'default_value')); cam = camera(23, 1.6)
-    AUS = {k: .10 + .92 * ((11 - k) / 10) ** .92 for k in range(1, 12)}; AN = lambda k: 2.72 + .055 * k       # Lampen erlöschen von hinten nach vorn, gehen später wieder an
+    AUS = {k: .05 + .97 * ((11 - k) / 10) ** .92 for k in range(1, 12)}; AN = lambda k: 2.72 + .055 * k       # Lampen erlöschen von hinten nach vorn, gehen später wieder an
     def pose(t):
         for (e, rz, wi, t0, _) in TS:
             u = max(0., t - t0); a = wi * (1 - math.exp(-u * 4.6) * (math.cos(u * 5.2) + .885 * math.sin(u * 5.2))) if u > 0 else 0.; e.rotation_euler = (0, 0, rz + (a if abs(a) < 2.96 else math.copysign(2.96, a)))

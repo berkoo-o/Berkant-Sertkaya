@@ -5,7 +5,7 @@ TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschri
 ## TikTok
 
 ```text
-Wenn du stirbst, lebt dein Konto einfach weiter. 💳 Miete und Abos laufen, bis es deiner Bank jemand sagt.
+Wenn du stirbst, lebt dein Konto einfach weiter. 💳 Miete und Abos gehen weiter ab, als wäre nichts passiert.
 
 Weiß bei dir jemand, wo deine Konten sind?
 
