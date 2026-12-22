@@ -49,7 +49,7 @@ def build(w, h, spp):
     WH = []
     for x in (-.72, .72):
         for y in (-.82, .84):
-            t = cyl('tyre', .31, .26, (x, y, .32), tyre, rot=(0, math.pi/2, 0), bevel=.06); t.parent = car; u = cyl('hub', .16, .28, (x, y, .32), hub, rot=(0, math.pi/2, 0), bevel=.03); u.parent = car; WH += [t]
+            t = cyl('tyre', .31, .26, (x, y, .32), tyre, rot=(0, math.pi/2, 0), bevel=.06); t.parent = car; t.rotation_mode = 'ZYX'; u = cyl('hub', .16, .28, (x, y, .32), hub, rot=(0, math.pi/2, 0), bevel=.03); u.parent = car; WH += [t]
     for x in (-.5, .5): q = cyl('li', .12, .06, (x, 1.36, .66), lampm, rot=(math.pi/2, 0, 0), bevel=.02); q.parent = car; q = cyl('rl', .10, .05, (x, -1.36, .66), mat('rl%f' % x, '#ff3030', .3, emit=1.2), rot=(math.pi/2, 0, 0), bevel=.02); q.parent = car
     # Umgebung: Bäume, Kegel, Hügel, Wolken
     greens = [mat(f'g{i}', c, .6, coat=.1) for i, c in enumerate(('#12806f', '#ffd54a', '#ff6f91', '#0f9d8a'))]; trunk = mat('trunk', '#7a4a2c', .6); cone = mat('cone', '#ff5a1f', .45, coat=.3)

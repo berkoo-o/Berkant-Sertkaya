@@ -32,7 +32,7 @@ def usphere(rad, loc, m, sc=(1, 1, 1)):
     o = _obj('sph', _SP[k], loc); o.scale = [rad * q for q in sc]; return o
 def build(w, h, spp):
     T0 = time.time(); p0 = C.build(w, h, spp); print('Einstieg', round(time.time() - T0, 1), flush=True); E = p0.env; s = bpy.context.scene; cam = E['cam']; B = E['B']; r = np.random.RandomState(77); sphere = usphere; _SP.clear(); greens = E['greens']; trunk = E['trunk']; white = E['white']; Q = []   # Q: alles, was sich zusätzlich bewegt
-    c = s.cycles; c.denoising_prefilter = 'FAST'; c.denoising_quality = 'BALANCED'; c.max_bounces = 4; c.diffuse_bounces = 2; c.adaptive_threshold = .03; c.transparent_max_bounces = 14
+    c = s.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'; c.max_bounces = 4; c.diffuse_bounces = 2; c.adaptive_threshold = .03; c.transparent_max_bounces = 14
     lx, ly, la = E['lx'], E['ly'], E['la']; ca, sa = math.cos(la), math.sin(la)
     LW = lambda a, f, z: Vector((lx + a * ca + f * sa, ly - a * sa + f * ca, z))      # rechts, vorwärts, hoch vom BLANK-Stein aus
     g2 = box('ground2', (160, 160, .4), (0, -130, -.2), E['ground'])
@@ -42,9 +42,12 @@ def build(w, h, spp):
         segs = [(l0, l1)] if not dash else [(q, q + dash[0]) for q in np.arange(l0, l1 - dash[0], sum(dash))]
         for u0, u1 in segs:
             n0 = len(v); ls = np.linspace(u0, u1, max(5, int((u1 - u0) / .2)))
-            for l in ls:
-                x, y, an = rp(l); wd = lerp(.80, 1., s5(-9., -4.6, y)); 
-                for e in (a, b): v.append((x + e * wd * math.cos(an), y - e * wd * math.sin(an), z))
+            for i_, l in enumerate(ls):
+                x, y, an = rp(l); wd = lerp(.80, 1., s5(-9., -4.6, y)); c0 = (x, y) if i_ == 0 else c1; c1 = (x, y)
+                for e in (a, b):
+                    p = (x + e * wd * math.cos(an), y - e * wd * math.sin(an), z)
+                    if i_ and (p[0] - v[-2][0]) * (c1[0] - c0[0]) + (p[1] - v[-2][1]) * (c1[1] - c0[1]) < 0: p = v[-2]
+                    v.append(p)
             f += [(n0 + 2*i, n0 + 2*i + 1, n0 + 2*i + 3, n0 + 2*i + 2) for i in range(len(ls) - 1)]
         me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(m); return link(bpy.data.objects.new(name, me))
     ribbon('r2', -2.55, 2.55, .030, E['road']); ribbon('r2l', -2.42, -2.28, .038, white); ribbon('r2r', 2.28, 2.42, .038, white); ribbon('r2m', -.07, .07, .038, white, dash=(1.1, 1.1))
@@ -93,8 +96,8 @@ def build(w, h, spp):
     limo = link(bpy.data.objects.new('limo', None)); glass = bpy.data.materials['glass']; tyre = bpy.data.materials['tyre']; hub = bpy.data.materials['hub']; lampm = bpy.data.materials['lampm']; LW_ = []
     def part(root, sz, lo, m, bv): return add(box('q', sz, lo, m, bv, 6), root)
     def wheel(root, x, y, rad=.31, lst=None):
-        t = add(cyl('ty', rad, .26, (x, y, rad + .01), tyre, rot=(0, math.pi/2, 0), bevel=.06), root); add(cyl('hu', rad * .52, .28, (x, y, rad + .01), hub, rot=(0, math.pi/2, 0), bevel=.03), root); (lst if lst is not None else LW_).append((t, rad)); return t
-    part(limo, (1.5, 4.0, .50), (0, 0, .60), dark, .17); part(limo, (1.22, 2.35, .50), (0, -.25, 1.02), dark, .19); part(limo, (1.26, 1.98, .28), (0, -.25, 1.04), glass, .08); part(limo, (1.02, 2.42, .30), (0, -.25, 1.04), glass, .08)
+        t = add(cyl('ty', rad, .26, (x, y, rad + .01), tyre, rot=(0, math.pi/2, 0), bevel=.06), root); t.rotation_mode = 'ZYX'; add(cyl('hu', rad * .52, .28, (x, y, rad + .01), hub, rot=(0, math.pi/2, 0), bevel=.03), root); (lst if lst is not None else LW_).append((t, rad)); return t
+    lim = mat('limolack', '#17181d', .42, 0, coat=.2); part(limo, (1.5, 4.0, .50), (0, 0, .60), lim, .17); part(limo, (1.22, 2.35, .50), (0, -.25, 1.02), lim, .19); part(limo, (1.26, 1.98, .28), (0, -.25, 1.04), glass, .08); part(limo, (1.02, 2.42, .30), (0, -.25, 1.04), glass, .08)
     for ye in (1.98, -1.98): part(limo, (1.4, .12, .16), (0, ye, .46), steel, .05)
     for x in (-.72, .72): [wheel(limo, x, y) for y in (-1.25, 1.25)]
     for x in (-.5, .5): add(cyl('l', .11, .06, (x, 2.0, .68), lampm, rot=(math.pi/2, 0, 0), bevel=.02), limo); add(cyl('st', .015, .42, (x * 1.3, 1.55, 1.05), steel, verts=12), limo); part(limo, (.02, .26, .17), (x * 1.3, 1.41, 1.17), fm, 0)
@@ -258,7 +261,7 @@ def build(w, h, spp):
         elif t >= TC:
             y, z, p5 = CY[0] - 7.0, 3.2, 0.; yt = CY[0]; ys = 0; D_ = [c_ - 7.0 - .11 * (m_ - 16) for c_, m_ in zip(CY + [-1.05], MID)]; y = D_[0]; CT = CY + [0.]
             for i, (a, b_, up) in enumerate(MV): k = s5(a, b_, t); y += (D_[i + 1] - D_[i]) * k; z += up * ss(0, .30, k) * (1 - ss(.78, 1., k)); yt += (CT[i + 1] - CT[i]) * s5(a - .10, b_ - .22, t)
-            y += .11 * (t - 16) + (.75 * s5(39.3, 44.4, t) + .35 * s5(30.6, 33.4, t) * (1 - s5(33.2, 34.42, t))) * (1 - s5(44.3, 45.95, t)); x = .42 * math.sin((t - 16.6) * .62) * (1 - s5(45.0, 47.0, t)); far = s5(49.75, 51.45, t)
+            y += .11 * (t - 16) + .35 * s5(30.6, 33.4, t) * (1 - s5(33.2, 34.42, t)); x = .42 * math.sin((t - 16.6) * .62) * (1 - s5(45.0, 47.0, t)) * (1 - .6 * s5(38.0, 39.4, t)); far = s5(49.75, 51.45, t)
             look(cam, (x, y, z), (x * .25, yt + .0, .80), 0, (0, yt, 1.3)); q0 = cam.rotation_quaternion.copy(); f0 = cam.data.dof.focus_distance; q0 = q0 if q0.dot(cq) > 0 else -q0
             cam.location = cam.location.lerp(cz, far); cam.rotation_quaternion = q0.slerp(cq, far); cam.data.dof.focus_distance = lerp(f0, cf, far)
         # ---- Strafzettel ----
@@ -273,10 +276,12 @@ def build(w, h, spp):
         for o, a, yy, tl_, v, ph, om in ST3: z = max(.055, .055 + v * (tl_ + .55 - t)); fall(o, a, yy, z, min(t, tl_ + .55), ph, om, .28)
         for o, g_, tl_, yw, v, ph, om in GZ:
             a = max(0., tl_ + .5 - t); k = cl(a * v / 1.1); k = k * k * (3 - 2 * k); o.location = (g_.x + .32 * k * math.sin(om[0] * a * 2 + ph[0]), g_.y + .32 * k * math.sin(om[1] * a * 2 + ph[1]), g_.z + v * a); o.rotation_euler = ((.8 + .9 * math.sin(om[1] * a * 2.2 + ph[2])) * k, .8 * math.sin(om[2] * a * 2 + ph[3]) * k, yw + a * om[0] * .8)
+        if t >= TC:
+            for o in [hero] + [q[0] for q in STR + ST1 + ST2]: o.location.z = -40
         wy = 1.98 - 3.96 * cl((t - (TC - .30)) / .58, -3, 4); wipe.location = (.03, wy, -.75); wipe.rotation_euler = (.10 * wy, 0, .05 * wy)
         # ---- Inseln ----
         u = 1 - (1 - cl((t - 15.9) / 1.75)) ** 3; lxp = lerp(8.4, .25, u); limo.location = (lxp, CY[0] - 2.05, .055); limo.rotation_euler = (0.0, 0, math.pi/2); [setattr(o, 'rotation_euler', (lxp / rd, math.pi/2, 0)) for o, rd in LW_]
-        u = 1 - (1 - cl((t - 26.0) / 1.35)) ** 3; txp = lerp(-7.6, -1.12, u); truck.location = (txp, CY[2] - 1.35, .055); truck.rotation_euler = (0, 0, -math.pi/2); [setattr(o, 'rotation_euler', (-txp / rd / .70, math.pi/2, 0)) for o, rd in TW]
+        u = 1 - (1 - cl((t - 26.0) / 1.35)) ** 3; txp = lerp(-7.6, -1.45, u); truck.location = (txp, CY[2] - 1.35, .055); truck.rotation_euler = (0, 0, -math.pi/2); [setattr(o, 'rotation_euler', (-txp / rd / .70, math.pi/2, 0)) for o, rd in TW]
         u = s5(27.75, 28.75, t); hb_ = 0 if not 28.4 < t < 28.8 else .22 * math.sin(math.pi * (t - 28.4) / .4); boat.location = (lerp(.90, .80, s5(26.2, 29.6, t)), CY[2] - 2.80, .075 + .02 * math.sin(t * 3.1) + hb_); boat.rotation_euler = (.03 * math.sin(t * 2.3), .035 * math.sin(t * 2.7 + 1), .10 * math.sin(t * .9))
         for o, X, Y, z0, v, ph, am in FL: o.location = (X + am * math.sin(1.7 * t + ph[0]), Y + am * math.sin(1.3 * t + ph[1]), z0 - v * (t - 29.4))
         for o, X, Y, z0, v, ph, am in PE: o.location = (X + am * math.sin(1.9 * t + ph[0]) + .12 * (t - 41), Y + am * math.sin(1.4 * t + ph[1]), z0 - v * (t - 37.6)); o.rotation_euler = (2.1 * t + ph[0], 1.7 * t + ph[1], ph[2])
