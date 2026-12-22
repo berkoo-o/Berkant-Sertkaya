@@ -1,4 +1,4 @@
-# Übergabe: function. (Stand 19.12.2026)
+# Übergabe: function. (Stand 22.12.2026)
 
 Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: wo alles liegt, wie ein Video entsteht, welche Regeln gelten, welche Videos fertig sind und was als Nächstes ansteht. Sie ist für dich gedacht und für jede neue Claude-Sitzung, die ohne Vorwissen weitermachen soll.
 
@@ -7,6 +7,41 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 - **Diese Datei:** die kompakte Übersicht.
 - **`STATUS.md`:** die ausführlichen Notizen zu jedem Video.
 - **`STATUS_Verlauf.md`:** das Protokoll früherer Entscheidungen.
+
+---
+
+## Kurzfassung für den nächsten Chat (22.12.2026)
+
+**Zuerst**
+- Branch `claude/nice-galileo-neyrpn`. `CLAUDE.md` lesen (feste Regeln, geht allem vor), dann diese Kurzfassung. `STATUS.md` nur für Einzelheiten zu einem Video.
+- Auf dem Branch arbeiten auch der PC und Codex: vor jedem Push `git fetch` und den Stand von `origin` hineinmergen. Das Repository ist **öffentlich**: keine Schlüssel, keine privaten Daten, keine Musik- und Geräuschdateien (`sfx/`).
+
+**Wo der Chat läuft**
+- **Am besten auf dem PC** (Claude-App, neuer Chat im Ordner `C:\Users\sertk\function`, vor der ersten Nachricht den PC statt der Cloud auswählen). Dort rendert Claude selbst mit `node render-pc.mjs <ordner>`.
+- Ein Cloud-Chat erreicht den PC nicht (am 21. und 22.12.2026 versucht). Dann den Auftrag in `pc-auftrag.json` eintragen und pushen, der Nutzer klickt doppelt auf „function. rendern“. Bleibt das Fenster offen, startet es neue Aufträge von selbst.
+- **Nie zwei Render gleichzeitig.** Seit dem 22.12.2026 abends rendert der PC das Konto-Video (anfangs rund 9 Stunden Restzeit). Solange `konto/renders/` leer ist, nichts anderes auf der Grafikkarte starten und nichts in `konto/blender/` oder an den `cmds` in `konto/render.json` ändern, sonst beginnt beim nächsten Start alles von vorn. Fertig ist es mit dem Commit „PC-Render: Dein_Konto_nach_dem_Tod“, dann prüfen und mit Thumbnail und Texten schicken.
+
+**So arbeitet der Nutzer**
+- Er schreibt kurz, oft vom Handy, und will nicht lange warten: früh etwas zeigen, ehrliche Zeiten nennen, eine Prüfrunde statt vieler.
+- Ablauf: Idee → drei wirklich verschiedene, animierte Stiltests → Auswahl → ganzes Video mit Ton → eine Runde mit zwei bis drei Prüf-Agenten → Vorschau → „Go“ → Render → Video, Thumbnail und Texte in den Chat.
+- Ihm fallen Flackern, Rauschen, unsaubere Übergänge und Schiefes sofort auf. Der Einstieg muss der stärkste Teil sein und kräftige, echte Geräusche haben.
+
+**Was oft vergessen wird**
+- Kein „function.“ im Video, kein Outro, sondern ein nahtloser Loop, dessen letzter Satz in den ersten führt. „function.“ steht nur auf dem Thumbnail.
+- Kein gesprochener Folgen-Aufruf, nur die kleine „Folgen“-Blase rechts über dem Profilbild.
+- Texte kurz, höchstens 5 Hashtags (YouTube 7 bis 8), TikTok ohne Titel, Facebook nicht vergessen, jeder Text in einem eigenen Codeblock.
+
+**Aktuelle Technik: Blender (Cycles) mit 50 Bildern/s**
+- Vorlagen: `kennzeichen/` (bunte Spielzeugwelt) und `konto/` (Tresorgang). Aufbau: `blender/voll.py` (Szene, Bild nur von der Zeit abhängig), `blender/kzlib.py` (Bausteine), `blender/run.py` (Start), `ov.html` mit `ov.mjs` (Titel, Untertitel, Quelle, Folgen-Blase), `audio_*.py` (Ton), `render.json` mit dem Block `"blender"` (`kit/blender_pc.mjs`).
+- Loop: 24 Takte „Displaced“ bei 110 BPM ergeben genau 52,36 s, also 2.618 Bilder.
+- **Rechenzeit vor dem Ausbauen messen**, sie unterscheidet sich stark: Kennzeichen rund 3 Stunden auf dem PC (Cloud 6 s je Bild), Konto rund 9 Stunden (Cloud 59 s je Bild, also dort nicht machbar). Innenräume mit viel Metall und vielen Lampen sind teuer.
+- **Rauschen:** 16 Strahlen je Pixel und der Zeitfilter (`"filter": 2` oder `3` in `render.json`, `kit/zeitfilter.py`). Vorschauen mit 4 Strahlen rauschen, das dem Nutzer dazusagen.
+- **Windows-Fallen:** Pillow ohne libraqm (keine `features`, `language` oder `direction` beim Text, arabische Zeichen fertig geformt), keine symbolischen Verknüpfungen, alle Schriften müssen im Repository liegen. Vor einem PC-Auftrag die Kette mit wenigen Bildern in einem frischen Klon testen (`FUNCTION_EINMAL=1`, `"upload": []`).
+- Three.js bleibt für schnellere Videos erlaubt (Vorlagen `afdregierung/`, `gruene/`, `abschiebung/`).
+
+**Stimme, Musik, Geräusche**
+- ElevenLabs „Tom Magic“ (`xouqnknI7nCiPaJ9gwt8`, eleven_v4), zwei Takes, Kosten nicht erfragen. Musik „Displaced“, −14 LUFS.
+- Der Epidemic-Connector verweigert Downloads. Auf dem PC geht es mit `node kit/epidemic.mjs`, in der Cloud mit Soundza (KI-Geräusche dem Nutzer nennen). Die Geräuschdateien fehlen in jedem neuen Chat, die fertigen Mischungen `mix_*.flac` sind da.
 
 ---
 
