@@ -20,7 +20,7 @@ C = {'S1': dict(v=(0., 5.08), sub=H), 'S3': dict(v=(0., 5.08), sub=H), 'S2': dic
 def overlay(k, w, h, path, sub):
     s = 2; im = Image.new('RGBA', (w * s, h * s)); a = np.zeros((h * s, w * s), np.float32); y = np.linspace(0, 1, h * s)[:, None]
     a += .62 * np.clip(1 - y / .30, 0, 1) ** 1.3 + .58 * np.clip((y - .66) / .34, 0, 1) ** 1.1; g = np.zeros((h * s, w * s, 4), np.uint8); g[..., 3] = (np.clip(a, 0, .8) * 255).astype(np.uint8); im = Image.fromarray(g); d = ImageDraw.Draw(im); q = w * s / 1080
-    d.multiline_text((72 * q, 150 * q), 'Diese Symbole versteht\nfast niemand', font=F('IT800', round(80 * q)), fill='white', spacing=round(6 * q)); d.multiline_text((540 * q, 1470 * q), sub, font=F('Pop500', round(47 * q)), fill='white', anchor='ma', align='center', spacing=round(12 * q))
+    d.multiline_text((72 * q, 150 * q), 'Diese Symbole versteht\nfast niemand', font=F('IT800', round(80 * q)), fill='white', spacing=round(6 * q)); d.multiline_text((540 * q, 1545 * q), sub, font=F('Pop500', round(47 * q)), fill='white', anchor='ma', align='center', spacing=round(12 * q))
     im.resize((w, h), Image.LANCZOS).save(path)
 for k in SEL:
     fr = sorted(glob.glob(f'{ROOT}/clip_{k}/f*.png')); n = len(fr); T = n / FPS; c = C[k]; N = int(T * SR); m = np.zeros(N, np.float32); v = dec(f'{D}/voice/take2.mp3', c['v'][0], min(T, c['v'][1])); v = v / rms(v[np.abs(v) > .01]) * db(-19)

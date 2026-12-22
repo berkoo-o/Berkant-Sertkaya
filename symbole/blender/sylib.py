@@ -34,6 +34,7 @@ def shape3d(name, loops, m, size=1., extr=.05, bev=.012):
     """Polygone (Umriss und Löcher) als Körper, liegt in XZ, Vorderseite nach −Y"""
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; cu.extrude = extr; cu.bevel_depth = bev; cu.bevel_resolution = 3; cu.offset = -bev; cu.materials.append(m)
     for L in loops:
+        L = [p for i, p in enumerate(L) if math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) > .012]        # fast doppelte Punkte ergeben Spitzen in der Fase
         sp = cu.splines.new('POLY'); sp.points.add(len(L) - 1); sp.points.foreach_set('co', [c for x, y in L for c in (x * size, y * size, 0, 1)]); sp.use_cyclic_u = True
     o = link(bpy.data.objects.new(name, cu)); o.rotation_euler = (math.pi / 2, 0, 0); return o
 def text3d(body, size, m, extr=.05, bev=.012, file=IT8, align='CENTER', space=1.):
@@ -92,8 +93,10 @@ def print_mat(name, art, rough=.38, coat=.25, bump=.0, emit=0., bscale=9):
         tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = bscale; n.inputs['Detail'].default_value = 3; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = .05
         nt.links.new(tc.outputs['Object'], n.inputs['Vector']); nt.links.new(n.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], b.inputs['Normal'])
     return m
-def glas_mat(name, color='#ffffff', rough=.03, trans=1., ior=1.45):
-    m = bpy.data.materials.new(name); nt, b = nodes(m); b.inputs['Base Color'].default_value = srgb(color); b.inputs['Roughness'].default_value = rough; b.inputs['Transmission Weight'].default_value = trans; b.inputs['IOR'].default_value = ior; return m
+def glas_mat(name, color='#ffffff', rough=.03, trans=1., ior=1.45, glut=0.):
+    m = bpy.data.materials.new(name); nt, b = nodes(m); b.inputs['Base Color'].default_value = srgb(color); b.inputs['Roughness'].default_value = rough; b.inputs['Transmission Weight'].default_value = trans; b.inputs['IOR'].default_value = ior
+    if glut: b.inputs['Emission Color'].default_value = srgb(color); b.inputs['Emission Strength'].default_value = glut
+    return m
 def emis(name, col, st=1.):
     m = bpy.data.materials.new(name); nt, b = nodes(m); b.inputs['Base Color'].default_value = (.01, .01, .012, 1); b.inputs['Emission Color'].default_value = srgb(col); b.inputs['Emission Strength'].default_value = st; return m, b
 
@@ -166,3 +169,66 @@ def art_kaese(w=150, h=110):
 def art_tube(w=150, h=60, c='#1aa08c', strich='#141414'):
     a = Art(w, h, '#ffffff', 8); a.poly([(0, 0), (54, 0), (34, h), (0, h)], c); a.poly([(58, 0), (63, 0), (43, h), (38, h)], c); a.text(98, h / 2 - 3, 'Zahnpasta', 15.5, c, IT8, 'mm'); a.text(98, h / 2 + 9.5, 'MINZE', 5.4, '#7a8a90', IT8, 'mm')
     a.rect(w - 9, h / 2 - 9, 7, 18, strich); return a
+
+# ---------- Zweite Fassung (22.12.2026, Wunsch: andere Gestaltung bei Milch und Nudeln, hochwertigeres Symbol) ----------
+def track(a, x, y, t, size, c, sp=-.035, file=IT8, anchor='ls'):
+    """Text mit eigener Laufweite (sp in Geviert); anchor 'ls' links, 'ms' mittig"""
+    f = ImageFont.truetype(f'{D}/{file}', round(size * a.k)); adv = [(f.getlength(t[:i + 1]) - f.getlength(t[:i])) / a.k + sp * size for i in range(len(t))]; w = sum(adv) - sp * size; x0 = x - w / 2 if anchor[0] == 'm' else x - w if anchor[0] == 'r' else x
+    for ch, d in zip(t, adv): a.d.text((x0 * a.k, y * a.k), ch, font=f, fill=hexrgb(c), anchor='ls'); x0 += d
+    return w
+def fit(a, t, w, file=IT8, sp=-.035):
+    f = ImageFont.truetype(f'{D}/{file}', 1000); return w / (f.getlength(t) / 1000 + sp * (len(t) - 1))
+NAVY, SENF, CREME = '#14264a', '#f0a81c', '#fbf3e2'
+FEN = (0, 78, 71, 62, 9)      # Sichtfenster: Mitte x, Mitte von oben, Breite, Höhe, Radius (mm)
+def art_nudeln2(w=95, h=165):
+    a = Art(w, h, SENF); m = 11; W = w - 2 * m; s = fit(a, 'NUDELN', W); track(a, m - .6, 15 + s * .727, 'NUDELN', s, NAVY); y = 15 + s * .727
+    a.rect(m, y + 4.2, W, .55, NAVY); track(a, m, y + 10.6, 'Penne Rigate', 5.2, NAVY, -.01, IT6); track(a, w - m, y + 10.6, 'Hartweizen', 5.2, NAVY, -.01, IT6, 'rs')
+    a.rect(m, 124, W, .55, NAVY); s2 = 17.5; b = track(a, m - .4, 146, '500 g', s2, NAVY); a.sym('e', w - m - 6.2, 139.6, 13.2, NAVY); track(a, m, 153.6, 'Nettofüllmenge', 3.9, NAVY, 0, IT6); return a
+def art_milch2(w=74, h=138, back=False):
+    a = Art(w, h, '#fbfcfd'); m = 8; W = w - 2 * m; bl = '#1546a0'; a.ell(w * .5, h + 8, w * .92, 72, '#cfe2f7'); a.ell(w * .5, h + 22, w * .92, 72, '#5b9be3'); a.ell(w * .5, h + 38, w * .92, 72, bl)
+    s = fit(a, 'MILCH', W); y = 12 + s * .727; track(a, m - .5, y, 'MILCH', s, bl); a.rect(m, y + 4, W, .5, bl); track(a, m, y + 10, 'Vollmilch', 5, bl, -.01, IT6); track(a, w - m, y + 10, 'Frisch', 5, bl, -.01, IT6, 'rs')
+    track(a, m - .3, h - 9, '1 Liter', 10.5, '#ffffff'); a.rect(w - m - 27, h - 27, 27, 19, '#ffffff', 2.6); a.sym('oval', w - m - 13.5, h - 17.5, 15.2, '#1b2230'); return a
+def art_seite2(w, h, bg, fg, seed=1):
+    a = Art(w, h, bg, 6); track(a, 6, 13, 'Zutaten', 5, fg, -.01, IT8); a.lines(6, 18, w - 12, 9, fg, 1., 2.6, seed); a.bars(w / 2 - 14, h - 34, 28, 18, seed); a.sym('punkt', w / 2, h - 50, 13, '#0b7a3b', '#6fbf44'); return a
+def penne(name, m, L=.42, r=.072):
+    """Penne: gerilltes Röhrchen mit schrägen Enden"""
+    n, k = 40, 5; V, F = [], []; R = lambda i: r * (1 + .055 * math.cos(TAU * i / n * 10))
+    for q, rr in ((0, R), (1, lambda i: r * .68)):
+        for j in range(k):
+            for i in range(n): a = TAU * i / n; x = rr(i) * math.cos(a); V.append((x, rr(i) * math.sin(a), (j / (k - 1) - .5) * L + x * .85))
+    for q in (0, 1):
+        for j in range(k - 1):
+            for i in range(n): b = q * n * k + j * n; c = (i + 1) % n; f = (b + i, b + c, b + n + c, b + n + i); F.append(f if q == 0 else f[::-1])
+    for j in (0, k - 1):
+        for i in range(n): c = (i + 1) % n; o, p = j * n, n * k + j * n; f = (o + i, p + i, p + c, o + c); F.append(f if j == 0 else f[::-1])
+    me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.materials.append(m); [setattr(p, 'use_smooth', True) for p in me.polygons]; return me
+def nudelpack2(W=1.9, H=3.3, T=.84, seed=5):
+    """Faltschachtel mit ausgestanztem Fenster, Folie und echten Penne dahinter"""
+    art = print_mat('nud2', art_nudeln2(), .42, .12); innen = mat('nud_in', '#5a3f16', .8); sd = print_mat('nud2s', art_seite2(42, 165, SENF, NAVY, 2), .42, .12); dk = mat('nud2t', SENF, .42, coat=.12)
+    o = pack('nudeln', W, H, T, innen, back=sd, side=sd, top=dk, bevel=.012); d = .30; e = .022
+    for v in o.data.vertices:
+        if v.co.y < 0: v.co.y = -T / 2 + d            # Kern zurückgesetzt, davor Rahmen und Vorderwand
+    for x in (-1, 1): parent(box('ns', (e, d, H), (x * (W / 2 - e / 2), -T / 2 + d / 2 + .004, H / 2), dk), o)
+    for z in (e / 2, H - e / 2): parent(box('nz', (W, d, e), (0, -T / 2 + d / 2 + .004, z), dk), o)
+    cx, cy, fw, fh, r = FEN; hole = [(x / 50 + cx / 50, y / 50 + H - cy / 50) for x, y in rrect_poly(fw, fh, r, 10)]; bm = bmesh.new(); ring = []
+    for L in ([(-W / 2, 0), (W / 2, 0), (W / 2, H), (-W / 2, H)], hole): vs = [bm.verts.new((x, -T / 2, z)) for x, z in L]; ring += [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
+    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=ring); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); uv = bm.loops.layers.uv.new('UVMap')
+    for f in bm.faces:
+        if f.normal.y > 0: f.normal_flip()
+        for l in f.loops: l[uv].uv = (l.vert.co.x / W + .5, l.vert.co.z / H)
+    me = bpy.data.meshes.new('front'); bm.to_mesh(me); bm.free(); me.materials.append(art); fr = parent(link(bpy.data.objects.new('front', me)), o); so = fr.modifiers.new('s', 'SOLIDIFY'); so.thickness = .024; so.offset = -1
+    film = parent(box('film', (fw / 50 + .1, .004, fh / 50 + .1), (cx / 50, -T / 2 + .035, H - cy / 50), glas_mat('film', '#ffffff', .05, 1., 1.15)), o); film.visible_shadow = False
+    rn = np.random.RandomState(seed); PM = [penne(f'pn{i}', mat(f'pn{i}', c, .5, bump=.10, bscale=40)) for i, c in enumerate(('#e9b04a', '#efbd5e', '#dfa23c'))]; x0, x1, z0, z1 = -(W / 2 - .30), W / 2 - .30, H - cy / 50 - fh / 100 - .12, H - cy / 50 + fh / 100 + .12
+    for ly, y in enumerate((-T / 2 + .235, -T / 2 + .135)):
+        for i in range(8):
+            for j in range(9):
+                p = parent(link(bpy.data.objects.new('p', PM[rn.randint(3)])), o); p.location = (x0 + (x1 - x0) * (i + .5 + rn.uniform(-.35, .35)) / 8, y + rn.uniform(-.02, .02), z0 + (z1 - z0) * (j + .5 + rn.uniform(-.35, .35)) / 9); p.rotation_euler = (rn.uniform(-.12, .12), rn.uniform(0, TAU), rn.uniform(-.12, .12))
+    return o
+def symbol_edel(kind, m_front, m_seite, size=1., extr=.10, bev=.012):
+    """Symbol als Netz: Vorderseite, Fase und Flanken mit eigenem Material (wie ein gefertigtes Schild)"""
+    q = symbol(kind, m_front, size, extr, bev); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); out = empty('edel_' + kind)
+    for c in list(q.children):
+        me = bpy.data.meshes.new_from_object(c.evaluated_get(dg)); me.materials.clear(); [me.materials.append(m) for m in (m_front, m_seite)]
+        for p in me.polygons: p.material_index = 0 if p.normal.z > .35 else 1; p.use_smooth = False
+        n = parent(link(bpy.data.objects.new('teil', me)), out); n.location = c.location.copy(); n.rotation_euler = c.rotation_euler.copy(); bpy.data.objects.remove(c)
+    bpy.data.objects.remove(q); return out

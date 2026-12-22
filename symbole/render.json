@@ -1,0 +1,9 @@
+{
+ "width": 1080, "height": 1920, "fps": 50, "crf": 16, "upload": ["_mit_Musik"],
+ "blender": {
+  "cwd": "symbole/blender", "pattern": "f%04d.png", "procs": 2, "env": {"FPS": "50"},
+  "cmds": [["run.py", "V1", "anim", "810", "16", "{OUT}", "0", "710"], ["run.py", "V1", "anim", "810", "16", "{OUT}", "710", "1420"], ["run.py", "V1", "anim", "810", "16", "{OUT}", "1420", "2130"], ["run.py", "V1", "anim", "810", "16", "{OUT}", "2130", "2836"]],
+  "overlay": {"script": "symbole/ov.mjs", "scene": "V1"}, "filter": 2
+ },
+ "jobs": [{"name": "Symbole_auf_Verpackungen_Kassenband", "frames": 2836, "audio": [{"file": "mix_V1_music.flac", "suffix": "_mit_Musik"}, {"file": "mix_V1_fx.flac", "suffix": "_nur_Effekte"}]}]
+}

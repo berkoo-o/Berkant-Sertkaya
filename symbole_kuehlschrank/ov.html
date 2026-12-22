@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><base href="/">
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:transparent;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#shade{position:absolute;inset:0}
+.t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-1.8px;max-width:920px;text-shadow:0 3px 22px rgba(0,0,0,.5);text-wrap:balance}
+.t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25;opacity:.94}
+.n{position:absolute;left:76px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:136px;line-height:1;letter-spacing:-4px;white-space:nowrap;text-shadow:0 3px 22px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 .2em 0 0}.n i.f{margin-right:0}.n i.r{margin:0 0 0 .24em}.n b{display:inline-block;text-align:right}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:43px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.t b.h{display:block;font-size:108px;line-height:1.02;letter-spacing:-3px;font-weight:800;margin-top:-8px}
+.t,.n{opacity:0}
+#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-family:Poppins;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28)) drop-shadow(0 1px 1.5px rgba(22,23,27,.16));visibility:hidden}
+#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
+#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}
+#cta svg{position:absolute;inset:0;width:46px;height:46px}
+</style><img id="bg"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div>
+<script>
+// Textebene beider Videos (durchsichtig über den Blender-Bildern). setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein.
+const C = {
+ V1: { c: '10,11,14', a: [0.74, 0.62], m: .72, ct: [33.6, 37.2], src: [[-1, 'Fertigpackungsverordnung, § 9'], [9.80, 'Der Grüne Punkt (DSD)'], [15.58, 'Verbraucherzentrale'], [21.34, 'zm-online, TU Berlin'], [32.54, 'vzbv-Umfrage 2019, Verbraucherzentrale'], [39.66, 'LGL Bayern, BVL · Nummer als Beispiel'], [52.24, 'Fertigpackungsverordnung, § 9']],
+  blocks: [{ k: 't', a: -1, b: 4.98, h: 'Diese Symbole versteht<br>fast niemand' },
+   { k: 'n', a: 5.12, b: 6.22, h: '500<i class="r">g</i><small>stehen auf der Packung</small>' },
+   { k: 'n', a: 6.36, b: 7.46, h: '−15<i class="r">g</i><small>sind trotzdem erlaubt</small>' },
+   { k: 't', a: 7.6, b: 9.42, h: 'Nur der Durchschnitt muss stimmen' },
+   { k: 't', a: 9.86, b: 12.62, h: 'Der Grüne Punkt<small>heißt nicht: recycelt</small>' },
+   { k: 't', a: 12.8, b: 15.36, h: 'Der Hersteller hat gezahlt<small>mehr sagt das Zeichen nicht</small>' },
+   { k: 't', a: 15.62, b: 18.6, h: 'Das Dreieck mit der Zahl<small>nennt nur das Material</small>' },
+   { k: 'n', a: 18.8, b: 21.06, h: '1<i class="r">= PET</i><small>ein Kunststoff, oft für Flaschen</small>' },
+   { k: 't', a: 21.4, b: 24.6, h: 'Der bunte Strich<small>auf der Zahnpasta</small>' },
+   { k: 't', a: 24.8, b: 27.42, h: 'Natur oder Chemie?<small>So steht es im Netz</small>' },
+   { k: 't', a: 27.62, b: 28.42, h: 'Quatsch!' },
+   { k: 't', a: 28.6, b: 32.22, h: 'Nur für die Maschine<small>damit die Tube richtig herum liegt</small>' },
+   { k: 't', a: 32.6, b: 34.88, h: 'Versteht nicht mal<br>jeder Zweite' },
+   { k: 't', a: 35.02, b: 37.66, h: 'Für Lebensmittel geeignet' },
+   { k: 't', a: 37.84, b: 39.42, h: 'Sagt nichts über<br>die Spülmaschine' },
+   { k: 't', a: 39.7, b: 42.02, h: 'Das spannendste Zeichen' },
+   { k: 't', a: 42.18, b: 46.12, h: 'Das Oval verrät den Betrieb<small>auf Milch, Käse und Wurst</small>' },
+   { k: 't', a: 46.36, b: 48.92, h: 'Nummer suchen<small>beim Bundesamt für Verbraucherschutz</small>' },
+   { k: 't', a: 49.04, b: 52.02, h: 'Wer steckt hinter<br>der Billigmarke?' },
+   { k: 't', a: 52.26, b: 54.56, h: 'Welches hast du<br>falsch verstanden?' },
+   { k: 't', a: 54.72, b: 56.38, h: 'Schau in deinen Küchenschrank' },
+   { k: 't', a: 56.46, b: 99, h: 'Diese Symbole versteht<br>fast niemand' }],
+  sub: [[-0.2, 1.82, 'Dieses kleine E heißt:'], [1.86, 3.93, 'In deiner Packung darf weniger drin sein,'], [3.97, 5.11, 'als draufsteht.'], [5.15, 7.62, 'Bei 500 Gramm dürfen 15 fehlen.'], [7.66, 9.51, 'Hauptsache, der Durchschnitt stimmt.'], [9.84, 11.0, 'Der Grüne Punkt?'], [11.04, 12.76, 'Heißt nicht: recycelt.'], [12.8, 15.4, 'Er heißt nur: Der Hersteller hat gezahlt.'], [15.44, 17.06, 'Auch das Dreieck mit der Zahl'], [17.1, 18.75, 'nennt nur das Material.'], [18.82, 21.19, 'Die Eins steht für PET.'], [21.42, 23.62, 'Und der bunte Strich auf der Zahnpasta?'], [23.77, 24.9, 'Im Netz heißt es:'], [24.97, 27.46, 'Grün ist Natur, Schwarz ist Chemie.'], [27.69, 28.5, 'Quatsch.'], [28.62, 30.13, 'Den Strich liest nur die Maschine,'], [30.17, 32.37, 'damit sie die Tube richtig herum verschließt.'], [32.41, 35.02, 'Glas und Gabel versteht nicht mal jeder Zweite.'], [35.06, 37.82, 'Das Zeichen heißt: für Lebensmittel geeignet.'], [37.86, 39.59, 'Nicht: für die Spülmaschine.'], [39.86, 42.08, 'Und dieses Oval ist das spannendste.'], [42.22, 44.27, 'Es steht auf Milch, Käse und Wurst'], [44.31, 46.32, 'und verrät den Betrieb, aus dem sie kommen.'], [46.39, 48.99, 'Gib die Nummer beim Bundesamt für Verbraucherschutz ein,'], [49.03, 52.04, 'und du siehst oft, wer hinter der Billigmarke steckt.'], [52.37, 54.68, 'Welches Symbol hast du immer falsch verstanden?'], [54.72, 56.6, 'Schau gleich mal in deinen Küchenschrank:']] },
+ V2: { c: '24,17,13', a: [0.72, 0.7], m: .72, ct: [33.6, 37.2], src: [[-1, 'Fertigpackungsverordnung, § 9'], [9.80, 'Der Grüne Punkt (DSD)'], [15.58, 'Verbraucherzentrale'], [21.34, 'zm-online, TU Berlin'], [32.54, 'vzbv-Umfrage 2019, Verbraucherzentrale'], [39.66, 'LGL Bayern, BVL · Nummer als Beispiel'], [52.24, 'Fertigpackungsverordnung, § 9']],
+  blocks: [{ k: 't', a: -1, b: 4.98, h: 'Diese Symbole versteht<br>fast niemand' },
+   { k: 'n', a: 5.12, b: 6.22, h: '500<i class="r">g</i><small>stehen auf der Packung</small>' },
+   { k: 'n', a: 6.36, b: 7.46, h: '−15<i class="r">g</i><small>sind trotzdem erlaubt</small>' },
+   { k: 't', a: 7.6, b: 9.42, h: 'Nur der Durchschnitt muss stimmen' },
+   { k: 't', a: 9.86, b: 12.62, h: 'Der Grüne Punkt<small>heißt nicht: recycelt</small>' },
+   { k: 't', a: 12.8, b: 15.36, h: 'Der Hersteller hat gezahlt<small>mehr sagt das Zeichen nicht</small>' },
+   { k: 't', a: 15.62, b: 18.6, h: 'Das Dreieck mit der Zahl<small>nennt nur das Material</small>' },
+   { k: 'n', a: 18.8, b: 21.06, h: '1<i class="r">= PET</i><small>ein Kunststoff, oft für Flaschen</small>' },
+   { k: 't', a: 21.4, b: 24.6, h: 'Der bunte Strich<small>auf der Zahnpasta</small>' },
+   { k: 't', a: 24.8, b: 27.42, h: 'Natur oder Chemie?<small>So steht es im Netz</small>' },
+   { k: 't', a: 27.62, b: 28.42, h: 'Quatsch!' },
+   { k: 't', a: 28.6, b: 32.22, h: 'Nur für die Maschine<small>damit die Tube richtig herum liegt</small>' },
+   { k: 't', a: 32.6, b: 34.88, h: 'Versteht nicht mal<br>jeder Zweite' },
+   { k: 't', a: 35.02, b: 37.66, h: 'Für Lebensmittel geeignet' },
+   { k: 't', a: 37.84, b: 39.42, h: 'Sagt nichts über<br>die Spülmaschine' },
+   { k: 't', a: 39.7, b: 42.02, h: 'Das spannendste Zeichen' },
+   { k: 't', a: 42.18, b: 46.12, h: 'Das Oval verrät den Betrieb<small>auf Milch, Käse und Wurst</small>' },
+   { k: 't', a: 46.36, b: 48.92, h: 'Nummer suchen<small>beim Bundesamt für Verbraucherschutz</small>' },
+   { k: 't', a: 49.04, b: 52.02, h: 'Wer steckt hinter<br>der Billigmarke?' },
+   { k: 't', a: 52.26, b: 54.56, h: 'Welches hast du<br>falsch verstanden?' },
+   { k: 't', a: 54.72, b: 56.38, h: 'Schau in deinen Küchenschrank' },
+   { k: 't', a: 56.46, b: 99, h: 'Diese Symbole versteht<br>fast niemand' }],
+  sub: [[-0.2, 1.82, 'Dieses kleine E heißt:'], [1.86, 3.93, 'In deiner Packung darf weniger drin sein,'], [3.97, 5.11, 'als draufsteht.'], [5.15, 7.62, 'Bei 500 Gramm dürfen 15 fehlen.'], [7.66, 9.51, 'Hauptsache, der Durchschnitt stimmt.'], [9.84, 11.0, 'Der Grüne Punkt?'], [11.04, 12.76, 'Heißt nicht: recycelt.'], [12.8, 15.4, 'Er heißt nur: Der Hersteller hat gezahlt.'], [15.44, 17.06, 'Auch das Dreieck mit der Zahl'], [17.1, 18.75, 'nennt nur das Material.'], [18.82, 21.19, 'Die Eins steht für PET.'], [21.42, 23.62, 'Und der bunte Strich auf der Zahnpasta?'], [23.77, 24.9, 'Im Netz heißt es:'], [24.97, 27.46, 'Grün ist Natur, Schwarz ist Chemie.'], [27.69, 28.5, 'Quatsch.'], [28.62, 30.13, 'Den Strich liest nur die Maschine,'], [30.17, 32.37, 'damit sie die Tube richtig herum verschließt.'], [32.41, 35.02, 'Glas und Gabel versteht nicht mal jeder Zweite.'], [35.06, 37.82, 'Das Zeichen heißt: für Lebensmittel geeignet.'], [37.86, 39.59, 'Nicht: für die Spülmaschine.'], [39.86, 42.08, 'Und dieses Oval ist das spannendste.'], [42.22, 44.27, 'Es steht auf Milch, Käse und Wurst'], [44.31, 46.32, 'und verrät den Betrieb, aus dem sie kommen.'], [46.39, 48.99, 'Gib die Nummer beim Bundesamt für Verbraucherschutz ein,'], [49.03, 52.04, 'und du siehst oft, wer hinter der Billigmarke steckt.'], [52.37, 54.68, 'Welches Symbol hast du immer falsch verstanden?'], [54.72, 56.6, 'Schau gleich mal in deinen Küchenschrank:']] } };
+const P = new URLSearchParams(location.search), S = C[P.get('c') || 'V1'], $ = i => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3);
+const shade = A1 => $('shade').style.background = `linear-gradient(to bottom,rgba(${S.c},${S.a[0]}) 0,rgba(${S.c},${S.a[0] * .82}) 330px,rgba(${S.c},${S.a[0] * .4}) 490px,rgba(${S.c},0) 640px),linear-gradient(to top,rgba(${S.c},${A1}) 0,rgba(${S.c},${A1 * .86}) 330px,rgba(${S.c},${A1 * (S.m || .5)}) 480px,rgba(${S.c},0) 640px)`;
+shade(S.a[1]); if (!Array.isArray(S.src)) $('src').textContent = S.src; const EL = S.blocks.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e });
+window.setT = t => {
+  if (S.a0) shade(S.a0[0] + (S.a[1] - S.a0[0]) * ss(S.a0[1], S.a0[2], t) * (S.a1 ? 1 - ss(S.a1[0], S.a1[1], t) : 1)); if ($('w')) $('w').style.opacity = ss(4.26, 4.6, t);
+  document.querySelectorAll('[data-a]').forEach(e => e.style.opacity = ss(+e.dataset.a, +e.dataset.a + .3, t) * (e.tagName === 'SMALL' ? .94 : 1));
+  if (Array.isArray(S.src)) { const k = S.src.findLastIndex(q => t >= q[0]), n_ = S.src[k + 1], same = n_ && n_[1] === S.src[k][1]; $('src').textContent = `Quelle: ${S.src[k][1]} · Modell vereinfacht`; $('src').style.opacity = (k ? ss(S.src[k][0], S.src[k][0] + .2, t) : 1) * (n_ && !same ? 1 - ss(n_[0] - .2, n_[0], t) : 1) }
+  if (S.ct) { const [a, b] = S.ct, e = $('cta'), k = cl((t - a) / .5), pop = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, u = cl((t - a - .6) / 1.0), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * .35), o = ss(a, a + .2, t) * (1 - ss(b - .3, b, t));
+    e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1054 - w}px,${742 + 7 * nod}px) scale(${.6 + .4 * pop})` }
+  S.blocks.forEach((b, i) => { const a = b.a < 0 ? 1 : ss(b.a, b.a + .26, t), z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = a * z; EL[i].style.transform = `translateY(${(1 - (b.a < 0 ? 1 : out((t - b.a) / .4))) * 26 - (1 - z) * 14}px)`;
+    if (b.num) EL[i].querySelector('b').textContent = (Math.round(10 ** (b.num[3] || 0) * b.num[2] * out((t - b.num[0]) / (b.num[1] - b.num[0]))) / 10 ** (b.num[3] || 0)).toLocaleString('de-DE', { minimumFractionDigits: b.num[3] || 0 }) });
+  const s = S.sub.find(s => t >= s[0] - .06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - .06, s[0] + .1, t), 1 - ss(s[1] - .12, s[1], t)) : 0;
+};
+window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '500 43px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
+</script>

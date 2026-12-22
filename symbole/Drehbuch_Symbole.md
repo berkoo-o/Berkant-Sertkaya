@@ -1,6 +1,6 @@
 # Diese Symbole auf Verpackungen versteht fast niemand
 
-Stand: 22.12.2026 · geplant rund 61 Sekunden (28 Takte „Displaced“ bei 110 BPM = 61,09 s) · 1080 × 1920 · nahtloser Loop ohne Outro
+Stand: 22.12.2026 · 56,7 Sekunden (26 Takte „Displaced“ bei 110 BPM) · 1080 × 1920 · nahtloser Loop ohne Outro
 
 Thema vom Nutzer am 22.12.2026 vorgegeben. Stil noch offen (drei Stiltests, siehe unten). Zeiten sind geschätzt, bis die Stimme vorliegt.
 
@@ -54,15 +54,15 @@ Glas und Gabel versteht nicht mal jeder Zweite. Das Zeichen heißt: für Lebensm
 
 Der letzte Satz des Takes steht im Video am Anfang, damit der Loop in derselben Betonung weiterläuft (wie bei `kennzeichen/`).
 
-## E Szenenplan und Stiltests
+## E Szenenplan (beide Fassungen, Stand 23.12.2026)
 
-Drei wirklich verschiedene Stile, jeder mit eingebautem Loop:
-
-1. **Kassenband (Empfehlung):** endloses schwarzes Förderband an der Supermarktkasse, Packungen fahren vor, die rote Scannerlinie streift das Symbol, es springt groß und plastisch heraus. Roter Faden: die Scannerlinie. Loop: Das Band läuft einfach weiter.
-2. **Kühlschrank von innen:** Kamera steht zwischen Milch, Käse und Senf, Tür geht auf, Licht springt an, Nahaufnahmen mit geringer Tiefenschärfe. Loop: Tür fällt zu, dunkel, Tür geht wieder auf.
-3. **Verpackungsstadt:** Riesige Packungen stehen wie Hochhäuser an einer Straße, die Symbole sind Leuchtschilder, winzige gesichtslose Figuren gehen darunter entlang. Loop: Rundfahrt um den Block.
-
-Alle Packungen sind erfunden, keine echten Marken. Der Grüne Punkt ist eine geschützte Marke und wird nur als Gegenstand der Erklärung gezeigt.
+- Zwei komplette Fassungen auf Wunsch des Nutzers: **Kassenband** (`blender/V1.py`) und **Kühlschrank** (`blender/V2.py`), Verpackungsstadt gestrichen
+- Gemeinsame Stationen in `blender/stationen.py`, Zeitplan in `blender/zeit.py` (56,72 s = 26 Takte, Stimme Take 2)
+- Stationen: 500 g mit E · Grüner Punkt wird zur Münze · Dreieck und „PET“ · zwei Tuben mit Strich · Dose mit Glas und Gabel · Milch, Käse, Wurst mit Oval und Handy · alle Symbole zur Frage
+- Kassenband: Packungen kommen auf dem Band aus der Regalwand, der Scanner liest das Symbol, das Band räumt nach links ab. Loop: Die Nudeln fallen wieder aufs Band
+- Kühlschrank: Kamera fährt von Fach zu Fach nach unten, am Ende zurück nach oben, die Tür geht zu. Loop: Sie geht wieder auf. Statt Nudeln steht hier Joghurt
+- Symbole aus rotem Glas (Wunsch: „sieht billig aus“ über das erste rote Plastik-E), Packungen mit klarer Schrift statt Schreibschrift
+- Alle Packungen sind erfunden, die Nummer „BY 12345“ ist ein Beispiel, die Suche auf dem Handy ist nachgestellt
 
 ## F Higgsfield-Prompts
 
