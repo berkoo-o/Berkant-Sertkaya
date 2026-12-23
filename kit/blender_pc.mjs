@@ -3,6 +3,9 @@
 //                "cmds": [["voll50.py", "8", "{OUT}", "0", "400"], …], "overlay": { "script": "konto/ov.mjs", "scene": "V" } }
 //   optional "nachlauf": [["loop_einsetzen.py", "{OUT}"], …] = Python-Schritte, wenn alle Bilder da sind (z. B. Anfang des Videos in ein Filmbild einsetzen)
 //   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
+// Ändert sich später etwas, werden nur die Abschnitte neu gerendert, deren Szene sich wirklich geändert hat (Fingerabdruck je Eintrag in
+// "cmds": das Skript, alles, was es importiert, und die Datendateien, die darin vorkommen; die beiden Zahlen nach "{OUT}" sind erstes Bild und Endbild).
+// Ein Nachlauf, der Bilder überschreibt, legt die ungeänderten Bilder in {OUT}/roh ab.
 // Ablauf: Python 3.13 suchen → eigene Umgebung mit bpy (Blender als Python-Modul) anlegen → Grafikkarte testen → Bilder rendern
 // (vorhandene werden übersprungen, ein Abbruch kostet also nichts) → Textebene → Zusammensetzen mit Ton.
 import {spawn, spawnSync} from 'node:child_process';
@@ -59,6 +62,22 @@ function grafik(ROOT, py) {   // schnellste Karte, die wirklich ein richtiges Bi
   return '';
 }
 
+// Fingerabdruck je Abschnitt: [{ziel: Unterordner, von, bis, abdruck}]
+function abschnitte(cwd, cmds, env, createHash) {
+  const sha = x => createHash('sha1').update(x).digest('hex'), g = spawnSync('git', ['ls-files', '-z', '--', '.'], {cwd, encoding: 'utf8', maxBuffer: 1e8});
+  const dateien = [...new Set([...fs.readdirSync(cwd).filter(f => /\.(py|json|np[yz])$/.test(f)), ...(g.status === 0 ? g.stdout.split('\0') : [])])].filter(f => f && !/\.md$/i.test(f) && fs.existsSync(path.join(cwd, f))).sort();
+  const text = {}, hash = {}; for (const f of dateien) { const b = fs.readFileSync(path.join(cwd, f)); hash[f] = sha(b); if (f.endsWith('.py')) text[f] = b.toString('utf8'); }
+  const module = Object.keys(text), daten = dateien.filter(f => !(f in text)).map(f => ({f, kopf: f.split('/')[0].replace(/\.\w+$/, '')}));
+  for (const d of daten) d.fremd = !module.some(m => text[m].includes(d.kopf));   // nirgends genannt: zählt zur Sicherheit für alle Abschnitte
+  return cmds.map(c => {
+    const da = new Set(c.flatMap(a => [a, a + '.py']).filter(f => f in text)), offen = [...da];
+    while (offen.length) { const t = text[offen.pop()]; for (const m of module) if (!da.has(m) && new RegExp(`(?:import|from)[^\\n]*\\b${m.slice(0, -3).split('/').pop()}\\b`).test(t)) { da.add(m); offen.push(m); } }
+    const nutzt = [...da, ...daten.filter(d => d.fremd || [...da].some(m => text[m].includes(d.kopf))).map(d => d.f)].sort();
+    const i = c.findIndex(x => x.startsWith('{OUT}')), von = +c[i + 1], bis = +c[i + 2], ok = i > 0 && Number.isInteger(von) && Number.isInteger(bis);
+    return {ziel: i > 0 ? c[i].slice(5).replace(/^[\\/]/, '') : '', von: ok ? von : -1, bis: ok ? bis : -1, abdruck: sha(JSON.stringify([c.filter((_, k) => !ok || (k !== i + 1 && k !== i + 2)), env || {}, nutzt.map(f => [f, hash[f]])]))};
+  });
+}
+
 export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, uploadNow}) {
   const B = cfg.blender, job = cfg.jobs[0], N = job.frames, FPS = cfg.fps, cwd = path.join(ROOT, B.cwd);
   const outs = job.audio.map(a => path.join(OUT, job.name + (a.suffix || '') + '.mp4'));
@@ -67,8 +86,23 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); if (B.nachlauf) h.update(JSON.stringify(B.nachlauf)); const szene = h.digest('hex').slice(0, 10);
   const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); h2.update(String(B.filter || 0)); const alles = h2.digest('hex') + szene;
   const stampF = path.join(OUT, job.name + '.stamp.json'), stamp = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {};
-  if (stamp.alles === alles && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
-  const BI = path.join(OUT, `bilder_${szene}`), OV = path.join(OUT, 'text'); fs.mkdirSync(BI, {recursive: true});
+  const teile = abschnitte(cwd, B.cmds, B.env, createHash), teileH = createHash('sha1').update(JSON.stringify(teile)).digest('hex');
+  if (stamp.alles === alles && (!stamp.teile || stamp.teile === teileH) && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
+  const BI = path.join(OUT, `bilder_${szene}`), OV = path.join(OUT, 'text');
+  try {   // geänderte Fassung: Bilder der unveränderten Szenen übernehmen, nur die anderen neu rendern
+    const mit = d => fs.existsSync(path.join(d, 'szenen.json')), alt = fs.existsSync(BI) ? (mit(BI) ? BI : null)
+      : fs.readdirSync(OUT).filter(d => d.startsWith('bilder_')).map(d => path.join(OUT, d)).filter(mit).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
+    if (alt) {
+      const war = new Map(); for (const a of JSON.parse(fs.readFileSync(path.join(alt, 'szenen.json'), 'utf8'))) for (let n = a.von; n < a.bis; n++) war.set(`${a.ziel}/${n}`, a.abdruck);
+      let weg = 0, bleibt = 0;
+      for (const t of teile) for (let n = t.von; n < t.bis; n++) {
+        const d = B.pattern.replace('%04d', String(n).padStart(4, '0')), f = path.join(alt, t.ziel, d), gleich = war.get(`${t.ziel}/${n}`) === t.abdruck; if (!fs.existsSync(f)) continue;
+        if (gleich) bleibt++; else { fs.rmSync(f, {force: true}); if (!t.ziel) fs.rmSync(path.join(alt, 'roh', d), {force: true}); weg++; }
+      }
+      if (alt !== BI) fs.renameSync(alt, BI); if (weg) console.log(`▶ Neue Fassung: ${weg} Bilder gehören zu geänderten Szenen und werden neu gerendert, ${bleibt} bleiben, wie sie sind.`);
+    }
+  } catch (e) { console.log(`  Hinweis: Die Bilder der vorigen Fassung ließen sich nicht übernehmen (${e.message}).`); }
+  fs.mkdirSync(BI, {recursive: true}); fs.writeFileSync(path.join(BI, 'szenen.json'), JSON.stringify(teile));
   for (const d of fs.readdirSync(OUT)) if (d.startsWith('bilder_') && d !== path.basename(BI)) fs.rmSync(path.join(OUT, d), {recursive: true, force: true});   // Bilder einer älteren Fassung
   const name = n => path.join(BI, B.pattern.replace('%04d', String(n).padStart(4, '0')));
   const da = n => { try { return fs.statSync(name(n)).size > 5000; } catch { return false; } };
@@ -125,6 +159,6 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
       '-profile:v', 'high', '-level', '4.2', '-r', String(FPS), '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
     if (r !== 0) fail('Das Zusammensetzen hat nicht geklappt.');
   }
-  fs.writeFileSync(stampF, JSON.stringify({alles, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'gefiltert'), {recursive: true, force: true});
+  fs.writeFileSync(stampF, JSON.stringify({alles, teile: teileH, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'gefiltert'), {recursive: true, force: true});
   console.log(`✔ ${job.name} fertig`); uploadNow(outs, job.name); return outs;
 }

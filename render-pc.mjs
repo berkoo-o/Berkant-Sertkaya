@@ -30,6 +30,24 @@ import {fileURLToPath} from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const WIN = process.platform === 'win32';
 const fail = msg => { console.error('\n✖ ' + msg + '\n'); process.exit(1); };
+const pause = ms => new Promise(ok => setTimeout(ok, ms));
+// Rendert auf diesem PC schon ein Blender-Video, zum Beispiel aus einem anderen Fenster? Zwei Videos gleichzeitig schafft die Grafikkarte nicht.
+function rendertSchon() {
+  try {
+    const r = WIN ? spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(`Get-CimInstance Win32_Process -Filter "Name like 'python%'" | ForEach-Object { $_.CommandLine }`, 'utf16le').toString('base64')], {encoding: 'utf8', timeout: 90000, windowsHide: true})
+      : spawnSync('ps', ['-eo', 'comm=,args='], {encoding: 'utf8'});
+    return (r.stdout || '').split('\n').some(z => (WIN || z.startsWith('python')) && /run\.py"?\s.*\banim\b/.test(z));
+  } catch { return false; }
+}
+// Wartet, bis die Grafikkarte frei ist; true = es musste gewartet werden
+async function warteAufGrafikkarte(ms = 30000) {
+  let ruhig = 0, gewartet = false;
+  for (;;) {
+    if (rendertSchon()) { ruhig = 0; if (!gewartet) { gewartet = true; console.log('\n▶ Auf diesem PC rendert gerade noch ein anderes Video. Ich warte und starte danach von selbst, lass das Fenster einfach offen.'); } }
+    else if (++ruhig >= (gewartet ? 4 : 2)) return gewartet;   // zwischen zwei Abschnitten eines Videos ist kurz kein Blender offen
+    await pause(gewartet ? ms : Math.min(ms, 4000));
+  }
+}
 // Ohne Angaben (Doppelklick auf „Video rendern.cmd“) gilt der aktuelle Auftrag aus pc-auftrag.json.
 let [, , folder, task = 'render'] = process.argv;
 if (!folder || folder === 'auto') {
@@ -39,6 +57,11 @@ if (!folder || folder === 'auto') {
   // Pause: "pause": "Grund" – es gibt gerade nichts zu rendern
   if (a.pause) console.log(`\n▶ Gerade gibt es keinen Render-Auftrag (${a.pause}).`);
   else {
+    if (await warteAufGrafikkarte(+process.env.FUNCTION_WARTE || 30000)) {   // danach frisch anfangen, denn in der Zwischenzeit kann sich der Auftrag geändert haben
+      console.log(`▶ Die Grafikkarte ist frei (${new Date().toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})} Uhr), es geht los.`);
+      git('pull', '--no-rebase', '--no-edit', 'origin', (git('rev-parse', '--abbrev-ref', 'HEAD').stdout || '').trim() || 'claude/nice-galileo-neyrpn');
+      process.exit(spawnSync(process.execPath, [fileURLToPath(import.meta.url)], {cwd: ROOT, stdio: 'inherit'}).status ?? 1);
+    }
     // ein Video ("folder"/"task") oder mehrere nacheinander: "queue": [ { "folder": "blackfriday" }, { "folder": "brutto", "task": "render" } ]
     const liste = Array.isArray(a.queue) && a.queue.length ? a.queue : [a];
     console.log(`▶ Aktueller Auftrag: ${a.title || liste.map(q => q.folder).join(' + ')}`);
