@@ -6,6 +6,7 @@
 #   bash mietrechner.sh klein <ordner>               ganzes Video klein und grob mit Text und Ton, zum Prüfen vor dem großen Durchlauf
 #   bash mietrechner.sh rendern <ordner>             ganzes Video; danach liegt es unter dem geheimen Pfad zum Abholen bereit (Port 8000)
 #   bash mietrechner.sh stand <ordner>               Fortschritt in einer Zeile
+#   bash mietrechner.sh ansehen <ordner>             zeigt Stand und Protokoll laufend unter dem geheimen Pfad (nur lesen)
 #   bash mietrechner.sh wache <stunden>              Notbremse: hält den gemieteten Rechner (Runpod) nach dieser Zeit an, falls sich niemand mehr meldet
 # Der Rechner braucht einen NVIDIA-Treiber ab 580 (bei Runpod: mindestens CUDA 13.0 verlangen) und die Umgebungsvariable NVIDIA_DRIVER_CAPABILITIES=all.
 # Größe und Abtastungen stehen in <ordner>/render.json unter blender.stark; FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben sie.
@@ -89,6 +90,12 @@ grafikkarte() {
   return 1
 }
 
+webordner() {   # geheimer Ordner im Webserver (Port 8000), nur zum Abholen; setzt G
+  local s; [ -s "$BASIS/pfad" ] || head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$BASIS/pfad"
+  G=$WWW/$(cat "$BASIS/pfad"); mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"; s=$(command -v python3 || ls "$PY" 2> /dev/null)
+  [ -z "$s" ] || pgrep -f 'http.server 8000' > /dev/null || (cd "$WWW" && setsid nohup "$s" -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null &)
+}
+
 umgebung() {   # Einstellungen für render-pc.mjs und run.py
   [ -f "$P/$ORDNER/render.json" ] || stirb "erst einrichten: $P/$ORDNER/render.json fehlt"
   local k; k=$(kerne); export FUNCTION_VENV_PY=$PY FUNCTION_STARK=1 FUNCTION_KEIN_UPLOAD=1 FAEDEN=${FAEDEN:-$k}; FUNCTION_GPU=$(cat "$BASIS/gpu" 2> /dev/null); export FUNCTION_GPU
@@ -134,12 +141,16 @@ klein|rendern)
   umgebung; Z=''; [ "$SCHRITT" = klein ] && { Z=_klein; export FUNCTION_ZUSATZ=$Z FUNCTION_BREITE=${FUNCTION_BREITE:-540} FUNCTION_SPP=${FUNCTION_SPP:-8} FUNCTION_PROCS=${FUNCTION_PROCS:-4} SCHNELL=1; }
   AUS=$P/pc-out/$ORDNER$Z; echo "$SCHRITT" > "$BASIS/zustand"; cd "$P" || exit 1; date +%s > "$BASIS/beginn"
   node render-pc.mjs "$ORDNER" || stirb "Render, siehe oben und $AUS/blender.log"
-  [ -s "$BASIS/pfad" ] || head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$BASIS/pfad"
-  G=$WWW/$(cat "$BASIS/pfad")$Z; rm -rf "$G"; mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"
+  webordner
+  O=video${Z}_$(date -u +%H%M%S); G=$G/$O; mkdir -p "$G"; : > "$G/index.html"      # jedes Mal ein frischer Ordner
   for f in "$AUS"/*.mp4; do split -b 45M -d -a 2 "$f" "$G/$(basename "$f").part"; done
   (cd "$AUS" && sha256sum ./*.mp4) > "$G/pruefsummen.txt"; ls "$G" > "$G/liste.txt"
-  pgrep -f "http.server 8000" > /dev/null || (cd "$WWW" && setsid nohup python3 -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null &)
-  echo "fertig: $SCHRITT" > "$BASIS/zustand"; sagt "FERTIG: $SCHRITT in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter /$(cat "$BASIS/pfad")$Z/liste.txt" ;;
+  echo "fertig: $SCHRITT" > "$BASIS/zustand"; sagt "FERTIG: $SCHRITT in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter $O/liste.txt" ;;
+ansehen)   # nur zum Lesen: schreibt alle paar Sekunden Stand, Protokoll ($BASIS/protokoll.txt) und Kontaktbogen in den Web-Ordner
+  while :; do
+    webordner; { date -u +%H:%M:%S; bash "$0" stand "$ORDNER"; tail -c 6000 "$BASIS/protokoll.txt"; } > "$G/stand.tmp" 2>&1; mv -f "$G/stand.tmp" "$G/stand.txt"
+    cp -u "$BASIS/probe/bogen.jpg" "$G/probe.jpg" 2> /dev/null; ls "$G" > "$G/liste.txt"; sleep 5
+  done ;;
 stand)
   AUS=$P/pc-out/$ORDNER; case "$(cat "$BASIS/zustand" 2> /dev/null)" in *klein*) AUS=${AUS}_klein ;; esac; d=$(ls -d "$AUS"/bilder_* 2> /dev/null | head -1); n=0; [ -n "$d" ] && n=$(find "$d" -maxdepth 1 -name 'f*.png' -size +5k | wc -l)
   echo "Zustand: $(cat "$BASIS/zustand" 2> /dev/null) · $n Bilder · $(find "$AUS/gefiltert" -name '*.png' 2> /dev/null | wc -l) gefiltert · frei $(df -h "$BASIS" | awk 'END{print $4}') · $(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2> /dev/null | head -1)"
@@ -149,5 +160,5 @@ wache)
   command -v runpodctl > /dev/null || stirb 'runpodctl fehlt auf diesem Rechner'
   [ -f "$BASIS/wache.pid" ] && kill "$(cat "$BASIS/wache.pid")" 2> /dev/null
   RUNPOD_API_KEY=$key setsid nohup bash -c "sleep $((h * 3600)); runpodctl pod stop $id || runpodctl stop pod $id" > "$BASIS/wache.log" 2>&1 < /dev/null & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
-*) sed -n '2,12p' "$0"; exit 2 ;;
+*) sed -n '2,13p' "$0"; exit 2 ;;
 esac
