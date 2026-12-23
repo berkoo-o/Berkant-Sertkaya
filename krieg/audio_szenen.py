@@ -37,7 +37,8 @@ hit('paper', 38.98, .19, .06, .4, .9, .2, p=-.2); hit('paper', 39.12, .17, .06, 
 sturz(39.52, 40.80, 41.26)
 
 # ---- Stollen mit den Stahlfässern (40,80 … 49,96) ----
-lauf('bunkertuer', 40.82, .40, .028, 5.0, .05, .12, h=220); hit('gully', 41.22, .17, .08, .30, 1.05, .2); wh(41.46, .22, .85)                     # Deckel gleitet zur Seite, aus der Decke in den dunklen Stollen
+lauf('bunkertuer', 40.82, .40, .028, 5.0, .05, .12, h=220);                     # Deckel gleitet zur Seite, aus der Decke in den dunklen Stollen
+hit('tropfen', 41.62, .30, .01, 1.7, 1., 1.0, p=.15)                                                                                     # ein Tropfen fällt in die Dunkelheit
 lampen([42.0, 42.15, 42.30, 42.44, 42.57, 42.69, 42.80, 42.90, 43.0, 43.08, 43.16, 43.22, 43.28, 43.33, 43.37, 43.41], .34, .85, .88); hit('tor_hall', 42.02, .10, .02, 2.4, .8, 1.6)      # Lampen bis in die Tiefe
 hit('klank', 43.56, .12, .004, .25, 1.15, .2); hit('klank', 43.80, .20, .004, .40, .95, .3); hit('fassdeckel', 44.06, .16, .12, .3, 1.05, .2); lauf('fassdeckel', 44.16, .54, .020, .9, .1, .15)      # Hebel, Spannring, Deckel schwenkt weg
 wh(44.76, .14, .92); hit('klank', 45.05, .05, .004, .2, .8, .15, f=1600)                                                                                 # Filmrolle fährt aus dem Fass
