@@ -6,6 +6,7 @@
 #   bash mietrechner.sh rendern <ordner>             ganzes Video; danach liegt es unter dem geheimen Pfad zum Abholen bereit (Port 8000)
 #   bash mietrechner.sh stand <ordner>               Fortschritt in einer Zeile
 #   bash mietrechner.sh wache <stunden>              Notbremse: hält den gemieteten Rechner (Runpod) nach dieser Zeit an, falls sich niemand mehr meldet
+# Der Rechner braucht einen NVIDIA-Treiber ab 580 (bei Runpod: mindestens CUDA 13.0 verlangen) und die Umgebungsvariable NVIDIA_DRIVER_CAPABILITIES=all.
 # Größe und Abtastungen stehen in <ordner>/render.json unter blender.stark; FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben sie.
 set -u
 SCHRITT=${1:-}; ORDNER=${2:-}
@@ -76,7 +77,9 @@ optix_nachladen() {   # fehlen im Container die Raytracing-Bibliotheken des Trei
 grafikkarte() {
   if ! command -v nvidia-smi > /dev/null; then echo '' > "$BASIS/gpu"; sagt 'keine NVIDIA-Karte gefunden, es rechnet der Prozessor'; [ -n "${OHNE_GPU:-}" ]; return; fi
   nvidia-smi --query-gpu=name,driver_version,memory.total,utilization.gpu --format=csv,noheader
-  local t z; for t in OPTIX CUDA; do
+  local t z ist soll; ist=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1); soll=$(grep -rhos 'optix_minimum_driver_version = "[0-9]*' "$B"/lib/python3.*/site-packages/bpy/*/scripts/addons_core/cycles/properties.py | grep -o '[0-9]*$' | head -1)
+  [ "${ist:-0}" -ge "${soll:-580}" ] || { sagt "Der Treiber dieses Rechners ist zu alt: $ist, Blender $BPY_V braucht mindestens ${soll:-580}. Bitte einen anderen Rechner mieten (CUDA 13.0 oder neuer verlangen)."; return 1; }
+  for t in OPTIX CUDA; do
     [ $t = OPTIX ] && { optix_nachladen || sagt 'OptiX-Bibliotheken ließen sich nicht nachladen'; }
     z=$(cd "$P/kit" && timeout 600 "$PY" gpu_test.py $t 2> "$BASIS/gpu_$t.log" | grep '^GPU-OK')
     [ -n "$z" ] && { echo $t > "$BASIS/gpu"; sagt "$z ($t)"; return 0; }
@@ -144,5 +147,5 @@ wache)
   command -v runpodctl > /dev/null || stirb 'runpodctl fehlt auf diesem Rechner'
   [ -f "$BASIS/wache.pid" ] && kill "$(cat "$BASIS/wache.pid")" 2> /dev/null
   RUNPOD_API_KEY=$key setsid nohup bash -c "sleep $((h * 3600)); runpodctl pod stop $id || runpodctl stop pod $id" > "$BASIS/wache.log" 2>&1 < /dev/null & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
-*) sed -n '2,10p' "$0"; exit 2 ;;
+*) sed -n '2,11p' "$0"; exit 2 ;;
 esac
