@@ -6,12 +6,13 @@ def sturz(auf, tc, zu=None):      # Deckel gleitet weg, Eintauchen, Schnitt tief
     if zu: hit('gully', zu, .20, .10, .30, 1.05, .2); wh(zu + .30, .24, .85)
 
 # ---- U-Bahnhof (17,96 … 27,96) ----
-hit('gully', 18.42, .20, .10, .30, 1.05, .2); wh(18.72, .24, .85)
-lauf('bahnsteig', 18.6, 2.86, .050, 3.0, .5, .02, buf=amb); lauf('bremse', 19.15, 1.9, .040, 9.2, .5, .5, h=300, p=.45); hit('zugtuer', 21.12, .09, .10, .30, 1., .1, p=.5)
-hit('schalter', 21.46, .46, .02, .5, .62, .4); hit('boom', 21.48, .36, .005, 1.0, .85, .7); hit('tor_hall', 21.72, .40, .02, 1.6, .95, 1.1)
+lauf('bunkertuer', 17.98, .42, .028, 5.0, .05, .12, h=220); hit('gully', 18.38, .18, .08, .30, 1.05, .2); wh(18.64, .24, .85)                    # Deckel gleitet zur Seite, aus der Decke in die Halle
+lauf('bahnsteig', 18.6, 2.86, .050, 3.0, .5, .02, buf=amb); lauf('bremse', 19.30, 1.98, .040, 9.2, .5, .35, h=300, p=-.45); hit('zugtuer', 21.30, .09, .06, .14, 1., .04, p=-.5)      # Zug kommt links an und steht
+hit('schalter', 21.46, .46, .02, .5, .62, .4); hit('boom', 21.48, .36, .005, 1.0, .85, .7); hit('tor_hall', 21.72, .34, .02, 1.6, .95, 1.1); hit('switch', 21.88, .07, .02, .3, .9, .2)   # Licht aus, vordere Anzeige erlischt
 lampen([21.95 + .11 * i for i in range(6)], .20, 1.05, .86, 'switch'); lauf('flicker', 21.95, .8, .020, .0, .05, .4)
-lauf('bahnsteig', 22.0, 5.5, .036, 12.0, .8, .6, f=1400, buf=amb)
-hit('schalter', 24.80, .30, .02, .3, 1.0, .2); hit('clicks', 24.84, .16, .02, .3, .9, .2); wh(26.45, .20, .80); hit('cloth', 26.95, .14, .10, .4, 1., .2)
+lauf('bahnsteig', 22.0, 5.5, .036, 12.0, .8, .6, f=1400, buf=amb)                                                                                 # Gemurmel vieler Menschen
+hit('clicks', 24.80, .15, .08, .16, 1.15, .08); hit('schalter', 24.98, .28, .02, .3, 1.0, .2)                                                   # Anzeige rollt auf 14 Tage und rastet ein
+wh(25.45, .12, .62); lauf('fassdeckel', 25.75, .62, .014, .9, .12, .12, r=1.1); wh(26.11, .20, .84); lauf('bunkertuer', 26.42, .56, .026, 5.0, .08, .10, h=220)       # unter der Anzeige durch, Schraube, an der Schlange vorbei, Deckel
 sturz(27.02, 27.96, 28.40)
 
 # ---- Schulhof und Krankenhaus (27,96 … 34,30) ----

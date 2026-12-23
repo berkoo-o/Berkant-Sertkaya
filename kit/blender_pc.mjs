@@ -3,7 +3,8 @@
 //                "cmds": [["voll50.py", "8", "{OUT}", "0", "400"], …], "overlay": { "script": "konto/ov.mjs", "scene": "V" } }
 //   optional "nachlauf": [["loop_einsetzen.py", "{OUT}"], …] = Python-Schritte, wenn alle Bilder da sind (z. B. Anfang des Videos in ein Filmbild einsetzen)
 //   optional "stark": {"breite": 1080, "spp": 32, "procs": 3} = Einstellungen für einen gemieteten Rechner (kit/mietrechner.sh setzt FUNCTION_STARK=1;
-//   FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben alles; gilt für Aufrufe mit „anim <breite> <abtastungen>“)
+//   FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben alles; gilt für Aufrufe mit „anim <breite> <abtastungen>“;
+//   "je": {"U": 64} = andere Zahl von Abtastungen für einzelne Szenen). FUNCTION_NUR=S1,U rendert nur die Bilder dieser Szenen und hört dann auf.
 //   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
 // Ändert sich später etwas, werden nur die Abschnitte neu gerendert, deren Szene sich wirklich geändert hat (Fingerabdruck je Eintrag in
 // "cmds": das Skript, alles, was es importiert, und die Datendateien, die darin vorkommen; die beiden Zahlen nach "{OUT}" sind erstes Bild und Endbild).
@@ -82,7 +83,7 @@ function abschnitte(cwd, cmds, env, createHash) {
 
 function staerke(B) {   // Bildgröße, Abtastungen und Zahl der Blender für diesen Rechner
   const S = process.env.FUNCTION_STARK ? B.stark || {} : {}, b = +process.env.FUNCTION_BREITE || S.breite, s = +process.env.FUNCTION_SPP || S.spp, p = +process.env.FUNCTION_PROCS || S.procs;
-  const um = c => { const i = c.indexOf('anim'); if (i < 0) return c; const n = c.slice(); if (b) n[i + 1] = String(b); if (s) n[i + 2] = String(s); return n; };
+  const um = c => { const i = c.indexOf('anim'); if (i < 0) return c; const n = c.slice(), k = !process.env.FUNCTION_SPP && Object.keys(S.je || {}).find(k => c.slice(0, i).includes(k)), sp = k ? S.je[k] : s; if (b) n[i + 1] = String(b); if (sp) n[i + 2] = String(sp); return n; };
   return {...B, procs: p || B.procs, cmds: B.cmds.map(um), nachlauf: B.nachlauf && B.nachlauf.map(um)};
 }
 
@@ -114,28 +115,32 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   for (const d of fs.readdirSync(OUT)) if (d.startsWith('bilder_') && d !== path.basename(BI)) fs.rmSync(path.join(OUT, d), {recursive: true, force: true});   // Bilder einer älteren Fassung
   const name = n => path.join(BI, B.pattern.replace('%04d', String(n).padStart(4, '0')));
   const da = n => { try { return fs.statSync(name(n)).size > 5000; } catch { return false; } };
-  const zahl = () => { let k = 0; for (let n = 0; n < N; n++) if (da(n)) k++; return k; };
-  const frei = fs.statfsSync(OUT); const gb = frei.bavail * frei.bsize / 1e9, brauch = (N - zahl() + (B.filter ? N : 0)) * 3e-3 + 2;
+  const nur = (process.env.FUNCTION_NUR || '').split(',').filter(Boolean), dran = nur.length ? B.cmds.filter(c => c.some(a => nur.includes(a))) : B.cmds;
+  const soll = nur.length ? teile.filter((t, i) => !t.ziel && dran.includes(B.cmds[i])).flatMap(t => Array.from({length: t.bis - t.von}, (_, i) => t.von + i)) : Array.from({length: N}, (_, i) => i), M = soll.length;
+  const zahl = () => soll.reduce((k, n) => k + da(n), 0);
+  const frei = fs.statfsSync(OUT); const gb = frei.bavail * frei.bsize / 1e9, brauch = (M - zahl() + (B.filter ? N : 0)) * 3e-3 + 2;
   if (gb < brauch) fail(`Auf der Festplatte sind nur ${gb.toFixed(0)} GB frei, gebraucht werden etwa ${brauch.toFixed(0)} GB.`);
   const py = umgebung(fail); let gpu = grafik(ROOT, py);
 
   // ---- Bilder: mehrere Blender nebeneinander; fehlt danach etwas, ein zweiter Versuch einzeln und zuletzt mit dem Prozessor ----
   const logF = path.join(OUT, 'blender.log'); fs.rmSync(logF, {force: true});
   for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], [1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']]) {
-    let k0 = zahl(); if (k0 === N) break;
+    let k0 = zahl(); if (k0 === M) break;
     if (hinweis) console.log('\n▶ ' + hinweis);
-    console.log(`▶ ${job.name}: ${N - k0} von ${N} Bildern sind zu rendern. Du kannst das Fenster jederzeit schließen und später weitermachen.`);
-    const offen = B.cmds.slice(), t0 = Date.now(); let tErst = 0, kErst = k0;
+    console.log(`▶ ${job.name}: ${M - k0} von ${M} Bildern${nur.length ? ` (nur ${nur.join(', ')})` : ''} sind zu rendern. Du kannst das Fenster jederzeit schließen und später weitermachen.`);
+    const offen = dran.slice(), t0 = Date.now(); let tErst = 0, kErst = k0;
     const uhr = setInterval(() => { const k = zahl(); if (k > k0 && !tErst) { tErst = Date.now(); kErst = k; }
       const r = tErst && k > kErst ? (Date.now() - tErst) / (k - kErst) : 0;
-      process.stdout.write(`\r  ${k}/${N} Bilder` + (r ? ` · ${(r / 1000).toFixed(1).replace('.', ',')} s je Bild · noch etwa ${minuten(r * (N - k))}` : ` · Szene wird aufgebaut (${minuten(Date.now() - t0)})`) + '        '); }, 4000);
+      process.stdout.write(`\r  ${k}/${M} Bilder` + (r ? ` · ${(r / 1000).toFixed(1).replace('.', ',')} s je Bild · noch etwa ${minuten(r * (M - k))}` : ` · Szene wird aufgebaut (${minuten(Date.now() - t0)})`) + '        '); }, 4000);
     const log = fs.openSync(path.join(OUT, 'blender.log'), 'a');
     await Promise.all(Array.from({length: procs}, async () => { while (offen.length) { const c = offen.shift().map(x => x.replace('{OUT}', BI));
       await warte(spawn(py, c, {cwd, stdio: ['ignore', log, log], env: {...process.env, ...B.env, FUNCTION_GPU: g, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1'}})); } }));
     clearInterval(uhr); fs.closeSync(log); if (!zahl() && /KeyError|OSError|ImportError|ModuleNotFound|FileNotFound|NameError/.test(fs.readFileSync(logF, 'utf8'))) { process.stdout.write('\n'); break; }   // Fehler im Aufbau: ein zweiter Versuch hilft nicht
-    process.stdout.write(`\r  ${zahl()}/${N} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
+    process.stdout.write(`\r  ${zahl()}/${M} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
   }
-  if (zahl() < N) { const z = fs.readFileSync(path.join(OUT, 'blender.log'), 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Es fehlen ${N - zahl()} Bilder. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
+  if (zahl() < M) { const z = fs.readFileSync(path.join(OUT, 'blender.log'), 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Es fehlen ${M - zahl()} Bilder. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
+
+  if (nur.length) { console.log(`✔ ${nur.join(', ')}: alle ${M} Bilder sind da`); return []; }
 
   // ---- Nachlauf: Schritte, die alle Bilder brauchen; sie dürfen beliebig oft laufen ----
   for (const c of B.nachlauf || []) {

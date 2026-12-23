@@ -4,6 +4,7 @@
 #   bash mietrechner.sh einrichten <ordner>          Programme, Blender, Projekt, Test der Grafikkarte (rund 5 bis 8 Minuten)
 #   bash mietrechner.sh probe <ordner>               je Abschnitt zwei Bilder in voller Größe → Zeit je Bild, Gesamtdauer, Kontaktbogen
 #   bash mietrechner.sh klein <ordner>               ganzes Video klein und grob mit Text und Ton, zum Prüfen vor dem großen Durchlauf
+#   bash mietrechner.sh teil <ordner> <S1,U,…>       nur die Bilder dieser Szenen in Endqualität; "rendern" übernimmt sie später
 #   bash mietrechner.sh rendern <ordner>             ganzes Video; danach liegt es unter dem geheimen Pfad zum Abholen bereit (Port 8000)
 #   bash mietrechner.sh stand <ordner>               Fortschritt in einer Zeile
 #   bash mietrechner.sh ansehen <ordner>             zeigt Stand und Protokoll laufend unter dem geheimen Pfad (nur lesen)
@@ -146,7 +147,10 @@ klein|rendern)
   for f in "$AUS"/*.mp4; do split -b 45M -d -a 2 "$f" "$G/$(basename "$f").part"; done
   (cd "$AUS" && sha256sum ./*.mp4) > "$G/pruefsummen.txt"; ls "$G" > "$G/liste.txt"
   echo "fertig: $SCHRITT" > "$BASIS/zustand"; sagt "FERTIG: $SCHRITT in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter $O/liste.txt" ;;
-ansehen)   # nur zum Lesen: schreibt alle paar Sekunden Stand, Protokoll ($BASIS/protokoll.txt) und Kontaktbogen in den Web-Ordner
+teil)
+  umgebung; echo teil > "$BASIS/zustand"; cd "$P" || exit 1; FUNCTION_NUR=${3:?Szenen fehlen} node render-pc.mjs "$ORDNER" || stirb "Teil $3"; echo "fertig: teil $3" > "$BASIS/zustand"; sagt "FERTIG: teil $3" ;;
+ansehen)   # nur zum Lesen: schreibt alle paar Sekunden Stand, Protokoll ($BASIS/protokoll.txt), Kontaktbogen und kleine Kopien der fertigen Bilder in den Web-Ordner
+  webordner; [ -f "$P/kit/miet_vorschau.py" ] && { nice "$PY" "$P/kit/miet_vorschau.py" "$P/pc-out/$ORDNER" "$G/bilder" > "$BASIS/vorschau.log" 2>&1 & }
   while :; do
     webordner; { date -u +%H:%M:%S; bash "$0" stand "$ORDNER"; tail -c 6000 "$BASIS/protokoll.txt"; } > "$G/stand.tmp" 2>&1; mv -f "$G/stand.tmp" "$G/stand.txt"
     cp -u "$BASIS/probe/bogen.jpg" "$G/probe.jpg" 2> /dev/null; ls "$G" > "$G/liste.txt"; sleep 5
@@ -160,5 +164,5 @@ wache)
   command -v runpodctl > /dev/null || stirb 'runpodctl fehlt auf diesem Rechner'
   [ -f "$BASIS/wache.pid" ] && kill "$(cat "$BASIS/wache.pid")" 2> /dev/null
   RUNPOD_API_KEY=$key setsid nohup bash -c "sleep $((h * 3600)); runpodctl pod stop $id || runpodctl stop pod $id" > "$BASIS/wache.log" 2>&1 < /dev/null & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
-*) sed -n '2,13p' "$0"; exit 2 ;;
+*) sed -n '2,14p' "$0"; exit 2 ;;
 esac
