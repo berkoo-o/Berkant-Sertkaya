@@ -60,7 +60,7 @@ Stand: 23.12.2026 · 65,5 Sekunden · 1080 × 1920 · Stil 1 „Goldene Stunde�
 | 40,6–49,8 | Und ganz unten, in einem Stollen im Schwarzwald, liegt unser Gedächtnis: über eine Milliarde Bilder auf Mikrofilm, in Stahlfässern für fünfhundert Jahre. | Stollen, Lampen gehen an, Fass öffnet sich, Film, Deckel schließt sich über der Kamera | −4; über 1 Milliarde Bilder |
 | 50,2–51,5 | Und was ist mit uns? | aus dem Schwarz rückwärts aus dem Stollen hinaus, draußen stehen Menschen | – |
 | 51,8–58,0 | Von fünfhundertneunundsiebzig öffentlichen Schutzräumen ist kein einziger einsatzbereit, und neue sind nicht geplant. | Lampen im Stollen erlöschen eine nach der anderen | 579 → 0 |
-| 58,3–61,2 | Unsere Geschichte hat also einen Bunker. Wir nicht. | Tor schlägt auf „Wir nicht“ zu, Menschen stehen davor | – |
+| 58,3–61,2 | Unsere Geschichte hat also einen Bunker. Wir nicht. | Tor schlägt kurz vor „Wir nicht“ zu (60,47), Menschen stehen davor | – |
 | 61,6–63,3 | Sollte Deutschland wieder welche bauen? | Figur dreht sich, hebt den Filmstreifen gegen die Sonne | Frage als Titel |
 | 63,7–65,5 | Und jetzt schau mal genau hin: | Kamera fliegt in das Filmbild, darin die Autobahn, weiter bei 0,0 | Titel vom Anfang |
 

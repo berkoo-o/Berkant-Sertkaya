@@ -22,13 +22,18 @@ wh(31.42, .16, .62); lauf('explosion_tief', 31.5, 2.2, .024, 6.0, .5, .25, f=260
 for i, u in enumerate((31.90, 32.05, 32.17, 32.27, 32.36, 32.44, 32.50, 32.55, 32.60, 32.64, 32.67, 32.83)): hit('switch', u, .25 * .88 ** i, .02, .30, 1.08 + .03 * (i % 4), .2, p=(-.35, .35)[i % 2])
 lauf('flicker', 31.90, 1.0, .013, .0, .05, .5)
 hit('gully', 32.84, .22, .06, .30, .90, .2); lauf('bunkertuer', 33.00, .42, .036, 5.0, .05, .12, h=220)       # Luke im Mittelgang
-sturz(33.46, 34.30, 34.74)
+sturz(33.46, 34.30, 34.42)
 
 # ---- Doppelgarage und Geldbunker (34,30 … 40,80) ----
-lauf('garage', 35.55, 1.05, .085, 9.0, .05, .3); hit('garage', 36.46, .30, .08, .5, 1., .3); hit('schalter', 35.95, .16, .02, .25, 1.1, .2)
-hit('vault', 36.38, .30, .05, .5, .9, .3); lauf('bunkertuer', 36.45, 1.25, .050, 5.0, .15, .35); hit('boom', 37.38, .20, .005, .6, .9, .4)
-lauf('flicker', 37.6, 1.6, .010, .0, .3, .6); hit('paper', 39.10, .16, .06, .4, .9, .2, p=-.3); hit('paper', 39.34, .15, .06, .4, 1.0, .2, p=.3)
-sturz(39.86, 40.80, 41.26)
+hit('switch', 35.60, .16, .02, .30, 1.12, .2, p=-.3); hit('switch', 35.64, .12, .02, .30, 1.2, .2, p=.3); lauf('flicker', 35.58, .5, .014, .0, .03, .3)      # Neonröhren in der Garage
+lauf('garage', 35.60, .86, .085, 9.0, .04, .2); hit('garage', 36.42, .32, .08, .5, 1., .3)                                                      # beide Tore schwingen hoch und rasten ein
+hit('vault', 36.36, .34, .03, .5, .9, .3); lauf('bunkertuer', 36.50, .80, .052, 5.0, .10, .25)                                                 # Rückwand springt auf, Panzertüren schwenken
+for i in range(4): hit('klank', 36.64 + .06 * i, .13 + .01 * i, .004, .22, 1.3 - .06 * i, .15, p=(-.4, .4)[i % 2])                                # Riegelbolzen
+hit('boom', 37.16, .22, .005, .6, .9, .4); wh(37.10, .15, .95); wh(37.56, .17, 1.12)
+for i in range(7): hit('switch', 37.45 + .11 * i, .26 * .86 ** i, .02, .32, 1.02 + .02 * i, .2, p=(-.35, .35)[i % 2])                              # sieben Neonzonen im Tresorraum
+lauf('flicker', 37.5, 1.6, .010, .0, .3, .6)
+hit('paper', 38.98, .19, .06, .4, .9, .2, p=-.2); hit('paper', 39.12, .17, .06, .4, 1.05, .2, p=.25); hit('paper', 39.34, .10, .06, .4, 1.2, .2)     # Kartonklappen, Geldbündel
+sturz(39.52, 40.80, 41.26)
 
 # ---- Stollen mit den Stahlfässern (40,80 … 49,96) ----
 lampen([42.0 + .17 * i for i in range(10)], .34, .85, .88); hit('tor_hall', 42.02, .10, .02, 2.4, .8, 1.6)
