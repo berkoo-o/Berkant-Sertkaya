@@ -79,7 +79,8 @@ def kabine(y0, w=1.40, t=1.20, h=2.18):
     fm = bild_mat('u_kabinenfliese', fliesenbild(w - .06, h - .02, .10, '#efe3c8', '#c4622b', 1.30), .15, .6); A_(tafelflaeche('rueck', w - .06, h - .02, fm, (0, yb - .035, (h - .02) / 2 + .01))); A_(box('rueckwand', (w, .03, h), (0, yb - .012, h / 2), bl, .004, 2))
     k = kopie(klo_netz(), (0, yb - .045, 0)); A_(k); vm = stoff_mat('u_vorhang', '#d9a441', .38); st = A_(stab((-w / 2 + .03, y0 + .075, h - .215), (w / 2 - .03, y0 + .075, h - .215), .012, al, 12))
     for q in (-1, 1):
-        v = vorhang(q * (w / 2 - .045), q * .31, .10, h - .235, 5, .036, vm, seed=3 if q > 0 else 4); v.location = (0, y0 + .075, 0); A_(v)
+        v = vorhang(-(w / 2 - .045), -.31, .10, h - .235, 5, .036, vm, seed=4); v.location = (0, y0 + .075, 0); A_(v)
+        if q > 0: v.data.transform(Matrix.Scale(-1, 4, (1, 0, 0))); v.data.flip_normals()          # rechts genau gespiegelt
         for i in range(6): r = lathe('ring', [(.014, -.003), (.019, 0), (.014, .003), (.014, -.003)], [al], 16); r.rotation_euler = (0, math.pi / 2, 0); r.location = (q * (w / 2 - .06 - .064 * i), y0 + .075, h - .218); A_(r)
     sm = schild_mat('WC', .46, .19, 'u_wc', 500); A_(box('wcrueck', (.48, .02, .21), (0, y0 - .026, h - .08), al, .006, 2)); A_(tafelflaeche('wc', .46, .19, sm, (0, y0 - .0375, h - .08)))
     lm, lb = emis('u_kabinenlampe', '#ffd9a0', 9.); bpy.ops.mesh.primitive_uv_sphere_add(radius=.085, segments=40, ring_count=20, location=(0, yb - .135, 1.62)); o = bpy.context.object; o.data.materials.append(lm); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; o.visible_shadow = False; A_(o); A_(cyl('lampenfuss', .045, .06, (0, yb - .055, 1.62), al, (math.pi / 2, 0, 0), 32, .008))

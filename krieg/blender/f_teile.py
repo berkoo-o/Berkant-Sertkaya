@@ -108,7 +108,7 @@ def neu(name): return Kn(bpy.data.materials.new(name))
 def stein_mat(name, cs, moos=.5, nass=.0, hell=1.):
     """Naturstein: Farbe je Stein, Körnung, dunkle Laufspuren, Moos auf Flächen, die nach oben zeigen"""
     k = neu(name); o = k.obj(); z = k.zuf(); c = k.rampe(z, *[(i / (len(cs) - 1), q) for i, q in enumerate(cs)]); g = k.rausch(o, 5.5, 5, .6); c = k.misch(k.bereich(g, .35, .7), c, k.misch(1., c, (.50, .47, .44), 'MULTIPLY')); f = k.rausch(o, 75., 3, .6); c = k.misch(k.bereich(f, .52, .72, 0, .42), c, (.42 * hell, .40 * hell, .37 * hell)); c = k.misch(k.bereich(f, .30, .44, .40, 0.), c, (.035, .033, .032))
-    la = k.rausch(k.abb(o, (3.2, 3.2, .32)), 1.6, 4, .6); c = k.misch(k.bereich(la, .50, .74, 0, .55), c, (.030, .029, .026)); mo = k.rausch(o, 2.4, 6, .62); up = k.oben(); mm = k.bereich(k.rech('ADD', k.rech('MULTIPLY', up, .55), mo), 1.02 - .36 * moos, 1.20 - .36 * moos); gr = k.misch(k.bereich(k.rausch(o, 34., 3), .35, .65), '#2f3d17', '#6b7a2c'); c = k.misch(mm, c, gr)
+    la = k.rausch(k.abb(o, (3.2, 3.2, .32)), 1.6, 4, .6); c = k.misch(k.bereich(la, .50, .74, 0, .55), c, (.030, .029, .026)); mo = k.rausch(o, 2.4, 6, .62); up = k.oben(); mm = k.bereich(k.rech('ADD', k.rech('MULTIPLY', up, .55), mo), 1.02 - .36 * moos, 1.20 - .36 * moos); gr = k.misch(k.bereich(k.rausch(o, 34., 3), .35, .65), '#2f3d17', '#6b7a2c'); zz = k.xyz(o)[2]; m2 = k.rech('MULTIPLY', k.rech('MULTIPLY', k.bereich(k.rausch(o, 1.5, 7, .70), .50, .62), k.rech('MAXIMUM', k.bereich(zz, 1.0, .0), k.rech('MULTIPLY', k.bereich(zz, 4.55, 5.5), .9))), .8 * min(1., moos + .25)); mm = k.rech('MAXIMUM', mm, m2); c = k.misch(mm, c, gr)
     h1 = k.hub(k.rausch(o, 16., 6, .62), .55, .030); h2 = k.hub(k.rausch(o, 120., 3, .6), .30, .004, h1); h3 = k.hub(k.rausch(o, 170., 2), k.rech('MULTIPLY', mm, .9), .012, h2); return k.setz(farbe=c, rauh=k.bereich(la, .45, .75, .86, .62 - nass), normal=h3)
 
 # ---------- Himmel ----------
@@ -233,6 +233,7 @@ def portal(m_bogen, m_wand, m_moertel, m_deck, HB=5.42, BB=2.62):
         z = zo
     for i in range(6): b_ = (2 * BB - .74) / 6; kasten(B, (b_ - .012, .62, .13), (-BB + .37 + b_ * (i + .5), .13, HB + .065), m_deck, .022, 2, None, 4, _steinstoerung(R_, .006))
     for q in (-1, 1): [kasten(B, (.86, .60, .13), (q * (BB + .28 + .43 + .872 * i), .13, 4.35 + .065), m_deck, .022, 2, None, 4, _steinstoerung(R_, .006)) for i in range(2)]
+    kasten(B, (2 * BB - .5, .42, .105), (0, .16, HB + .058), m_moertel, .004, 1); [kasten(B, (1.80, .42, .105), (q * (BB + .28 + .87), .16, 4.35 + .058), m_moertel, .004, 1) for q in (-1, 1)]      # Mörtel hinter den Fugen der Abdeckplatten
     return B.objekt('portal'), W.objekt('mauer')
 
 # ---------- Stollen (Querschnitt, Regale, Fässer und Leuchten wie in Szene D) ----------
@@ -286,7 +287,8 @@ def betonf_mat(name='betonf', c1='#77716a', c2='#a39c91', moos=0.):
 def stollendunst(ms, D0=85., c=(.40, .30, .205)):
     """entfernungsabhängiger warmer Schimmer nur im Stollen; brennt zwischen y > an und y > aus (animierbare Werte)"""
     g = bpy.data.node_groups.new('stollendunst', 'ShaderNodeTree'); [g.interface.new_socket('S', in_out=q, socket_type='NodeSocketShader') for q in ('INPUT', 'OUTPUT')]; k = Kn.__new__(Kn); k.nt, k.N, k.L = g, g.nodes, g.links; gi, go = k.N.new('NodeGroupInput'), k.N.new('NodeGroupOutput'); va, vb, vh = (k.N.new('ShaderNodeValue') for _ in range(3)); y = k.xyz(k.N.new('ShaderNodeNewGeometry').outputs['Position'])[1]; lp = k.N.new('ShaderNodeLightPath'); cd = k.N.new('ShaderNodeCameraData')
-    w = lambda v: k.bereich(k.rech('SUBTRACT', y, v), -1.6, 1.6); an = w(va.outputs[0]); aus = k.rech('SUBTRACT', 1., w(vb.outputs[0])); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', cd.outputs['View Distance'], -D0))), lp.outputs['Is Camera Ray']); em = k.N.new('ShaderNodeEmission'); em.inputs[0].default_value = c + (1.,); k.L.new(k.rech('MULTIPLY', k.rech('MULTIPLY', an, aus), vh.outputs[0]), em.inputs[1]); mx = k.N.new('ShaderNodeMixShader'); k.L.new(f, mx.inputs[0]); k.L.new(gi.outputs[0], mx.inputs[1]); k.L.new(em.outputs[0], mx.inputs[2]); k.L.new(mx.outputs[0], go.inputs[0])
+    w = lambda v: k.bereich(k.rech('SUBTRACT', y, v), -1.6, 1.6); an = w(va.outputs[0]); aus = k.rech('SUBTRACT', 1., w(vb.outputs[0])); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', cd.outputs['View Distance'], -D0))), lp.outputs['Is Camera Ray']); em = k.N.new('ShaderNodeEmission'); em.inputs[0].default_value = c + (1.,); k.L.new(k.rech('MULTIPLY', k.rech('MULTIPLY', an, aus), vh.outputs[0]), em.inputs[1]); mx = k.N.new('ShaderNodeMixShader'); k.L.new(f, mx.inputs[0]); k.L.new(gi.outputs[0], mx.inputs[1]); k.L.new(em.outputs[0], mx.inputs[2]); 
+    du = k.rech('MULTIPLY', k.bereich(k.rech('SUBTRACT', y, vb.outputs[0]), 4., 13.), lp.outputs['Is Camera Ray']); e0 = k.N.new('ShaderNodeEmission'); e0.inputs[0].default_value = (0, 0, 0, 1); e0.inputs[1].default_value = 0.; m2 = k.N.new('ShaderNodeMixShader'); k.L.new(du, m2.inputs[0]); k.L.new(mx.outputs[0], m2.inputs[1]); k.L.new(e0.outputs[0], m2.inputs[2]); k.L.new(m2.outputs[0], go.inputs[0])      # weit hinter der letzten brennenden Lampe: wirklich schwarz
     for m in ms: nt = m.node_tree; o = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); q = o.inputs[0].links[0].from_socket; h = nt.nodes.new('ShaderNodeGroup'); h.node_tree = g; nt.links.new(q, h.inputs[0]); nt.links.new(h.outputs[0], o.inputs[0])
     return va.outputs[0], vb.outputs[0], vh.outputs[0]
 
@@ -353,6 +355,10 @@ def teilnetz(wer, lage, maske, name):
     """Teil einer Figur (Punktmaske) als eigenes Netz samt Farben"""
     F, c, _, _ = _daten(wer); P = punkte(wer, lage); ix = np.where(maske)[0]; neu_ = -np.ones(len(P), int); neu_[ix] = np.arange(len(ix)); f = F[maske[F].all(1)]; B = Bau(); m = _mat(); B.add(P[ix], neu_[f], m); me = B.netz(name); ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([c[ix], np.ones((len(ix), 1))], 1).astype(np.float32).ravel()); return me, ix
 
+def himmelsblende(y=.54):
+    """Karte im Portal, nur für Spiegelungen sichtbar: solange die Kamera im Stollen ist, spiegeln die Fässer keine blauen Streifen vom Himmel draußen; Deckkraft am zurückgegebenen Wert"""
+    m = bpy.data.materials.new('himmelsblende'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o, v, t, e, x = [N.new('ShaderNode' + q) for q in ('OutputMaterial', 'Value', 'BsdfTransparent', 'BsdfDiffuse', 'MixShader')]; e.inputs[0].default_value = (0, 0, 0, 1); L.new(v.outputs[0], x.inputs[0]); L.new(t.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0])
+    B = Bau(); B.add([(-2.3, y, -.1), (2.3, y, -.1), (2.3, y, 4.3), (-2.3, y, 4.3)], [(0, 1, 2, 3)], m, False); k = B.objekt('himmelsblende'); k.visible_camera = k.visible_diffuse = k.visible_shadow = k.visible_transmission = False; return v.outputs[0]
 def dunst_f(su, D0=150., ab=20., c1=(.20, .24, .32), c2=(1.35, .72, .30), aus=()):
     """entfernungsabhängiger Dunst wie krlib.dunst, beginnt aber erst ab m vor der Kamera (die Nähe bleibt klar und tief)"""
     g = bpy.data.node_groups.new('dunst_f', 'ShaderNodeTree'); [g.interface.new_socket('S', in_out=q, socket_type='NodeSocketShader') for q in ('INPUT', 'OUTPUT')]; k = Kn.__new__(Kn); k.nt, k.N, k.L = g, g.nodes, g.links; gi, go = k.N.new('NodeGroupInput'), k.N.new('NodeGroupOutput'); d = k.rech('MAXIMUM', k.rech('SUBTRACT', k.N.new('ShaderNodeCameraData').outputs['View Distance'], ab), 0.); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', d, -D0))), k.N.new('ShaderNodeLightPath').outputs['Is Camera Ray'])
@@ -570,7 +576,7 @@ def vorplatz_mat():
 
 # ---------- p0: Haar aus Strähnen, Jacke mit Nähten ----------
 def _starr_teil(wer, von, nach, i, j): return _starr(punkte(wer, von)[i:j].astype(float), punkte(wer, nach)[i:j].astype(float))
-def haar_p0(n=1700, k=22, seed=6):
+def haar_p0(n=1700, k=26, seed=6):
     """glattes, langes Haar von p0 als feine Strähnen über einer Unterlage (statt der Haarplatte der Figur); eigene Formschlüssel f1 … f7 passend zu den Lagen der Figur"""
     from mathutils.bvhtree import BVHTree
     R_ = np.random.default_rng(seed); F, c, _, _ = _daten('p0'); kap, lang = (591, 1096), (4012, 4948); P = punkte('p0', 'f0').astype(float)
@@ -588,7 +594,7 @@ def haar_p0(n=1700, k=22, seed=6):
         unten.append(b)
     unten = np.array(unten)
     def ort(u, z, ab): x = u * float(np.interp(z, zg, X)); h = fall(B0, x * .992, z); q = np.array(h[0]) if h[0] is not None else np.array([x, .02, z]); q[1] = max(q[1], -.01); nn = np.array(h[1]) if h[0] is not None else np.array([np.sign(u), .0, 0]); nn = nn if nn[1] > -.2 else -nn; return q + nn * ab, nn
-    C_ = np.array([0., .004, 1.655]); ko = 10; Xm = float(np.interp(C_[2], zg, X)); th_ = np.radians(np.linspace(-58, 90, ko))
+    C_ = np.array([0., .004, 1.655]); ko = 14; Xm = float(np.interp(C_[2], zg, X)); th_ = np.radians(np.linspace(-58, 90, ko))
     def oben(psi, t, ab):      # Oberkopf: Strähnen laufen parallel von der Stirn über den Scheitel nach hinten
         d = np.array([math.sin(psi), math.cos(psi) * math.sin(t), math.cos(psi) * math.cos(t)]); h = B0.ray_cast(Vector(C_ + .4 * d), Vector(-d)); q, nn = (np.array(h[0]), np.array(h[1])) if h[0] is not None else (C_ + .09 * d, d); nn = nn if nn @ d > 0 else -nn; return q + nn * ab, nn
     def linie(u, ze, ab, wel):
@@ -597,10 +603,10 @@ def haar_p0(n=1700, k=22, seed=6):
         ua = float(np.clip(Q_[-1][0] / Xm, -1, 1))
         for i in range(1, k - ko + 1): f = i / (k - ko); z = Q_[ko - 1][2] - (Q_[ko - 1][2] - ze) * f; q, nn = ort(float(np.clip(ua + wel[0] * math.sin(f * 4 + wel[1]) * f, -1, 1)), z, ab); Q_.append(q); N_.append(nn)
         Q_, N_ = np.array(Q_), np.array(N_)
-        for _ in range(4): Q_[1:-1] = (Q_[:-2] + 2 * Q_[1:-1] + Q_[2:]) / 4; N_[1:-1] = (N_[:-2] + 2 * N_[1:-1] + N_[2:]) / 4
+        for _ in range(4): Q_[ko - 3:-1] = (Q_[ko - 4:-2] + 2 * Q_[ko - 3:-1] + Q_[ko - 2:]) / 4; N_[1:-1] = (N_[:-2] + 2 * N_[1:-1] + N_[2:]) / 4
         return Q_, N_
     L_, NN, BR, FA, KI = [], [], [], [], []
-    for i in range(n): u = math.sin(R_.uniform(-1, 1) * math.pi / 2 * .97); fl = R_.random() < .03; ze = float(np.interp(u, ux, unten)) + R_.normal() * .006 + (R_.uniform(.0, .05) if R_.random() < .25 else 0.); Q_, N_ = linie(u, ze, R_.uniform(.0005, .0042) + (.004 if fl else 0), (R_.normal() * .022, R_.random() * 6)); L_.append(Q_); NN.append(N_); BR.append(R_.uniform(.0009, .0019) * (.5 if fl else 1)); FA.append(R_.uniform(.55, 1.5) * np.array([1, R_.uniform(.94, 1.06), R_.uniform(.9, 1.1)])); KI.append(R_.normal() * .45)
+    for i in range(n): u = math.sin(R_.uniform(-1, 1) * math.pi / 2 * .97); fl = R_.random() < .03; ze = float(np.interp(u, ux, unten)) + R_.normal() * .006 + (R_.uniform(.0, .05) if R_.random() < .25 else 0.); Q_, N_ = linie(u, ze, R_.uniform(.0008, .0045) + (.004 if fl else 0), (R_.normal() * .022, R_.random() * 6)); L_.append(Q_); NN.append(N_); BR.append(R_.uniform(.0009, .0019) * (.5 if fl else 1)); FA.append(R_.uniform(.55, 1.5) * np.array([1, R_.uniform(.94, 1.06), R_.uniform(.9, 1.1)])); KI.append(R_.normal() * .45)
     us = np.sin(np.linspace(-1, 1, 33) * math.pi / 2); G = [linie(float(u), float(np.interp(u, ux, unten)) + .028, -.0012, (0, 0)) for u in us]; L_ = np.array(L_); NN = np.array(NN); G0 = np.array([g[0] for g in G]); alle = np.concatenate([L_.reshape(-1, 3), G0.reshape(-1, 3)]); Kp = {}
     G_ = lambda Q_, w: Q_ + w * np.concatenate([np.zeros_like(Q_[:, :1]), (Q_[:, :-2] - 2 * Q_[:, 1:-1] + Q_[:, 2:]) / 4, np.zeros_like(Q_[:, :1])], 1)
     for i in range(8):      # Lagen: oben folgt das Haar dem Kopf, unten dem Rücken, dazwischen weich; nie durch Kopf oder Nacken
@@ -644,3 +650,22 @@ def staub_stellen(W, KA, e):
     """Zustand des Staubs e Sekunden nach dem Zufallen"""
     q = max(0., e); W[0].default_value = 0. if e <= 0 else 1. * float(glatt(0, .08, e)) * (1 - float(glatt(.75, 2.3, e))); fall = lambda s_: .0 if s_ <= 0 else 2.0 * (s_ - .12 * (1 - math.exp(-s_ / .12))); W[1].default_value = .35 + fall(q) * 1.9; W[2].default_value = fall(q - .55) * 1.25; W[3].default_value = fall(q)
     for i, (c, dk, fl, x0, dr) in enumerate(KA): r = 1 - math.exp(-q / .38); c.location = (x0 + dr * r, -.42 - .85 * r, .16 + .20 * r); c.rotation_euler = (math.pi / 2 - .12, 0, .3 * i); c.scale = (.42 + .62 * r, .16 + .34 * r, 1.); dk.default_value = .9 * float(glatt(0, .09, e)) * (1 - float(glatt(.25, 1.9, e))); fl.default_value[2] = .12 * q
+
+def efeu(objs, m, seed=11, n=15):
+    """Efeu, das von den Mauerkronen links und rechts herabhängt: Ranken mit einzelnen gefalteten Blättern auf der echten Maueroberfläche"""
+    from mathutils.bvhtree import BVHTree
+    V, F = [], []
+    for o in objs: b = len(V); V += [tuple(v.co) for v in o.data.vertices]; F += [tuple(b + i for i in p.vertices) for p in o.data.polygons]
+    T = BVHTree.FromPolygons(V, F); R_ = np.random.default_rng(seed); BV, BF, S = [], [], []; L0 = np.array([(0, 0, 0), (-.42, .10, .30), (-.50, .10, .62), (-.16, .02, .74), (0, -.04, 1.08), (.16, .02, .74), (.50, .10, .62), (.42, .10, .30), (0, -.05, .55)]); LF = [(0, 8, 1), (1, 8, 2), (2, 8, 3), (3, 8, 4), (4, 8, 5), (5, 8, 6), (6, 8, 7), (7, 8, 0)]
+    for q in (-1, 1):
+        for i in range(n):
+            x = q * R_.uniform(2.38, 4.55); z = 5.58 if abs(x) < 2.95 else 4.50; lang = R_.gamma(3., .22) + .15; a = 0.; P = []; schritt = .028
+            for j in range(int(lang / schritt)):
+                a = a * .92 + R_.normal() * .16; h = T.ray_cast(Vector((x, -2., z)), Vector((0, 1., 0))); y = h[0].y if h[0] is not None and h[0].y < .3 else (P[-1][1] if P else -.2); P.append((x, y - .012, z)); x += schritt * math.sin(a); z -= schritt * math.cos(a)
+                if z < .25: break
+            if len(P) < 4: continue
+            P = np.array(P); P[:, 1] = np.minimum(P[:, 1], np.convolve(np.pad(P[:, 1], 2, 'edge'), np.ones(5) / 5, 'valid')); S.append(P)
+            for j, p in enumerate(P):
+                for _ in range(1 + (R_.random() < .45)):
+                    g = R_.uniform(.034, .072) * (1.1 - .5 * j / len(P)); R3 = rot3(R_.uniform(-.55, .25), R_.uniform(-.4, .4), 0) @ rot3(0, math.pi + R_.normal() * .8, 0); b = len(BV); BV += [tuple(p + np.array([R_.normal() * .016, -.006 - .018 * R_.random(), .0]) + R3 @ (v * g)) for v in L0]; BF += [tuple(b + k for k in f) for f in LF]
+    B = Bau(); B.add(np.array(BV), np.array(BF), m, False); st = M('efeuranke', '#3a2c1e', .85); [rohrzug(B, P[::2], .0035, st, 5) for P in S if len(P) > 6]; return B.objekt('efeu')

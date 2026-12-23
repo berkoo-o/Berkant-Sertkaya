@@ -8,7 +8,7 @@ PB, WA, ZD = 3.5, 6.7, 4.2              # halbe Bahnsteigbreite, Gleiswand, Unte
 GX, SO, GB = 4.95, -.95, -1.28          # Gleismitte, Schienenoberkante, Gleisbett
 Y0, Y1 = -9., 46.                       # Halle von … bis …
 FELD = 5.                               # Achsmaß der Pfeiler und Unterzüge (y = 2,5 + 5 k)
-XR, XK, XP = 1.86, 3.24, 2.62           # Leuchten, Lüftungskanäle (außen über der Bahnsteigkante), Pfeiler
+XR, XK, XP = 2.00, 3.24, 2.62           # Leuchten, Lüftungskanäle (außen über der Bahnsteigkante), Pfeiler
 ACHSEN = [2.5 + FELD * k for k in range(-2, 9) if Y0 < 2.5 + FELD * k < Y1]
 
 # ---------- Werkzeuge ----------
@@ -73,7 +73,13 @@ def schrift(d, xy, t, datei, px, fill, anchor='mm'): d.text(xy, t, font=ImageFon
 # ---------- Oberflächen ----------
 def terrazzo_mat():
     """geschliffener Terrazzo: zwei Körnungen, dünne Plattenfugen, leichte Laufspuren"""
-    m = bpy.data.materials.new('u_terrazzo'); nt, b = nodes(m); N, L = nt.nodes, nt.links; tc = N.new('ShaderNodeTexCoord').outputs['Object']; fein = nah(nt, 1.8, 6.5); col = srgb('#b7aea0')
+    m = bpy.data.materials.new('u_terrazzo'); nt, b = nodes(m); N, L = nt.nodes, nt.links; tc = N.new('ShaderNodeTexCoord').outputs['Object']; fein = nah(nt, 1.8, 6.5); col = srgb('#b7aea0'); so = N.new('ShaderNodeSeparateXYZ'); L.new(tc, so.inputs[0]); rr = rech(nt, 'SQRT', rech(nt, 'MULTIPLY_ADD', so.outputs[0], so.outputs[0], rech(nt, 'MULTIPLY', so.outputs[1], so.outputs[1])))
+    def stufe(r0, w=.003):
+        q = N.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; L.new(rr, q.inputs[0]); q.inputs['From Min'].default_value = r0 - w; q.inputs['From Max'].default_value = r0 + w; return q.outputs[0]
+    # eingelegter Ring unter der Deckenöffnung in den Farben der Pfeiler: Braun, Orange, Ocker, dazwischen Messingfugen
+    RI = (.74, .85, 1.07, 1.18); RF = ('#5c3724', '#b95a2b', '#c9943f'); st_ = [stufe(r) for r in RI]
+    for i, c in enumerate(RF): col = misch(nt, rech(nt, 'SUBTRACT', st_[i], st_[i + 1]), col, srgb(c))
+    ring = rech(nt, 'SUBTRACT', st_[0], st_[3]); fein = rech(nt, 'MULTIPLY', fein, rech(nt, 'MULTIPLY_ADD', ring, -.45, 1.))
     for sc, sch, ram in ((58., .40, ('#efe9dd', '#8d8478', '#5f564c', '#c89a6c', '#e2dacb', '#a29889')), (150., .36, ('#f3eee4', '#6b6257', '#a07a58', '#d8d0c2', '#80766a', '#efe9dd'))):
         v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = sc; L.new(tc, v.inputs['Vector']); sp = N.new('ShaderNodeSeparateColor'); L.new(v.outputs['Color'], sp.inputs[0]); r = N.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; e = r.color_ramp.elements; e[0].color = srgb(ram[0]); e[1].position = 1 / 6; e[1].color = srgb(ram[1])
         for i in range(2, 6): q = e.new(i / 6); q.color = srgb(ram[i])
@@ -81,7 +87,9 @@ def terrazzo_mat():
     sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc, sp.inputs[0]); fu = None
     for k, a in ((0, 1.), (1, 1.)):
         d = rech(nt, 'ABSOLUTE', rech(nt, 'SUBTRACT', rech(nt, 'FRACT', rech(nt, 'MULTIPLY_ADD', sp.outputs[k], 1 / a, 100.5)), .5)); q = N.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; L.new(d, q.inputs[0]); q.inputs['From Min'].default_value = .0022; q.inputs['From Max'].default_value = .0050; q.inputs['To Min'].default_value = 1.; q.inputs['To Max'].default_value = 0.; fu = q.outputs[0] if fu is None else rech(nt, 'MAXIMUM', fu, q.outputs[0])
-    fu = rech(nt, 'MULTIPLY', fu, nah(nt, 5., 17.)); col = misch(nt, rech(nt, 'MULTIPLY', fu, .62), col, srgb('#4a4138')); fl = rauschen(nt, tc, .55, 4); col = misch(nt, 1., col, misch(nt, fl, (.80, .79, .77, 1), (1.12, 1.12, 1.12, 1)), 'MULTIPLY'); L.new(col, b.inputs['Base Color'])
+    fu = rech(nt, 'MULTIPLY', fu, nah(nt, 5., 17.)); col = misch(nt, rech(nt, 'MULTIPLY', fu, .62), col, srgb('#4a4138'));
+    for r in RI: col = misch(nt, rech(nt, 'SUBTRACT', stufe(r - .005, .002), stufe(r + .005, .002)), col, srgb('#a98a52'))
+    fl = rauschen(nt, tc, .55, 4); col = misch(nt, 1., col, misch(nt, fl, (.80, .79, .77, 1), (1.12, 1.12, 1.12, 1)), 'MULTIPLY'); L.new(col, b.inputs['Base Color'])
     r1 = rauschen(nt, tc, 1.3, 5); L.new(rech(nt, 'MULTIPLY_ADD', r1, .22, .10), b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .55; return m
 def wandbild(px=80, k=.10):
     """Mosaik der Gleiswand: cremefarbene Kacheln, ein Band in Braun, Orange und Ocker schwingt auf und ab (Bild: y Y0 … Y1, z GB … ZD)"""
@@ -115,7 +123,7 @@ def hallendunst(D0, aus=()):
 # ---------- Halle ----------
 def leuchten():
     """zwei durchlaufende Lichtbänder; je Feld ein eigenes Leuchtmaterial. Liefert [(y Mitte, Schalter, Farbe)]"""
-    ws = M('u_leuchte', '#d9dad6', .4); al = M('u_alu', '#aab0b5', .35, metal=1.); e = empty('leuchte'); P = lambda o: parent(o, e); P(box('kanal', (.13, 2.34, .055), (0, 0, .055), ws, .012, 3)); [P(box('fassung', (.05, .035, .075), (0, q * 1.145, .0), ws, .008, 2)) for q in (-1, 1)]; [P(stab((0, q * .8, .08), (0, q * .8, ZD - 3.36), .006, al, 6)) for q in (-1, 1)]; ln = netz([e], 'leuchte'); F_ = []
+    ws = M('u_leuchte', '#d9dad6', .4); al = M('u_alu', '#aab0b5', .35, metal=1.); e = empty('leuchte'); P = lambda o: parent(o, e); P(box('kanal', (.13, 2.34, .055), (0, 0, .055), ws, .012, 3)); [P(box('fassung', (.05, .035, .075), (0, q * 1.145, .0), ws, .008, 2)) for q in (-1, 1)]; st_ = M('u_haenger', '#4c4741', .8); [P(stab((0, q * .8, .08), (0, q * .8, ZD - 3.36), .009, st_, 8)) for q in (-1, 1)]; ln = netz([e], 'leuchte'); F_ = []
     n = 6; y = Y0 + 1.5
     while y < Y1 - .5:
         ym = y + FELD / 2
@@ -131,7 +139,7 @@ def leuchten():
 def kanaele():
     """blanke Wickelfalzrohre unter der Decke mit Flanschen, Schellen und Auslassgittern"""
     b = blech_mat(); fl = M('u_flansch', '#9aa1a7', .34, metal=1.); dk = M('u_gitter', '#23262a', .6); r = .38; n = 64; e = empty('schelle'); parent(loft('ring', [[(rr * math.cos(TAU * i / 40), y, rr * math.sin(TAU * i / 40)) for i in range(40)] for y, rr in ((-.030, r), (-.030, r + .022), (.030, r + .022), (.030, r))], fl, cap=False, smooth=False), e); sch = netz([e], 'schelle')
-    e = empty('haenger'); [parent(stab((q * .30, 0, .24), (q * .30, 0, ZD - 3.45), .007, fl, 6), e) for q in (-1, 1)]; ha = netz([e], 'haenger'); e = empty('auslass'); P = lambda o: parent(o, e); P(box('kragen', (.34, .78, .16), (0, 0, -r - .02), b, .012, 2)); P(box('loch', (.29, .73, .02), (0, 0, -r - .097), dk)); [P(box('lam', (.29, .010, .030), (0, -.33 + .066 * i, -r - .104), fl, rot=(.7, 0, 0))) for i in range(11)]; au = netz([e], 'auslass')
+    e = empty('haenger'); [parent(stab((q * .30, 0, .24), (q * .30, 0, ZD - 3.45), .009, M('u_haenger', '#4c4741', .8), 8), e) for q in (-1, 1)]; ha = netz([e], 'haenger'); e = empty('auslass'); P = lambda o: parent(o, e); P(box('kragen', (.34, .78, .16), (0, 0, -r - .02), b, .012, 2)); P(box('loch', (.29, .73, .02), (0, 0, -r - .097), dk)); [P(box('lam', (.29, .010, .030), (0, -.33 + .066 * i, -r - .104), fl, rot=(.7, 0, 0))) for i in range(11)]; au = netz([e], 'auslass')
     for q in (-1, 1):
         o = loft('kanal', [[(r * math.cos(TAU * i / n), y, r * math.sin(TAU * i / n)) for i in range(n)] for y in (Y0, Y1)], b, cap=False); o.location = (q * XK, 0, 3.45); y = Y0 + 1.25
         while y < Y1: kopie(sch, (q * XK, y, 3.45)); kopie(ha, (q * XK, y + .16, 3.45)); y += 2.5
