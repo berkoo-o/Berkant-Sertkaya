@@ -9,7 +9,7 @@ W, H = 1080, 1920; X264 = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '
 ERSATZ = os.environ.get('ERSATZ', '')
 def bilder(film, a, b):
     """liest die Bilder a … b-1 genau (ganz dekodiert, nichts gesprungen); neu gerenderte Bilder aus ERSATZ gehen vor"""
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', film, '-vf', f'select=between(n\\,{a}\\,{b - 1})', '-fps_mode', 'passthrough', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', film, '-vf', f'select=between(n\\,{a}\\,{b - 1})', '-fps_mode', 'passthrough', '-frames:v', str(b - a), '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3)      # mit -frames:v hört ffmpeg nach dem letzten gebrauchten Bild auf
     for n in range(a, b):
         d = p.stdout.read(W * H * 3)
         if len(d) < W * H * 3: raise SystemExit(f'Bild {n} fehlt im Rohfilm')
