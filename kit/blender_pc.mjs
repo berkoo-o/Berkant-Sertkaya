@@ -1,6 +1,7 @@
 // Blender-Videos auf dem PC rendern (wird von render-pc.mjs gestartet, wenn in <ordner>/render.json ein Block "blender" steht).
 //   "blender": { "cwd": "konto/blender", "pattern": "f%04d.png", "procs": 2, "env": { "FPS": "50" },
 //                "cmds": [["voll50.py", "8", "{OUT}", "0", "400"], …], "overlay": { "script": "konto/ov.mjs", "scene": "V" } }
+//   optional "nachlauf": [["loop_einsetzen.py", "{OUT}"], …] = Python-Schritte, wenn alle Bilder da sind (z. B. Anfang des Videos in ein Filmbild einsetzen)
 //   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
 // Ablauf: Python 3.13 suchen → eigene Umgebung mit bpy (Blender als Python-Modul) anlegen → Grafikkarte testen → Bilder rendern
 // (vorhandene werden übersprungen, ein Abbruch kostet also nichts) → Textebene → Zusammensetzen mit Ton.
@@ -63,7 +64,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const outs = job.audio.map(a => path.join(OUT, job.name + (a.suffix || '') + '.mp4'));
   const quellen = [...fs.readdirSync(cwd).filter(f => /\.(py|json|npy)$/.test(f)).map(f => path.join(cwd, f)), path.join(ROOT, folder, 'ov.html'), ...job.audio.map(a => path.join(ROOT, folder, a.file))];
   // Fingerabdruck der Quellen: ändert sich die Szene, werden alle Bilder neu gerendert
-  const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); const szene = h.digest('hex').slice(0, 10);
+  const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); if (B.nachlauf) h.update(JSON.stringify(B.nachlauf)); const szene = h.digest('hex').slice(0, 10);
   const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); h2.update(String(B.filter || 0)); const alles = h2.digest('hex') + szene;
   const stampF = path.join(OUT, job.name + '.stamp.json'), stamp = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {};
   if (stamp.alles === alles && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
@@ -93,6 +94,13 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
     process.stdout.write(`\r  ${zahl()}/${N} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
   }
   if (zahl() < N) { const z = fs.readFileSync(path.join(OUT, 'blender.log'), 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Es fehlen ${N - zahl()} Bilder. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
+
+  // ---- Nachlauf: Schritte, die alle Bilder brauchen; sie dürfen beliebig oft laufen ----
+  for (const c of B.nachlauf || []) {
+    console.log(`▶ Nachlauf: ${c[0]} …`); const log = fs.openSync(logF, 'a');
+    const r = await warte(spawn(py, c.map(x => x.replace('{OUT}', BI)), {cwd, stdio: ['ignore', log, log], env: {...process.env, ...B.env, FUNCTION_GPU: gpu, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1'}})); fs.closeSync(log);
+    if (r !== 0) { const z = fs.readFileSync(logF, 'utf8').split('\n').filter(l => /error|Trace/i.test(l)).slice(-5); fail(`Der Schritt ${c[0]} hat nicht geklappt. Bitte ein Foto von diesem Fenster schicken.\n  ${z.join('\n  ')}`); }
+  }
 
   // ---- Zeitfilter gegen „kochendes“ Restrauschen ----
   let bilder = path.join(BI, B.pattern);

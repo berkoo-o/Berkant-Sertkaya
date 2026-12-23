@@ -1,0 +1,39 @@
+# Geräusche der Szenen U-Bahnhof, Schulhof, Garage, Stollen und Schluss (wird von audio_krieg.py eingelesen; Zeiten = Ereignisse in den Blender-Szenen)
+def lampen(T, g, r=1., ab=.88, k='schalter', ps=(-.35, .35)):
+    for i, u in enumerate(T): hit(k, u, g * ab ** i, .02, .30, r + .03 * (i % 4), .2, p=ps[i % len(ps)])
+def sturz(auf, tc, zu=None):      # Deckel gleitet weg, Eintauchen, Schnitt tief im Rohr; danach der Deckel der nächsten Decke
+    hit('gully', auf, .26, .10, .35, .95, .2); wh(tc - .72, .24, .75); hit('rev_cymbal', tc - .04, .28, .95, .05, 1.1, .04); lauf('explosion_tief', tc - .9, .9, .028, 6.0, .3, .05, f=300)
+    if zu: hit('gully', zu, .20, .10, .30, 1.05, .2); wh(zu + .30, .24, .85)
+
+# ---- U-Bahnhof (17,96 … 27,96) ----
+hit('gully', 18.42, .20, .10, .30, 1.05, .2); wh(18.72, .24, .85)
+lauf('bahnsteig', 18.6, 2.86, .050, 3.0, .5, .02, buf=amb); lauf('bremse', 19.15, 1.9, .040, 9.2, .5, .5, h=300, p=.45); hit('zugtuer', 21.12, .09, .10, .30, 1., .1, p=.5)
+hit('schalter', 21.46, .46, .02, .5, .62, .4); hit('boom', 21.48, .36, .005, 1.0, .85, .7); hit('tor_hall', 21.72, .40, .02, 1.6, .95, 1.1)
+lampen([21.95 + .11 * i for i in range(6)], .20, 1.05, .86, 'switch'); lauf('flicker', 21.95, .8, .020, .0, .05, .4)
+lauf('bahnsteig', 22.0, 5.5, .036, 12.0, .8, .6, f=1400, buf=amb)
+hit('schalter', 24.80, .30, .02, .3, 1.0, .2); hit('clicks', 24.84, .16, .02, .3, .9, .2); wh(26.45, .20, .80); hit('cloth', 26.95, .14, .10, .4, 1., .2)
+sturz(27.02, 27.96, 28.40)
+
+# ---- Schulhof und Krankenhaus (27,96 … 34,30) ----
+lauf('schulhof', 28.5, 3.5, .070, 2.0, .5, .9, buf=amb); lauf('schulhof', 31.4, 2.7, .040, 9.0, .7, .5, f=420, buf=amb)
+wh(31.75, .20, .62); lauf('explosion_tief', 31.45, 1.2, .030, 6.0, .4, .5, f=260); lampen([31.95 + .13 * i for i in range(8)], .20, 1.1, .88, 'switch'); lauf('flicker', 31.95, 1.0, .014, .0, .05, .5)
+sturz(33.42, 34.30, 34.74)
+
+# ---- Doppelgarage und Geldbunker (34,30 … 40,80) ----
+lauf('garage', 35.55, 1.05, .085, 9.0, .05, .3); hit('garage', 36.46, .30, .08, .5, 1., .3); hit('schalter', 35.95, .16, .02, .25, 1.1, .2)
+hit('vault', 36.38, .30, .05, .5, .9, .3); lauf('bunkertuer', 36.45, 1.25, .050, 5.0, .15, .35); hit('boom', 37.38, .20, .005, .6, .9, .4)
+lauf('flicker', 37.6, 1.6, .010, .0, .3, .6); hit('paper', 39.10, .16, .06, .4, .9, .2, p=-.3); hit('paper', 39.34, .15, .06, .4, 1.0, .2, p=.3)
+sturz(39.86, 40.80, 41.26)
+
+# ---- Stollen mit den Stahlfässern (40,80 … 49,96) ----
+lampen([42.0 + .17 * i for i in range(10)], .34, .85, .88); hit('tor_hall', 42.02, .10, .02, 2.4, .8, 1.6)
+hit('klank', 43.92, .18, .004, .4, .9, .3); hit('fassdeckel', 44.10, .26, .15, .6, .95, .3); wh(44.75, .16, .9)
+lauf('projektor', 44.95, 2.45, .046, 3.0, .35, .45); wh(47.75, .16, .8)
+lauf('fassdeckel', 49.10, .55, .030, .9, .1, .1); hit('fassdeckel', 49.70, .34, .10, .5, .82, .3); hit('boom', 49.74, .30, .005, .8, .9, .6)
+
+# ---- Stollentor, Lichter aus, Filmstreifen (49,96 … 65,46) ----
+lampen([50.02 + .062 * i for i in range(14)], .26, 1.0, .93); wh(51.0, .26, .72)
+for i in range(15): hit('schalter', 54.36 + 2.02 * i / 14, .20 + .006 * i, .02, .34, .92 - .012 * i, .25, p=(-.3, .3)[i % 2])
+lauf('flicker', 57.28, .42, .030, .0, .02, .06); hit('schalter', 57.70, .34, .02, .6, .72, .5); hit('boom', 57.72, .18, .005, .8, .8, .6)
+lauf('bunkertuer', 58.35, 2.08, .040, 4.6, .4, .15, r=.9); hit('stahltuer', 60.47, .44, .02, .19, .85, .12); hit('boom', 60.48, .46, .005, .26, .72, .2); hit('tor_hall', 60.47, .15, .02, 2.4, .86, 2.0, f=1700)
+hit('cloth', 61.75, .10, .10, .4, 1.1, .2); lauf('projektor', 63.05, 2.4, .030, 3.0, .5, .5); wh(64.3, .16, .7)
