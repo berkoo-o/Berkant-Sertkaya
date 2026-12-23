@@ -19,7 +19,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 // Textebene der drei Stiltests „Böllerverbot“: ?s=1|2|3; setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein
 const P = new URLSearchParams(location.search), ST = +(P.get('s') || 1), HELL = ST === 2 ? 2.62 : 99;      // ab hier dunkle Schrift auf hellem Zimmer
 const SH = { 1: [[-1, .50, .50], [9, .50, .50]], 2: [[-1, .42, .50], [1.70, .42, .50], [2.35, .0, .0], [9, 0, 0]], 3: [[-1, .20, .54], [9, .20, .54]] }[ST];
-const BL = [{ k: 't', a: -1, b: 2.50, h: 'Ein Schritt<br>zu weit' }, { k: 'n', a: 2.64, b: 99, h: '<i>ab</i>400 €<small>fürs Mitbringen in die Niederlande,<br>Besitz ab 150 €</small>' }];
+const BL = [{ k: 't', a: -1, b: 2.50, h: 'Ein Schritt<br>zu weit' }, { k: 'n', a: 2.64, b: 99, h: '<i>ab</i>400 €<small>fürs Mitbringen in die Niederlande</small>' }];
 const SUB = [[0, 1.26, 'Ein einziger Schritt,'], [1.30, 2.64, 'und dieser Böller kann dich'], [2.68, 4.52, '400 Euro Strafe kosten.'], [4.90, 6.70, 'Du musst ihn nicht mal anzünden.']];
 const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3);
 const VO = [[0, 1], [330, .84], [430, .66], [520, .47], [610, .29], [700, .155], [790, .065], [880, .018], [960, 0]], VU = [[0, 1], [330, .86], [420, .72], [500, .53], [580, .33], [660, .17], [740, .07], [820, .018], [890, 0]], C = { 1: '8,12,26', 2: '8,14,32', 3: '4,6,12' }[ST];

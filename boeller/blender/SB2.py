@@ -23,8 +23,8 @@ def fensterbild(W=900, H=1300):
 def build(w, h, spp):
     s = reset(w, h, spp, 25); s.cycles.transparent_max_bounces = 80; s.cycles.max_bounces = 10; s.cycles.transmission_bounces = 6; s.view_settings.exposure = .30; world(color='#dfe7f2', strength=.62); cam = camera(500, .19, 360); cam.data.clip_end = 3000; cam.data.clip_start = .05
     # ---- Miniatur (wie in SB)
-    flaeche('fahrbahn', -FB_, FB_, -17.55, 17.55, .02, nass_mat()); kr = []; y = -16.4 + (YF - (-16.4)) % 1.85 - 1.85 * 0
-    while y < 16.8: kr += [(-.34, .34, y - .06, y + .06), (-.06, .06, y - .34, y - .06), (-.06, .06, y + .06, y + .34)]; y += 1.85 / 2
+    flaeche('fahrbahn', -FB_, FB_, -17.55, 17.55, .02, nass_mat()); kr = [(q * .15 - .045, q * .15 + .045, -17.4, 17.4) for q in (-1, 1)]      # durchgehende Grenzlinie mit Lichtband
+    viele('grenzlicht', [(-.045, .045, -17.4, 17.4)], mat('grenzlicht', '#bfdcff', .4, emit=2.2), .031)
     viele('grenze', kr, mat('grenzfarbe', '#f2f1ea', .4, emit=.16), .03); b = Bau('bord'); gr = M('granit', '#7d7f84', .55, bump=.35, bscale=26)
     for q in (-1, 1):
         for y_ in np.arange(-17, 17.2, 1.):

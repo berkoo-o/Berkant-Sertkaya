@@ -45,8 +45,8 @@ def build(w, h, spp):
     s = reset(w, h, spp, 25); s.cycles.transparent_max_bounces = 80; s.view_settings.exposure = .55; cam = camera(24, 11.); cam.data.clip_end = 900; cam.data.clip_start = .02
     nt, bg = world(color='#060912', strength=1.); N, L = nt.nodes, nt.links; tc = N.new('ShaderNodeTexCoord'); sx = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sx.inputs[0]); r = N.new('ShaderNodeValToRGB'); L.new(sx.outputs[2], r.inputs[0]); e = r.color_ramp.elements; e[0].position, e[0].color = 0., srgb('#27304a'); e[1].position, e[1].color = .85, srgb('#04060d'); q = e.new(.22); q.color = srgb('#111a30'); L.new(r.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .55
     sterne()
-    flaeche('fahrbahn', -FB, FB, -8, 160, 0, nass_mat()); kr = []; y = -4.65
-    while y < 130: kr += [(-.27, .27, y - .045, y + .045), (-.045, .045, y - .27, y - .045), (-.045, .045, y + .045, y + .27)]; y += 1.15
+    flaeche('fahrbahn', -FB, FB, -8, 160, 0, nass_mat()); kr = [(q * .115 - .035, q * .115 + .035, -8., 130.) for q in (-1, 1)]      # durchgehende Grenzlinie, in der Mitte das Lichtband, aus dem der Vorhang steigt (Kreuze sähen nach Baarle aus)
+    viele('grenzlicht', [(-.030, .030, -8., 130.)], mat('grenzlicht', '#bfdcff', .4, emit=2.6), .0065)
     lm = mat('grenzfarbe', '#d9d8d2', .45, bump=.25, bscale=14, noise=.12, nscale=8); viele('grenze', kr, lm, .006)
     gr = M('granit', '#6d6f73', .55, bump=.35, bscale=26); b = Bau('bord')
     for q in (-1, 1): [b.box((KB, .98, .26), (q * (FB + KB / 2), y_, -.01), gr, .014) for y_ in np.arange(-7.5, 130, 1.0)]; [b.box((.30, .99, .02), (q * (FB - .15), y_, .002), M('rinnstein', '#3a3c40', .4), .004) for y_ in np.arange(-7.5, 90, 1.0)]

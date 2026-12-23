@@ -61,11 +61,11 @@ wh(17.95, .18, .85); hit('cloth', 22.35, .10, .2, .2, 1.2, .1); hit('stamp', 22.
 # ==== S5 Laden (23,4 bis 27,7 s): zweite laute Stelle, zwei Rollläden schlagen auf „kein Laden“ (26,0) und „verkaufen“ (26,95) auf ====
 wh(23.55, .22, .8)
 for t, p in ((26.00, -.45), (26.95, .45)):
-    lauf('rollladen', t - .52, .56, .085, 16.4, .05, .04, h=220, r=1.75, p=p, env=[(0, .35), (.45, 1.), (.56, 1.)]); hit('deckel', t, .60, .01, .55, .80, .3, p=p); hit('gate', t + .01, .40, .02, .6, .85, .35, p=p); hit('boom', t, .55, .004, .8, 1.05, .5, p=p * .4)
+    lauf('rollladen', t - .52, .56, .085, 16.4, .05, .04, h=220, r=1.75, p=p, env=[(0, .35), (.45, 1.), (.56, 1.)]); hit('deckel', t, .42, .01, .55, .80, .3, p=p); hit('gate', t + .01, .28, .02, .6, .85, .35, p=p); hit('boom', t, .34, .004, .8, 1.05, .5, p=p * .4)
 # ==== S6 Sehtafel (27,7 bis 42,9 s): Linse rastet auf „neunundsiebzig“ ein, Lichter aus bei „Lockdown“, Tafel surrt weiter, 775 steht mit einem Schlag ====
 wh(27.75, .18, .9); hit('cloth', 29.45, .09, .25, .2, 1.3, .12); hit('klank', 29.72, .16, .004, .30, 1.45, .2); hit('switch', 29.73, .16, .01, .25, .95, .12)
 for i, t in enumerate((33.36, 33.72, 34.08)): hit('schalter', t, .20 - .03 * i, .02, .35, .95 - .06 * i, .2, p=(-.5, .5, 0)[i])
-lauf('projektor', 34.75, 1.62, .045, 2., .25, .12); hit('boom', 36.36, .52, .004, .9, .95, .6); hit('klank', 36.36, .18, .004, .5, .65, .4); hit('power_up', 38.75, .13, .6, .6, .7, .5)
+lauf('projektor', 34.75, 1.62, .045, 2., .25, .12); hit('boom', 36.36, .32, .004, .9, .95, .6); hit('klank', 36.36, .13, .004, .5, .65, .4); hit('power_up', 38.75, .13, .6, .6, .7, .5)
 # ==== S7 Grablichter (42,9 bis 49,7 s): nichts, die Musik geht zurück ====
 # ==== S8 Schwarzmarkt und Nachbarn (49,7 bis 57,4 s): Schiebetür fährt auf „Schwarzmarkt“ (51,68) an ====
 wh(49.75, .18, .85); lauf('vantuer', 50.98, .95, .075, 3.55, .03, .10, p=-.1); hit('vantuer', 51.80, .30, .02, .30, .95, .15); hit('flicker', 51.95, .10, .1, .4, 1., .2)
