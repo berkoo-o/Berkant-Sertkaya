@@ -10,6 +10,8 @@ Hier liegen die drei Stiltests (Stand 23.12.2026). Jedes Modul baut seine Szene 
 
 ## So geht es nach dem Einstieg weiter
 
+**Stand 23.12.2026: Das Video ist auf Wunsch des Nutzers pausiert.** Alle zehn Stationen sind gebaut und lassen sich laden, die zweite Prüfung durch einen anderen Agenten wurde aber mitten in der Arbeit angehalten und fehlt noch. Die drei Stiltests sind noch nicht in voller Auflösung gerendert.
+
 Die zehn Stationen aus dem Drehbuch sind eigene Bausätze (`st_*.py`, Grundlage `st_basis.py`): echte Größe in Metern, Unterkante auf z = 0, Vorderseite nach −Y, alles hängt an `s.wurzel`. `Station(ort, dreh, gross)` stellt sie in jeden Stil, `setze(**werte)` stellt das Bild ein, `probe(t)` ist der Ablauf mit den Zeiten aus dem Drehbuch. Einzeln ansehen auf der Prüfbühne: `STATION=st_laden:LadenDE LICHT=nacht|schnee|all python run.py st_test still 300 12 <ordner> 2.6 3.4`.
 
 | Modul | Zeigt, wie der Stil weitergeht |
