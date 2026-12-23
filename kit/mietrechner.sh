@@ -3,6 +3,7 @@
 # Das Projekt ist öffentlich, der Rechner braucht deshalb keine Zugangsdaten und bekommt auch keine. Ablauf (jeder Schritt darf beliebig oft laufen):
 #   bash mietrechner.sh einrichten <ordner>          Programme, Blender, Projekt, Test der Grafikkarte (rund 5 bis 8 Minuten)
 #   bash mietrechner.sh probe <ordner>               je Abschnitt zwei Bilder in voller Größe → Zeit je Bild, Gesamtdauer, Kontaktbogen
+#   bash mietrechner.sh klein <ordner>               ganzes Video klein und grob mit Text und Ton, zum Prüfen vor dem großen Durchlauf
 #   bash mietrechner.sh rendern <ordner>             ganzes Video; danach liegt es unter dem geheimen Pfad zum Abholen bereit (Port 8000)
 #   bash mietrechner.sh stand <ordner>               Fortschritt in einer Zeile
 #   bash mietrechner.sh wache <stunden>              Notbremse: hält den gemieteten Rechner (Runpod) nach dieser Zeit an, falls sich niemand mehr meldet
@@ -129,23 +130,24 @@ for k, i in enumerate(I): ImageDraw.Draw(i).text((6, 4), G[k].split('/')[-2], fi
 W.save(f'{ziel}/bogen.jpg', quality=82)
 EOF
   echo geprobt > "$BASIS/zustand"; sagt 'FERTIG geprobt' ;;
-rendern)
-  umgebung; echo rendern > "$BASIS/zustand"; cd "$P" || exit 1; date +%s > "$BASIS/beginn"
-  node render-pc.mjs "$ORDNER" || stirb 'Render, siehe oben und pc-out/<ordner>/blender.log'
+klein|rendern)
+  umgebung; Z=''; [ "$SCHRITT" = klein ] && { Z=_klein; export FUNCTION_ZUSATZ=$Z FUNCTION_BREITE=${FUNCTION_BREITE:-540} FUNCTION_SPP=${FUNCTION_SPP:-8} FUNCTION_PROCS=${FUNCTION_PROCS:-4} SCHNELL=1; }
+  AUS=$P/pc-out/$ORDNER$Z; echo "$SCHRITT" > "$BASIS/zustand"; cd "$P" || exit 1; date +%s > "$BASIS/beginn"
+  node render-pc.mjs "$ORDNER" || stirb "Render, siehe oben und $AUS/blender.log"
   [ -s "$BASIS/pfad" ] || head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$BASIS/pfad"
-  G=$WWW/$(cat "$BASIS/pfad"); rm -rf "$G"; mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"
-  for f in "$P/pc-out/$ORDNER"/*.mp4; do split -b 45M -d -a 2 "$f" "$G/$(basename "$f").part"; done
-  (cd "$P/pc-out/$ORDNER" && sha256sum ./*.mp4) > "$G/pruefsummen.txt"; ls "$G" > "$G/liste.txt"
+  G=$WWW/$(cat "$BASIS/pfad")$Z; rm -rf "$G"; mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"
+  for f in "$AUS"/*.mp4; do split -b 45M -d -a 2 "$f" "$G/$(basename "$f").part"; done
+  (cd "$AUS" && sha256sum ./*.mp4) > "$G/pruefsummen.txt"; ls "$G" > "$G/liste.txt"
   pgrep -f "http.server 8000" > /dev/null || (cd "$WWW" && setsid nohup python3 -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null &)
-  echo fertig > "$BASIS/zustand"; sagt "FERTIG gerendert in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter /$(cat "$BASIS/pfad")/liste.txt" ;;
+  echo "fertig: $SCHRITT" > "$BASIS/zustand"; sagt "FERTIG: $SCHRITT in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter /$(cat "$BASIS/pfad")$Z/liste.txt" ;;
 stand)
-  d=$(ls -d "$P/pc-out/$ORDNER"/bilder_* 2> /dev/null | head -1); n=0; [ -n "$d" ] && n=$(find "$d" -maxdepth 1 -name 'f*.png' -size +5k | wc -l)
-  echo "Zustand: $(cat "$BASIS/zustand" 2> /dev/null) · $n Bilder · $(find "$P/pc-out/$ORDNER/gefiltert" -name '*.png' 2> /dev/null | wc -l) gefiltert · frei $(df -h "$BASIS" | awk 'END{print $4}') · $(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2> /dev/null | head -1)"
-  [ -f "$P/pc-out/$ORDNER/blender.log" ] && grep -E 'Error|Traceback|MemoryError|out of memory' "$P/pc-out/$ORDNER/blender.log" | tail -3 ;;
+  AUS=$P/pc-out/$ORDNER; case "$(cat "$BASIS/zustand" 2> /dev/null)" in *klein*) AUS=${AUS}_klein ;; esac; d=$(ls -d "$AUS"/bilder_* 2> /dev/null | head -1); n=0; [ -n "$d" ] && n=$(find "$d" -maxdepth 1 -name 'f*.png' -size +5k | wc -l)
+  echo "Zustand: $(cat "$BASIS/zustand" 2> /dev/null) · $n Bilder · $(find "$AUS/gefiltert" -name '*.png' 2> /dev/null | wc -l) gefiltert · frei $(df -h "$BASIS" | awk 'END{print $4}') · $(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2> /dev/null | head -1)"
+  [ -f "$AUS/blender.log" ] && grep -E 'Error|Traceback|MemoryError|out of memory' "$AUS/blender.log" | tail -3; true ;;
 wache)
   h=${2:-4}; id=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^RUNPOD_POD_ID=//p'); key=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^RUNPOD_API_KEY=//p'); [ -n "$id" ] || stirb 'keine Runpod-Kennung gefunden'
   command -v runpodctl > /dev/null || stirb 'runpodctl fehlt auf diesem Rechner'
   [ -f "$BASIS/wache.pid" ] && kill "$(cat "$BASIS/wache.pid")" 2> /dev/null
   RUNPOD_API_KEY=$key setsid nohup bash -c "sleep $((h * 3600)); runpodctl pod stop $id || runpodctl stop pod $id" > "$BASIS/wache.log" 2>&1 < /dev/null & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
-*) sed -n '2,11p' "$0"; exit 2 ;;
+*) sed -n '2,12p' "$0"; exit 2 ;;
 esac

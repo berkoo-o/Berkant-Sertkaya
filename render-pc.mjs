@@ -129,7 +129,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/${folder}/${cfg.page}`;
 
 // ---------- Blender-Videos (Block "blender" in render.json) gehen einen eigenen Weg ----------
 if (cfg.blender) {
-  const o = path.join(ROOT, 'pc-out', folder); fs.mkdirSync(o, {recursive: true});
+  const o = path.join(ROOT, 'pc-out', folder + (process.env.FUNCTION_ZUSATZ || '')); fs.mkdirSync(o, {recursive: true});   // FUNCTION_ZUSATZ=_klein: eigener Ordner für den kleinen Durchlauf zum Prüfen
   const fertig = await (await import('./kit/blender_pc.mjs')).default({ROOT, folder, cfg, OUT: o, base: `http://127.0.0.1:${server.address().port}`, fail, uploadNow});
   server.close(); server.closeAllConnections?.();
   console.log(`\nAlles fertig. Die Dateien liegen in:\n  ${o}`); for (const f of fertig) console.log('  · ' + path.basename(f));
