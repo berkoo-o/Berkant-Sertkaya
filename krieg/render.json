@@ -15,5 +15,10 @@
   "nachlauf": [
    ["run.py", "S1", "anim", "810", "16", "{OUT}/vor", "3160", "3273"],
    ["loop_einsetzen.py", "{OUT}"]],
-  "overlay": {"script": "krieg/ov.mjs"}, "filter": 2},
+  "overlay": {"script": "krieg/ov.mjs"}, "filter": 2,
+  "gleich": {"93074941b6e03e4a0dbe843459b10c8c2a1b3aae": "eb870433fb921a4c110037835778d489103a9f8a",
+             "871229aa6a073ceb977c17f101d4dda361040670": "6db9c46d64eeccf93a97783103da7962bd8655f6",
+             "7ff4e0b8dc22ee59191dcc646b296e1373a2f5be": "a5c332798b3a7c406e9831fbb85a2020f1dc2a4b",
+             "d727a14ed4ec8aa1a48e84392b0fa719595cc8ee": "60406d5df27ae9884a040f1b88991d423f882b50",
+             "0108a2f9d8bfe81db1ddf9c20dffe34cf4b923e1": "0ee27d711aa791d088530b2ef95ccfb1a4f1b06f"}},
  "jobs": [{"name": "Vorbereitet_fuer_den_Krieg", "frames": 3273, "audio": [{"file": "mix_krieg_music.flac", "suffix": "_mit_Musik"}, {"file": "mix_krieg_fx.flac", "suffix": "_nur_Effekte"}]}]}

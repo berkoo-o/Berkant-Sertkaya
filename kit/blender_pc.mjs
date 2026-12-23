@@ -65,19 +65,24 @@ function grafik(ROOT, py) {   // schnellste Karte, die wirklich ein richtiges Bi
   return '';
 }
 
-// Fingerabdruck je Abschnitt: [{ziel: Unterordner, von, bis, abdruck}]
+// Fingerabdruck je Abschnitt: [{ziel: Unterordner, von, bis, abdruck, frueher}]; „frueher“ ist der Abdruck nach der alten, zu weiten Regel
+// (sie hielt auch Zeilen wie „from_pydata(V, [], F“ für einen Import von F.py), damit Bilder aus älteren Läufen gültig bleiben
 function abschnitte(cwd, cmds, env, createHash) {
   const sha = x => createHash('sha1').update(x).digest('hex'), g = spawnSync('git', ['ls-files', '-z', '--', '.'], {cwd, encoding: 'utf8', maxBuffer: 1e8});
   const dateien = [...new Set([...fs.readdirSync(cwd).filter(f => /\.(py|json|np[yz])$/.test(f)), ...(g.status === 0 ? g.stdout.split('\0') : [])])].filter(f => f && !/\.md$/i.test(f) && fs.existsSync(path.join(cwd, f))).sort();
   const text = {}, hash = {}; for (const f of dateien) { const b = fs.readFileSync(path.join(cwd, f)); hash[f] = sha(b); if (f.endsWith('.py')) text[f] = b.toString('utf8'); }
   const module = Object.keys(text), daten = dateien.filter(f => !(f in text)).map(f => ({f, kopf: f.split('/')[0].replace(/\.\w+$/, '')}));
   for (const d of daten) d.fremd = !module.some(m => text[m].includes(d.kopf));   // nirgends genannt: zählt zur Sicherheit für alle Abschnitte
+  const streng = n => new RegExp(String.raw`(?:^|[;:])\s*(?:from\s+${n}\s+import\b|import\s+(?:[\w.]+(?:\s+as\s+\w+)?\s*,\s*)*${n}\b)`, 'm'), weit = n => new RegExp(`(?:import|from)[^\\n]*\\b${n}\\b`);
   return cmds.map(c => {
-    const da = new Set(c.flatMap(a => [a, a + '.py']).filter(f => f in text)), offen = [...da];
-    while (offen.length) { const t = text[offen.pop()]; for (const m of module) if (!da.has(m) && new RegExp(`(?:import|from)[^\\n]*\\b${m.slice(0, -3).split('/').pop()}\\b`).test(t)) { da.add(m); offen.push(m); } }
-    const nutzt = [...da, ...daten.filter(d => d.fremd || [...da].some(m => text[m].includes(d.kopf))).map(d => d.f)].sort();
     const i = c.findIndex(x => x.startsWith('{OUT}')), von = +c[i + 1], bis = +c[i + 2], ok = i > 0 && Number.isInteger(von) && Number.isInteger(bis);
-    return {ziel: i > 0 ? c[i].slice(5).replace(/^[\\/]/, '') : '', von: ok ? von : -1, bis: ok ? bis : -1, abdruck: sha(JSON.stringify([c.filter((_, k) => !ok || (k !== i + 1 && k !== i + 2)), env || {}, nutzt.map(f => [f, hash[f]])]))};
+    const druck = muster => {
+      const da = new Set(c.flatMap(a => [a, a + '.py']).filter(f => f in text)), offen = [...da];
+      while (offen.length) { const t = text[offen.pop()]; for (const m of module) if (!da.has(m) && muster(m.slice(0, -3).split('/').pop()).test(t)) { da.add(m); offen.push(m); } }
+      const nutzt = [...da, ...daten.filter(d => d.fremd || [...da].some(m => text[m].includes(d.kopf))).map(d => d.f)].sort();
+      return sha(JSON.stringify([c.filter((_, k) => !ok || (k !== i + 1 && k !== i + 2)), env || {}, nutzt.map(f => [f, hash[f]])]));
+    };
+    return {ziel: i > 0 ? c[i].slice(5).replace(/^[\\/]/, '') : '', von: ok ? von : -1, bis: ok ? bis : -1, abdruck: druck(streng), frueher: druck(weit)};
   });
 }
 
@@ -95,8 +100,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); if (B.nachlauf) h.update(JSON.stringify(B.nachlauf)); const szene = h.digest('hex').slice(0, 10);
   const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); h2.update(String(B.filter || 0)); const alles = h2.digest('hex') + szene;
   const stampF = path.join(OUT, job.name + '.stamp.json'), stamp = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {};
-  const teile = abschnitte(cwd, B.cmds, B.env, createHash), teileH = createHash('sha1').update(JSON.stringify(teile)).digest('hex');
-  if (stamp.alles === alles && (!stamp.teile || stamp.teile === teileH) && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
+  const teile = abschnitte(cwd, B.cmds, B.env, createHash), kurz = k => createHash('sha1').update(JSON.stringify(teile.map(t => ({ziel: t.ziel, von: t.von, bis: t.bis, abdruck: t[k]})))).digest('hex'), teileH = kurz('abdruck');
+  if (stamp.alles === alles && (!stamp.teile || stamp.teile === teileH || stamp.teile === kurz('frueher')) && outs.every(f => fs.existsSync(f))) { console.log(`✔ ${job.name} ist schon fertig gerendert (wird nicht noch einmal gerendert)`); uploadNow(outs, job.name); return outs; }
   const BI = path.join(OUT, `bilder_${szene}`), OV = path.join(OUT, 'text');
   try {   // geänderte Fassung: Bilder der unveränderten Szenen übernehmen, nur die anderen neu rendern
     const mit = d => fs.existsSync(path.join(d, 'szenen.json')), alt = fs.existsSync(BI) ? (mit(BI) ? BI : null)
@@ -105,7 +110,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
       const war = new Map(); for (const a of JSON.parse(fs.readFileSync(path.join(alt, 'szenen.json'), 'utf8'))) for (let n = a.von; n < a.bis; n++) war.set(`${a.ziel}/${n}`, a.abdruck);
       let weg = 0, bleibt = 0;
       for (const t of teile) for (let n = t.von; n < t.bis; n++) {
-        const d = B.pattern.replace('%04d', String(n).padStart(4, '0')), f = path.join(alt, t.ziel, d), gleich = war.get(`${t.ziel}/${n}`) === t.abdruck; if (!fs.existsSync(f)) continue;
+        const d = B.pattern.replace('%04d', String(n).padStart(4, '0')), f = path.join(alt, t.ziel, d), w = war.get(`${t.ziel}/${n}`), gleich = w && [t.abdruck, t.frueher, (B.gleich || {})[t.abdruck]].includes(w); if (!fs.existsSync(f)) continue;   // „gleich“ in render.json: geprüfte Zuordnung neuer Abdruck → alter Abdruck
+       
         if (gleich) bleibt++; else { fs.rmSync(f, {force: true}); if (!t.ziel) fs.rmSync(path.join(alt, 'roh', d), {force: true}); weg++; }
       }
       if (alt !== BI) fs.renameSync(alt, BI); if (weg) console.log(`▶ Neue Fassung: ${weg} Bilder gehören zu geänderten Szenen und werden neu gerendert, ${bleibt} bleiben, wie sie sind.`);
@@ -115,6 +121,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   for (const d of fs.readdirSync(OUT)) if (d.startsWith('bilder_') && d !== path.basename(BI)) fs.rmSync(path.join(OUT, d), {recursive: true, force: true});   // Bilder einer älteren Fassung
   const name = n => path.join(BI, B.pattern.replace('%04d', String(n).padStart(4, '0')));
   const da = n => { try { return fs.statSync(name(n)).size > 5000; } catch { return false; } };
+  const ganz = f => { try { const d = fs.openSync(f, 'r'), g = fs.fstatSync(d).size, b = Buffer.alloc(8); if (g > 5000) fs.readSync(d, b, 0, 8, g - 8); fs.closeSync(d); return g > 5000 && b.toString('latin1', 0, 4) === 'IEND'; } catch { return false; } };
+  const halbe = () => { for (const o of new Set(teile.map(t => t.ziel))) { const v = path.join(BI, o); for (const f of fs.existsSync(v) ? fs.readdirSync(v) : []) if (/\.png$/.test(f) && !ganz(path.join(v, f))) { fs.rmSync(path.join(v, f), {force: true}); console.log(`  ${f} war nur halb geschrieben und wird neu gerendert.`); } } };   // nach einem harten Abbruch
   const nur = (process.env.FUNCTION_NUR || '').split(',').filter(Boolean), dran = nur.length ? B.cmds.filter(c => c.some(a => nur.includes(a))) : B.cmds;
   const soll = nur.length ? teile.filter((t, i) => !t.ziel && dran.includes(B.cmds[i])).flatMap(t => Array.from({length: t.bis - t.von}, (_, i) => t.von + i)) : Array.from({length: N}, (_, i) => i), M = soll.length;
   const zahl = () => soll.reduce((k, n) => k + da(n), 0);
@@ -125,7 +133,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   // ---- Bilder: mehrere Blender nebeneinander; fehlt danach etwas, ein zweiter Versuch einzeln und zuletzt mit dem Prozessor ----
   const logF = path.join(OUT, 'blender.log'); fs.rmSync(logF, {force: true});
   for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], ...(gpu && process.env.FUNCTION_NUR_GPU ? [] : [[1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']])]) {   // auf dem gemieteten Rechner nie auf den Prozessor ausweichen
-    let k0 = zahl(); if (k0 === M) break;
+    halbe(); let k0 = zahl(); if (k0 === M) break;
     if (hinweis) console.log('\n▶ ' + hinweis);
     console.log(`▶ ${job.name}: ${M - k0} von ${M} Bildern${nur.length ? ` (nur ${nur.join(', ')})` : ''} sind zu rendern. Du kannst das Fenster jederzeit schließen und später weitermachen.`);
     const offen = dran.slice(), t0 = Date.now(); let tErst = 0, kErst = k0;
