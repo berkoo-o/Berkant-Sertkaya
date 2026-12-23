@@ -1,4 +1,6 @@
-# function. – Upload-Ordner
+# function. – Upload-Ordner (altes Archiv)
+
+Seit dem 23.12.2026 liegen alle Videos, die noch hochgeladen werden müssen, in `00_Hochladen/`.
 
 Alles zum Hochladen an einem Ort (Stand 22.11.2026). Thumbnails im festen Stil „Galerie A“ mit Motiven im Knete-Look von „Wem gehört Deutschland?“, eine Datei (1080 × 1920) passt für TikTok, Instagram und YouTube Shorts.
 

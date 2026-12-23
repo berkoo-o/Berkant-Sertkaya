@@ -24,6 +24,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
   - Die Beschreibungen waren zu lang (17.12.2026) und am 19.12.2026 immer noch „zu viel Text“. Deshalb jetzt kurz: zwei bis drei kurze Sätze (rund 150 bis 300 Zeichen), dann eine kurze Frage an die Zuschauer, eine Zeile mit Quellen und Stand und die Hashtags. Auch der angepinnte Kommentar bleibt kurz. Vorlage: `afdverbot/social/Texte.md`.
   - Hashtags (Wunsch vom 17.12.2026): Bei TikTok, Instagram und Facebook sind jeweils höchstens 5 Hashtags erlaubt, #function mitgezählt. Bei YouTube dürfen es 7 bis 8 sein.
 - Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
+- **Ordner `00_Hochladen/`** (Wunsch vom 23.12.2026: „wo alles, was ich über das Video brauche zum Hochladen, immer parat ist“): Zu jedem fertigen Video liegen dort Videodatei, Thumbnail und alle Texte in einem eigenen Unterordner, das neueste Video ganz oben. Nach jedem fertigen Video einen Eintrag in `kit/hochladen.json` ergänzen, `node kit/hochladen.mjs` starten und pushen, erst dann das Video im Chat schicken. Hat der Nutzer ein Video hochgeladen, den Eintrag löschen (das Original bleibt im Projektordner). `upload/` ist nur noch das alte Archiv.
 
 ## Ablauf und Freigaben
 
