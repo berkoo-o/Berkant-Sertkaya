@@ -9,10 +9,10 @@ OHNE = os.environ.get('F_OHNE', '').split(',')                                  
 NL = 15; LY = [34.6 - 2.4 * i for i in range(NL)]                                    # Lampen: i = 0 tief im Berg … 14 am Tor
 T_AN = [50.00 + .90 * i / 14 for i in range(NL)]                                     # Lampe i springt an
 T_AUS = [54.34 + 2.06 * i / 13 for i in range(14)] + [57.68]                         # Lampe i geht aus; die letzte flackert ab 57,30
-ZU0, ZU1 = 58.30, 60.60                                                              # Torflügel schwingen zu
+ZU0, ZU1 = 58.30, 60.47                                                              # Torflügel schwingen zu
 P0 = (0., -8.5)                                                                      # Hauptfigur (Blick zum Tor)
 HUB0, HUB1 = 61.16, 62.80                                                            # Arm mit dem Film hebt sich
-BILDER = ['s1/t01.30.png', 's1/t02.20.png', 's1/t00.00.png', 'a3/t04.60.png', 'a3/t02.15.png']      # von oben nach unten; das mittlere ersetzt später der Schnitt
+BILDER = ['f_bilder/bahnhof.png', 'f_bilder/sperre.png', 'f_bilder/mitte.png', 'f_bilder/schule.png', 'f_bilder/geld.png']      # von oben nach unten; das mittlere ersetzt später der Schnitt
 # ---------- Film ----------
 MZ = -(FO + 2.5 * FBH + 2 * FLU); GRIFF = (-.014, -.010)                             # Mitte des mittleren Bilds unter der Oberkante; Griffpunkt im Streifen
 ARM = Armkette(); _eins = lambda v: np.asarray(v, float) / np.linalg.norm(v)
