@@ -120,13 +120,13 @@ def st_punkt():
     s.f.append(f); r = np.random.RandomState(3)
     for i in range(9): regen(s, muenze(.27), 13.70 + .10 * i, (r.uniform(-.7, .4), -.95, 3.5 + r.uniform(-.4, .4)), (1.42 + (.50 * (i % 3) - .50) * (1 if i < 6 else .5), -.36 + .5 * (i // 3 % 2) + r.uniform(-.05, .05), .04 + .075 * (i // 6)), r.uniform(0, 6))
     return s
-def st_dreieck(pet='#ffffff'):
+def st_dreieck(pet='#ffffff', hoch=0):
     s = St('s2'); t0 = ST[2]; klar = glas_mat('pet', '#dff1fb', .03, 1., 1.33); a = Art(300, 60, '#1f86c9', 6)
     for c in (.25, .75): a.text(300 * c, 24, 'WASSER', 21, '#ffffff', IT8, 'mm'); a.text(300 * c, 44, 'Still', 8, '#ffffff', IT6, 'mm'); a.rect(300 * c - 60, 52, 120, 1, '#ffffff')
     B = s.add(empty('flasche'), False); pr = [(0, .10), (.20, .02), (.44, .0), (.52, .07), (.52, .55), (.48, .62), (.52, .70), (.52, .95), (.52, 2.05), (.48, 2.12), (.52, 2.22), (.50, 2.55), (.36, 2.95), (.19, 3.22), (.19, 3.42)]; parent(lathe('fl', pr, [klar], 80), B); parent(lathe('wa', [(0, .08), (.45, .06), (.49, .12), (.49, 2.5), (.35, 2.88), (0, 2.88)], [glas_mat('wasser', '#c4e6f8', .0, 1., 1.33)], 64), B); e = parent(lathe('et', [(.527, .98), (.527, 2.02)], [print_mat('etk2', a, .3, .5)], 80), B); e.rotation_euler = (0, 0, math.pi); parent(cyl('kap', .225, .26, (0, 0, 3.46), mat('fk', '#1f5fae', .35, coat=.3), bevel=.03), B); B.location = (-.85, .1, 0)
     E = glassym('dreieck', 2.0); flug(s, E, t0 + .30, (-.85, -.6, .4), (.46, -.35, 3.74), ST[3] - .62)
     X = s.add(text3d('PET', 1.25, mat('petm', pet, .25, coat=.8), .13, .02, IT8, 'CENTER', .98))
-    def f(t): k = auf(t, 19.72, .45) * weg(t, ST[3] - .62); X.location = (.78, -.50, .50 * k); zeig(X, k); X.rotation_euler = (math.pi / 2, 0, -.10)
+    def f(t): k = auf(t, 19.72, .45) * weg(t, ST[3] - .62); X.location = (.78, -.50, .50 * k + hoch * k); zeig(X, k); X.rotation_euler = (math.pi / 2, 0, -.10)
     s.f.append(f); return s
 def strichplatte(c, k=1.):
     """der Farbstrich als Schild mit weißem Rand"""

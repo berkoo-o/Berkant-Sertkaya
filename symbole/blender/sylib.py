@@ -51,7 +51,7 @@ def symbol(kind, m, size=1., extr=.06, bev=.015, m2=None):
     if kind == 'glas': parent(shape3d('g', sym_glas(), m, size, extr, bev), e)
     if kind == 'oval':
         parent(shape3d('o', sym_oval(), m, size, extr, bev), e)
-        for tx, z, s in (('DE', .25, .25), ('BY 12345', -.005, .285), ('EG', -.26, .25)): o = parent(text3d(tx, size * s, m, extr, bev * .4, IT8), e); o.data.offset = 0; o.location = (0, 0, z * size)
+        for tx, z, s in (('DE', .25, .25), ('BY 12345', -.005, .285), ('EG', -.26, .25)): o = parent(text3d(tx, size * s, m, extr, 0, IT8), e); o.data.offset = 0; o.location = (0, 0, z * size)
     return e
 
 # ---------- Etiketten (PIL) ----------
