@@ -6,7 +6,7 @@ A, E = Z.D_AN, Z.D_AUS
 YF, ZF, ZH = 6.0, .200, 1.425                      # Fassachse, Fassboden (auf dem Wagen), Hoehe der gehobenen Rolle
 ZR = ZF + .8925                                    # Fassrand
 N_L = 18; YL = [3. * (i + 1) for i in range(N_L)]                              # Lampen; zwei weitere haengen hinter der Kamera (nur in Spiegelungen)
-TL = [42.0 + 1.42 * (1 - (1 - i / (N_L - 1)) ** 1.9) for i in range(N_L)]      # Lampen gehen von vorn nach hinten an
+T0 = 41.46; TL = [T0 + (43.42 - T0) * (1 - (1 - i / (N_L - 1)) ** 1.9) for i in range(N_L)]      # Lampen gehen von vorn nach hinten an, die ersten schon beim Blick auf den Boden
 def zuend(dt): return 0. if dt <= 0 else ss(0, .045, dt) * (1 + .30 * math.exp(-dt / .07))
 # ---- Film: Geschwindigkeit -> Weg ----
 VT = [(44.80, 0), (44.95, 1.9), (45.15, 3.0), (45.35, 2.7), (45.62, .75), (45.86, .078), (46.70, .054), (46.92, 0), (47.02, -.5), (47.18, -6.4), (47.32, -7.0), (47.44, -1.5), (47.50, 0)]
@@ -64,7 +64,7 @@ def build(w=1080, h=1920, spp=16):
     def pose(t):
         # Belichtung (Auge gewoehnt sich an das Dunkel, im Fass heller, am Ende Schwarz), Sturz und Kamera
         mk = ss(45.05, 45.70, t) * (1 - ss(46.90, 47.45, t))                 # Makro: Blende passt sich dem leuchtenden Film an, der Stollen wird dunkler, der Film bleibt gleich hell
-        s.view_settings.exposure = .85 * ss(41.36, 41.55, t) - .60 * ss(41.95, 42.5, t) + .55 * ss(48.45, 49.0, t) - .85 * mk - 11 * s5(49.76, 49.86, t)
+        s.view_settings.exposure = .85 * ss(41.36, 41.55, t) - .60 * ss(41.70, 42.35, t) + .55 * ss(48.45, 49.0, t) - .85 * mk - 11 * s5(49.76, 49.86, t)
         an.deckel(t); lamp(an.lampe(t)); z = an.z(t) if t < an.te else KZ(t); p, y = KP(t), KY(t); blick(cam, (0, y, z), p); cam.data.lens = KL(t); cam.data.dof.focus_distance = KF(t); cam.data.dof.aperture_fstop = KB(t)
         for q, t0 in zip(tr, (41.62, 42.35)): q.default_value = t - t0
         # Licht: Notlicht, dann eine Lampe nach der anderen
@@ -74,7 +74,7 @@ def build(w=1080, h=1920, spp=16):
         for i, l in enumerate(F_): l.energy = (7 + 13 * k[i] + (26 * ss(12.5, 5., YL[i]) * ss(41.0, 41.3, t) * (1 - ss(41.95, 42.35, t)))) * aus
         for o, q, y, i in zip(hm_, hs, YL, k): zur_kamera(o, (0, y, 3.27), cam, .62); q.default_value = .16 * i * aus
         for l in H_: l.energy = 10.5 * ss(42.9, 43.6, t) * (1 - ss(48.2, 48.6, t))
-        sl.energy = 24 * ss(41.15, 41.40, t) * (1 - .8 * ss(42.0, 42.8, t)); front.default_value = float(np.interp(t, [41.9] + TL + [44.], [-3.] + YL + [70.])); hell.default_value = (.35 + .65 * ss(42.0, 42.5, t)) * aus
+        sl.energy = 24 * ss(41.15, 41.40, t) * (1 - .8 * ss(T0, T0 + .8, t)); front.default_value = float(np.interp(t, [T0 - .1] + TL + [44.], [-3.] + YL + [70.])); hell.default_value = (.35 + .65 * ss(T0, T0 + .5, t)) * aus
         # Deckel: Hebel, Ring, Heben, Schwenken und zurueck
         auf = s5(43.50, 43.82, t) * (1 - s5(48.56, 48.78, t)); he.rotation_euler[2] = -2.45 * auf; weit = 1 + .036 * s5(43.76, 43.96, t) * (1 - s5(49.80, 49.90, t)); ri.scale = (weit, weit, 1); hub = s5(43.94, 44.24, t) * (1 - s5(49.56, 49.86, t)); sw = s5(44.14, 44.72, t) * (1 - s5(48.84, 49.62, t)); de.location[2] = ZF + .135 * hub; sp.rotation_euler[2] = 9.4 * hub; arm.rotation_euler[2] = -WP - 2.42 * sw
         # Rolle, Stapel, Film

@@ -5,6 +5,7 @@
 //   optional "stark": {"breite": 1080, "spp": 32, "procs": 3} = Einstellungen für einen gemieteten Rechner (kit/mietrechner.sh setzt FUNCTION_STARK=1;
 //   FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben alles; gilt für Aufrufe mit „anim <breite> <abtastungen>“;
 //   "je": {"U": 64} = andere Zahl von Abtastungen für einzelne Szenen). FUNCTION_NUR=S1,U rendert nur die Bilder dieser Szenen und hört dann auf.
+//   optional "gleich": {neuer Abdruck: alter Abdruck} = von Hand geprüft: Bilder der alten Fassung gelten weiter; "neu": {neuer Abdruck: [[793, 853]]} = bis auf diese
 //   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
 // Ändert sich später etwas, werden nur die Abschnitte neu gerendert, deren Szene sich wirklich geändert hat (Fingerabdruck je Eintrag in
 // "cmds": das Skript, alles, was es importiert, und die Datendateien, die darin vorkommen; die beiden Zahlen nach "{OUT}" sind erstes Bild und Endbild).
@@ -110,8 +111,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
       const war = new Map(); for (const a of JSON.parse(fs.readFileSync(path.join(alt, 'szenen.json'), 'utf8'))) for (let n = a.von; n < a.bis; n++) war.set(`${a.ziel}/${n}`, a.abdruck);
       let weg = 0, bleibt = 0;
       for (const t of teile) for (let n = t.von; n < t.bis; n++) {
-        const d = B.pattern.replace('%04d', String(n).padStart(4, '0')), f = path.join(alt, t.ziel, d), w = war.get(`${t.ziel}/${n}`), gleich = w && [t.abdruck, t.frueher, (B.gleich || {})[t.abdruck]].includes(w); if (!fs.existsSync(f)) continue;   // „gleich“ in render.json: geprüfte Zuordnung neuer Abdruck → alter Abdruck
-       
+        const d = B.pattern.replace('%04d', String(n).padStart(4, '0')), f = path.join(alt, t.ziel, d), w = war.get(`${t.ziel}/${n}`), neu = ((B.neu || {})[t.abdruck] || []).some(([a, b]) => n >= a && n < b);   // „gleich“ in render.json: geprüfte Zuordnung neuer Abdruck → alter Abdruck; „neu“: nur diese Bilder [von, bis) haben sich dabei geändert
+        const gleich = w && ([t.abdruck, t.frueher].includes(w) || ((B.gleich || {})[t.abdruck] === w && !neu)); if (!fs.existsSync(f)) continue;
         if (gleich) bleibt++; else { fs.rmSync(f, {force: true}); if (!t.ziel) fs.rmSync(path.join(alt, 'roh', d), {force: true}); weg++; }
       }
       if (alt !== BI) fs.renameSync(alt, BI); if (weg) console.log(`▶ Neue Fassung: ${weg} Bilder gehören zu geänderten Szenen und werden neu gerendert, ${bleibt} bleiben, wie sie sind.`);

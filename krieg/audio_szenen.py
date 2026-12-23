@@ -38,8 +38,8 @@ sturz(39.52, 40.80, 41.26)
 
 # ---- Stollen mit den Stahlfässern (40,80 … 49,96) ----
 lauf('bunkertuer', 40.82, .40, .028, 5.0, .05, .12, h=220);                     # Deckel gleitet zur Seite, aus der Decke in den dunklen Stollen
-hit('tropfen', 41.62, .30, .01, 1.7, 1., 1.0, p=.15)                                                                                     # ein Tropfen fällt in die Dunkelheit
-lampen([42.0, 42.15, 42.30, 42.44, 42.57, 42.69, 42.80, 42.90, 43.0, 43.08, 43.16, 43.22, 43.28, 43.33, 43.37, 43.41], .34, .85, .88); hit('tor_hall', 42.02, .10, .02, 2.4, .8, 1.6)      # Lampen bis in die Tiefe
+hit('tropfen', 41.28, .30, .01, 1.7, 1., 1.0, p=.15)                                                                                     # ein Tropfen fällt in die Dunkelheit
+lampen([41.46, 41.67, 41.87, 42.06, 42.24, 42.41, 42.56, 42.70, 42.83, 42.95, 43.06, 43.15, 43.23, 43.29, 43.35, 43.41], .34, .85, .88); hit('tor_hall', 41.48, .10, .02, 2.4, .8, 1.6)      # Lampen bis in die Tiefe
 hit('klank', 43.56, .12, .004, .25, 1.15, .2); hit('klank', 43.80, .20, .004, .40, .95, .3); hit('fassdeckel', 44.06, .16, .12, .3, 1.05, .2); lauf('fassdeckel', 44.16, .54, .020, .9, .1, .15)      # Hebel, Spannring, Deckel schwenkt weg
 wh(44.76, .14, .92); hit('klank', 45.05, .05, .004, .2, .8, .15, f=1600)                                                                                 # Filmrolle fährt aus dem Fass
 lauf('projektor', 44.85, 1.05, .060, 3.0, .12, .15, r=1.35, env=[(0, .4), (.3, 1), (.6, 1), (1.05, .45)]); wh(45.25, .13, 1.15)                    # Film schießt vorbei
@@ -49,7 +49,7 @@ lauf('fassdeckel', 49.14, .50, .024, .9, .1, .1); hit('fassdeckel', 49.83, .34, 
 
 # ---- Stollentor, Lichter aus, Filmstreifen (49,96 … 65,46) ----
 lampen([50.02 + .062 * i for i in range(14)], .26, 1.0, .93); wh(51.0, .26, .72)
-for i in range(15): hit('schalter', 54.36 + 2.02 * i / 14, .20 + .006 * i, .02, .34, .92 - .012 * i, .25, p=(-.3, .3)[i % 2])
+for i, (a, g) in enumerate([(54.36, .27), (54.46, .14), (54.58, .15)] + [(54.92 + .30 * i, .22 + .012 * i) for i in range(6)]): hit('schalter', a, g, .02, .34, .92 - .016 * i, .25, p=(-.3, .3)[i % 2])      # hinten geht es auf einmal dunkel, dann Lampe für Lampe
 lauf('flicker', 57.28, .42, .030, .0, .02, .06); hit('schalter', 57.70, .34, .02, .6, .72, .5); hit('boom', 57.72, .18, .005, .8, .8, .6)
 lauf('bunkertuer', 58.35, 2.08, .040, 4.6, .4, .15, r=.9); hit('stahltuer', 60.47, .44, .02, .19, .85, .12); hit('boom', 60.48, .46, .005, .26, .72, .2); hit('tor_hall', 60.47, .15, .02, 2.4, .86, 2.0, f=1700)
 hit('cloth', 61.75, .10, .10, .4, 1.1, .2); lauf('projektor', 63.05, 2.4, .030, 3.0, .5, .5); wh(64.3, .16, .7)

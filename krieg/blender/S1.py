@@ -33,7 +33,7 @@ def build(w, h, spp):
         ff = lerp(lerp(45., 60., s5(.15, .9, t)), max(5., y - 6 - P.y), s5(1.2, 1.7, t)); ff = lerp(ff, .8, s5(2.35, 2.6, t)); cam.data.dof.focus_distance = max(.6, ff)
         lampen(W, t, cam, lambda y_: 1.18 + (1 - y_ / 340) * .55); deckel_bewegung(DK, SK, DP, 0., 5., 6.)
         lp_ = J.matrix_basis @ Vector((0, -5.55, .98)); d = (cam.location - lp_).length; vor = lp_.y > cam.location.y + 2
-        for i, (o, v_, st) in enumerate(G): zur_kamera(o, lp_ + (cam.location - lp_).normalized() * .8, cam, (.55 + d * .020, 1.9 + d * .055)[i] if vor else .001); v_.inputs[1].default_value = st * (1 if vor else 0) * (lerp(.55, 1., ss(4, 60, d)) if i == 0 else ss(12, 48, d))
+        for i, (o, v_, st) in enumerate(G): zur_kamera(o, lp_ + (cam.location - lp_).normalized() * (.8 - .08 * i), cam, (.55 + d * .020, 1.9 + d * .055)[i] if vor else .001); v_.inputs[1].default_value = st * (1 if vor else 0) * (lerp(.55, 1., ss(4, 60, d)) if i == 0 else ss(12, 48, d))
         for o, d_, f_, q, t0, sc, ro in RA:
             u = t - t0; yk = jy(t0) + 1.35
             if u <= 0: o.location = (0, 0, -50); d_.inputs[1].default_value = 0; continue
