@@ -1,7 +1,7 @@
 # S2 „Flugplatz, Gullydeckel, Sprengung, 6.000 Sperren, Sturz“ (S1_AUS … S2_AUS). Blick dem Jet hinterher, der gerade über die Kamera gerollt ist; dasselbe goldene Gegenlicht wie in S1.
 from s2_teile import *
 from wege import hermite
-DP = (0., 2., 0.); A, E = S1_AUS, S2_AUS; TB = 14.17          # TB = Zündung auf „sprengen“
+DP = (0., 2., 0.); STECKT = 1; A, E = S1_AUS, S2_AUS; TB = 14.17          # TB = Zündung auf „sprengen“
 def tau(t):
     """Zeit nach der Zündung: Knall, kurzes Schweben, dann läuft alles rückwärts wieder an seinen Platz (nie passiert)"""
     if t <= TB or t >= TB + 1.22: return 0.
@@ -20,7 +20,7 @@ def build(w, h, spp):
     for x, y, z in [DP] + dp2:
         if (x, y) != (DP[0], DP[1]) and y > 2: kopie(dn, (x, y, .010), R1.random() * 6, 1, 'deckel_fern')
         o = kopie(rm, (x, y, 0), 0, 1, 'ring_rot'); k = karte('ringschein', hm0 if (x, y) == (0., 2.) else hm); k.location = (x, y, .03 + y * .0004); b = kopie(sm, (x, y, 0), 0, 1, 'strahl'); b.visible_shadow = False; RI.append((o, k, b, y, abs(x) / 4.3))
-    # Leitplanke: zehn Elemente fliegen in ihre Hülsen und wieder heraus
+    # Leitplanke: nur das vorderste Element steckt sich in seine Hülsen und kommt wieder heraus; die übrigen liegen neben der Fahrbahn. Eine ganze Reihe sah so aus, als würde der Jet durch die Leitplanke fahren
     pm = planke_netz(); K = [kopie(pm, (0, 12 + 4 * i, 0), 0, 1, 'planke') for i in range(9)]; huelsen([12 + 4 * i + d for i in range(62) for d in (-1, 1)]); ZR = [(R1.uniform(-.2, .2), R1.uniform(-.4, .4), R1.uniform(.92, 1.1)) for _ in K]
     # Jets: einer rollt aus, einer landet, die übrigen stehen auf den Parkflächen
     J = jet(bremse=.55); licht_jet(J, kraft=0, kam=0.); J.rotation_mode = 'XYZ'; pj = netz([jet(lack=bpy.data.materials['jetlack'])], 'parkjet'); J2 = kopie(pj, (0, -200, 0), math.pi); PK = []
@@ -44,7 +44,7 @@ def build(w, h, spp):
         krieg = t > 12.05; x_ = tau(t)
         for o, p in zip(PK, PK0): o.location = p if not krieg else (p[0], p[1], -80)
         for i, o in enumerate(K):
-            y0 = 12 + 4 * i; ein = 4.84 + .045 * i; aus = 5.50 + .035 * i; u = max(0., (ein - t) * 1.25) if t < (ein + aus) / 2 else (t - aus) * 1.35; planke(o, y0, min(1.15, u), 1 if i % 2 else -1, ZR[i])
+            y0 = 12 + 4 * i; ein = 4.84 + .045 * i; aus = 5.50 + .035 * i; u = 1.15 if i >= STECKT else max(0., (ein - t) * 1.25) if t < (ein + aus) / 2 else (t - aus) * 1.35; planke(o, y0, min(1.15, u), 1 if i % 2 else -1, ZR[i])
             if krieg: o.location = (0, y0, -80)
         # Jet 1 rollt aus (Fortsetzung von S1), Jet 2 landet, danach sind beide weg
         v = t - 2.72; J.location = (0, .86 + 35.4 * v - 1.15 * v * v, .02) if t < 9.0 else (0, 400, -80); J.rotation_euler = (.13 * (1 - ss(2.2, 3.1, t)), 0, math.pi); d2 = t - 7.94; y2 = 60 + 58 * d2 - (2.6 * d2 * d2 if d2 > 0 else 0); J2.location = (0, y2, .02 + (3.3 * -d2 if d2 < 0 else 0)) if 6.2 < t < 9.0 else (0, -300, -80); J2.rotation_euler = (.11 * (1 - ss(8.0, 9.0, t)), 0, math.pi)

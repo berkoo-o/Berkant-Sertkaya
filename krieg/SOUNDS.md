@@ -9,7 +9,7 @@ Die Dateien liegen in `krieg/sfx/`, `konto/sfx/`, `kennzeichen/sfx/` und `wireca
 | jet_echt | [Airplane Flyby](https://soundza.com/sound/airplane-flyby) | Jet kommt näher und rollt über die Kamera (63,5 bis 7 s) |
 | jet_whoosh_ki | [Jet Pass-By Whoosh 4](https://soundza.com/sound/jet-pass-by-whoosh-4) (KI) | Überrollen 2,76 s, zweiter Jet 6,98 s |
 | race_pass | [Racing Car Pass-By](https://soundza.com/sound/racing-car-pass-by) | Auto fährt vorbei 0,56 s |
-| klank | [Industrial Clank Crash](https://soundza.com/sound/industrial-clank-crash) | Leitplanke springt aus den Hülsen und rastet ein |
+| klank | [Industrial Clank Crash](https://soundza.com/sound/industrial-clank-crash) | Leitplanke löst sich aus den Hülsen (0,4 bis 0,7 s, von hinten nach vorn), ein einzelnes Element rastet bei 4,84 s ein und löst sich bei 5,53 s |
 | reifen | [Tire Squeal Brake](https://soundza.com/sound/tire-squeal-brake) | Aufsetzen 2,06 s und 7,98 s |
 | gully | [Manhole Open](https://soundza.com/sound/manhole-open) | runder Deckel in jeder Szene |
 | explosion_tief | [Deep Large Explosion with Debris Tail](https://soundza.com/sound/deep-large-explosion-with-debris-tail) | Sprengung 14,17 s, tiefes Rollen beim Sturz |

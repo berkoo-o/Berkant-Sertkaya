@@ -10,7 +10,9 @@ def build(w, h, spp):
     s = reset(w, h, spp, 25); s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 24; W = landschaft(s, 7.5, -31., [DP]); su, R1 = W.su, np.random.default_rng(12); DK, SK = W.D[0]
     wolkenrand()
     T = tafel([('P', 2.12, 1.00, 1.42), ('1000 m', 1.08, 2.28, .80)], 5.2, 3.0, 1); T.location = (18.4, 62, 0); T.rotation_euler = (0, 0, -.10); ns = box('notruf', (.42, .42, 1.75), (13.6, 34, .87), mat('notruf', '#f08a12', .4, coat=.5), .08); ns.rotation_euler = (0, 0, .1)
-    pm = planke_netz(); n = 62; K = [kopie(pm, (0, 6 + 4 * i, 0), 0, 1, 'planke') for i in range(n)]; huelsen([6 + 4 * i + d for i in range(n) for d in (-1, 1)]); ZR = [(R1.uniform(-.22, .22), R1.uniform(-.5, .5), R1.uniform(.86, 1.14)) for _ in K]
+    pm = planke_netz(); n = 62; K = [kopie(pm, (0, 6 + 4 * i, 0), 0, 1, 'planke') for i in range(n)]; huelsen([6 + 4 * i + d for i in range(n) for d in (-1, 1)]); [R1.random(3) for _ in K]      # Zufallsfolge wie in der ersten Fassung, damit der Rauch gleich bleibt
+    # Leitplanke: öffnet sich vom Horizont zur Kamera wie ein Reißverschluss, lange bevor der Jet unten ist. Jedes Element kommt einen halben Meter aus den Hülsen, gleitet flach zur Seite und legt sich an den Fahrbahnrand; es bleibt immer unter der Blicklinie zum Jet. Die drei vordersten gehen nach rechts, damit nichts dicht vor der Kamera durchs Bild zieht; drei weiter hinten gehen nach links, weil rechts das weiße Auto fährt
+    TL = [.10 + .56 * (1 - math.log((6 + 4 * i) / 6) / math.log(250 / 6)) for i in range(n)]; QL = [-1 if (i % 2 and i > 1) or 74 <= 6 + 4 * i <= 98 else 1 for i in range(n)]
     C = {k: auto_netz(*k) for k in (('#b4231e', 'kombi'), ('#e8ebee', 'limo'), ('#2f5f9e', 'klein'))}; V = [(kopie(C[k], (0, 0, 0)), x, ri, y, v) for k, x, ri, y, v in ((('#b4231e', 'kombi'), -4.35, -1, 31., 43.), (('#e8ebee', 'limo'), -8.05, -1, 15., 38.), (('#2f5f9e', 'klein'), -8.05, -1, -38., 36.), (('#e8ebee', 'limo'), 4.5, 1, 62., 40.))]
     J = jet(bremse=.42, brenner=0.); licht_jet(J); G = []
     for i, (c, st, hart) in enumerate((('#fff0d2', 9., 5.), ('#ffcf8e', .8, 2.4))): m_, v_ = schein_mat(f'glanz{i}', c, st, hart); G.append((karte('glanz', m_), v_, st))
@@ -21,9 +23,9 @@ def build(w, h, spp):
     def pose(tg):
         t = tg - ENDE if tg > ENDE / 2 else tg        # Schleife: das Ende liegt vor dem Anfang
         for i, o in enumerate(K):
-            y0 = 6 + 4 * i; t0 = .62 + (1 - y0 / 254) * .62; u = t - t0; a, b_, c_ = ZR[i]; q = 1 if i % 2 else -1
+            y0 = 6 + 4 * i; u = t - TL[i]; q = QL[i]
             if u <= 0: o.location = (0, y0, 0); o.rotation_euler = (0, 0, 0); continue
-            hub = 1.75 * s5(0, .30, u) * c_ - .5 * 9.0 * max(0, u - .30) ** 2 * .9; sx = q * 19.5 * max(0, min(1, (u - .16) / .92)) ** 1.35; z = max(hub, -.0 if abs(sx) < 15 else .02); fl = s5(.12, 1.0, u); o.location = (sx * (1 + .08 * b_), y0 + b_ * 2.2 * fl, max(.02, z + .35 * math.sin(math.pi * fl))); o.rotation_euler = (b_ * .5 * math.sin(math.pi * fl), q * (1.45 * fl), a * 2.6 * fl)
+            o.location = (q * 10.85 * s5(.09, .62, u), y0, lerp(.50 * s5(0, .17, u), .30, ss(.17, .54, u))); o.rotation_euler = (0, q * math.pi / 2 * s5(.13, .54, u), 0)
         for o, x, ri, y, v in V: o.location = (x, y + ri * v * t, 0); o.rotation_euler = (0, 0, math.pi if ri > 0 else 0)
         y = jy(t); sinkt = max(0, TD - t); z = .02 + 2.5 * sinkt ** 1.25 if t < TD else .02 - .05 * math.exp(-(t - TD) * 5) * math.sin((t - TD) * 16); nase = .13 * (1 - ss(TD + .15, TD + .95, t)); J.location = (0, y, z); J.rotation_euler = (nase, .014 * math.sin(t * 2.3) * (1 if t < TD else .2), 0)
         # Kamera: gleitet im Vorlauf schon ruhig rückwärts, dann rollt der Jet über sie hinweg und sie schaut ihm nach oben nach

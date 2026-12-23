@@ -1,17 +1,21 @@
 """Macht aus einem Rohfilm ohne Text das fertige Video: Rauschfilter, Textebene, Schnitt und Ton in einem Durchgang, ohne Einzelbilder auf der Festplatte.
 Gedacht für den Fall, dass auf dem Mietrechner nach dem Rendern etwas schiefgeht (der Rohfilm liegt dort als roh.mkv bereit).
   python kit/rohfilm_fertig.py <roh.mkv> <ordner mit oNNNN.png> <ton.flac> <ziel.mp4> <bilder> [fps 50] [teile 4] [radius 2]
+Mit der Umgebungsvariable ERSATZ=<ordner> gelten dort liegende Bilder fNNNN.png (neu gerendert, ohne Text) statt der Bilder im Rohfilm; so lässt sich eine einzelne Stelle ändern, ohne alles neu zu rendern.
 Braucht numpy und opencv-python-headless. Jeder Teil ist ein eigener Prozess; ein fertiger Teil bleibt nach einem Abbruch gültig."""
 import sys, os, subprocess, time, collections; import cv2, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zeitfilter import filtern, halb
 W, H = 1080, 1920; X264 = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-level', '4.2']; BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
+ERSATZ = os.environ.get('ERSATZ', '')
 def bilder(film, a, b):
-    """liest die Bilder a … b-1 genau (ganz dekodiert, nichts gesprungen)"""
+    """liest die Bilder a … b-1 genau (ganz dekodiert, nichts gesprungen); neu gerenderte Bilder aus ERSATZ gehen vor"""
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', film, '-vf', f'select=between(n\\,{a}\\,{b - 1})', '-fps_mode', 'passthrough', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3)
     for n in range(a, b):
         d = p.stdout.read(W * H * 3)
         if len(d) < W * H * 3: raise SystemExit(f'Bild {n} fehlt im Rohfilm')
-        yield n, np.frombuffer(d, np.uint8).reshape(H, W, 3)
+        e = os.path.join(ERSATZ, f'f{n:04d}.png') if ERSATZ else ''; x = cv2.imread(e) if e and os.path.exists(e) else None
+        if x is not None and x.shape != (H, W, 3): raise SystemExit(f'{e} hat die falsche Größe: {x.shape}')
+        yield n, np.frombuffer(d, np.uint8).reshape(H, W, 3) if x is None else x
     p.stdout.close(); p.wait()
 def teil(film, text, ziel, a, b, N, fps, R):
     def folge():      # a-R … b+R-1 mit Schleife über die Naht

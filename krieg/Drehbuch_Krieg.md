@@ -8,7 +8,7 @@ Stand: 23.12.2026 · 65,5 Sekunden · 1080 × 1920 · Stil 1 „Goldene Stunde�
 
 | Etage | Objekt | Was es macht | Was dahintersteckt |
 |---|---|---|---|
-| 0 Autobahn | **Leitplanke** aus 62 Teilen | springt Stück für Stück aus den Bodenhülsen; ein Pfosten hebt sich in Nahaufnahme heraus | war nur gesteckt, damit Flugzeuge landen konnten |
+| 0 Autobahn | **Leitplanke** aus 62 Teilen | öffnet sich vom Horizont her Stück für Stück und legt sich an den Rand, lange bevor der Jet unten ist; danach steckt sich ein einzelnes Element in Nahaufnahme in den Boden und kommt wieder heraus | war nur gesteckt, damit Flugzeuge landen konnten |
 | 0 Autobahn | **Kampfjet**, 19 Meter lang, frei gestaltet, ohne Hoheitszeichen | setzt mit Reifenqualm auf und rollt über die Kamera hinweg | 1984 gab es bei der NATO-Übung auf der A 29 416 Landungen |
 | 0 Autobahn | roter Kombi, weiße Limousine, Kleinwagen, Bäume, Gras | normaler Verkehr, der vor der Landung aus dem Bild fährt | zeigt, dass es eine ganz normale Autobahn ist |
 | 0 Autobahn | Landelampen, fahrbarer Kontrollturm, Tankwagen, abgestellte Jets | Lampen gehen in einer Welle an, die Kamera steigt mit dem Kran auf | die auffällig großen Parkplätze waren Stellplätze für Flugzeuge |
@@ -45,8 +45,8 @@ Stand: 23.12.2026 · 65,5 Sekunden · 1080 × 1920 · Stil 1 „Goldene Stunde�
 
 | Zeit | Sprechertext | Bild | Einblendung |
 |---|---|---|---|
-| 0,0–3,2 | Auf dieser Autobahn sind wirklich Kampfjets gelandet. | Autobahn im Abendlicht, Leitplanke springt heraus, Jet setzt auf „Kampfjets“ auf, rollt auf „gelandet“ über die Kamera | Titel |
-| 3,4–5,5 | Die Leitplanke war dafür nur gesteckt. | Blick zurück, ein Pfosten hebt sich in Nahaufnahme aus seiner Hülse | „nur gesteckt“ |
+| 0,0–3,2 | Auf dieser Autobahn sind wirklich Kampfjets gelandet. | Autobahn im Abendlicht, Leitplanke öffnet sich nach beiden Seiten (fertig bei 1,2 s, der Jet ist da noch in der Luft), Jet setzt auf „Kampfjets“ auf, rollt auf „gelandet“ über die Kamera | Titel |
+| 3,4–5,5 | Die Leitplanke war dafür nur gesteckt. | Blick zurück auf die freie Straße, ein einzelnes Element rastet vorn links in seine Hülsen ein und hebt sich wieder heraus; der Jet rollt weit dahinter weg | „nur gesteckt“ |
 | 5,6–9,4 | Und das ist erst das Erdgeschoss, das Wertvollste liegt ganz unten. | Kamera steigt mit dem Kran auf: Parkplätze voller Jets, Kontrollturm; dann schnell hinunter zum Deckel | 416 Landungen, A 29, 1984; Etagenanzeige erscheint; „Vier Etagen nach unten“ |
 | 9,4–14,9 | Auch dieser Gullydeckel ist keiner. Darunter liegt ein Schacht, um im Krieg die eigene Straße zu sprengen. | Deckel öffnet sich, leerer Schacht, Straße bricht ein | „Kein Gullydeckel“; „Um einen Vormarsch aufzuhalten“ |
 | 14,9–18,1 | Rund sechstausend Sperren waren in Westdeutschland vorbereitet. | Krater läuft rückwärts zusammen, Sturz in den Schacht | rund 6.000 Sperren |

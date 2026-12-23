@@ -47,15 +47,16 @@ vo = vo / np.abs(vo).max() * .9
 x = tempo(s('jet_echt', 0, 16), 1.12); k = np.arange(len(x)) / SR; pk = 5.46 / 1.12; x = x / np.abs(x).max() * np.interp(k, [0, pk - 2.6, pk - .55, pk + .15, pk + .9, pk + 2.2, pk + 4.5], [.25, .45, .72, .92, .66, .22, 0.])[:, None]; ring(fx, fade(x[:int((pk + 4.5) * SR)], .8, .5) * .50, 2.78 - pk)
 hit('jet_whoosh_ki', 2.76, .36, 1.0, 1.0, 1., .4); hit('jet_whoosh_ki', 2.80, .20, .9, 1.2, .62, .5, f=900)
 hit('race_pass', .56, .46, .55, .5, 1.25, .3, p=-.75); hit('race_pass', .95, .20, .5, .6, 1.4, .3, p=-.9)
-for i, u in enumerate((.66, .75, .84, .93, 1.02, 1.11, 1.20)): hit('klank', u, .16 + .055 * i, .005, .30, 1.35 - .05 * i, .2, p=(-.55, .55)[i % 2]);
-for i, u in enumerate((1.56, 1.70, 1.86)): hit('gate', u + .10, .13 + .02 * i, .02, .4, .85, .3, p=(.8, -.8)[i % 2])
+TL = lambda y0: .10 + .56 * (1 - np.log(y0 / 6) / np.log(250 / 6))      # wie in S1.py: wann sich das Element bei y0 Metern löst
+for i, y0 in enumerate((58, 42, 30, 22, 14, 10, 6)): hit('klank', TL(y0) + .06, .16 + .055 * i, .005, .30, 1.35 - .05 * i, .2, p=(-.55, .55)[i % 2])      # Leitplanke löst sich von hinten nach vorn aus den Hülsen
+for i, y0 in enumerate((30, 18, 10)): hit('gate', TL(y0) + .52, .13 + .02 * i, .02, .4, .85, .3, p=(.8, -.8)[i % 2])      # Elemente legen sich an den Fahrbahnrand
 for i, u in enumerate((1.24, 1.42, 1.60)): hit('switch', u, .15 + .03 * i, .01, .25, 1.1, .15, p=(-.4, .4)[i % 2])
 hit('reifen', 2.06, .46, .10, .75, 1.12, .35); hit('reifen', 2.12, .22, .06, .6, .86, .3); hit('boom', 2.02, .46, .005, .7, 1.1, .5); hit('boom', 2.74, .46, .005, 1.3, .72, .9)
 
 # ==== Flugplatz, Leitplanke, zweiter Jet, Gullydeckel (S2) ====
-for i in range(9): hit('klank', 4.84 + .045 * i, (.52 if i == 0 else .30 - .018 * i), .004, .30, (1.12, 1.0, 1.2, .94, 1.08)[i % 5], .2, p=.45 - .1 * i)
-hit('gate', 4.85, .34, .02, .6, 1.05, .4, p=.3)
-for i in range(4): hit('klank', 5.52 + .07 * i, .17 - .02 * i, .004, .22, 1.35 + .08 * i, .15, p=(-.5, .5)[i % 2])
+for i, (u, g) in enumerate(((4.84, .52), (4.90, .24), (4.98, .12))): hit('klank', u, g, .004, .30, (1.12, 1.0, 1.2)[i], .2, p=-.35)      # ein einziges Element rastet links vorn ein und klirrt kurz nach
+hit('gate', 4.85, .34, .02, .6, 1.05, .4, p=-.3)
+for i, (u, g) in enumerate(((5.53, .22), (5.61, .11))): hit('klank', u, g, .004, .22, 1.30 + .12 * i, .15, p=-.4)      # und löst sich wieder
 wh(5.95, .20, .85); hit('jet_whoosh_ki', 6.98, .40, .8, 1.2, .92, .6); lauf('jet_echt', 6.6, 2.6, .055, 5.0, .5, 1.4); hit('reifen', 7.98, .15, .05, .5, 1.2, .3, f=3800)
 wh(8.75, .22, .80); hit('gully', 10.24, .36, .10, .40, .92, .2); lauf('bunkertuer', 10.30, .72, .045, 5.0, .06, .2, h=250, p=.35)
 hit('gully', 12.98, .40, .20, .30, .80, .2); hit('klank', 13.01, .34, .004, .7, .62, .5); hit('boom', 13.02, .16, .005, .4, 1.2, .3)
