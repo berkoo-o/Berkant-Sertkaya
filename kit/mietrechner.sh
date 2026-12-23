@@ -17,6 +17,7 @@ BASIS=${BASIS:-/workspace/function}; ZWEIG=${ZWEIG:-claude/nice-galileo-neyrpn};
 P=$BASIS/projekt; W=$BASIS/werkzeug; B=$BASIS/blender; WWW=$BASIS/www; PY=$B/bin/python
 NODE_V=22.23.5; UV_V=0.11.32; BPY_V=5.3.1
 export DEBIAN_FRONTEND=noninteractive PATH="$W/node/bin:$W/uv:$PATH" UV_CACHE_DIR=$W/uv-cache UV_PYTHON_INSTALL_DIR=$W/python PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-$W/browser} PYTHONUTF8=1
+export GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=60; CURL="curl -fsSL --connect-timeout 20 --speed-limit 20000 --speed-time 60"
 mkdir -p "$BASIS" "$W" "$WWW"
 sagt() { echo "[$(date -u +%H:%M:%S)] $*"; }
 stirb() { sagt "FEHLER: $*"; echo "fehler: $*" > "$BASIS/zustand"; exit 1; }
@@ -37,12 +38,12 @@ programme() {
 }
 node_holen() {
   [ -x "$W/node/bin/node" ] && return 0
-  versuche curl -fsSL -o "$W/node.tar.xz" "https://nodejs.org/dist/v$NODE_V/node-v$NODE_V-linux-x64.tar.xz" && mkdir -p "$W/node" && tar -xJf "$W/node.tar.xz" -C "$W/node" --strip-components=1 && rm -f "$W/node.tar.xz" && "$W/node/bin/node" --version > /dev/null
+  versuche $CURL -o "$W/node.tar.xz" "https://nodejs.org/dist/v$NODE_V/node-v$NODE_V-linux-x64.tar.xz" && mkdir -p "$W/node" && tar -xJf "$W/node.tar.xz" -C "$W/node" --strip-components=1 && rm -f "$W/node.tar.xz" && "$W/node/bin/node" --version > /dev/null
 }
 blender_holen() {
   if ! "$PY" -c "import bpy, numpy, scipy, PIL, cv2; assert bpy.app.version_string.startswith('$BPY_V')" 2> /dev/null; then
     if [ ! -x "$W/uv/uv" ]; then
-      mkdir -p "$W/uv"; versuche curl -fsSL -o "$W/uv.tar.gz" "https://github.com/astral-sh/uv/releases/download/$UV_V/uv-x86_64-unknown-linux-gnu.tar.gz" || return 1
+      mkdir -p "$W/uv"; versuche $CURL -o "$W/uv.tar.gz" "https://github.com/astral-sh/uv/releases/download/$UV_V/uv-x86_64-unknown-linux-gnu.tar.gz" || return 1
       tar -xzf "$W/uv.tar.gz" -C "$W/uv" --strip-components=1 || return 1
     fi
     versuche "$W/uv/uv" -q python install 3.13 || return 1
@@ -71,13 +72,14 @@ optix_nachladen() {   # fehlen im Container die Raytracing-Bibliotheken des Trei
   local v d l; v=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1) || return 1; d=/usr/lib/x86_64-linux-gnu
   ldconfig -p | grep -q 'libnvoptix.so.1' && return 0
   sagt "OptiX fehlt im Container, lade die Bibliotheken zu Treiber $v"; l=$W/treiber.run
-  curl -fsSL -o "$l" "https://us.download.nvidia.com/XFree86/Linux-x86_64/$v/NVIDIA-Linux-x86_64-$v.run" || curl -fsSL -o "$l" "https://us.download.nvidia.com/tesla/$v/NVIDIA-Linux-x86_64-$v.run" || return 1
+  $CURL -o "$l" "https://us.download.nvidia.com/XFree86/Linux-x86_64/$v/NVIDIA-Linux-x86_64-$v.run" || $CURL -o "$l" "https://us.download.nvidia.com/tesla/$v/NVIDIA-Linux-x86_64-$v.run" || return 1
   rm -rf "$W/treiber"; sh "$l" --extract-only --target "$W/treiber" > /dev/null 2>&1 || return 1
   mkdir -p /usr/share/nvidia; cp "$W/treiber/nvoptix.bin" /usr/share/nvidia/ 2> /dev/null; cp "$W/treiber/libnvoptix.so.$v" "$W/treiber/libnvidia-rtcore.so.$v" "$d/" || return 1
   local g; for g in libnvidia-gpucomp libnvidia-ptxjitcompiler; do [ -e "$d/$g.so.$v" ] || cp "$W/treiber/$g.so.$v" "$d/" 2> /dev/null; done
   ln -sf "libnvoptix.so.$v" "$d/libnvoptix.so.1"; ldconfig; rm -rf "$W/treiber" "$l"
 }
 grafikkarte() {
+  rm -f "$BASIS/gpu"
   if ! command -v nvidia-smi > /dev/null; then echo '' > "$BASIS/gpu"; sagt 'keine NVIDIA-Karte gefunden, es rechnet der Prozessor'; [ -n "${OHNE_GPU:-}" ]; return; fi
   nvidia-smi --query-gpu=name,driver_version,memory.total,utilization.gpu --format=csv,noheader
   local t z ist soll; ist=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1); soll=$(grep -rhos 'optix_minimum_driver_version = "[0-9]*' "$B"/lib/python3.*/site-packages/bpy/*/scripts/addons_core/cycles/properties.py | grep -o '[0-9]*$' | head -1)
@@ -94,10 +96,12 @@ grafikkarte() {
 webordner() {   # geheimer Ordner im Webserver (Port 8000), nur zum Abholen; setzt G
   local s; [ -s "$BASIS/pfad" ] || head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$BASIS/pfad"
   G=$WWW/$(cat "$BASIS/pfad"); mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"; s=$(command -v python3 || ls "$PY" 2> /dev/null)
-  [ -z "$s" ] || pgrep -f 'http.server 8000' > /dev/null || (cd "$WWW" && setsid nohup "$s" -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null &)
+  [ -z "$s" ] || pgrep -f 'http.server 8000' > /dev/null || (cd "$WWW" && setsid nohup "$s" -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null 9>&- &)
 }
 
+sperre() { exec 9> "$BASIS/sperre"; flock -n 9 || { sagt "es läuft schon ein Durchlauf ($(cat "$BASIS/zustand" 2> /dev/null)), bitte erst abwarten"; exit 1; }; }   # nie zwei Durchläufe zugleich
 umgebung() {   # Einstellungen für render-pc.mjs und run.py
+  sperre
   [ -f "$P/$ORDNER/render.json" ] || stirb "erst einrichten: $P/$ORDNER/render.json fehlt"
   local k; k=$(kerne); export FUNCTION_VENV_PY=$PY FUNCTION_STARK=1 FUNCTION_KEIN_UPLOAD=1 FAEDEN=${FAEDEN:-$k}; FUNCTION_GPU=$(cat "$BASIS/gpu" 2> /dev/null); export FUNCTION_GPU
   [ -n "$FUNCTION_GPU" ] || [ -n "${OHNE_GPU:-}" ] || stirb 'keine geprüfte Grafikkarte, erst „einrichten“ erfolgreich abschließen'
@@ -147,6 +151,7 @@ klein|rendern)
   O=video${Z}_$(date -u +%H%M%S); G=$G/$O; mkdir -p "$G"; : > "$G/index.html"      # jedes Mal ein frischer Ordner
   for f in "$AUS"/*.mp4; do split -b 45M -d -a 2 "$f" "$G/$(basename "$f").part"; done
   (cd "$AUS" && sha256sum ./*.mp4) > "$G/pruefsummen.txt"; ls "$G" > "$G/liste.txt"
+  curl -fsS -m 20 -o /dev/null "http://127.0.0.1:8000/$(cat "$BASIS/pfad")/$O/liste.txt" || { pkill -f 'http.server 8000'; sleep 1; webordner; sagt 'Webserver neu gestartet'; }
   echo "fertig: $SCHRITT" > "$BASIS/zustand"; sagt "FERTIG: $SCHRITT in $((($(date +%s) - $(cat "$BASIS/beginn")) / 60)) Minuten, abholen unter $O/liste.txt" ;;
 teil)
   umgebung; echo teil > "$BASIS/zustand"; cd "$P" || exit 1; FUNCTION_NUR=${3:?Szenen fehlen} node render-pc.mjs "$ORDNER" || stirb "Teil $3"; echo "fertig: teil $3" > "$BASIS/zustand"; sagt "FERTIG: teil $3" ;;
@@ -162,8 +167,8 @@ stand)
   [ -f "$AUS/blender.log" ] && grep -E 'Error|Traceback|MemoryError|out of memory' "$AUS/blender.log" | tail -3; true ;;
 wache)
   h=${2:-4}; id=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^RUNPOD_POD_ID=//p'); key=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^RUNPOD_API_KEY=//p'); [ -n "$id" ] || stirb 'keine Runpod-Kennung gefunden'
-  command -v runpodctl > /dev/null || stirb 'runpodctl fehlt auf diesem Rechner'
+  z=$(RUNPOD_API_KEY=$key bash -c 'curl -s -o /dev/null -m 30 -w "%{http_code}" -H "Authorization: Bearer $RUNPOD_API_KEY" "https://rest.runpod.io/v1/pods/$0"' "$id"); [ "$z" = 200 ] || stirb "Runpod nimmt den Schlüssel dieses Rechners nicht an ($z), die Notbremse würde nicht greifen"
   [ -f "$BASIS/wache.pid" ] && kill "$(cat "$BASIS/wache.pid")" 2> /dev/null
-  RUNPOD_API_KEY=$key setsid nohup bash -c "sleep $((h * 3600)); runpodctl pod stop $id || runpodctl stop pod $id" > "$BASIS/wache.log" 2>&1 < /dev/null & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
+  RUNPOD_API_KEY=$key setsid nohup bash -c 'sleep "$1"; for i in $(seq 60); do curl -fsS -m 30 -X POST "https://rest.runpod.io/v1/pods/$0/stop" -H "Authorization: Bearer $RUNPOD_API_KEY" && break; sleep 60; done' "$id" $((h * 3600)) > "$BASIS/wache.log" 2>&1 < /dev/null 9>&- & echo $! > "$BASIS/wache.pid"; sagt "Notbremse: hält diesen Rechner in $h Stunden an" ;;
 *) sed -n '2,14p' "$0"; exit 2 ;;
-esac
+esac; exit

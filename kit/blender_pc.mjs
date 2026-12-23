@@ -125,6 +125,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   const ganz = f => { try { const d = fs.openSync(f, 'r'), g = fs.fstatSync(d).size, b = Buffer.alloc(8); if (g > 5000) fs.readSync(d, b, 0, 8, g - 8); fs.closeSync(d); return g > 5000 && b.toString('latin1', 0, 4) === 'IEND'; } catch { return false; } };
   const halbe = () => { for (const o of new Set(teile.map(t => t.ziel))) { const v = path.join(BI, o); for (const f of fs.existsSync(v) ? fs.readdirSync(v) : []) if (/\.png$/.test(f) && !ganz(path.join(v, f))) { fs.rmSync(path.join(v, f), {force: true}); console.log(`  ${f} war nur halb geschrieben und wird neu gerendert.`); } } };   // nach einem harten Abbruch
   const nur = (process.env.FUNCTION_NUR || '').split(',').filter(Boolean), dran = nur.length ? B.cmds.filter(c => c.some(a => nur.includes(a))) : B.cmds;
+  const fremd = nur.filter(x => !B.cmds.some(c => c.includes(x))); if (fremd.length) fail(`Diese Szenen gibt es in render.json nicht: ${fremd.join(', ')}`);
   const soll = nur.length ? teile.filter((t, i) => !t.ziel && dran.includes(B.cmds[i])).flatMap(t => Array.from({length: t.bis - t.von}, (_, i) => t.von + i)) : Array.from({length: N}, (_, i) => i), M = soll.length;
   const zahl = () => soll.reduce((k, n) => k + da(n), 0);
   const frei = fs.statfsSync(OUT); const gb = frei.bavail * frei.bsize / 1e9, brauch = (M - zahl() + (B.filter ? N : 0)) * 3e-3 + 2;
@@ -159,15 +160,15 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   }
 
   // ---- Zeitfilter gegen „kochendes“ Restrauschen ----
-  let bilder = path.join(BI, B.pattern);
+  let bilder = path.join(BI, B.pattern); const ohne = was => process.env.FUNCTION_STARK ? fail(`Der Rauschfilter ${was}, siehe filter.log.`) : console.log(`  Hinweis: Der Rauschfilter ${was}, das Video entsteht ohne ihn.`);   // auf dem gemieteten Rechner lieber abbrechen und wiederholen
   if (B.filter) {
-    if (!filterBereit(py)) console.log('  Hinweis: Der Rauschfilter ließ sich nicht laden, das Video entsteht ohne ihn.');
+    if (!filterBereit(py)) ohne('ließ sich nicht laden');
     else {
-      const FI = path.join(OUT, 'gefiltert'), K = Math.max(1, Math.min(8, os.cpus().length - 1)), t0 = Date.now(); fs.rmSync(FI, {recursive: true, force: true}); fs.mkdirSync(FI, {recursive: true});
+      const FI = path.join(OUT, 'gefiltert'), K = Math.max(1, Math.min(16, Number(process.env.FAEDEN) || Math.min(8, os.cpus().length - 1))), t0 = Date.now(); fs.rmSync(FI, {recursive: true, force: true}); fs.mkdirSync(FI, {recursive: true});
       console.log('▶ Entferne das Restrauschen …'); const uhr = setInterval(() => process.stdout.write(`\r  ${fs.readdirSync(FI).length}/${N} Bilder        `), 3000), flog = fs.openSync(path.join(OUT, 'filter.log'), 'w');
       const r = await Promise.all(Array.from({length: K}, (_, i) => warte(spawn(py, [path.join(ROOT, 'kit', 'zeitfilter.py'), bilder, path.join(FI, B.pattern), String(N), String(B.filter), String(Math.round(i * N / K)), String(Math.round((i + 1) * N / K)), '--schleife'], {stdio: ['ignore', flog, flog], env: {...process.env, PYTHONUTF8: '1'}}))));
       clearInterval(uhr); fs.closeSync(flog); const da2 = fs.readdirSync(FI).length; process.stdout.write(`\r  ${da2}/${N} Bilder in ${minuten(Date.now() - t0)}        \n`);
-      if (r.some(c => c !== 0) || da2 < N) console.log('  Hinweis: Der Rauschfilter ist nicht durchgelaufen, das Video entsteht ohne ihn.'); else bilder = path.join(FI, B.pattern);
+      if (r.some(c => c !== 0) || da2 < N) ohne('ist nicht durchgelaufen'); else bilder = path.join(FI, B.pattern);
     }
   }
 
@@ -177,8 +178,8 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   console.log('▶ Setze das Video zusammen …');
   for (const [i, a] of job.audio.entries()) {
     const r = await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', bilder, '-framerate', String(FPS), '-i', path.join(OV, 'o%04d.png'), '-i', path.join(ROOT, folder, a.file),
-      '-filter_complex', '[0]scale=1080:1920:flags=lanczos,setsar=1[a];[a][1]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', String(N), '-t', (N / FPS).toFixed(4), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(cfg.crf || 16),
-      '-profile:v', 'high', '-level', '4.2', '-r', String(FPS), '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
+      '-filter_complex', '[0]scale=1080:1920:flags=lanczos,setsar=1[a];[a][1]overlay=0:0:format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', String(N), '-t', (N / FPS).toFixed(4), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(cfg.crf || 16),
+      '-profile:v', 'high', '-level', '4.2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', String(FPS), '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
     if (r !== 0) fail('Das Zusammensetzen hat nicht geklappt.');
   }
   fs.writeFileSync(stampF, JSON.stringify({alles, teile: teileH, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'gefiltert'), {recursive: true, force: true});
