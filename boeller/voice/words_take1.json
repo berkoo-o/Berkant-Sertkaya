@@ -1,0 +1,927 @@
+[
+{
+"text": "Ein",
+"start": 0.2,
+"end": 0.24
+},
+{
+"text": "einziger",
+"start": 0.32,
+"end": 0.8
+},
+{
+"text": "Schritt,",
+"start": 0.88,
+"end": 1.44
+},
+{
+"text": "und",
+"start": 1.56,
+"end": 1.68
+},
+{
+"text": "dieser",
+"start": 1.76,
+"end": 2.0
+},
+{
+"text": "Böller",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "kann",
+"start": 2.4,
+"end": 2.56
+},
+{
+"text": "dich",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "vierhundert",
+"start": 2.96,
+"end": 3.44
+},
+{
+"text": "Euro",
+"start": 3.52,
+"end": 3.76
+},
+{
+"text": "Strafe",
+"start": 3.84,
+"end": 4.24
+},
+{
+"text": "kosten.",
+"start": 4.28,
+"end": 4.92
+},
+{
+"text": "Du",
+"start": 5.337,
+"end": 5.36
+},
+{
+"text": "musst",
+"start": 5.4,
+"end": 5.6
+},
+{
+"text": "ihn",
+"start": 5.64,
+"end": 5.68
+},
+{
+"text": "nicht",
+"start": 5.72,
+"end": 5.84
+},
+{
+"text": "mal",
+"start": 5.92,
+"end": 6.0
+},
+{
+"text": "anzünden.",
+"start": 6.08,
+"end": 6.84
+},
+{
+"text": "Denn",
+"start": 7.154,
+"end": 7.2
+},
+{
+"text": "hier",
+"start": 7.28,
+"end": 7.52
+},
+{
+"text": "beginnen",
+"start": 7.6,
+"end": 7.92
+},
+{
+"text": "die",
+"start": 8.0,
+"end": 8.08
+},
+{
+"text": "Niederlande,",
+"start": 8.187,
+"end": 8.96
+},
+{
+"text": "und",
+"start": 9.04,
+"end": 9.12
+},
+{
+"text": "dort",
+"start": 9.16,
+"end": 9.36
+},
+{
+"text": "ist",
+"start": 9.44,
+"end": 9.6
+},
+{
+"text": "privates",
+"start": 9.68,
+"end": 10.08
+},
+{
+"text": "Feuerwerk",
+"start": 10.16,
+"end": 10.64
+},
+{
+"text": "seit",
+"start": 10.68,
+"end": 10.8
+},
+{
+"text": "August",
+"start": 10.88,
+"end": 11.28
+},
+{
+"text": "fast",
+"start": 11.4,
+"end": 11.52
+},
+{
+"text": "komplett",
+"start": 11.6,
+"end": 12.08
+},
+{
+"text": "verboten.",
+"start": 12.16,
+"end": 12.88
+},
+{
+"text": "Kommt",
+"start": 13.184,
+"end": 13.28
+},
+{
+"text": "das",
+"start": 13.36,
+"end": 13.44
+},
+{
+"text": "jetzt",
+"start": 13.48,
+"end": 13.6
+},
+{
+"text": "auch",
+"start": 13.64,
+"end": 13.76
+},
+{
+"text": "bei",
+"start": 13.84,
+"end": 13.92
+},
+{
+"text": "uns?",
+"start": 14.0,
+"end": 14.52
+},
+{
+"text": "Die",
+"start": 14.787,
+"end": 14.8
+},
+{
+"text": "Schweiz",
+"start": 14.88,
+"end": 15.2
+},
+{
+"text": "hat",
+"start": 15.28,
+"end": 15.36
+},
+{
+"text": "gerade",
+"start": 15.44,
+"end": 15.68
+},
+{
+"text": "gegen",
+"start": 15.76,
+"end": 15.92
+},
+{
+"text": "lautes",
+"start": 16.0,
+"end": 16.32
+},
+{
+"text": "Feuerwerk",
+"start": 16.4,
+"end": 16.88
+},
+{
+"text": "gestimmt,",
+"start": 17.0,
+"end": 17.6
+},
+{
+"text": "und",
+"start": 17.68,
+"end": 17.76
+},
+{
+"text": "in",
+"start": 17.84,
+"end": 17.92
+},
+{
+"text": "Österreich",
+"start": 17.96,
+"end": 18.48
+},
+{
+"text": "ist",
+"start": 18.56,
+"end": 18.72
+},
+{
+"text": "Böllern",
+"start": 18.8,
+"end": 19.12
+},
+{
+"text": "innerorts",
+"start": 19.2,
+"end": 19.68
+},
+{
+"text": "sogar",
+"start": 19.733,
+"end": 19.92
+},
+{
+"text": "an",
+"start": 20.0,
+"end": 20.08
+},
+{
+"text": "Silvester",
+"start": 20.16,
+"end": 20.56
+},
+{
+"text": "verboten,",
+"start": 20.64,
+"end": 21.44
+},
+{
+"text": "außer",
+"start": 21.48,
+"end": 21.76
+},
+{
+"text": "der",
+"start": 21.84,
+"end": 21.92
+},
+{
+"text": "Bürgermeister",
+"start": 22.0,
+"end": 22.48
+},
+{
+"text": "erlaubt",
+"start": 22.56,
+"end": 22.84
+},
+{
+"text": "es.",
+"start": 22.88,
+"end": 23.44
+},
+{
+"text": "Und",
+"start": 23.48,
+"end": 23.52
+},
+{
+"text": "bei",
+"start": 23.6,
+"end": 23.68
+},
+{
+"text": "uns",
+"start": 23.76,
+"end": 24.0
+},
+{
+"text": "durfte",
+"start": 24.08,
+"end": 24.32
+},
+{
+"text": "schon",
+"start": 24.36,
+"end": 24.48
+},
+{
+"text": "in",
+"start": 24.56,
+"end": 24.72
+},
+{
+"text": "zwei",
+"start": 24.76,
+"end": 24.96
+},
+{
+"text": "Coronawintern",
+"start": 25.04,
+"end": 25.84
+},
+{
+"text": "kein",
+"start": 25.92,
+"end": 26.16
+},
+{
+"text": "Laden",
+"start": 26.24,
+"end": 26.48
+},
+{
+"text": "Böller",
+"start": 26.56,
+"end": 26.8
+},
+{
+"text": "verkaufen.",
+"start": 26.88,
+"end": 27.68
+},
+{
+"text": "Im",
+"start": 27.76,
+"end": 27.84
+},
+{
+"text": "ersten",
+"start": 27.88,
+"end": 28.16
+},
+{
+"text": "zählten",
+"start": 28.32,
+"end": 28.64
+},
+{
+"text": "Augenkliniken",
+"start": 28.72,
+"end": 29.44
+},
+{
+"text": "neunundsiebzig",
+"start": 29.52,
+"end": 30.16
+},
+{
+"text": "Verletzte",
+"start": 30.24,
+"end": 30.72
+},
+{
+"text": "statt",
+"start": 30.88,
+"end": 31.12
+},
+{
+"text": "sonst",
+"start": 31.2,
+"end": 31.44
+},
+{
+"text": "rund",
+"start": 31.493,
+"end": 31.6
+},
+{
+"text": "fünfhundert.",
+"start": 31.76,
+"end": 32.8
+},
+{
+"text": "Allerdings",
+"start": 32.88,
+"end": 33.28
+},
+{
+"text": "war",
+"start": 33.36,
+"end": 33.44
+},
+{
+"text": "damals",
+"start": 33.56,
+"end": 33.84
+},
+{
+"text": "auch",
+"start": 33.88,
+"end": 34.0
+},
+{
+"text": "Lockdown.",
+"start": 34.08,
+"end": 34.96
+},
+{
+"text": "Letztes",
+"start": 35.08,
+"end": 35.36
+},
+{
+"text": "Silvester",
+"start": 35.44,
+"end": 35.92
+},
+{
+"text": "waren",
+"start": 36.04,
+"end": 36.24
+},
+{
+"text": "es",
+"start": 36.32,
+"end": 36.4
+},
+{
+"text": "siebenhundertfünfundsiebzig,",
+"start": 36.48,
+"end": 38.16
+},
+{
+"text": "und",
+"start": 38.24,
+"end": 38.32
+},
+{
+"text": "mehr",
+"start": 38.4,
+"end": 38.56
+},
+{
+"text": "als",
+"start": 38.64,
+"end": 38.72
+},
+{
+"text": "die",
+"start": 38.8,
+"end": 38.88
+},
+{
+"text": "Hälfte",
+"start": 38.96,
+"end": 39.36
+},
+{
+"text": "nannte",
+"start": 39.44,
+"end": 39.68
+},
+{
+"text": "als",
+"start": 39.76,
+"end": 39.84
+},
+{
+"text": "Ursache",
+"start": 39.92,
+"end": 40.4
+},
+{
+"text": "ganz",
+"start": 40.64,
+"end": 40.88
+},
+{
+"text": "normal",
+"start": 40.96,
+"end": 41.28
+},
+{
+"text": "gekauftes",
+"start": 41.36,
+"end": 41.84
+},
+{
+"text": "Feuerwerk.",
+"start": 41.92,
+"end": 42.76
+},
+{
+"text": "Andererseits",
+"start": 43.109,
+"end": 43.76
+},
+{
+"text": "starb",
+"start": 43.88,
+"end": 44.08
+},
+{
+"text": "trotz",
+"start": 44.16,
+"end": 44.4
+},
+{
+"text": "Verkaufsverbot",
+"start": 44.48,
+"end": 45.28
+},
+{
+"text": "beide",
+"start": 45.36,
+"end": 45.68
+},
+{
+"text": "Male",
+"start": 45.76,
+"end": 46.0
+},
+{
+"text": "mindestens",
+"start": 46.08,
+"end": 46.56
+},
+{
+"text": "ein",
+"start": 46.64,
+"end": 46.88
+},
+{
+"text": "Mensch,",
+"start": 46.92,
+"end": 47.6
+},
+{
+"text": "vermutlich",
+"start": 47.68,
+"end": 48.16
+},
+{
+"text": "durch",
+"start": 48.2,
+"end": 48.32
+},
+{
+"text": "selbst",
+"start": 48.4,
+"end": 48.64
+},
+{
+"text": "gebaute",
+"start": 48.72,
+"end": 49.04
+},
+{
+"text": "Böller.",
+"start": 49.12,
+"end": 49.56
+},
+{
+"text": "Die",
+"start": 49.76,
+"end": 49.84
+},
+{
+"text": "Hersteller",
+"start": 49.92,
+"end": 50.4
+},
+{
+"text": "warnen",
+"start": 50.48,
+"end": 50.8
+},
+{
+"text": "vor",
+"start": 50.88,
+"end": 50.96
+},
+{
+"text": "einem",
+"start": 51.04,
+"end": 51.2
+},
+{
+"text": "größeren",
+"start": 51.24,
+"end": 51.6
+},
+{
+"text": "Schwarzmarkt,",
+"start": 51.68,
+"end": 52.72
+},
+{
+"text": "und",
+"start": 52.76,
+"end": 52.8
+},
+{
+"text": "in",
+"start": 52.88,
+"end": 52.96
+},
+{
+"text": "einer",
+"start": 53.013,
+"end": 53.12
+},
+{
+"text": "Umfrage",
+"start": 53.2,
+"end": 53.68
+},
+{
+"text": "sagt",
+"start": 53.76,
+"end": 54.0
+},
+{
+"text": "gut",
+"start": 54.08,
+"end": 54.24
+},
+{
+"text": "jeder",
+"start": 54.32,
+"end": 54.56
+},
+{
+"text": "Zweite,",
+"start": 54.64,
+"end": 55.36
+},
+{
+"text": "Feuerwerk",
+"start": 55.44,
+"end": 56.0
+},
+{
+"text": "gehört",
+"start": 56.08,
+"end": 56.32
+},
+{
+"text": "einfach",
+"start": 56.4,
+"end": 56.72
+},
+{
+"text": "dazu.",
+"start": 56.8,
+"end": 57.4
+},
+{
+"text": "In",
+"start": 57.6,
+"end": 57.68
+},
+{
+"text": "einer",
+"start": 57.72,
+"end": 57.92
+},
+{
+"text": "anderen",
+"start": 58.08,
+"end": 58.32
+},
+{
+"text": "sind",
+"start": 58.4,
+"end": 58.64
+},
+{
+"text": "zweiundsechzig",
+"start": 58.72,
+"end": 59.36
+},
+{
+"text": "Prozent",
+"start": 59.44,
+"end": 59.84
+},
+{
+"text": "für",
+"start": 59.92,
+"end": 60.0
+},
+{
+"text": "ein",
+"start": 60.04,
+"end": 60.08
+},
+{
+"text": "Verbot,",
+"start": 60.16,
+"end": 61.04
+},
+{
+"text": "doch",
+"start": 61.12,
+"end": 61.2
+},
+{
+"text": "bundesweit",
+"start": 61.28,
+"end": 61.84
+},
+{
+"text": "kommt",
+"start": 62.0,
+"end": 62.16
+},
+{
+"text": "es",
+"start": 62.24,
+"end": 62.32
+},
+{
+"text": "dieses",
+"start": 62.36,
+"end": 62.56
+},
+{
+"text": "Silvester",
+"start": 62.64,
+"end": 63.04
+},
+{
+"text": "nicht.",
+"start": 63.12,
+"end": 63.6
+},
+{
+"text": "Böllerverbot,",
+"start": 63.904,
+"end": 64.88
+},
+{
+"text": "ja",
+"start": 64.96,
+"end": 65.2
+},
+{
+"text": "oder",
+"start": 65.36,
+"end": 65.52
+},
+{
+"text": "nein?",
+"start": 65.6,
+"end": 65.92
+},
+{
+"text": "Egal,",
+"start": 66.448,
+"end": 66.693
+},
+{
+"text": "was",
+"start": 66.747,
+"end": 66.8
+},
+{
+"text": "du",
+"start": 66.88,
+"end": 66.96
+},
+{
+"text": "antwortest,",
+"start": 67.16,
+"end": 67.84
+},
+{
+"text": "an",
+"start": 67.92,
+"end": 68.0
+},
+{
+"text": "der",
+"start": 68.04,
+"end": 68.08
+},
+{
+"text": "Grenze",
+"start": 68.16,
+"end": 68.56
+},
+{
+"text": "genügt",
+"start": 68.64,
+"end": 68.96
+},
+{
+"text": "ein",
+"start": 69.08,
+"end": 69.2
+},
+{
+"text": "einziger",
+"start": 69.28,
+"end": 69.68
+},
+{
+"text": "Schritt,",
+"start": 69.76,
+"end": 70.4
+},
+{
+"text": "und",
+"start": 70.48,
+"end": 70.56
+},
+{
+"text": "dieser",
+"start": 70.6,
+"end": 70.88
+},
+{
+"text": "Böller",
+"start": 70.96,
+"end": 71.28
+},
+{
+"text": "kann",
+"start": 71.32,
+"end": 71.44
+},
+{
+"text": "dich",
+"start": 71.48,
+"end": 71.76
+},
+{
+"text": "vierhundert",
+"start": 71.84,
+"end": 72.32
+},
+{
+"text": "Euro",
+"start": 72.4,
+"end": 72.64
+},
+{
+"text": "Strafe",
+"start": 72.72,
+"end": 73.12
+},
+{
+"text": "kosten.",
+"start": 73.2,
+"end": 73.76
+},
+{
+"text": "Du",
+"start": 74.213,
+"end": 74.24
+},
+{
+"text": "musst",
+"start": 74.32,
+"end": 74.44
+},
+{
+"text": "ihn",
+"start": 74.48,
+"end": 74.56
+},
+{
+"text": "nicht",
+"start": 74.613,
+"end": 74.72
+},
+{
+"text": "mal",
+"start": 74.8,
+"end": 74.88
+},
+{
+"text": "anzünden.",
+"start": 74.96,
+"end": 75.76
+}
+]

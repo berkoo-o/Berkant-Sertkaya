@@ -36,3 +36,6 @@ __pycache__/
 gruene/sfx/
 symbole/sfx/
 krieg/sfx/
+
+# Musik und Geräusche nie ins Repository (gilt für jeden Videoordner)
+*/sfx/

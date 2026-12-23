@@ -211,17 +211,35 @@ def hecke_netz(L_=2.0, B=1.0, H=1.25, n=5600, seed=3):
             nn = nn + R_.normal(size=3) * .75; nn /= np.linalg.norm(nn); a_ = np.cross(nn, R_.normal(size=3)); a_ /= np.linalg.norm(a_); c = np.cross(nn, a_); s_ = R_.uniform(.022, .040); b = len(V); V.extend([(p + s_ * a_).tolist(), (p + s_ * .55 * c).tolist(), (p - s_ * a_).tolist(), (p - s_ * .55 * c).tolist()]); F.append((b, b + 1, b + 2, b + 3)); I.append(0)
     b = len(V); x, y, z = B / 2 - .05, L_ / 2, H - .05; V += [(-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0), (-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z)]; F += [tuple(q + b for q in f) for f in _BF]; I += [1] * 6
     me = bpy.data.meshes.new('hecke'); me.from_pydata(V, [], F); me.materials.append(bpy.data.materials.get('g_heckenlaub') or laubmat('g_heckenlaub', '#2f4a20', '#4f6e2c', .25)); me.materials.append(M('g_heckenkern', '#0f170b', .95)); me.polygons.foreach_set('material_index', I); me.update(); return me
+def asphalt_mat():
+    def f(nt, b):
+        L = nt.links; o = _map(nt, (1, 1, 1)); k = _rau(nt, o, 46, 3, .38, .66); g = _rau(nt, o, .55, 4, .3, .7); c = _misch(nt, k, '#2f3033', '#66666a'); L.new(_mal(nt, c, _bereich(nt, g, 0, 1, .72, 1.12)), b.inputs['Base Color']); L.new(_bereich(nt, g, 0, 1, .42, .68), b.inputs['Roughness']); L.new(_bump(nt, k, .7, .010), b.inputs['Normal'])
+    return G_('g_asphalt', f)
+def matt_glas(m):
+    """Glas mit halber Spiegelung: der helle Horizont blitzt beim Hochschwenken nicht in den Scheiben auf"""
+    next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Specular IOR Level'].default_value = .22; return m
 def umgebung():
     """Hof, Hecken, Straße, Stützmauern, Weinberg mit Rebzeilen"""
     R_ = np.random.default_rng(21); pf = pflaster_mat(); f = flaeche('hof', -4.9, 4.9, -14.6, .02, 0, pf); O = [f]; rasen = G_('g_rasen', lambda nt, b: (nt.links.new(_misch(nt, _rau(nt, _map(nt, (1, 1, 1)), 6, 5, .3, .7), '#3c5226', '#566a30'), b.inputs['Base Color']), b.inputs['Roughness'].__setattr__('default_value', .9), nt.links.new(_bump(nt, _rau(nt, _map(nt, (1, 1, 1)), 70, 4, .3, .7), 1., .03), b.inputs['Normal'])))
-    [flaeche('seitenweg', min(q * 4.3, q * 4.92), max(q * 4.3, q * 4.92), .015, 9.4, -.004, pf) for q in (-1, 1)]; [flaeche('rasen', min(q * 4.9, q * 60), max(q * 4.9, q * 60), -14.6, .8, -.02, rasen) for q in (-1, 1)]; asp = mat('g_asphalt', '#4a4b4e', .62, noise=.15, nscale=1.1, bump=.5, bscale=90); flaeche('strasse', -60, 60, -24, -14.9, -.08, asp); flaeche('vorn', -60, 60, -80, -24, -.06, rasen)
-    b = Bau('bord'); gr = mat('g_granit', '#8f9092', .7, noise=.12, nscale=8, bump=.3, bscale=60); x = -60.
-    while x < 60: b.box((.99, .16, .20), (x + .5, -14.75, -.03), gr, .015); x += 1.
+    [flaeche('seitenweg', min(q * 4.3, q * 4.92), max(q * 4.3, q * 4.92), .015, 9.4, -.004, pf) for q in (-1, 1)]; [flaeche('rasen', min(q * 4.9, q * 60), max(q * 4.9, q * 60), -14.6, .8, -.02, rasen) for q in (-1, 1)]; flaeche('strasse', -60, 60, -24, -14.9, -.08, asphalt_mat()); flaeche('vorn', -60, 60, -80, -24, -.06, rasen); flaeche('unterbau', -60, 60, -15.3, -14.5, -.118, M('g_fugengrund', '#191a1c', .95))
+    b = Bau('bord'); gr = mat('g_granit', '#7b7c7f', .82, noise=.12, nscale=8, bump=.3, bscale=60); x = -60.
+    while x < 60: fl_ = abs(x + .5) < 3.6; b.box((.99, .22 if fl_ else .16, .20), (x + .5, -14.72 if fl_ else -14.75, -.094 if fl_ else -.03), gr, .008 if fl_ else .015); x += 1.   # vor der Einfahrt abgesenkt
     for q in (-1, 1):
         y = -14.6
         while y < -2.7: b.box((.10, .99, .24), (q * 3.40, y + .5, .0), gr, .012); y += 1.
         b.box((1.42, .10, .24), (q * 4.16, -2.58, 0.), gr, .012)
-    guss = M('g_gusseisen', '#3a3b3d', .45, metal=.8, noise=.12, nscale=6); b.box((5.24, .16, .02), (0, -.62, -.004), M('g_schwarz', '#050506', .9)); [b.box((5.24, .022, .03), (0, -.62 + q * .080, .0), guss, .003) for q in (-1, 1)]; [b.box((.016, .14, .022), (-2.60 + i * .04, -.62, .001), guss, .003) for i in range(131)]; b.fertig()
+    guss = M('g_gusseisen', '#3a3b3d', .45, metal=.8, noise=.12, nscale=6)
+    # Rinne aus zwei Reihen Granitpflaster, mittiger Straßenablauf, Mittelnaht im Asphalt
+    ko = [M(f'g_kopfstein{i}', c, .72, bump=.4, bscale=45) for i, c in enumerate(('#6d6f72', '#7f7f7e', '#5b5e63', '#8a8781'))]
+    for r_ in range(2):
+        x = -7. + .085 * r_
+        while x < 7.:
+            w_ = .15 + .03 * R_.random()
+            if abs(x + w_ / 2) > .30: b.box((w_ - .012, .128, .06), (x + w_ / 2, -14.912 - .138 * r_, -.092 + .004 * R_.random()), ko[R_.integers(4)], .012, (.02 * (R_.random() - .5), .02 * (R_.random() - .5), 0))
+            x += w_
+    b.box((.52, .36, .03), (0, -15.00, -.105), M('g_schwarz', '#050506', .9)); [b.box((.55, .035, .04), (0, -15.00 + q * .175, -.080), guss, .006) for q in (-1, 1)]; [b.box((.035, .36, .04), (q * .258, -15.00, -.080), guss, .006) for q in (-1, 1)]; [b.box((.020, .33, .034), (-.21 + i * .0467, -15.00, -.084), guss, .004) for i in range(10)]; b.box((.50, .020, .030), (0, -15.00, -.086), guss, .004)
+    xs_ = np.linspace(-7, 7, 60); yn = -17.45 + .012 * np.sin(xs_ * 2.1) + .008 * np.sin(xs_ * 5.3 + 1); tn = M('g_teernaht', '#141517', .38, coat=.4); b.add([(x_, y_ + d_, -.0775) for x_, y_ in zip(xs_, yn) for d_ in (-.022, .022)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(59)], tn)
+    b.box((5.24, .16, .02), (0, -.62, -.004), M('g_schwarz', '#050506', .9)); [b.box((5.24, .022, .03), (0, -.62 + q * .080, .0), guss, .003) for q in (-1, 1)]; [b.box((.016, .14, .022), (-2.60 + i * .04, -.62, .001), guss, .003) for i in range(131)]; b.fertig()
     hn = hecke_netz(); [kopie(hn, (q * 3.97, -13.6 + 2 * i, .0), math.pi * (i % 2), 1, 'hecke') for q in (-1, 1) for i in range(6)]
     mz = [mauer_netz(4.0, 1.42, i) for i in (1, 2)]; [kopie(mz[(i + j) % 2], (q * (4.5 + 2 + 4 * i), .50 + .05 * j, 1.40 * j), 0, 1, 'mauer') for q in (-1, 1) for i in range(3) for j in range(2)]
     # Weinberg
@@ -294,7 +312,7 @@ def haus():
     # Antenne
     an_ = Vector((0, 5.0, ZE + hg)); b.zyl(an_, an_ + Vector((0, 0, 2.9)), .022, zk, 8); b.zyl(an_ + Vector((-.75, 0, 2.7)), an_ + Vector((.75, 0, 2.7)), .012, zk, 6); [b.zyl(an_ + Vector((x_, -.42 + abs(x_) * .16, 2.7)), an_ + Vector((x_, .42 - abs(x_) * .16, 2.7)), .007, zk, 5) for x_ in np.linspace(-.7, .7, 8)]
     # Dachfenster im Giebel
-    bx((1.02, .10, 1.02), (0, -.07, 6.70), w, .012); bx((.84, .02, .84), (0, -.115, 6.70), M('g_glas_dunkel', '#141b2a', .05, coat=1.), 0); bx((.05, .035, .84), (0, -.125, 6.70), w, .005); bx((.84, .035, .05), (0, -.125, 6.70), w, .005); bx((1.16, .16, .045), (0, -.10, 6.17), zk, .006)
+    bx((1.02, .10, 1.02), (0, -.07, 6.70), w, .012); bx((.84, .02, .84), (0, -.115, 6.70), matt_glas(M('g_glas_dunkel', '#1a2233', .08, coat=.25)), 0); bx((.05, .035, .84), (0, -.125, 6.70), w, .005); bx((.84, .035, .05), (0, -.125, 6.70), w, .005); bx((1.16, .16, .045), (0, -.10, 6.17), zk, .006)
     # Fensterrahmen
     def rahmen(a, c, z0, z1, teile, q=.055, y=.13):
         for x_ in (a + q / 2, c - q / 2): bx((q, .07, z1 - z0), (x_, y, (z0 + z1) / 2), w, .008)
@@ -327,7 +345,8 @@ def haus():
     b.dreh(pr + [(.247, .66), (.262, .665), (.262, .69), (.247, .69)], (3.72, -.42, 0), ti, 40); b.dreh([(.268, .672), (.272, .70), (.255, .725), (.12, .765), (0, .775)], (3.72, -.42, 0), ti, 40); b.zug([(3.62, -.42, .765), (3.62, -.42, .815), (3.72, -.42, .835), (3.82, -.42, .815), (3.82, -.42, .765)], .011, ti, 8); [b.zug([(3.72 + q * .255, -.42 - .06, .52), (3.72 + q * .315, -.42 - .06, .52), (3.72 + q * .315, -.42 + .06, .52), (3.72 + q * .255, -.42 + .06, .52)], .010, ti, 8) for q in (-1, 1)]
     o = b.fertig()
     # Fensterflächen mit Einblick, Hausnummer, Blumenkästen
-    fe = uvmat('g_fenster', 'fenster_c', .05, 1., 1.35); fe.cycles.emission_sampling = 'NONE'; f2 = uvmat('g_fenster2', 'fenster2_c', .05, 1.); a, c, z0, z1 = OF[1]; uvflaeche('einblick', [(a, .17, z0), (c, .17, z0), (c, .17, z1), (a, .17, z1)], fe)
+    fe = uvmat('g_fenster', 'fenster_c', .10, .10, 1.45); fe.cycles.emission_sampling = 'NONE'; next(n for n in fe.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Specular IOR Level'].default_value = .10;   # kaum Himmelsspiegelung, sonst wandert eine helle Kante über die Vorhänge
+    f2 = matt_glas(uvmat('g_fenster2', 'fenster2_c', .08, .25)); a, c, z0, z1 = OF[1]; uvflaeche('einblick', [(a, .17, z0), (c, .17, z0), (c, .17, z1), (a, .17, z1)], fe)
     for q in (0, 2): a, c, z0, z1 = OF[q]; uvflaeche('einblick2', [(a, .17, z0), (c, .17, z0), (c, .17, z1), (a, .17, z1)], f2)
     uvflaeche('hausnr', [(-3.83, -.012, 1.60), (-3.61, -.012, 1.60), (-3.61, -.012, 1.82), (-3.83, -.012, 1.82)], uvmat('g_hausnr', 'hausnr_c', .25, .8)); ge = geranien_netz(); [kopie(ge, (x_, by - .075, 3.80), 0, 1, 'geranien') for x_ in (-1.32, 0, 1.32)]
     # Lampenglas (nur für die Kamera hell), Schein und Licht

@@ -1,5 +1,6 @@
 # S2 „Flugplatz, Gullydeckel, Sprengung, 6.000 Sperren, Sturz“ (S1_AUS … S2_AUS). Blick dem Jet hinterher, der gerade über die Kamera gerollt ist; dasselbe goldene Gegenlicht wie in S1.
 from s2_teile import *
+from wege import hermite
 DP = (0., 2., 0.); A, E = S1_AUS, S2_AUS; TB = 14.17          # TB = Zündung auf „sprengen“
 def tau(t):
     """Zeit nach der Zündung: Knall, kurzes Schweben, dann läuft alles rückwärts wieder an seinen Platz (nie passiert)"""
@@ -38,6 +39,7 @@ def build(w, h, spp):
         a, b_, c_ = z_
         if u <= 0: o.location = (0, y0, 0); o.rotation_euler = (0, 0, 0); return
         hub = 1.75 * s5(0, .30, u) * c_ - .5 * 9.0 * max(0, u - .30) ** 2 * .9; sx = q * 19.5 * max(0, min(1, (u - .16) / .92)) ** 1.35; fl = s5(.12, 1.0, u); o.location = (sx * (1 + .08 * b_), y0 + b_ * 2.2 * fl, max(.02, max(hub, .02) + .35 * math.sin(math.pi * fl))); o.rotation_euler = (b_ * .5 * math.sin(math.pi * fl), q * (1.45 * fl), a * 2.6 * fl)
+    def hoehe(t): return AB.z(t) if t >= td else hermite(t, 16.6, 3.4, -3.06, td, 1.75, -3.0) if t > 16.6 else spline(KP, t).z      # ohne Stocken in den Sturz: das Tempo vor der Öffnung geht direkt in das Falltempo über
     def pose(t):
         krieg = t > 12.05; x_ = tau(t)
         for o, p in zip(PK, PK0): o.location = p if not krieg else (p[0], p[1], -80)
@@ -52,7 +54,7 @@ def build(w, h, spp):
             g_ = 1 - math.exp(-u * 3.4); zur_kamera(o, (q * (1.62 + .9 * g_), 61.4 + 58 * (t0 - 7.94) + 5 * g_, .5 + 1.5 * g_ + .5 * u), cam, sc * (.5 + 3. * g_), ro + u * .5); d_.inputs[1].default_value = 1.6 * ss(0, .05, u) * math.exp(-u * 1.3)
         # Panzer rollen heran und laufen mit dem Rückwärtslauf wieder zurück
         weg = 7.5 * (min(t, TB + .55) - 12.3) - 26 * max(0, t - TB - .60) ** 1.4 if krieg else 0.
-        for o, x, y in PZ: o.location = (x, 92 + y - weg, 0) if krieg and t < 15.9 else (x, y, -80)
+        for o, x, y in PZ: o.location = (x, 92 + y - weg, 0) if krieg and t < 16.5 else (x, y, -80)
         # Deckel: auf und zu für den Blick hinein, vor der Zündung zu, beim Knall fliegt er hoch, für den Sturz wieder auf
         if t < 11.9: z = -.65 + (t - 9.55) / 1.75 * 1.75
         elif t < 14.: z = 1.1 - (t - 12.42) * 1.9 if t > 12.42 else 1.1
@@ -70,10 +72,10 @@ def build(w, h, spp):
             g_ = 1 - math.exp(-u * 4.2); zur_kamera(o, (DP[0] + math.cos(a) * (r + 1.4 * g_), DP[1] + math.sin(a) * (r + 1.4 * g_), -.1 + v_ * g_ * .62), cam, sc * (.45 + 2.9 * g_), ro + u * .8); d_.inputs[1].default_value = 1.35 * ss(0, .05, u); f_.inputs['Location'].default_value[1] = ro + u
         for o, v_, p, ax, w_ in BR: o.location = (DP[0] + p.x + v_.x * x_, DP[1] + p.y + v_.y * x_, v_.z * x_ - 4.905 * x_ * x_ - .1) if x_ > .01 else (0, 0, -40); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Quaternion(ax, w_ * x_)
         # Ringe: Welle vom nächsten Deckel bis zum Horizont
-        P0 = spline(KP, t).z if t < td else AB.z(t); hv0.inputs[1].default_value = .8 * ss(1.3, 3.2, P0)
+        P0 = hoehe(t); hv0.inputs[1].default_value = .8 * ss(1.3, 3.2, P0)
         for o, k, bs, y, q in RI: u = t - (15.42 + .0112 * (max(y, 2) - 2) ** .78 + .05 * q); b_ = ss(0, .10, u) * (1 + .55 * math.exp(-max(0, u) * 9) * math.sin(max(0, u) * 22)) if u > 0 else 0.; o.scale = (max(b_, 1e-4),) * 3; k.scale = (max(b_, 1e-4) * (1.96 + y * .010),) * 3; bs.scale = (max(b_, 1e-4), max(b_, 1e-4), max(1e-4, b_ * (1 + y * .004) * (ss(3.0, 4.3, P0) if y < 3 else 1.)))
         # Kamera
-        P = spline(KP, t); wi = mono(KW, t); gi = mono(KG, t); cam.data.lens = mono(KL, t); cam.data.dof.aperture_fstop = mono(KB, t); cam.data.dof.focus_distance = max(.5, mono(KF, t))
+        P = spline(KP, t); P.z = hoehe(t) if 16.6 < t < td else P.z; wi = mono(KW, t); gi = mono(KG, t); cam.data.lens = mono(KL, t); cam.data.dof.aperture_fstop = mono(KB, t); cam.data.dof.focus_distance = max(.5, mono(KF, t))
         if t > td - 1e-6: P = Vector((DP[0], DP[1], AB.z(t))); wi = -90.; gi = 0.
         zi = .016 * math.exp(-(t - 2.72) * 2.2) + .006 * math.exp(-max(0, t - 4.84) * 9) * (t > 4.84) + .05 * math.exp(-max(0, t - TB) * 7) * (t > TB) + .02 * math.exp(-max(0, t - TB - 1.22) * 9) * (t > TB + 1.22); blick(cam, P + Vector((zi * math.sin(t * 61), 0, zi * math.cos(t * 53))), wi, gi); an(max(AB.lampe(t), .85 * ss(16.8, 17.15, t))); sl.energy = 34. * ss(10.9, 11.7, t) * (1 - ss(12.3, 12.7, t)) + 26. * ss(16.5, 16.95, t) * (1 - ss(17.35, 17.7, t))
         lampen(W, t, cam, lambda y_: -9.) if not krieg else lampen(W, 0., cam, lambda y_: 9.)

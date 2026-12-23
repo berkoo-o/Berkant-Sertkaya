@@ -17,6 +17,9 @@ class Bau:
         V, L, G, I, S = (np.concatenate(q) for q in (s.V, s.L, s.G, s.I, s.S)); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel()); me.loops.add(len(L)); me.loops.foreach_set('vertex_index', L.astype(np.int32)); me.polygons.add(len(G)); me.polygons.foreach_set('loop_start', np.concatenate([[0], np.cumsum(G)[:-1]]).astype(np.int32))
         [me.materials.append(m) for m in s.M]; me.polygons.foreach_set('material_index', I.astype(np.int32)); me.polygons.foreach_set('use_smooth', S); me.update(calc_edges=True); me.validate(); return me
     def objekt(s, name): return link(bpy.data.objects.new(name, s.netz(name)))
+def sichern(f, **k):
+    """Datei erst unter eigenem Namen schreiben, dann umbenennen: zwei Rechnungen nebeneinander stören sich so nicht"""
+    x = f'{f}.{os.getpid()}.npz'; np.savez_compressed(x, **k); os.replace(x, f)
 def speicher(fn):
     """merkt sich die Zahlenfelder eines aufwendigen Baus in f_netze/ (fehlt der Ordner oder ändert sich der Bauplan, wird neu gerechnet)"""
     import functools, hashlib, inspect
@@ -25,7 +28,7 @@ def speicher(fn):
         key = hashlib.md5((inspect.getsource(fn) + repr(a) + repr(sorted(k.items()))).encode()).hexdigest()[:12]; f = f'{D}/f_netze/{fn.__name__}_{key}.npz'; B = Bau()
         if os.path.exists(f): z = np.load(f); B.V, B.L, B.G, B.I, B.S = [z['V']], [z['L']], [z['G']], [z['I']], [z['S']]
         else:
-            B = fn(*a, mats=list(range(len(mats))), **k); V, L, G, I, S = (np.concatenate(q) for q in (B.V, B.L, B.G, B.I, B.S)); I = np.array(B.M)[I]; B.V, B.L, B.G, B.I, B.S = [V.astype(np.float32)], [L.astype(np.int32)], [G.astype(np.int16)], [I.astype(np.int8)], [S]; os.makedirs(f'{D}/f_netze', exist_ok=True); np.savez_compressed(f, V=B.V[0], L=B.L[0], G=B.G[0], I=B.I[0], S=B.S[0])
+            B = fn(*a, mats=list(range(len(mats))), **k); V, L, G, I, S = (np.concatenate(q) for q in (B.V, B.L, B.G, B.I, B.S)); I = np.array(B.M)[I]; B.V, B.L, B.G, B.I, B.S = [V.astype(np.float32)], [L.astype(np.int32)], [G.astype(np.int16)], [I.astype(np.int8)], [S]; os.makedirs(f'{D}/f_netze', exist_ok=True); sichern(f, V=B.V[0], L=B.L[0], G=B.G[0], I=B.I[0], S=B.S[0])
         B.M = list(mats); return B.netz(fn.__name__)
     return h
 def rot3(rx=0., ry=0., rz=0.): return np.array(Euler((rx, ry, rz)).to_matrix())
@@ -108,7 +111,7 @@ def neu(name): return Kn(bpy.data.materials.new(name))
 def stein_mat(name, cs, moos=.5, nass=.0, hell=1.):
     """Naturstein: Farbe je Stein, Körnung, dunkle Laufspuren, Moos auf Flächen, die nach oben zeigen"""
     k = neu(name); o = k.obj(); z = k.zuf(); c = k.rampe(z, *[(i / (len(cs) - 1), q) for i, q in enumerate(cs)]); g = k.rausch(o, 5.5, 5, .6); c = k.misch(k.bereich(g, .35, .7), c, k.misch(1., c, (.50, .47, .44), 'MULTIPLY')); f = k.rausch(o, 75., 3, .6); c = k.misch(k.bereich(f, .52, .72, 0, .42), c, (.42 * hell, .40 * hell, .37 * hell)); c = k.misch(k.bereich(f, .30, .44, .40, 0.), c, (.035, .033, .032))
-    la = k.rausch(k.abb(o, (3.2, 3.2, .32)), 1.6, 4, .6); c = k.misch(k.bereich(la, .50, .74, 0, .55), c, (.030, .029, .026)); mo = k.rausch(o, 2.4, 6, .62); up = k.oben(); mm = k.bereich(k.rech('ADD', k.rech('MULTIPLY', up, .55), mo), 1.02 - .36 * moos, 1.20 - .36 * moos); gr = k.misch(k.bereich(k.rausch(o, 34., 3), .35, .65), '#2f3d17', '#6b7a2c'); c = k.misch(mm, c, gr)
+    la = k.rausch(k.abb(o, (3.2, 3.2, .32)), 1.6, 4, .6); c = k.misch(k.bereich(la, .50, .74, 0, .55), c, (.030, .029, .026)); mo = k.rausch(o, 2.4, 6, .62); up = k.oben(); mm = k.bereich(k.rech('ADD', k.rech('MULTIPLY', up, .55), mo), 1.02 - .36 * moos, 1.20 - .36 * moos); gr = k.misch(k.bereich(k.rausch(o, 34., 3), .35, .65), '#2f3d17', '#6b7a2c'); zz = k.xyz(o)[2]; m2 = k.rech('MULTIPLY', k.rech('MULTIPLY', k.bereich(k.rausch(o, 1.5, 7, .70), .50, .62), k.rech('MAXIMUM', k.bereich(zz, 1.0, .0), k.rech('MULTIPLY', k.bereich(zz, 4.55, 5.5), .9))), .8 * min(1., moos + .25)); mm = k.rech('MAXIMUM', mm, m2); c = k.misch(mm, c, gr)
     h1 = k.hub(k.rausch(o, 16., 6, .62), .55, .030); h2 = k.hub(k.rausch(o, 120., 3, .6), .30, .004, h1); h3 = k.hub(k.rausch(o, 170., 2), k.rech('MULTIPLY', mm, .9), .012, h2); return k.setz(farbe=c, rauh=k.bereich(la, .45, .75, .86, .62 - nass), normal=h3)
 
 # ---------- Himmel ----------
@@ -233,6 +236,7 @@ def portal(m_bogen, m_wand, m_moertel, m_deck, HB=5.42, BB=2.62):
         z = zo
     for i in range(6): b_ = (2 * BB - .74) / 6; kasten(B, (b_ - .012, .62, .13), (-BB + .37 + b_ * (i + .5), .13, HB + .065), m_deck, .022, 2, None, 4, _steinstoerung(R_, .006))
     for q in (-1, 1): [kasten(B, (.86, .60, .13), (q * (BB + .28 + .43 + .872 * i), .13, 4.35 + .065), m_deck, .022, 2, None, 4, _steinstoerung(R_, .006)) for i in range(2)]
+    kasten(B, (2 * BB - .5, .42, .105), (0, .16, HB + .058), m_moertel, .004, 1); [kasten(B, (1.80, .42, .105), (q * (BB + .28 + .87), .16, 4.35 + .058), m_moertel, .004, 1) for q in (-1, 1)]      # Mörtel hinter den Fugen der Abdeckplatten
     return B.objekt('portal'), W.objekt('mauer')
 
 # ---------- Stollen (Querschnitt, Regale, Fässer und Leuchten wie in Szene D) ----------
@@ -286,7 +290,8 @@ def betonf_mat(name='betonf', c1='#77716a', c2='#a39c91', moos=0.):
 def stollendunst(ms, D0=85., c=(.40, .30, .205)):
     """entfernungsabhängiger warmer Schimmer nur im Stollen; brennt zwischen y > an und y > aus (animierbare Werte)"""
     g = bpy.data.node_groups.new('stollendunst', 'ShaderNodeTree'); [g.interface.new_socket('S', in_out=q, socket_type='NodeSocketShader') for q in ('INPUT', 'OUTPUT')]; k = Kn.__new__(Kn); k.nt, k.N, k.L = g, g.nodes, g.links; gi, go = k.N.new('NodeGroupInput'), k.N.new('NodeGroupOutput'); va, vb, vh = (k.N.new('ShaderNodeValue') for _ in range(3)); y = k.xyz(k.N.new('ShaderNodeNewGeometry').outputs['Position'])[1]; lp = k.N.new('ShaderNodeLightPath'); cd = k.N.new('ShaderNodeCameraData')
-    w = lambda v: k.bereich(k.rech('SUBTRACT', y, v), -1.6, 1.6); an = w(va.outputs[0]); aus = k.rech('SUBTRACT', 1., w(vb.outputs[0])); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', cd.outputs['View Distance'], -D0))), lp.outputs['Is Camera Ray']); em = k.N.new('ShaderNodeEmission'); em.inputs[0].default_value = c + (1.,); k.L.new(k.rech('MULTIPLY', k.rech('MULTIPLY', an, aus), vh.outputs[0]), em.inputs[1]); mx = k.N.new('ShaderNodeMixShader'); k.L.new(f, mx.inputs[0]); k.L.new(gi.outputs[0], mx.inputs[1]); k.L.new(em.outputs[0], mx.inputs[2]); k.L.new(mx.outputs[0], go.inputs[0])
+    w = lambda v: k.bereich(k.rech('SUBTRACT', y, v), -1.6, 1.6); an = w(va.outputs[0]); aus = k.rech('SUBTRACT', 1., w(vb.outputs[0])); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', cd.outputs['View Distance'], -D0))), lp.outputs['Is Camera Ray']); em = k.N.new('ShaderNodeEmission'); em.inputs[0].default_value = c + (1.,); k.L.new(k.rech('MULTIPLY', k.rech('MULTIPLY', an, aus), vh.outputs[0]), em.inputs[1]); mx = k.N.new('ShaderNodeMixShader'); k.L.new(f, mx.inputs[0]); k.L.new(gi.outputs[0], mx.inputs[1]); k.L.new(em.outputs[0], mx.inputs[2]); 
+    du = k.rech('MULTIPLY', k.bereich(k.rech('SUBTRACT', y, vb.outputs[0]), 4., 13.), lp.outputs['Is Camera Ray']); e0 = k.N.new('ShaderNodeEmission'); e0.inputs[0].default_value = (0, 0, 0, 1); e0.inputs[1].default_value = 0.; m2 = k.N.new('ShaderNodeMixShader'); k.L.new(du, m2.inputs[0]); k.L.new(mx.outputs[0], m2.inputs[1]); k.L.new(e0.outputs[0], m2.inputs[2]); k.L.new(m2.outputs[0], go.inputs[0])      # weit hinter der letzten brennenden Lampe: wirklich schwarz
     for m in ms: nt = m.node_tree; o = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); q = o.inputs[0].links[0].from_socket; h = nt.nodes.new('ShaderNodeGroup'); h.node_tree = g; nt.links.new(q, h.inputs[0]); nt.links.new(h.outputs[0], o.inputs[0])
     return va.outputs[0], vb.outputs[0], vh.outputs[0]
 
@@ -353,6 +358,10 @@ def teilnetz(wer, lage, maske, name):
     """Teil einer Figur (Punktmaske) als eigenes Netz samt Farben"""
     F, c, _, _ = _daten(wer); P = punkte(wer, lage); ix = np.where(maske)[0]; neu_ = -np.ones(len(P), int); neu_[ix] = np.arange(len(ix)); f = F[maske[F].all(1)]; B = Bau(); m = _mat(); B.add(P[ix], neu_[f], m); me = B.netz(name); ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([c[ix], np.ones((len(ix), 1))], 1).astype(np.float32).ravel()); return me, ix
 
+def himmelsblende(y=.54):
+    """Karte im Portal, nur für Spiegelungen sichtbar: solange die Kamera im Stollen ist, spiegeln die Fässer keine blauen Streifen vom Himmel draußen; Deckkraft am zurückgegebenen Wert"""
+    m = bpy.data.materials.new('himmelsblende'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o, v, t, e, x = [N.new('ShaderNode' + q) for q in ('OutputMaterial', 'Value', 'BsdfTransparent', 'BsdfDiffuse', 'MixShader')]; e.inputs[0].default_value = (0, 0, 0, 1); L.new(v.outputs[0], x.inputs[0]); L.new(t.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0])
+    B = Bau(); B.add([(-2.3, y, -.1), (2.3, y, -.1), (2.3, y, 4.3), (-2.3, y, 4.3)], [(0, 1, 2, 3)], m, False); k = B.objekt('himmelsblende'); k.visible_camera = k.visible_diffuse = k.visible_shadow = k.visible_transmission = False; return v.outputs[0]
 def dunst_f(su, D0=150., ab=20., c1=(.20, .24, .32), c2=(1.35, .72, .30), aus=()):
     """entfernungsabhängiger Dunst wie krlib.dunst, beginnt aber erst ab m vor der Kamera (die Nähe bleibt klar und tief)"""
     g = bpy.data.node_groups.new('dunst_f', 'ShaderNodeTree'); [g.interface.new_socket('S', in_out=q, socket_type='NodeSocketShader') for q in ('INPUT', 'OUTPUT')]; k = Kn.__new__(Kn); k.nt, k.N, k.L = g, g.nodes, g.links; gi, go = k.N.new('NodeGroupInput'), k.N.new('NodeGroupOutput'); d = k.rech('MAXIMUM', k.rech('SUBTRACT', k.N.new('ShaderNodeCameraData').outputs['View Distance'], ab), 0.); f = k.rech('MULTIPLY', k.rech('SUBTRACT', 1., k.rech('EXPONENT', k.rech('DIVIDE', d, -D0))), k.N.new('ShaderNodeLightPath').outputs['Is Camera Ray'])
@@ -428,7 +437,7 @@ def hand_netz(name='f_hand', h=.0016):
     """linke Hand von hinten gesehen: Daumen vor dem Film, Zeigefinger dahinter, die übrigen Finger locker gebeugt; Ursprung im Griffpunkt, Achsen wie die Welt bei gehobenem Arm"""
     f = f'{D}/f_netze/hand_{int(h * 1e5)}_a.npz'; W = W_REL; A = np.array; q = lambda p, l, d: A(p) + l * A(d) / np.linalg.norm(d)
     if os.path.exists(f): z = np.load(f); V, F, c, nag = z['V'].astype(float), z['F'], z['c'], z['nag']
-    else: V, F, c, nag = _hand_rechnen(h, W, A, q); os.makedirs(f'{D}/f_netze', exist_ok=True); np.savez_compressed(f, V=V.astype(np.float32), F=F.astype(np.int32), c=c.astype(np.float32), nag=nag)
+    else: V, F, c, nag = _hand_rechnen(h, W, A, q); os.makedirs(f'{D}/f_netze', exist_ok=True); sichern(f, V=V.astype(np.float32), F=F.astype(np.int32), c=c.astype(np.float32), nag=nag)
     m = M('hand', '#ffffff', .50); k = Kn(m)
     if not any(l.to_socket.name == 'Base Color' for l in k.L): k.L.new(k.attr('Col').outputs['Color'], k.b.inputs['Base Color']); k.b.inputs['Subsurface Weight'].default_value = .18; k.b.inputs['Subsurface Radius'].default_value = (.010, .004, .002); k.b.inputs['Subsurface Scale'].default_value = 1.; o_ = k.obj(); k.L.new(k.hub(k.rausch(o_, 900., 3), .12, .0006), k.b.inputs['Normal']); k.L.new(k.rech('MULTIPLY_ADD', k.attr('Nagel').outputs['Fac'], -.28, .52), k.b.inputs['Roughness'])
     B = Bau(); B.add(V, F, m); me = B.netz(name); ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype(np.float32).ravel()); a = me.attributes.new('Nagel', 'FLOAT', 'POINT'); a.data.foreach_set('value', nag.astype(np.float32)); return me
@@ -473,7 +482,7 @@ def randnummern():
     return np.asarray(im).astype(np.float32) / 255
 def agx_umkehren(B_, szene, n=14):
     """Szenenwerte, die nach der Ansichtsumwandlung (AgX samt Belichtung) wieder genau das Bild B_ (0 … 1, Zeile 0 oben) ergeben"""
-    h, w, _ = B_.shape; tmp = f'{D}/f_netze/agx.png'; os.makedirs(f'{D}/f_netze', exist_ok=True); r = szene.render.image_settings; alt = (r.file_format, r.color_mode, r.color_depth); r.file_format, r.color_mode, r.color_depth = 'PNG', 'RGB', '16'; im = bpy.data.images.new('agx', w, h, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; aus = bpy.data.images.new('agx2', 8, 8); lin = lambda v: np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); Y = np.clip(lin(B_), 2e-4, .985); X = np.clip(.18 * (Y / .18) ** 1.0, 1e-4, 8.); P = np.ones((h, w, 4), np.float32)
+    h, w, _ = B_.shape; tmp = f'{D}/f_netze/agx_{os.getpid()}.png'; os.makedirs(f'{D}/f_netze', exist_ok=True); r = szene.render.image_settings; alt = (r.file_format, r.color_mode, r.color_depth); r.file_format, r.color_mode, r.color_depth = 'PNG', 'RGB', '16'; im = bpy.data.images.new('agx', w, h, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; aus = bpy.data.images.new('agx2', 8, 8); lin = lambda v: np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); Y = np.clip(lin(B_), 2e-4, .985); X = np.clip(.18 * (Y / .18) ** 1.0, 1e-4, 8.); P = np.ones((h, w, 4), np.float32)
     def vor(X): P[..., :3] = X[::-1]; im.pixels.foreach_set(P.ravel()); im.update(); im.save_render(tmp, scene=szene); q = bpy.data.images.load(tmp, check_existing=False); q.colorspace_settings.name = 'Non-Color'; a = np.zeros(w * h * 4, np.float32); q.pixels.foreach_get(a); bpy.data.images.remove(q); return np.clip(lin(a.reshape(h, w, 4)[::-1, :, :3]), 1e-5, 1.)
     for i in range(n): Z_ = vor(X); X = np.clip(X * np.clip((Y / (1.02 - Y)) / (Z_ / (1.02 - Z_)), .25, 4.) ** .85, 1e-5, 30.)
     e = np.abs(np.sqrt(vor(X)) - np.sqrt(Y)); r.file_format, r.color_mode, r.color_depth = alt; bpy.data.images.remove(im); bpy.data.images.remove(aus); os.remove(tmp); return X.astype(np.float32), float(e.mean()), float(np.percentile(e, 99))
@@ -565,12 +574,12 @@ def vorplatz(m):
     B = Bau(); kasten(B, (4.7, 2.75, .30), (0, -1.21, -.162), m, .025, 2); return B.objekt('vorplatz')
 def vorplatz_mat():
     k = neu('vorplatz'); o = k.obj(); x, y, _ = k.xyz(o); a, c, f = k.rausch(o, 1.7, 5, .6), k.rausch(o, 7., 5, .6), k.rausch(o, 48., 4, .6); fa = k.misch(k.bereich(a, .32, .68), '#5f5c57', '#8b877f'); d = None
-    for q in (-1, 1): r = k.rech('SQRT', k.rech('ADD', k.rech('POWER', k.rech('SUBTRACT', x, q * TX), 2.), k.rech('POWER', k.rech('SUBTRACT', y, TY), 2.))); b = k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', r, 1.735)), .030, .008), k.bereich(c, .40, .55)); d = b if d is None else k.rech('MAXIMUM', d, b)
-    fa = k.misch(k.rech('MULTIPLY', d, .55), fa, '#b0aaa0'); nass = k.bereich(k.rech('MULTIPLY_ADD', c, .25, a), .60, .72); fa = k.misch(k.rech('MULTIPLY', nass, .6), fa, '#2b2926'); fu = k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', k.rech('ABSOLUTE', x), 1.18)), .010, .004); fa = k.misch(k.rech('MULTIPLY', fu, .8), fa, '#23211f'); mo = k.rech('MULTIPLY', k.bereich(k.rausch(o, 2.6, 6, .65), .56, .66), k.bereich(k.rech('ABSOLUTE', x), 1.4, 2.3)); fa = k.misch(mo, fa, '#46552a'); return k.setz(farbe=fa, rauh=k.rech('MULTIPLY_ADD', nass, -.55, .80), normal=k.hub(fu, -.8, .008, k.hub(f, .35, .004, k.hub(c, .3, .012))))
+    for q in (-1, 1): r = k.rech('SQRT', k.rech('ADD', k.rech('POWER', k.rech('SUBTRACT', x, q * TX), 2.), k.rech('POWER', k.rech('SUBTRACT', y, TY), 2.))); b = k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', r, 1.735)), .020, .004), k.bereich(c, .40, .55)); d = b if d is None else k.rech('MAXIMUM', d, b)
+    fa = k.misch(k.rech('MULTIPLY', d, .24), fa, '#b0aaa0'); nass = k.bereich(k.rech('MULTIPLY_ADD', c, .25, a), .60, .72); fa = k.misch(k.rech('MULTIPLY', nass, .6), fa, '#2b2926'); fu = k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', k.rech('ABSOLUTE', x), 1.18)), .010, .004); fa = k.misch(k.rech('MULTIPLY', fu, .8), fa, '#23211f'); mo = k.rech('MULTIPLY', k.bereich(k.rausch(o, 2.6, 6, .65), .56, .66), k.bereich(k.rech('ABSOLUTE', x), 1.4, 2.3)); fa = k.misch(mo, fa, '#46552a'); return k.setz(farbe=fa, rauh=k.rech('MULTIPLY_ADD', nass, -.55, .80), normal=k.hub(fu, -.8, .008, k.hub(f, .35, .004, k.hub(c, .3, .012))))
 
 # ---------- p0: Haar aus Strähnen, Jacke mit Nähten ----------
 def _starr_teil(wer, von, nach, i, j): return _starr(punkte(wer, von)[i:j].astype(float), punkte(wer, nach)[i:j].astype(float))
-def haar_p0(n=1700, k=22, seed=6):
+def haar_p0(n=1700, k=26, seed=6):
     """glattes, langes Haar von p0 als feine Strähnen über einer Unterlage (statt der Haarplatte der Figur); eigene Formschlüssel f1 … f7 passend zu den Lagen der Figur"""
     from mathutils.bvhtree import BVHTree
     R_ = np.random.default_rng(seed); F, c, _, _ = _daten('p0'); kap, lang = (591, 1096), (4012, 4948); P = punkte('p0', 'f0').astype(float)
@@ -588,7 +597,7 @@ def haar_p0(n=1700, k=22, seed=6):
         unten.append(b)
     unten = np.array(unten)
     def ort(u, z, ab): x = u * float(np.interp(z, zg, X)); h = fall(B0, x * .992, z); q = np.array(h[0]) if h[0] is not None else np.array([x, .02, z]); q[1] = max(q[1], -.01); nn = np.array(h[1]) if h[0] is not None else np.array([np.sign(u), .0, 0]); nn = nn if nn[1] > -.2 else -nn; return q + nn * ab, nn
-    C_ = np.array([0., .004, 1.655]); ko = 10; Xm = float(np.interp(C_[2], zg, X)); th_ = np.radians(np.linspace(-58, 90, ko))
+    C_ = np.array([0., .004, 1.655]); ko = 14; Xm = float(np.interp(C_[2], zg, X)); th_ = np.radians(np.linspace(-58, 90, ko))
     def oben(psi, t, ab):      # Oberkopf: Strähnen laufen parallel von der Stirn über den Scheitel nach hinten
         d = np.array([math.sin(psi), math.cos(psi) * math.sin(t), math.cos(psi) * math.cos(t)]); h = B0.ray_cast(Vector(C_ + .4 * d), Vector(-d)); q, nn = (np.array(h[0]), np.array(h[1])) if h[0] is not None else (C_ + .09 * d, d); nn = nn if nn @ d > 0 else -nn; return q + nn * ab, nn
     def linie(u, ze, ab, wel):
@@ -597,10 +606,10 @@ def haar_p0(n=1700, k=22, seed=6):
         ua = float(np.clip(Q_[-1][0] / Xm, -1, 1))
         for i in range(1, k - ko + 1): f = i / (k - ko); z = Q_[ko - 1][2] - (Q_[ko - 1][2] - ze) * f; q, nn = ort(float(np.clip(ua + wel[0] * math.sin(f * 4 + wel[1]) * f, -1, 1)), z, ab); Q_.append(q); N_.append(nn)
         Q_, N_ = np.array(Q_), np.array(N_)
-        for _ in range(4): Q_[1:-1] = (Q_[:-2] + 2 * Q_[1:-1] + Q_[2:]) / 4; N_[1:-1] = (N_[:-2] + 2 * N_[1:-1] + N_[2:]) / 4
+        for _ in range(4): Q_[ko - 3:-1] = (Q_[ko - 4:-2] + 2 * Q_[ko - 3:-1] + Q_[ko - 2:]) / 4; N_[1:-1] = (N_[:-2] + 2 * N_[1:-1] + N_[2:]) / 4
         return Q_, N_
     L_, NN, BR, FA, KI = [], [], [], [], []
-    for i in range(n): u = math.sin(R_.uniform(-1, 1) * math.pi / 2 * .97); fl = R_.random() < .03; ze = float(np.interp(u, ux, unten)) + R_.normal() * .006 + (R_.uniform(.0, .05) if R_.random() < .25 else 0.); Q_, N_ = linie(u, ze, R_.uniform(.0005, .0042) + (.004 if fl else 0), (R_.normal() * .022, R_.random() * 6)); L_.append(Q_); NN.append(N_); BR.append(R_.uniform(.0009, .0019) * (.5 if fl else 1)); FA.append(R_.uniform(.55, 1.5) * np.array([1, R_.uniform(.94, 1.06), R_.uniform(.9, 1.1)])); KI.append(R_.normal() * .45)
+    for i in range(n): u = math.sin(R_.uniform(-1, 1) * math.pi / 2 * .97); fl = R_.random() < .03; ze = float(np.interp(u, ux, unten)) + R_.normal() * .006 + (R_.uniform(.0, .05) if R_.random() < .25 else 0.); Q_, N_ = linie(u, ze, R_.uniform(.0008, .0045) + (.004 if fl else 0), (R_.normal() * .022, R_.random() * 6)); L_.append(Q_); NN.append(N_); BR.append(R_.uniform(.0009, .0019) * (.5 if fl else 1)); FA.append(R_.uniform(.55, 1.5) * np.array([1, R_.uniform(.94, 1.06), R_.uniform(.9, 1.1)])); KI.append(R_.normal() * .45)
     us = np.sin(np.linspace(-1, 1, 33) * math.pi / 2); G = [linie(float(u), float(np.interp(u, ux, unten)) + .028, -.0012, (0, 0)) for u in us]; L_ = np.array(L_); NN = np.array(NN); G0 = np.array([g[0] for g in G]); alle = np.concatenate([L_.reshape(-1, 3), G0.reshape(-1, 3)]); Kp = {}
     G_ = lambda Q_, w: Q_ + w * np.concatenate([np.zeros_like(Q_[:, :1]), (Q_[:, :-2] - 2 * Q_[:, 1:-1] + Q_[:, 2:]) / 4, np.zeros_like(Q_[:, :1])], 1)
     for i in range(8):      # Lagen: oben folgt das Haar dem Kopf, unten dem Rücken, dazwischen weich; nie durch Kopf oder Nacken
@@ -633,8 +642,8 @@ def staubschleier(y=-.335):
     m = bpy.data.materials.new('staub'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; k = Kn(m); o = k.obj(); x, _, z = k.xyz(o); W = []
     for nm in ('deck', 'unten', 'oben', 'weg'): v = N.new('ShaderNodeValue'); v.name = nm; v.outputs[0].default_value = 0.; W.append(v.outputs[0])
     A_, un, ob, weg = W; d = k.rech('SUBTRACT', k.rech('ADD', ZC, k.rech('SQRT', k.rech('MAXIMUM', k.rech('SUBTRACT', RO * RO, k.rech('MULTIPLY', x, x)), 0.))), z); vek = lambda a, b, c: (lambda n: ([k.an(q, n.inputs[i]) for i, q in enumerate((a, b, c))], n.outputs[0])[1])(N.new('ShaderNodeCombineXYZ')); zf = k.rech('ADD', z, weg)
-    n1 = k.rausch(vek(k.rech('MULTIPLY', x, 26.), 0., k.rech('MULTIPLY', zf, 2.1)), 1., 4, .6, .5); n2 = k.rausch(vek(k.rech('MULTIPLY', x, 3.1), 3., k.rech('MULTIPLY', zf, .5)), 1., 3); n3 = k.rausch(vek(k.rech('MULTIPLY', x, 7.), 9., 0.), 1., 3, .6); n4 = k.rausch(vek(k.rech('MULTIPLY', x, 1.6), 5., k.rech('MULTIPLY', zf, 1.1)), 1., 4, .55, .8)
-    un = k.rech('MULTIPLY', un, k.bereich(n3, .30, .70, .45, 1.45)); f = k.rech('ADD', k.rech('MULTIPLY', k.rech('MULTIPLY', k.bereich(n1, .44, .74), k.bereich(n2, .40, .66, .10, 1.)), .42), k.rech('MULTIPLY', k.bereich(n4, .30, .75), .16)); q = k.rech('MULTIPLY', k.bereich(k.rech('SUBTRACT', d, un), 0., -.95), k.bereich(k.rech('SUBTRACT', d, ob), -.05, .9)); q = k.rech('MULTIPLY', q, k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', x), RO - .01, RO - .14), k.bereich(d, .0, .03))); a = k.rech('MULTIPLY', k.rech('MULTIPLY', f, q), A_); a.node.use_clamp = True
+    n1 = k.rausch(vek(k.rech('MULTIPLY', x, 44.), 0., k.rech('MULTIPLY', zf, 1.7)), 1., 4, .6, .5); n2 = k.rausch(vek(k.rech('MULTIPLY', x, 3.1), 3., k.rech('MULTIPLY', zf, .5)), 1., 3); n3 = k.rausch(vek(k.rech('MULTIPLY', x, 7.), 9., 0.), 1., 3, .6); n4 = k.rausch(vek(k.rech('MULTIPLY', x, 1.6), 5., k.rech('MULTIPLY', zf, 1.1)), 1., 4, .55, .8)
+    un = k.rech('MULTIPLY', un, k.bereich(n3, .30, .70, .45, 1.45)); f = k.rech('ADD', k.rech('MULTIPLY', k.rech('MULTIPLY', k.bereich(n1, .42, .78), k.bereich(n2, .40, .66, .10, 1.)), .30), k.rech('MULTIPLY', k.bereich(n4, .30, .75), .20)); q = k.rech('MULTIPLY', k.bereich(k.rech('SUBTRACT', d, un), 0., -.95), k.bereich(k.rech('SUBTRACT', d, ob), -.05, .9)); q = k.rech('MULTIPLY', q, k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', x), RO - .01, RO - .14), k.bereich(d, .0, .03))); a = k.rech('MULTIPLY', k.rech('MULTIPLY', f, q), A_); a.node.use_clamp = True
     df = N.new('ShaderNodeBsdfDiffuse'); df.inputs[0].default_value = srgb('#cfc4b2'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (.24, .20, .16, 1); em.inputs[1].default_value = 1.0; ad = N.new('ShaderNodeAddShader'); L.new(df.outputs[0], ad.inputs[0]); L.new(em.outputs[0], ad.inputs[1]); t = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(a, mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(ad.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], k.out.inputs[0])
     me = bpy.data.meshes.new('staub'); me.from_pydata([(-RO, y, .02), (RO, y, .02), (RO, y, ZC + RO), (-RO, y, ZC + RO)], [], [(0, 1, 2, 3)]); me.materials.append(m); me.update(); ob_ = link(bpy.data.objects.new('staub', me)); ob_.visible_shadow = False; ob_.visible_diffuse = False; ob_.visible_glossy = False
     KA = []      # Staubwölkchen am Boden, die der Luftzug des Tors nach vorn schiebt
@@ -644,3 +653,22 @@ def staub_stellen(W, KA, e):
     """Zustand des Staubs e Sekunden nach dem Zufallen"""
     q = max(0., e); W[0].default_value = 0. if e <= 0 else 1. * float(glatt(0, .08, e)) * (1 - float(glatt(.75, 2.3, e))); fall = lambda s_: .0 if s_ <= 0 else 2.0 * (s_ - .12 * (1 - math.exp(-s_ / .12))); W[1].default_value = .35 + fall(q) * 1.9; W[2].default_value = fall(q - .55) * 1.25; W[3].default_value = fall(q)
     for i, (c, dk, fl, x0, dr) in enumerate(KA): r = 1 - math.exp(-q / .38); c.location = (x0 + dr * r, -.42 - .85 * r, .16 + .20 * r); c.rotation_euler = (math.pi / 2 - .12, 0, .3 * i); c.scale = (.42 + .62 * r, .16 + .34 * r, 1.); dk.default_value = .9 * float(glatt(0, .09, e)) * (1 - float(glatt(.25, 1.9, e))); fl.default_value[2] = .12 * q
+
+def efeu(objs, m, seed=11, n=15):
+    """Efeu, das von den Mauerkronen links und rechts herabhängt: Ranken mit einzelnen gefalteten Blättern auf der echten Maueroberfläche"""
+    from mathutils.bvhtree import BVHTree
+    V, F = [], []
+    for o in objs: b = len(V); V += [tuple(v.co) for v in o.data.vertices]; F += [tuple(b + i for i in p.vertices) for p in o.data.polygons]
+    T = BVHTree.FromPolygons(V, F); R_ = np.random.default_rng(seed); BV, BF, S = [], [], []; L0 = np.array([(0, 0, 0), (-.42, .10, .30), (-.50, .10, .62), (-.16, .02, .74), (0, -.04, 1.08), (.16, .02, .74), (.50, .10, .62), (.42, .10, .30), (0, -.05, .55)]); LF = [(0, 8, 1), (1, 8, 2), (2, 8, 3), (3, 8, 4), (4, 8, 5), (5, 8, 6), (6, 8, 7), (7, 8, 0)]
+    for q in (-1, 1):
+        for i in range(n):
+            x = q * R_.uniform(2.38, 4.55); z = 5.58 if abs(x) < 2.95 else 4.50; lang = R_.gamma(3., .22) + .15; a = 0.; P = []; schritt = .028
+            for j in range(int(lang / schritt)):
+                a = a * .92 + R_.normal() * .16; h = T.ray_cast(Vector((x, -2., z)), Vector((0, 1., 0))); y = h[0].y if h[0] is not None and h[0].y < .3 else (P[-1][1] if P else -.2); P.append((x, y - .012, z)); x += schritt * math.sin(a); z -= schritt * math.cos(a)
+                if z < .25: break
+            if len(P) < 4: continue
+            P = np.array(P); P[:, 1] = np.minimum(P[:, 1], np.convolve(np.pad(P[:, 1], 2, 'edge'), np.ones(5) / 5, 'valid')); S.append(P)
+            for j, p in enumerate(P):
+                for _ in range(1 + (R_.random() < .45)):
+                    g = R_.uniform(.034, .072) * (1.1 - .5 * j / len(P)); R3 = rot3(R_.uniform(-.55, .25), R_.uniform(-.4, .4), 0) @ rot3(0, math.pi + R_.normal() * .8, 0); b = len(BV); BV += [tuple(p + np.array([R_.normal() * .016, -.006 - .018 * R_.random(), .0]) + R3 @ (v * g)) for v in L0]; BF += [tuple(b + k for k in f) for f in LF]
+    B = Bau(); B.add(np.array(BV), np.array(BF), m, False); st = M('efeuranke', '#3a2c1e', .85); [rohrzug(B, P[::2], .0035, st, 5) for P in S if len(P) > 6]; return B.objekt('efeu')

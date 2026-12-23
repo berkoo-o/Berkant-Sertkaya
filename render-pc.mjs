@@ -129,7 +129,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/${folder}/${cfg.page}`;
 
 // ---------- Blender-Videos (Block "blender" in render.json) gehen einen eigenen Weg ----------
 if (cfg.blender) {
-  const o = path.join(ROOT, 'pc-out', folder); fs.mkdirSync(o, {recursive: true});
+  const o = path.join(ROOT, 'pc-out', folder + (process.env.FUNCTION_ZUSATZ || '')); fs.mkdirSync(o, {recursive: true});   // FUNCTION_ZUSATZ=_klein: eigener Ordner für den kleinen Durchlauf zum Prüfen
   const fertig = await (await import('./kit/blender_pc.mjs')).default({ROOT, folder, cfg, OUT: o, base: `http://127.0.0.1:${server.address().port}`, fail, uploadNow});
   server.close(); server.closeAllConnections?.();
   console.log(`\nAlles fertig. Die Dateien liegen in:\n  ${o}`); for (const f of fertig) console.log('  · ' + path.basename(f));
@@ -163,7 +163,7 @@ async function openPage(query) {
 // ---------- 5. fertige Videos hochladen, damit Claude sie prüfen und aufs Handy schicken kann (nach jeder Fassung) ----------
 // render.json: "upload": [Endungen der Dateien, die hochgeladen werden], z. B. ["_mit_Musik"]
 function uploadNow(files, label) {
-  if (!cfg.upload || !cfg.upload.length) return;
+  if (!cfg.upload || !cfg.upload.length || process.env.FUNCTION_KEIN_UPLOAD) return;   // ein gemieteter Rechner hat keinen Zugang zu GitHub
   const up = files.filter(f => f.endsWith('.mp4') && cfg.upload.some(sfx => f.endsWith(sfx + '.mp4')));
   if (!up.length) return;
   const dest = path.join(ROOT, folder);

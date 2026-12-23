@@ -19,9 +19,11 @@ Die Dateien liegen in `krieg/sfx/`, `konto/sfx/`, `kennzeichen/sfx/` und `wireca
 | tor_hall | [Metal Door Slamming](https://soundza.com/sound/metal-door-slamming) | Stahltore im Tunnel 21,72 s, Stollentor 60,47 s |
 | schalter | [Theater Switch Clunks](https://soundza.com/sound/theater-switch-clunks) | Lampen an und aus |
 | schulhof | [Schoolyard Ambience](https://soundza.com/sound/schoolyard-ambience) | große Pause 28,5 bis 34 s, unter der Erde gedämpft |
-| garage | [Garage Door Opening Manually](https://soundza.com/sound/garage-door-opening-manually) | Schwingtore 35,6 s |
-| bunkertuer, vault | [Heavy Bunker Door Creak](https://soundza.com/sound/heavy-bunker-door-creak), [Vault Door Opening](https://soundza.com/sound/vault-door-opening) | Panzertür 36,4 s, Stollentor 58,4 s |
+| ball | [Basketball Bounce Short](https://soundza.com/sound/basketball-bounce-short) | Ball auf dem Schulhof 30,66 s und 32,43 s |
+| garage | [Garage Door Opening Manually](https://soundza.com/sound/garage-door-opening-manually) | beide Garagentore schwingen hoch 35,6 s, rasten ein 36,42 s |
+| bunkertuer, vault | [Heavy Bunker Door Creak](https://soundza.com/sound/heavy-bunker-door-creak), [Vault Door Opening](https://soundza.com/sound/vault-door-opening) | Rückwand der Garage springt auf 36,36 s, Panzertüren 36,5 bis 37,2 s, Stollentor 58,4 s |
 | stahltuer | [Heavy Steel Door Closing and Locking](https://soundza.com/sound/heavy-steel-door-closing-and-locking) | Stollentor fällt zu 60,47 s |
+| tropfen | [Cave Water Droplet](https://soundza.com/sound/cave-water-droplet-1) | Wassertropfen im dunklen Stollen 41,62 s |
 | fassdeckel | [Dustbin Lid Slam](https://soundza.com/sound/dustbin-lid-slam) | Fass auf 44,1 s, zu 49,7 s |
 | projektor | [8mm Projector Running](https://soundza.com/sound/8mm-projector-running) | Film läuft 45 bis 47,4 s und 63 bis 65,4 s |
 | switch, gate | [Heavy Light Switch](https://soundza.com/sound/heavy-light-switch), [Heavy Gate Slam with Courtyard Echo](https://soundza.com/sound/heavy-gate-slam-with-courtyard-echo) | Landelichter, Neonröhren, Leitplanke |

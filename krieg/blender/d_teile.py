@@ -59,14 +59,18 @@ def m_boden():
     m = bpy.data.materials.new('nassboden'); nt, b = nodes(m); v = koord(nt); x, y, z = xyz(nt, v); r = (x * x + y * y).m('SQRT'); a = rausch(nt, v, .62, 4, .55); c = rausch(nt, v, 3.1, 5, .6); f = rausch(nt, v, 60., 4, .6)
     pf = (a + c * .22).ss(.535, .605).m('MAXIMUM', (r + c * .5).ss(1.35, .95)); feucht = (a + c * .3).ss(.46, .66)
     nt.links.new(mische(nt, feucht, farbe(nt, c, ((.3, '#232424'), (.7, '#3a3a39'))), farbe(nt, c, ((.3, '#0c0d0d'), (.7, '#181919')))), b.inputs['Base Color']); b.inputs['Roughness'].default_value = .62; b.inputs['Specular IOR Level'].default_value = .12; b.inputs['Coat IOR'].default_value = 1.55
-    (feucht * .55 + pf * .6 + .30).m('MINIMUM', 1.).an(b.inputs['Coat Weight']); (.115 - feucht * .05 - pf * .055).m('MAXIMUM', .012).an(b.inputs['Coat Roughness']); nt.links.new(hoecker(nt, f, .4, .004, hoecker(nt, c, .3, .02)), b.inputs['Normal'])
+    ((feucht * .55 + pf * .6 + .30).m('MINIMUM', 1.) * .72).an(b.inputs['Coat Weight']); (.115 - feucht * .05 - pf * .055).m('MAXIMUM', .012).an(b.inputs['Coat Roughness']); nt.links.new(hoecker(nt, f, .4, .004, hoecker(nt, c, .3, .02)), b.inputs['Normal'])
     h = None
     for i in range(2): t = wert(nt, f'tropf{i}', -1.); u = r - t * .85; w = (u * 46.).m('SINE') * ((u * u) * -115.).m('EXPONENT') * (t * -1.5).m('EXPONENT') * t.ss(0., .05); h = w if h is None else h + w
-    kl = rausch(nt, v, 7., 2); nt.links.new(hoecker(nt, h * .00042 * r.ss(1.6, .9) + kl * .00016, 1., 1.), b.inputs['Coat Normal']); return m, [nt.nodes['tropf0'].outputs[0], nt.nodes['tropf1'].outputs[0]]
-def m_stahl(name='edelstahl', hell='#cdd2d7', r=.30, an=.80):
+    kl = rausch(nt, v, 7., 2); nt.links.new(hoecker(nt, h * .00042 * r.ss(1.6, .9) + kl * .00006, 1., 1.), b.inputs['Coat Normal']); return m, [nt.nodes['tropf0'].outputs[0], nt.nodes['tropf1'].outputs[0]]
+def m_stahl(name='edelstahl', hell='#cdd2d7', r=.30, an=.80, band=0.):
     """blank polierter Edelstahl, umlaufend gebuerstet: der Glanz steht als senkrechter Streifen auf dem Mantel und strahlt auf dem Deckel; jede Kopie ein wenig anders"""
     m = bpy.data.materials.new(name); nt, b = nodes(m); b.inputs['Metallic'].default_value = 1.; oi = nt.nodes.new('ShaderNodeObjectInfo'); z = Kn(nt, oi.outputs['Random']); n = rausch(nt, koord(nt, sc=(1.4, 1.4, 60.)), 1.5, 4); g = rausch(nt, koord(nt), 3.1, 5)
-    nt.links.new(mische(nt, z, hell, tuple(q * .82 for q in srgb(hell)[:3]) + (1.,)), b.inputs['Base Color']); ((n - .5) * .05 + (g - .5) * .10 + z * .04 + r).an(b.inputs['Roughness']); b.inputs['Anisotropic'].default_value = an; b.inputs['Anisotropic Rotation'].default_value = .25; t = nt.nodes.new('ShaderNodeTangent'); t.direction_type = 'RADIAL'; t.axis = 'Z'; nt.links.new(t.outputs[0], b.inputs['Tangent']); return m
+    col = mische(nt, z, hell, tuple(q * .82 for q in srgb(hell)[:3]) + (1.,))
+    if band:                                                                # feste Spiegelstreifen von Nachbarfaessern und Regalen (Winkel ab der Schildmitte): Metallkontrast ohne Rauschen
+        x, y, _ = xyz(nt, koord(nt)); w = x.m('ARCTAN2', y * -1.) + (z - .5) * .30; a = w.m('ABSOLUTE'); c = nt.nodes.new('ShaderNodeCombineXYZ'); (w * 5.).an(c.inputs[0]); (z * 40.).an(c.inputs[1]); f = rausch(nt, c.outputs[0], 1., 2)
+        k = (1. - a.ss(.40, .56) * (1. - a.ss(.70, .96)) * .72 * band - a.ss(1.10, 1.40) * .66 * band) * (.72 + f * .56); g3 = nt.nodes.new('ShaderNodeCombineColor'); [k.an(g3.inputs[i]) for i in range(3)]; col = mische(nt, 1., col, g3.outputs[0], 'MULTIPLY')
+    nt.links.new(col, b.inputs['Base Color']); ((n - .5) * .05 + (g - .5) * .10 + z * .04 + r).an(b.inputs['Roughness']); b.inputs['Anisotropic'].default_value = an; b.inputs['Anisotropic Rotation'].default_value = .25; t = nt.nodes.new('ShaderNodeTangent'); t.direction_type = 'RADIAL'; t.axis = 'Z'; nt.links.new(t.outputs[0], b.inputs['Tangent']); return m
 def m_nummer():
     """Emailleschild: die Nummer waehlt der Objekt-Index (pass_index 0 … 399) aus der Tafel d_zahlen.png"""
     m = bpy.data.materials.new('nummern'); nt, b = nodes(m); oi = nt.nodes.new('ShaderNodeObjectInfo'); i = Kn(nt, oi.outputs['Object Index']); u, v, _ = xyz(nt, koord(nt, 'UV')); sp = i.m('MODULO', 20.); ze = (i / 20.).m('FLOOR'); c = nt.nodes.new('ShaderNodeCombineXYZ'); ((u + sp) / 20.).an(c.inputs[0]); (1. - (ze + 1. - v) / 20.).an(c.inputs[1]); t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f'{D}/d_zahlen.png'); nt.links.new(c.outputs[0], t.inputs[0]); nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .30; b.inputs['Coat Weight'].default_value = .5; return m
@@ -106,7 +110,7 @@ def fass_netz(st, nr, seg=48, fein=True):
     return netz(T, 'fass')
 def regal_netz(g, L_=1.32, x0=.97, t=.60, H_=2.42, z1=.16, z2=1.24, fein=True):
     """ein Regalfeld (zwei Faesser breit, zwei Boeden) an der rechten Seite, Vorderkante bei x0, Mitte bei y = 0"""
-    e = empty('regal'); P = lambda o: parent(o, e); f = lambda q: q if fein else 0; k = M('regalkopf', '#8b9096', .35, metal=1.); xs = (x0 + .025, x0 + t - .025)
+    e = empty('regal'); P = lambda o: parent(o, e); f = lambda q: q if fein else 0; k = M('regalkopf', '#747a80', .52, metal=1.); xs = (x0 + .025, x0 + t - .025)
     for x in xs:
         P(box('stuetze', (.050, .050, H_), (x, 0, H_ / 2), g, f(.006), 2)); P(box('fuss', (.11, .11, .012), (x, 0, .006), k, f(.003), 2)); P(box('kappe', (.054, .054, .012), (x, 0, H_ + .006), k, f(.003), 2))
         for z in (z1, z2): P(box('holm', (.040, L_ - .050, .075), (x, 0 + L_ / 2 * 0, z - .0425), g, f(.006), 2)) if False else [P(box('holm', (.040, L_ / 2 - .025, .075), (x, q * (L_ / 4 + .0125), z - .0425), g, f(.006), 2)) for q in (-1, 1)]
@@ -201,10 +205,10 @@ def wagen(g, d):
     """niedriger Schienenwagen, Fassachse im Ursprung, Oberkante z = 0,20"""
     gu_ = M('gummi', '#101214', .55); sh = M('radstahl', '#7d8489', .30, metal=1.); xp, yp = YP * math.cos(WP), YP * math.sin(WP); T = [box('platte', (.80, .98, .022), (0, .06, .180), g, .005, 2), box('matte', (.74, .92, .009), (0, .06, .1955), gu_, .003, 2)]
     for q in (-1, 1):
-        T += [box('holm', (.045, .94, .060), (q * .235, .06, .138), g, .006, 2), box('stoss', (.05, .05, .05), (q * .20, -.43, .160), d, .006, 2), cyl('puffer', .036, .028, (q * .20, -.468, .160), gu_, (math.pi / 2, 0, 0), 32, .006)]
-        for y in (-.27, .39): T += [cyl('rad', .080, .030, (q * .30, y, .092), sh, (0, math.pi / 2, 0), 48, .004), cyl('spur', .092, .010, (q * .280, y, .092), sh, (0, math.pi / 2, 0), 48, .002), cyl('nabe', .028, .046, (q * .30, y, .092), d, (0, math.pi / 2, 0), 24, .003), box('lager', (.018, .10, .07), (q * .262, y, .118), g, .004, 2)]
+        T += [box('holm', (.045, .94, .060), (q * .212, .06, .138), g, .006, 2), box('stoss', (.05, .05, .05), (q * .20, -.43, .160), d, .006, 2), cyl('puffer', .036, .028, (q * .20, -.468, .160), gu_, (math.pi / 2, 0, 0), 32, .006)]
+        for y in (-.27, .39): T += [cyl('rad', .070, .040, (q * .297, y, .082), sh, (0, math.pi / 2, 0), 48, .004), cyl('spur', .081, .012, (q * .266, y, .082), sh, (0, math.pi / 2, 0), 48, .002), cyl('nabe', .028, .054, (q * .300, y, .082), d, (0, math.pi / 2, 0), 24, .003), box('lager', (.018, .10, .07), (q * .243, y, .108), g, .004, 2)]
     kon = lathe('konus', [(.046, .214), (.030, .250), (.024, .252)], [g], 40); kon.location = (xp, yp, 0)
-    for y in (-.27, .39): T.append(cyl('achse', .014, .56, (0, y, .092), sh, (0, math.pi / 2, 0), 16))
+    for y in (-.27, .39): T.append(cyl('achse', .014, .56, (0, y, .082), sh, (0, math.pi / 2, 0), 16))
     T += [box('stirn', (.80, .020, .055), (0, -.422, .158), g, .005, 2), cyl('saeule', .024, 1.20, (xp, yp, .80), sh, verts=40), cyl('fuss', .070, .014, (xp, yp, .207), g, verts=40, bevel=.003), kon] + [cyl('b', .007, .010, (xp + .054 * math.cos(a), yp + .054 * math.sin(a), .218), sh, verts=6) for a in (math.pi / 4 + np.arange(4) * math.pi / 2)]
     for a in (math.pi / 6, 5 * math.pi / 6, 7 * math.pi / 6, 11 * math.pi / 6): T.append(box('keil', (.030, .060, .032), (.302 * math.cos(a), .302 * math.sin(a), .215), d, .006, 2, rot=(0, 0, a)))
     return kopie(netz(T, 'wagen'), name='wagen')
@@ -236,5 +240,5 @@ def filmstreifen(br=.035, nv=7):
     im = bpy.data.images.load(f'{D}/d_wisch.png'); st = (1.5, 3., 6., 12., 25., 50.)
     for i, w_ in enumerate(st):                                             # von Stufe zu Stufe ueberblenden
         c2 = N.new('ShaderNodeCombineXYZ'); u.m('FRACT').an(c2.inputs[0]); (1. - ((1. - vs) * 455. + 8. + 472. * i) / 2832.).an(c2.inputs[1]); t2 = N.new('ShaderNodeTexImage'); t2.image = im; t2.extension = 'EXTEND'; L.new(c2.outputs[0], t2.inputs[0]); f = wi.ss(st[i - 1] * 1.05 if i else .55, w_ * 1.0); col = mische(nt, f, col, t2.outputs[0]); al = al * (1. - f) + Kn(nt, t2.outputs[1]) * f
-    da = us.m('LESS_THAN', en) * al; cm = mische(nt, 1., col, (1., .925, .80, 1.), 'MULTIPLY'); L.new(cm, b.inputs['Emission Color']); he.an(b.inputs['Emission Strength']); b.inputs['Base Color'].default_value = (.012, .011, .010, 1); b.inputs['Roughness'].default_value = .22; b.inputs['Specular IOR Level'].default_value = .5; tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); da.an(mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], next(q for q in N if q.type == 'OUTPUT_MATERIAL').inputs[0]); return o, K_, {k: N[k].outputs[0] for k in ('ende', 'wisch', 'hell')}
+    da = us.m('LESS_THAN', en) * al; cm = mische(nt, 1., col, (1., .845, .62, 1.), 'MULTIPLY'); L.new(cm, b.inputs['Emission Color']); he.an(b.inputs['Emission Strength']); b.inputs['Base Color'].default_value = (.012, .011, .010, 1); b.inputs['Roughness'].default_value = .22; b.inputs['Specular IOR Level'].default_value = .5; tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); da.an(mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], next(q for q in N if q.type == 'OUTPUT_MATERIAL').inputs[0]); return o, K_, {k: N[k].outputs[0] for k in ('ende', 'wisch', 'hell')}
 FILM_L, FILM_0 = .456, 0.

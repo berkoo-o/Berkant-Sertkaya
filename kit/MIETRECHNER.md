@@ -1,0 +1,44 @@
+# Rendern auf einem gemieteten Rechner (Runpod)
+
+Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
+
+## Was der Nutzer entschieden hat
+
+- Nur **private Anbieter** („Private nehmen“, bei Runpod `cloud: COMMUNITY`). Eine Karte im Rechenzentrum hat er abgelehnt.
+- Genommen wird die schnellste freie Karte, die **höchstens 0,34 pro Stunde** kostet („Die schnellsten Karten bis 0.34€“). Karte und Stundenpreis immer vorher nennen und auf das Ja warten; ändert sich der Preis, noch einmal fragen.
+- Viele einzelne Freigaben stören ihn. Jeder Befehl auf dem Rechner (`exec-pod`) braucht eine eigene Freigabe, deshalb alles in **einen** Befehl bündeln und vorher sagen, was er tut.
+- Auf den Rechner kommt nur das öffentliche Projekt, nie ein Passwort oder Schlüssel. Er bekommt keine Aufträge, die er sich selbst aus dem Projekt holt; jeder Ablauf wird vorher offen genannt und einmal gestartet.
+
+## Rechner
+
+- Mindestens CUDA 13.0 verlangen (Blender 5.3 braucht den NVIDIA-Treiber ab 580), Ubuntu 24.04, 40 GB Platte ohne zusätzlichen Speicher, Port `8000/http`, Umgebungsvariable `NVIDIA_DRIVER_CAPABILITIES=all`, `stopAt` als Notbremse.
+- Das nackte Ubuntu hat kein `curl` und keine Zertifikate: zuerst `apt-get install -y curl ca-certificates`.
+- Ohne zusätzlichen Speicher ist die Platte nach dem Anhalten leer. Alles vorher abholen, danach den Rechner löschen.
+
+## Ablauf
+
+1. `kit/mietrechner.sh` mit curl holen, dann `einrichten <ordner>` (5 bis 8 Minuten) und `wache <stunden>`.
+2. `probe <ordner>`: Zeit je Bild und Kontaktbogen.
+3. `teil <ordner> S1,U,…`: Szenen, die schon fertig sind, in Endqualität rendern, während an den anderen noch gearbeitet wird.
+4. `ansehen <ordner>`: Stand, Protokoll und kleine Bilder unter dem geheimen Pfad ansehen (nur lesen, braucht keine Freigabe). Der Pfad steht nie im Projekt.
+5. Neuen Stand holen (`einrichten`), dann `rendern <ordner>`. Das fertige Video liegt in Teilen zu 45 MB mit Prüfsummen zum Abholen bereit.
+6. Das abgeholte Video prüfen: `bash kit/film_pruefen.sh <video.mp4> <arbeitsordner>`. Einzelne Bilder tauscht `kit/bilder_ersetzen.py` aus, ohne dass der Rechner noch laufen muss.
+7. Über Nacht geht das in einem einzigen, vorher genannten Befehl: auf `teil` warten, Stand einmal holen, `rendern`, dazu der Film ohne Text für spätere Korrekturen, eine Stunde Zeit zum Abholen, abschalten.
+
+## Nur neu rendern, was sich geändert hat
+
+- Jede Szene hat einen Fingerabdruck aus ihrem Skript, allen Modulen, die sie importiert, und den Datendateien, die darin vorkommen. Ändert sich ein gemeinsames Modul (zum Beispiel `kzlib.py`), wird alles neu gerendert. Kurz vor Schluss deshalb nur noch die Datei der einen Szene anfassen.
+- Eine Datendatei, die in keinem Modul genannt wird, zählt für alle Szenen.
+- Sind nur einzelne Bilder betroffen, hilft in `render.json` unter `blender`: `"gleich": {neuer Abdruck: alter Abdruck}` (alte Bilder gelten weiter) und `"neu": {neuer Abdruck: [[793, 853]]}` (nur diese Bilder neu). Vorher Bild für Bild vergleichen, welche Kamera- und Objektwerte sich wirklich ändern.
+
+## Gemessen (RTX 3090, 0,22 pro Stunde, drei Blender nebeneinander)
+
+| Szene | Abtastungen | Zeit je Bild |
+|---|---|---|
+| Autobahn, Bahnhof, Schulhof, Garage | 32 bis 56 | rund 2,0 s |
+| Stollen mit Stahlfässern | 48 | rund 2,8 s |
+| Stolleneingang mit Menschenmenge | 40 | rund 2,7 s |
+
+Das ganze Kriegs-Video (3273 Bilder in 1080 × 1920 mit 50 Bildern je Sekunde) hat so gut zwei Stunden gerechnet. Danach kommen noch rund 30 bis 40 Minuten für Rauschfilter, Textebene und Schnitt dazu. Seit dem 23.12.2026 abends ist der Rauschfilter dreimal so schnell, damit bleiben etwa 15 bis 20 Minuten.
+
+Beim Kriegs-Video ist nach dem Filter eine einzelne Aufnahme der Textebene gescheitert („Unable to capture screenshot“), und der zweite Versuch musste den ganzen Filter wiederholen. Deshalb gilt jetzt: Die Textebene kommt vor dem Filter, ein misslungenes Textbild wird mit neuem Browser wiederholt (`kit/textebene.mjs`), und fertig gefilterte Bilder gelten nach einem Abbruch weiter. Liegt nur der Rohfilm ohne Text vor, macht `kit/rohfilm_fertig.py` daraus in einem Durchgang das fertige Video (Filter, Textebene, Schnitt, Ton).

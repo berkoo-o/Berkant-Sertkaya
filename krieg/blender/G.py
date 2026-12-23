@@ -42,7 +42,7 @@ def build(w, h, spp):
             for o in TO: o.location = (o.location.x, ty, 2.12 - .066 * math.sin(th) ** 2); o.rotation_euler = (-th, 0, 0)
             for l, k, p in HL: l.energy = 26 * dr; zur_kamera(k, p, cam, .42)
         if T_('garage'):
-            g = .35 * ss(35.60, 35.63, t) - .30 * ss(35.65, 35.68, t) + .95 * ss(35.71, 35.78, t)
+            g = 1.10 * ss(35.60, 35.70, t) - .10 * ss(35.72, 35.90, t)   # Neonröhren gehen sauber an, ohne Flackern
             for o in GL: o.data.energy = 60 * g * dr
             gw.inputs[1].default_value = 5. * g * dr
         if T_('tuer'):
@@ -52,7 +52,7 @@ def build(w, h, spp):
                 for o in B: o.location.x = -q * (1.17 + v)
         if T_('gang'): g = ss(36.2, 36.4, t) * (1 - ss(38.4, 38.8, t)); gl.data.energy = 150 * g; sl.inputs[1].default_value = 5. * g
         if T_('tresor'):
-            for i, (o, n, L_) in enumerate(ZO): t0 = 37.45 + .11 * i; g = (.5 * ss(t0, t0 + .03, t) - .42 * ss(t0 + .05, t0 + .08, t) + .92 * ss(t0 + .11, t0 + .17, t)) * (1 - ss(40.12, 40.5, t)); o.data.energy = 23 * L_ * g * (1 - .45 * ss(38.7, 39.3, t)) * (1, 1, 1, .9, .7, .4, .06)[i]; n.inputs[1].default_value = (6., 6., 6., 5., 3.5, 1.8, .5)[i] * g
+            for i, (o, n, L_) in enumerate(ZO): t0 = 37.45 + .11 * i; g = (1.12 * ss(t0, t0 + .10, t) - .12 * ss(t0 + .12, t0 + .34, t)) * (1 - ss(40.12, 40.5, t)); o.data.energy = 23 * L_ * g * (1 - .45 * ss(38.7, 39.3, t)) * (1, 1, 1, .9, .7, .4, .06)[i]; n.inputs[1].default_value = (6., 6., 6., 5., 3.5, 1.8, .5)[i] * g
         if T_('karton'):
             for o, rz, w_, v in KL: o.rotation_euler = (math.radians(w_) * s5(38.90 + v, 39.34 + v, t), 0, rz)
             deckel_auf(dk, sk, (0, YD, .004), t, 39.40, 39.90); kl.data.energy = 70 * ss(37.9, 38.3, t) * (1 - ss(40.12, 40.5, t))

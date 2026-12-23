@@ -1,8 +1,14 @@
 # S1 „Landung“ (0 … S1_AUS) und ihr Vorlauf (LOOP … ENDE): Er läuft am Schluss im Filmbild von Szene F, das letzte Bild geht nahtlos in das erste über
 from autobahn import *
 TD = 2.0; DP = (-.90, .95, 0.)
+def wolkenrand(mittel=.22):
+    """Schleierwolken laufen zum Horizont in ein gleichmäßiges Mittel aus; darunter hatte das Wolkenmuster feine senkrechte Streifen mit harter Oberkante"""
+    nt = bpy.context.scene.world.node_tree; N, L = nt.nodes, nt.links; mx = next(n for n in N if n.type == 'MIX'); q = mx.inputs[0].links[0].from_socket; sp = next(n for n in N if n.type == 'SEPXYZ')
+    mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs['From Min'].default_value = .064; mr.inputs['From Max'].default_value = .115; L.new(sp.outputs[2], mr.inputs['Value'])
+    v = N.new('ShaderNodeMix'); v.name = 'wolkenrand'; v.data_type = 'FLOAT'; v.inputs[2].default_value = mittel; L.new(mr.outputs[0], v.inputs[0]); L.new(q, v.inputs[3]); L.new(v.outputs[0], mx.inputs[0])
 def build(w, h, spp):
     s = reset(w, h, spp, 25); s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 24; W = landschaft(s, 7.5, -31., [DP]); su, R1 = W.su, np.random.default_rng(12); DK, SK = W.D[0]
+    wolkenrand()
     T = tafel([('P', 2.12, 1.00, 1.42), ('1000 m', 1.08, 2.28, .80)], 5.2, 3.0, 1); T.location = (18.4, 62, 0); T.rotation_euler = (0, 0, -.10); ns = box('notruf', (.42, .42, 1.75), (13.6, 34, .87), mat('notruf', '#f08a12', .4, coat=.5), .08); ns.rotation_euler = (0, 0, .1)
     pm = planke_netz(); n = 62; K = [kopie(pm, (0, 6 + 4 * i, 0), 0, 1, 'planke') for i in range(n)]; huelsen([6 + 4 * i + d for i in range(n) for d in (-1, 1)]); ZR = [(R1.uniform(-.22, .22), R1.uniform(-.5, .5), R1.uniform(.86, 1.14)) for _ in K]
     C = {k: auto_netz(*k) for k in (('#b4231e', 'kombi'), ('#e8ebee', 'limo'), ('#2f5f9e', 'klein'))}; V = [(kopie(C[k], (0, 0, 0)), x, ri, y, v) for k, x, ri, y, v in ((('#b4231e', 'kombi'), -4.35, -1, 31., 43.), (('#e8ebee', 'limo'), -8.05, -1, 15., 38.), (('#2f5f9e', 'klein'), -8.05, -1, -38., 36.), (('#e8ebee', 'limo'), 4.5, 1, 62., 40.))]
@@ -27,7 +33,7 @@ def build(w, h, spp):
         ff = lerp(lerp(45., 60., s5(.15, .9, t)), max(5., y - 6 - P.y), s5(1.2, 1.7, t)); ff = lerp(ff, .8, s5(2.35, 2.6, t)); cam.data.dof.focus_distance = max(.6, ff)
         lampen(W, t, cam, lambda y_: 1.18 + (1 - y_ / 340) * .55); deckel_bewegung(DK, SK, DP, 0., 5., 6.)
         lp_ = J.matrix_basis @ Vector((0, -5.55, .98)); d = (cam.location - lp_).length; vor = lp_.y > cam.location.y + 2
-        for i, (o, v_, st) in enumerate(G): zur_kamera(o, lp_ + (cam.location - lp_).normalized() * .8, cam, (.55 + d * .020, 1.9 + d * .055)[i] if vor else .001); v_.inputs[1].default_value = st * (1 if vor else 0) * (lerp(.55, 1., ss(4, 60, d)) if i == 0 else ss(12, 48, d))
+        for i, (o, v_, st) in enumerate(G): zur_kamera(o, lp_ + (cam.location - lp_).normalized() * (.8 - .08 * i), cam, (.55 + d * .020, 1.9 + d * .055)[i] if vor else .001); v_.inputs[1].default_value = st * (1 if vor else 0) * (lerp(.55, 1., ss(4, 60, d)) if i == 0 else ss(12, 48, d))
         for o, d_, f_, q, t0, sc, ro in RA:
             u = t - t0; yk = jy(t0) + 1.35
             if u <= 0: o.location = (0, 0, -50); d_.inputs[1].default_value = 0; continue
