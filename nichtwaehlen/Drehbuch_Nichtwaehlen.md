@@ -15,6 +15,8 @@ Diese Fassung ersetzt das alte Video in `wahljahr/`. Statt fünf Termine aufzuz�
 
 ## Drei Stile zur Auswahl
 
+**Stand 24.12.2026: Diese drei Stile hat der Nutzer abgelehnt („Styl gefallen mir nicht“). Sprechertext und Stimme bleiben. Neu im Bau als Standbilder: A „Der Blitzer“ (nasse Straße bei Nacht vor dem Wahllokal, die Säule blitzt den Passanten, der nicht wählt), B „Der Brief“ (gelber Strafbrief schießt durch den Briefschlitz einer Haustür), C „Die Stadt um 18 Uhr“ (detailreiche Miniaturstadt, Strafzettel regnen auf die hellen Fenster). Objekttabelle, Szenenplan und Prompts unten werden nach der Wahl angepasst.**
+
 1. **Das Sofa:** Der Nichtwähler sitzt auf einem roten Sofa, ein übergroßer Strafzettel kracht ins Wohnzimmer, dann fallen die Wände um, und das Sofa steht in der australischen Wüste.
 2. **Die Kugelbahn:** Jede Stimme ist eine weiße Keramikkugel, die über Messingschienen rollt. Die Weiche springt auf „ZU HAUSE“, die Kugel fällt in eine alte Registrierkasse.
 3. **Die Hängebrücke:** Jede Stimme ist ein Brett, und genau eines fehlt. An der Lücke pendelt ein Preisschild.
