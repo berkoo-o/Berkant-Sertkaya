@@ -163,7 +163,7 @@ async function openPage(query) {
 // ---------- 5. fertige Videos hochladen, damit Claude sie prüfen und aufs Handy schicken kann (nach jeder Fassung) ----------
 // render.json: "upload": [Endungen der Dateien, die hochgeladen werden], z. B. ["_mit_Musik"]
 function uploadNow(files, label) {
-  if (!cfg.upload || !cfg.upload.length) return;
+  if (!cfg.upload || !cfg.upload.length || process.env.FUNCTION_KEIN_UPLOAD) return;   // ein gemieteter Rechner hat keinen Zugang zu GitHub
   const up = files.filter(f => f.endsWith('.mp4') && cfg.upload.some(sfx => f.endsWith(sfx + '.mp4')));
   if (!up.length) return;
   const dest = path.join(ROOT, folder);

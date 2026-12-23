@@ -2,6 +2,8 @@
 //   "blender": { "cwd": "konto/blender", "pattern": "f%04d.png", "procs": 2, "env": { "FPS": "50" },
 //                "cmds": [["voll50.py", "8", "{OUT}", "0", "400"], …], "overlay": { "script": "konto/ov.mjs", "scene": "V" } }
 //   optional "nachlauf": [["loop_einsetzen.py", "{OUT}"], …] = Python-Schritte, wenn alle Bilder da sind (z. B. Anfang des Videos in ein Filmbild einsetzen)
+//   optional "stark": {"breite": 1080, "spp": 32, "procs": 3} = Einstellungen für einen gemieteten Rechner (kit/mietrechner.sh setzt FUNCTION_STARK=1;
+//   FUNCTION_BREITE, FUNCTION_SPP und FUNCTION_PROCS überschreiben alles; gilt für Aufrufe mit „anim <breite> <abtastungen>“)
 //   optional "filter": 3 = Zeitfilter gegen Restrauschen über 3 Nachbarbilder je Seite (kit/zeitfilter.py, Video als Schleife)
 // Ändert sich später etwas, werden nur die Abschnitte neu gerendert, deren Szene sich wirklich geändert hat (Fingerabdruck je Eintrag in
 // "cmds": das Skript, alles, was es importiert, und die Datendateien, die darin vorkommen; die beiden Zahlen nach "{OUT}" sind erstes Bild und Endbild).
@@ -78,8 +80,14 @@ function abschnitte(cwd, cmds, env, createHash) {
   });
 }
 
+function staerke(B) {   // Bildgröße, Abtastungen und Zahl der Blender für diesen Rechner
+  const S = process.env.FUNCTION_STARK ? B.stark || {} : {}, b = +process.env.FUNCTION_BREITE || S.breite, s = +process.env.FUNCTION_SPP || S.spp, p = +process.env.FUNCTION_PROCS || S.procs;
+  const um = c => { const i = c.indexOf('anim'); if (i < 0) return c; const n = c.slice(); if (b) n[i + 1] = String(b); if (s) n[i + 2] = String(s); return n; };
+  return {...B, procs: p || B.procs, cmds: B.cmds.map(um), nachlauf: B.nachlauf && B.nachlauf.map(um)};
+}
+
 export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, uploadNow}) {
-  const B = cfg.blender, job = cfg.jobs[0], N = job.frames, FPS = cfg.fps, cwd = path.join(ROOT, B.cwd);
+  const B = staerke(cfg.blender), job = cfg.jobs[0], N = job.frames, FPS = cfg.fps, cwd = path.join(ROOT, B.cwd);
   const outs = job.audio.map(a => path.join(OUT, job.name + (a.suffix || '') + '.mp4'));
   const quellen = [...fs.readdirSync(cwd).filter(f => /\.(py|json|np[yz])$/.test(f)).map(f => path.join(cwd, f)), path.join(ROOT, folder, 'ov.html'), ...job.audio.map(a => path.join(ROOT, folder, a.file))];
   // Fingerabdruck der Quellen: ändert sich die Szene, werden alle Bilder neu gerendert

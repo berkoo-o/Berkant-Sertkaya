@@ -15,8 +15,8 @@ def reset(w=1080, h=1920, spp=32, fps=30):
     if os.environ.get('FUNCTION_GPU'):                      # auf dem PC mit der Grafikkarte (kit/blender_pc.mjs setzt CUDA oder OPTIX)
         P = bpy.context.preferences.addons['cycles'].preferences; P.compute_device_type = os.environ['FUNCTION_GPU']; P.refresh_devices()
         for d in P.devices: d.use = d.type == os.environ['FUNCTION_GPU']
-        c.device = 'GPU'; c.denoising_use_gpu = False
-    c.denoising_use_gpu = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+        c.device = 'GPU'
+    c.denoising_use_gpu = bool(os.environ.get('FUNCTION_OIDN_GPU')); c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 4; c.transparent_max_bounces = 14
     c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6
     c.seed = 7
