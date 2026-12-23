@@ -15,9 +15,14 @@ hit('schalter', 24.80, .30, .02, .3, 1.0, .2); hit('clicks', 24.84, .16, .02, .3
 sturz(27.02, 27.96, 28.40)
 
 # ---- Schulhof und Krankenhaus (27,96 … 34,30) ----
-lauf('schulhof', 28.5, 3.5, .070, 2.0, .5, .9, buf=amb); lauf('schulhof', 31.4, 2.7, .040, 9.0, .7, .5, f=420, buf=amb)
-wh(31.75, .20, .62); lauf('explosion_tief', 31.45, 1.2, .030, 6.0, .4, .5, f=260); lampen([31.95 + .13 * i for i in range(8)], .20, 1.1, .88, 'switch'); lauf('flicker', 31.95, 1.0, .014, .0, .05, .5)
-sturz(33.42, 34.30, 34.74)
+lauf('bunkertuer', 27.98, .42, .030, 5.0, .05, .12, h=220)                                                    # Deckel über dem Schulhof gleitet zur Seite
+lauf('schulhof', 28.45, 4.35, .072, 2.0, .06, .45, buf=amb); lauf('schulhof', 32.45, .75, .040, 9.0, .15, .45, f=420, buf=amb)      # draußen; unter der Kante dumpf und weg
+hit('ball', 30.66, .10, .01, .24, .82, .1, f=2600); hit('ball', 32.43, .30, .004, .25, .92, .12)              # Fang, Aufprall in der Bildmitte
+wh(31.42, .16, .62); lauf('explosion_tief', 31.5, 2.2, .024, 6.0, .5, .25, f=260)
+for i, u in enumerate((31.90, 32.05, 32.17, 32.27, 32.36, 32.44, 32.50, 32.55, 32.60, 32.64, 32.67, 32.83)): hit('switch', u, .25 * .88 ** i, .02, .30, 1.08 + .03 * (i % 4), .2, p=(-.35, .35)[i % 2])
+lauf('flicker', 31.90, 1.0, .013, .0, .05, .5)
+hit('gully', 32.84, .22, .06, .30, .90, .2); lauf('bunkertuer', 33.00, .42, .036, 5.0, .05, .12, h=220)       # Luke im Mittelgang
+sturz(33.46, 34.30, 34.74)
 
 # ---- Doppelgarage und Geldbunker (34,30 … 40,80) ----
 lauf('garage', 35.55, 1.05, .085, 9.0, .05, .3); hit('garage', 36.46, .30, .08, .5, 1., .3); hit('schalter', 35.95, .16, .02, .25, 1.1, .2)

@@ -6,7 +6,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, sosfilt, resample
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); SR = 48000; T = 65.46; N = round(T * SR); TMP = tempfile.gettempdir(); fx = np.zeros((N, 2)); amb = np.zeros((N, 2))
 SCHNITT = [(65.26, 68.40, 0.0), (3.30, 60.46, 3.32), (60.46, 61.28, 60.62), (61.30, 63.30, 61.42), (63.30, 65.26, 63.50)]      # Take 2: von, bis, Stelle im Video (vor „Wir nicht.“ 0,14 s mehr Luft für das Tor)
-Q = {k: f'{D}/sfx/{k}.wav' for k in ('jet_echt', 'jet_whoosh_ki', 'reifen', 'gully', 'klank', 'explosion_tief', 'steine', 'schulhof', 'bahnsteig', 'zugtuer', 'bremse', 'garage', 'bunkertuer', 'stahltuer', 'tor_hall', 'projektor', 'schalter', 'fassdeckel')}
+Q = {k: f'{D}/sfx/{k}.wav' for k in ('jet_echt', 'jet_whoosh_ki', 'reifen', 'gully', 'klank', 'explosion_tief', 'steine', 'schulhof', 'bahnsteig', 'zugtuer', 'bremse', 'garage', 'bunkertuer', 'stahltuer', 'tor_hall', 'projektor', 'schalter', 'fassdeckel', 'ball')}
 Q |= {k: f'{R}/konto/sfx/{k}.48k.wav' for k in ('cabinet', 'door', 'gate', 'switch', 'vault', 'roll', 'coins')} | {k: f'{R}/kennzeichen/sfx/{k}.48k.wav' for k in ('rev_cymbal', 'power_up', 'flicker', 'race_pass', 'paper', 'press', 'cloth')} | {k: f'{R}/wirecard/sfx/epidemic/{k}.48k.wav' for k in ('boom', 'safe_close', 'whoosh', 'door_close_heavy', 'music_displaced', 'clicks')}
 def dec(p, a=0., d=None): r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a)] + (['-t', str(d)] if d else []) + ['-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).astype(float).reshape(-1, 2)
 CA = {}
