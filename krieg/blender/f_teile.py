@@ -17,6 +17,9 @@ class Bau:
         V, L, G, I, S = (np.concatenate(q) for q in (s.V, s.L, s.G, s.I, s.S)); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel()); me.loops.add(len(L)); me.loops.foreach_set('vertex_index', L.astype(np.int32)); me.polygons.add(len(G)); me.polygons.foreach_set('loop_start', np.concatenate([[0], np.cumsum(G)[:-1]]).astype(np.int32))
         [me.materials.append(m) for m in s.M]; me.polygons.foreach_set('material_index', I.astype(np.int32)); me.polygons.foreach_set('use_smooth', S); me.update(calc_edges=True); me.validate(); return me
     def objekt(s, name): return link(bpy.data.objects.new(name, s.netz(name)))
+def sichern(f, **k):
+    """Datei erst unter eigenem Namen schreiben, dann umbenennen: zwei Rechnungen nebeneinander stören sich so nicht"""
+    x = f'{f}.{os.getpid()}.npz'; np.savez_compressed(x, **k); os.replace(x, f)
 def speicher(fn):
     """merkt sich die Zahlenfelder eines aufwendigen Baus in f_netze/ (fehlt der Ordner oder ändert sich der Bauplan, wird neu gerechnet)"""
     import functools, hashlib, inspect
@@ -25,7 +28,7 @@ def speicher(fn):
         key = hashlib.md5((inspect.getsource(fn) + repr(a) + repr(sorted(k.items()))).encode()).hexdigest()[:12]; f = f'{D}/f_netze/{fn.__name__}_{key}.npz'; B = Bau()
         if os.path.exists(f): z = np.load(f); B.V, B.L, B.G, B.I, B.S = [z['V']], [z['L']], [z['G']], [z['I']], [z['S']]
         else:
-            B = fn(*a, mats=list(range(len(mats))), **k); V, L, G, I, S = (np.concatenate(q) for q in (B.V, B.L, B.G, B.I, B.S)); I = np.array(B.M)[I]; B.V, B.L, B.G, B.I, B.S = [V.astype(np.float32)], [L.astype(np.int32)], [G.astype(np.int16)], [I.astype(np.int8)], [S]; os.makedirs(f'{D}/f_netze', exist_ok=True); np.savez_compressed(f, V=B.V[0], L=B.L[0], G=B.G[0], I=B.I[0], S=B.S[0])
+            B = fn(*a, mats=list(range(len(mats))), **k); V, L, G, I, S = (np.concatenate(q) for q in (B.V, B.L, B.G, B.I, B.S)); I = np.array(B.M)[I]; B.V, B.L, B.G, B.I, B.S = [V.astype(np.float32)], [L.astype(np.int32)], [G.astype(np.int16)], [I.astype(np.int8)], [S]; os.makedirs(f'{D}/f_netze', exist_ok=True); sichern(f, V=B.V[0], L=B.L[0], G=B.G[0], I=B.I[0], S=B.S[0])
         B.M = list(mats); return B.netz(fn.__name__)
     return h
 def rot3(rx=0., ry=0., rz=0.): return np.array(Euler((rx, ry, rz)).to_matrix())
@@ -434,7 +437,7 @@ def hand_netz(name='f_hand', h=.0016):
     """linke Hand von hinten gesehen: Daumen vor dem Film, Zeigefinger dahinter, die übrigen Finger locker gebeugt; Ursprung im Griffpunkt, Achsen wie die Welt bei gehobenem Arm"""
     f = f'{D}/f_netze/hand_{int(h * 1e5)}_a.npz'; W = W_REL; A = np.array; q = lambda p, l, d: A(p) + l * A(d) / np.linalg.norm(d)
     if os.path.exists(f): z = np.load(f); V, F, c, nag = z['V'].astype(float), z['F'], z['c'], z['nag']
-    else: V, F, c, nag = _hand_rechnen(h, W, A, q); os.makedirs(f'{D}/f_netze', exist_ok=True); np.savez_compressed(f, V=V.astype(np.float32), F=F.astype(np.int32), c=c.astype(np.float32), nag=nag)
+    else: V, F, c, nag = _hand_rechnen(h, W, A, q); os.makedirs(f'{D}/f_netze', exist_ok=True); sichern(f, V=V.astype(np.float32), F=F.astype(np.int32), c=c.astype(np.float32), nag=nag)
     m = M('hand', '#ffffff', .50); k = Kn(m)
     if not any(l.to_socket.name == 'Base Color' for l in k.L): k.L.new(k.attr('Col').outputs['Color'], k.b.inputs['Base Color']); k.b.inputs['Subsurface Weight'].default_value = .18; k.b.inputs['Subsurface Radius'].default_value = (.010, .004, .002); k.b.inputs['Subsurface Scale'].default_value = 1.; o_ = k.obj(); k.L.new(k.hub(k.rausch(o_, 900., 3), .12, .0006), k.b.inputs['Normal']); k.L.new(k.rech('MULTIPLY_ADD', k.attr('Nagel').outputs['Fac'], -.28, .52), k.b.inputs['Roughness'])
     B = Bau(); B.add(V, F, m); me = B.netz(name); ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype(np.float32).ravel()); a = me.attributes.new('Nagel', 'FLOAT', 'POINT'); a.data.foreach_set('value', nag.astype(np.float32)); return me
@@ -479,7 +482,7 @@ def randnummern():
     return np.asarray(im).astype(np.float32) / 255
 def agx_umkehren(B_, szene, n=14):
     """Szenenwerte, die nach der Ansichtsumwandlung (AgX samt Belichtung) wieder genau das Bild B_ (0 … 1, Zeile 0 oben) ergeben"""
-    h, w, _ = B_.shape; tmp = f'{D}/f_netze/agx.png'; os.makedirs(f'{D}/f_netze', exist_ok=True); r = szene.render.image_settings; alt = (r.file_format, r.color_mode, r.color_depth); r.file_format, r.color_mode, r.color_depth = 'PNG', 'RGB', '16'; im = bpy.data.images.new('agx', w, h, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; aus = bpy.data.images.new('agx2', 8, 8); lin = lambda v: np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); Y = np.clip(lin(B_), 2e-4, .985); X = np.clip(.18 * (Y / .18) ** 1.0, 1e-4, 8.); P = np.ones((h, w, 4), np.float32)
+    h, w, _ = B_.shape; tmp = f'{D}/f_netze/agx_{os.getpid()}.png'; os.makedirs(f'{D}/f_netze', exist_ok=True); r = szene.render.image_settings; alt = (r.file_format, r.color_mode, r.color_depth); r.file_format, r.color_mode, r.color_depth = 'PNG', 'RGB', '16'; im = bpy.data.images.new('agx', w, h, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; aus = bpy.data.images.new('agx2', 8, 8); lin = lambda v: np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); Y = np.clip(lin(B_), 2e-4, .985); X = np.clip(.18 * (Y / .18) ** 1.0, 1e-4, 8.); P = np.ones((h, w, 4), np.float32)
     def vor(X): P[..., :3] = X[::-1]; im.pixels.foreach_set(P.ravel()); im.update(); im.save_render(tmp, scene=szene); q = bpy.data.images.load(tmp, check_existing=False); q.colorspace_settings.name = 'Non-Color'; a = np.zeros(w * h * 4, np.float32); q.pixels.foreach_get(a); bpy.data.images.remove(q); return np.clip(lin(a.reshape(h, w, 4)[::-1, :, :3]), 1e-5, 1.)
     for i in range(n): Z_ = vor(X); X = np.clip(X * np.clip((Y / (1.02 - Y)) / (Z_ / (1.02 - Z_)), .25, 4.) ** .85, 1e-5, 30.)
     e = np.abs(np.sqrt(vor(X)) - np.sqrt(Y)); r.file_format, r.color_mode, r.color_depth = alt; bpy.data.images.remove(im); bpy.data.images.remove(aus); os.remove(tmp); return X.astype(np.float32), float(e.mean()), float(np.percentile(e, 99))
@@ -571,8 +574,8 @@ def vorplatz(m):
     B = Bau(); kasten(B, (4.7, 2.75, .30), (0, -1.21, -.162), m, .025, 2); return B.objekt('vorplatz')
 def vorplatz_mat():
     k = neu('vorplatz'); o = k.obj(); x, y, _ = k.xyz(o); a, c, f = k.rausch(o, 1.7, 5, .6), k.rausch(o, 7., 5, .6), k.rausch(o, 48., 4, .6); fa = k.misch(k.bereich(a, .32, .68), '#5f5c57', '#8b877f'); d = None
-    for q in (-1, 1): r = k.rech('SQRT', k.rech('ADD', k.rech('POWER', k.rech('SUBTRACT', x, q * TX), 2.), k.rech('POWER', k.rech('SUBTRACT', y, TY), 2.))); b = k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', r, 1.735)), .030, .008), k.bereich(c, .40, .55)); d = b if d is None else k.rech('MAXIMUM', d, b)
-    fa = k.misch(k.rech('MULTIPLY', d, .55), fa, '#b0aaa0'); nass = k.bereich(k.rech('MULTIPLY_ADD', c, .25, a), .60, .72); fa = k.misch(k.rech('MULTIPLY', nass, .6), fa, '#2b2926'); fu = k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', k.rech('ABSOLUTE', x), 1.18)), .010, .004); fa = k.misch(k.rech('MULTIPLY', fu, .8), fa, '#23211f'); mo = k.rech('MULTIPLY', k.bereich(k.rausch(o, 2.6, 6, .65), .56, .66), k.bereich(k.rech('ABSOLUTE', x), 1.4, 2.3)); fa = k.misch(mo, fa, '#46552a'); return k.setz(farbe=fa, rauh=k.rech('MULTIPLY_ADD', nass, -.55, .80), normal=k.hub(fu, -.8, .008, k.hub(f, .35, .004, k.hub(c, .3, .012))))
+    for q in (-1, 1): r = k.rech('SQRT', k.rech('ADD', k.rech('POWER', k.rech('SUBTRACT', x, q * TX), 2.), k.rech('POWER', k.rech('SUBTRACT', y, TY), 2.))); b = k.rech('MULTIPLY', k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', r, 1.735)), .020, .004), k.bereich(c, .40, .55)); d = b if d is None else k.rech('MAXIMUM', d, b)
+    fa = k.misch(k.rech('MULTIPLY', d, .24), fa, '#b0aaa0'); nass = k.bereich(k.rech('MULTIPLY_ADD', c, .25, a), .60, .72); fa = k.misch(k.rech('MULTIPLY', nass, .6), fa, '#2b2926'); fu = k.bereich(k.rech('ABSOLUTE', k.rech('SUBTRACT', k.rech('ABSOLUTE', x), 1.18)), .010, .004); fa = k.misch(k.rech('MULTIPLY', fu, .8), fa, '#23211f'); mo = k.rech('MULTIPLY', k.bereich(k.rausch(o, 2.6, 6, .65), .56, .66), k.bereich(k.rech('ABSOLUTE', x), 1.4, 2.3)); fa = k.misch(mo, fa, '#46552a'); return k.setz(farbe=fa, rauh=k.rech('MULTIPLY_ADD', nass, -.55, .80), normal=k.hub(fu, -.8, .008, k.hub(f, .35, .004, k.hub(c, .3, .012))))
 
 # ---------- p0: Haar aus Strähnen, Jacke mit Nähten ----------
 def _starr_teil(wer, von, nach, i, j): return _starr(punkte(wer, von)[i:j].astype(float), punkte(wer, nach)[i:j].astype(float))

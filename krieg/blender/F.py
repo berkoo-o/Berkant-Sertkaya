@@ -1,4 +1,5 @@
 # F: Stollentor im Schwarzwald, Lichter aus, Filmstreifen (49,96 … 65,46 s). Eine Fahrt: rückwärts aus dem Stollen, hinter die Wartenden, dicht hinter p0, in das mittlere Filmbild
+import hashlib
 from f_teile import *
 from f_teile import _daten, _mat, _netz, _r3
 from scipy.interpolate import CubicSpline
@@ -8,7 +9,7 @@ A, E = Z.F_AN, Z.F_AUS
 OHNE = os.environ.get('F_OHNE', '').split(',')                                       # zum schnellen Prüfen: wald, stollen, leute, kraut weglassen
 NL = 15; LY = [34.6 - 2.4 * i for i in range(NL)]                                    # Lampen: i = 0 tief im Berg … 14 am Tor
 T_AN = [50.00 + .90 * i / 14 for i in range(NL)]                                     # Lampe i springt an
-T_AUS = [54.34 + 2.06 * i / 13 for i in range(14)] + [57.68]                         # Lampe i geht aus; die letzte flackert ab 57,30
+T_AUS = [54.34 + .04 * i for i in range(8)] + [54.90 + .30 * i for i in range(6)] + [57.68]                         # Lampe i geht aus; die letzte flackert ab 57,30
 ZU0, ZU1 = 58.30, 60.47                                                              # Torflügel schwingen zu
 P0 = (0., -8.5)                                                                      # Hauptfigur (Blick zum Tor)
 HUB0, HUB1 = 61.16, 62.80                                                            # Arm mit dem Film hebt sich
@@ -101,8 +102,8 @@ def build(w, h, spp):
     s = reset(w, h, spp, 25); s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 24; vs = s.view_settings; BEL = .05; vs.exposure = BEL
     os.makedirs(f'{D}/f_netze', exist_ok=True); bim = []
     for i, f in enumerate(BILDER):      # Filmbilder so umrechnen, dass sie nach AgX wieder genau wie das Vorbild aussehen
-        q = f'{D}/f_netze/bild{i}.npz'; from PIL import Image
-        if not os.path.exists(q): X, e1, e2 = agx_umkehren(np.asarray(Image.open(f'{D}/{f}').convert('RGB').resize((270, 480), Image.LANCZOS)).astype(float) / 255, s); print('Filmbild', f, 'Abweichung Mittel/99 %', round(e1, 4), round(e2, 4), flush=True); np.savez_compressed(q, X=X.astype(np.float16))
+        q = f"{D}/f_netze/bild{i}_{hashlib.md5(open(f'{D}/{f}', 'rb').read()).hexdigest()[:10]}.npz"; from PIL import Image
+        if not os.path.exists(q): X, e1, e2 = agx_umkehren(np.asarray(Image.open(f'{D}/{f}').convert('RGB').resize((270, 480), Image.LANCZOS)).astype(float) / 255, s); print('Filmbild', f, 'Abweichung Mittel/99 %', round(e1, 4), round(e2, 4), flush=True); sichern(q, X=X.astype(np.float16))
         X = np.load(q)['X'].astype(np.float32); im = bpy.data.images.new(f'filmbild{i}', 270, 480, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'; im.pixels.foreach_set(np.concatenate([X[::-1], np.ones((480, 270, 1), np.float32)], 2).ravel()); im.pack(); bim.append(im)
     su = himmel_f(); mov, vals = [], []; R_ = np.random.default_rng(8)
     # Portal, Tor, Tafel
@@ -122,8 +123,13 @@ def build(w, h, spp):
                     for d in (-.33, .33): f = kopie(fa, (q * (.97 + .30), y + d, z), (math.pi / 2 * -q) + R_.normal() * .06); f.pass_index = int(R_.integers(400))
     for i, y in enumerate(LY):
         o = kopie(lam, (0, y, 3.42)); LA.append(o); li = bpy.data.lights.new(f'lampe{i}', 'AREA'); li.shape = 'DISK' if y < 19 else 'RECTANGLE'; li.size = .40 if y < 19 else .5; li.size_y = 1.9; li.color = (1., .76, .50); li.energy = 0; k = link(bpy.data.objects.new(f'lampe{i}', li)); k.location = (0, y, 3.43); k.visible_camera = False; LI.append(li); vals += [(li, 'energy'), (o, 'color')]
+    cS = bpy.data.collections.new('stollenziel'); [cS.objects.link(o) for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in ('gewoelbe', 'sohle', 'blende', 'leitungen', 'k')]      # die hinteren 14 Lampen beleuchten nur den Stollen: draußen genügen vorderste Lampe und Torlicht, sonst flimmern Torflügel und Leute
+    for i in range(NL - 1): bpy.data.objects[f'lampe{i}'].light_linking.receiver_collection = cS
     va, vb, vh = stollendunst([fe, be, nb, gs, es, nu] + (leitungen.mats + [bpy.data.materials['regalkopf']] if 'stollen' not in OHNE else [])); hb = himmelsblende(); vals += [(q, 'default_value') for q in (va, vb, vh, hb)]
     hl = area('torlicht', (0, .9, 2.35), (0, -6.5, .9), 2.2, 0., (1., .69, .40), 2.0); hl.visible_camera = False; hl.visible_glossy = False; vals.append((hl.data, 'energy'))
+    cT = bpy.data.collections.new('ohnetor'); [cT.objects.link(o) for o in (TL, TRe)]
+    for q in cT.collection_objects: q.light_linking.link_state = 'EXCLUDE'
+    hl.light_linking.receiver_collection = cT; h2 = area('torlicht2', (0, .9, 2.35), (0, -6.5, .9), 2.2, 0., (1., .69, .40), 2.0); h2.visible_camera = h2.visible_glossy = False; licht_nur(h2, (TL, TRe), 'torziel'); vals.append((h2.data, 'energy'))      # die Flügel stehen dicht am Licht und bekommen deshalb weniger davon
     # Gelände und Pflanzen
     bm = boden_mat(); gitter('vorn', np.arange(-9, 9.01, .06), np.arange(-15, .19, .06), bm); hm = hang_mat(); gitter('hang', np.arange(-9, 9.01, .12), np.arange(-.18, 8.05, .12), hm, lambda x, y: (np.abs(x) < 4.4) & (y < .28)); gitter('hinten', np.arange(-60, 60.1, 1.), np.arange(8, 90, 1.), hm); vorplatz(vorplatz_mat()); B = Bau(); kasten(B, (3.52, .20, .05), (0, .10, -.018), me, .006, 2); [kasten(B, (.05, .012, .004), (x, .10, .0085), me, .001, 1) for x in np.arange(-1.70, 1.71, .10)]; B.objekt('schwelle'); B = Bau(); [kasten(B, (7.4, .22, .62), (q * 5.62, .17, -.21), mo, .004, 1) for q in (-1, 1)]; B.objekt('sockel'); bank((-3.05, -.62, .0), 0.)
     if 'wald' not in OHNE:
@@ -167,12 +173,14 @@ def build(w, h, spp):
     # Licht von oben: goldener Saum auf Köpfen und Schultern
     Mn = lambda *n: [o for o in bpy.data.objects if o.name.split('.')[0] in n]; leu = Mn('mensch', 'p0', 'p0_oberarm', 'p0_unterarm', 'p0_hand', 'p0_haar', 'film', 'ruck', 'ruck2', 'koffer')
     sa = area('saum', (0, 20., 12.4), (0, -7., 1.5), 7., 44000., (1., .55, .23), 2.5); licht_nur(sa, leu, 'saumziel'); schatten_nur(sa, leu, 'saumschatten'); vals.append((sa.data, 'energy')); we_ = area('weglicht', (0, 8.6, 14.6), (0, -7., 1.4), 5.5, 9000., (1., .56, .24), 2.5); licht_nur(we_, Mn('vorn', 'vorplatz', 'bank', 'gras0s', 'gras1s', 'gras2s'), 'wegziel'); area('fuell', (0, -19, 9), (0, -2, 2), 12., 640., (.56, .70, 1.), 7.)
-    dunst_f(su, 150., 18., (.20, .24, .32), (1.10, .58, .24), [m.name for m in (fe, be, nb, gs, es, nu, fm, ri_)] + ['himmelsblende', 'kabelschwarz', 'kabelgrau', 'zink', 'staub', 'regalkopf'] + [f'staubwolke{i}' for i in range(5)] + ['lampe_innen', 'lampe_glas', 'lampe_dunkel'] + [q[0].name for q in mb]); cam = camera(LENS_A, 2.8); mov.append(cam); vals += [(cam.data, 'lens'), (cam.data.dof, 'aperture_fstop'), (cam.data.dof, 'focus_distance'), (vs, 'exposure')]
+    dunst_f(su, 150., 18., (.20, .24, .32), (1.10, .58, .24), [m.name for m in (fe, be, nb, gs, es, nu, fm, ri_)] + ['himmelsblende', 'kabelschwarz', 'kabelgrau', 'zink', 'staub', 'regalkopf'] + [f'staubwolke{i}' for i in range(5)] + ['lampe_innen', 'lampe_glas', 'lampe_dunkel'] + [q[0].name for q in mb])
+    for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'      # der Dunst leuchtet nur fürs Auge: sonst hält Cycles Wald, Mauer und Boden für Lampen, und die echten Lampen flimmern
+    cam = camera(LENS_A, 2.8); mov.append(cam); vals += [(cam.data, 'lens'), (cam.data.dof, 'aperture_fstop'), (cam.data.dof, 'focus_distance'), (vs, 'exposure')]
     def pose(t):
         s.cycles.denoising_prefilter = os.environ.get('F_VORFILTER', 'ACCURATE')      # mit 'FAST' (run.py) körnt die starke Unschärfe hinter dem Film sichtbar
         p, wi, gi, L, fs, fo = kamera(t); blick(cam, p, wi, gi); cam.data.lens = L; cam.data.dof.aperture_fstop = fs; cam.data.dof.focus_distance = fo
         for i in range(NL): v = an(i, t); LI[i].energy = 120. * v; LA[i].color = (v, 0, 0, 1)
-        va.default_value = 60. if t < T_AN[0] else (np.interp(t, T_AN, LY) if t < T_AN[-1] else -5. + (LY[-1] + 5) * (1 - s5(T_AN[-1], T_AN[-1] + .15, t))); vb.default_value = float(np.interp(t, T_AUS, LY)) if t > T_AUS[0] else 60. - (60. - LY[0]) * s5(T_AUS[0] - .1, T_AUS[0], t); vh.default_value = 1. if t < 57.28 else flacker(t); hb.default_value = 1 - s5(50.80, 51.10, t); hl.data.energy = 500. * (.45 * an(14, t) + .25 * an(13, t) + .18 * an(12, t) + .12 * an(11, t))
+        va.default_value = 60. if t < T_AN[0] else (np.interp(t, T_AN, LY) if t < T_AN[-1] else -5. + (LY[-1] + 5) * (1 - s5(T_AN[-1], T_AN[-1] + .15, t))); vb.default_value = float(np.interp(t, T_AUS, LY)) if t > T_AUS[0] else 60. - (60. - LY[0]) * s5(T_AUS[0] - .1, T_AUS[0], t); vh.default_value = 1. if t < 57.28 else flacker(t); hb.default_value = 1 - s5(50.80, 51.10, t); hl.data.energy = 500. * (.45 * an(14, t) + .25 * an(13, t) + .18 * an(12, t) + .12 * an(11, t)); h2.data.energy = .36 * hl.data.energy
         sa.data.energy = 44000. * (1 - .74 * s5(60.75, 61.55, t)); wt = math.radians(tor(t)); TL.rotation_euler.z = -wt; TRe.rotation_euler.z = wt; vs.exposure = lerp(-10., BEL, s5(49.96, 50.02, t))
         zu = zucken(t); _, R0, T0 = p0_welt(t); W0 = Matrix(np.block([[R0, T0[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]]).tolist()); p0.rotation_quaternion = hr.rotation_quaternion = W0.to_quaternion()
         for j, (o, rz, K) in enumerate(LE):
