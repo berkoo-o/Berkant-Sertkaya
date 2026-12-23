@@ -90,7 +90,7 @@ function staerke(B) {   // Bildgröße, Abtastungen und Zahl der Blender für di
 export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, uploadNow}) {
   const B = staerke(cfg.blender), job = cfg.jobs[0], N = job.frames, FPS = cfg.fps, cwd = path.join(ROOT, B.cwd);
   const outs = job.audio.map(a => path.join(OUT, job.name + (a.suffix || '') + '.mp4'));
-  const quellen = [...fs.readdirSync(cwd).filter(f => /\.(py|json|np[yz])$/.test(f)).map(f => path.join(cwd, f)), path.join(ROOT, folder, 'ov.html'), ...job.audio.map(a => path.join(ROOT, folder, a.file))];
+  const quellen = [...fs.readdirSync(cwd).filter(f => /\.(py|json|np[yz])$/.test(f)).map(f => path.join(cwd, f)), path.join(ROOT, folder, 'ov.html'), ...job.audio.map(a => path.join(ROOT, folder, a.file))].filter(f => !process.env.FUNCTION_NUR || fs.existsSync(f));   // für einzelne Szenen darf der Ton noch fehlen
   // Fingerabdruck der Quellen: ändert sich die Szene, werden alle Bilder neu gerendert
   const {createHash} = await import('node:crypto'); const h = createHash('sha1'); for (const q of quellen.filter(q => q.startsWith(cwd))) h.update(fs.readFileSync(q)); h.update(JSON.stringify(B.cmds)); if (B.nachlauf) h.update(JSON.stringify(B.nachlauf)); const szene = h.digest('hex').slice(0, 10);
   const h2 = createHash('sha1'); for (const q of quellen) h2.update(fs.readFileSync(q)); h2.update(String(B.filter || 0)); const alles = h2.digest('hex') + szene;
