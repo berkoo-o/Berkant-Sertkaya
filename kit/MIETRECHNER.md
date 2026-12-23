@@ -31,6 +31,10 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 - Eine Datendatei, die in keinem Modul genannt wird, zählt für alle Szenen.
 - Sind nur einzelne Bilder betroffen, hilft in `render.json` unter `blender`: `"gleich": {neuer Abdruck: alter Abdruck}` (alte Bilder gelten weiter) und `"neu": {neuer Abdruck: [[793, 853]]}` (nur diese Bilder neu). Vorher Bild für Bild vergleichen, welche Kamera- und Objektwerte sich wirklich ändern.
 
+## Kosten beim Kriegs-Video
+
+Ein Rechner (RTX 3090, 0,22 $ pro Stunde), 23.12.2026 von 17:39 bis 22:01 Uhr, zusammen knapp 1 $. Danach gelöscht, es läuft nichts mehr. Guthaben danach 14,02 $.
+
 ## Gemessen (RTX 3090, 0,22 pro Stunde, drei Blender nebeneinander)
 
 | Szene | Abtastungen | Zeit je Bild |
