@@ -297,5 +297,7 @@ Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
 | Ton mischen | im Videoordner `python3 audio_*.py` (nutzt `kit/mix.py`) |
 | PC-Auftrag | `pc-auftrag.json` mit `{"title", "folder", "task": "render"}`, mehrere Videos mit `"queue"`, anhalten mit `"pause"`. Einstellungen in `<ordner>/render.json` (60 fps, x264 CRF 14, Ton AAC 320 kbit/s) |
 | Auf den PC-Render warten | `git fetch` in einer Schleife, bis ein Commit „PC-Render: …“ kommt. Danach Länge, Bildzahl, Lautheit (`ffmpeg -af ebur128`) und Kontaktbogen prüfen, „nur Effekte“ aus `mix_*_fx.flac` dazumuxen. |
+| Fertiges Video prüfen (rund eine Minute) | `bash kit/film_pruefen.sh <video.mp4> <arbeitsordner>`: Länge, Bilder, Lautheit, Lichtaussetzer, Kontaktbögen und die Nahtstelle des Loops |
+| Einzelne Bilder im fertigen Video austauschen | `python3 kit/bilder_ersetzen.py <fertig.mp4> <aus.mp4> <neue Bilder fNNNN.png> <Textebene oNNNN.png>`; einen kurzen Lichtaussetzer rechnet `kit/bildfix.py` aus den Nachbarbildern weg |
 | Rendern auf einem gemieteten Rechner (Runpod, seit 23.12.2026) | Anleitung mit allen Entscheidungen des Nutzers in `kit/MIETRECHNER.md`. Kurz: nur private Anbieter, höchstens 0,34 pro Stunde, Karte und Preis vorher nennen und auf das Ja warten, alle Befehle in eine Freigabe bündeln, Skript `kit/mietrechner.sh` (`einrichten`, `probe`, `teil`, `ansehen`, `rendern`, `wache`). Danach das Video abholen, prüfen und den Rechner **löschen**. |
 | Git | Nur auf `claude/nice-galileo-neyrpn` pushen, `kit/__pycache__` nie committen, `sfx/`-Ordner nie committen. |

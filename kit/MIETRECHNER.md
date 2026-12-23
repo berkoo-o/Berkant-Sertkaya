@@ -22,7 +22,8 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 3. `teil <ordner> S1,U,…`: Szenen, die schon fertig sind, in Endqualität rendern, während an den anderen noch gearbeitet wird.
 4. `ansehen <ordner>`: Stand, Protokoll und kleine Bilder unter dem geheimen Pfad ansehen (nur lesen, braucht keine Freigabe). Der Pfad steht nie im Projekt.
 5. Neuen Stand holen (`einrichten`), dann `rendern <ordner>`. Das fertige Video liegt in Teilen zu 45 MB mit Prüfsummen zum Abholen bereit.
-6. Über Nacht geht das in einem einzigen, vorher genannten Befehl: auf `teil` warten, Stand einmal holen, `rendern`, dazu der Film ohne Text für spätere Korrekturen, eine Stunde Zeit zum Abholen, abschalten.
+6. Das abgeholte Video prüfen: `bash kit/film_pruefen.sh <video.mp4> <arbeitsordner>`. Einzelne Bilder tauscht `kit/bilder_ersetzen.py` aus, ohne dass der Rechner noch laufen muss.
+7. Über Nacht geht das in einem einzigen, vorher genannten Befehl: auf `teil` warten, Stand einmal holen, `rendern`, dazu der Film ohne Text für spätere Korrekturen, eine Stunde Zeit zum Abholen, abschalten.
 
 ## Nur neu rendern, was sich geändert hat
 
