@@ -1,7 +1,7 @@
 # S2 „Flugplatz, Gullydeckel, Sprengung, 6.000 Sperren, Sturz“ (S1_AUS … S2_AUS). Blick dem Jet hinterher, der gerade über die Kamera gerollt ist; dasselbe goldene Gegenlicht wie in S1.
 from s2_teile import *
 from wege import hermite
-DP = (0., 2., 0.); STECKT = 1; A, E = S1_AUS, S2_AUS; TB = 14.17          # TB = Zündung auf „sprengen“
+DP = (0., 2., 0.); STECKT = int(__import__('os').environ.get('STECKT', 1)); A, E = S1_AUS, S2_AUS; TB = 14.17          # TB = Zündung auf „sprengen“
 def tau(t):
     """Zeit nach der Zündung: Knall, kurzes Schweben, dann läuft alles rückwärts wieder an seinen Platz (nie passiert)"""
     if t <= TB or t >= TB + 1.22: return 0.
