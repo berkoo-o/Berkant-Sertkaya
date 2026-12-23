@@ -12,19 +12,19 @@ Stand: 23.12.2026 · 65,5 Sekunden · 1080 × 1920 · Stil 1 „Goldene Stunde�
 | 0 Autobahn | **Kampfjet**, 19 Meter lang, frei gestaltet, ohne Hoheitszeichen | setzt mit Reifenqualm auf und rollt über die Kamera hinweg | 1984 gab es bei der NATO-Übung auf der A 29 416 Landungen |
 | 0 Autobahn | roter Kombi, weiße Limousine, Kleinwagen, Bäume, Gras | normaler Verkehr, der vor der Landung aus dem Bild fährt | zeigt, dass es eine ganz normale Autobahn ist |
 | 0 Autobahn | Landelampen, fahrbarer Kontrollturm, Tankwagen, abgestellte Jets | Lampen gehen in einer Welle an, die Kamera steigt mit dem Kran auf | die auffällig großen Parkplätze waren Stellplätze für Flugzeuge |
-| −1 Schacht | **Gullydeckel** aus Eisen | Schraube dreht sich heraus, Deckel gleitet zur Seite | darunter liegt ein leerer Schacht |
-| −1 Schacht | **Straße** aus Betonplatten | bricht zu einem Krater ein und läuft dann rückwärts wieder zusammen | so sollte die eigene Straße gesperrt werden, passiert ist es nie |
-| −2 U-Bahnhof | **gelber Zug**, Bahnsteig, Neonlicht, Figur mit Handy, Zugzielanzeige | der Zug fährt ein, die Anzeige springt von „3 Minuten“ auf „14 Tage“ | der Bahnhof Pankstraße in Berlin wurde zugleich als Atombunker gebaut |
-| −2 U-Bahnhof | **Menschenmenge** und eine einzige Toilette mit Vorhang | nach jeder Säule stehen mehr Menschen da, die Schlange reicht über den ganzen Bahnsteig | 3.339 Plätze, zwei Wochen, rund 70 Toiletten |
-| −3 Schulhof | **Schulhof** mit rotem Ball, Kreidekästchen, Bänken und Bäumen | Kinder spielen, der Ball springt | oben ist alles normal |
-| −3 Krankenhaus | **unterirdisches Krankenhaus** mit langen Bettenreihen | die Kamera sinkt durch den aufgeschnittenen Boden, die Lampen gehen nacheinander an, alles ist leer | Rottenburg am Neckar, 384 Betten, nie in Betrieb |
-| −4 Garage | **Doppelgarage** mit Fahrrad, Winterreifen und Regal | die Tore fahren hoch, die Rückwand öffnet sich als Panzertür | so war die Einfahrt zum Bundesbank-Bunker in Cochem getarnt |
-| −4 Geldbunker | **braune Kartons** hinter Gittern, Geldbündel | die Kamera fährt durch die Reihen, ein Karton geht auf | rund 15 Milliarden Mark Ersatzgeld in gut 18.000 Kartons |
-| −5 Stollen | **Stahlfässer** in zweistöckigen Regalen, Filmrolle | Lampen gehen an, ein Fass öffnet sich, der Film läuft heraus, der Deckel schließt sich über der Kamera | über 1,3 Milliarden Bilder deutscher Geschichte, haltbar für 500 Jahre |
+| 0 Schacht | **Gullydeckel** aus Eisen | Schraube dreht sich heraus, Deckel gleitet zur Seite | darunter liegt ein leerer Schacht |
+| 0 Schacht | **Straße** aus Betonplatten | bricht zu einem Krater ein und läuft dann rückwärts wieder zusammen | so sollte die eigene Straße gesperrt werden, passiert ist es nie |
+| −1 U-Bahnhof | **gelber Zug**, Bahnsteig, Neonlicht, Figur mit Handy, Zugzielanzeige | der Zug fährt ein, die Anzeige springt von „3 Minuten“ auf „14 Tage“ | der Bahnhof Pankstraße in Berlin wurde zugleich als Atombunker gebaut |
+| −1 U-Bahnhof | **Menschenmenge** und eine einzige Toilette mit Vorhang | nach jeder Säule stehen mehr Menschen da, die Schlange reicht über den ganzen Bahnsteig | 3.339 Plätze, zwei Wochen, rund 70 Toiletten |
+| −2 Schulhof | **Schulhof** mit rotem Ball, Kreidekästchen, Bänken und Bäumen | Kinder spielen, der Ball springt | oben ist alles normal |
+| −2 Krankenhaus | **unterirdisches Krankenhaus** mit langen Bettenreihen | die Kamera sinkt durch den aufgeschnittenen Boden, die Lampen gehen nacheinander an, alles ist leer | Rottenburg am Neckar, 384 Betten, nie in Betrieb |
+| −3 Garage | **Doppelgarage** mit Fahrrad, Winterreifen und Regal | die Tore fahren hoch, die Rückwand öffnet sich als Panzertür | so war die Einfahrt zum Bundesbank-Bunker in Cochem getarnt |
+| −3 Geldbunker | **braune Kartons** hinter Gittern, Geldbündel | die Kamera fährt durch die Reihen, ein Karton geht auf | rund 15 Milliarden Mark Ersatzgeld in gut 18.000 Kartons |
+| −4 Stollen | **Stahlfässer** in zweistöckigen Regalen, Filmrolle | Lampen gehen an, ein Fass öffnet sich, der Film läuft heraus, der Deckel schließt sich über der Kamera | über 1,3 Milliarden Bilder deutscher Geschichte, haltbar für 500 Jahre |
 | Schluss | **Stollentor** im Abendlicht, davor ganz normale Menschen | die Lampen im Stollen erlöschen, während die Zahl von 579 auf 0 fällt; das Tor schlägt zu, die Menschen bleiben draußen | 579 Schutzräume, keiner einsatzbereit |
 | Schluss | **Filmstreifen** in der Hand einer Figur | sie hält ihn gegen die Sonne, die Kamera fliegt in das kleine Bild hinein | auf dem Bild ist die Autobahn vom Anfang, das Video beginnt unbemerkt von vorn |
 | überall | **Betonrohr** zwischen den Etagen | die Kamera fällt hindurch, unten schiebt sich ein Deckel auf | macht die Übergänge unsichtbar |
-| überall | **Etagenanzeige** am linken Rand | ein roter Punkt wandert von 0 bis −5 | man sieht, wie weit es noch nach unten geht |
+| überall | **Etagenanzeige** am rechten Rand | ein roter Punkt wandert von 0 bis −4 | man sieht, wie weit es noch nach unten geht |
 
 ## A Drei Hook-Varianten
 
@@ -47,17 +47,17 @@ Stand: 23.12.2026 · 65,5 Sekunden · 1080 × 1920 · Stil 1 „Goldene Stunde�
 |---|---|---|---|
 | 0,0–3,2 | Auf dieser Autobahn sind wirklich Kampfjets gelandet. | Autobahn im Abendlicht, Leitplanke springt heraus, Jet setzt auf „Kampfjets“ auf, rollt auf „gelandet“ über die Kamera | Titel |
 | 3,4–5,5 | Die Leitplanke war dafür nur gesteckt. | Blick zurück, ein Pfosten hebt sich in Nahaufnahme aus seiner Hülse | „nur gesteckt“ |
-| 5,6–9,4 | Und das ist erst das Erdgeschoss, das Wertvollste liegt ganz unten. | Kamera steigt mit dem Kran auf: Parkplätze voller Jets, Kontrollturm; dann schnell hinunter zum Deckel | 416 Landungen, A 29, 1984; Etagenanzeige läuft einmal bis −5 |
-| 9,4–14,9 | Auch dieser Gullydeckel ist keiner. Darunter liegt ein Schacht, um im Krieg die eigene Straße zu sprengen. | Deckel öffnet sich, leerer Schacht, Straße bricht ein | −1 |
+| 5,6–9,4 | Und das ist erst das Erdgeschoss, das Wertvollste liegt ganz unten. | Kamera steigt mit dem Kran auf: Parkplätze voller Jets, Kontrollturm; dann schnell hinunter zum Deckel | 416 Landungen, A 29, 1984; Etagenanzeige erscheint |
+| 9,4–14,9 | Auch dieser Gullydeckel ist keiner. Darunter liegt ein Schacht, um im Krieg die eigene Straße zu sprengen. | Deckel öffnet sich, leerer Schacht, Straße bricht ein | 0 |
 | 14,9–18,1 | Rund sechstausend Sperren waren in Westdeutschland vorbereitet. | Krater läuft rückwärts zusammen, Sturz in den Schacht | rund 6.000 Sperren |
-| 18,5–21,4 | Auf diesem Berliner Bahnsteig wartest du ein paar Minuten. | U-Bahnhof, eine Figur mit Handy, gelber Zug fährt ein | −2 |
+| 18,5–21,4 | Auf diesem Berliner Bahnsteig wartest du ein paar Minuten. | U-Bahnhof, eine Figur mit Handy, gelber Zug fährt ein | −1 |
 | 21,5–25,9 | Im Atomkrieg sollten hier über dreitausend Menschen warten, zwei Wochen lang. | nach jeder Säule stehen mehr Menschen da, Anzeige springt auf 14 Tage | 3.339 Menschen |
 | 26,4–27,9 | Fast fünfzig pro Toilette. | Fahrt an der Schlange entlang zur Toilette mit Vorhang | 1 Toilette für fast 50 |
-| 28,3–31,4 | Auf diesem Schulhof in Rottenburg ist gerade große Pause. | Schulhof von oben, dann Kinder, Ball, Schulhaus | −3 |
+| 28,3–31,4 | Auf diesem Schulhof in Rottenburg ist gerade große Pause. | Schulhof von oben, dann Kinder, Ball, Schulhaus | −2 |
 | 31,5–34,2 | Direkt darunter liegt ein ganzes Krankenhaus. | Kamera sinkt durch den aufgeschnittenen Boden, oben Kinder, unten leere Bettenreihen | 384 Betten, nie in Betrieb |
-| 34,2–37,7 | Und hinter dieser Doppelgarage an der Mosel lag ein geheimer Bunker, | Garage in der Dämmerung, Tore auf, Rückwand öffnet sich | −4 |
+| 34,2–37,7 | Und hinter dieser Doppelgarage an der Mosel lag ein geheimer Bunker, | Garage in der Dämmerung, Tore auf, Rückwand öffnet sich | −3 |
 | 37,8–40,3 | mit rund fünfzehn Milliarden Mark Ersatzgeld. | Kartonreihen hinter Gittern, ein Karton geht auf | 15 Milliarden Mark |
-| 40,6–49,8 | Und ganz unten, in einem Stollen im Schwarzwald, liegt unser Gedächtnis: über eine Milliarde Bilder auf Mikrofilm, in Stahlfässern für fünfhundert Jahre. | Stollen, Lampen gehen an, Fass öffnet sich, Film, Deckel schließt sich über der Kamera | −5; über 1 Milliarde Bilder |
+| 40,6–49,8 | Und ganz unten, in einem Stollen im Schwarzwald, liegt unser Gedächtnis: über eine Milliarde Bilder auf Mikrofilm, in Stahlfässern für fünfhundert Jahre. | Stollen, Lampen gehen an, Fass öffnet sich, Film, Deckel schließt sich über der Kamera | −4; über 1 Milliarde Bilder |
 | 50,2–51,5 | Und was ist mit uns? | aus dem Schwarz rückwärts aus dem Stollen hinaus, draußen stehen Menschen | – |
 | 51,8–58,0 | Von fünfhundertneunundsiebzig öffentlichen Schutzräumen ist kein einziger einsatzbereit, und neue sind nicht geplant. | Lampen im Stollen erlöschen eine nach der anderen | 579 → 0 |
 | 58,3–61,2 | Unsere Geschichte hat also einen Bunker. Wir nicht. | Tor schlägt auf „Wir nicht“ zu, Menschen stehen davor | – |
@@ -91,9 +91,9 @@ Gewählt ist Take 2 (`voice/take2.mp3`, lebendigerer Einstieg). Der letzte Satz 
 - S1 (0,0–2,7) Landung: Autobahn im Abendlicht, Leitplanke, Jet, Schnitt im Schwarz unter dem Rumpf
 - S2 (2,7–18,0) Flugplatz und Sperre: Pfosten, Kranfahrt über die Parkplätze, Deckel, Krater vor und zurück, Sturz in den Schacht
 - U (18,0–28,0) U-Bahnhof: Alltag, Menschenmenge, Schlange vor der Toilette
-- H (28,0–34,1) Schulhof und Krankenhaus: Pause oben, leere Bettenreihen direkt darunter
-- G (34,1–40,4) Garage und Geldbunker: Tore, Panzertür, Kartons
-- D (40,4–50,0) Stollen: Fässer, Film, Deckel schließt sich, Schwarz
+- H (28,0–34,3) Schulhof und Krankenhaus: Pause oben, leere Bettenreihen direkt darunter
+- G (34,3–40,8) Garage und Geldbunker: Tore, Panzertür, Kartons
+- D (40,8–50,0) Stollen: Fässer, Film, Deckel schließt sich, Schwarz
 - F (50,0–65,5) Stollentor im Abendlicht: Lampen erlöschen, Tor zu, Filmstreifen, Flug in das Filmbild
 
 ## F Higgsfield-Prompts
