@@ -124,7 +124,7 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
 
   // ---- Bilder: mehrere Blender nebeneinander; fehlt danach etwas, ein zweiter Versuch einzeln und zuletzt mit dem Prozessor ----
   const logF = path.join(OUT, 'blender.log'); fs.rmSync(logF, {force: true});
-  for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], [1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']]) {
+  for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], ...(gpu && process.env.FUNCTION_NUR_GPU ? [] : [[1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']])]) {   // auf dem gemieteten Rechner nie auf den Prozessor ausweichen
     let k0 = zahl(); if (k0 === M) break;
     if (hinweis) console.log('\n▶ ' + hinweis);
     console.log(`▶ ${job.name}: ${M - k0} von ${M} Bildern${nur.length ? ` (nur ${nur.join(', ')})` : ''} sind zu rendern. Du kannst das Fenster jederzeit schließen und später weitermachen.`);

@@ -100,7 +100,8 @@ webordner() {   # geheimer Ordner im Webserver (Port 8000), nur zum Abholen; set
 umgebung() {   # Einstellungen für render-pc.mjs und run.py
   [ -f "$P/$ORDNER/render.json" ] || stirb "erst einrichten: $P/$ORDNER/render.json fehlt"
   local k; k=$(kerne); export FUNCTION_VENV_PY=$PY FUNCTION_STARK=1 FUNCTION_KEIN_UPLOAD=1 FAEDEN=${FAEDEN:-$k}; FUNCTION_GPU=$(cat "$BASIS/gpu" 2> /dev/null); export FUNCTION_GPU
-  [ -n "$FUNCTION_GPU" ] && export FUNCTION_OIDN_GPU=1
+  [ -n "$FUNCTION_GPU" ] || [ -n "${OHNE_GPU:-}" ] || stirb 'keine geprüfte Grafikkarte, erst „einrichten“ erfolgreich abschließen'
+  [ -n "$FUNCTION_GPU" ] && export FUNCTION_OIDN_GPU=1 FUNCTION_NUR_GPU=1
   sagt "Karte: ${FUNCTION_GPU:-Prozessor} · $k Kerne"
 }
 
