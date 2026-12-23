@@ -1,5 +1,6 @@
 # Video 2 „Kühlschrank“ in voller Länge: Die Kamera steht im Kühlschrank und fährt von Fach zu Fach, am Ende geht die Tür zu und beim Loop wieder auf.
 from stationen import *
+import stationen; stationen.FH = 5.6
 DUR = T; HO = 6.4; B, TI = 6.2, 5.2          # Fachhöhe, Breite, Tiefe
 FA = [0, -1, -2, -3, -4, -5, -6]             # Fach je Station (jede Station hat ihr eigenes)
 def kuehl(r):
@@ -50,8 +51,8 @@ def build(w, h, spp):
     s = reset(w, h, spp); s.cycles.max_bounces = 7; s.cycles.transmission_bounces = 7; r = np.random.RandomState(2); T0, lb, LA, KU = kuehl(r); deko(r); S = [st_joghurt(), st_punkt(), st_dreieck('#1f7fc4'), st_strich(), st_glas(), st_oval(), st_frage()]; cam = camera(30, .20); LZ = [l.location.z for l in LA]
     for k, q in enumerate(S): q.r.location = (0, .55, FA[k] * HO)
     # Kamera je Station: (Ort Anfang, Ziel Anfang, Ort Ende, Ziel Ende), Höhen im Fach
-    KA = [((.5, -7.9, 2.9), (.12, .5, 2.30), (.15, -7.2, 2.75), (.20, .5, 2.28)), ((-.6, -7.9, 2.8), (.10, .5, 2.26), (-.1, -7.2, 2.7), (.16, .5, 2.24)), ((.7, -8.0, 2.7), (.04, .5, 2.42), (.2, -7.3, 2.65), (.06, .5, 2.38)), ((-.6, -7.9, 2.9), (0, .5, 2.32), (.3, -7.2, 2.8), (0, .5, 2.30)), ((.7, -7.8, 3.3), (0, .5, 2.28), (.2, -7.3, 3.3), (0, .5, 2.26)), ((-.6, -8.0, 2.8), (.10, .5, 2.32), (.25, -7.4, 2.7), (.05, .5, 2.32)), ((.3, -8.1, 2.8), (0, .5, 2.55), (.5, -7.8, 2.8), (0, .5, 2.5))]
-    NAH = [(5.30, 8.75, (.7, -6.5, 2.7), (.30, .5, 1.76)), (28.35, 31.62, (-.35, -6.1, 3.3), (0, .5, 1.92)), (46.35, 48.75, (-.6, -6.5, 2.6), (-.22, 0, 2.02))]; HB = T - 2.05, T - .55       # Fahrt zurück nach oben
+    KA = [((.5, -7.9, 2.9), (.12, .5, 2.30), (.15, -7.2, 2.75), (.20, .5, 2.28)), ((-.6, -7.9, 2.8), (.10, .5, 2.13), (-.1, -7.2, 2.7), (.16, .5, 2.11)), ((.7, -8.0, 2.7), (.04, .5, 2.42), (.2, -7.3, 2.65), (.06, .5, 2.38)), ((-.6, -7.9, 2.9), (0, .5, 2.32), (.3, -7.2, 2.8), (0, .5, 2.30)), ((.7, -7.8, 3.3), (0, .5, 2.28), (.2, -7.3, 3.3), (0, .5, 2.26)), ((-.6, -8.0, 2.8), (.10, .5, 2.27), (.25, -7.4, 2.7), (.05, .5, 2.14)), ((.3, -8.1, 2.8), (0, .5, 2.55), (.5, -7.8, 2.8), (0, .5, 2.5))]
+    NAH = [(5.30, 8.75, (.7, -6.5, 2.7), (.40, .5, 1.76)), (28.35, 31.62, (-.35, -6.1, 3.3), (0, .5, 1.92)), (46.35, 48.75, (-.6, -6.5, 2.6), (-.22, 0, 2.02))]; HB = T - 2.05, T - .55       # Fahrt zurück nach oben
     def kam(t):
         def p(k): a, b, c, d = [Vector(v) for v in KA[k]]; e = ST[k + 1] if k < 6 else T; u = cl((t - ST[k]) / (e - ST[k]), -.2, 1.2); z = Vector((0, 0, FA[k] * HO)); return a.lerp(c, u) + z, b.lerp(d, u) + z + Vector((0, 0, .22))
         k = max(i for i in range(7) if t >= ST[i]); P, Z = p(k); W = 1.0

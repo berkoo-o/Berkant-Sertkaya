@@ -131,17 +131,17 @@ def lathe(name, prof, mats, seg=72, mi=None):
         for i in range(seg):
             j = (i + 1) % seg; F.append((k*seg+i, k*seg+j, (k+1)*seg+j, (k+1)*seg+i)); u0, u1 = i / seg, (i + 1) / seg; UV.append([(u0, k/(n-1)), (u1, k/(n-1)), (u1, (k+1)/(n-1)), (u0, (k+1)/(n-1))]); MI.append(mi[k] if mi else 0)
     return meshob(name, V, F, UV, MI, mats, smooth=True)
-def tubus(name, L, r, front, m_cap, m_end=None):
+def tubus(name, L, r, front, m_cap, m_end=None, achse=False):
     """Zahnpastatube, liegt längs X (Kappe bei −X), Falz bei +X, Bildseite nach oben (+Z), Unterkante z≈0"""
     n, k = 64, 40; V, F, UV = [], [], []
     for j in range(k + 1):
         s = j / k; q = ss(.0, 1., s); rx = r * lerp(1., 1.36, q); rz = r * lerp(1., .035, q ** 1.15); x = -L / 2 + L * s
-        V += [(x, rx * math.cos(TAU * i / n), rz * math.sin(TAU * i / n) + r * .0 + max(rz, .02)) for i in range(n)]
+        V += [(x, rx * math.cos(TAU * i / n), rz * math.sin(TAU * i / n) + (r if achse else max(rz, .02))) for i in range(n)]
     for j in range(k):
         for i in range(n):
-            a = (i + 1) % n; F.append((j*n+i, (j+1)*n+i, (j+1)*n+a, j*n+a)); u = lambda i_: 1 - ((i_ / n) * 2 if i_ / n <= .5 else 2 - (i_ / n) * 2); UV.append([(j / k, u(i)), ((j+1) / k, u(i)), ((j+1) / k, u(i + 1)), (j / k, u(i + 1))])
+            a = (i + 1) % n; F.append((j*n+i, (j+1)*n+i, (j+1)*n+a, j*n+a)); u = lambda i_: .98 if achse and i < n // 2 else 1 - ((i_ / n) * 2 if i_ / n <= .5 else 2 - (i_ / n) * 2); UV.append([(j / k, u(i)), ((j+1) / k, u(i)), ((j+1) / k, u(i + 1)), (j / k, u(i + 1))])
     o = meshob(name, V, F, [[(a, 1 - b) for a, b in q] for q in UV], [0] * len(F), [front], smooth=True); o.data.materials[0] = front
-    e = box(name + '_falz', (.10, r * 2.72, .035), (L / 2 + .04, 0, .03), m_end or front, .008); parent(e, o)
+    e = box(name + '_falz', (.10, r * 2.72, .035), (L / 2 + .04, 0, r if achse else .03), m_end or front, .008); parent(e, o)
     s1 = cyl(name + '_hals', r * .98, .10, (-L / 2 - .03, 0, r), m_cap, (0, math.pi / 2, 0), bevel=.03); c = cyl(name + '_kappe', r * .72, .42, (-L / 2 - .27, 0, r), m_cap, (0, math.pi / 2, 0), bevel=.04); parent(s1, o); parent(c, o); return o
 
 # ---------- Packungsbilder ----------
@@ -218,11 +218,11 @@ def nudelpack2(W=1.9, H=3.3, T=.84, seed=5):
         for l in f.loops: l[uv].uv = (l.vert.co.x / W + .5, l.vert.co.z / H)
     me = bpy.data.meshes.new('front'); bm.to_mesh(me); bm.free(); me.materials.append(art); fr = parent(link(bpy.data.objects.new('front', me)), o); so = fr.modifiers.new('s', 'SOLIDIFY'); so.thickness = .024; so.offset = -1
     film = parent(box('film', (fw / 50 + .1, .004, fh / 50 + .1), (cx / 50, -T / 2 + .035, H - cy / 50), glas_mat('film', '#ffffff', .05, 1., 1.15)), o); film.visible_shadow = False
-    rn = np.random.RandomState(seed); PM = [penne(f'pn{i}', mat(f'pn{i}', c, .5, bump=.10, bscale=40)) for i, c in enumerate(('#e9b04a', '#efbd5e', '#dfa23c'))]; x0, x1, z0, z1 = -(W / 2 - .30), W / 2 - .30, H - cy / 50 - fh / 100 - .12, H - cy / 50 + fh / 100 + .12
+    rn = np.random.RandomState(seed); PM = [penne(f'pn{i}', mat(f'pn{i}', c, .5, bump=.10, bscale=40)) for i, c in enumerate(('#e9b04a', '#efbd5e', '#dfa23c'))]; FU = parent(empty('fuell', (0, 0, H - cy / 50 - fh / 100 - .12)), o); nudelpack2.fuell = FU; x0, x1, z0, z1 = -(W / 2 - .30), W / 2 - .30, H - cy / 50 - fh / 100 - .12, H - cy / 50 + fh / 100 + .12
     for ly, y in enumerate((-T / 2 + .235, -T / 2 + .135)):
         for i in range(8):
             for j in range(9):
-                p = parent(link(bpy.data.objects.new('p', PM[rn.randint(3)])), o); p.location = (x0 + (x1 - x0) * (i + .5 + rn.uniform(-.35, .35)) / 8, y + rn.uniform(-.02, .02), z0 + (z1 - z0) * (j + .5 + rn.uniform(-.35, .35)) / 9); p.rotation_euler = (rn.uniform(-.12, .12), rn.uniform(0, TAU), rn.uniform(-.12, .12))
+                p = parent(link(bpy.data.objects.new('p', PM[rn.randint(3)])), FU); p.location = (x0 + (x1 - x0) * (i + .5 + rn.uniform(-.35, .35)) / 8, y + rn.uniform(-.02, .02), (z1 - z0) * (j + .5 + rn.uniform(-.35, .35)) / 9); p.rotation_euler = (rn.uniform(-.12, .12), rn.uniform(0, TAU), rn.uniform(-.12, .12))
     return o
 def symbol_edel(kind, m_front, m_seite, size=1., extr=.10, bev=.012):
     """Symbol als Netz: Vorderseite, Fase und Flanken mit eigenem Material (wie ein gefertigtes Schild)"""
