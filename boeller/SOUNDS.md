@@ -24,8 +24,13 @@ Die Klangdateien selbst liegen nicht im Repository (`sfx/` ist ausgeschlossen). 
 | `sfx/soundza/schnee.wav` | Soundza, ID cmwy6ef5w00fv07lecu439kip | Schritt im Schnee (Stil 2) |
 | `sfx/soundza/kristall.wav` | Soundza, ID cmx5hwkcfd4nyp5o52zcopog5 | Kamera kommt durch das Glas der Schneekugel (Stil 2) |
 | `sfx/soundza/wind.wav` | Soundza, ID cmwe464fn0tstgtkltvykzksh | Stille auf der niederländischen Seite (Stil 1) |
+| `sfx/soundza/wunderkerze.wav` | Soundza, „Sparkler Crackle Short“, ID cmw7hwlwv29dvw74jqr7njjsr | Wunderkerzen vor dem niederländischen Laden |
+| `sfx/soundza/rollladen.wav` | Soundza, „Shutter Chain Opening“, ID cmvr3pr7arakshpqadi93bhoh | Rollläden rattern herunter |
+| `sfx/soundza/deckel.wav` | Soundza, „Dustbin Lid Slam“, ID cmx89ft67pv8w2vzp4bxd2bdu | Rollläden schlagen auf (zusammen mit `konto/sfx/gate`) |
+| `sfx/soundza/vantuer.wav` | Soundza, „Van Sliding Door“, ID cmwe8yu1dg1h7n7yrrwp7f1er | Schiebetür des Lieferwagens |
 | `krieg/sfx/explosion_tief.wav`, `klank.wav` | siehe `krieg/SOUNDS.md` | Tiefe unter den Feuerwerksschlägen, Aufprall in Stil 3 |
 | `kennzeichen/sfx/cloth`, `flaps`, `paper`, `flicker`, `power_up`, `race_pass` | siehe `kennzeichen/SOUNDS.md` | Jacke, Anhänger, Lichtvorhang, Kamerafahrt |
-| `wirecard/sfx/epidemic/boom`, `whoosh`, `konto/sfx/switch` | Epidemic Sound | Aufsetzen, Sprung, Zahl erscheint |
+| `wirecard/sfx/epidemic/boom`, `whoosh`, `stamp`, `konto/sfx/switch`, `gate` | Epidemic Sound | Aufsetzen, Sprung, Zahl erscheint, Stempel, Rollläden |
+| `krieg/sfx/projektor.wav`, `schalter.wav` | siehe `krieg/SOUNDS.md` | Sehtafel läuft weiter, Lichtschalter am Haus |
 
-Der Ton der Stiltests entsteht mit `boeller/audio_stiltest.py`. Hinter der Grenze werden alle Böller dumpf und leise: So hört man, dass es dort still ist.
+Der Ton des ganzen Videos entsteht mit `boeller/audio_boeller.py <Stil>` (69,82 s, 32 Takte, nahtlos; alle Zeiten hängen an `voice/words_video.json`), der Ton der Stiltests mit `boeller/audio_stiltest.py`. Hinter der Grenze werden alle Böller dumpf und leise: So hört man, dass es dort still ist.

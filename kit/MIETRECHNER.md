@@ -35,3 +35,7 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 | Szene | Abtastungen | Zeit je Bild |
 |---|---|---|
 | Autobahn, Bahnhof, Schulhof, Garage | 32 bis 56 | rund 2,0 s |
+| Stollen mit Stahlfässern | 48 | rund 2,8 s |
+| Stolleneingang mit Menschenmenge | 40 | rund 2,7 s |
+
+Das ganze Kriegs-Video (3273 Bilder in 1080 × 1920 mit 50 Bildern je Sekunde) hat so gut zwei Stunden gerechnet. Danach kommen noch rund 30 bis 40 Minuten für Rauschfilter, Textebene und Schnitt dazu.

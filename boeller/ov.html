@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><base href="/">
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:transparent;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#shade{position:absolute;inset:0}
+.t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:78px;line-height:1.06;letter-spacing:-2px;max-width:800px;text-shadow:0 3px 24px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.25);text-wrap:balance}
+.t.h{font-size:112px;line-height:1.0;letter-spacing:-3.6px;max-width:920px}
+.t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25;opacity:.95;max-width:790px}
+.n{position:absolute;left:74px;top:220px;font-family:'Inter Tight';font-weight:800;font-size:150px;line-height:1;letter-spacing:-5px;white-space:nowrap;text-shadow:0 3px 24px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.n small{white-space:normal}.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 0 0 .22em}.n b{display:inline-block}
+.t,.n{opacity:0}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:44px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.74);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-family:Poppins;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28)) drop-shadow(0 1px 1.5px rgba(22,23,27,.16));visibility:hidden}
+#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
+#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}
+#cta svg{position:absolute;inset:0;width:46px;height:46px}
+.hell{color:#16181d!important;text-shadow:0 0 22px rgba(255,255,255,.75),0 0 4px rgba(255,255,255,.5)!important}#src.hell{color:rgba(22,24,29,.72)!important}
+.n u{text-decoration:none;font-size:.5em;letter-spacing:-1.5px;margin:0 .22em 0 0}.k{font-size:104px;letter-spacing:-3.2px}
+</style><img id="bg"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div>
+
+<script>
+// Textebene „Böllerverbot“ (durchsichtig über den Blender-Bildern): ?s=1|2|3 wählt den Stil (Farbe der Abdunklung, dunkle Schrift auf hellem Bild).
+// setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein; bei 69,82 s steht wieder genau das Bild von 0. Alle Zeiten passen zu voice/words_video.json.
+const P = new URLSearchParams(location.search), ST = +(P.get('s') || 1), T = 69.82, TITEL = 'Ein Schritt<br>zu weit', STRAF = 'Strafrichtlinie der niederländischen Staatsanwaltschaft', DOG = 'DOG, freiwillige Umfrage unter Augenkliniken';
+// sh: [ab, oben, unten] Stärke der Abdunklung, hell: Zeiten mit dunkler Schrift auf hellem Bild
+const STIL = { 1: { c: '8,12,26', sh: [[-1, .50, .50], [99, .50, .50]], hell: [] }, 2: { c: '8,14,32', sh: [[-1, .42, .50], [99, .42, .50]], hell: [] }, 3: { c: '4,6,12', sh: [[-1, .20, .54], [99, .20, .54]], hell: [] } }[ST];
+const S = { ct: [32.8, 35.4],
+  src: [[-1, STRAF], [6.9, 'niederländische Regierung'], [14.8, 'SRF, UVEK'], [17.8, 'Pyrotechnikgesetz, WKO'], [23.4, 'Bundesinnenministerium'], [27.7, DOG], [42.9, 'Stuttgarter Zeitung, NWZ'], [49.7, 'VPI bei t-online'], [52.75, 'Statista, 1.050 Befragte'], [57.4, 'Civey für web.de, 3. bis 10. Dezember 2026, 5.000 Befragte<br>YouGov im Auftrag von GdP Berlin und innn.it: 69 %'], [60.95, 'Bundestag, evangelisch.de'], [63.6, STRAF]],
+  bl: [{ k: 't h', a: -1, b: 2.50, h: TITEL },
+   { k: 'n', a: 2.64, b: 6.80, h: '<u>ab</u>400 €<small>fürs Mitbringen in die Niederlande,<br>Besitz ab 150 €</small>' },
+   { k: 't', a: 7.30, b: 12.98, h: 'Niederlande<small>Verbot seit August 2026,<br>Wunderkerzen bleiben erlaubt</small>' },
+   { k: 't h', a: 13.22, b: 14.72, h: 'Auch<br>bei uns?' },
+   { k: 't', a: 14.98, b: 17.70, h: 'Schweiz<small>beschlossen, gilt aber noch nicht,<br>Frist bis Ende November 2028</small>' },
+   { k: 't', a: 17.96, b: 23.22, h: 'Österreich<small>im Ortsgebiet, Bürgermeister<br>können Ausnahmen erlauben</small>' },
+   { k: 't', a: 24.60, b: 27.56, h: 'Kein Verkauf<br>an Privatleute<small>Silvester 2020/21 und 2021/22</small>' },
+   { k: 'n', a: 29.66, b: 32.68, h: '79<small>Augenverletzte 2020/21,<br>in den Jahren davor rund 500</small>' },
+   { k: 't', a: 32.92, b: 34.66, h: 'Damals war<br>auch Lockdown' },
+   { k: 'n k', a: 34.94, b: 36.14, h: '193<small>Augenverletzte 2021/22</small>' },
+   { k: 'n', a: 36.32, b: 42.66, h: '775<small></small>', sm: [[36.32, 'Augenverletzte 2025/26'], [38.10, 'Augenverletzte 2025/26, 54 % nannten legal gekauftes Feuerwerk']] },
+   { k: 't', a: 50.10, b: 52.62, h: 'Schwarzmarkt?<small>Warnung des Herstellerverbands VPI</small>' },
+   { k: 'n', a: 54.02, b: 57.26, h: '53 %<small>sagen: Feuerwerk gehört zu Silvester</small>' },
+   { k: 'n', a: 58.56, b: 60.80, h: '62 %<small>für ein Verbot,<br>28 % dagegen, 10 % unentschieden</small>' },
+   { k: 't', a: 61.04, b: 63.46, h: 'Dieses Silvester nicht<small>kein bundesweites Verbot,<br>örtliche Verbotszonen gibt es</small>' },
+   { k: 't h', a: 63.92, b: 68.40, h: 'Böllerverbot?<small>Ja oder nein? Schreib’s in die Kommentare</small>' },
+   { k: 't h', a: 68.64, b: 999, h: TITEL }],
+  sub: [[0.0, 1.26, 'Ein einziger Schritt,'], [1.30, 2.64, 'und dieser Böller kann dich'], [2.68, 4.60, '400 Euro Strafe kosten.'], [4.90, 6.74, 'Du musst ihn nicht mal anzünden.'],
+   [7.03, 8.80, 'Denn hier beginnen die Niederlande,'], [8.86, 10.58, 'und dort ist privates Feuerwerk'], [10.62, 12.94, 'seit August fast komplett verboten.'], [13.20, 14.80, 'Kommt das jetzt auch bei uns?'],
+   [15.02, 16.22, 'Die Schweiz hat gerade'], [16.26, 17.74, 'gegen lautes Feuerwerk gestimmt,'], [17.78, 19.38, 'und in Österreich ist Böllern'], [19.42, 21.44, 'innerorts sogar an Silvester verboten,'], [21.54, 23.30, 'außer der Bürgermeister erlaubt es.'],
+   [23.46, 24.58, 'Und bei uns durfte schon'], [24.62, 25.92, 'in zwei Coronawintern'], [25.96, 27.62, 'kein Laden Böller verkaufen.'], [27.78, 29.60, 'Im ersten zählten Augenkliniken'], [29.64, 30.88, '79 Verletzte'], [30.92, 32.62, 'statt sonst rund 500.'], [32.82, 34.66, 'Allerdings war damals auch Lockdown.'],
+   [34.82, 36.24, 'Letztes Silvester waren es'], [36.28, 38.00, '775,'], [38.04, 40.24, 'und mehr als die Hälfte nannte als Ursache'], [40.28, 42.56, 'ganz normal gekauftes Feuerwerk.'],
+   [43.30, 45.48, 'Andererseits starb trotz Verkaufsverbot'], [45.52, 47.62, 'beide Male mindestens ein Mensch,'], [47.72, 49.68, 'vermutlich durch selbst gebaute Böller.'],
+   [49.80, 50.84, 'Die Hersteller warnen'], [50.88, 52.66, 'vor einem größeren Schwarzmarkt,'], [52.70, 53.98, 'und in einer Umfrage sagt'], [54.00, 55.30, 'gut jeder Zweite,'], [55.34, 57.38, 'Feuerwerk gehört einfach dazu.'],
+   [57.48, 58.54, 'In einer anderen sind'], [58.58, 60.78, '62 Prozent für ein Verbot,'], [60.84, 62.08, 'doch bundesweit kommt es'], [62.12, 63.60, 'dieses Silvester nicht.'],
+   [63.92, 66.60, 'Böllerverbot, ja oder nein?'], [67.03, 68.48, 'Egal, was du antwortest,'], [68.52, 69.80, 'an der Grenze genügt']] };
+const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3);
+const VO = [[0, 1], [330, .84], [430, .66], [520, .47], [610, .29], [700, .155], [790, .065], [880, .018], [960, 0]], VU = [[0, 1], [330, .86], [420, .72], [500, .53], [580, .33], [660, .17], [740, .07], [820, .018], [890, 0]];
+const shade = (o, u) => $('shade').style.background = `linear-gradient(to bottom,${VO.map(([y, k]) => `rgba(${STIL.c},${(o * k).toFixed(4)}) ${y}px`)}),linear-gradient(to top,${VU.map(([y, k]) => `rgba(${STIL.c},${(u * k).toFixed(4)}) ${y}px`)})`;
+const EL = S.bl.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e });
+window.setT = t => {
+  { const q = STIL.sh, j = q.findLastIndex(q => t >= q[0]), a = q[j], b = q[Math.min(j + 1, q.length - 1)], k = b === a ? 0 : ss(a[0], b[0], t); shade((a[1] + (b[1] - a[1]) * k).toFixed(3), (a[2] + (b[2] - a[2]) * k).toFixed(3)) }
+  { const h = STIL.hell.some(q => t >= q[0] && t < q[1]);['sub', 'src'].forEach(i => $(i).classList.toggle('hell', h)); S.bl.forEach((b, i) => EL[i].classList.toggle('hell', STIL.hell.some(q => b.a >= q[0] - .3 && b.a < q[1]))) }
+  { const k = S.src.findLastIndex(q => t >= q[0]), n = S.src[k + 1]; $('src').innerHTML = `Quelle: ${S.src[k][1]} · Modell vereinfacht`; $('src').style.opacity = (k ? ss(S.src[k][0], S.src[k][0] + .2, t) : 1) * (n ? 1 - ss(n[0] - .2, n[0], t) : 1) }
+  { const [a, b] = S.ct, e = $('cta'), k = cl((t - a) / .5), pop = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, u = cl((t - a - .6) / 1.0), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * .35), o = ss(a, a + .2, t) * (1 - ss(b - .3, b, t));
+    e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1054 - w}px,${742 + 7 * nod}px) scale(${.6 + .4 * pop})` }
+  S.bl.forEach((b, i) => { const a = b.a < 0 ? 1 : ss(b.a, b.a + .26, t), z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = a * z; EL[i].style.transform = `translateY(${(1 - (b.a < 0 ? 1 : out((t - b.a) / .4))) * 26 - (1 - z) * 14}px)`;
+    if (b.sm) { const m = b.sm.findLastIndex(q => t >= q[0]), n = b.sm[m + 1], e = EL[i].querySelector('small'); e.textContent = b.sm[Math.max(0, m)][1]; e.style.opacity = .95 * (m > 0 ? ss(b.sm[m][0], b.sm[m][0] + .2, t) : 1) * (n ? 1 - ss(n[0] - .2, n[0], t) : 1) } });
+  const s = S.sub.find(s => t >= s[0] - .05 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(s[0] ? ss(s[0] - .05, s[0] + .09, t) : 1, 1 - ss(s[1] - .10, s[1], t)) : 0;
+};
+if (P.get('bg')) { $('bg').src = P.get('bg'); $('bg').style.display = 'block' }
+window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
+</script>
