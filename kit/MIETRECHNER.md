@@ -39,4 +39,6 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 | Stollen mit Stahlfässern | 48 | rund 2,8 s |
 | Stolleneingang mit Menschenmenge | 40 | rund 2,7 s |
 
-Das ganze Kriegs-Video (3273 Bilder in 1080 × 1920 mit 50 Bildern je Sekunde) hat so gut zwei Stunden gerechnet. Danach kommen noch rund 30 bis 40 Minuten für Rauschfilter, Textebene und Schnitt dazu.
+Das ganze Kriegs-Video (3273 Bilder in 1080 × 1920 mit 50 Bildern je Sekunde) hat so gut zwei Stunden gerechnet. Danach kommen noch rund 30 bis 40 Minuten für Rauschfilter, Textebene und Schnitt dazu. Seit dem 23.12.2026 abends ist der Rauschfilter dreimal so schnell, damit bleiben etwa 15 bis 20 Minuten.
+
+Beim Kriegs-Video ist nach dem Filter eine einzelne Aufnahme der Textebene gescheitert („Unable to capture screenshot“), und der zweite Versuch musste den ganzen Filter wiederholen. Deshalb gilt jetzt: Die Textebene kommt vor dem Filter, ein misslungenes Textbild wird mit neuem Browser wiederholt (`kit/textebene.mjs`), und fertig gefilterte Bilder gelten nach einem Abbruch weiter.

@@ -28,7 +28,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 // setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein; bei 69,82 s steht wieder genau das Bild von 0. Alle Zeiten passen zu voice/words_video.json.
 const P = new URLSearchParams(location.search), ST = +(P.get('s') || 1), T = 69.82, TITEL = 'Ein Schritt<br>zu weit', STRAF = 'Strafrichtlinie der niederländischen Staatsanwaltschaft', DOG = 'DOG, freiwillige Umfrage unter Augenkliniken';
 // sh: [ab, oben, unten] Stärke der Abdunklung, hell: Zeiten mit dunkler Schrift auf hellem Bild
-const STIL = { 1: { c: '8,12,26', sh: [[-1, .50, .50], [99, .50, .50]], hell: [] }, 2: { c: '8,14,32', sh: [[-1, .42, .50], [99, .42, .50]], hell: [] }, 3: { c: '4,6,12', sh: [[-1, .20, .54], [99, .20, .54]], hell: [] } }[ST];
+const STIL = { 1: { c: '8,12,26', sh: [[-1, .50, .50], [99, .50, .50]], hell: [] }, 2: { c: '8,14,32', sh: [[-1, .42, .50], [1.70, .42, .50], [2.35, 0, 0], [67.6, 0, 0], [69.0, .42, .50], [99, .42, .50]], hell: [[2.62, 68.5]] }, 3: { c: '4,6,12', sh: [[-1, .20, .54], [99, .20, .54]], hell: [] } }[ST];
 const S = { ct: [32.8, 35.4],
   src: [[-1, STRAF], [6.9, 'niederländische Regierung'], [14.8, 'SRF, UVEK'], [17.8, 'Pyrotechnikgesetz, WKO'], [23.4, 'Bundesinnenministerium'], [27.7, DOG], [42.9, 'Stuttgarter Zeitung, NWZ'], [49.7, 'VPI bei t-online'], [52.75, 'Statista, 1.050 Befragte'], [57.4, 'Civey für web.de, 3. bis 10. Dezember 2026, 10 % unentschieden<br>YouGov im Auftrag von GdP Berlin und innn.it: 69 %'], [62.0, 'Bundestag, evangelisch.de'], [63.6, STRAF]],
   bl: [{ k: 't h', a: -1, b: 2.50, h: TITEL },
