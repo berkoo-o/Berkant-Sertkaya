@@ -39,3 +39,5 @@ krieg/sfx/
 
 # Musik und Geräusche nie ins Repository (gilt für jeden Videoordner)
 */sfx/
+superwahljahr/blender/ni_tex/
+superwahljahr/blender/__pycache__/

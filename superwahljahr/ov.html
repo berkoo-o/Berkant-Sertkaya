@@ -1,0 +1,132 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><base href="/">
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:transparent;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:none}
+#shade{position:absolute;inset:0}
+.t,.n{position:absolute;opacity:0;font-family:'Inter Tight';font-weight:800;text-shadow:0 3px 24px rgba(0,0,0,.50),0 0 4px rgba(0,0,0,.28)}
+.t{left:78px;top:232px;font-size:100px;line-height:1.02;letter-spacing:-3px;white-space:nowrap}
+.t.h{font-size:134px;line-height:.99;letter-spacing:-4.6px}
+.t.l{font-size:92px;letter-spacing:-2.9px}
+.n{left:74px;top:220px;font-size:150px;line-height:1;letter-spacing:-5px;white-space:nowrap}#jahr{font-variant-numeric:tabular-nums}
+.r{margin-top:22px}                                              /* solange die Rangliste darüber steht */
+.t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:37px;letter-spacing:0;margin-top:18px;line-height:1.28}
+.n small{margin:16px 0 0 5px}.n em{display:block;font-family:Poppins;font-weight:500;font-style:normal;font-size:28px;line-height:1.28;letter-spacing:0;margin:9px 0 0 5px;opacity:.94}
+.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin-left:.32em}.n b{display:inline-block;position:relative}
+#zu,#fz{display:inline-block;white-space:pre}
+/* roter Strich durch die Prämie */
+#weg{position:absolute;left:-14px;right:-14px;top:76px;height:15px;border-radius:8px;background:#E01E2B;transform-origin:0 50%;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+/* Rangliste: fünf Felder über dem Titel; das aktuelle klappt zu „Platz 5“ auf */
+#rl{position:absolute;left:78px;top:178px;height:50px;visibility:hidden}
+#rl div{position:absolute;top:0;height:50px;border-radius:15px;overflow:hidden;font-weight:600;font-size:29px;line-height:51px;box-sizing:border-box;box-shadow:0 3px 14px rgba(0,0,0,.20)}
+#rl u{position:absolute;left:18px;top:0;text-decoration:none;white-space:pre}
+#rl s{position:absolute;right:0;top:0;width:50px;text-align:center;text-decoration:none}
+/* Beschriftung der zwei Säulen */
+#sl div{position:absolute;left:0;top:0;box-sizing:border-box;padding:7px 15px 6px;border-radius:17px;background:rgba(17,19,24,.66);text-align:center;white-space:nowrap;transform-origin:50% 100%;visibility:hidden}
+#sl p{margin:0;font-weight:600;font-size:28px;line-height:32px}
+#sl q{quotes:none;display:block;font-family:'Inter Tight';font-weight:800;font-size:50px;line-height:50px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#sl b{display:inline-block;width:2ch;text-align:right}#sl small{font-size:.66em;margin-left:.14em}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:44px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.6)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:500;font-size:21px;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.4)}
+#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-family:Poppins;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28)) drop-shadow(0 1px 1.5px rgba(22,23,27,.16));visibility:hidden}
+#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
+#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}
+#cta svg{position:absolute;inset:0;width:46px;height:46px}
+</style><img id="bg"><div id="shade"></div><div id="sl"></div><div id="tx"></div><div id="rl"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div>
+<script>
+// Textebene „Superwahljahr 2027“ (durchsichtig über den Blender-Bildern). setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein; bei 69,818 s steht wieder genau das Bild von 0.
+// Adresse: ?t=<s> Zeit, ?bg=<bild> Hintergrund zum Beurteilen, ?pos=<pfad> andere Datei als superwahljahr/pos.json (Orte der Säulen).
+// ---- Zeiten, Farben und Umfragen von Hand aus blender/plan.py übernommen; ändert sich dort etwas, hier nachziehen
+const L = 69.81818, FPS = 50, WEIT = 3.2, RANG = 8.12,
+  AN = { SH: 12.02, NW: 20.04, SL: 28.24, NI: 38.08, HB: 45.62 }, LAND = { SH: 13.0, NW: 21.0, SL: 29.3, NI: 39.2, HB: 47.1 },
+  WERT = { SH: [15.88, 18.42], NW: [24.08, 25.70], SL: [32.18, 34.22], NI: [42.10, 43.90], HB: [52.3, 54.26] },
+  ALLEIN = 35.50, SEIT = [49.14, 52.1], GELD = 55.75, RAT = 57.34, DRITTEL = 58.55, STOPP0 = 60.9, PRAEMIE = 62.96, STOPP = 64.72, FRAGE = 65.70, SCHREIB = 67.42, DENN = 69.28, CTA = [33.2, 36.9],
+  FARBE = { SH: '63,127,182', NW: '47,155,124', SL: '122,98,181', NI: '226,178,58', HB: '217,116,44' }, REIHE = ['SH', 'NW', 'SL', 'NI', 'HB'],
+  UMFRAGE = { SH: [['CDU', 33], ['Grüne', 19]], NW: [['CDU', 30], ['AfD', 18]], SL: [['SPD', 33], ['AfD', 21]], NI: [['SPD', 27], ['CDU', 21]], HB: [['SPD', 20], ['CDU', 21]] };
+// ---- Titelblöcke: k Klasse, a…b sichtbar, h Inhalt; r = Rangliste steht darüber. Zwischen b und dem nächsten a liegt immer eine kleine Lücke, nie stehen zwei übereinander.
+const BL = [
+  { k: 't h', a: WEIT + .1, b: 8.0, h: 'Superwahljahr<br>2027<small>Fünf Länder wählen neu</small>', s: 116 },
+  { k: 't r', a: RANG + .08, b: 11.9, h: 'Vom festesten<br>zum wackligsten' },
+  { k: 't l r', a: LAND.SH, b: 18.28, h: 'Schleswig-Holstein<small>Wahl am 18. April 2027</small>' },
+  { k: 'n r', a: WERT.SH[1], b: 19.98, h: '+14<i>Punkte</i><small>CDU 33 %, Grüne 19 %</small>' },
+  { k: 't l r', a: LAND.NW, b: 25.56, h: 'Nordrhein-Westfalen<small>Wahl am 25. April 2027</small>' },
+  { k: 'n r', a: WERT.NW[1], b: 28.16, h: '+12<i>Punkte</i><small>CDU 30 %, AfD 18 %</small>' },
+  { k: 't l r', a: LAND.SL, b: 34.08, h: 'Saarland<small>Wahl am 18. April 2027</small>' },
+  { k: 'n r', a: WERT.SL[1], b: ALLEIN - .06, h: '+12<i>Punkte</i><small>SPD 33 %, AfD 21 %</small>' },
+  { k: 't r', a: ALLEIN, b: 38.0, h: 'Alleinregierung<br>wackelt<small>Laut Umfrage bräuchte die SPD einen Partner</small>' },
+  { k: 't l r', a: LAND.NI, b: 43.76, h: 'Niedersachsen<small>Wahl am 26. September 2027</small>' },
+  { k: 'n r', a: WERT.NI[1], b: 45.5, h: '+6<i>Punkte</i><small>SPD 27 %, CDU und AfD je 21 %</small>' },
+  { k: 't h r', a: AN.HB, b: 47.0, h: 'Platz 1?' },
+  { k: 't l r', a: LAND.HB, b: SEIT[0] - .06, h: 'Bremen<small>Wahl am 30. Mai 2027</small>' },
+  { k: 'n r', a: SEIT[0], b: 52.18, h: '<b id="jahr">1945</b><small>SPD im Rathaus, seit 1945</small>' },
+  { k: 't l r', a: WERT.HB[0], b: 54.12, h: 'Letzte Umfrage<small>Bremen, 19. August 2026</small>' },
+  { k: 'n r', a: WERT.HB[1], b: GELD + .22, h: '−1<i style="margin-left:.42em">Punkt</i><small>CDU 21 %, SPD 20 %</small><em>Rot-Grün-Rot hätte weiter eine Mehrheit</em>' },     // bleibt einen Moment über GELD hinaus, sonst ist die Zusatzzeile nicht zu lesen
+  { k: 't h', a: GELD + .28, b: DRITTEL - .1, h: 'Das betrifft<br>dein Geld' },
+  { k: 'n', a: DRITTEL, b: PRAEMIE - .1, h: '22<i>von 69</i><small>Stimmen im Bundesrat</small>' },
+  { k: 'n', a: PRAEMIE, b: FRAGE - .1, h: '<b>1.000 €<span id="weg"></span></b><small>steuerfreie Prämie,<br>2026 im Bundesrat gestoppt</small>' }];
+// Hook und Schlussfrage sind ein und derselbe Block: aus „Welcher Stuhl kippt zuerst?“ wird am Ende „Welcher Stuhl kippt?“, indem „zuerst“ ausblendet und das Fragezeichen heranrückt.
+const HOOK = { aus: [2.70, 2.95], ein: FRAGE, zu: [69.16, 69.44], fz: [69.24, 69.70], klein: [SCHREIB, 69.10] };
+// ---- Quellenzeile
+const POLL = 'Infratest dimap, INSA', SRC = [[-1, POLL], [WEIT, 'Bundeswahlleiterin'], [RANG, POLL + ' · Umfragen, keine Vorhersage'], [AN.SH, 'Infratest dimap, 3.12.2026'], [AN.NW, 'Infratest dimap, 15.11.2026'], [AN.SL, 'Infratest dimap, 4.11.2026'], [AN.NI, 'Infratest dimap, 19.11.2026'], [AN.HB, 'INSA, 19.8.2026'],
+  [SEIT[0], 'Bundeszentrale für politische Bildung'], [WERT.HB[0] - .1, 'INSA, 19.8.2026'], [RAT, 'Bundesrat'], [STOPP0, 'Bundesrat, 8.5.2026'], [FRAGE, POLL]];
+// ---- Untertitel [ab, bis, Text], Zeiten aus voice/words_video.json
+const SUB = [
+   [0.11, 1.68, 'Einer dieser fünf Chefsessel'], [1.72, 3.25, 'wackelt gewaltig.'], [3.29, 6.18, '2027 ist Superwahljahr:'], [6.22, 8.14, 'Fünf Bundesländer wählen neu.'],
+   [8.18, 9.30, 'Hier ist die Rangliste,'], [9.34, 12.02, 'vom festesten Stuhl bis zum wackligsten.'], [12.06, 12.98, 'Platz 5:'], [13.02, 15.74, 'Schleswig-Holstein, am 18. April.'],
+   [15.78, 17.30, 'Die CDU von Daniel Günther'], [17.34, 18.38, 'liegt in der Umfrage'], [18.42, 20.02, '14 Punkte vorn.'], [20.06, 20.98, 'Platz 4:'],
+   [21.02, 23.94, 'Nordrhein-Westfalen, am 25. April.'], [23.98, 25.50, 'Die CDU von Hendrik Wüst'], [25.54, 28.22, 'hat 12 Punkte Vorsprung vor der AfD.'], [28.26, 29.26, 'Platz 3:'],
+   [29.30, 32.02, 'das Saarland, ebenfalls am 18. April.'], [32.06, 33.62, 'Die SPD von Anke Rehlinger'], [33.66, 35.46, 'liegt auch 12 Punkte vorn.'], [35.50, 38.06, 'Aber allein regieren könnte sie nicht mehr.'],
+   [38.10, 39.18, 'Platz 2:'], [39.22, 41.94, 'Niedersachsen, am 26. September.'], [41.98, 43.42, 'Die SPD von Olaf Lies'], [43.46, 45.36, 'hat nur noch 6 Punkte Vorsprung.'],
+   [45.65, 46.80, 'Und Platz 1?'], [47.13, 49.10, 'Bremen, am 30. Mai.'], [49.14, 50.26, 'Hier regiert die SPD'], [50.30, 52.10, 'seit über 80 Jahren.'],
+   [52.14, 53.18, 'In der letzten Umfrage'], [53.22, 55.68, 'liegt die CDU einen Punkt vorn.'], [55.75, 57.30, 'Das betrifft auch dein Geld:'], [57.34, 59.18, 'Diese fünf Länder haben fast ein Drittel'],
+   [59.22, 60.86, 'der Stimmen im Bundesrat.'], [60.90, 62.70, 'Und der hat 2026'], [62.74, 64.70, 'die steuerfreie 1.000-Euro-Prämie'], [64.74, 65.66, 'gestoppt.'],
+   [65.70, 67.38, 'Welcher Stuhl kippt zuerst?'], [67.42, 69.28, 'Schreib das Land in die Kommentare.'], [69.33, 69.80, 'Denn:']];
+const P = new URLSearchParams(location.search), $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3), s5 = x => { x = cl(x); return x * x * x * (x * (x * 6 - 15) + 10) };
+const vis = (e, o) => { e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o.toFixed(4) };
+// Abdunklung oben und unten, im ganzen Video gleich (kein Flackern); weich auslaufend, damit auf hellem Holz keine Kante steht
+const VO = [[0, 1], [300, .95], [420, .80], [500, .58], [570, .35], [640, .16], [700, .05], [760, 0]], VU = [[0, 1], [330, .90], [420, .74], [490, .48], [550, .24], [610, .08], [660, 0]], SO = .42, SU = .38, SC = '16,20,26';
+$('shade').style.background = `linear-gradient(to bottom,${VO.map(([y, k]) => `rgba(${SC},${(SO * k).toFixed(4)}) ${y}px`)}),linear-gradient(to top,${VU.map(([y, k]) => `rgba(${SC},${(SU * k).toFixed(4)}) ${y}px`)})`;
+const neu = (cls, html, wo) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; $(wo).append(e); return e };
+const EL = BL.map(b => { const e = neu(b.k, b.h, 'tx'); if (b.s) e.style.fontSize = b.s + 'px'; return e });
+const HK = neu('t h', 'Welcher Stuhl<br>kippt<span id="zu"> zuerst</span><span id="fz">?</span><small id="hs">Schreib das Land in die Kommentare</small>', 'tx');
+const RL = REIHE.map((k, i) => neu('', `<u>Platz</u><s>${5 - i}</s>`, 'rl')), SL = [0, 1].map(() => neu('', '<p></p><q><b></b><small>%</small></q>', 'sl'));
+let POS = null, SB = {}, ZW = 0;
+const RB = 50, RW = 144, RG = 9, REND = GELD + .22, DUNKEL = [20, 22, 27], WEISS = [255, 255, 255], mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k), rgb = s => s.split(',').map(Number);
+window.setT = t => {
+  // Quelle
+  { const k = SRC.findLastIndex(q => t >= q[0]), n = SRC[k + 1], [a, s] = SRC[k]; $('src').textContent = `${s.includes(',') && /INSA ·|, INSA$/.test(s) ? 'Quellen' : 'Quelle'}: ${s} · Modell vereinfacht`; $('src').style.opacity = ((k ? ss(a, a + .2, t) : 1) * (n ? 1 - ss(n[0] - .2, n[0], t) : 1)).toFixed(4) }
+  // Blase „Folgen“
+  { const [a, b] = CTA, e = $('cta'), k = cl((t - a) / .5), pop = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, u = cl((t - a - .6) / 1.0), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * .35); vis(e, ss(a, a + .2, t) * (1 - ss(b - .3, b, t)));
+    const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1054 - w}px,${742 + 7 * nod}px) scale(${.6 + .4 * pop})` }
+  // Titelblöcke
+  BL.forEach((b, i) => { const z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = (ss(b.a, b.a + .24, t) * z).toFixed(4); EL[i].style.transform = `translateY(${((1 - out((t - b.a) / .4)) * 26 - (1 - z) * 14).toFixed(3)}px)` });
+  $('jahr').textContent = Math.round(1945 + 81 * s5((t - SEIT[0] - .25) / 1.9));
+  $('weg').style.transform = `rotate(-4deg) scaleX(${out((t - STOPP) / .32).toFixed(4)})`; $('weg').style.opacity = t > STOPP ? 1 : 0;
+  // Hook und Schlussfrage
+  { const an = t < 20, z = an ? 1 - ss(...HOOK.aus, t) : 1, a = an ? z : ss(HOOK.ein, HOOK.ein + .24, t), y = an ? -(1 - z) * 14 : (1 - out((t - HOOK.ein) / .4)) * 26; HK.style.opacity = a.toFixed(4); HK.style.transform = `translateY(${y.toFixed(3)}px)`;
+    const zu = an ? 1 : ss(...HOOK.zu, t), fz = an ? 1 : s5((t - HOOK.fz[0]) / (HOOK.fz[1] - HOOK.fz[0])); $('zu').style.opacity = (1 - zu).toFixed(4); $('fz').style.transform = `translateX(${(-ZW * fz).toFixed(3)}px)`;
+    const [p, q] = HOOK.klein, k = an ? 0 : ss(p, p + .24, t) * (1 - ss(q - .2, q, t)); $('hs').style.opacity = k.toFixed(4); $('hs').style.transform = `translateY(${an ? 0 : ((1 - out((t - p) / .4)) * 18).toFixed(3)}px)` }
+  // Rangliste: Breite, Farbe und Schrift jedes Feldes sind stetige Funktionen der Zeit
+  { let x = 0; $('rl').style.visibility = t > RANG && t < REND ? 'visible' : 'hidden'; const weg = 1 - ss(REND - .16, REND, t);
+    REIHE.forEach((k, i) => { const e = RL[i], hb = k === 'HB', da = RANG + .48 + i * .08, an = AN[k], auf = hb ? LAND.HB : an, zu = i < 4 ? AN[REIHE[i + 1]] : 99, w = s5((t - auf + .06) / .42) * (1 - s5((t - zu + .06) / .42)), f = ss(auf, auf + .22, t), hell = hb ? ss(an, an + .2, t) * (1 - f) : 0, alt = ss(zu, zu + .3, t), breit = RB + (RW - RB) * w, c = rgb(FARBE[k]);
+      const bg = mix(mix(DUNKEL, WEISS, hell), c, f), al = .58 + .42 * Math.max(f, hell) - .14 * alt, dkl = Math.max(hell, k === 'NI' ? f : 0), pop = hb ? Math.sin(Math.PI * cl((t - an) / .45)) * .14 : 0;
+      e.style.left = x.toFixed(2) + 'px'; e.style.width = breit.toFixed(2) + 'px'; e.style.background = `rgba(${bg.map(Math.round)},${al.toFixed(3)})`; e.style.color = `rgb(${mix(WEISS, DUNKEL, dkl).map(Math.round)})`; e.style.border = `1.5px solid rgba(255,255,255,${(.30 * (1 - Math.max(f, hell))).toFixed(3)})`;
+      e.style.opacity = (ss(da, da + .24, t) * weg).toFixed(4); e.style.transform = `translateY(${((1 - out((t - da) / .4)) * 16 - (1 - weg) * 14).toFixed(3)}px) scale(${(1 + pop).toFixed(4)})`;
+      const [u, s] = e.children; u.style.opacity = ss(.45, 1, w).toFixed(4); s.textContent = hb && t < LAND.HB + .05 ? '?' : 5 - i; s.style.opacity = (.82 + .18 * Math.max(f, hell)).toFixed(3); s.style.right = (w * 7 - 1.5).toFixed(2) + 'px'; s.style.top = u.style.top = '-1.5px'; x += breit + RG }) }
+  // Prozentzahlen über den Säulen: beide Kapseln rücken stetig auseinander, wenn die Säulen im Bild zu eng stehen
+  { let o = [0, 0]; if (POS) for (const k of REIHE) { const q = POS[k], f = Math.round(t * (POS.fps || FPS)) - (q ? q.f0 : 0); if (!q || f < 0 || f >= q.p.length || !q.p[f]) continue;
+      const [x0, y0, x1, y1, v, h0, h1] = q.p[f], W = SB[k], re = x1 >= x0 ? 1 : -1, need = (W[0] + W[1]) / 2 + 12, dx = Math.abs(x1 - x0), g = cl(dx / need, .88, 1), d = Math.max(dx, need * g), m = cl((x0 + x1) / 2, 40 + (d + W[0] * g) / 2, 1040 - (d + W[1] * g) / 2);
+      [[m - re * d / 2, y0, h0], [m + re * d / 2, y1, h1]].forEach(([x, y, h], i) => { const e = SL[i], [n, z] = UMFRAGE[k][i], oo = cl(v) * ss(.02, .16, h), H = 101; if (oo <= .002) return; o[i] = oo; e.firstChild.textContent = n; e.querySelector('b').textContent = Math.round(z * cl(h)); e.style.width = W[i] + 'px';
+        e.style.transform = `translate(${(x - W[i] / 2).toFixed(2)}px,${Math.max(y - 16 - H, 545).toFixed(2)}px) scale(${g.toFixed(4)})` }); if (v > 0) break }
+    SL.forEach((e, i) => vis(e, o[i])) }
+  // Untertitel
+  const s = SUB.find(s => t >= s[0] - .05 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - .05, s[0] + .09, t), 1 - ss(s[1] - .10, s[1], t)).toFixed(4) : 0;
+};
+if (P.get('bg')) { $('bg').src = P.get('bg'); $('bg').style.display = 'block' }
+window.ready = Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => fetch(P.get('pos') || 'superwahljahr/pos.json')).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { POS = j; ZW = $('zu').offsetWidth;
+  for (const k of REIHE) SB[k] = UMFRAGE[k].map(([n, z], i) => { const e = SL[i]; e.style.width = ''; e.firstChild.textContent = n; e.querySelector('b').textContent = z; return Math.ceil(e.offsetWidth) });      // Breite je Kapsel einmal messen, dann fest
+  setT(+(P.get('t') || 0)) });
+</script></html>
