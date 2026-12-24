@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Umfeld ansehen</title><style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;background:#222}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Umfeld allein ansehen: test_umfeld.html?cam=x,y,z,az,ho,breite,abstand[,blende]&n=32&t=0&mit=theater,schule&domino=1&leute=1      Totale: cam=18,14,0,-28,32,78,150
+import * as THREE from 'three'; import {Buehne, Belichter, Kamera, ladeLagen, W, H} from './src/szene.js'; import {Haus} from './src/haus.js'; import {PLATZ, ROT} from './src/plan.js'; import {STEINE, HO, BR, DI} from './src/domino.js'; import * as U from './src/umfeld.js';
+const Q = new URLSearchParams(location.search); await document.fonts.load('800 60px "Inter Tight"');
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true}); r.setSize(W, H, false);
+const B = new Buehne(), X = new Belichter(r, B.scene, {n: +(Q.get('n') || 32), zeiten: 1}); B.scene.background = new THREE.Color('#7f9fb2');
+B.haus(U.bauen()); const tu = U.tuerkis ? B.haus(U.tuerkis(), [0, 0, 0], {beweglich: true}) : null; if (U.leute && Q.get('leute') !== '0') await U.leute(B);
+if (Q.get('domino') !== '0') {const d = new Haus('dominos'); for (const s of STEINE) d.stein('box', [DI, BR, HO], [s.x - DI / 2 * Math.cos(s.az), s.y - DI / 2 * Math.sin(s.az), s.z], {farbe: ROT, fest: true, dreh: [0, 0, s.az]}); B.haus(d);}
+// Häuser, soweit schon gebaut; die anderen als schlichte Platzhalter
+const mit = (Q.get('mit') ?? 'theater').split(',').filter(Boolean); for (const n in PLATZ) {let m = null; if (mit.includes(n)) m = await import(`./src/g_${n}.js`).catch(() => null); if (m) B.haus(m.bauen(), [...PLATZ[n], 0], {lagen: null}); else if (Q.get('leer') !== '1') {const p = new Haus('p'); p.stein('box', [16.4, 9.6, 7], [0, 5, 0], {farbe: '#f1e9da', fest: true}); B.haus(p, [...PLATZ[n], 0]);}}
+const K = new Kamera(); window.ansicht = (cam, t = 0) => {const c = cam.split(',').map(Number), t0 = performance.now(); X.bild(t, x => {if (tu) U.tuerkisPose(tu, x); K.stelle([[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? 0.6]);}, K); const px = new Uint8Array(4); r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().UNSIGNED_BYTE, px); return performance.now() - t0;};
+window.INFO = r.info; window.ansicht(Q.get('cam') || '18,14,0,-28,32,78,150', +(Q.get('t') || 0)); window.ready = true;
+</script></body></html>
