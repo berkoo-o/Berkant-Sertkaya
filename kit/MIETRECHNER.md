@@ -6,6 +6,7 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 
 - **Stand 24.12.2026, 02:06 Uhr:** Gemietet wird nur für das Superwahljahr-Video („Nein Miete für das Wahl Video lass mich jetzt alles freigeben“). Das Kriegs-Video rendert er auf seinem PC oder in der Cloud, nicht auf einem gemieteten Rechner.
 - **24.12.2026, 14:20 Uhr:** Für „Deutschland ohne Steuern“ (`ohnesteuern/`) ebenfalls freigegeben („Mach über pod“, dann „Okay passt“): RTX 4090 von einem privaten Anbieter für 0,34 $ pro Stunde, ersatzweise RTX 3090 für 0,22 $, höchstens vier Stunden, danach löschen. Das gilt nur für dieses eine Video; für jedes weitere wieder Karte und Preis nennen und auf das Ja warten.
+- **24.12.2026, 16:05 Uhr:** Für dasselbe Video freigegeben („Ja mach das“): die nächste passende private Karte bis 0,34 $ pro Stunde, sobald eine frei wird, höchstens drei Stunden, danach löschen. Abgelehnt hat er vorher die RTX 5090 im Rechenzentrum für 1,39 $ („Ist zu teuer“).
 - Nur **private Anbieter** („Private nehmen“, bei Runpod `cloud: COMMUNITY`). Eine Karte im Rechenzentrum hat er abgelehnt.
 - Genommen wird die schnellste freie Karte, die **höchstens 0,34 pro Stunde** kostet („Die schnellsten Karten bis 0.34€“). Karte und Stundenpreis immer vorher nennen und auf das Ja warten; ändert sich der Preis, noch einmal fragen.
 - Viele einzelne Freigaben stören ihn. Jeder Befehl auf dem Rechner (`exec-pod`) braucht eine eigene Freigabe, deshalb alles in **einen** Befehl bündeln und vorher sagen, was er tut.
