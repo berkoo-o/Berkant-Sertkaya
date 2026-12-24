@@ -23,17 +23,17 @@ Stand: 24.12.2026 · das alte Video `wahljahr/` neu in Blender gebaut (Wunsch: �
 
 | Zeit | Station | Bild | Text im Bild |
 |---|---|---|---|
-| 0,0–2,7 | Hook | flache Karte, fünf Länder schießen nacheinander heraus, Bremen zuletzt mit einem „Plopp“, Wappen fahren aus | „Wohnst du hier?“ · „Superwahljahr 2027“ |
-| 2,7–5,0 | Superwahljahr | Überblick mit allen fünf Wappen | „5 Länder“ · „wählen 2027 neu“ |
-| 5,0–10,9 | Rätsel | zwei weiße Säulen mit Fragezeichen, eine sackt ab | „Seit über 80 Jahren an der Macht.“ · „Jetzt liegt sie hinten.“ |
-| 10,9–15,2 | Rangliste | erste Stecknadel, roter Faden startet | „Die Rangliste“ · „von deutlich bis hauchdünn“ |
-| 15,4–23,3 | Platz 5 Schleswig-Holstein | Wappen, Kalender blättert, zwei Säulen, Leuchtturm, Holstentor | „18. April“ · „+14 Punkte“ |
-| 23,5–31,5 | Platz 4 Nordrhein-Westfalen | Wappen, Kalender, zwei Säulen, Dom | „25. April“ · „+12 Punkte“ |
+| 0,0–2,7 | Hook | flache Karte, fünf Länder schießen nacheinander heraus, Bremen zuletzt mit einem „Plopp“, Wappen springen auf | „Wohnst du hier?“ · „Superwahljahr 2027“ |
+| 2,7–5,0 | Superwahljahr | Überblick mit allen fünf Wappen und Ländernamen | „5 Länder“ · „wählen 2027 neu“ |
+| 5,0–10,9 | Rätsel | zwei Säulen mit Fragezeichen, die graue sackt knapp unter die helle | „Eine Partei regiert seit über 80 Jahren.“ · „Jetzt liegt sie hinten.“ |
+| 10,9–15,2 | Rangliste | Überblick, rote Kugel startet mit einem Bogen | „Die Rangliste“ · „von deutlich bis hauchdünn“ |
+| 15,4–23,3 | Platz 5 Schleswig-Holstein | Wappen links, Kalender rechts, danach zwei Säulen | „18. April“ · „+14 Punkte“ |
+| 23,5–31,5 | Platz 4 Nordrhein-Westfalen | gleicher Aufbau | „25. April“ · „+12 Punkte“ |
 | 31,7–41,3 | Platz 3 Saarland | dazu rückt eine graue Säule mit Fragezeichen an die SPD-Säule | „18. April“ · „+12 Punkte“ · „Alleinregierung? Reicht nicht mehr.“ |
-| 41,5–48,8 | Platz 2 Niedersachsen | drei Säulen, Windmühle | „26. September“ · „+6 Punkte“ |
-| 49,0–60,6 | Platz 1 Bremen | Zählwerk 1945 bis 2026, dann Kopf-an-Kopf-Rennen der Säulen, Stadtmusikanten | „30. Mai“ · „Seit 1945“ · „1 Punkt“ |
+| 41,5–48,8 | Platz 2 Niedersachsen | drei Säulen | „26. September“ · „+6 Punkte“ |
+| 49,0–60,6 | Platz 1 Bremen | Zählwerk 1945 bis 2026, dann zwei fast gleich hohe Säulen, rote Linie zeigt den einen Punkt | „30. Mai“ · „Seit 1945“ · „+1 Punkt“ · „Rot-Grün-Rot hätte trotzdem eine Mehrheit.“ |
 | 60,7–72,3 | Betrifft alle | Bundesrat fährt aus der Karte, 22 Kugeln in Landesfarben auf ihre Plätze, Geldstapel, Stempel | „22 von 69“ · „1.000-€-Prämie gestoppt“ |
-| 72,3–78,5 | Frage und Loop | Überblick, Faden wird eingezogen, Länder sinken bündig in die Karte | „Wer wird abgewählt?“ · „Wohnst du hier?“ |
+| 72,3–78,5 | Frage und Loop | Überblick mit allen Wappen, Länder sinken bündig in die Karte | „Wer wird abgewählt?“ · „Wohnst du hier?“ |
 
 ## D Sprechertext für Tom (so aufgenommen, Take 1)
 
@@ -61,10 +61,10 @@ Platz zwei: Niedersachsen, am sechsundzwanzigsten September. Die SPD von Olaf Li
 
 - Eine einzige Szene, eine durchgehende Kamerafahrt ohne Schnitt
 - Helle, ruhige Karte: glattes cremefarbenes Deutschland, hellblaues Meer, nach Norden heller Dunst für die Schrift
-- Fünf satinierte Blöcke in den Landesfarben des alten Videos: Schleswig-Holstein Blau, Niedersachsen Gelb, Nordrhein-Westfalen Grün, Saarland Violett, Bremen Orange; keine Häuser, wenige Baumgruppen in der Landesfarbe
+- Fünf satinierte Blöcke in den Landesfarben des alten Videos: Schleswig-Holstein Blau, Niedersachsen Gelb, Nordrhein-Westfalen Grün, Saarland Violett, Bremen Orange; keine Häuser, keine Wahrzeichen, wenige Baumgruppen in der Landesfarbe
 - Bremen und Saarland vergrößert („Modell vereinfacht“)
-- Auf jedem Land: Wappen aus Emaille, Tischkalender mit Wahltag, Umfrage-Säulen in Parteifarben, ein Wahrzeichen in hellem Stein
-- Roter Wollfaden mit Stecknadeln führt von Land zu Land und zum Bundesrat
+- Jede Station gleich aufgebaut: Wappen links, rechts erst der Kalender, danach die Säulen auf derselben Standlinie
+- Rote Kugel zieht im Flug einen roten Bogen von Land zu Land und zum Bundesrat
 
 ## F Higgsfield-Prompts
 
@@ -73,20 +73,22 @@ Nicht nötig, das Video ist vollständig in Blender gebaut (keine Credits verbra
 ## G Animation und Kamera
 
 - Einstieg: Blöcke schießen in 0,13 s aus der Karte und federn nach (0,16 / 0,50 / 0,82 / 1,12 / 1,46 s), kleiner Kameraruck bei jedem Anschlag
-- Alles taucht aus Schlitzen und Schächten auf und fährt dorthin zurück, nichts wird eingeblendet
+- Wappen und Kalender springen vom Fuß aus auf, Säulen wachsen aus dem Land; nichts liegt übereinander, höchstens zwei Dinge neben dem Wappen
 - Kalender blättert bis zum Wahlmonat, roter Kreis um den Tag
-- Bremen: Zählwerk 1945 bis 2026, Säulen Kopf an Kopf, die CDU schiebt sich im letzten Moment um einen Punkt vor
-- Kamera: ruhige Drift an jeder Station, dazwischen weiche Flüge entlang des Fadens, Brennweite 50, geringe Tiefenschärfe, Bewegungsunschärfe
+- Roter Maßpfeil zeigt den Vorsprung, in Bremen nur eine dünne rote Linie
+- Kamera: an jeder Station gleiche Höhe und Entfernung, ruhige Drift, dazwischen weiche Flüge hinter der roten Kugel her, Brennweite 50, geringe Tiefenschärfe, Bewegungsunschärfe
+- Untertitelband (y 1360 bis 1540) bleibt frei von Schildern und Baumgruppen
+- „Folgen“-Blase bei 34,7 bis 37,4 s
 - Loop: 3927 Bilder bei 50 Bildern/s; am Ende sinken die Blöcke bündig ein, Bild 3927 gleicht Bild 0
-- Dateien in `blender/`: `plan.py` (Zeiten, Orte), `karte_hell.py` (Karte), `sz.py` (Szene, Kamera), `wappen.py`, `saeulen.py`, `faden.py`, `rat.py`, `wz.py`; dazu `ov.html` (Text), `audio_superwahljahr.py` (Ton)
+- Dateien in `blender/`: `plan.py` (Zeiten, Orte), `karte_hell.py` (Karte), `sz.py` (Szene, Kamera, `namen()` für die Ländernamen), `schilder.py` (Wappen, Kalender), `balken.py` und `saeulen.py` (Säulen), `leitfaden.py` (rote Kugel), `rat.py` (Bundesrat), `wappen.py`, `thumb.py` (Motiv fürs Thumbnail); dazu `ov.html` (Text), `namen.json`, `audio_superwahljahr.py` (Ton)
 
 ## H Übergänge und Sounddesign
 
 - Einstieg: vier tiefe, trockene Schläge, von Schlag zu Schlag höher, Bremen als kleines „Plopp“
-- Danach ruhig: Papierblättern beim Kalender, weiches Gleiten der Säulen, Nadelstich, leiser Whoosh je Flug
+- Danach ruhig: Papierblättern beim Kalender, weiches Gleiten der Säulen, leises Rollen der Kugel, leiser Whoosh je Flug
 - Bremen: Rollenzähler rattert, klarer Schlag beim letzten Punkt
 - Bundesrat: weiche Klicks der landenden Kugeln, wuchtiger Stempelschlag
-- Schluss: Faden wird eingezogen, Blöcke gleiten in die Karte, danach überrascht der erste Schlag wieder
+- Schluss: Blöcke gleiten in die Karte, danach überrascht der erste Schlag wieder
 - Musik „Displaced“, 36 Takte als Schleife ohne Ein- und Ausblenden, voller Beat ab „Hier ist das Superwahljahr“, −14 LUFS
 
 ## I TikTok-Beschreibung (Entwurf)
