@@ -191,10 +191,10 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
   console.log('▶ Setze das Video zusammen …');
   for (const [i, a] of job.audio.entries()) {
     // Das Bild wird nur einmal kodiert, jede weitere Fassung bekommt nur einen anderen Ton
-    const r = i ? await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outs[0], '-i', path.join(ROOT, folder, a.file), '-map', '0:v', '-map', '1:a', '-t', (N / FPS).toFixed(4), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}))
+    const r = i ? await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outs[0], '-i', path.join(ROOT, folder, a.file), '-map', '0:v', '-map', '1:a', '-t', (N / FPS).toFixed(4), '-c:v', 'copy', '-c:a', 'aac', '-aac_tns', '0', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}))
       : await warte(spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', bilder, '-framerate', String(FPS), '-i', path.join(OV, 'o%04d.png'), '-i', path.join(ROOT, folder, a.file),
       '-filter_complex', '[0]scale=1080:1920:flags=lanczos,setsar=1[a];[a][1]overlay=0:0:format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', String(N), '-t', (N / FPS).toFixed(4), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(cfg.crf || 16),
-      '-profile:v', 'high', '-level', '4.2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', String(FPS), '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
+      '-profile:v', 'high', '-level', '4.2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', String(FPS), '-c:a', 'aac', '-aac_tns', '0', '-b:a', '320k', '-movflags', '+faststart', outs[i]], {stdio: 'inherit'}));
     if (r !== 0) fail('Das Zusammensetzen hat nicht geklappt.');
   }
   fs.writeFileSync(stampF, JSON.stringify({alles, teile: teileH, frames: N, at: new Date().toISOString()})); fs.rmSync(OV, {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'gefiltert'), {recursive: true, force: true}); fs.rmSync(path.join(OUT, 'filter.json'), {force: true});
