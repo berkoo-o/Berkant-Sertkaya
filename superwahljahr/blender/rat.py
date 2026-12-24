@@ -266,7 +266,7 @@ class Rat:
     def geld_ort(s): return s.ort(0, SH_Y, STUFE + s.zg)
     def flug(s, i, t):
         """Ort der Kugel i: ruht verdeckt unter der Karte, schießt durch den Ring hoch, fliegt im Bogen und setzt sich von oben in den Sessel"""
-        o, a, z, t0, c, _, tief, ba = s.kugel[i]; h = .33 + .09 * (z - a).length + HOCH[i]; x = t - t0; v0 = 4 * h / FLUG + (z.z - a.z) / FLUG
+        o, a, z, t0, c, _, tief, ba = s.kugel[i]; h = .19 + .09 * (z - a).length + HOCH[i]; x = t - t0; v0 = 4 * h / FLUG + (z.z - a.z) / FLUG
         if x < 0: p = a.copy(); p.z = max(tief, a.z + v0 * x); return p
         u = cl(x / FLUG); w = s5(0., 1., cl(u * .97 / .95)); p = a.lerp(z, w); d = (z - a).to_2d().normalized(); q = ba * math.sin(math.pi * w); p.x -= d.y * q; p.y += d.x * q; p.z = lerp(a.z, z.z, u) + 4 * h * u * (1 - u); x -= FLUG
         if 0 < x < .34: p.z += .018 * abs(math.sin(math.pi * x / .17)) * (1. if x < .17 else .25)
