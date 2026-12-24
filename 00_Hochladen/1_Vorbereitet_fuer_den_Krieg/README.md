@@ -1,7 +1,7 @@
 <!-- von kit/hochladen.mjs -->
 # Vorbereitet für den Krieg
 
-**Das Video fehlt hier noch: Die Szene mit dem Jet und den Leitplanken wird gerade neu gerendert. Die neue Fassung kommt automatisch in diesen Ordner.**
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Vorbereitet_fuer_den_Krieg/Vorbereitet_fuer_den_Krieg_mit_Musik.mp4)
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Vorbereitet_fuer_den_Krieg/Thumbnail_krieg.png)
 
