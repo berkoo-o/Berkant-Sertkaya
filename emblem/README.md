@@ -1,11 +1,11 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-Drei Vorschläge, der Nutzer wählt noch. Übersicht: `Uebersicht.png`. Gemeinsam: der rote Punkt aus „function.“ (#E01E2B), Dunkel #1D2430, Hell #F4F2EE.
+Der Nutzer wollte kein Zeichen mit Punkt, nichts, „was jeder hat“, und es muss nicht 3D sein. Gewählte Richtung: „1 und 2“, also abstrakte Form und roter Faden. Drei flache Vorschläge, er wählt noch (`Uebersicht.png`):
 
-- `1_wuerfel`: geöffneter Würfel mit rotem Kern (Empfehlung)
-- `2_eck_zum_punkt`: vom Quadrat über den Viertelkreis zum roten Punkt
-- `3_stufe_und_bogen`: Treppe hinauf, Kugel rollt hinunter
+- `1_tau`: Stück Schiffstau mit einer roten Litze. Der Ausdruck „roter Faden“ geht auf Goethes „Wahlverwandtschaften“ (1809) zurück, wo er die Taue der englischen Marine mit eingedrehtem rotem Faden beschreibt.
+- `2_tauring`: dasselbe Tau zum endlosen Ring geschlossen (Empfehlung)
+- `3_schluessel`: eine Linie, die als Knoten beginnt und als Schlüssel endet
 
-`*_hell.svg` ist für helle, `*_dunkel.svg` für dunkle Hintergründe. 3D-Fassung: `python emblem_3d.py <wuerfel|verwandlung|stufe> <breite> <samples> <ausgabe.png>` (braucht bpy).
+Farben: Rot #E01E2B, Blau #12304A, Hanf #E9CB94, Hell #F6EFE0. Absichtlich kein Schwarz-Weiß-Rot (Reichsflagge). Tau und Ring zeichnet `tau_zeichnen.py` (braucht shapely).
 
-Verworfen: aufgeschnittene Kugel mit rotem Kern (wirkt wie das allsehende Auge, bei Politikthemen heikel), Halbkugeln (Pokéball, „S“), vier abgerundete Kacheln (Figma, App-Symbol), Kurve mit Punkt (Männchen).
+Abgelehnt: `abgelehnt_punkt/` (Würfel mit Kern, Quadrat zu Punkt, Treppe mit Kugel) und ein Specht.
