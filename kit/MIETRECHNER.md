@@ -15,6 +15,7 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 ## Rechner
 
 - Mindestens CUDA 13.0 verlangen (Blender 5.3 braucht den NVIDIA-Treiber ab 580), Ubuntu 24.04, 40 GB Platte ohne zusätzlichen Speicher, Port `8000/http`, Umgebungsvariable `NVIDIA_DRIVER_CAPABILITIES=all`, `stopAt` als Notbremse.
+- Freie private Karten nur mit `get-gpu-type` oder `list-gpu-types` und `cloud: COMMUNITY` suchen. `get-capacity` mischt den Bestand der Rechenzentren mit dem privaten Preis und zeigt deshalb Karten als frei an, die sich privat nicht mieten lassen (24.12.2026, viele vergebliche Versuche).
 - Das nackte Ubuntu hat kein `curl` und keine Zertifikate: zuerst `apt-get install -y curl ca-certificates`.
 - Ohne zusätzlichen Speicher ist die Platte nach dem Anhalten leer. Alles vorher abholen, danach den Rechner löschen.
 
