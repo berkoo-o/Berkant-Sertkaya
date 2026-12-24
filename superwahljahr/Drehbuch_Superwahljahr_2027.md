@@ -1,6 +1,6 @@
 # Superwahljahr 2027: Welcher Chefsessel wackelt?
 
-Stand: 24.12.2026 · neue Fassung des alten Videos `wahljahr/` (Wunsch: „Ich wollte ein Video über superwahljahr nur besser“) · Länge etwa 60 Sekunden · Stimme Tom · nahtloser Loop · Bildstil: drei Stiltests im Bau
+Stand: 24.12.2026 · neue Fassung des alten Videos `wahljahr/` (Wunsch: „Ich wollte ein Video über superwahljahr nur besser“, danach „Fang damit an, ja.“ zum Umbau des alten Videos) · Länge 69,8 Sekunden · Stimme Tom (Take 2) · nahtloser Loop · Bild: die alte Karte mit denselben fünf Landesfarben, neu gebaut als Landschaftsmodell in Blender
 
 **Was besser ist als beim alten Video:** Die fünf Wahlen sind keine Terminliste mehr, sondern eine Rangliste vom festesten bis zum wackligsten Stuhl. Die Auflösung (Bremen) kommt zum Schluss. Dazu kommt, was es den Zuschauer angeht (Bundesrat und 1.000-Euro-Prämie). Das Wort „Superwahljahr“ bleibt.
 
@@ -18,48 +18,71 @@ Stand: 24.12.2026 · neue Fassung des alten Videos `wahljahr/` (Wunsch: „Ich w
 - Rangliste hält bis zum Schluss: Platz eins kommt erst nach rund 35 Sekunden
 - Der letzte Satz („Denn:“) führt nahtlos in den ersten zurück
 
-## C Drehbuch (Zeiten nach der Sprachaufnahme genau)
+## C Drehbuch (Zeiten nach der Sprachaufnahme)
 
-| Station | Bild | Text im Bild |
-|---|---|---|
-| Hook | Säge steckt im Stuhlbein, Bein bricht, Sessel kippt, vier weitere Sessel dahinter | „Welcher Stuhl kippt 2027?“ |
-| Superwahljahr | Kamera fährt an allen fünf Sesseln vorbei | „Superwahljahr 2027 · 5 Länder wählen neu“ |
-| Platz 5 Schleswig-Holstein | Sessel steht fest | „+14 Punkte · 18. April“ |
-| Platz 4 Nordrhein-Westfalen | Sessel steht, ein Bein knarzt | „+12 Punkte · 25. April“ |
-| Platz 3 Saarland | Sessel steht, Armlehne löst sich | „+12 Punkte · 18. April“, klein: „Alleinregierung wäre weg“ |
-| Platz 2 Niedersachsen | Sessel wackelt sichtbar | „+6 Punkte · 26. September“ |
-| Platz 1 Bremen | Bein bricht, Sessel kippt und bleibt auf der Kippe | „−1 Punkt · 30. Mai“ |
-| Dein Geld | 22 von 69 Sitzen leuchten auf, Geldumschlag wird gestoppt | „22 von 69 Stimmen im Bundesrat“ |
-| Frage und Loop | alle fünf Sessel, Kamera zurück zum Bein mit der Säge | „Welcher Stuhl kippt zuerst?“ |
+| Zeit | Station | Bild | Text im Bild |
+|---|---|---|---|
+| 0,0–3,2 | Hook | Säge zieht die letzten zwei Züge, Stuhlbein bricht, Sessel kippt und wippt nach, Kamera fährt auf | „Welcher Stuhl kippt?“ |
+| 3,2–8,1 | Superwahljahr | ganzes Kartenmodell, fünf Länder in ihren Farben, auf jedem ein roter Sessel | „Superwahljahr 2027“ · „Fünf Länder wählen neu“ |
+| 8,1–12,0 | Rangliste | Totale, Sessel wackeln unterschiedlich stark | „Vom festesten zum wackligsten“ · Leiste 5 4 3 2 ? |
+| 12,0–20,0 | Platz 5 Schleswig-Holstein | Sessel steht fest, Leuchtturm, Holstentor, zwei Säulen wachsen | „+14 Punkte“ · „CDU 33 %, Grüne 19 %“ |
+| 20,0–28,2 | Platz 4 Nordrhein-Westfalen | Kölner Dom, Sessel knarzt leicht | „+12 Punkte“ · „CDU 30 %, AfD 18 %“ |
+| 28,2–38,0 | Platz 3 Saarland | Förderturm, Sessel wackelt, grauer Partnersessel rückt daneben | „+12 Punkte“ · „Alleinregierung wackelt“ |
+| 38,1–45,6 | Platz 2 Niedersachsen | Windmühle, Sessel wackelt deutlich | „+6 Punkte“ · „SPD 27 %, CDU und AfD je 21 %“ |
+| 45,6–55,7 | Platz 1 Bremen | Stadtmusikanten, Zähler 1945 bis 2026, dann sägt es wieder am Bein | „−1 Punkt“ · „Rot-Grün-Rot hätte weiter eine Mehrheit“ |
+| 55,7–65,7 | Dein Geld | Bundesrat fährt aus dem Tisch, 22 Kugeln in Landesfarben fliegen auf ihre Plätze, Geldbündel, Stempel | „22 von 69“ · „1.000 €“ durchgestrichen · Stempel „GESTOPPT“ |
+| 65,7–69,8 | Frage und Loop | Totale, alle Sessel wackeln, Kamera taucht zum angesägten Bein | „Welcher Stuhl kippt zuerst?“ |
 
-## D Sprechertext für Tom
+## D Sprechertext für Tom (so aufgenommen, Take 2)
 
 [curious] Einer dieser fünf Chefsessel wackelt gewaltig.
 
 [explaining] Zweitausendsiebenundzwanzig ist Superwahljahr: Fünf Bundesländer wählen neu. Hier ist die Rangliste, vom festesten Stuhl bis zum wackligsten.
 
-Platz fünf: Schleswig-Holstein, am achtzehnten April. Daniel Günther von der CDU liegt in der Umfrage vierzehn Punkte vorn.
+Platz fünf: Schleswig-Holstein, am achtzehnten April. Die CDU von Daniel Günther liegt in der Umfrage vierzehn Punkte vorn.
 
-Platz vier: Nordrhein-Westfalen, am fünfundzwanzigsten April. Hendrik Wüst, auch CDU, hat zwölf Punkte Vorsprung vor der AfD.
+Platz vier: Nordrhein-Westfalen, am fünfundzwanzigsten April. Die CDU von Hendrik Wüst hat zwölf Punkte Vorsprung vor der AfD.
 
-Platz drei: das Saarland, ebenfalls am achtzehnten April. Anke Rehlinger von der SPD liegt auch zwölf Punkte vorn. Aber allein regieren könnte sie nicht mehr.
+Platz drei: das Saarland, ebenfalls am achtzehnten April. Die SPD von Anke Rehlinger liegt auch zwölf Punkte vorn. Aber allein regieren könnte sie nicht mehr.
 
-Platz zwei: Niedersachsen, am sechsundzwanzigsten September. Olaf Lies, SPD, hat nur noch sechs Punkte Vorsprung.
+Platz zwei: Niedersachsen, am sechsundzwanzigsten September. Die SPD von Olaf Lies hat nur noch sechs Punkte Vorsprung.
 
 [short pause] Und Platz eins? Bremen, am dreißigsten Mai. Hier regiert die SPD seit über achtzig Jahren. In der letzten Umfrage liegt die CDU einen Punkt vorn.
 
-[serious] Das betrifft auch dein Geld. Denn diese fünf Länder haben fast ein Drittel der Stimmen im Bundesrat. Und der hat zweitausendsechsundzwanzig die steuerfreie Tausend-Euro-Prämie gestoppt.
+[serious] Das betrifft auch dein Geld: Diese fünf Länder haben fast ein Drittel der Stimmen im Bundesrat. Und der hat zweitausendsechsundzwanzig die steuerfreie Tausend-Euro-Prämie gestoppt.
 
 [warm] Welcher Stuhl kippt zuerst? Schreib das Land in die Kommentare. Denn:
 
-## Objekte im Video
+## E Szenenplan
 
-- Held in jeder Station: derselbe rote Leder-Chefsessel mit vier Holzbeinen, dazu Handsäge und Sägespäne
-- Stil A „Der dunkle Saal“: holzgetäfelter Sitzungssaal, fünf Sessel im Lichtkegel
-- Stil B „Echte Orte“: Watt mit Leuchtturm, Rheinufer mit Dom, Saarschleife, Heide mit Windmühle, Bremer Marktplatz
-- Stil C „Deutschland als Modell“: großes Holzmodell, die fünf Länder angehoben, auf jedem ein Sessel und ein Wahrzeichen
+- Eine einzige Szene, eine durchgehende Kamerafahrt ohne Schnitt
+- Großes Kartenbrett aus Holz: flache Holzplatten für die übrigen Länder, die fünf Wahlländer als angehobene Landschaften mit Feldern, Orten, Bäumen und Flüssen, Kanten in ihrer Landesfarbe
+- Farben wie im alten Video: Schleswig-Holstein Blau, Niedersachsen Gelb, Nordrhein-Westfalen Grün, Saarland Violett, Bremen Orange
+- Bremen und Saarland vergrößert, damit der Sessel darauf Platz hat („Modell vereinfacht“)
+- Auf jedem Land: derselbe rote Leder-Chefsessel auf einer runden Scheibe, ein Wahrzeichen, zwei Prozentsäulen (ein Plättchen = ein Prozent)
+- Nördlich der Karte: Bundesrat mit 69 Plätzen, fährt nur für seine Szene aus dem Tisch
 
-## E bis H folgen nach der Wahl des Stils
+## F Higgsfield-Prompts
+
+Nicht nötig, das Video ist vollständig in Blender gebaut (keine Credits verbraucht).
+
+## G Animation und Kamera
+
+- Wackeln: Sessel kippelt auf seinen Beinen, kein Bein sinkt ein; Stärke steigt von 0° (Schleswig-Holstein) bis rund 3,6° (Bremen)
+- Bruch bei 0,62 s: freier Fall über die Stuhldiagonale, drei kleiner werdende Aufschläge, Splitter, Stumpf rollt weg
+- Säulen fahren mit kleinem Überschwinger aus dem Boden und nach der Station wieder hinein
+- Kamera: ruhige Drift an jeder Station, dazwischen weiche Flüge (Ort und Tempo stimmen an beiden Enden), Brennweite 50, geringe Tiefenschärfe, Bewegungsunschärfe
+- Loop: 3491 Bilder bei 50 Bildern/s; die Sägebewegung läuft über die Naht weiter, Bild 3491 gleicht Bild 0
+- Dateien: `blender/plan.py` (Zeiten, Orte), `karte_teile.py`, `sz.py` (Szene, Kamera), `wz.py` (Wahrzeichen), `rat.py` (Bundesrat), `ov.html` (Text), `audio_superwahljahr.py` (Ton)
+
+## H Übergänge und Sounddesign
+
+- Einstieg: zwei Sägezüge, lauter Holzbruch mit tiefem Schlag, Aufprall des Sessels, leiser werdende Holzschläge, Whoosh beim Auffahren
+- Danach ruhiger: leiser Whoosh je Flug, Holzklick je Säule, Knarzen je nach Wackelstärke
+- Bremen: Knacken und Sägezüge im Takt der Bewegung
+- Bundesrat: weiche Klicks der landenden Kugeln, Papier, wuchtiger Stempelschlag
+- Schluss: Sägen schwillt an und läuft über die Naht in den Einstieg
+- Musik „Displaced“, 32 Takte als Schleife ohne Ein- und Ausblenden, −14 LUFS
 
 ## I TikTok-Beschreibung (Entwurf)
 
