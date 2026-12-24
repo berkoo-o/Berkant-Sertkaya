@@ -36,8 +36,8 @@ HBC, HBF, SLC, SLF = (-.6614, 1.2560), 3.0, (-1.44, -1.14), 1.7 # Bremen und Saa
 WAPPEN = {'SH': (-.17, 2.05, .264), 'NW': (-1.02, .33, .264), 'SL': (-1.61, -1.03, .264), 'NI': (-.42, .94, .264), 'HB': (-.62, 1.31, .384)}
 KALENDER = {'SH': (-.27, 1.75, .264), 'NW': (-1.02, -.05, .264), 'SL': (-.93, -1.22, .050), 'NI': (-.33, .58, .264), 'HB': (-1.04, 1.14, .264)}
 SAEULEN = {'SH': (.07, 1.97, .264), 'NW': (-.74, .22, .264), 'SL': (-1.28, -1.04, .264), 'NI': (-.10, .82, .264), 'HB': (-.24, 1.22, .264)}          # Mitte der Säulengruppe
-WZ = {'leuchtturm': (-.46, 1.96, 'SH'), 'holstentor': (.10, 1.67, 'SH'), 'dom': (-1.32, .10, 'NW'), 'foerderturm': (-1.62, -1.27, 'SL'), 'muehle': (-.62, .74, 'NI'), 'musikanten': (-.80, 1.24, 'HB'), 'kutter': (-1.25, 1.95, None)}      # Wahrzeichen: x, y, Land
-WZG = {'leuchtturm': .85, 'holstentor': .80, 'dom': .95, 'foerderturm': .70, 'muehle': .92, 'musikanten': .80, 'kutter': .8}
+WZ = {'leuchtturm': (-.46, 1.96, 'SH'), 'holstentor': (.10, 1.67, 'SH'), 'dom': (-1.32, .10, 'NW'), 'foerderturm': (-1.62, -1.27, 'SL'), 'muehle': (-.62, .74, 'NI'), 'musikanten': (-.80, 1.24, 'HB')}      # Wahrzeichen: x, y, Land
+WZG = {'leuchtturm': .85, 'holstentor': .80, 'dom': .95, 'foerderturm': .70, 'muehle': .92, 'musikanten': .80}
 NADEL = {'SH': (-.02, 1.60, .264), 'NW': (-.56, .42, .264), 'SL': (-1.30, -.90, .264), 'NI': (.22, .58, .264), 'HB': (-.47, 1.33, .384)}            # Stecknadeln des roten Fadens (Reihenfolge = REIHE)
 KS, SB, SA = .011, .100, .125                                   # Höhe je Prozent, Breite einer Säule, Abstand der Säulenmitten
 RATM = (1.12, .62, .050); RATG = .58                            # Bundesrat steht in Berlin/Brandenburg: Mitte der geraden Kante, Maßstab gegenüber dem Baustein (Radius dort 1,05 → .61)

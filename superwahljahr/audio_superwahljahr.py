@@ -11,20 +11,28 @@ Q = {k: f'{E}{k}.48k.wav' for k in ('boom', 'whoosh', 'safe_close', 'pop')} | {'
 Q |= {k: f'{KE}{k}.48k.wav' for k in ('paper', 'cloth', 'rev_cymbal', 'press')} | {k: f'{KO}{k}.48k.wav' for k in ('cabinet', 'door', 'roll')} | {k: f'{R}/krieg/sfx/{k}.wav' for k in ('gully', 'steine', 'ball')} | {k: f'{R}/boeller/sfx/soundza/{k}.wav' for k in ('stiefel', 'vantuer')}
 Q |= {'stempel': f'{R}/abschiebung/sfx/soundza-traditional-rubber-stamp.wav', 'papier': f'{D}/sfx/soundza/papier.wav', 'zaehler': f'{R}/nichtwaehlen/sfx/soundza/zaehler.wav', 'holzfall': f'{R}/nichtwaehlen/sfx/soundza/holzfall.wav'}
 
-# ==== Zeiten aus den Bildmodulen (Kamerafahrten aus sz.py, Kalender und Wappen wie wappen.py, Bundesrat wie rat.py); Säulen und Faden nach plan.py ====
+# ==== Zeiten aus den Bildmodulen: Kamerafahrten aus sz.py, Bundesrat aus rat.py, Zählwerk und Rennen aus saeulen.py werden gelesen; Kalender und Wappen wie wappen.py; Faden nach plan.py ====
+def aus(datei, *namen):
+    """liest Zeitkonstanten aus einem Blender-Modul, ohne es zu laden (bpy fehlt hier)"""
+    v = {'plan': P} | {k: getattr(P, k) for k in dir(P) if k.isupper()}
+    for z in open(f'{D}/blender/{datei}.py', encoding='utf-8'):
+        if re.match(r'[A-Z]', z):
+            for q in z.split('#')[0].split(';'):
+                m = re.match(r'\s*([A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*)\s*=', q)
+                if m and set(re.split(r'\s*,\s*', m[1])) & set(namen): exec(q.strip(), v)
+    return [v[k] for k in namen]
 _f = re.findall(r'^    \((-?[\d.]+), (-?[\d.]+), orb', open(f'{D}/blender/sz.py', encoding='utf-8').read(), re.M); FAHRT = [tuple(map(float, q)) for q in _f] + [(P.L - .60, P.L + .06)]
 FLUG = [(a[1], b[0]) for a, b in zip(FAHRT, FAHRT[1:])]; assert len(FLUG) == 12, 'FAHRT in sz.py hat sich geändert: Zuordnung der Flüge prüfen'      # 0 Steigen, 1 hinten, 2 Rangliste, 3–7 zu den Ländern, 8 Bundesrat, 9 Prämie, 10 zurück, 11 Anfang
 ANLAUF = .13                                                # so lange vor dem Anschlag schießt ein Block los (AUF in sz.py)
 WAPPEN = (.45, -.55, .43)                                   # Wappen fährt nach dem Anschlag aus dem Schlitz; vor dem Versinken des Blocks wieder hinein, Dauer
 NADEL = {'SH': P.RANGLISTE} | {k: P.LAND[k] for k in P.REIHE[1:]}                       # Stecknadel sticht ein (Annahme, faden.py)
-SAEULE = 1.1                                                # so lange fahren die Säulen hoch (Annahme, saeulen.py)
-ALLEIN_D = .85                                              # graue Säule rückt heran, steht nach … (Annahme)
-ZAEHLER = (55.3, 56.9)                                      # Rollenzähler 1945 … 2026 (Annahme)
+OBEN = .44                                                  # eine Säule fährt aus dem Schacht und ist nach .44 s oben (feder() in saeulen.py), die nächste folgt .12 s später
+PARTNER = (.92, 1.46)                                       # graue Säule: steht im Schacht auf, gleitet dann an die SPD-Säule
+ZAEHLER, ZAUF, (ZAB, _), RENN = aus('saeulen', 'LAUF', 'ZAUF', 'ZAB', 'RENN'); RENN = RENN[1] - RENN[0]      # Zählwerk: Lauf 1945 … 2026, Auf- und Abfahrt; Bremen: Dauer des Rennens der zwei Säulen
 SCHLAG = P.WERT['HB'][1] + .15                              # Bremen: die CDU-Säule ist einen Punkt höher
-BUEHNE = (P.WOANDERS + .4, P.TROTZDEM + .5); KUGELN = P.DRITTEL + .58 - .036 * np.arange(21, -1, -1)      # Klappen und Bühne; 22 Kugeln landen
+a, b, AB0, AB1, TAKT, G0, G1, B0, B1, FL = aus('rat', 'AUF0', 'AUF1', 'AB0', 'AB1', 'TAKT', 'GELD0', 'GELD1', 'BLATT0', 'BLATT1', 'FLUG'); BUEHNE, AB, GELD, BLATT = (a, b), (AB0, AB1), (G0, G1), (B0, B1)      # Klappen und Bühne auf / ab, Geld aus dem Schacht, Dokument aus dem Schlitz
+KUGELN = P.RAT + FL + TAKT * np.arange(22)                  # 22 Kugeln landen
 BLAETTER = {'SH': 3, 'NW': 3, 'SL': 3, 'NI': 5, 'HB': 4}    # umfallende Blätter je Kalender (seiten() in wappen.py)
-GELD = (P.STOPP0, P.STOPP0 + 1.15); BLATT = (P.STOPP0 + 1.10, P.PRAEMIE - .02)          # Geld fährt aus dem Schacht, Dokument gleitet aus dem Schlitz
-AB = (P.FRAGE + 1.6, P.FRAGE + 3.0)                         # Bühne sinkt wieder ein
 FADEN_EIN = (75.55, 76.25)                                  # Faden wird eingezogen (Annahme)
 PAN = {'SH': .10, 'NW': -.30, 'SL': -.35, 'NI': .15, 'HB': 0.}; TON = {'NW': .84, 'NI': .92, 'SH': 1.01, 'SL': 1.12}
 
@@ -76,7 +84,8 @@ for k, t in P.STOSS.items(): add('safe_close', t + WAPPEN[0], -14.5, .125, .10, 
 whoosh(np.mean(FLUG[0]) + .35, -10.5, 1.9, 'Kamera steigt, bis alle fünf Länder zu sehen sind')
 
 # ==== Säule sackt ab, Rangliste ====
-add('cloth', P.HINTEN - .16, -17, .055, .16, .05, .02, 1., f=2500, rueck=True); add('door', P.HINTEN, -8., .28, .24, .002, .14, .80, f=900, auf=True, was='Säule sackt ab: tiefer weicher Stoß'); tiefschlag(P.HINTEN, -2., .95, .7)
+gleit(6.2, .65, -20, 1.1, was='zwei weiße Säulen fahren aus'); dumpf(6.2 + OBEN, -17, 1.1); dumpf(6.32 + OBEN, -17, 1.2)
+v = P.HINTEN + .24; gleit(P.HINTEN - .05, .32, -16, 1.3); add('door', v, -8., .28, .24, .002, .14, .80, f=900, auf=True, was='Säule sackt ab: tiefer weicher Stoß'); tiefschlag(v, -2., .95, .7)
 whoosh(np.mean(FLUG[1]), -20, 1.7, 'Kamera sinkt näher an die Karte'); whoosh(np.mean(FLUG[2]), -20, 1.3, 'Kamera weicht zurück')
 def nadel(k, t, db=-11.): add('stamp', t, db, 0., .07, .001, .04, 1.45, PAN[k], h=160, auf=True, was=f'Stecknadel {k} sticht ein'); klick(t + .012, db - 7, 1.7, PAN[k], 1500)
 for k in P.REIHE: nadel(k, NADEL[k])
@@ -89,21 +98,25 @@ for i, k in enumerate(P.REIHE):
     klick(D0 - .80, -20, 1.1, PAN[k] * .5, 500)
     for j in range(m): a, d = SEITE[(j + i) % 5]; add('paper', v[j] + .10, -17.5, a, d, .03, .06, .95 + .05 * j, PAN[k] * .5 + .12 * (-1) ** j, h=450); add('stamp', v[j] + .34, -22, 0., .06, .001, .04, 1.9, PAN[k] * .5, h=500, auf=True)
     PLAN.append((v[0] + .10, 'paper', -17.5, f'Kalender {k}: {m} Blätter fallen nacheinander um')); klick(e, -13.5, .92, PAN[k] * .5, 400, f'… {P.TERMIN[k][0]}. {P.TERMIN[k][1]} steht')
-    t0, t1 = P.WERT[k]; w = SAEULE if k != 'HB' else t1 - t0; gleit(t0, w, -17.5, .95, .15, was=f'Säulen {k} fahren hoch'); add('press', t0, -13, .25, min(w, .95), .2, .3, .9 if w < 1.2 else .5, f=220, tief=True)
-    if k != 'HB': dumpf(t0 + w - .06, -14, 1.1, .15, was='… stehen'); klick(t1, -12, 1.25, .15, 900, f'Maßklammer {k} rastet ein')
-gleit(P.ALLEIN, ALLEIN_D, -15., .85, .3, 2200, was='graue Säule rückt heran'); add('gully', P.ALLEIN + .05, -19, .05, .21, .05, .08, .55, .3, f=1800); dumpf(P.ALLEIN + ALLEIN_D, -12, .95, .25, 1800, '… Stein an Stein')
+    t0, t1 = P.WERT[k]; n = len(P.UMFRAGE[k]); w = OBEN + .12 * (n - 1) if k != 'HB' else RENN; gleit(t0, w + .1, -16.5, 1.1 if k != 'HB' else .8, .1, was=f'{n} Säulen {k} fahren aus den Schächten'); add('press', t0, -13, .25, min(w, .95), .1, .2, min(w, .95) / w, f=220, tief=True)
+    if k != 'HB':
+        for j in range(n): dumpf(t0 + OBEN + .12 * j, -13.5 - .8 * j, 1. + .12 * j, .1 + .1 * j, was='… stehen nacheinander' if j == 0 else None)
+        gleit(t1 - .06, .30, -21, 1.6, .15, 3000); klick(t1 + .22, -12, 1.25, .15, 900, f'Maßlehre {k} ist ausgefahren und rastet ein')
+gleit(P.ALLEIN, OBEN + .1, -17.5, 1., .3, was='graue Säule fährt aus dem Schacht'); dumpf(P.ALLEIN + OBEN, -15, 1.1, .3)
+a, b = (P.ALLEIN + q for q in PARTNER); gleit(a, b - a, -16., .85, .3, 2200, was='… rückt an die SPD-Säule heran'); add('gully', a + .04, -19, .05, .21, .05, .08, .5, .3, f=1800); dumpf(b, -12, .95, .25, 1800, '… Stein an Stein')
 add('pop', P.CTA[0] + .06, -19, 0., .075, .001, .01, 1.3, .5, auf=True, was='Blase „Folgen“ erscheint (sehr leise)')
 
 # ==== Bremen: Rollenzähler 1945 … 2026, dann Kopf an Kopf ====
-a, b = ZAEHLER; T = np.linspace(a, b, 4001); u = np.linspace(0, 1, 4001); J = 81 * (lambda q: q * q * (3 - 2 * q))(u ** .78); zuletzt = -9.; n = 0
+gleit(ZAUF, .5, -18, 1.1, 0, was='Zählwerk fährt aus dem Schacht'); dumpf(ZAUF + .40, -13, .95, 0, 1600, '… steht')
+a, b = ZAEHLER; T = np.linspace(a, b, 4001); u = np.linspace(0, 1, 4001); J = 81 * (lambda q: q ** 3 * (q * (6 * q - 15) + 10))(u); zuletzt = -9.; n = 0
 for j in range(1, 82):                                      # ein Tick je Jahr, aber nie dichter als 38 ms, sonst brummt es
     t = float(np.interp(j, J, T))
     if j < 81 and t - zuletzt < .038: continue
     zuletzt = t; n += 1
     if j < 81: g = np.interp(t, (a, a + .4, b - .5, b), (-19, -16, -17, -14)); add('zaehler', t, g, (.012, 2.852)[n % 2], .045, .001, .03, 1.25 + .05 * (n % 3), .05 * (-1) ** n, h=450, auf=True)
-PLAN.append((a, 'zaehler', -16., f'Rollenzähler rattert von 1945 bis 2026 ({n} Ticks), läuft an und aus')); klick(b, -9.5, .85, 0, 300, 'Zähler rastet bei 2026 ein')
+PLAN.append((a, 'zaehler', -16., f'Rollenzähler rattert von 1945 bis 2026 ({n} Ticks), läuft an und aus')); klick(b, -9.5, .85, 0, 300, 'Zähler rastet bei 2026 ein'); gleit(ZAB, .44, -20, 1.1, 0)
 add('rev_cymbal', SCHLAG - 2.02, -14.5, .60, 2.03, .5, .012, 1., h=900, was='Kopf an Kopf: leiser Spannungsaufbau')
-add('cabinet', SCHLAG, -4.5, .33, .22, .001, .12, 1.05, f=3000, auf=True, was='CDU einen Punkt vorn: klarer Schlag'); klick(SCHLAG, -7., .8, 0, 500); tiefschlag(SCHLAG, .5, 1.1, .6)
+add('cabinet', SCHLAG, -4.5, .33, .22, .001, .12, 1.05, f=3000, auf=True, was='CDU einen Punkt vorn: klarer Schlag'); klick(SCHLAG, -7., .8, 0, 500); tiefschlag(SCHLAG, .5, 1.1, .6); klick(SCHLAG + .48, -12, 1.25, .15, 900, 'Maßlehre HB rastet ein')
 
 # ==== Bundesrat: Bühne, 22 Kugeln, Geld, Stempel ====
 a, b = BUEHNE; whoosh(np.mean(FLUG[8]), -17, 2.4, 'Fahrt zum Bundesrat'); gleit(a, .74, -18, 1.3, .25, 2500, was='Klappen im Boden gehen auf'); gleit(a + .56, b - a - .62, -17, .75, .25, 1500, was='Bühne des Bundesrats fährt hoch'); add('press', a + .5, -10, .25, .95, .3, .4, .95 / (b - a - .5), f=200, tief=True); dumpf(b, -12, .85, .2, 1100, '… rastet oben ein'); tiefschlag(b, -6, 1.2, .4)
@@ -120,7 +133,7 @@ for i, (k, t) in enumerate(sorted(P.SINK.items(), key=lambda q: q[1])): r = {'HB
 whoosh(np.mean(FLUG[11]), -19, 1.7, 'Kamera sinkt an den Anfang zurück')
 
 # ==== Musik „Displaced“ ab Takt 20 der Aufnahme: fünf ruhige Takte, der volle Beat setzt bei 10,91 s ein (= „Hier ist das Superwahljahr als Rangliste“) ====
-mu = s('musik'); BAR = 240 / 110; TAKT = 19; i0 = round(TAKT * BAR * SR); M = round(36 * BAR * SR); X = int(.05 * SR); mus = resample(mu[i0 - SR:i0 + M + SR], round((M + 2 * SR) * N / M), axis=0); o = round(SR * N / M)      # 36 Takte sind 5 ms länger als das Video: um 0,007 % gestaucht
+mu = s('musik'); BAR = 240 / 110; i0 = round(19 * BAR * SR); M = round(36 * BAR * SR); X = int(.05 * SR); mus = resample(mu[i0 - SR:i0 + M + SR], round((M + 2 * SR) * N / M), axis=0); o = round(SR * N / M)      # 36 Takte sind 5 ms länger als das Video: um 0,007 % gestaucht
 k = np.linspace(0, np.pi / 2, X)[:, None]; vor = mus[o - X:o]; mus = mus[o:o + N].copy(); mus[-X:] = mus[-X:] * np.cos(k) + vor * np.sin(k)      # Überblendung in den letzten 50 ms auf den Anlauf vor Takt 20
 
 # ==== Mischung auf dem Ring (dreimal hintereinander filtern, die Mitte nehmen) ====
@@ -142,7 +155,7 @@ if '-v' in sys.argv:
     print('Fenster: Geräusche / Musik gegen Stimme im Sprachband, lautestes Geräusch gegen das laute Zehntel der Stimme (dB)')
     G_ = (0, 1.5, 3, 7.3, 10.9, 15, *P.WEG.values(), 63.8, 67.3, 71.3, 72.4, 75.5, L)
     for q0, q1 in zip(G_, G_[1:]): w = (idx / 100 >= q0) & (idx / 100 < q1); i = idx[w & on]; dB = lambda x: 10 * np.log10((x[i] ** 2).mean() / (a[i] ** 2).mean()); j = idx[w][np.argmax(f_[w])]; print(f'  {q0:5.1f}–{q1:5.1f} s  {dB(f_):6.1f} / {dB(u):6.1f}   Spitze {20 * np.log10(f_[j] / ref):5.1f} bei {j / 100:.2f} s')
-    import json; W = [(f"{w['text']} {w['start']:.1f}", 10 * np.log10((a[i] ** 2).mean() / (f_[i] ** 2).mean())) for w in json.load(open(f'{D}/voice/words_video.json', encoding='utf-8'))['woerter'] for i in [slice(int(w['start'] * 100), max(int(w['start'] * 100) + 1, int(w['end'] * 100)))]]
+    import json; W = [(f"{w['text']} {w['start']:.1f}", 10 * np.log10((a[i] ** 2).mean() / ((f_[i] ** 2).mean() + 1e-15))) for w in json.load(open(f'{D}/voice/words_video.json', encoding='utf-8'))['woerter'] for i in [slice(int(w['start'] * 100), max(int(w['start'] * 100) + 1, int(w['end'] * 100)))]]
     print('Abstand Stimme zu Geräuschen je Wort, Anfang:', ', '.join(f'{w} {d:.0f}' for w, d in W[:7]), '| sonst knappste:', ', '.join(f'{w} {d:.0f}' for w, d in sorted(W[7:], key=lambda q: q[1])[:14]), '(dB)')
     print('Musik über 250 Hz gegen Stimme:', round(20 * np.log10(np.sqrt(np.mean(hoch(mus) ** 2)) / v_hi), 1), 'dB')
     for z in sorted(PLAN): print(f'| {z[0]:.2f} | {z[3]} | {z[1]} | {z[2]:+.1f} |')

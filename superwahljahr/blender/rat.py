@@ -31,7 +31,7 @@ D1, STUFE, SH_L = .350, .024, .300                               # Tiefe des Dok
 TL = D1 + .034 + SH_L + .032; SH_Y = D1 + .034 + SH_L / 2; SH_B = .560                   # ganze Tiefe; Mitte und Breite des Schachts
 NW_, NH = .520, .262; LAGE = .0040; NDICK = .0030; LAGEN = 13     # Schein: Breite, Höhe; Abstand und Dicke der Lagen
 DB, DH = .640, .312; DY = D1 / 2 - .002                          # Dokument und seine Mitte auf dem Feld
-ST_B, ST_H, ST_R = .500, .118, math.radians(7.); ST_M = (0., -.030)                # Abdruck: Breite, Höhe, Schräglage, Mitte auf dem Dokument
+ST_B, ST_H, ST_R = .560, .132, math.radians(6.); ST_M = (0., -.036)                # Abdruck: Breite, Höhe, Schräglage, Mitte auf dem Dokument
 GELD0, GELD1 = plan.STOPP0 + .34, plan.STOPP0 + 1.36; DECK_Z = -.004; BLATT0, BLATT1 = plan.STOPP0 + 1.24, plan.PRAEMIE - .02
 STEMPEL_AN, STEMPEL_AB, STEMPEL_WEG = plan.STOPP - .70, plan.STOPP + .16, plan.STOPP + 1.05; SHOCH = 3.4            # er kommt von weit oben (außerhalb des Bildes)
 NEUTRAL = '#cddbe4'
@@ -180,7 +180,7 @@ def tisch():
     """Tisch aus Porzellan mit Messingkanten: vorn das Feld für das Dokument, dahinter eine Stufe höher das Geldfeld mit Schacht; in der Stufe sitzt der Schlitz für das Blatt"""
     b = Bau('rat_geldtisch'); ma, g, we = marmor(), ms_(), marmor('rat_weiss'); du = matt('rat_dunkel', '#2b2621', .8); c, s = math.cos(PN), math.sin(PN); p = lambda y, z: (TY + y * c - z * s, TZ + y * s + z * c); hb = TB / 2; un = lambda y: (y, ZT_)
     v, h = p(0, 0), p(D1 + .006, 0); f = .003; b.prisma([un(v[0]), (v[0], v[1] - f), p(f, 0), h, un(h[0])], -hb, hb, ma, 'x')                                       # Dokumentfeld
-    pd = G_('rat_unterlage', lambda nt, q: (q.inputs['Base Color'].__setattr__('default_value', srgb('#a9c0cf')), q.inputs['Roughness'].__setattr__('default_value', .7), nt.links.new(_bump(nt, _rau(nt, _map(nt, (1, 1, 1)), 500., 3, .3, .7), .2, .0008), q.inputs['Normal'])) and None)
+    pd = G_('rat_unterlage', lambda nt, q: (q.inputs['Base Color'].__setattr__('default_value', srgb('#b4c4cd')), q.inputs['Roughness'].__setattr__('default_value', .7), nt.links.new(_bump(nt, _rau(nt, _map(nt, (1, 1, 1)), 500., 3, .3, .7), .2, .0008), q.inputs['Normal'])) and None)
     a0, a1 = D1 + .034, D1 + .034 + SH_L; sb = SH_B / 2
     for q in (-1, 1): x = sorted((q * sb, q * hb)); h0, h1, t0, t1 = p(D1, 0), p(TL, 0), p(D1, STUFE), p(TL, STUFE); b.prisma([un(h0[0]), h0, t0, t1, un(t1[0])], *x, ma, 'x')      # Wangen neben dem Schacht
     t0, t1, u0 = p(a1, STUFE), p(TL, STUFE), p(a1, -.10); b.prisma([(u0[0], u0[1]), t0, t1, un(t1[0]), un(u0[0])], -sb, sb, ma, 'x')                              # Rückwand
@@ -278,7 +278,7 @@ class Rat:
         x = cl((t - GELD0) / (GELD1 - GELD0)) if an else 0.; g = 1 - (1 - s5(0, 1, x ** .8)); d = t - plan.STOPP; stoss = .010 * math.sin(math.pi * cl(d / .15)) if an else 0.; fe = nachfedern(t, GELD1 - .16, .0035, 16., 7.) if an else 0.
         zu = -.0195 - s.zg; s.lift.location = (0, SH_Y, lerp(zu, STUFE, g) + fe + stoss * .6); s.deckel.location = (0, SH_Y - (SH_L + .012) * (s5(plan.STOPP0 + .10, plan.STOPP0 + .46, t) if an else 0.), lerp(STUFE + .0004, DECK_Z, s5(plan.STOPP0 - .04, plan.STOPP0 + .12, t) if an else 0.))
         x = cl((t - BLATT0) / (BLATT1 - BLATT0)) if an else 0.; x = 1 - (1 - x) ** 3 * (1 + 0 * x); x = x * ss(0, .25, cl((t - BLATT0) / (BLATT1 - BLATT0))) if an else 0.; ab = t - STEMPEL_AB; hu = .010 * math.sin(math.pi * cl(ab / .20)) ** 2 if an else 0.
-        s.doku.location = (0, DY + (DH + .012) * (1 - x), .0014 + hu); s.abdruck.scale = (1. if an and d >= -.001 else WEG,) * 3
+        s.doku.location = (0, DY + (DH + .012) * (1 - x), .0014 + hu - .114 * (1 - (s5(BLATT0 - .09, BLATT0 - .005, t) if an else 0.))); s.abdruck.scale = (1. if an and d >= -.001 else WEG,) * 3
         # Stempel: fällt beschleunigt entlang der Tischnormale, drückt, hebt sich wieder aus dem Bild
         if d < 0: h = SHOCH * (1 - cl((t - STEMPEL_AN) / (plan.STOPP - STEMPEL_AN)) ** 2.0)
         elif ab < 0: h = 0.

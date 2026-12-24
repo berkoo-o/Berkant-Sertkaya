@@ -14,7 +14,7 @@ def block(k, t):
     h = HUBH[k]; s = STOSS[k]
     if t < s - AUF: return -h
     if t < s: x = (t - s + AUF) / AUF; return -h * (1 - x ** 1.7)
-    if t < s + 1.2: q = t - s; return h * .085 * math.sin(TAU * 4.2 * q) * math.exp(-q / .13)          # federt kurz nach
+    if t < s + 1.2: q = t - s; return h * .34 * math.sin(TAU * 2.9 * q) * math.exp(-q / .16)          # federt kurz nach
     if t > SINK[k]: return -h * se(w01(SINK[k], SINK[k] + .55, t))
     return 0.
 def beben(t):
@@ -28,10 +28,10 @@ def orb(z, d, az, el, lens=50.):
     """Kameralage aus Ziel, Abstand, Seitenwinkel (0 = von Süden, plus = von Osten) und Höhenwinkel"""
     a, e = math.radians(az), math.radians(el); z = np.array(z, float); p = z + d * np.array((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); return np.r_[p, z, lens]
 FAHRT = [   # (Beginn, Ende, Lage am Beginn, Lage am Ende)
-    (-.60, .06, orb((-.36, .02, 0), 8.75, 0, 66), orb((-.36, .02, 0), 8.65, 0, 65)),                                                  # Karte von oben, alles bündig
-    (2.45, 4.60, orb((-.76, .34, .1), 6.75, -4, 39), orb((-.76, .34, .1), 6.60, 0, 38)),                                              # Totale: alle fünf Blöcke
-    (6.30, 10.10, orb((-.40, .18, .1), 5.35, 5, 34), orb((-.40, .20, .1), 5.05, 9, 33)),
-    (11.30, 13.60, orb((-.46, .48, .1), 5.75, 4, 37), orb((-.44, .58, .1), 5.50, 1, 37)),
+    (-.60, .06, orb((-.62, .62, 0), 7.95, 0, 52), orb((-.62, .62, 0), 7.85, 0, 51.5)),                                                  # Karte von oben, alles bündig
+    (2.45, 4.60, orb((-.72, .70, .1), 7.25, -4, 38), orb((-.72, .70, .1), 7.05, 0, 37)),                                              # Totale: alle fünf Blöcke
+    (6.30, 10.10, orb((-.62, .66, .1), 6.55, 4, 35), orb((-.62, .68, .1), 6.25, 7, 34)),
+    (11.30, 13.60, orb((-.62, .78, .1), 6.55, 4, 37), orb((-.60, .84, .1), 6.30, 1, 37)),
     (15.75, 23.00, orb((-.10, 1.90, .45), 2.28, 9, 27), orb((-.10, 1.90, .45), 2.08, -4, 26)),                                        # Schleswig-Holstein
     (24.75, 31.20, orb((-.90, .10, .45), 2.42, -9, 28), orb((-.90, .10, .45), 2.20, 5, 27)),                                          # Nordrhein-Westfalen
     (33.10, 41.00, orb((-1.31, -1.12, .43), 2.40, 9, 27), orb((-1.31, -1.12, .43), 2.18, -5, 26)),                                    # Saarland
@@ -39,7 +39,7 @@ FAHRT = [   # (Beginn, Ende, Lage am Beginn, Lage am Ende)
     (50.75, 60.30, orb((-.56, 1.20, .53), 2.42, 9, 28), orb((-.54, 1.20, .53), 1.98, -4, 26)),                                        # Bremen
     (63.40, 67.40, orb((1.12, .86, .22), 3.45, -7, 34), orb((1.12, .86, .22), 3.15, 0, 33)),                                          # Bundesrat
     (69.30, 72.30, orb((1.12, .56, .20), 1.95, 0, 32), orb((1.12, .56, .20), 1.85, 4, 31)),                                           # die Prämie
-    (74.60, 76.40, orb((-.76, .34, .1), 6.65, 5, 39), orb((-.74, .32, .1), 6.80, 3, 41)),                                             # Schlussfrage: alle fünf
+    (74.60, 76.40, orb((-.72, .70, .1), 7.05, 5, 38), orb((-.70, .69, .1), 7.20, 3, 40)),                                             # Schlussfrage: alle fünf
     (L - .60, L + .06, None, None)]
 HUB = {4.60: 0, 13.60: .1, 23.00: .35, 31.20: .35, 41.00: .45, 48.55: .12, 60.30: .30, 67.40: .0, 72.30: .3}                          # zusätzlicher Bogen nach oben während der Flüge
 def kamera(t):
