@@ -119,11 +119,11 @@ def rasen(c1='#7d9a4a', c2='#5f7d38'):
 
 # ---------- Glas, Licht, Bilder ----------
 def glas(tint=(.90, .945, .94), st=.95, rough=.012, grund=.06):
-    """Fensterglas ohne Brechung: durchsichtig, spiegelt nach Blickwinkel"""
+    """Fensterglas ohne Brechung: durchsichtig, spiegelt nach Blickwinkel. Die Rückseite der Scheibe bekommt den Kehrwert der Brechzahl, sonst spiegelt sie ab 37° vollständig und schräg gesehene Fenster werden schwarz."""
     n = f'glas{tint}{st}{grund}'; m = bpy.data.materials.get(n)
     if m: return m
     m = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); t = N.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (*tint, 1); g = N.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = rough
-    fr = N.new('ShaderNodeFresnel'); fr.inputs[0].default_value = 1.65; k = rech(nt, 'MULTIPLY_ADD', fr.outputs[0], st, grund); mx = N.new('ShaderNodeMixShader'); L.new(k, mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(g.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0]); L.new(_bump(nt, _rau(nt, ort(nt), .9, 2, .2, .8), .06, .03), g.inputs['Normal']); return m
+    fr = N.new('ShaderNodeFresnel'); fr.inputs[0].default_value = 1.65; ge = N.new('ShaderNodeNewGeometry'); L.new(rech(nt, 'MULTIPLY_ADD', ge.outputs['Backfacing'], 1 / 1.65 - 1.65, 1.65), fr.inputs[0]); k = rech(nt, 'MULTIPLY_ADD', fr.outputs[0], st, grund); mx = N.new('ShaderNodeMixShader'); L.new(k, mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(g.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0]); L.new(_bump(nt, _rau(nt, ort(nt), .9, 2, .2, .8), .06, .03), g.inputs['Normal']); return m
 def licht(c='#ffd9a0', st=4.):
     """Leuchtfläche"""
     return leucht(f'licht{c}{st}', c, st)
