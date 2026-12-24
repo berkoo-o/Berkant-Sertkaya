@@ -1,0 +1,361 @@
+{
+ "titel": "Was wäre, wenn morgen alle Zugewanderten fehlen würden?",
+ "hooks": [
+  "Morgen fehlt jeder, der nach Deutschland zugewandert ist. Öffnet dein Krankenhaus dann noch?",
+  "Was, wenn morgen jeder fehlt, der nach Deutschland zugewandert ist? Öffnet dein Krankenhaus dann noch?",
+  "Millionen Wohnungen stehen morgen leer, aber viele Busse fahren nicht mehr. Was passiert, wenn alle Zugewanderten fehlen?"
+ ],
+ "beste_hook": "Variante 1: „Morgen fehlt jeder, der nach Deutschland zugewandert ist. Öffnet dein Krankenhaus dann noch?“ Schon die ersten drei Wörter „Morgen fehlt jeder“ sind sofort verständlich und fallen genau auf die erste Bewegung, denn die Papierfiguren verschwinden. Die Frage danach betrifft jeden selbst und bleibt rund elf Sekunden offen. Der Satz ist wie der Einstieg des Steuer-Videos („Ab morgen zahlst du …“) als Annahme gebaut und für sich genommen keine Tatsache. Deshalb muss ab dem allerersten Bild groß „GEDANKENSPIEL“ zu lesen sein, und der Loop liefert „stell dir vor“ nach. Wer ganz sichergehen will, nimmt Variante 2: Sie ist schon als Frage gebaut und kann auch als Ausschnitt nicht missverstanden werden. Im Loop passt sie, wenn der letzte Halbsatz dann „Geh deinen Tag mal durch und frag dich:“ lautet.",
+ "saetze": [
+  {
+   "key": "morgen",
+   "tag": "[curious]",
+   "text": "Morgen fehlt jeder, der nach Deutschland zugewandert ist.",
+   "untertitel": "Morgen fehlt jeder, der nach Deutschland zugewandert ist.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "klinik",
+   "tag": "",
+   "text": "Öffnet dein Krankenhaus dann noch?",
+   "untertitel": "Öffnet dein Krankenhaus dann noch?",
+   "pause_danach": 0.5
+  },
+  {
+   "key": "fuenfte",
+   "tag": "[explaining]",
+   "text": "In diesem Gedankenspiel fehlt rund jeder Fünfte im Land, darunter Millionen mit deutschem Pass.",
+   "untertitel": "In diesem Gedankenspiel fehlt rund jeder Fünfte im Land, darunter Millionen mit deutschem Pass.",
+   "pause_danach": 0.45
+  },
+  {
+   "key": "aerzte",
+   "tag": "",
+   "text": "Die Kliniktüren gehen wohl noch auf, aber dahinter fehlt mindestens jeder vierte Arzt.",
+   "untertitel": "Die Kliniktüren gehen wohl noch auf, aber dahinter fehlt mindestens jeder vierte Arzt.",
+   "pause_danach": 0.4
+  },
+  {
+   "key": "op",
+   "tag": "[curious]",
+   "text": "Und wer putzt dann den OP-Saal?",
+   "untertitel": "Und wer putzt dann den OP-Saal?",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "reinigung",
+   "tag": "[explaining]",
+   "text": "In der Reinigung fehlen fast sechs von zehn Leuten.",
+   "untertitel": "In der Reinigung fehlen fast 6 von 10 Leuten.",
+   "pause_danach": 0.45
+  },
+  {
+   "key": "strasse",
+   "tag": "",
+   "text": "Auch viele Busse und Lastwagen bleiben stehen, weil ihre Fahrer nicht mehr kommen.",
+   "untertitel": "Auch viele Busse und Lastwagen bleiben stehen, weil ihre Fahrer nicht mehr kommen.",
+   "pause_danach": 0.45
+  },
+  {
+   "key": "chaos",
+   "tag": "[curious]",
+   "text": "Bricht also alles zusammen?",
+   "untertitel": "Bricht also alles zusammen?",
+   "pause_danach": 0.4
+  },
+  {
+   "key": "kunden",
+   "tag": "[explaining]",
+   "text": "Das weiß niemand genau, denn es fehlen ja auch Patienten, Kunden und Mieter.",
+   "untertitel": "Das weiß niemand genau, denn es fehlen ja auch Patienten, Kunden und Mieter.",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "wohnungen",
+   "tag": "",
+   "text": "Plötzlich stehen Millionen Wohnungen leer, und die Wohnungssuche wird viel leichter.",
+   "untertitel": "Plötzlich stehen Millionen Wohnungen leer, und die Wohnungssuche wird viel leichter.",
+   "pause_danach": 0.45
+  },
+  {
+   "key": "buergergeld",
+   "tag": "",
+   "text": "Der Staat spart Milliarden beim früheren Bürgergeld.",
+   "untertitel": "Der Staat spart Milliarden beim früheren Bürgergeld.",
+   "pause_danach": 0.25
+  },
+  {
+   "key": "zweite",
+   "tag": "",
+   "text": "Rund jeder Zweite, der vor allem davon lebt, ist zugewandert.",
+   "untertitel": "Rund jeder Zweite, der vor allem davon lebt, ist zugewandert.",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "beitraege",
+   "tag": "",
+   "text": "Gleichzeitig verliert er die Steuern und Beiträge von rund neun Millionen Menschen, die heute arbeiten.",
+   "untertitel": "Gleichzeitig verliert er die Steuern und Beiträge von rund 9 Millionen Menschen, die heute arbeiten.",
+   "pause_danach": 0.45
+  },
+  {
+   "key": "bilanz",
+   "tag": "[curious]",
+   "text": "Kostet Zuwanderung den Staat unterm Strich Geld, oder bringt sie welches?",
+   "untertitel": "Kostet Zuwanderung den Staat unterm Strich Geld, oder bringt sie welches?",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "oekonomen",
+   "tag": "[explaining]",
+   "text": "Darüber streiten Ökonomen bis heute.",
+   "untertitel": "Darüber streiten Ökonomen bis heute.",
+   "pause_danach": 0.5
+  },
+  {
+   "key": "frage",
+   "tag": "[warm]",
+   "text": "Was würdest du als Erstes merken?",
+   "untertitel": "Was würdest du als Erstes merken?",
+   "pause_danach": 0.4
+  },
+  {
+   "key": "loop",
+   "tag": "[curious]",
+   "text": "Geh deinen Tag mal durch und stell dir vor,",
+   "untertitel": "Geh deinen Tag mal durch und stell dir vor,",
+   "pause_danach": 0.2
+  }
+ ],
+ "seiten": [
+  {
+   "name": "1 Vorplatz am Krankenhaus",
+   "saetze": [
+    "morgen",
+    "klinik"
+   ],
+   "bild": "Morgens stehen vor einem Krankenhaus aus Papier genau 25 Papierfiguren. HAUPTBEWEGUNG auf „fehlt“, sie beginnt schon in der ersten Viertelsekunde bei „Morgen“: Fünf der 25 Figuren gleiten in schmale Schlitze der Buchseite, und hinter jeder bleibt ein Pergamentblatt mit gestricheltem Umriss stehen. Bei der Frage fährt die Kamera ruhig auf die geschlossene Schiebetür zu, hinter der Licht brennt.",
+   "details": "Krankenhaus mit mehreren Lagen, leuchtende Pergamentfenster, Schild KLINIK, Rettungswagen im Schlitz, Fahrradständer, Bäckerwagen, Bank mit Zeitungsleser, Laternen, Bäume, Tauben, Hund, Blumenkübel. Figuren gleiten und fallen nie um. Vorher ist niemandem anzusehen, wer fehlen wird: gemischte Kleidung, gemischte Papiertöne, keine Zuordnung nach Aussehen.",
+   "einblendung": "GEDANKENSPIEL (ab dem ersten Bild groß) · Was wäre ohne Zugewanderte?",
+   "quelle": "Gedankenspiel, Modell vereinfacht · Destatis, Mikrozensus 2025"
+  },
+  {
+   "name": "2 Die Menschenkette",
+   "saetze": [
+    "fuenfte"
+   ],
+   "bild": "Aus einem gefalteten Papierstreifen wird eine Scherenschnitt-Menschenkette mit zehn Figuren über die ganze Seite gezogen. HAUPTBEWEGUNG auf „Fünfte“: Die Kette ist gespannt, und jede fünfte Figur ist nur noch ein gestrichelter Umriss, also zwei von zehn.",
+   "details": "Papierschere, Schnipsel und Falzlinien auf der Seite, dazu Stadt- und Landsilhouette. Vor den leeren Plätzen liegt je ein kleines Passbüchlein, bei „Pass“ hebt sich bei einem der Umschlag leicht an, ohne echtes Wappen. Aufdruck REISEPASS nur, wenn er groß genug lesbar ist.",
+   "einblendung": "Rund jeder Fünfte ist selbst eingewandert",
+   "quelle": "Destatis, Mikrozensus 2025: 16,4 von 82,7 Mio. (19,8 %), davon 5,8 Mio. mit deutschem Pass"
+  },
+  {
+   "name": "3 Hinter den Kliniktüren",
+   "saetze": [
+    "aerzte"
+   ],
+   "bild": "Die Schiebetür von Seite 1 steht groß im Bild und gleitet beim Aufschlagen auf. Dahinter hängen vier türhohe Lamellenbilder, jedes zeigt eine Ärztin oder einen Arzt. HAUPTBEWEGUNG auf „vierte“: Die acht senkrechten Papierstreifen des vierten Bildes drehen sich nacheinander um ihre eigene Achse, und aus der Figur wird ein gestrichelter Umriss. Die anderen drei Bilder bleiben unverändert.",
+   "details": "Empfangstresen, Papierbett, Infusionsständer, Monitor mit Papierzacken, Röntgenbild am Leuchtkasten aus Pergament, Stethoskope, Blumen, Wanduhr, Schild STATION 3. Männer und Frauen gemischt. Jeder Streifen dreht sich nur im eigenen Feld, so stößt nichts aneinander.",
+   "einblendung": "Im Krankenhaus fehlt mindestens jeder vierte Arzt",
+   "quelle": "DKG/DKI 2026: ein Viertel der Krankenhausärzte ohne deutschen Pass (Stand 2024), Eingebürgerte kommen dazu"
+  },
+  {
+   "name": "4 Der Flur vor dem OP",
+   "saetze": [
+    "op",
+    "reinigung"
+   ],
+   "bild": "Links leuchtet die Lampe über der OP-Tür, daneben steht eine Spindwand mit zehn schmalen Türen. HAUPTBEWEGUNG auf „sechs von zehn“: Die Spindtüren klappen der Reihe nach nach vorn auf wie Türchen am Adventskalender. Hinter den ersten vier steht eine Reinigungskraft mit Wischmopp, hinter den nächsten sechs nur ein gestrichelter Umriss.",
+   "details": "Die vier Türen mit Figuren öffnen sich bei „Reinigung“, die sechs mit Umriss genau bei „sechs von zehn“. Glänzender Bodenstreifen aus hellem Papier, Putzwagen, Eimer, Handschuhspender, gelbes Hinweisschild, OP-Leuchte hinter Pergament. Frauen und Männer verschiedenen Alters, alle in derselben schlichten Arbeitskleidung. Türen am unteren Rand angeschlagen und niedriger als ihr Abstand zum Seitenrand, damit sie flach aufliegen können.",
+   "einblendung": "Reinigung: fast 6 von 10 fehlen",
+   "quelle": "Destatis, Mikrozensus 2025: Reinigungsberufe bundesweit, 652.000 von 1,11 Mio. zugewandert (58,7 %)"
+  },
+  {
+   "name": "5 Haltestelle und Straße",
+   "saetze": [
+    "strasse"
+   ],
+   "bild": "Zehn Fahrzeuge aus Papier sind auf zwei Spuren unterwegs: Busse, Lastwagen und Taxis. Beim Aufschlagen rollen alle in ihren Schlitzen los. HAUPTBEWEGUNG auf „stehen“: Vier von zehn rollen auf der vorderen Spur aus und halten, ihre Fahrersitze sind nur noch gestrichelte Umrisse. Die anderen sechs fahren auf der hinteren Spur weiter.",
+   "details": "Haltestelle mit Fahrplan und Wartenden, Ampel, Zebrastreifen, Supermarkt mit Laderampe, Papierkisten mit Obst, Brückengeländer, Radfahrerin, Bäume, Wolken am Faden. Stehende und fahrende Fahrzeuge auf getrennten Spuren, damit sich nichts durchdringt.",
+   "einblendung": "Viele Busse und Lkw bleiben stehen",
+   "quelle": "Destatis, Mikrozensus 2025: Lkw-, Bus- und Taxifahrer u. a., 400.000 von 995.000 zugewandert (40,2 %)"
+  },
+  {
+   "name": "6 Die Häuserzeile",
+   "saetze": [
+    "chaos",
+    "kunden",
+    "wohnungen"
+   ],
+   "bild": "Eine Häuserzeile mit genau 35 Fenstern klappt auf. Bei „zusammen“ schwankt sie einmal sanft wie Papier im Luftzug und bleibt stehen. HAUPTBEWEGUNG auf „leer“: In vier der 35 Fenster geht das Licht aus, und kleine Schilder FREI klappen herunter. Alle anderen Fenster bleiben bewohnt.",
+   "details": "Balkone mit Wäsche und Blumenkästen, Katze im Fenster, Klingelschilder ohne Namen, Umzugskartons, Hinterhof mit Fahrrädern, eine Schlange zur Wohnungsbesichtigung, die auf „leichter“ sichtbar kürzer wird. Am Bildrand ruht ein Papierkran als stiller Hinweis auf den Bau, ohne Zahl. Etwa bei „Kunden“ erscheint rechts die kleine Blase „Folgen“, nur als Animation und nicht gesprochen.",
+   "einblendung": "Millionen Wohnungen würden frei",
+   "quelle": "Destatis, Mikrozensus 2025, eigene Rechnung: rund 4,7 von 41,1 Mio. Haushalten (Alleinlebende und Paare ohne Kinder)"
+  },
+  {
+   "name": "7 Die Staatskasse",
+   "saetze": [
+    "buergergeld",
+    "zweite",
+    "beitraege"
+   ],
+   "bild": "Zwei gleich große Ziehharmonika-Türme aus Papier stehen nebeneinander, AUSGABEN und EINNAHMEN. HAUPTBEWEGUNG auf „Milliarden“: Der Turm AUSGABEN faltet sich ein Stück zusammen. Als genaues Gegenstück faltet sich auf „verliert“ der Turm EINNAHMEN genauso weit zusammen, damit das Bild keine Seite bevorzugt.",
+   "details": "Schalterhalle mit Aktenregalen, Papiermünzen, Rohrpost, Stempeln, Wartenummern, Lohnzetteln und Formularen, kein Bundesadler. Beide Türme gleich hoch, gleich hell und gleich nah an der Kamera.",
+   "einblendung": "Zuerst: Grundsicherung, früher Bürgergeld: rund jeder Zweite zugewandert · dann: 9 Mio. Erwerbstätige fehlen",
+   "quelle": "Destatis, Mikrozensus 2025: 1,53 von 3,01 Mio. (51 %) und 9,2 von 42,5 Mio. (22 %) · Türme nicht maßstäblich"
+  },
+  {
+   "name": "8 Die Waage der Ökonomen",
+   "saetze": [
+    "bilanz",
+    "oekonomen"
+   ],
+   "bild": "Eine große Papierwaage trägt die Schalen KOSTET und BRINGT, an beiden Seiten stehen gleich viele Forscherfiguren mit Papierrollen. HAUPTBEWEGUNG auf „streiten“: Beide Gruppen legen gleichzeitig eine Papierrolle auf, und die Waage pendelt sanft hin und her. Sie kommt bis zum Umblättern nicht zur Ruhe, weil die Frage offen ist.",
+   "details": "Bibliothek mit Bücherwänden, Tafeln mit Kurven, Rechenschieber, Leselampen, Zettel an Fäden, Teetassen. Gleich viel Licht und Platz für beide Seiten, keine Namen und keine echten Personen. Der Ausschlag ist nach beiden Seiten gleich groß.",
+   "einblendung": "Kostet? Bringt? Umstritten",
+   "quelle": "Raffelhüschen u. a. 2024, Werding 2025 (beide rechnen mit künftiger Zuwanderung)"
+  },
+  {
+   "name": "Zurück zu Seite 1",
+   "saetze": [
+    "frage",
+    "loop"
+   ],
+   "bild": "Alle Seiten fliegen zurück bis zum Krankenhausvorplatz. HAUPTBEWEGUNG auf „stell“: Die fünf fehlenden Figuren steigen aus den Schlitzen wieder auf, und die gestrichelten Umrisse verschwinden hinter ihnen. Das letzte Bild gleicht dem ersten, und auf „Morgen fehlt“ beginnt alles von vorn.",
+   "details": "Kamera, Licht, Tauben, Rettungswagen und Einblendung GEDANKENSPIEL enden exakt in der Anfangslage. Seitenrascheln und Musik laufen ohne Ausblenden über die Nahtstelle.",
+   "einblendung": "Was würdest du als Erstes merken?",
+   "quelle": "Gedankenspiel, eigene Rechnung · Stand: 25.12.2026"
+  }
+ ],
+ "loop": "Der letzte Halbsatz „Geh deinen Tag mal durch und stell dir vor,“ führt grammatisch direkt in „Morgen fehlt jeder, der nach Deutschland zugewandert ist.“ Zugleich macht „stell dir vor“ beim zweiten Durchlauf klar, dass es ein Gedankenspiel ist. Tom spricht diesen Übergang als einen zusammenhängenden Satz, und der hintere Teil wird im Video an den Anfang gesetzt, damit die Betonung über die Nahtstelle passt. Im Bild blättert das Buch zurück, die fünf Figuren stehen wieder da, und das letzte Bild ist gleich dem ersten. Als Länge passen 28 Takte „Displaced“ (110 BPM), das sind 61,1 Sekunden.",
+ "faktencheck": [
+  {
+   "aussage": "Rund jeder Fünfte im Land ist selbst zugewandert.",
+   "beleg": "16,388 von 82,739 Mio. Menschen sind Eingewanderte (1. Generation), also 19,8 %. Gemeint sind alle, die seit 1950 selbst nach Deutschland eingewandert sind, egal mit welchem Pass. Hier geborene Kinder zählen nicht dazu.",
+   "quelle": "Destatis, Mikrozensus 2025 (Erstergebnisse), Tabelle 12211-01; Pressemitteilung 128 vom April 2026",
+   "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_128_125.html",
+   "sicher": "ja, Tabelle und Pressemitteilung bei der Schlussprüfung selbst geöffnet und nachgerechnet"
+  },
+  {
+   "aussage": "Darunter sind Millionen mit deutschem Pass.",
+   "beleg": "5,816 Mio. der 16,388 Mio. Eingewanderten haben die deutsche Staatsangehörigkeit, also 35 %. Deshalb darf im Video nie „Ausländer“ stehen.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabelle 12211-01",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "ja, Tabelle selbst geöffnet"
+  },
+  {
+   "aussage": "Hinter den Kliniktüren fehlt mindestens jeder vierte Arzt.",
+   "beleg": "2024 hatte ein Viertel aller Krankenhausärzte keine deutsche Staatsangehörigkeit (rund 54.000 von knapp 218.000). Die Ärztestatistik zum 31.12.2025 ergibt rund 56.600 ausländische Ärzte in Krankenhäusern bei 233.519 stationär tätigen (24 %, selbst addiert). Beide Quellen zählen nach Pass. Zugewanderte mit deutschem Pass kommen noch dazu, einige hier geborene Ärzte mit ausländischem Pass gehen ab. Über alle Ärzte und Zahnärzte liegt der Anteil der Zugewanderten bei 24,7 % (128.000 von 519.000).",
+   "quelle": "DKG/DKI, Fachkräftemonitoring 2026; Bundesärztekammer, Ärztestatistik 31.12.2025, Tabelle 10; Destatis, Mikrozensus 2025, Tabelle 12211-52",
+   "link": "https://www.dki.de/fileadmin//user_upload/DKI_I_DKG_Fachkraeftemonitoring_03-2026.pdf",
+   "sicher": "Anteil nach Pass ja, im Original gelesen. „Mindestens“ bezogen auf Zugewanderte ist eine eigene, vorsichtige Ableitung"
+  },
+  {
+   "aussage": "Die Kliniktüren gehen wohl noch auf.",
+   "beleg": "Eigene Einschätzung, keine Studie. Drei Viertel oder etwas weniger der Krankenhausärzte wären noch da. In der Gesundheits- und Krankenpflege samt Rettungsdienst und Geburtshilfe ist ebenfalls rund jeder Vierte zugewandert (337.000 von 1,339 Mio., 25,2 %). Das Wort „wohl“ macht die Einschätzung kenntlich.",
+   "quelle": "Eigene Ableitung aus DKG/DKI 2026 und Destatis, Mikrozensus 2025, Tabelle 12211-52",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "Einschätzung, im Text als solche erkennbar"
+  },
+  {
+   "aussage": "In der Reinigung fehlen fast sechs von zehn Leuten.",
+   "beleg": "652.000 von 1,110 Mio. Erwerbstätigen in Reinigungsberufen sind selbst eingewandert, also 58,7 %. Der Wert gilt bundesweit für den Beruf, nicht speziell für Krankenhäuser. Die Quellenzeile sagt das.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabelle 12211-52 (Berufsgruppe 541)",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "ja, Tabelle selbst geöffnet und nachgerechnet"
+  },
+  {
+   "aussage": "Viele Busse und Lastwagen bleiben stehen, weil ihre Fahrer nicht mehr kommen.",
+   "beleg": "400.000 von 995.000 Erwerbstätigen in der Fahrzeugführung im Straßenverkehr sind selbst eingewandert, also 40,2 %. Das Bild zeigt deshalb vier von zehn Fahrzeugen. Die Berufsgruppe wird nicht nach Lkw, Bus und Taxi getrennt. Dass Fahrzeuge stehen blieben, ist die naheliegende Folge und keine gemessene Zahl.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabelle 12211-52 (Berufsgruppe 521)",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "Anteil ja, Folge ist eigene Ableitung"
+  },
+  {
+   "aussage": "Niemand weiß genau, ob alles zusammenbricht, denn es fehlen auch Patienten, Kunden und Mieter.",
+   "beleg": "Eingewanderte sind 19,8 % der Bevölkerung und 21,6 % der Erwerbstätigen (9,182 von 42,520 Mio.). Im Schnitt sinken Arbeitskräfte und Nachfrage also ähnlich stark, in einzelnen Berufen aber sehr unterschiedlich. Eine Studie, die genau dieses Szenario durchrechnet, wurde bei der Recherche nicht gefunden.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabellen 12211-01 und 12211-52",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "Zahlen ja, selbst nachgerechnet; der Schluss ist eigene Einordnung"
+  },
+  {
+   "aussage": "Plötzlich stehen Millionen Wohnungen leer.",
+   "beleg": "3,316 Mio. Eingewanderte leben allein. Dazu kommen 1,356 Mio. Paare ohne Kinder, bei denen beide eingewandert sind. Zusammen sind das rund 4,7 Mio. Haushalte, unter der Annahme, dass jedes Paar einen eigenen Haushalt hat. Familien sind nicht mitgezählt, weil viele Kinder hier geboren sind und in diesem Gedankenspiel bleiben. Bezogen auf 41,126 Mio. Haushalte sind das 11,4 %, genau wie vier von 35 Fenstern im Bild.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabellen 12211-23, 12211-24 und 12211-27, eigene Rechnung",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "„Millionen“ ja, die genaue Summe ist eigene Rechnung aus selbst geöffneten Tabellen"
+  },
+  {
+   "aussage": "Die Wohnungssuche wird viel leichter.",
+   "beleg": "Ende 2024 fehlten nach einer Modellrechnung rund 1,4 Mio. Wohnungen. Würden mehrere Millionen frei, wäre dieser Mangel rechnerisch gedeckt, regional aber unterschiedlich. Auch das IW nennt Migration einen bedeutsamen Einflussfaktor auf den Wohnungsmarkt, neben den Zinsen.",
+   "quelle": "Pestel-Institut, Sozialer Wohn-Monitor 2026 (für ein Verbändebündnis); IW-Report 24/2026",
+   "link": "https://mieterbund.de/app/uploads/2026/01/Sozialer-Wohnmonitor-2026.pdf",
+   "sicher": "1,4 Mio. und IW-Aussage im Original gelesen, die Folge ist eigene Ableitung"
+  },
+  {
+   "aussage": "Der Staat spart Milliarden beim früheren Bürgergeld.",
+   "beleg": "Die Zahlungsansprüche lagen 2025 bei rund 46,65 Mrd. Euro. Davon entfielen 21,75 Mrd. Euro (46,6 %) auf Menschen ohne deutschen Pass und 24,90 Mrd. Euro auf Deutsche. Das zählt nach Pass, nicht nach Zuwanderung, und ist deshalb nur der Beleg für „Milliarden“. Das Bürgergeld heißt seit dem 01.07.2026 Grundsicherungsgeld.",
+   "quelle": "Bundestagsdrucksache 21/6855, Antwort zu Frage 4 und Tabelle 1 im Anhang der Online-Fassung; Bundesregierung zur Umbenennung",
+   "link": "https://dserver.bundestag.de/btd/21/068/2106855.pdf",
+   "sicher": "ja, Tabelle im Anhang selbst gelesen, die Teilsummen gehen auf"
+  },
+  {
+   "aussage": "Rund jeder Zweite, der vor allem davon lebt, ist zugewandert.",
+   "beleg": "1,526 von 3,006 Mio. Menschen, die 2025 überwiegend von Bürgergeld lebten, sind selbst eingewandert, also 50,8 %. Das ist eine Selbstauskunft. Nach Pass zählt die Statistik der Bundesagentur 2,325 von 5,144 Mio. Leistungsberechtigten (45,2 %, August 2026). Beide Werte nicht mischen.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabelle 12211-28; IAB-Zuwanderungsmonitor November 2026",
+   "link": "https://doku.iab.de/arbeitsmarktdaten/Zuwanderungsmonitor_2611.pdf",
+   "sicher": "ja, beide Quellen selbst geöffnet"
+  },
+  {
+   "aussage": "Gleichzeitig verliert er die Steuern und Beiträge von rund neun Millionen Menschen, die heute arbeiten.",
+   "beleg": "9,182 Mio. Erwerbstätige sind selbst eingewandert, das sind 21,6 % aller 42,520 Mio. Erwerbstätigen. 8,258 Mio. Eingewanderte leben überwiegend von eigener Arbeit. Darunter sind auch Minijobs, bei denen kaum Steuern anfallen. Einen belastbaren Betrag in Euro gibt es in den geprüften Quellen nicht, deshalb nennt der Text keinen.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabellen 12211-52 und 12211-28",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "ja, Tabelle selbst geöffnet und nachgerechnet"
+  },
+  {
+   "aussage": "Ökonomen streiten, ob Zuwanderung den Staat unterm Strich Geld kostet (Seite der Kosten).",
+   "beleg": "Raffelhüschen und Mitautoren kommen für künftige Zuwanderung von 293.000 Menschen pro Jahr auf eine negative Bilanz von 149,7 % des BIP. Sie schreiben selbst, dass die eigentlichen Probleme weniger an der Migration als an einem zu großzügigen Sozialstaat liegen.",
+   "quelle": "Stiftung Marktwirtschaft, Argumente Nr. 173, 2024",
+   "link": "https://www.stiftung-marktwirtschaft.de/wp-content/uploads/2024/08/Argument_173_Ehrbarer_Staat_2024_WEB_neu.pdf",
+   "sicher": "ja, Original gelesen"
+  },
+  {
+   "aussage": "Ökonomen streiten, ob Zuwanderung dem Staat unterm Strich Geld bringt (Seite des Nutzens).",
+   "beleg": "Werding kommt zu dem Ergebnis, dass 200.000 zusätzliche Zuwanderer pro Jahr die Finanzierungslücke des Staates um rund 104 Mrd. Euro jährlich verringern, je Person um 7.100 Euro. Auch diese Rechnung betrifft zusätzliche künftige Zuwanderung. Keine der beiden Studien berechnet das Gedankenspiel selbst. Eine aktuelle Gesamtbilanz des ifo Instituts wurde nicht gefunden.",
+   "quelle": "Martin Werding, Expertise für den Mediendienst Integration, 2025, gefördert von der Robert Bosch Stiftung",
+   "link": "https://mediendienst-integration.de/fileadmin/user_upload/Expertisen/Expertise_Werding_Kosten_Einnahmen_Migration_Beitrag_Staatshaushalt_Mediendienst.pdf",
+   "sicher": "ja, Original gelesen"
+  },
+  {
+   "aussage": "Reserve, nicht im Video: Weitere Berufe mit hohem Anteil.",
+   "beleg": "Gastronomie 40,8 % (309.000 von 757.000), Herstellung von Lebens- und Genussmitteln 38,6 %, Hoch- und Tiefbau 32,4 % (222.000 von 686.000), Altenpflege 30,7 %, Informatik- und IKT-Berufe 23,2 %. Bei Polizei, Gericht und Justizvollzug sind es 3,2 %.",
+   "quelle": "Destatis, Mikrozensus 2025, Tabelle 12211-52",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/Publikationen/Downloads-Migration/statistischer-bericht-einwanderungsgeschichte-erst-5122126257005.xlsx?__blob=publicationFile&v=2",
+   "sicher": "ja, Tabelle selbst geöffnet und nachgerechnet"
+  },
+  {
+   "aussage": "Reserve, nicht im Video: Knapp jedes dritte Baby hat eine im Ausland geborene Mutter.",
+   "beleg": "220.080 von 677.117 Lebendgeborenen im Jahr 2024, also 32,5 %. Bei 8.971 Geburten ist das Geburtsland der Mutter unbekannt.",
+   "quelle": "Eurostat, demo_facbc, Stand 26.11.2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_facbc",
+   "sicher": "ja, abgerufene Eurostat-Daten nachgesehen"
+  },
+  {
+   "aussage": "Reserve, nicht im Video: Die Asylbewerberleistungen kosteten 2025 rund 6,2 Mrd. Euro.",
+   "beleg": "Bruttoausgaben 2025: 6,164 Mrd. Euro. Nicht mit den Ausgaben für die Grundsicherung vermischen.",
+   "quelle": "Destatis, Ausgaben und Einnahmen nach dem Asylbewerberleistungsgesetz, Stand 29.07.2026",
+   "link": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Asylbewerberleistungen/Tabellen/liste-ausgaben-einnahmen-ew.html",
+   "sicher": "ja, Tabelle selbst gelesen"
+  }
+ ],
+ "social": {
+  "tiktok": "Was wäre, wenn morgen alle Zugewanderten fehlen würden? In diesem Gedankenspiel fehlen in der Reinigung fast sechs von zehn Leuten. Gleichzeitig stehen Millionen Wohnungen leer.\n\nWas würdest du als Erstes merken?\n\nQuellen: Destatis (Mikrozensus 2025), DKG, eigene Rechnung · Stand: 25.12.2026\n\n#function #Zuwanderung #Deutschland #Gedankenspiel #Wissen",
+  "instagram": "Ein Gedankenspiel mit amtlichen Zahlen: Rund jeder Fünfte in Deutschland ist selbst zugewandert. Ohne sie würde im Krankenhaus mindestens jeder vierte Arzt fehlen, und zugleich würden Millionen Wohnungen frei.\n\nWo würdest du es in deinem Alltag zuerst merken?\n\nQuellen: Destatis (Mikrozensus 2025), DKG, eigene Rechnung · Stand: 25.12.2026\n\n#function #Zuwanderung #Deutschland #Gedankenspiel #Wissen",
+  "facebook": "Was würde sich ändern, wenn morgen alle Zugewanderten fehlen? Der Staat würde beim früheren Bürgergeld Milliarden sparen und zugleich die Steuern und Beiträge von rund neun Millionen Erwerbstätigen verlieren. Was unterm Strich überwiegt, ist unter Ökonomen umstritten.\n\nWas würdest du als Erstes merken?\n\nQuellen: Destatis, Bundestag, Stiftung Marktwirtschaft, Mediendienst Integration · Stand: 25.12.2026\n\n#function #Zuwanderung #Deutschland #Gedankenspiel #Wissen",
+  "youtube_titel": "Was wäre, wenn morgen alle Zugewanderten fehlen würden?",
+  "youtube": "Ein Gedankenspiel in einem Pop-up-Buch aus Papier: Was würde in Deutschland fehlen, was würde frei, und was sagen Ökonomen dazu? Gezählt sind alle, die selbst eingewandert sind, auch die Millionen mit deutschem Pass. Hier geborene Kinder zählen nicht dazu.\n\nWas würdest du als Erstes merken?\n\nQuellen: Destatis (Mikrozensus 2025), DKG/DKI 2026, Pestel-Institut, Bundestag, Raffelhüschen u. a. 2024, Werding 2025, eigene Rechnung · Stand: 25.12.2026\n\n#function #Zuwanderung #Deutschland #Gedankenspiel #Arbeitsmarkt #Wohnungsmarkt #Wirtschaft #Wissen",
+  "kommentar": "Gemeint sind alle, die selbst nach Deutschland eingewandert sind, auch mit deutschem Pass. Wer hier geboren ist, zählt nicht dazu. Was würdest du in deinem Alltag als Erstes merken?"
+ },
+ "hinweise": "LÄNGE: Der Sprechertext hat 1.040 Zeichen mit Leerzeichen. Beim Tempo des Steuer-Videos sind das rund 60 Sekunden, passend zu 28 Takten „Displaced“ (61,1 Sekunden). Gesprochen werden fünf Zahlen: jeder Fünfte, jeder Vierte, sechs von zehn, jeder Zweite, neun Millionen.\n\nGEÄNDERT AM TEXT:\n1. Krankenhaus: Der Entwurf beantwortete die Krankenhausfrage mit „drei von vier Ärzten wären noch da“. Das gilt nur für alle Ärzte zusammen. In Kliniken hat schon nach Pass ein Viertel keine deutsche Staatsangehörigkeit, Eingebürgerte kommen dazu. Jetzt heißt es „mindestens jeder vierte Arzt“, mit neuer Quelle.\n2. Staatskasse: Vorher war nur die Seite der Grundsicherung mit einer Zahl belegt, die der Arbeitenden nicht. Jetzt haben beide Seiten eine. Damit es bei fünf Zahlen bleibt, wird „vier von zehn Fahrern“ nicht mehr gesprochen. Man sieht es an den Fahrzeugen, und der genaue Wert steht in der Quellenzeile.\n3. „Nicht unbedingt“ auf die Frage nach dem Zusammenbruch war eine unbelegte Behauptung. Jetzt steht dort „Das weiß niemand genau“.\n4. „Grundsicherung“ ist leicht mit der im Alter zu verwechseln, deshalb „früheres Bürgergeld“. Der lange Schachtelsatz ist geteilt.\n5. Der Ökonomen-Satz ist jetzt eine Frage mit Antwort und gibt nach rund 49 Sekunden einen neuen Anreiz.\n\nGEÄNDERT AM BILD: Dreimal glitten Figuren in Schlitze. Jetzt hat jede Seite ihre eigene Mechanik: Schlitz, Scherenschnitt, Lamellenbild, Spindtüren wie am Adventskalender, ausrollende Fahrzeuge, Schilder am Fenster, Ziehharmonika, Waage. Die Waage bleibt nicht mehr in der Mitte stehen, weil das wie „gleicht sich aus“ wirkt. Die Häuserzeile hat 35 statt 40 Fenster, dann stimmt der Anteil genau.\n\nKORRIGIERT IM FAKTENCHECK: Die Aufteilung der Bürgergeld-Milliarden nach Pass steht doch in der Online-Fassung der Drucksache, 21,75 von 46,65 Mrd. Euro. „Jeder vierte Arzt ist Ausländer“ ist über alle Ärzte falsch (16 % laut Bundesärztekammer), für Krankenhäuser aber ungefähr richtig. Bitte in Kommentaren nicht pauschal widersprechen.\n\nGEPRÜFT: Alle Destatis-Anteile sind in der Originaltabelle nachgerechnet. Selbst geöffnet sind außerdem DKG/DKI, Bundesärztekammer, Bundestagsdrucksache, IAB, Pestel-Institut, IW, Raffelhüschen und Werding.\n\nNOCH OFFEN:\n1. Der erste Satz ist wörtlich genommen eine Annahme. GEDANKENSPIEL muss ab dem ersten Bild groß stehen und das ganze Video über klein sichtbar bleiben. Zur Sicherheit Hook 2 mit eigenem Schluss („Geh deinen Tag mal durch und frag dich:“) als zweiten Take aufnehmen.\n2. „Mindestens jeder vierte Arzt“, „gehen wohl noch auf“, „bleiben stehen“ und „viel leichter“ sind eigene Ableitungen. Eine Studie zu genau diesem Szenario wurde nicht gefunden.\n3. Seite 4 ist mit knapp fünf Sekunden die engste. Die Spindwand muss stehen, bevor „Reinigung“ fällt.\n4. Hautton, Kleidung oder Rolle dürfen nie verraten, wer verschwindet. Keine Flaggen, keine Parteien.\n5. Unter dem Video ist mit hitzigen Kommentaren zu rechnen, deshalb den angepinnten Kommentar sofort setzen.\n\nBEWUSST WEGGELASSEN: Die Kriminalstatistik zählt Tatverdächtige nach Pass und nicht nach Zuwanderung und lässt sich in 60 Sekunden nicht fair einordnen. Renten- und Krankenkassenzahlen sind nicht am Original geprüft und fehlen deshalb.\n\nHÄUFIGE FALSCHAUSSAGEN: „Die leben alle vom Staat“ stimmt nicht, denn 50 % der Eingewanderten leben überwiegend von eigener Arbeit und 9 % überwiegend von Bürgergeld. „Ohne sie bricht sofort alles zusammen“ ist nicht belegt, die Anteile reichen je nach Beruf von 3 % bis 59 %.\n\nGRENZEN DER DATEN: Der Mikrozensus ist eine Stichprobe von rund 1 % der Bevölkerung, die Tabellen gelten für Privathaushalte."
+}

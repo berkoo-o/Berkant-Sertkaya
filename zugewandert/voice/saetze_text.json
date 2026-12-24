@@ -1,0 +1,87 @@
+[
+ [
+  "morgen",
+  "Morgen fehlt jeder, der nach Deutschland zugewandert ist.",
+  0.15
+ ],
+ [
+  "klinik",
+  "Öffnet dein Krankenhaus dann noch?",
+  0.35
+ ],
+ [
+  "fuenfte",
+  "In diesem Gedankenspiel fehlt rund jeder Fünfte im Land, darunter Millionen mit deutschem Pass.",
+  0.3
+ ],
+ [
+  "aerzte",
+  "Die Kliniktüren gehen wohl noch auf, aber dahinter fehlt mindestens jeder vierte Arzt.",
+  0.25
+ ],
+ [
+  "op",
+  "Und wer putzt dann den OP-Saal?",
+  0.2
+ ],
+ [
+  "reinigung",
+  "In der Reinigung fehlen fast sechs von zehn Leuten.",
+  0.3
+ ],
+ [
+  "strasse",
+  "Auch viele Busse und Lastwagen bleiben stehen, weil ihre Fahrer nicht mehr kommen.",
+  0.3
+ ],
+ [
+  "chaos",
+  "Bricht also alles zusammen?",
+  0.25
+ ],
+ [
+  "kunden",
+  "Das weiß niemand genau, denn es fehlen ja auch Patienten, Kunden und Mieter.",
+  0.2
+ ],
+ [
+  "wohnungen",
+  "Plötzlich stehen Millionen Wohnungen leer, und die Wohnungssuche wird viel leichter.",
+  0.3
+ ],
+ [
+  "buergergeld",
+  "Der Staat spart Milliarden beim früheren Bürgergeld.",
+  0.1
+ ],
+ [
+  "zweite",
+  "Rund jeder Zweite, der vor allem davon lebt, ist zugewandert.",
+  0.2
+ ],
+ [
+  "beitraege",
+  "Gleichzeitig verliert er die Steuern und Beiträge von rund neun Millionen Menschen, die heute arbeiten.",
+  0.3
+ ],
+ [
+  "bilanz",
+  "Kostet Zuwanderung den Staat unterm Strich Geld, oder bringt sie welches?",
+  0.2
+ ],
+ [
+  "oekonomen",
+  "Darüber streiten Ökonomen bis heute.",
+  0.35
+ ],
+ [
+  "frage",
+  "Was würdest du als Erstes merken?",
+  0.25
+ ],
+ [
+  "loop",
+  "Geh deinen Tag mal durch und stell dir vor,",
+  0.05
+ ]
+]
