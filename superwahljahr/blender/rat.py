@@ -20,7 +20,7 @@ KR = .033; KRW = KR * GS; SITZH = .050                           # Kugelradius i
 R_LOCH, R_SOCKEL, R_BUEHNE = .623, .676, .6205                   # Öffnung, Außenrand des Sockels, bewegte Platte
 FREI_KREIS = (MX, MY, .70); FREI_LAND = ('BE', 'BB', 'ST', 'SN', 'MV')             # hier bleiben Bäume, Häuser und Hügel weg
 TIEF = .345; KL_D, KL_Z = .014, -.022                            # so weit fährt die Bühne hinab; Klappen: Dicke, Höhe der Oberkante beim Verschieben (unter dem Meer)
-AUF0, AUF1 = plan.WOANDERS + .4, plan.TROTZDEM + .5; AB0, AB1 = plan.FRAGE + 1.6, plan.FRAGE + 3.0; NEU = AB1 + .12     # Heben, Senken, danach (verdeckt) wieder der Zustand von Bild 0
+AUF0, AUF1 = plan.WOANDERS + .4, plan.TROTZDEM + .5; AB0, AB1 = plan.FRAGE + .40, plan.FRAGE + 1.72; NEU = AB1 + .12     # Heben, Senken, danach (verdeckt) wieder der Zustand von Bild 0
 # ---- Kugeln
 TAKT = .036; FLUG = (plan.DRITTEL + .58 - plan.RAT) - 21 * TAKT  # Abstand der Starts, Flugzeit; die letzte sitzt bei DRITTEL + .58
 DUESE = {'SH': (.025, .0535, 'SH'), 'NW': (0., .062, 'NW'), 'SL': (.086, .0535, 'SL'), 'NI': (0., .062, 'NI'), 'HB': (0., .092, 'NI')}       # Messingringe hinter den Wappen, aus denen die Kugeln kommen: Abstand vom Wappen (x, y), Block
@@ -290,6 +290,6 @@ class Rat:
         # Stempel: fällt beschleunigt entlang der Tischnormale, drückt, hebt sich wieder aus dem Bild
         if d < 0: h = SHOCH * (1 - cl((t - STEMPEL_AN) / (plan.STOPP - STEMPEL_AN)) ** 2.0)
         elif ab < 0: h = 0.
-        else: h = SHOCH * (.35 * (y := cl(ab / (STEMPEL_WEG - STEMPEL_AB))) ** 1.5 + .65 * y ** 3)
-        s.stempel.location = (ST_M[0], DY + ST_M[1], .0040 + h); s.stempel.rotation_euler = (0, 0, ST_R + .12 * cl(h / 1.5)); s.stempel.scale = (1. if STEMPEL_AN - .02 < t < STEMPEL_WEG else WEG,) * 3
+        else: y = cl(ab / (STEMPEL_WEG - STEMPEL_AB)); h = .20 * s5(0, .45, y)          # hebt kurz ab und fährt nach rechts aus dem Bild
+        s.stempel.location = (ST_M[0] + (1.9 * cl((ab / (STEMPEL_WEG - STEMPEL_AB) - .18) / .82) ** 2.2 if ab > 0 else 0.), DY + ST_M[1], .0040 + h); s.stempel.rotation_euler = (0, 0, ST_R + .12 * cl(h / 1.5)); s.stempel.scale = (1. if STEMPEL_AN - .02 < t < STEMPEL_WEG else WEG,) * 3
 def bauen(): return Rat()

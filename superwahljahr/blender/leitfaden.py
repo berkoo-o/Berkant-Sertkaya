@@ -6,7 +6,7 @@ RF, RK = .0105, .0300                                               # Radius von
 def fuss(k): x, y, z = WAPPEN[k]; return (x + .040, y - (.074 if k == 'SL' else .086), z + .004)          # vor dem Fuß des Wappens
 START = (-.30, -.98, ZF + .004); RAT_ = (plan.RATM[0] - .60, plan.RATM[1] + .10, ZF + .02)
 # (von, nach, Beginn, Landung, Bogenhöhe, seitlicher Schwung)
-LEG = [(START, fuss('SH'), 13.75, AN['SH'] + .62, .62, .16)] + [(fuss(a), fuss(b), WEG[a] + .02, plan.WTAB[b][-2][0] + .02, h, s) for (a, b), h, s in zip(zip(REIHE[:-1], REIHE[1:]), (.42, .40, .50, .20), (.10, -.12, .14, .05))] + [(fuss('HB'), RAT_, plan.WOANDERS + .02, plan.RAT - .95, .46, .12)]
+LEG = [(START, fuss('SH'), 13.75, AN['SH'] + .62, .62, .16)] + [(fuss(a), fuss(b), WEG[a] + .02, LAND[b] - .24, h, s) for (a, b), h, s in zip(zip(REIHE[:-1], REIHE[1:]), (.42, .40, .50, .20), (.10, -.12, -.05, .05))] + [(fuss('HB'), RAT_, plan.WOANDERS + .02, plan.RAT - .95, .46, .12)]
 def bahn(a, b, h, s, n=161):
     a, b = np.array(a), np.array(b); u = np.linspace(0, 1, n)[:, None]; d = b - a; q = np.array((-d[1], d[0], 0)) / np.hypot(*d[:2]); return a + d * u + np.array((0, 0, 1.)) * h * (4 * u * (1 - u)) ** .85 + q * s * np.sin(math.pi * u)
 def bauen():
@@ -18,7 +18,7 @@ def bauen():
     def setze(t):
         t = t % L; ku.location = (0, 0, -9.); ku.scale = (1,) * 3
         for o, cu, P, S, t0, t1 in O:
-            kopf, ende = lauf((t - t0) / (t1 - t0)), lauf((t - t0 - .42) / (t1 - t0 + .10)); an = t0 < t < t1 + .52 and kopf > .002; o.location = (0, 0, 0 if an else -9.); cu.bevel_factor_start = min(ende, .999); cu.bevel_factor_end = max(kopf, .001)
+            kopf, ende = lauf((t - t0) / (t1 - t0)), lauf((t - t0 - .34) / (t1 - t0 + .04)); an = t0 < t < t1 + .40 and kopf > .002; o.location = (0, 0, 0 if an else -9.); cu.bevel_factor_start = min(ende, .999); cu.bevel_factor_end = max(kopf, .001)
             if t0 < t < t1 + .30:
                 p = np.array([np.interp(kopf, S, P[:, j]) for j in range(3)]); g = ss(t0, t0 + .12, t) * (1 - ss(t1 + .02, t1 + .22, t)); ku.location = (p[0], p[1], p[2] + RK * .8 * g); ku.scale = (max(g, .001),) * 3
     R.setze = setze; setze(0.); return R

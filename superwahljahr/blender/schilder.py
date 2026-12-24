@@ -3,7 +3,7 @@ import sys, types; sys.dont_write_bytecode = True; import plan, wappen as W
 from plan import L, WAPPEN, KALENDER, WTAB, KTAB, DATUM, AN, REIHE
 from wappen import *
 GW, GK = .84, 1.12                                                  # Größe von Wappen und Kalender gegenüber dem Baustein
-PLATZ = [(k, x, y, .06) for k, (x, y, z) in WAPPEN.items()] + [(k, x + q, y, .11) for k, (x, y, z) in KALENDER.items() for q in (-.05, .05)]
+PLATZ = [(k, x, y, .06) for k, (x, y, z) in WAPPEN.items()] + [(k, x + q, y, .11) for k, (x, y, z) in KALENDER.items() for q in (-.05, .05)] + [(k, x, y - .40, .27) for x, y in plan.STATION.values() for k in REIHE]          # keine Bäume unter Untertitel und Quelle
 def feder(x, w=15., d=9.5):
     """0 → 1, schnell, mit einem kleinen Überschwingen (rund 4 %)"""
     if x <= 0: return 0.

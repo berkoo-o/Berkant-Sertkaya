@@ -188,7 +188,7 @@ def karte(detail=1.):
         for p in ringe(k): kl = w and np.ptp(np.array(p[0]), 0).max() < (.20 if k != 'HB' else .17); zo = zt - .13 if kl else zt; g.append(platte_('block_' + k, p, zo - .40 if w else -.01, zo, m, .006 if w else .004)); KLEIN.append(p[0]) if kl else None
         g.append(gelaende(k, zt, feld_mat('kh_feld_' + (k if w else 'X'), T['c'], T['hell'], T['dunkel'], 1. if w else .0), schritt=.017 if w else .022))
         fm = wasser_mat('kh_fluss_' + (k if w else 'X'), *T['fluss'], .08, .10, 60.); R_ = [r for p in ringe(k) for r in p]
-        for P, br in FLG:
+        for P, br in FLG if k != 'HB' else ():                       # in Bremen kein Fluss: er käme unter den Säulen hervor
             ok = in_poly(P, R_) & (lies('rand', P[:, 0], P[:, 1]) > .004) & (True if w else ~in_poly(P, [max((p[0] for p in ringe('SL')), key=len)])); i = 0
             while i < len(P):
                 if not ok[i]: i += 1; continue

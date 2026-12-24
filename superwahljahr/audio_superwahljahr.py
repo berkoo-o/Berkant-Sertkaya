@@ -24,7 +24,7 @@ def aus(datei, *namen):
 _f = re.findall(r'^    \((-?[\d.]+), (-?[\d.]+), (?:orb|st)\(', open(f'{D}/blender/sz.py', encoding='utf-8').read(), re.M); FAHRT = [tuple(map(float, q)) for q in _f] + [(P.L - .60, P.L + .06)]
 FLUG = [(a[1], b[0]) for a, b in zip(FAHRT, FAHRT[1:])]; assert len(FLUG) == 12, 'FAHRT in sz.py hat sich geändert: Zuordnung der Flüge prüfen'      # 0 Steigen, 1 hinten, 2 Rangliste, 3–7 zu den Ländern, 8 Bundesrat, 9 Prämie, 10 zurück, 11 Anfang
 ANLAUF = .13                                                # so lange vor dem Anschlag schießt ein Block los (AUF in sz.py)
-LANDUNG = {'SH': P.AN['SH'] + .62, **{k: P.WTAB[k][-2][0] + .02 for k in P.REIHE[1:]}, 'RAT': P.RAT - .95}      # die rote Kugel landet (LEG in leitfaden.py)
+LANDUNG = {'SH': P.AN['SH'] + .62, **{k: P.LAND[k] - .24 for k in P.REIHE[1:]}, 'RAT': P.RAT - .95}      # die rote Kugel landet (LEG in leitfaden.py)
 BOGEN = {k: (t0 + .02, LANDUNG[k]) for k, t0 in (('SH', 13.73), ('NW', P.WEG['SH']), ('SL', P.WEG['NW']), ('NI', P.WEG['SL']), ('HB', P.WEG['NI']), ('RAT', P.WOANDERS))}      # … und fliegt
 OBEN = .30                                                  # eine Säule fährt aus dem Schacht und ist nach .44 s oben (feder() in saeulen.py), die nächste folgt .12 s später
 PARTNER = (1.05, 1.50)                                      # graue Säule: wächst ab ALLEIN + .22, rückt dann an die SPD-Säule

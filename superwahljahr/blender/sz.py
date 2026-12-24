@@ -32,18 +32,18 @@ VX, VY, VZ = plan.VORSCHAU
 FAHRT = [   # (Beginn, Ende, Lage am Beginn, Lage am Ende)
     (-.60, .06, orb((-.70, .52, 0), 8.30, 0, 52), orb((-.70, .52, 0), 8.20, 0, 51.5)),                                                  # Karte von oben, alles bündig
     (2.45, 4.30, orb((-.74, .30, .1), 8.05, -3, 42), orb((-.74, .30, .1), 7.85, 0, 41.5)),                                             # Totale: alle fünf Blöcke
-    (6.10, 9.90, orb((VX + .02, VY + .20, .36), 4.45, 5, 30), orb((VX + .02, VY + .20, .36), 4.15, -3, 29)),                          # die zwei neutralen Säulen, dahinter die Länder
-    (11.90, 13.90, orb((-.74, .32, .1), 7.95, -2, 42), orb((-.72, .36, .1), 7.75, 1, 42)),                                            # „als Rangliste“: noch einmal alle fünf
+    (6.10, 9.90, orb((VX + .02, VY + .20, .53), 4.45, 5, 30), orb((VX + .02, VY + .17, .50), 3.80, -3, 29)),                          # die zwei neutralen Säulen, dahinter die Länder
+    (11.90, 13.90, orb((-.74, .14, .1), 7.95, -2, 42), orb((-.73, .16, .1), 7.80, 1, 42)),                                            # „als Rangliste“: noch einmal alle fünf
     (15.95, 23.00, st('SH', 1.84, 6, 25), st('SH', 1.72, -4, 24)),
     (24.35, 31.20, st('NW', 1.84, -6, 25), st('NW', 1.72, 4, 24)),
-    (32.85, 41.00, st('SL', 1.84, 6, 25), st('SL', 1.72, -4, 24)),
-    (42.45, 48.50, st('NI', 1.88, -6, 25, -.012), st('NI', 1.76, 4, 24, -.012)),
+    (32.85, 41.10, st('SL', 1.84, 6, 25), st('SL', 1.72, -4, 24)),
+    (42.70, 48.50, st('NI', 1.88, -6, 25, -.012), st('NI', 1.76, 4, 24, -.012)),
     (50.45, 60.45, st('HB', 1.86, 6, 25), st('HB', 1.74, -4, 24)),                                                       
-    (63.40, 67.40, orb((1.12, .55, .16), 3.45, -7, 36), orb((1.12, .55, .16), 3.25, 0, 35)),                                          # Bundesrat
-    (69.30, 72.30, orb((1.12, .42, .20), 1.95, 0, 34), orb((1.12, .42, .20), 1.85, 4, 33)),                                           # die Prämie
-    (74.60, 76.40, orb((-.74, .30, .1), 7.95, 3, 42), orb((-.73, .32, .1), 8.05, 2, 43)),                                             # Schlussfrage: alle fünf
+    (63.40, 67.00, orb((1.12, .55, .16), 3.45, -7, 36), orb((1.12, .55, .16), 3.25, 0, 35)),                                          # Bundesrat
+    (69.30, 72.30, orb((1.12, .375, .15), 2.28, 0, 35), orb((1.12, .375, .15), 2.16, 4, 34)),                                           # die Prämie
+    (74.60, 76.40, orb((-.74, .12, .1), 7.95, 3, 42), orb((-.73, .14, .1), 8.05, 2, 43)),                                             # Schlussfrage: alle fünf
     (L - .60, L + .06, None, None)]
-HUB = {4.30: 0, 9.90: 0, 13.90: .05, 23.00: .42, 31.20: .40, 41.00: .55, 48.50: .10, 60.45: .30, 67.40: .0, 72.30: .3}                 # zusätzlicher Bogen nach oben während der Flüge
+HUB = {4.30: 0, 9.90: 0, 13.90: .05, 23.00: .42, 31.20: .40, 41.10: .35, 48.50: .10, 60.45: .30, 67.00: .0, 72.30: .3}                 # zusätzlicher Bogen nach oben während der Flüge
 def kamera(t):
     t = t % L if t < 0 or t > L else t; n = len(FAHRT); lage = lambda i: FAHRT[i][2:] if FAHRT[i][2] is not None else FAHRT[0][2:]
     for i, (a, b_, *_) in enumerate(FAHRT):
@@ -113,3 +113,14 @@ def ausschnitt():
         c = kamera(t); print('ALLE', t, {k: auss([bildpunkt(c, (*p, OBEN[k])) for r in ringe(k) for p in r[0][::4]]) for k in REIHE})
     for t in (6.1, 9.9): c = kamera(t); print('Vorschau', t, auss([bildpunkt(c, p) for i in (0, 1) for p in kasten(VX + (i - .5) * plan.SA * B_.VG * 1.04, VY, VZ, .26 * B_.VG, plan.SB * B_.VG / 2)]))
     v = [np.linalg.norm(kamera(t + .02)[:3] - kamera(t)[:3]) * 50 for t in np.arange(0, L - .02, .02)]; print('Naht', np.abs(kamera(0) - kamera(L)).max(), 'schnellste Fahrt', round(max(v), 2), 'bei', round(np.argmax(v) * .02, 2), 'tiefste Kamera', round(min(kamera(t)[2] for t in np.arange(0, L, .02)), 2))
+NAMEN = {'SH': (-.06, 1.80), 'NW': (-1.10, -.12), 'SL': (-1.32, -1.24), 'NI': (.02, .55), 'HB': (-.67, 1.07)}      # Mitte des Ländernamens auf dem Block
+def namen(f0=130, f1=250, bis=4.86):
+    """Bildorte der Ländernamen für die Textebene: superwahljahr/namen.json (nach jeder Änderung an FAHRT neu schreiben)"""
+    json.dump(dict(f0=f0, bis=bis, ort={k: [[round(float(v), 2) for v in bildpunkt(kamera(f / 50), (*NAMEN[k], OBEN[k]))] for f in range(f0, f1 + 1)] for k in REIHE}), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'namen.json'), 'w'))
+def kugelbahn():
+    """Bildorte der roten Kugel auf jedem Flug, zum Prüfen"""
+    import leitfaden as F
+    for a, z, t0, t1, h, s_ in F.LEG:
+        P = F.bahn(a, z, h, s_); S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; S /= S[-1]; aus = []
+        for t in np.linspace(t0, t1, 9): x = (t - t0) / (t1 - t0); k = x ** 3 * (x * (6 * x - 15) + 10); p = [np.interp(k, S, P[:, j]) for j in range(3)]; aus.append(tuple(int(v) for v in bildpunkt(kamera(t), p)))
+        print(f'{t0:.2f}–{t1:.2f}', aus)

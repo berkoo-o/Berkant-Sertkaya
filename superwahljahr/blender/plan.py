@@ -27,7 +27,7 @@ ALLEIN = 39.06                                                  # „Aber allein
 SEIT = (53.94, 57.2)                                            # „Hier regiert die SPD seit 1945“: Zähler 1945 … 2026
 WOANDERS = 60.73; TROTZDEM = 62.90; RAT = 63.82; DRITTEL = 65.06; STOPP0 = 67.90; PRAEMIE = 70.26; STOPP = 71.42     # Bundesrat; Geld kommt ab STOPP0; Stempel „gestoppt“ schlägt bei STOPP auf
 FRAGE = 72.34; SCHREIB = 75.50; NOCH = 77.38                    # „Welche Regierung wird 2027 abgewählt?“ / „Schreib das Land …“ / „Und verrat mir noch:“
-CTA = (36.6, 40.4)                                              # Blase „Folgen“
+CTA = (34.7, 37.4)                                              # Blase „Folgen“
 # ---- Höhen und Orte
 ZF = .050; HUBH = {'SH': .21, 'NI': .21, 'NW': .21, 'SL': .21, 'HB': .33}
 OBEN = {k: ZF + .004 + h for k, h in HUBH.items()}              # Oberkante der ausgefahrenen Blöcke (.264, Bremen .384); auf dem Block liegen nochmal bis .006 Gelände
@@ -39,11 +39,10 @@ DW, DR = -.205, .0875                                           # Mitte des Wapp
 WAPPEN = {k: (x + DW, y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
 KALENDER = {k: (x + DR, y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
 SAEULEN = {k: (x + DR + (.0075 if k == 'NI' else 0), y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
-WZ = {'leuchtturm': (.0, 2.062, 'SH'), 'dom': (-.938, .372, 'NW')}      # Wahrzeichen: x, y, Land; rechts neben den Säulen, sonst nirgends
-WZG = {'leuchtturm': .66, 'dom': .38}
+WZ, WZG = {}, {}                                                # Wahrzeichen: bewusst keine mehr (standen im Schatten der Säulen und machten das Bild voll)
 KS, SB, SA, SB3, SA3 = .0125, .115, .135, .092, .105            # Höhe je Prozent; Breite und Abstand bei zwei und bei drei Säulen
 VORSCHAU = (-.30, -.50, ZF + BO)                                # zwei neutrale Säulen „?“ auf dem hellen Land (6,2 bis 10,9 s)
-WTAB = {k: [(STOSS[k] + .45, 5.02 + .05 * i), (RANG + .35 + .08 * i, WEG['SH'] - .10 if k == 'SH' else AN['SH'] - .45)] + ([(LAND[k] - .22, WEG[k] - .10)] if k != 'SH' else []) + [(FRAGE + .75 + .10 * i, SINK[k] - .50)] for i, k in enumerate(REIHE)}      # Fenster, in denen das Wappen steht
+WTAB = {k: [(STOSS[k] + .45, 5.02 + .05 * i), (RANG + .35 + .08 * i, WEG['SH'] - .10 if k == 'SH' else AN['SH'] - .45)] + ([(LAND[k] - .10, WEG[k] - .10)] if k != 'SH' else []) + [(FRAGE + 1.25 + .10 * i, SINK[k] - .50)] for i, k in enumerate(REIHE)}      # Fenster, in denen das Wappen steht
 KTAB = {k: (DATUM[k] - 1.0, min(WERT[k][0], SEIT[0] if k == 'HB' else 99) - .44) for k in REIHE}        # Fenster des Kalenders
 ZTAB = (SEIT[0] - .24, 56.78)                                   # Zählwerk in Bremen
 RATM = (1.12, .62, .050); RATG = .58                            # Bundesrat steht in Berlin/Brandenburg: Mitte der geraden Kante, Maßstab gegenüber dem Baustein (Radius dort 1,05 → .61)
