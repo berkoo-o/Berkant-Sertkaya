@@ -31,13 +31,19 @@ CTA = (36.6, 40.4)                                              # Blase „Folge
 # ---- Höhen und Orte
 ZF = .050; HUBH = {'SH': .21, 'NI': .21, 'NW': .21, 'SL': .21, 'HB': .33}
 OBEN = {k: ZF + .004 + h for k, h in HUBH.items()}              # Oberkante der ausgefahrenen Blöcke (.264, Bremen .384); auf dem Block liegen nochmal bis .006 Gelände
-HBC, HBF, SLC, SLF = (-.6614, 1.2560), 3.0, (-1.44, -1.14), 1.7 # Bremen und Saarland sind vergrößert (Mitte, Faktor)
-# Alles je Land: (x, y, z der Standfläche). Maße: Wappen auf Messingstange .24 breit, Oberkante .44 über dem Boden; Kalender .22 breit, .21 hoch; Säulen je .10 breit, .011 je Prozent
-WAPPEN = {'SH': (-.17, 2.05, .264), 'NW': (-1.02, .33, .264), 'SL': (-1.61, -1.03, .264), 'NI': (-.42, .94, .264), 'HB': (-.62, 1.31, .384)}
-KALENDER = {'SH': (-.27, 1.75, .264), 'NW': (-1.02, -.05, .264), 'SL': (-.93, -1.22, .050), 'NI': (-.33, .58, .264), 'HB': (-1.04, 1.14, .264)}
-SAEULEN = {'SH': (.07, 1.97, .264), 'NW': (-.74, .22, .264), 'SL': (-1.28, -1.04, .264), 'NI': (-.10, .82, .264), 'HB': (-.24, 1.22, .264)}          # Mitte der Säulengruppe
-WZ = {'leuchtturm': (-.46, 1.96, 'SH'), 'holstentor': (.10, 1.67, 'SH'), 'dom': (-1.32, .10, 'NW'), 'foerderturm': (-1.62, -1.27, 'SL'), 'muehle': (-.62, .74, 'NI'), 'musikanten': (-.80, 1.24, 'HB')}      # Wahrzeichen: x, y, Land
-WZG = {'leuchtturm': .85, 'holstentor': .80, 'dom': .95, 'foerderturm': .70, 'muehle': .92, 'musikanten': .80}
-NADEL = {'SH': (-.02, 1.60, .264), 'NW': (-.56, .42, .264), 'SL': (-1.30, -.90, .264), 'NI': (.22, .58, .264), 'HB': (-.47, 1.33, .384)}            # Stecknadeln des roten Fadens (Reihenfolge = REIHE)
-KS, SB, SA = .011, .100, .125                                   # Höhe je Prozent, Breite einer Säule, Abstand der Säulenmitten
+HBC, HBF, SLC, SLF = (-.669, 1.2867), 4.6, (-1.46, -1.18), 2.0  # Bremen und Saarland sind vergrößert (Mitte, Faktor); Mitte so gewählt, dass die vergrößerte Fläche frei liegt
+# ---- Stationen: überall derselbe Aufbau um einen Punkt S (Rat der Prüfer vom 24.12.): links das Wappen, rechts erst der Kalender, dann an derselben Stelle die Säulen; alles steht auf dem Block, gleiche Standlinie
+STATION = {'SH': (-.30, 1.92), 'NW': (-1.22, .30), 'SL': (-1.36, -1.19), 'NI': (-.10, .80), 'HB': (-.59, 1.13)}
+BO = .0012                                                      # Gelände über der Oberkante des Blocks (in den freien Kreisen eben)
+DW, DR = -.205, .0875                                           # Mitte des Wappens und der rechten Seite gegenüber S
+WAPPEN = {k: (x + DW, y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
+KALENDER = {k: (x + DR, y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
+SAEULEN = {k: (x + DR + (.0075 if k == 'NI' else 0), y, OBEN[k] + BO) for k, (x, y) in STATION.items()}
+WZ = {'leuchtturm': (.0, 2.062, 'SH'), 'dom': (-.938, .372, 'NW')}      # Wahrzeichen: x, y, Land; rechts neben den Säulen, sonst nirgends
+WZG = {'leuchtturm': .66, 'dom': .38}
+KS, SB, SA, SB3, SA3 = .0125, .115, .135, .092, .105            # Höhe je Prozent; Breite und Abstand bei zwei und bei drei Säulen
+VORSCHAU = (-.30, -.50, ZF + BO)                                # zwei neutrale Säulen „?“ auf dem hellen Land (6,2 bis 10,9 s)
+WTAB = {k: [(STOSS[k] + .45, 5.02 + .05 * i), (RANG + .35 + .08 * i, WEG['SH'] - .10 if k == 'SH' else AN['SH'] - .45)] + ([(LAND[k] - .22, WEG[k] - .10)] if k != 'SH' else []) + [(FRAGE + .75 + .10 * i, SINK[k] - .50)] for i, k in enumerate(REIHE)}      # Fenster, in denen das Wappen steht
+KTAB = {k: (DATUM[k] - 1.0, min(WERT[k][0], SEIT[0] if k == 'HB' else 99) - .44) for k in REIHE}        # Fenster des Kalenders
+ZTAB = (SEIT[0] - .24, 56.78)                                   # Zählwerk in Bremen
 RATM = (1.12, .62, .050); RATG = .58                            # Bundesrat steht in Berlin/Brandenburg: Mitte der geraden Kante, Maßstab gegenüber dem Baustein (Radius dort 1,05 → .61)

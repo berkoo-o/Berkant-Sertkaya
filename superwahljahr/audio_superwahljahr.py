@@ -21,16 +21,15 @@ def aus(datei, *namen):
                 m = re.match(r'\s*([A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*)\s*=', q)
                 if m and set(re.split(r'\s*,\s*', m[1])) & set(namen): exec(q.strip(), v)
     return [v[k] for k in namen]
-_f = re.findall(r'^    \((-?[\d.]+), (-?[\d.]+), orb', open(f'{D}/blender/sz.py', encoding='utf-8').read(), re.M); FAHRT = [tuple(map(float, q)) for q in _f] + [(P.L - .60, P.L + .06)]
+_f = re.findall(r'^    \((-?[\d.]+), (-?[\d.]+), (?:orb|st)\(', open(f'{D}/blender/sz.py', encoding='utf-8').read(), re.M); FAHRT = [tuple(map(float, q)) for q in _f] + [(P.L - .60, P.L + .06)]
 FLUG = [(a[1], b[0]) for a, b in zip(FAHRT, FAHRT[1:])]; assert len(FLUG) == 12, 'FAHRT in sz.py hat sich geändert: Zuordnung der Flüge prüfen'      # 0 Steigen, 1 hinten, 2 Rangliste, 3–7 zu den Ländern, 8 Bundesrat, 9 Prämie, 10 zurück, 11 Anfang
 ANLAUF = .13                                                # so lange vor dem Anschlag schießt ein Block los (AUF in sz.py)
-WAPPEN = (.45, -.55, .43)                                   # Wappen fährt nach dem Anschlag aus dem Schlitz; vor dem Versinken des Blocks wieder hinein, Dauer
-NADEL = {'SH': P.RANGLISTE, 'NW': 23.69, 'SL': 31.95, 'NI': 41.77, 'HB': 49.29, 'RAT': 62.67}; FUEHR = 23.43      # Einschlag der Stecknadeln und der kleinen Führungsnadel (faden.Bahn().ein, ausgerechnet am 24.12.2026)
-FADEN = {'NW': (P.WEG['SH'] - .25, P.LAND['NW'] - .12), 'SL': (P.WEG['NW'] - .25, P.LAND['SL'] - .12), 'NI': (P.WEG['SL'] - .25, P.LAND['NI'] - .12), 'HB': (P.WEG['NI'] - .25, P.LAND['HB'] - .12)}; FADEN_EIN = (P.FRAGE + .6, P.SINK['HB'] - .75)      # LEG und ZUR in faden.py
-OBEN = .44                                                  # eine Säule fährt aus dem Schacht und ist nach .44 s oben (feder() in saeulen.py), die nächste folgt .12 s später
-PARTNER = (.92, 1.46)                                       # graue Säule: steht im Schacht auf, gleitet dann an die SPD-Säule
-ZAEHLER, ZAUF, (ZAB, _), RENN = aus('saeulen', 'LAUF', 'ZAUF', 'ZAB', 'RENN'); RENN = RENN[1] - RENN[0]      # Zählwerk: Lauf 1945 … 2026, Auf- und Abfahrt; Bremen: Dauer des Rennens der zwei Säulen
-SCHLAG = P.WERT['HB'][1] + .15                              # Bremen: die CDU-Säule ist einen Punkt höher
+LANDUNG = {'SH': P.AN['SH'] + .62, **{k: P.WTAB[k][-2][0] + .02 for k in P.REIHE[1:]}, 'RAT': P.RAT - .95}      # die rote Kugel landet (LEG in leitfaden.py)
+BOGEN = {k: (t0 + .02, LANDUNG[k]) for k, t0 in (('SH', 13.73), ('NW', P.WEG['SH']), ('SL', P.WEG['NW']), ('NI', P.WEG['SL']), ('HB', P.WEG['NI']), ('RAT', P.WOANDERS))}      # … und fliegt
+OBEN = .30                                                  # eine Säule fährt aus dem Schacht und ist nach .44 s oben (feder() in saeulen.py), die nächste folgt .12 s später
+PARTNER = (1.05, 1.50)                                      # graue Säule: wächst ab ALLEIN + .22, rückt dann an die SPD-Säule
+ZAEHLER, RENN = aus('balken', 'LAUF', 'RENN'); RENN = 1.74; ZAUF, ZAB = P.ZTAB      # Zählwerk: Lauf 1945 … 2026, auf und ab; Bremen: Dauer des Rennens der zwei Säulen
+SCHLAG = P.WERT['HB'][1] + .20                              # Bremen: die CDU-Säule ist einen Punkt höher
 a, b, AB0, AB1, TAKT, G0, G1, B0, B1, FL = aus('rat', 'AUF0', 'AUF1', 'AB0', 'AB1', 'TAKT', 'GELD0', 'GELD1', 'BLATT0', 'BLATT1', 'FLUG'); BUEHNE, AB, GELD, BLATT = (a, b), (AB0, AB1), (G0, G1), (B0, B1)      # Klappen und Bühne auf / ab, Geld aus dem Schacht, Dokument aus dem Schlitz
 KUGELN = P.RAT + FL + TAKT * np.arange(22)                  # 22 Kugeln landen
 BLAETTER = {'SH': 3, 'NW': 3, 'SL': 3, 'NI': 5, 'HB': 4}    # umfallende Blätter je Kalender (seiten() in wappen.py)
@@ -80,36 +79,35 @@ for i, (k, t) in enumerate(sorted(P.STOSS.items(), key=lambda q: q[1])):
     r = TON[k]; add('cloth', t - ANLAUF, -12., .055, .13, .03, .006, .13 / ANLAUF, p, h=250, rueck=True); add('gully', t - ANLAUF, -14., .055, .12 * r, .02, .01, r, p, f=3500)      # Luftzug und Schaben im Schacht
     q, a, d = KOERPER[k]; add(q, t, -4., a, d, .001, .09, r, p, f=1500, auf=True, was=f'Block {P.NAME[k]} schlägt oben an (Anlauf mit Luftzug und Schaben {ANLAUF:.2f} s davor)'.replace('.', ','))
     q, a, d, g = STEIN[k]; add(q, t, -8.5 + g, a, d, .001, .07, r * 1.05, p, h=1600, auf=True, was='… Stein und Mechanik'); tiefschlag(t, 3.5 - .5 * i, r * 1.05, .32, 260 + 25 * i, '… tiefer Schlag'); add('steine', t + .16, -19, (2.06, 7.62, 9.30, 11.50)[i], .30, .03, .18, 1.25 + .05 * i, p, h=900, was='… feine Bröckchen rieseln'); add('ball', t, 3. - .5 * i, .015, .09, .001, .04, r, f=500, tief=True, auf=True)
-for k, t in P.STOSS.items(): add('safe_close', t + WAPPEN[0], -14.5, .125, .10, .001, .05, {'NW': 1., 'NI': 1.06, 'SH': 1.12, 'SL': 1.19, 'HB': 1.34}[k], PAN[k], h=500, auf=True, was=f'Wappen {k} springt aus dem Schlitz: leises Klicken')
+for k, t in P.STOSS.items(): add('safe_close', t + .55, -14.5, .125, .10, .001, .05, {'NW': 1., 'NI': 1.06, 'SH': 1.12, 'SL': 1.19, 'HB': 1.34}[k], PAN[k], h=500, auf=True, was=f'Wappen {k} springt auf: leises Klicken')
 whoosh(np.mean(FLUG[0]) + .35, -10.5, 1.9, 'Kamera steigt, bis alle fünf Länder zu sehen sind')
 
 # ==== Säule sackt ab, Rangliste ====
-gleit(6.2, .65, -20, 1.1, was='zwei weiße Säulen fahren aus'); dumpf(6.2 + OBEN, -17, 1.1); dumpf(6.32 + OBEN, -17, 1.2)
+gleit(5.55, .5, -18, 1.1, was='zwei Säulen mit Fragezeichen wachsen'); dumpf(5.55 + OBEN, -15, 1.1); dumpf(5.71 + OBEN, -15, 1.2)
 v = P.HINTEN + .24; gleit(P.HINTEN - .05, .32, -16, 1.3); add('door', v, -8., .28, .24, .002, .14, .80, f=900, auf=True, was='Säule sackt ab: tiefer weicher Stoß'); tiefschlag(v, -2., .95, .7)
 whoosh(np.mean(FLUG[1]), -20, 1.7, 'Kamera sinkt näher an die Karte'); whoosh(np.mean(FLUG[2]), -20, 1.3, 'Kamera weicht zurück')
-def nadel(k, t, db=-11.): add('stamp', t, db, 0., .07, .001, .04, 1.45, PAN[k], h=160, auf=True, was=f'Stecknadel {k} sticht ein'); klick(t + .012, db - 7, 1.7, PAN[k], 1500)
-for k in NADEL: nadel(k, NADEL[k], -11. if k == 'SH' else -13.)
-add('stamp', FUEHR, -20, 0., .06, .001, .04, 1.9, 0, h=300, auf=True)
+for k, (a, b) in BOGEN.items(): add('roll', a, -22, 1.6, 2.4, .25, .30, 2.4 / (b - a), h=500, f=5000, was=f'roter Bogen fliegt zu {k}'); add('ball', b, -7., .015, .09, .001, .05, 1.35, PAN[k], f=2500, auf=True, was='… rote Kugel landet'); add('pop', b + .01, -15, 0., .075, .001, .01, .95, PAN[k], auf=True)
+for k in P.REIHE[1:]: t = P.WTAB[k][-2][0]; add('cloth', t - .02, -17, .055, .14, .02, .05, 1., PAN[k] * .5, h=250); klick(t + .16, -14, 1.15, PAN[k] * .5, 500, f'Wappen {k} springt auf')
+for i, k in enumerate(P.REIHE): add('safe_close', P.WTAB[k][1][0] + .12, -19, .125, .10, .001, .05, 1. + .07 * i, PAN[k], h=500, auf=True); add('safe_close', P.WTAB[k][-1][0] + .12, -19, .125, .10, .001, .05, 1. + .07 * i, PAN[k], h=500, auf=True)
 
 # ==== je Land: Fahrt mit dem Faden, Kalender, Säulen, Maßklammer ====
 SEITE = ((.24, .17), (3.28, .17), (.40, .17), (4.68, .17), (3.42, .18)); RF = np.random.default_rng(27)      # einzelne Raschler für die Blätter
 for i, k in enumerate(P.REIHE):
     a, b = FLUG[3 + i]; whoosh((a + b) / 2, -17.5, 1.15 * (b - a), f'Fahrt zu {P.NAME[k]}')
-    if k in FADEN: a, b = FADEN[k]; add('roll', a, -25, 1.6, 2.4, .25, .35, 2.4 / (b - a), h=500, f=5000, was='… roter Faden fliegt mit')
     D0 = P.DATUM[k]; e = D0 + .12; m = BLAETTER[k]; v = np.linspace(D0 - .63, D0 - .24, m)      # Beginn jedes Blatts, es fällt in .36 s (kalender_lage in wappen.py)
-    klick(D0 - .80, -20, 1.1, PAN[k] * .5, 500)
+    klick(D0 - .86, -15, 1.1, PAN[k] * .5, 500, f'Kalender {k} springt auf')
     for j in range(m): a, d = SEITE[(j + i) % 5]; add('paper', v[j] + .10, -17.5, a, d, .03, .06, .95 + .05 * j, PAN[k] * .5 + .12 * (-1) ** j, h=450); add('stamp', v[j] + .34, -22, 0., .06, .001, .04, 1.9, PAN[k] * .5, h=500, auf=True)
     PLAN.append((v[0] + .10, 'paper', -17.5, f'Kalender {k}: {m} Blätter fallen nacheinander um')); klick(e, -13.5, .92, PAN[k] * .5, 400, f'… {P.TERMIN[k][0]}. {P.TERMIN[k][1]} steht')
-    t0, t1 = P.WERT[k]; n = len(P.UMFRAGE[k]); w = OBEN + .12 * (n - 1) if k != 'HB' else RENN; gleit(t0, w + .1, -16.5, 1.1 if k != 'HB' else .8, .1, was=f'{n} Säulen {k} fahren aus den Schächten'); add('press', t0, -13, .25, min(w, .95), .1, .2, min(w, .95) / w, f=220, tief=True)
+    t0, t1 = P.WERT[k]; n = len(P.UMFRAGE[k]); w = OBEN + .14 * (n - 1) if k != 'HB' else RENN; gleit(t0, w + .1, -16.5, 1.1 if k != 'HB' else .8, .1, was=f'{n} Säulen {k} wachsen'); add('press', t0, -13, .25, min(w, .95), .1, .2, min(w, .95) / w, f=220, tief=True)
     if k != 'HB':
-        for j in range(n): dumpf(t0 + OBEN + .12 * j, -13.5 - .8 * j, 1. + .12 * j, .1 + .1 * j, was='… stehen nacheinander' if j == 0 else None)
-        gleit(t1 - .06, .30, -21, 1.6, .15, 3000); klick(t1 + .22, -12, 1.25, .15, 900, f'Maßlehre {k} ist ausgefahren und rastet ein')
-gleit(P.ALLEIN, OBEN + .1, -17.5, 1., .3, was='graue Säule fährt aus dem Schacht'); dumpf(P.ALLEIN + OBEN, -15, 1.1, .3)
+        for j in range(n): dumpf(t0 - .10 + OBEN + .14 * j, -12.5 - .8 * j, 1. + .12 * j, .1 + .1 * j, was='… stehen nacheinander' if j == 0 else None)
+        gleit(t1 - .06, .30, -21, 1.6, .15, 3000); klick(t1 + .06, -11, 1.25, .15, 900, f'roter Maßpfeil {k} springt auf')
+gleit(P.ALLEIN + .20, OBEN + .1, -17.5, 1., .3, was='graue Säule wächst'); dumpf(P.ALLEIN + .22 + OBEN, -15, 1.1, .3)
 a, b = (P.ALLEIN + q for q in PARTNER); gleit(a, b - a, -16., .85, .3, 2200, was='… rückt an die SPD-Säule heran'); add('gully', a + .04, -19, .05, .21, .05, .08, .5, .3, f=1800); dumpf(b, -12, .95, .25, 1800, '… Stein an Stein')
 add('pop', P.CTA[0] + .06, -19, 0., .075, .001, .01, 1.3, .5, auf=True, was='Blase „Folgen“ erscheint (sehr leise)')
 
 # ==== Bremen: Rollenzähler 1945 … 2026, dann Kopf an Kopf ====
-gleit(ZAUF, .5, -18, 1.1, 0, was='Zählwerk fährt aus dem Schacht'); dumpf(ZAUF + .40, -13, .95, 0, 1600, '… steht')
+gleit(ZAUF, .5, -18, 1.1, 0, was='Zählwerk springt auf'); dumpf(ZAUF + .34, -13, .95, 0, 1600, '… steht')
 a, b = ZAEHLER; T = np.linspace(a, b, 4001); u = np.linspace(0, 1, 4001); J = 81 * (lambda q: q ** 3 * (q * (6 * q - 15) + 10))(u); zuletzt = -9.; n = 0
 for j in range(1, 82):                                      # ein Tick je Jahr, aber nie dichter als 38 ms, sonst brummt es
     t = float(np.interp(j, J, T))
@@ -118,7 +116,7 @@ for j in range(1, 82):                                      # ein Tick je Jahr, 
     if j < 81: g = np.interp(t, (a, a + .4, b - .5, b), (-19, -16, -17, -14)); add('zaehler', t, g, (.012, 2.852)[n % 2], .045, .001, .03, 1.25 + .05 * (n % 3), .05 * (-1) ** n, h=450, auf=True)
 PLAN.append((a, 'zaehler', -16., f'Rollenzähler rattert von 1945 bis 2026 ({n} Ticks), läuft an und aus')); klick(b, -9.5, .85, 0, 300, 'Zähler rastet bei 2026 ein'); gleit(ZAB, .44, -20, 1.1, 0)
 add('rev_cymbal', SCHLAG - 2.02, -14.5, .60, 2.03, .5, .012, 1., h=900, was='Kopf an Kopf: leiser Spannungsaufbau')
-add('cabinet', SCHLAG, -4.5, .33, .22, .001, .12, 1.05, f=3000, auf=True, was='CDU einen Punkt vorn: klarer Schlag'); klick(SCHLAG, -7., .8, 0, 500); tiefschlag(SCHLAG, .5, 1.1, .6); klick(SCHLAG + .48, -12, 1.25, .15, 900, 'Maßlehre HB rastet ein')
+add('cabinet', SCHLAG, -4.5, .33, .22, .001, .12, 1.05, f=3000, auf=True, was='CDU einen Punkt vorn: klarer Schlag'); klick(SCHLAG, -7., .8, 0, 500); tiefschlag(SCHLAG, .5, 1.1, .6)
 
 # ==== Bundesrat: Bühne, 22 Kugeln, Geld, Stempel ====
 a, b = BUEHNE; whoosh(np.mean(FLUG[8]), -17, 2.4, 'Fahrt zum Bundesrat'); gleit(a, .74, -18, 1.3, .25, 2500, was='Klappen im Boden gehen auf'); gleit(a + .56, b - a - .62, -17, .75, .25, 1500, was='Bühne des Bundesrats fährt hoch'); add('press', a + .5, -10, .25, .95, .3, .4, .95 / (b - a - .5), f=200, tief=True); dumpf(b, -12, .85, .2, 1100, '… rastet oben ein'); tiefschlag(b, -6, 1.2, .4)
@@ -129,9 +127,9 @@ gleit(GELD[0], GELD[1] - GELD[0], -17, 1.1, .2, 1800, was='Geldbündel fährt au
 add('papier', BLATT[0], -15.5, .27, .72, .08, .30, .80, 0, h=300, was='Dokument gleitet aus dem Schlitz')
 add('cloth', P.STOPP - .14, -10, .055, .14, .04, .006, 1., 0, h=250, rueck=True); add('stempel', P.STOPP, -1.5, .20, .45, .002, .25, .88, f=5000, auf=True, was='Stempel „GESTOPPT“ schlägt auf'); add('stamp', P.STOPP, -6, 0., .16, .001, .08, .8, auf=True); tiefschlag(P.STOPP, 2., 1., .8, was='… tiefer Schlag')
 
-# ==== Schluss: Kamera zurück, Faden ein, Blöcke fahren bündig in die Karte ====
-whoosh(np.mean(FLUG[10]), -17, 2.0, 'Kamera fährt zurück zur ganzen Karte'); gleit(AB[0], .85, -20, .9, .25, 1200, was='Bühne sinkt wieder ein'); dumpf(AB[1] - .05, -17, .9, .25, 1000); a, b = FADEN_EIN; add('roll', a, -23, 1.6, 2.4, .50, .40, 2.4 / (b - a), h=500, f=6000, was='roter Faden wird eingezogen')
-for i, (k, t) in enumerate(sorted(P.SINK.items(), key=lambda q: q[1])): r = {'HB': 1.35, 'SL': 1.12, 'SH': 1.04, 'NI': .96, 'NW': .88}[k]; add('safe_close', t + WAPPEN[1] + WAPPEN[2], -20, .125, .10, .001, .05, r, PAN[k], h=500, auf=True); gleit(t, .55, -18.5, r, PAN[k], 1600); dumpf(t + .52, -12.5 if k != 'HB' else -15, r, PAN[k], 1000, f'Block {k} liegt bündig in der Karte'); tiefschlag(t + .52, -7 if k != 'HB' else -13, r * 1.1, .30)
+# ==== Schluss: Kamera zurück, Blöcke fahren bündig in die Karte ====
+whoosh(np.mean(FLUG[10]), -17, 2.0, 'Kamera fährt zurück zur ganzen Karte'); gleit(AB[0], .85, -20, .9, .25, 1200, was='Bühne sinkt wieder ein'); dumpf(AB[1] - .05, -17, .9, .25, 1000)
+for i, (k, t) in enumerate(sorted(P.SINK.items(), key=lambda q: q[1])): r = {'HB': 1.35, 'SL': 1.12, 'SH': 1.04, 'NI': .96, 'NW': .88}[k]; gleit(t, .55, -18.5, r, PAN[k], 1600); dumpf(t + .52, -12.5 if k != 'HB' else -15, r, PAN[k], 1000, f'Block {k} liegt bündig in der Karte'); tiefschlag(t + .52, -7 if k != 'HB' else -13, r * 1.1, .30)
 whoosh(np.mean(FLUG[11]), -19, 1.7, 'Kamera sinkt an den Anfang zurück')
 
 # ==== Musik „Displaced“ ab Takt 20 der Aufnahme: fünf ruhige Takte, der volle Beat setzt bei 10,91 s ein (= „Hier ist das Superwahljahr als Rangliste“) ====

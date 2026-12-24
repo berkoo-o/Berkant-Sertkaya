@@ -111,6 +111,9 @@ def platte_(name, Rl, z0, z1, m, bev=.004):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; h = (z1 - z0) / 2; cu.extrude = h - bev; cu.bevel_depth = bev; cu.bevel_resolution = 3; cu.offset = -bev; cu.materials.append(m)
     for r in Rl: sp = cu.splines.new('POLY'); sp.points.add(len(r) - 1); sp.points.foreach_set('co', [c for x, y in r for c in (x, y, 0, 1)]); sp.use_cyclic_u = True
     o = link(bpy.data.objects.new(name, cu)); o.location = (0, 0, (z0 + z1) / 2); return o
+def unter_sl(v, z):
+    """das vergrößerte Saarland liegt über seinen Nachbarn: dort deren Gelände wegnehmen, damit nichts durch den bündigen Block sticht"""
+    S = np.array(max((p[0] for p in ringe('SL')), key=len)); d = np.array([np.hypot(*(S - q).T).min() if abs(q[0] + 1.45) < .6 and abs(q[1] + 1.15) < .5 else 1. for q in v]); return np.where(in_poly(v, [S]) | (d < .012), -.0045, z * np.clip((d - .012) / .05, 0, 1))
 def gelaende(k, zt, m, rand=.007, schritt=.017):
     V, F = [], []
     for p in ringe(k):
@@ -118,7 +121,7 @@ def gelaende(k, zt, m, rand=.007, schritt=.017):
         R_ = [innen(r, rand if i == 0 else -rand) for i, r in enumerate(p)]; B = np.concatenate(R_); lo, hi = B.min(0), B.max(0); gx, gy = np.meshgrid(np.arange(lo[0], hi[0], schritt), np.arange(lo[1], hi[1], schritt)); G = np.stack([gx.ravel() + (np.arange(gx.shape[0]) % 2 * schritt / 2).repeat(gx.shape[1]), gy.ravel()], 1); G = G[in_poly(G, R_)]; G = G[lies('rand', G[:, 0], G[:, 1]) > rand + schritt * .45] if len(G) else G
         E_, o = [], 0
         for r in R_: n = len(r); E_ += [(o + i, o + (i + 1) % n) for i in range(n)]; o += n
-        P = np.concatenate([B, G]) if len(G) else B; v, _, f, _, _, _ = delaunay_2d_cdt([Vector(q) for q in P], E_, [], 0, 1e-6); v = np.array(v); f = list(f); c = np.array([v[list(t)].mean(0) for t in f]); ok = in_poly(c, R_); z = hoehe(v[:, 0], v[:, 1], k); b_ = len(V); V += [(x, y, zt + .0012 + h) for (x, y), h in zip(v, z)]; F += [tuple(i + b_ for i in t) for t, q in zip(f, ok) if q]
+        P = np.concatenate([B, G]) if len(G) else B; v, _, f, _, _, _ = delaunay_2d_cdt([Vector(q) for q in P], E_, [], 0, 1e-6); v = np.array(v); f = list(f); c = np.array([v[list(t)].mean(0) for t in f]); ok = in_poly(c, R_); z = hoehe(v[:, 0], v[:, 1], k); z = z if k in WAHL else unter_sl(v, z); b_ = len(V); V += [(x, y, zt + .0012 + h) for (x, y), h in zip(v, z)]; F += [tuple(i + b_ for i in t) for t, q in zip(f, ok) if q]
     me = bpy.data.meshes.new('land_' + k); me.from_pydata(V, [], F); me.materials.append(m); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update(); (me.polygons and me.polygons[0].normal.z < 0) and me.flip_normals(); return link(bpy.data.objects.new('land_' + k, me))
 def haus_netz(i, wand, dach):
     b = Bau(f'haus{i}'); w, d, h, g = ((1., .72, .52, .44), (1.25, .7, .5, .46), (.85, .85, .74, .40), (1.5, .74, .56, .48), (.8, .7, .62, .52), (1.1, .8, .9, .42))[i % 6]; mw, md, mf = M('kh_w' + wand, wand, .7), M('kh_d' + dach, dach, .6, bump=.25, bscale=22), M('kh_f' + dach, hexmix(dach, '#101820', .45), .2, coat=.6)
@@ -186,7 +189,7 @@ def karte(detail=1.):
         g.append(gelaende(k, zt, feld_mat('kh_feld_' + (k if w else 'X'), T['c'], T['hell'], T['dunkel'], 1. if w else .0), schritt=.017 if w else .022))
         fm = wasser_mat('kh_fluss_' + (k if w else 'X'), *T['fluss'], .08, .10, 60.); R_ = [r for p in ringe(k) for r in p]
         for P, br in FLG:
-            ok = in_poly(P, R_) & (lies('rand', P[:, 0], P[:, 1]) > .004); i = 0
+            ok = in_poly(P, R_) & (lies('rand', P[:, 0], P[:, 1]) > .004) & (True if w else ~in_poly(P, [max((p[0] for p in ringe('SL')), key=len)])); i = 0
             while i < len(P):
                 if not ok[i]: i += 1; continue
                 j = i

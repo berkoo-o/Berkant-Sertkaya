@@ -14,7 +14,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 .z.k{font-weight:500;font-size:32px;line-height:42px;letter-spacing:-.1px}.z.r{color:#cb1522;text-shadow:0 0 26px rgba(250,246,238,1),0 0 12px rgba(250,246,238,1),0 0 4px rgba(250,246,238,.9)}   /* etwas tieferes Rot, damit es auch auf Grün und Blau steht */
 
 .z u{display:inline-block;width:27px;height:27px;border-radius:7px;margin-right:13px;vertical-align:-2px}.z b{font-weight:600;margin-right:36px}
-.m{height:62px;padding:0 25px;border-radius:18px;font-weight:600;font-size:37px;line-height:64px;color:#fff;box-shadow:0 5px 16px rgba(60,50,30,.20)}
+.m s{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin:0 17px 10px;opacity:.8}
+.m{height:78px;padding:0 28px;border-radius:21px;font-weight:600;font-size:46px;letter-spacing:-.5px;line-height:80px;color:#fff;box-shadow:0 5px 16px rgba(60,50,30,.20)}
 #subw{position:absolute;left:0;right:0;bottom:418px;text-align:center}                 /* unterste Zeile endet bei y 1502, eine zweite wächst nach oben */
 #sub{display:inline-block;max-width:800px;font-weight:600;font-size:52px;line-height:64px;letter-spacing:-.5px;text-wrap:balance;text-shadow:0 0 30px rgba(250,246,238,1),0 0 14px rgba(250,246,238,.95),0 0 5px rgba(250,246,238,.95),0 0 2px rgba(250,246,238,.9)}
 #sub span{white-space:nowrap}
@@ -45,7 +46,7 @@ const SUBS = [['Wohnst du in einem dieser fünf Länder?', 7], ['Dann wählst du
 // ---- heller Schein oben und unten, im ganzen Video gleich (kein Flackern), sehr weich auslaufend
 const VO = [[0,0.409],[160,0.434],[300,0.446],[400,0.44],[480,0.403],[560,0.31],[640,0.18],[720,0.074],[790,0.019],[850,0.0]], VU = [[0,0.23],[180,0.265],[330,0.31],[430,0.32],[510,0.29],[590,0.2],[670,0.105],[750,0.04],[820,0.01],[880,0.0]], SC = '248,243,233';
 $('shade').style.background = `linear-gradient(to bottom,${VO.map(([y, k]) => `rgba(${SC},${k}) ${y}px`)}),linear-gradient(to top,${VU.map(([y, k]) => `rgba(${SC},${k}) ${y}px`)})`;
-const BREIT = 936, YO = 222, YM = 298, MARKE = 206;        // größte Titelbreite, Oberkante der Großbuchstaben ohne und mit Platzmarke, Oberkante der Marke
+const BREIT = 936, YO = 222, YM = 312, MARKE = 200;        // größte Titelbreite, Oberkante der Großbuchstaben ohne und mit Platzmarke, Oberkante der Marke
 let L, T = [], Z = [], M = [], SRC = [], SUB = [], CTA;
 const neu = (cls, html) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; $('tx').append(e); return e };
 function bauen(py, woerter) {
@@ -62,25 +63,25 @@ function bauen(py, woerter) {
   { const o = ti(5.12, p.RANG - .02, ['Seit über 80 Jahren', 'an der Macht.'], 104); ze(p.HINTEN - .06, p.RANG - .02, 'Jetzt liegt sie hinten.', o, 'r') }
   { const b = p.AN.SH - .16, o = ti(p.RANG, b, ['Die Rangliste'], 140); ze(p.RANG + .10, b, 'von deutlich bis hauchdünn', o) }
   p.REIHE.forEach((k, i) => { const hb = k === 'HB', [a, l, d, [w0, w1], u] = [p.AN[k], p.LAND[k], p.DATUM[k], p.WERT[k], p.UMFRAGE[k]].map((x, j) => j < 4 || !hb ? x : [...x].sort((r, s) => s[1] - r[1])), ende = hb ? W : k === 'SL' ? p.ALLEIN - .02 : p.WEG[k], punkte = Math.abs(u[0][1] - u[1][1]);
-    const e = neu('m', `Platz ${5 - i}`); e.style.background = p.FARBE[k]; if (k === 'NI') e.style.color = '#1d2530'; M.push({ e, a: hb ? l - .06 : a, b: hb ? W : p.WEG[k] });     // auf Gelb ist weiße Schrift nicht lesbar
-    if (hb) ti(a, l - .06, ['Und Platz 1?'], 140);        // Spannung: Name und Landesfarbe erst, wenn „Bremen“ fällt
-    ti(hb ? l - .06 : a + .06, d - .06, [p.NAME[k]], 140, 1);
-    const o = ti(d - .06, hb ? p.SEIT[0] - .06 : w0 - .04, [`${p.TERMIN[k].join('. ')}<i>2027</i>`], 176, 1); ze(d + .02, hb ? p.SEIT[0] - .06 : w0 - .04, { SL: 'wählt auch das Saarland' }[k] || 'wählt ' + p.NAME[k], o);
+    // Platz und Land stehen die ganze Station über als Marke da; darunter nacheinander Datum, „Umfrage“ und der Abstand. Die Werte selbst stehen nur auf den Säulen.
+    const e = neu('m', `Platz ${5 - i}<s></s>${p.NAME[k]}`); e.style.background = p.FARBE[k]; if (k === 'NI') e.style.color = '#1d2530'; M.push({ e, a: l - .06, b: hb ? W : p.WEG[k] });     // auf Gelb ist weiße Schrift nicht lesbar
+    ti(a, l - .06, hb ? ['Und Platz 1?'] : [`Platz ${5 - i}`], hb ? 140 : 190);
+    const o = ti(l - .06, hb ? p.SEIT[0] - .06 : w0 - .04, [`${p.TERMIN[k].join('. ')}<i>2027</i>`], 176, 1); ze(l + .06, hb ? p.SEIT[0] - .06 : w0 - .04, hb ? 'Bürgerschaftswahl' : 'Landtagswahl', o);
     if (hb) { const s = ti(p.SEIT[0] - .06, w0 - .04, ['Seit 1945'], 176, 1); ze(p.SEIT[0] + .04, w0 - .04, 'regiert hier die SPD', s) }
-    const x = ti(w0 - .04, w1 - .04, [hb ? 'Letzte Umfrage' : 'Umfrage'], 120, 1), y = ti(w1 - .04, ende, [`${hb ? '' : '+'}${punkte}<i>${punkte === 1 ? 'Punkt' : 'Punkte'}</i>`], 186, 1);
-    ze(w0 + .06, ende, u.map(([n, z]) => `<u style="background:${p.PARTEI[n]}"></u><b>${n} ${z} %</b>`).join(''), [x, y]);
-    if (hb) ze(w0 + .55, ende, 'Rot-Grün-Rot hätte weiter eine Mehrheit.', [x, y], 'k', 64);
+    const x = ti(w0 - .04, w1 - .04, [hb ? 'Letzte Umfrage' : 'Umfrage'], 130, 1), y = ti(w1 - .04, ende, [`+${punkte}<i>${punkte === 1 ? 'Punkt' : 'Punkte'}</i>`], 200, 1);
+    if (hb) ze(w0 + .10, w1 - .04, 'Rot-Grün-Rot behielte die Mehrheit', x);
+    ze(w1 + .06, ende, `Vorsprung der ${u[0][0]}`, y);
     if (k === 'SL') ti(p.ALLEIN, p.WEG.SL, ['Alleinregierung?', 'Reicht nicht mehr.'], 108, 1) });
   { const b = p.DRITTEL - .06, o = ti(p.WOANDERS, b, ['Du wohnst', 'woanders?'], 132); ze(p.TROTZDEM - .30, b, 'Es betrifft dich trotzdem.', o) }
   { const b = p.PRAEMIE - .06, o = ti(p.DRITTEL - .06, b, ['22<i>von 69</i>'], 186); ze(p.DRITTEL + .06, b, 'Stimmen im Bundesrat', o) }
   ti(p.PRAEMIE - .06, p.FRAGE + .18, ['1.000-€-Prämie', 'gestoppt'], 134, 0, p.STOPP);
   { const b = p.NOCH, o = ti(p.FRAGE + .18, b, ['Wer wird', 'abgewählt?'], 140); ze(p.SCHREIB, b, 'Schreib das Land in die Kommentare', o) }
   // Quellenzeile; erste und letzte sind gleich
-  const V = 'Modell vereinfacht', B = `Quelle: Bundeswahlleiterin. ${V}`;
-  SRC = [[-9, B], [5.12, `Quellen: INSA, Bundeszentrale für politische Bildung. ${V}`], [p.RANG, `Umfragen: Infratest dimap, INSA. Keine Prognose. ${V}`], ...p.REIHE.map(k => [p.AN[k], `Umfrage: ${p.QUELLE[k]}. Keine Prognose. ${V}`]), [p.SEIT[0] - .06, `Quelle: Bundeszentrale für politische Bildung. ${V}`], [p.WERT.HB[0] - .04, `Umfrage: ${p.QUELLE.HB}. Keine Prognose. ${V}`], [W, `Quelle: Bundesrat. ${V}`], [p.PRAEMIE - .06, `Quelle: Bundesrat, 8.5.2026. ${V}`], [p.FRAGE + .18, B]];
+  const U = k => `Umfrage: ${p.QUELLE[k]} · keine Prognose`;
+  SRC = [[-9, ''], [p.WEIT, 'Modell vereinfacht'], [5.12, 'Quellen: INSA, Bundeszentrale für politische Bildung'], [p.RANG, 'Umfragen: Infratest dimap, INSA · keine Prognose'], ...p.REIHE.map(k => [p.AN[k], U(k)]), [p.SEIT[0] - .06, 'Quelle: Bundeszentrale für politische Bildung'], [p.WERT.HB[0] - .04, U('HB')], [W, 'Quelle: Bundesrat'], [p.PRAEMIE - .06, 'Quelle: Bundesrat, 8.5.2026'], [p.FRAGE + .18, 'Termine: Bundeswahlleiterin · Modell vereinfacht'], [p.NOCH, '']];
   // Untertitel: Beginn = erstes Wort, sonst nahtlos bis zum nächsten; nur bei einer Sprechpause ab 0,45 s wird kurz ausgeblendet
   let i = 0; SUB = SUBS.map(([s, n]) => { const w = woerter.slice(i, i += n); return [w[0].start - .04, w[n - 1].end + .12, s.replace(/\S+-\S+|\d+\. \S+|\d+ \S+/g, m => `<span>${m}</span>`)] }); if (i !== woerter.length) throw Error(`Untertitel: ${i} statt ${woerter.length} Wörter`);
-  SUB[0][0] = -9; SUB.at(-1)[1] = H; SUB.forEach((s, j) => { const n = SUB[j + 1]; if (n && n[0] - s[1] < .33) { s[1] = n[0]; s[3] = n[4] = 1 } }); SUB[0][4] = SUB.at(-1)[3] = 1;
+  SUB.splice(0, 2); SUB.at(-1)[1] = p.NOCH + .9; SUB.forEach((s, j) => { const n = SUB[j + 1]; if (n && n[0] - s[1] < .33) { s[1] = n[0]; s[3] = n[4] = 1 } }); 
 }
 window.setT = t => {
   const an = (o, d = .26) => ss(o.a, o.a + d, t), weg = o => 1 - ss(o.b - .16, o.b, t), hoch = (o, h) => (1 - out((t - o.a) / .45)) * h - (1 - weg(o)) * 12;

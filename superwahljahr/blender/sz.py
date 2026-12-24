@@ -27,21 +27,23 @@ def beben(t):
 def orb(z, d, az, el, lens=50.):
     """Kameralage aus Ziel, Abstand, Seitenwinkel (0 = von Süden, plus = von Osten) und Höhenwinkel"""
     a, e = math.radians(az), math.radians(el); z = np.array(z, float); p = z + d * np.array((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); return np.r_[p, z, lens]
+def st(k, d, az, el, dx=-.012, dz=.212): x, y = plan.STATION[k]; return orb((x + dx, y, OBEN[k] + dz), d, az, el)
+VX, VY, VZ = plan.VORSCHAU
 FAHRT = [   # (Beginn, Ende, Lage am Beginn, Lage am Ende)
-    (-.60, .06, orb((-.62, .62, 0), 7.95, 0, 52), orb((-.62, .62, 0), 7.85, 0, 51.5)),                                                  # Karte von oben, alles bündig
-    (2.45, 4.60, orb((-.72, .70, .1), 7.25, -4, 38), orb((-.72, .70, .1), 7.05, 0, 37)),                                              # Totale: alle fünf Blöcke
-    (6.30, 10.10, orb((-.62, .66, .1), 6.55, 4, 35), orb((-.62, .68, .1), 6.25, 7, 34)),
-    (11.30, 13.60, orb((-.62, .78, .1), 6.55, 4, 37), orb((-.60, .84, .1), 6.30, 1, 37)),
-    (15.75, 23.00, orb((-.10, 1.90, .45), 2.28, 9, 27), orb((-.10, 1.90, .45), 2.08, -4, 26)),                                        # Schleswig-Holstein
-    (24.75, 31.20, orb((-.90, .10, .45), 2.42, -9, 28), orb((-.90, .10, .45), 2.20, 5, 27)),                                          # Nordrhein-Westfalen
-    (33.10, 41.00, orb((-1.31, -1.12, .43), 2.40, 9, 27), orb((-1.31, -1.12, .43), 2.18, -5, 26)),                                    # Saarland
-    (42.75, 48.55, orb((-.24, .74, .45), 2.42, -9, 28), orb((-.24, .74, .45), 2.20, 4, 27)),                                          # Niedersachsen
-    (50.75, 60.30, orb((-.56, 1.20, .53), 2.42, 9, 28), orb((-.54, 1.20, .53), 1.98, -4, 26)),                                        # Bremen
-    (63.40, 67.40, orb((1.12, .86, .22), 3.45, -7, 34), orb((1.12, .86, .22), 3.15, 0, 33)),                                          # Bundesrat
-    (69.30, 72.30, orb((1.12, .56, .20), 1.95, 0, 32), orb((1.12, .56, .20), 1.85, 4, 31)),                                           # die Prämie
-    (74.60, 76.40, orb((-.72, .70, .1), 7.05, 5, 38), orb((-.70, .69, .1), 7.20, 3, 40)),                                             # Schlussfrage: alle fünf
+    (-.60, .06, orb((-.70, .52, 0), 8.30, 0, 52), orb((-.70, .52, 0), 8.20, 0, 51.5)),                                                  # Karte von oben, alles bündig
+    (2.45, 4.30, orb((-.74, .30, .1), 8.05, -3, 42), orb((-.74, .30, .1), 7.85, 0, 41.5)),                                             # Totale: alle fünf Blöcke
+    (6.10, 9.90, orb((VX + .02, VY + .20, .36), 4.45, 5, 30), orb((VX + .02, VY + .20, .36), 4.15, -3, 29)),                          # die zwei neutralen Säulen, dahinter die Länder
+    (11.90, 13.90, orb((-.74, .32, .1), 7.95, -2, 42), orb((-.72, .36, .1), 7.75, 1, 42)),                                            # „als Rangliste“: noch einmal alle fünf
+    (15.95, 23.00, st('SH', 1.84, 6, 25), st('SH', 1.72, -4, 24)),
+    (24.35, 31.20, st('NW', 1.84, -6, 25), st('NW', 1.72, 4, 24)),
+    (32.85, 41.00, st('SL', 1.84, 6, 25), st('SL', 1.72, -4, 24)),
+    (42.45, 48.50, st('NI', 1.88, -6, 25, -.012), st('NI', 1.76, 4, 24, -.012)),
+    (50.45, 60.45, st('HB', 1.86, 6, 25), st('HB', 1.74, -4, 24)),                                                       
+    (63.40, 67.40, orb((1.12, .55, .16), 3.45, -7, 36), orb((1.12, .55, .16), 3.25, 0, 35)),                                          # Bundesrat
+    (69.30, 72.30, orb((1.12, .42, .20), 1.95, 0, 34), orb((1.12, .42, .20), 1.85, 4, 33)),                                           # die Prämie
+    (74.60, 76.40, orb((-.74, .30, .1), 7.95, 3, 42), orb((-.73, .32, .1), 8.05, 2, 43)),                                             # Schlussfrage: alle fünf
     (L - .60, L + .06, None, None)]
-HUB = {4.60: 0, 13.60: .1, 23.00: .35, 31.20: .35, 41.00: .45, 48.55: .12, 60.30: .30, 67.40: .0, 72.30: .3}                          # zusätzlicher Bogen nach oben während der Flüge
+HUB = {4.30: 0, 9.90: 0, 13.90: .05, 23.00: .42, 31.20: .40, 41.00: .55, 48.50: .10, 60.45: .30, 67.40: .0, 72.30: .3}                 # zusätzlicher Bogen nach oben während der Flüge
 def kamera(t):
     t = t % L if t < 0 or t > L else t; n = len(FAHRT); lage = lambda i: FAHRT[i][2:] if FAHRT[i][2] is not None else FAHRT[0][2:]
     for i, (a, b_, *_) in enumerate(FAHRT):
@@ -54,7 +56,8 @@ def kamera(t):
 
 # ===================================================================== Licht, Krümel
 def licht():
-    world(color='#e6edf3', strength=.60); r = Vector((-.62, -.42, .66)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 3.7; l.angle = math.radians(2.6); l.color = (1., .94, .86); o = link(bpy.data.objects.new('sonne', l)); o.rotation_euler = r.to_track_quat('Z', 'Y').to_euler()
+    world(color='#e6edf3', strength=.60); nt = bpy.context.scene.world.node_tree; aus = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD'); b0 = next(n for n in nt.nodes if n.type == 'BACKGROUND'); b1 = nt.nodes.new('ShaderNodeBackground'); b1.inputs[0].default_value = srgb('#dfebf3'); lp = nt.nodes.new('ShaderNodeLightPath'); mi = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lp.outputs['Is Camera Ray'], mi.inputs[0]); nt.links.new(b0.outputs[0], mi.inputs[1]); nt.links.new(b1.outputs[0], mi.inputs[2]); nt.links.new(mi.outputs[0], aus.inputs[0])          # der Himmel über dem Horizont hell, das Licht bleibt gleich
+    r = Vector((-.62, -.42, .66)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 3.7; l.angle = math.radians(2.6); l.color = (1., .94, .86); o = link(bpy.data.objects.new('sonne', l)); o.rotation_euler = r.to_track_quat('Z', 'Y').to_euler()
 def kruemel():
     """helle Brocken, die beim Ausfahren am Rand der Blöcke hochspritzen; sie fallen auf die Karte und versinken beim Aufprall in der Fuge am Blockrand"""
     R_ = np.random.default_rng(12); me = []
@@ -76,10 +79,6 @@ def kruemel():
 WZR = {'leuchtturm': .10, 'holstentor': .10, 'dom': .15, 'foerderturm': .12, 'muehle': .10, 'musikanten': .085}
 def freihalten():
     F = KH.FREI; nah = lambda x, y, r, z: [F[k].append((x, y, r)) for k in F if k in z]
-    for k in REIHE:
-        z = (k, 'NI') if k == 'HB' else (k, 'RP', 'SL') if k == 'SL' else (k,); n = len(plan.UMFRAGE[k])
-        for (x, y, _), r in ((plan.WAPPEN[k], .075), (plan.KALENDER[k], .13), (plan.NADEL[k], .035)): nah(x, y, r, z)
-        x, y, _ = plan.SAEULEN[k]; [nah(x + (i - (n - 1) / 2) * plan.SA, y, .085, z) for i in range(n)]
     for n, (x, y, k) in plan.WZ.items():
         if k: nah(x, y, WZR[n] * plan.WZG[n], (k,))
     nah(*plan.RATM[:2], .0, ()); [nah(plan.RATM[0], plan.RATM[1] + .28, .80, ('BE', 'BB', 'ST', 'SN', 'MV'))]
@@ -89,35 +88,28 @@ def hol(n): return importlib.import_module(n) if os.path.exists(f'{D}/{n}.py') a
 TEILE = []
 def build(w, h, spp):
     s = reset(w, h, spp); s.view_settings.view_transform = 'Khronos PBR Neutral'; s.view_settings.look = 'None'; licht(); mov, vals, F = [], [], []
-    TEILE[:] = [m for m in map(hol, os.environ.get('TEILE', 'wappen,saeulen,faden,rat').split(',')) if m]; freihalten(); KH.karte(float(os.environ.get('DETAIL', 1))); mov += list(KH.GR.values())
+    TEILE[:] = [m for m in map(hol, os.environ.get('TEILE', 'schilder,balken,leitfaden,rat').split(',')) if m]; freihalten(); KH.karte(float(os.environ.get('DETAIL', 1))); mov += list(KH.GR.values())
     import wz_ein; F.append(wz_ein.stellen(mov, vals)); km, kf = kruemel(); mov += km; F.append(kf)
-    for m in TEILE: R_ = m.bauen(); mov += list(R_.mov); vals += list(R_.vals); F.append(R_.setze)
+    for m in TEILE:
+        R_ = m.bauen(); mov += list(R_.mov); vals += list(R_.vals); F.append(R_.setze)
+    [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('rat_duese_')]          # keine Ringe: die Kugeln springen einfach aus dem Land
     cam = camera(50, 1.); cam.rotation_mode = 'QUATERNION'; mov.append(cam); vals += [(cam.data, 'lens'), (cam.data.dof, 'focus_distance')]
     def pose(t):
         t = t % L
         for k, g in KH.GR.items(): g.location.z = block(k, t)
-        [f(t) for f in F]; c = kamera(t); z = beben(t); cam.data.lens = c[6]; look(cam, tuple(c[:3] + (0, 0, z)), tuple(c[3:6] + (0, 0, z * .4))); cam.data.dof.focus_distance = (Vector(c[:3]) - Vector(c[3:6])).length; cam.data.dof.aperture_fstop = 1.6
+        [f(t) for f in F]; c = kamera(t); z = beben(t); cam.data.lens = c[6]; look(cam, tuple(c[:3] + (0, 0, z)), tuple(c[3:6] + (0, 0, z * .4))); cam.data.dof.focus_distance = (Vector(c[:3]) - Vector(c[3:6])).length; cam.data.dof.aperture_fstop = 2.0
     pose.mov, pose.vals, pose.cam, pose.netz = mov, vals, cam, pose; return pose
 
 def bildpunkt(c, p):
     c = np.array(c); f = c[3:6] - c[:3]; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); d = np.array(p) - c[:3]; z = d @ f; k = c[6] / 36 * 1920 / z; return 540 + (d @ r) * k, 960 - (d @ u) * k
 def ausschnitt():
-    """rechnet ohne zu rendern, wo Wappen, Kalender, Säulen und Wahrzeichen im Bild liegen (Pixel in 1080 × 1920)"""
-    HO = {'leuchtturm': .30, 'holstentor': .17, 'dom': .36, 'foerderturm': .24, 'muehle': .32, 'musikanten': .24}; kasten = lambda x, y, z0, h, b_: [(x + a * b_, y + c_ * .03, z) for a in (-1, 1) for c_ in (-1, 1) for z in (z0, z0 + h)]
-    for k, T in (('SH', (15.75, 19, 23)), ('NW', (24.75, 28, 31.2)), ('SL', (33.1, 37, 41)), ('NI', (42.75, 45, 48.5)), ('HB', (50.75, 55, 60.3)), ('ALLE', (0, 2.45, 4.6, 6.3, 10.1, 12.4, 13.6, 74.6, 76.4))):
+    """rechnet ohne zu rendern, wo Wappen, rechte Seite und Länder im Bild liegen (Pixel in 1080 × 1920): links, rechts, oben, unten"""
+    import balken as B_; kasten = lambda x, y, z0, h, b_: [(x + a * b_, y + c_ * .03, z) for a in (-1, 1) for c_ in (-1, 1) for z in (z0, z0 + h)]; auss = lambda P: (lambda B: tuple(int(v) for v in (B[:, 0].min(), B[:, 0].max(), B[:, 1].min(), B[:, 1].max())))(np.array(P))
+    for k, T in zip(REIHE, ((15.95, 20, 23), (24.35, 28, 31.2), (32.85, 37, 41), (42.45, 45, 48.5), (50.45, 55, 60.45))):
         for t in T:
-            c = kamera(t); Z = {}
-            for q in (REIHE if k == 'ALLE' else (k,)):
-                Z['W' + q] = kasten(*plan.WAPPEN[q], .44, .12)
-                if k != 'ALLE': n = len(plan.UMFRAGE[q]); Z['Kal'] = kasten(*plan.KALENDER[q], .21, .11); Z['Säulen'] = kasten(*plan.SAEULEN[q], max(v for _, v in plan.UMFRAGE[q]) * plan.KS, (n - 1) / 2 * plan.SA + plan.SB / 2); Z.update({w: kasten(x, y, OBEN[q], HO[w] * plan.WZG[w], WZR[w] * plan.WZG[w]) for w, (x, y, l_) in plan.WZ.items() if l_ == q})
-            print(k, t, {n: tuple(int(v) for v in (B[:, 0].min(), B[:, 0].max(), B[:, 1].min(), B[:, 1].max())) for n, B in ((n, np.array([bildpunkt(c, p) for p in P])) for n, P in Z.items())})
+            c = kamera(t); x, y, z = plan.SAEULEN[k]; b_, A = B_.masse(k); Z = {'Wappen': kasten(*plan.WAPPEN[k], .37, .105)}; [Z.__setitem__(pa, kasten(x + xo, y, z, we * plan.KS, b_ / 2)) for (pa, we), xo in zip(plan.UMFRAGE[k], B_.xort(k))]; [Z.__setitem__(w, kasten(x_, y_, OBEN[k], {'leuchtturm': .30, 'dom': .36, 'foerderturm': .24, 'muehle': .32, 'musikanten': .24}[w] * plan.WZG[w], WZR[w] * plan.WZG[w])) for w, (x_, y_, l_) in plan.WZ.items() if l_ == k]
+            print(k, t, {n: auss([bildpunkt(c, p) for p in P]) for n, P in Z.items()})
+    for t in (0, 1.0, 2.45, 4.3, 11.9, 13.9, 74.6, 76.4):
+        c = kamera(t); print('ALLE', t, {k: auss([bildpunkt(c, (*p, OBEN[k])) for r in ringe(k) for p in r[0][::4]]) for k in REIHE})
+    for t in (6.1, 9.9): c = kamera(t); print('Vorschau', t, auss([bildpunkt(c, p) for i in (0, 1) for p in kasten(VX + (i - .5) * plan.SA * B_.VG * 1.04, VY, VZ, .26 * B_.VG, plan.SB * B_.VG / 2)]))
     v = [np.linalg.norm(kamera(t + .02)[:3] - kamera(t)[:3]) * 50 for t in np.arange(0, L - .02, .02)]; print('Naht', np.abs(kamera(0) - kamera(L)).max(), 'schnellste Fahrt', round(max(v), 2), 'bei', round(np.argmax(v) * .02, 2), 'tiefste Kamera', round(min(kamera(t)[2] for t in np.arange(0, L, .02)), 2))
-if os.environ.get('SZ_TEST') == 'kasten':          # Platzhalter für Wappen, Kalender, Säulen, damit man die Aufteilung sieht
-    _b = build
-    def build(w, h, spp):
-        P = _b(w, h, spp); m = M('platz', '#ffffff', .4)
-        for k in REIHE:
-            b = Bau('p'); x, y, z = plan.WAPPEN[k]; b.box((.24, .02, .29), (x, y, z + .295), M('p' + k, FARBE[k], .3), .004); b.box((.012, .012, .15), (x, y, z + .075), m); x, y, z = plan.KALENDER[k]; b.box((.22, .08, .21), (x, y, z + .105), m, .004); x, y, z = plan.SAEULEN[k]; n = len(plan.UMFRAGE[k])
-            for i, (pa, v) in enumerate(plan.UMFRAGE[k]): b.box((plan.SB, plan.SB, v * plan.KS), (x + (i - (n - 1) / 2) * plan.SA, y, z + v * plan.KS / 2), M('q' + pa, plan.PARTEI[pa], .3), .003)
-            b.fertig().parent = KH.GR[k]
-        return P

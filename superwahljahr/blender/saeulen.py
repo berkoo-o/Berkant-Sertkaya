@@ -12,6 +12,7 @@ TIEF, ZTIEF = .062, .086                                          # so weit wart
 FUSSTIEF = .022                                                   # so tief steckt die ausgefahrene Säule noch im Schacht
 PX0, PX1 = -SA, -(SB + .0022); PH_ = .285                         # Partner-Säule: Ort gegenüber der SPD-Säule beim Auffahren und angelehnt, Höhe
 LY = .027                                                         # Lehre: Lage auf der Deckplatte (hinter der Zahl)
+ZTEXT = 'SPD regiert'                                               # ohne „seit“: am Ende steht 2026 im Fenster, „regiert seit 2026“ wäre falsch
 ZW, ZD, ZH = .300, .148, .152; ZR, ZA = .066, .061                # Zählwerk: Breite, Tiefe, Höhe über dem Block; Rollenradius, Achshöhe
 ZY = ORT['HB'][1] - (SB / 2 + SPALT + RAND) - .005 - (ZD / 2 + SPALT + RAND)      # Mitte des Zählwerks, direkt vor den Säulen
 FREIRAUM = {k: [] for k in plan.FARBE}
@@ -57,14 +58,35 @@ def rot(): return satin('sl_rot', plan.ROT, .34, .4, .0)
 def weiss(): return satin('sl_weiss', '#fbf9f4', .45, .1, .0)
 def deck(): return satin('sl_deck', '#efe8d9', .50, .12)
 def dunkel(k): return M('sl_schacht_' + k, hexmix(plan.FARBE[k], '#0a0d12', .86), .85)
-def txt(b, s_, gr, ort, m, weit=9., erh=.0016, file=IT8, flach=False, eng=.6, fase=.00035):
+def schriftnetz(s_, file, eng):
+    """Schriftzug der Größe 1 als (Punkte 2D, Dreiecke, Randkanten); überlappende Umrisse der Schriftdatei werden dabei vereinigt"""
+    cu = bpy.data.curves.new('t', 'FONT'); cu.body = s_; cu.font = bpy.data.fonts.load(f'{D}/{file}', check_existing=True); cu.space_word = eng; cu.resolution_u = 8; cu.extrude = 0; o = link(bpy.data.objects.new('t', cu)); cu.dimensions = '2D'; cu.fill_mode = 'NONE'; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    V = np.array([v.co[:2] for v in me.vertices]); E_ = [tuple(e.vertices) for e in me.edges]; bpy.data.objects.remove(o); bpy.data.curves.remove(cu); bpy.data.meshes.remove(me); nb = {}
+    for a, c in E_: nb.setdefault(a, []).append(c); nb.setdefault(c, []).append(a)
+    RI, da = [], set()
+    for a in sorted(nb):
+        if a in da: continue
+        r = [a]; da.add(a); q = a
+        while True:
+            w = [c for c in nb[q] if c not in da]
+            if not w: break
+            q = w[0]; r.append(q); da.add(q)
+        r = r if len(r) < 3 or r[1] < r[-1] else r[:1] + r[1:][::-1]; RI.append(V[r])           # Laufrichtung wie in der Schriftdatei
+    P = np.concatenate(RI); K_, o_ = [], 0
+    for r in RI: n = len(r); K_ += [(o_ + i, o_ + (i + 1) % n) for i in range(n)]; o_ += n
+    v, _, f, _, _, _ = delaunay_2d_cdt([Vector(q) for q in P], K_, [], 0, 1e-6); v = np.array(v); f = np.array(f); c = v[f].mean(1); wi = np.zeros(len(c), int)
+    for r in RI:                                                                                 # Umlaufzahl: überlappende Teile bleiben gefüllt, Löcher leer
+        for (x0, y0), (x1, y1) in zip(r, np.roll(r, -1, 0)):
+            if y0 == y1: continue
+            k = ((y0 > c[:, 1]) != (y1 > c[:, 1])) & (c[:, 0] < (x1 - x0) * (c[:, 1] - y0) / (y1 - y0) + x0); wi += k * (1 if y1 > y0 else -1)
+    f = f[wi != 0]; a = v[f]; e, g = a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]; dr = e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0] < 0; f[dr] = f[dr][:, ::-1]; ka = {(t[i], t[(i + 1) % 3]) for t in f.tolist() for i in range(3)}; return v, f, [(a, c) for a, c in ka if (c, a) not in ka]
+def txt(b, s_, gr, ort, m, weit=9., erh=.0016, file=IT8, flach=False, eng=.6):
     """echte Schrift als Netz: ort = Mitte (Höhe = Versalhöhe) auf der Fläche; Vorderseite nach −y, flach = liegend, lesbar von Süden"""
-    cu = bpy.data.curves.new('t', 'FONT'); cu.body = s_; cu.font = bpy.data.fonts.load(f'{D}/{file}', check_existing=True); cu.size = gr; cu.extrude = erh / 2; cu.bevel_depth = fase; cu.bevel_resolution = 1; cu.offset = -fase; cu.space_word = eng; cu.resolution_u = 8; o = link(bpy.data.objects.new('t', cu)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    V = np.array([v.co for v in me.vertices]); F = [tuple(p.vertices) for p in me.polygons]; bpy.data.objects.remove(o); bpy.data.curves.remove(cu); bpy.data.meshes.remove(me); f = min(1., weit / np.ptp(V[:, 0])); x = (V[:, 0] - (V[:, 0].min() + V[:, 0].max()) / 2) * f; y = (V[:, 1] - .364 * gr) * f; z = V[:, 2]
-    return b.add(np.stack([x, y, z] if flach else [x, -z, y], 1) + np.array(ort, float), F, m)
+    v, f, ka = schriftnetz(s_, file, eng); n = len(v); u = np.unique(f); lo, hi = v[u, 0].min(), v[u, 0].max(); q = gr * min(1., weit / ((hi - lo) * gr)); x = (v[:, 0] - (lo + hi) / 2) * q; y = (v[:, 1] - .364) * q; F = [tuple(t) for t in f.tolist()] + [(a + n, c + n, c, a) for a, c in ka]
+    x, y, z = np.r_[x, x], np.r_[y, y], np.r_[np.full(n, erh / 2), np.full(n, -erh / 2)]; b.eben = getattr(b, 'eben', []) + [(len(b.F), len(b.F) + len(F))]; return b.add(np.stack([x, y, z] if flach else [x, -z, y], 1) + np.array(ort, float), F, m)
 def fertig_(b, e=None, loc=(0, 0, 0)):
     """Netz mit scharfen Kanten und flächengewichteten Normalen (ebene Flächen bleiben eben, Fasen weich)"""
-    o = glaetten(b.fertig(loc)); w = o.modifiers.new('n', 'WEIGHTED_NORMAL'); w.keep_sharp = True; w.weight = 100
+    o = glaetten(b.fertig(loc)); [setattr(p, 'use_smooth', False) for u, v in getattr(b, 'eben', []) for p in o.data.polygons[u:v]]; w = o.modifiers.new('n', 'WEIGHTED_NORMAL'); w.keep_sharp = True; w.weight = 100
     if e is not None: o.parent = e
     return o
 def schacht(k, name, x, y, z, OE, e):
@@ -79,7 +101,7 @@ def klappen(k, name, x, y, z, x0, x1, d, e, eck=(1, 1)):
     return K
 def saeule(name, H, farbe, zahl=None, partei=None, frage=None, fc='#fbf9f4', schlitz=False):
     """Säule mit Oberkante H über dem Block (Nullpunkt = Blockoberfläche): Lack, Schattenfuge, helle Deckplatte, Schrift"""
-    b = Bau(name); m = satin('sl_lack_' + farbe, farbe, .34, .45, .03); F_, T = .0022, .0075; a = np.linspace(0, math.pi / 2, 4); fa = lambda q: [(F_ * (1 - math.cos(w)), q - F_ + F_ * math.sin(w)) for w in a]
+    b = Bau(name); m = satin('sl_lack_' + farbe, farbe, *((.34, .45) if sum(hexrgb(farbe)) > 180 else (.52, .10)), .03); F_, T = .0022, .0075; a = np.linspace(0, math.pi / 2, 4); fa = lambda q: [(F_ * (1 - math.cos(w)), q - F_ + F_ * math.sin(w)) for w in a]
     rundkoerper(b, SB, SB, .0085, [(0, -FUSSTIEF)] + fa(H - T - .0022), m, (0, 0, 0), 'xy', (True, True)); rundkoerper(b, SB - .006, SB - .006, .006, [(0, H - T - .003), (0, H - T + .001)], ms(), (0, 0, 0), 'xy'); f1 = [(e, z) for e, z in fa(H)]; rundkoerper(b, SB, SB, .0085, [(e, 2 * H - T - z) for e, z in f1[::-1]] + f1, deck(), (0, 0, 0), 'xy', (True, True)); v = -SB / 2 - .0006; dk = farbe if farbe != '#ffffff' else '#24242a'
     if zahl: txt(b, zahl, .0450, (0, v, H - .0375), weiss(), .083); txt(b, partei, .0290, (0, v, H - .0775), weiss(), .083); txt(b, zahl, .0360, (0, -.011, H), satin('sl_zahl_' + dk, dk, .4, .2, 0.), .080, .0012, flach=True)
     if frage: txt(b, '?', .112, (0, v, H - .072), satin('sl_frage_' + fc, fc, .4, .2, 0.), .085, .0020)
@@ -87,14 +109,14 @@ def saeule(name, H, farbe, zahl=None, partei=None, frage=None, fc='#fbf9f4', sch
     return fertig_(b)
 def schild(b, z, zahl, wort, h=.060):
     """Emailleschild mit Messingrand, passt durch den Schlitz (.0841 × .0106)"""
-    q = h / .046; rundkoerper(b, .080, h, .006, [(.0007, -.0026), (0, -.0020), (0, .0020), (.0007, .0026)], ms(), (0, LY, z), 'xz', (True, True)); rundkoerper(b, .0752, h - .0048, .0045, [(.0004, -.0032), (0, -.0029), (0, .0029), (.0004, .0032)], rot(), (0, LY, z), 'xz', (True, True)); txt(b, zahl, .0320 * q, (0, LY - .0036, z + .0065 * q), weiss(), .068, .0012, fase=.0002); txt(b, wort, .0132 * q, (0, LY - .0036, z - .0125 * q), weiss(), .068, .0010, IT8, fase=.00012)
+    q = h / .046; rundkoerper(b, .080, h, .006, [(.0007, -.0026), (0, -.0020), (0, .0020), (.0007, .0026)], ms(), (0, LY, z), 'xz', (True, True)); rundkoerper(b, .0752, h - .0048, .0045, [(.0004, -.0032), (0, -.0029), (0, .0029), (.0004, .0032)], rot(), (0, LY, z), 'xz', (True, True)); txt(b, zahl, .0320 * q, (0, LY - .0036, z + .0065 * q), weiss(), .068, .0012); txt(b, wort, .0132 * q, (0, LY - .0036, z - .0125 * q), weiss(), .068, .0010, IT8)
 def lehre_bau(k, H, G, schild_=None, eigen=True):
     """rote Maßlehre auf der niedrigeren Säule: Grundbalken, Stange mit Spitzen, Oberbalken auf Höhe der höheren Säule, davor das Schild; Rückgabe (Körper, Fühler)"""
     b = Bau('lehre_' + k); r = rot(); b.box((.0800, .0080, .0044), (0, LY, H - .0006), r, .0006)
     if G > .03:
         b.zyl((0, LY, H), (0, LY, H + G - .002), .0015, r, 14); h = .0082
         b.dreh([(0, H + .0015), (.0043, H + .0015 + h), (0, H + .0015 + h)], (0, LY, 0), r, 20); b.dreh([(0, H + G - .0037), (.0043, H + G - .0037 - h), (0, H + G - .0037 - h)], (0, LY, 0), r, 20)
-    else: b.box((.0040, .0040, G), (0, LY, H + G / 2), r)
+    else: b.box((.0040, .0040, G - .002), (0, LY, H + G / 2 - .001), r)
     b.box((.0800, .0062, .0036), (0, LY, H + G - .0018), r, .0006)
     if schild_: schild(b, H + G / 2 - .0008, *schild_)
     o = fertig_(b); f = Bau('fuehler_' + k); s_ = -1 if k != 'HB' else 1; f.box((.0560, .0040, .0022), (s_ * .0115, LY, H + G - .0018), r); f.box((.0050, .0074, .0050), (s_ * .0373, LY, H + G - .0025), ms(), .0006); return o, fertig_(f)
@@ -116,7 +138,7 @@ def zaehlwerk(x, y, z, e):
     V = np.concatenate([np.stack([P[:, 0], np.full(N_, d), P[:, 1] + zm], 1) for P, d in A_]); b.add(V, [(j * N_ + i, j * N_ + (i + 1) % N_, (j + 1) * N_ + (i + 1) % N_, (j + 1) * N_ + i) for j in range(len(A_) - 1) for i in range(N_)] + [tuple(range(N_))[::-1]], r, True)
     B_ = [(fe(.0050), vy + .0005), (fe(.0050), vy - .0016), (fe(.0042), vy - .0024), (fe(.0010), vy - .0024), (fe(0.), vy - .0014), (fe(0.), vy + .0060)]; V = np.concatenate([np.stack([P[:, 0], np.full(N_, d), P[:, 1] + zm], 1) for P, d in B_]); b.add(V, [(j * N_ + i, j * N_ + (i + 1) % N_, (j + 1) * N_ + (i + 1) % N_, (j + 1) * N_ + i) for j in range(len(B_) - 1) for i in range(N_)], ms(), True)      # Messingrahmen des Fensters
     u = rr(ZW - .030, ZH - .024, .010, n) + np.array((0, ZH / 2)); i_ = rr(ZW - .034, ZH - .028, .008, n) + np.array((0, ZH / 2)); V = np.concatenate([np.stack([P[:, 0], np.full(N_, d), P[:, 1]], 1) for P, d in ((u, vy + .0003), (u, vy - .0008), (i_, vy - .0008), (i_, vy + .0003))]); b.add(V, [(j * N_ + i, j * N_ + (i + 1) % N_, (j + 1) * N_ + (i + 1) % N_, (j + 1) * N_ + i) for j in range(3) for i in range(N_)], ms(), True)
-    txt(b, 'SPD regiert seit', .0310, (0, vy - .0006, ZA + fh / 2 + .0046 + .0235), weiss(), .236, .0016, eng=.8); by = vy + .0075 + ZR; ac = Bau('zaehlwerk_achse'); ac.zyl((-fw / 2 - .012, by, ZA), (fw / 2 + .012, by, ZA), ZR - .010, M('sl_achse', '#3a3c40', .5, metal=.6), 48)
+    txt(b, ZTEXT, .0350, (0, vy - .0006, ZA + fh / 2 + .0046 + .0235), weiss(), .236, .0016, eng=.8); by = vy + .0075 + ZR; ac = Bau('zaehlwerk_achse'); ac.zyl((-fw / 2 - .012, by, ZA), (fw / 2 + .012, by, ZA), ZR - .010, M('sl_achse', '#3a3c40', .5, metal=.6), 48)
     g = fertig_(b, ort); ac.fertig().parent = ort; RO = []; me = rollen_netz(rw)
     for i in range(4): o = link(bpy.data.objects.new(f'rolle{i}', me)); o.location = ((i - 1.5) * (rw + lu), by, ZA); o.rotation_mode = 'XYZ'; o.parent = ort; RO.append(o)
     return ort, g, RO

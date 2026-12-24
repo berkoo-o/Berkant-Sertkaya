@@ -23,9 +23,10 @@ TIEF = .345; KL_D, KL_Z = .014, -.022                            # so weit fähr
 AUF0, AUF1 = plan.WOANDERS + .4, plan.TROTZDEM + .5; AB0, AB1 = plan.FRAGE + 1.6, plan.FRAGE + 3.0; NEU = AB1 + .12     # Heben, Senken, danach (verdeckt) wieder der Zustand von Bild 0
 # ---- Kugeln
 TAKT = .036; FLUG = (plan.DRITTEL + .58 - plan.RAT) - 21 * TAKT  # Abstand der Starts, Flugzeit; die letzte sitzt bei DRITTEL + .58
-DUESE = {'SH': (-.01, .056, 'SH'), 'NW': (0., .062, 'NW'), 'SL': (.080, .052, 'SL'), 'NI': (0., .062, 'NI'), 'HB': (0., .092, 'NI')}       # Messingringe hinter den Wappen, aus denen die Kugeln kommen: Abstand vom Wappen (x, y), Block
+DUESE = {'SH': (.025, .0535, 'SH'), 'NW': (0., .062, 'NW'), 'SL': (.086, .0535, 'SL'), 'NI': (0., .062, 'NI'), 'HB': (0., .092, 'NI')}       # Messingringe hinter den Wappen, aus denen die Kugeln kommen: Abstand vom Wappen (x, y), Block
 BAUCH = {'SH': .42, 'NW': .10, 'SL': .10, 'NI': 0., 'HB': 0.}     # seitliche Wölbung der Flugbahn (Karteneinheiten); bei SH nötig, damit die Kugeln am Schild vorbeikommen
-def duese_ort(l): (x, y, z), (dx, dy, k) = plan.WAPPEN[l], DUESE[l]; return Vector((x + dx, y + dy, plan.OBEN[k] + .0014))
+ALTWP = {'SH': (-.17, 2.05), 'NW': (-1.02, .33), 'SL': (-1.61, -1.03), 'NI': (-.42, .94), 'HB': (-.62, 1.31)}         # Startpunkte der Kugeln, für diese sind die Flugbahnen berechnet (die Wappen stehen dann nicht mehr)
+def duese_ort(l): (x, y), (dx, dy, k) = ALTWP[l], DUESE[l]; return Vector((x + dx, y + dy, plan.OBEN[k] + .0014))
 def freihalten():
     """vor karte_hell.karte() aufrufen"""
     import karte_hell as KH
@@ -222,19 +223,19 @@ def loch():
     if ka: bpy.data.objects.remove(ka)
 def buehne():
     """fester Sockelring mit Schacht, zwei halbrunde Klappen, bewegte Platte (hängt am Modell)"""
-    ma, g = marmor(), ms_(); du = matt('rat_schacht', '#b9ae9b', .7); b = Bau('rat_sockel'); r, a = R_LOCH, R_SOCKEL; n = 160; f = .004
+    ma, g_ = marmor(), ms_(); g = ma; du = matt('rat_schacht', '#b9ae9b', .7); b = Bau('rat_sockel'); r, a = R_LOCH, R_SOCKEL; n = 160; f = .004
     b.dreh([(r + .012, ZP - .002), (r + .012, ZP), (a - f, ZP), (a - f * .3, ZP - f * .3), (a, ZP - f), (a, .036), (a + .004, .034), (a + .004, -.02)], (0, 0, 0), ma, n); b.dreh([(a + .0002, .0395), (a + .0024, .0395), (a + .0024, .0440), (a + .0002, .0440)], (0, 0, 0), g, n); b.dreh([(r, ZP - .03), (r, ZP + .0004), (r + .0010, ZP + .0014), (r + .0108, ZP + .0014), (r + .0120, ZP + .0004), (r + .0120, ZP - .004)], (0, 0, 0), g, n)
     b.dreh([(r + .0006, ZP - .004), (r + .0006, -.60)], (0, 0, 0), du, n); so = glaetten(b.fertig((MX, MY, 0)), 40.); kl = []
     for q in (-1, 1):
         w = np.linspace(-math.pi / 2, math.pi / 2, 81); rk = r - .0012; P = [(q * rk * math.cos(u), rk * math.sin(u)) for u in w]; P = [(q * max(.0007, abs(x)), y) for x, y in P]; b = Bau('rat_klappe'); b.prisma(P, -KL_D, 0, ma, 'z'); kl.append(b.fertig((MX, MY, ZP)))
-    R_ = R_BUEHNE / GS; b = Bau('rat_drehplatte'); b.dreh([(0, 0), (R_ - .016, 0)], (0, 0, 0), ma, n, glatt=False); b.dreh([(R_ - .016, -.001), (R_ - .016, .0012), (R_ - .011, .0012), (R_ - .011, -.001)], (0, 0, 0), g, n); b.dreh([(R_ - .011, 0), (R_ - .002, 0), (R_, -.002), (R_, -.11), (0, -.11)], (0, 0, 0), ma, n); return so, kl, glaetten(b.fertig(), 40.)
+    R_ = R_BUEHNE / GS; b = Bau('rat_drehplatte'); b.dreh([(0, 0), (R_ - .016, 0)], (0, 0, 0), ma, n, glatt=False); b.dreh([(R_ - .016, -.001), (R_ - .016, .0012), (R_ - .011, .0012), (R_ - .011, -.001)], (0, 0, 0), g_, n); b.dreh([(R_ - .011, 0), (R_ - .002, 0), (R_, -.002), (R_, -.11), (0, -.11)], (0, 0, 0), ma, n); return so, kl, glaetten(b.fertig(), 40.)
 def duesen():
     """je Land ein flacher Messingring mit dunkler Öffnung hinter dem Wappen: daraus kommen die Kugeln"""
     try: from karte_hell import GR
     except Exception: GR = {}
     O = {}; du = matt('rat_dunkel', '#2b2621', .8)
     for l in FOLGE:
-        x, y, z = duese_ort(l); r = KRW + .0022; b = Bau('rat_duese_' + l); b.dreh([(r + .0055, -.012), (r + .0055, .0010), (r + .0045, .0022), (r + .0010, .0022), (r, .0010), (r, -.001)], (0, 0, 0), ms_(), 40); b.dreh([(r + .001, .0002), (0, .0002)], (0, 0, 0), du, 40); o = b.fertig((x, y, z)); O[l] = Vector((x, y, z))
+        x, y, z = duese_ort(l); r = KRW + .0022; b = Bau('rat_duese_' + l); b.dreh([(r + .0036, -.012), (r + .0036, .0012), (r + .0028, .0022), (r + .0010, .0022), (r, .0010), (r, -.001)], (0, 0, 0), ms_(), 40); b.dreh([(r + .001, .0002), (0, .0002)], (0, 0, 0), du, 40); o = b.fertig((x, y, z)); O[l] = Vector((x, y, z))
         if DUESE[l][2] in GR: o.parent = GR[DUESE[l][2]]
     return O
 
