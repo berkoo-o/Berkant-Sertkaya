@@ -11,7 +11,7 @@ const nur = Q.has('nur') ? Q.get('nur').split(',').map(Number) : null, buch = ne
 for (let i = 0; i < NS; i++) {let m = null; if (!nur || nur.includes(i + 1)) try {m = await import(`./${MODULE[i]}.js`);} catch (e) {if (!/fetch dynamically/.test(e.message)) console.error(`[Buch] ${MODULE[i]}: ${e.stack}`); fehlt.push(MODULE[i]);} try {buch.seite(i, m);} catch (e) {console.error(`[Buch] ${MODULE[i]} baut nicht: ${e.stack}`); buch.seite(i, null);}}
 if (fehlt.length) console.warn('[Buch] noch ohne Modul: ' + fehlt.join(', ')); buch.fertig();
 const kam = kamerafahrt(buch.M); window.CAM = Q.has('cam') ? Q.get('cam').split(',').map(Number) : null;
-const stelle = t => {t = ((t % L) + L) % L; buch.stelle(t); const c = window.CAM; K.stelle(c ? [[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? .4] : kam(t));};
+const stelle = t => {t = ((t % L) + L) % L; const c = window.CAM; K.stelle(c ? [[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? .4] : kam(t)); buch.stelle(t, Math.atan2(K.cam.position.z, -K.cam.position.y));};
 window.setT = t => {X.bild(t, stelle, K); setOv(((t % L) + L) % L);}; window.TOTAL = Math.round(L * FPSQ); window.renderFrame = f => {window.setT(f / FPSQ); const g = r.getContext(), p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p);};
 window.INFO = r.info; window.S = S; window.BUCH = buch; window.X = X; window.K = K; window.KAM = kam; window.EREIGNISSE = buch.M.flatMap((m, i) => (m.ereignisse || []).map(e => ({seite: i + 1, ...e}))).concat(WENDEN.map(([t, d], i) => ({seite: i + 1, t, bis: t + d, was: 'umblättern', art: 'blaettern', x: 0}))).sort((a, b) => a.t - b.t);
 window.setT(+(Q.get('t') || 0)); window.ready = true;

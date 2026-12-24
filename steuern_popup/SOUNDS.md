@@ -107,17 +107,16 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, 200 bis 
 <!-- Plan Anfang -->
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
-| 0,10 | Lasche ruckt | `zug10` `karton2` `zug9` | -5.0 |
-| 0,32 | Rote Lasche wird herausgezogen | `zug2` `zug1` `zug8` `zug5` `papierluft` | +0.0 |
+| 0,02 | Lasche ruckt | `zug10` `karton2` `zug9` | -5.0 |
+| 0,08 | Rote Lasche wird herausgezogen | `zug2` `zug1` `zug8` `zug5` `papierluft` | +0.0 |
 | 1,80 | Lasche schule | `zug3` `zug8` | -8.0 |
+| 1,94 | Theater klappt zu | `zu5` `karton1` `zu1` `karton5` `karton3` `papierluft` `deckel2` `wackel3` | +3.0 |
 | 1,98 | Lasche feuerwehr | `zug6` `zug8` | -8.0 |
 | 2,20 | Lasche polizei | `zug4` `zug8` | -8.0 |
-| 2,36 | Lasche rathaus | `zug7` `zug8` | -8.0 |
-| 2,48 | Theater klappt zu | `zu5` `karton1` `zu1` `karton5` `karton3` `papierluft` `deckel2` `wackel3` | +3.0 |
 | 3,00 | schule klappt zu | `zu4` `karton1` `papierluft` `wackel2` | -8.5 |
 | 3,18 | feuerwehr klappt zu | `karton3` `karton1` `papierluft` `wackel2` | -10.3 |
 | 3,40 | polizei klappt zu | `zu2` `karton1` `papierluft` `wackel2` | -12.1 |
-| 3,58 | rathaus klappt zu | `karton7` `karton1` `papierluft` `wackel2` | -13.9 |
+| 4,56 | rathaus klappt zu | `karton7` `karton1` `papierluft` `wackel2` | -10.3 |
 | 5,30 | Umblättern auf Doppelseite 2 | `seite4` `papierluft` `klappen` `wackel2` `zu3` `karton1` | -4.5 |
 | 5,85 | Lohnabrechnung klappt auf | `auf1` `zu3` `zeitungsluft` `karton1` `wackel2` `zu5` | -8.0 |
 | 7,90 | Lohnsteuer-Streifen wird herausgezogen | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
@@ -141,84 +140,91 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, 200 bis 
 | 16,07 | Umblättern auf Doppelseite 4 | `seite1` `papierluft` `klappen` `wackel2` `karton7` `karton1` | -4.5 |
 | 16,57 | Feuerwache und Rettungswache richten sich auf | `auf5` `seite6` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
 | 17,36 | Feuerwehrleute schieben sich nacheinander hoch | `auf3` `karton7` `auf2` | -13.0 |
-| 19,60 | Löschfahrzeug rollt aus dem Tor | `rollen4` `transporter3` | -19.0 |
-| 20,58 | Lasche des Löschfahrzeugs | `zug3` `zug8` | -14.0 |
+| 19,60 | Löschfahrzeug rollt aus dem Tor | `rollen2` `transporter3` | -19.0 |
+| 20,58 | Lasche des Löschfahrzeugs | `zug7` `zug8` | -14.0 |
 | 21,34 | Lasche der Wache | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
 | 21,48 | Löschfahrzeug klappt zu | `zu4` `karton1` `papierluft` `wackel2` | -8.5 |
 | 22,07 | Feuerwehrleute gleiten in den Schlitz | `rascheln2` | -18.0 |
 | 22,66 | Feuerwache klappt zu | `zu5` `karton1` `zu1` `karton5` `karton3` `papierluft` `deckel2` `wackel3` | -4.0 |
-| 23,10 | Rettungswagen fährt | `rollen4` `transporter3` | -19.0 |
+| 23,10 | Rettungswagen fährt | `rollen2` `transporter3` | -19.0 |
 | 23,20 | Martinshorn kurz | `martinshorn` | -20.0 |
 | 26,35 | Rettungswagen bremst | `zug11` `reifen1` `karton7` | -14.0 |
 | 26,46 | Fragezeichen klappt auf | `auf4` `zu4` `zeitungsluft` | -13.0 |
 | 27,44 | Umblättern auf Doppelseite 5 | `seite5` `zeitungsluft` `klappen` `wackel2` `zu4` `karton1` | -4.5 |
-| 27,94 | Krankenkasse und Krankenhaus richten sich auf | `auf1` `karton3` `papierluft` `karton1` `wackel2` `zu5` | -8.0 |
+| 27,94 | Krankenkasse richtet sich auf | `auf1` `karton3` `papierluft` `karton1` `wackel2` `zu5` | -8.0 |
 | 28,84 | Münzen gleiten zur Kasse | `kartonmuenze2` `muenzkarton2` `muenzhaufen` | -12.0 |
 | 29,36 | Münzen gleiten zum Rettungswagen | `kartonmuenze2` `muenzkarton2` `muenzhaufen` | -13.8 |
 | 30,02 | BEITRÄGE klappt auf | `auf5` `zu3` `papierluft` | -13.0 |
-| 30,37 | Rettungswagen rollt an | `rollen2` `transporter3` | -19.0 |
+| 30,37 | Rettungswagen rollt an | `rollen1` `transporter3` | -19.0 |
 | 30,74 | STEUERN klappt auf | `auf2` `zu3` `papierluft` | -14.8 |
 | 31,18 | Ungleichzeichen klappt auf | `auf4` `zu2` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
+| 32,22 | Münzen gleiten zum Krankenhaus | `muenzkarton2` `kartonmuenze2` `muenzhaufen` | -12.0 |
 | 32,50 | Zeichen klappt zu | `zu4` `karton1` `zeitungsluft` `wackel2` | -8.5 |
+| 32,68 | Krankenhaus klappt auf | `auf5` `karton7` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
 | 32,80 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -20.0 |
-| 33,12 | Fenster gehen nacheinander an | `kartonmuenze1` `karton7` `dreh` | -15.0 |
-| 33,38 | Schild dreht sich auf OFFEN | `flatter2` | -17.0 |
-| 33,76 | Schild steht auf OFFEN | `ladenglocke1` | -16.0 |
+| 33,34 | Fenster gehen nacheinander an | `kartonmuenze1` `karton7` `dreh` | -15.0 |
+| 33,52 | Schild dreht sich auf OFFEN | `flatter2` | -17.0 |
+| 33,90 | Schild steht auf OFFEN | `ladenglocke1` | -16.0 |
 | 34,34 | Umblättern auf Doppelseite 6 | `seite2` `papierluft` `klappen` `wackel2` `seite6` `karton1` | -4.5 |
 | 34,44 | Krankenhaus klappt mit dem Umblättern zu | `karton3` `karton1` `papierluft` `wackel2` | -8.5 |
 | 34,93 | … Papierteile der Doppelseite 6 richten sich auf | `auf2` | -15.0 |
-| 35,01 | Müllwagen kommt | `rollen1` `muellwagen1` | -19.0 |
+| 35,01 | Müllwagen kommt | `rollen2` `muellwagen1` | -19.0 |
 | 36,08 | Müllwagen hält | `zug11` `reifen1` `karton7` | -14.0 |
 | 36,32 | Greifer fasst die Tonne | `kartonmuenze1` | -15.0 |
-| 36,40 | Hebearm schwenkt die Tonne | `auf5` `karton7` `papierluft` | -13.0 |
+| 36,40 | Hebearm schwenkt die Tonne | `auf3` `zu4` `papierluft` | -13.0 |
 | 37,20 | Müll rutscht heraus | `rascheln1` | -18.0 |
-| 37,22 | türkise Lasche wippt | `zug6` `zug8` | -14.0 |
-| 38,37 | Müllwagen rollt weiter | `rollen1` `muellwagen1` | -19.0 |
-| 40,72 | rote Lasche zuckt | `zug9` `karton7` | -14.0 |
+| 37,22 | türkise Lasche wippt | `zug3` `zug8` | -14.0 |
+| 38,37 | Müllwagen rollt weiter | `rollen2` `muellwagen1` | -19.0 |
+| 39,50 | rote Lasche ruckt leicht | `zug9` `karton7` | -14.0 |
+| 40,10 | rote Lasche ruckt stärker | `zug9` `karton7` | -15.8 |
+| 40,72 | rote Lasche ruckt kräftig | `zug9` `karton7` | -17.6 |
 | 41,71 | rote Lasche nimmt den Asphalt mit | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
 | 42,29 | Müllwagen bremst | `zug11` `reifen1` `karton7` | -14.0 |
-| 42,65 | Vorderrad kippt ins Schlagloch | `zu5` `karton1` `zu1` `karton5` `karton3` `zeitungsluft` `deckel2` `wackel3` | -4.0 |
+| 42,65 | Vorderrad kippt ins Schlagloch | `zu2` `karton1` `papierluft` `wackel2` | -8.5 |
 | 43,07 | Leitkegel fällt um | `karton7` | -15.0 |
 | 43,79 | Umblättern auf Doppelseite 7 | `seite1` `zeitungsluft` `klappen` `wackel2` `zu4` `karton1` | -4.5 |
-| 44,17 | Schule richtet sich auf | `auf3` `zu4` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
+| 44,17 | Schule richtet sich auf | `auf3` `seite6` `zeitungsluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
 | 44,41 | Schulglocke läutet | `schulglocke2` | -14.0 |
-| 45,11 | Vorderwand öffnet sich wie zwei Flügeltüren | `auf3` `seite6` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -9.8 |
+| 45,11 | Vorderwand öffnet sich wie zwei Flügeltüren | `auf2` `zu4` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -9.8 |
 | 45,77 | Kinder melden sich | `rascheln1` | -18.0 |
 | 46,09 | Lasche Länder zuckt | `zug9` `karton7` | -14.0 |
 | 46,57 | Lasche Gemeinden zuckt | `zug9` `karton7` | -15.8 |
-| 49,99 | beide Laschen werden herausgezogen | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
-| 50,01 | Kinder ducken sich | `rascheln3` | -18.0 |
-| 50,37 | Flügel schlagen zu | `zu2` `karton1` `zeitungsluft` `wackel2` | -8.5 |
-| 50,95 | Schule klappt flach | `zu5` `karton1` `zu1` `karton5` `karton3` `papierluft` `deckel2` `wackel3` | -4.0 |
+| 49,77 | beide Laschen werden herausgezogen, erst Länder, dann Gemeinden | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
+| 49,99 | Kinder ducken sich | `rascheln3` | -18.0 |
+| 50,35 | Flügel schlagen zu | `karton7` `karton1` `papierluft` `wackel2` | -8.5 |
+| 50,92 | Schule klappt flach | `zu5` `karton1` `zu1` `karton5` `karton3` `zeitungsluft` `deckel2` `wackel3` | -4.0 |
 | 51,01 | Umblättern auf Doppelseite 8 | `seite3` `papierluft` `klappen` `wackel2` `karton3` `karton1` | -4.5 |
 | 51,61 | … Papierteile der Doppelseite 8 richten sich auf | `auf4` | -15.0 |
-| 52,30 | Lasche der Polizei wird gezogen | `zug4` `zug8` | -14.0 |
-| 53,06 | Polizeiwache klappt zu | `karton7` `karton1` `papierluft` `wackel2` | -8.5 |
+| 52,30 | Lasche der Polizei wird gezogen | `zug6` `zug8` | -14.0 |
+| 53,06 | Polizeiwache klappt zu | `zu3` `karton1` `papierluft` `wackel2` | -8.5 |
+| 53,10 | Rathaus und Markt richten sich auf | `auf4` `karton3` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
 | 53,78 | Lasche des Rathauses wird gezogen | `zug2` `zug1` `zug8` `zug5` `papierluft` | -8.0 |
 | 54,45 | Zifferblatt springt heraus | `glocke1` | -9.0 |
-| 54,57 | Turm faltet sich, Stockwerk 1 | `zu3` `karton1` `papierluft` `wackel2` | -8.5 |
-| 54,73 | Turm faltet sich, Stockwerk 2 | `zu4` `karton1` `papierluft` `wackel2` | -10.3 |
-| 54,90 | Turm faltet sich, Stockwerk 3 | `zu5` `karton1` `papierluft` `wackel2` | -12.1 |
-| 55,06 | Turm faltet sich, Stockwerk 4 | `karton5` `karton1` `zeitungsluft` `wackel2` | -15.1 |
+| 54,57 | Turm faltet sich, Stockwerk 1 | `zu4` `karton1` `zeitungsluft` `wackel2` | -8.5 |
+| 54,73 | Turm faltet sich, Stockwerk 2 | `zu5` `karton1` `papierluft` `wackel2` | -10.3 |
+| 54,90 | Turm faltet sich, Stockwerk 3 | `karton5` `karton1` `papierluft` `wackel2` | -12.1 |
+| 55,06 | Turm faltet sich, Stockwerk 4 | `zu4` `karton1` `papierluft` `wackel2` | -15.1 |
 | 55,23 | Turm faltet sich, Stockwerk 5 | `zu4` `karton1` `papierluft` `wackel2` | -16.3 |
-| 55,88 | Rathaus klappt zu | `zu5` `karton1` `zu1` `karton5` `karton3` `zeitungsluft` `deckel2` `wackel3` | -4.0 |
-| 55,90 | Zifferblatt fällt um | `zu4` `karton1` `papierluft` `wackel2` | -17.5 |
+| 55,88 | Rathaus klappt zu | `zu5` `karton1` `zu1` `karton5` `karton3` `papierluft` `deckel2` `wackel3` | -4.0 |
+| 55,90 | Zifferblatt fällt um | `karton3` `karton1` `zeitungsluft` `wackel2` | -17.5 |
 | 56,19 | Umblättern auf Doppelseite 9 | `seite4` `zeitungsluft` `klappen` `wackel2` `zu3` `karton1` | -4.5 |
-| 56,74 | Staatskasse klappt auf | `auf2` `zu4` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
-| 57,30 | Münzstand sinkt | `muenzkarton2` `kartonmuenze2` `muenzhaufen` | -12.0 |
+| 56,74 | Staatskasse klappt auf | `auf1` `zu3` `papierluft` `karton1` `wackel2` `zu5` | -8.0 |
+| 57,30 | Münzstand sinkt | `kartonmuenze2` `muenzkarton2` `muenzhaufen` | -12.0 |
 | 59,66 | Tresortür geht auf | `dreh` | -15.0 |
 | 60,04 | Letzte Münze rollt | `muenzrollt` | -15.0 |
 | 60,21 | Blatt 1. Monat | `kalender1` `seite7` | -11.0 |
 | 60,61 | Blatt 2. Monat | `kalender2` `seite1` | -12.8 |
 | 61,58 | Münze fällt um | `kartonmuenze1` | -15.0 |
-| 61,77 | … Fächer aus vielen Seiten darunter | `flick3` | -13.0 |
-| 61,93 | Das Buch blättert zurück, Seite für Seite | `seite7` `papierluft` | -9.0 |
-| 63,27 | krankenhaus richtet sich auf | `auf4` `karton3` `papierluft` | -13.0 |
-| 63,27 | … die letzte Seite liegt: satter Schlag | `zu5` `karton1` `zu3` | -4.0 |
-| 63,94 | schule richtet sich auf | `auf1` `zu3` `zeitungsluft` | -13.0 |
-| 64,30 | feuerwehr richtet sich auf | `auf5` `zu3` `papierluft` | -13.0 |
-| 64,66 | polizei richtet sich auf | `auf2` `zu2` `papierluft` | -13.0 |
-| 64,67 | Die große rote Lasche gleitet zurück ins Buch | `zug2` `zug5` | -15.0 |
-| 65,02 | rathaus richtet sich auf | `auf4` `karton7` `papierluft` | -13.0 |
-| 65,67 | theater richtet sich auf | `auf5` `zu4` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
+| 61,91 | … Fächer aus vielen Seiten darunter | `flick3` | -13.0 |
+| 62,07 | Das Buch blättert zurück, Seite für Seite | `seite7` `papierluft` | -9.0 |
+| 63,41 | krankenhaus richtet sich auf | `auf5` `zu3` `papierluft` | -13.0 |
+| 63,41 | … die letzte Seite liegt: satter Schlag | `zu5` `karton1` `zu3` | -4.0 |
+| 63,80 | schule richtet sich auf | `auf2` `zu2` `papierluft` | -13.0 |
+| 64,02 | feuerwehr richtet sich auf | `auf4` `karton7` `papierluft` | -13.0 |
+| 64,24 | polizei richtet sich auf | `auf5` `zu4` `zeitungsluft` | -13.0 |
+| 64,46 | rathaus richtet sich auf | `auf3` `seite6` `papierluft` | -13.0 |
+| 64,81 | Die große rote Lasche gleitet zurück ins Buch | `zug2` `zug5` | -15.0 |
+| 65,55 | Rote Lasche wird ganz hineingeschoben | `zug9` `zug8` | -14.0 |
+| 65,81 | theater richtet sich auf | `auf3` `zu4` `papierluft` `auf1` `karton1` `wackel2` `zu5` | -8.0 |
+| 67,30 | Lasche ruckt kurz vor der Nahtstelle | `zug9` `karton7` | -14.0 |
 <!-- Plan Ende -->

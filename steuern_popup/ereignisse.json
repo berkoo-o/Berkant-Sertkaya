@@ -1,15 +1,15 @@
 [
  {
   "seite": 1,
-  "t": 0.1,
+  "t": 0.02,
   "was": "Lasche ruckt",
   "art": "zug",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 0.32,
-  "bis": 1.45,
+  "t": 0.08,
+  "bis": 1.1,
   "was": "Rote Lasche wird herausgezogen",
   "art": "zug_gross",
   "x": 0
@@ -21,6 +21,13 @@
   "was": "Lasche schule",
   "art": "zug",
   "x": -0.3
+ },
+ {
+  "seite": 1,
+  "t": 1.94,
+  "was": "Theater klappt zu",
+  "art": "klapp_gross",
+  "x": 0
  },
  {
   "seite": 1,
@@ -40,21 +47,6 @@
  },
  {
   "seite": 1,
-  "t": 2.36,
-  "bis": 3.11,
-  "was": "Lasche rathaus",
-  "art": "zug",
-  "x": 0.3
- },
- {
-  "seite": 1,
-  "t": 2.48,
-  "was": "Theater klappt zu",
-  "art": "klapp_gross",
-  "x": 0
- },
- {
-  "seite": 1,
   "t": 3,
   "was": "schule klappt zu",
   "art": "klapp",
@@ -69,6 +61,14 @@
  },
  {
   "seite": 1,
+  "t": 3.33,
+  "bis": 4.08,
+  "was": "Lasche rathaus",
+  "art": "zug",
+  "x": 0.3
+ },
+ {
+  "seite": 1,
   "t": 3.4,
   "was": "polizei klappt zu",
   "art": "klapp",
@@ -76,7 +76,7 @@
  },
  {
   "seite": 1,
-  "t": 3.58,
+  "t": 4.56,
   "was": "rathaus klappt zu",
   "art": "klapp",
   "x": 0.2
@@ -344,7 +344,7 @@
  {
   "seite": 5,
   "t": 27.94,
-  "was": "Krankenkasse und Krankenhaus richten sich auf",
+  "was": "Krankenkasse richtet sich auf",
   "art": "auf_gross",
   "x": 0
  },
@@ -395,6 +395,14 @@
  },
  {
   "seite": 5,
+  "t": 32.222,
+  "bis": 33.79,
+  "was": "Münzen gleiten zum Krankenhaus",
+  "art": "muenzen",
+  "x": 0.3
+ },
+ {
+  "seite": 5,
   "t": 32.502,
   "was": "Zeichen klappt zu",
   "art": "klapp",
@@ -402,22 +410,29 @@
  },
  {
   "seite": 5,
-  "t": 33.12,
-  "bis": 33.87,
+  "t": 32.682,
+  "was": "Krankenhaus klappt auf",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 33.34,
+  "bis": 33.99,
   "was": "Fenster gehen nacheinander an",
   "art": "klick",
   "x": 0
  },
  {
   "seite": 5,
-  "t": 33.38,
+  "t": 33.52,
   "was": "Schild dreht sich auf OFFEN",
   "art": "flattert",
   "x": 0
  },
  {
   "seite": 5,
-  "t": 33.76,
+  "t": 33.9,
   "was": "Schild steht auf OFFEN",
   "art": "glocke",
   "x": 0
@@ -493,8 +508,22 @@
  },
  {
   "seite": 6,
+  "t": 39.5,
+  "was": "rote Lasche ruckt leicht",
+  "art": "zug",
+  "x": 0.8
+ },
+ {
+  "seite": 6,
+  "t": 40.1,
+  "was": "rote Lasche ruckt stärker",
+  "art": "zug",
+  "x": 0.8
+ },
+ {
+  "seite": 6,
   "t": 40.72,
-  "was": "rote Lasche zuckt",
+  "was": "rote Lasche ruckt kräftig",
   "art": "zug",
   "x": 0.8
  },
@@ -517,7 +546,7 @@
   "seite": 6,
   "t": 42.65,
   "was": "Vorderrad kippt ins Schlagloch",
-  "art": "klapp_gross",
+  "art": "klapp",
   "x": 0.3
  },
  {
@@ -581,29 +610,29 @@
  },
  {
   "seite": 7,
-  "t": 49.99,
-  "bis": 50.71,
-  "was": "beide Laschen werden herausgezogen",
+  "t": 49.77,
+  "bis": 50.59,
+  "was": "beide Laschen werden herausgezogen, erst Länder, dann Gemeinden",
   "art": "zug_gross",
   "x": 0
  },
  {
   "seite": 7,
-  "t": 50.01,
+  "t": 49.99,
   "was": "Kinder ducken sich",
   "art": "rascheln",
   "x": 0
  },
  {
   "seite": 7,
-  "t": 50.37,
+  "t": 50.35,
   "was": "Flügel schlagen zu",
   "art": "klapp",
   "x": 0
  },
  {
   "seite": 7,
-  "t": 50.945,
+  "t": 50.925,
   "was": "Schule klappt flach",
   "art": "klapp_gross",
   "x": 0
@@ -630,6 +659,13 @@
   "was": "Polizeiwache klappt zu",
   "art": "klapp",
   "x": -0.35
+ },
+ {
+  "seite": 8,
+  "t": 53.099,
+  "was": "Rathaus und Markt richten sich auf",
+  "art": "auf_gross",
+  "x": 0.15
  },
  {
   "seite": 8,
@@ -764,44 +800,59 @@
  },
  {
   "seite": 1,
-  "t": 63.272,
+  "t": 63.412,
   "was": "krankenhaus richtet sich auf",
   "art": "auf",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 63.942,
+  "t": 63.802,
   "was": "schule richtet sich auf",
   "art": "auf",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 64.302,
+  "t": 64.022,
   "was": "feuerwehr richtet sich auf",
   "art": "auf",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 64.662,
+  "t": 64.242,
   "was": "polizei richtet sich auf",
   "art": "auf",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 65.022,
+  "t": 64.462,
   "was": "rathaus richtet sich auf",
   "art": "auf",
   "x": 0
  },
  {
   "seite": 1,
-  "t": 65.672,
+  "t": 65.55,
+  "bis": 65.872,
+  "was": "Rote Lasche wird ganz hineingeschoben",
+  "art": "zug",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 65.812,
   "was": "theater richtet sich auf",
   "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 67.3,
+  "was": "Lasche ruckt kurz vor der Nahtstelle",
+  "art": "zug",
   "x": 0
  }
 ]

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {F, T, LAGE, zufall, papier, poly, rect, rrect, bogen, kreis, mit, blob, zahn, girlande, stern, schrift, Blatt, Klapphaus} from './papier.js';
 import {baum, kugel, laterne, mensch, fahne, bank, saeule, wolke, zeichnung} from './teile.js';
-import {fall, ruck, cl, ss, s5, HP, E, wort, ROT} from './buch.js';
+import {fall, auf, ruck, cl, ss, s5, HP, E, wort, ROT} from './buch.js';
 // ---------- Zeiten ----------
 const PO = {zug: wort('lebt') - .06, haus: wort('Steuern', 2) - .16, leute: wort('Steuern', 2) - .26};
 const RA = {zug: wort('Ende') - .06, zeiger: wort('Ende') + .02, stock: k => wort('sackt') + .04 + k * .165, uhr: wort('sackt') + .13, flug: .47, roll: .82, haus: wort('zusammen') - .02, kopf: wort('zusammen') + .06};
@@ -29,7 +29,11 @@ const zeiger = (l, b) => poly([[-b, -.14], [b, -.14], [b * .8, l * .72], [b * 1.
 const FE = (x, y, b = 9, h = 13) => [x, y, x + b, y, x + b, y + h, x, y + h, x, y], ZEI = {Polizei: [[8, 0, 8, 62, 92, 62, 92, 0, 8, 0], [2, 62, 18, 88, 82, 88, 98, 62, 2, 62], [40, 0, 40, 26, 60, 26, 60, 0], FE(17, 12, 12, 16), FE(71, 12, 12, 16), FE(17, 40, 12, 16), FE(71, 40, 12, 16), FE(42, 40, 16, 16)],
   Rathaus: [[0, 0, 0, 48, 12, 48, 12, 57, 24, 57, 24, 66, 76, 66, 76, 57, 88, 57, 88, 48, 100, 48, 100, 0, 0, 0], [42, 0, 42, 22, 58, 22, 58, 0], ...[8, 24, 66, 82].flatMap(x => [FE(x, 8), FE(x, 29)])], Uhrturm: [[30, 0, 30, 88, 70, 88, 70, 0, 30, 0], [24, 88, 50, 128, 76, 88, 24, 88], [30, 54, 70, 54], [30, 27, 70, 27], [43, 0, 43, 18, 57, 18, 57, 0], Array.from({length: 17}, (_, i) => [50 + 14 * Math.cos(i * Math.PI / 8), 71 + 14 * Math.sin(i * Math.PI / 8)]).flat(), [50, 71, 50, 81], [50, 71, 57, 71], FE(45, 34, 10, 14)]};
 
+// Vordere Seite (Markt und Rathaus) bleibt flach, solange Tom von der Polizei spricht, und richtet sich erst zu „und am Ende“ auf
+const MARKT = E('polizei') - .07;
+
 export function bauen(D) {let nr = 20; const R = zufall(88);
+const alt = D.offen.bind(D); D.offen = (t, y, v = 0, d = .62) => y < 0 && t < D.f.zu - .4 ? (t < MARKT + v ? 0 : auf(t, MARKT + v, d)) : alt(t, y, v, d);
 // ---------- Polizeiwache ----------
 {const h = D.haus(PX, PY, {dauer: .60}), w = 5.2, H = 3.75;
   const p0 = h.bogen(0, B => {
@@ -137,7 +141,7 @@ const stand = (x, y, name, ware, wer, verzug) => {const h = D.haus(x, y, {verzug
   h.klappe(p0, [-w - .06, 1.66], [w + .06, 1.66], 58, (b, l) => {for (let i = 0; i < 10; i++) b.lage(rect(l * i / 10, 0, l * (i + 1) / 10, .92), 0, i % 2 ? F.weiss : F.honig, {ton: .01}); b.lage(rect(0, .86, l, .93), 1, F.honigD);});
   h.bogen(.82, B => {B.lage(rect(-w + .02, 0, w - .02, 1.40), [.20, .02], F.mint, {muster: 5}); B.lage([rect(-w, 0, -w + .08, 1.9), rect(w - .08, 0, w, 1.9)], 0, F.weiss); const s = new Blatt(); mensch(wer, 1.08)(s); for (const k of ['p', 'n', 'c', 'a']) for (const v of s[k]) B[k].push(v); B.lage([rect(-.78, 1.02, -.34, 1.07), rect(.34, 1.02, .78, 1.07)], 2, F.holz); for (const q of [-.68, -.54, -.42, .42, .54, .68]) B.lage(rrect(q - .045, 1.07, q + .045, 1.21, .02), 1, ware[Math.abs(Math.round(q * 10)) % ware.length]);});
   const a = vorbei(x) + .02; h.phi = t => [fall(t, a, .36), fall(t, a + .05, .38)]; h.licht = t => 1 - .8 * ss(a - .1, a + .15, t);};
-stand(-5.72, -4.95, 'OBST', [F.honig, F.apricotD, F.salbei], 2, .12); stand(-3.12, -5.25, 'BLUMEN', [F.flieder, F.honig, F.weiss], 4, .17); stand(5.55, -8.75, 'BROT', [F.holz, F.apricotD, F.honigD], 5, .15);
+stand(-5.72, -4.95, 'OBST', [F.honig, F.apricotD, F.salbei], 2, .12); stand(-3.12, -5.25, 'BLUMEN', [F.flieder, F.honig, F.weiss], 4, .17); stand(5.55, -8.35, 'BROT', [F.holz, F.apricotD, F.honigD], 5, .15);
 // Brunnen
 {const h = D.haus(-4.35, -2.55, {verzug: .10, dauer: .52}); const becken = B => {B.lage(rect(-1.12, 0, 1.12, .46), 0, F.creme, {muster: 2}); B.lage(rect(-1.22, .42, 1.22, .54), 2, F.weiss); B.lage(rect(-1.20, 0, 1.20, .10), 1, F.weiss); for (let i = -2; i <= 2; i++) {B.lage(kreis(i * .44, .26, .10), 1, F.weiss, {seg: 12}); B.lage(stern(i * .44, .26, .07, .03, 6), 2, F.honig);}};
   const p0 = h.bogen(0, becken), wass = p => h.klappe(p, [-1.08, .34], [1.08, .34], 90, (b, l) => b.lage(rect(0, 0, l, .50), 0, F.himmel, {glut: .12})); wass(p0); h.seiten(p0, 2.24, .46, 1.12, (b, l) => b.lage(rect(0, 0, l, 1.12), 0, F.creme));
@@ -145,10 +149,10 @@ stand(-5.72, -4.95, 'OBST', [F.honig, F.apricotD, F.salbei], 2, .12); stand(-3.1
     for (const s of [-1, 1]) for (const [x0, z0, x1, z1, b] of [[.60, 1.22, .92, .36, .10], [.30, 1.74, .52, 1.24, .075]]) {const S = new THREE.Shape(); S.moveTo(s * x0, z0); S.quadraticCurveTo(s * (x1 + .02), z0 + .10, s * x1, z1); S.lineTo(s * (x1 - b), z1); S.quadraticCurveTo(s * (x1 - b), z0 - .04, s * (x0 - .06), z0 - .06); S.closePath(); B.lage(S, 0, F.himmel, {glut: .25});}}); wass(pw); h.bogen(1.42, B => {B.lage(rect(-1.12, 0, 1.12, .46), 0, F.creme); B.lage(rect(-1.22, .42, 1.22, .54), 2, F.weiss);});
   const a = vorbei(-4.1) + .02; h.phi = t => [fall(t, a, .32), fall(t, a + .04, .34)];}
 // Leute, Tauben, Kübel, Laternen, Bäume
-for (const [x, y, b, d] of [[-2.05, -7.0, mensch(8, 1), .1], [-1.62, -6.75, mensch(1, .78), -.1], [-4.35, -6.35, korb(5), 0], [-6.35, -7.6, mensch(6, 1), .2], [.22, -6.05, ballon, .1], [-.36, -5.95, mensch(4, 1.02), -.1], [4.35, -7.5, korb(9), 0], [6.55, -6.35, mensch(11, 1), -.2], [4.95, -5.6, mensch(13, 1), .1]]) D.steh(x, y, b, {dreh: d, klapp: wegM(x)});
+for (const [x, y, b, d] of [[-2.05, -7.0, mensch(8, 1), .1], [-1.62, -6.75, mensch(1, .78), -.1], [-4.35, -6.35, korb(5), 0], [-6.35, -7.6, mensch(6, 1), .2], [.22, -6.05, ballon, .1], [-.36, -5.95, mensch(4, 1.02), -.1], [4.35, -7.5, korb(9), 0], [4.35, -9.3, mensch(11, 1), -.1], [3.55, -6.4, mensch(13, 1), .1]]) D.steh(x, y, b, {dreh: d, klapp: wegM(x)});
 for (const [x, y, s, p] of [[-2.95, -8.0, 1, true], [-2.45, -8.2, -1, false], [-3.45, -7.75, 1, false], [.70, -8.4, -1, true], [.25, -8.15, 1, false], [-5.35, -8.5, 1, true], [4.1, -8.9, -1, false]]) D.steh(x, y, taube(s, p), {klapp: wegM(x, .2, -.10), dauer: .3});
 for (const [x, y, i] of [[1.12, -5.55, 0], [3.68, -5.55, 3], [1.12, -10.1, 1], [3.68, -10.1, 4], [-.75, -4.75, 2], [6.45, -5.0, 5]]) D.steh(x, y, kuebel(i), {klapp: wegM(x, .24)});
-D.steh(-1.74, -4.25, fahne(F.himmelD, -1), {klapp: wegM(-1.8, .36, -.02)}).k.scale.setScalar(1.28); D.steh(6.2, -4.75, fahne(F.honigD, 1), {klapp: wegM(6.2, .36, -.02)});
+D.steh(-1.95, -4.25, fahne(F.himmelD, 1), {klapp: wegM(-1.8, .36, -.02)}).k.scale.setScalar(1.28); D.steh(6.2, -4.75, fahne(F.honigD, 1), {klapp: wegM(6.2, .36, -.02)});
 D.steh(-6.62, -9.7, laterne, {richtung: -1}); D.steh(6.72, -9.9, laterne, {richtung: -1}); D.steh(-2.55, -3.1, laterne, {klapp: wegM(-2.5, .34)}); D.steh(-2.75, -10.35, bank, {richtung: -1}); D.steh(-6.35, -3.1, saeule, {klapp: wegM(-6.3)});
 for (const [x, y, gr, a] of [[-6.38, -1.25, 1.2, ''], [-6.02, -.72, .95, 'tanne'], [-2.52, -.75, 1.0, ''], [-1.92, -1.05, .85, 'tanne'], [-6.1, -10.1, .75, ''], [-5.35, -10.3, .66, 'tanne']]) D.steh(x, y, baum(gr, a, nr++), {richtung: y > -2 ? 1 : -1});
 // ---------- Hintere Seite: Häuserzeile, Park, Bäume, Wolken ----------
@@ -160,10 +164,10 @@ for (const [x, y, b] of [[3.1, 3.2, bank], [4.3, 3.35, bank], [2.35, 3.7, mensch
 for (const [x, z, y, gr, i] of [[-5.6, 6.1, 10.55, .85, 0], [.1, 6.4, 10.5, .8, 1], [4.9, 6.0, 10.55, .95, 2]]) {const e = D.steh(x, y, wolke(gr, z), {verzug: .10 + i * .05, dauer: .7}); e.wackel = t => .012 * Math.sin(t * 1.4 + i);}
 // ---------- Laschen ----------
 D.lasche({rand: 'l', pos: 6.12, innen: 1.35, breite: .80, farbe: ROT, abstand: 1.0, kopf: 1.45, zug: t => 12.5 * s5(PO.zug, PO.zug + .92, t) + .10 * ruck(t, PO.zug - .42)});
-D.lasche({rand: 'v', pos: CX, innen: 4.3, breite: 1.30, farbe: ROT, abstand: 1.15, kopf: 1.45, zug: t => 24.5 * s5(RA.zug, RA.zug + 1.05, t) + .14 * ruck(t, RA.zug - .42)});
+D.lasche({rand: 'v', pos: CX, innen: 4.45, breite: 1.30, farbe: ROT, abstand: 1.15, kopf: 1.45, zug: t => 24.5 * s5(RA.zug, RA.zug + 1.05, t) + .14 * ruck(t, RA.zug - .42) + .30 * (1 - Math.min(1, D.offen(t, -5, .12, .5)))});      // solange die Seite flach liegt, etwas weiter vorn, damit hinter dem Turm nichts Rotes hervorschaut
 const v = D.f.von;
-return {druck, kamera: [[v + 1.10, -3.88, 3.5, 2.8, -6, 27.5, 11.5, 58, .42], [PO.haus + .34, -3.62, 3.3, 2.7, -5, 28, 11.6, 58, .42], [RA.zug + .36, 1.15, -4.0, 4.0, 4, 25.5, 13.6, 58, .42], [RA.haus - .05, .80, -4.8, 3.1, 5.5, 26, 13.4, 58, .42], [D.f.zu - .16, .1, -3.6, 1.6, 4.5, 30, 16.4, 59, .36]],
-  ereignisse: [{t: PO.zug, bis: PO.zug + .9, was: 'Lasche der Polizei wird gezogen', art: 'zug', x: -.4}, {t: PO.haus + .46, was: 'Polizeiwache klappt zu', art: 'klapp', x: -.35}, {t: RA.zug, bis: RA.zug + 1.0, was: 'Lasche des Rathauses wird gezogen', art: 'zug_gross', x: .1}, ...HT5.map(k => ({t: RA.stock(k) + .21, was: `Turm faltet sich, Stockwerk ${k + 1}`, art: 'klapp', x: .15})), {t: RA.uhr, was: 'Zifferblatt springt heraus', art: 'glocke', x: .15}, {t: ULAND, bis: ULAND + RA.roll, was: 'Zifferblatt rollt über den Markt', art: 'rad', x: -.2}, {t: ULAND + RA.roll + .16, was: 'Zifferblatt fällt um', art: 'klapp', x: -.45}, {t: RA.haus + .70, was: 'Rathaus klappt zu', art: 'klapp_gross', x: .1}]};
+return {druck, kamera: [[v + 1.42, -3.4, 2.9, 2.8, -4, 28, 12.8, 58, .42], [PO.haus + .24, -3.3, 2.9, 2.7, -4, 28, 12.7, 58, .42], [RA.zug + .36, 1.15, -4.0, 4.0, 4, 25.5, 13.6, 58, .42], [RA.haus - .05, .80, -4.8, 3.1, 5.5, 26, 13.4, 58, .42], [D.f.zu - .16, .1, -3.6, 1.6, 4.5, 30, 16.4, 59, .36]],
+  ereignisse: [{t: PO.zug, bis: PO.zug + .9, was: 'Lasche der Polizei wird gezogen', art: 'zug', x: -.4}, {t: PO.haus + .46, was: 'Polizeiwache klappt zu', art: 'klapp', x: -.35}, {t: MARKT + .02, was: 'Rathaus und Markt richten sich auf', art: 'auf_gross', x: .15}, {t: RA.zug, bis: RA.zug + 1.0, was: 'Lasche des Rathauses wird gezogen', art: 'zug_gross', x: .1}, ...HT5.map(k => ({t: RA.stock(k) + .21, was: `Turm faltet sich, Stockwerk ${k + 1}`, art: 'klapp', x: .15})), {t: RA.uhr, was: 'Zifferblatt springt heraus', art: 'glocke', x: .15}, {t: ULAND, bis: ULAND + RA.roll, was: 'Zifferblatt rollt über den Markt', art: 'rad', x: -.2}, {t: ULAND + RA.roll + .16, was: 'Zifferblatt fällt um', art: 'klapp', x: -.45}, {t: RA.haus + .70, was: 'Rathaus klappt zu', art: 'klapp_gross', x: .1}]};
 }
 const HT5 = [0, 1, 2, 3, 4];
 

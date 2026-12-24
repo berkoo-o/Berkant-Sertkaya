@@ -7,7 +7,7 @@ import {fall, auf, ruck, cl, ss, s5, B, wort, TK, ROT} from './buch.js';
 const HELL = '#8fe0d8', HP = Math.PI / 2, WE = F.weiss;
 // ---------- Zeiten ----------
 const K0 = wort('Krankenkassen');
-const ZT = {rein: K0 - 0.06, raus: K0 + 0.36, rtw: K0 + 1.12, bei: wort('Kassenbeiträge') - 0.04, steu: wort('sind') - 0.16, un: wort('keine') - 0.04, betont: wort('Steuern', 1), flach: B('klinik') - 0.1, an: wort('Krankenhaus') - 0.02, offen: wort('Krankenhaus') + 0.24};
+const ZT = {rein: K0 - 0.06, raus: K0 + 0.36, rtw: K0 + 1.12, bei: wort('Kassenbeiträge') - 0.04, steu: wort('sind') - 0.16, un: wort('keine') - 0.04, betont: wort('Steuern', 1), flach: B('klinik') - 0.1, klinik: B('klinik') + 0.38, muenz: B('klinik') - 0.12, an: wort('Krankenhaus') + 0.20, offen: wort('offen') - 0.58};
 
 // ---------- Wege auf der Seite: Linienzug mit runden Ecken; at(s) = [x, y, Winkel], form(a, b) = Band zwischen den seitlichen Abständen a und b ----------
 function weg(P, r = 1) {
@@ -90,8 +90,9 @@ function heli(D) {
 }
 
 export function bauen(D) {
-  // Das Krankenhaus bleibt stehen, bis die Seite wirklich umgeblättert wird: Die hintere Seite klappt erst mit dem Blättern zu und liegt flach, lange bevor das Blatt darüber ankommt.
-  const alt = D.offen.bind(D), ZU = D.f.zu; D.offen = (t, y, v = 0, d = .62) => y < 0 || t < ZU - .32 ? alt(t, y, v, d) : 1 - ss(ZU - .05, ZU + .30, t);
+  // Die hintere Seite bleibt flach, bis Tom das Krankenhaus nennt (bis dahin liegt dort ruhiger Grund für den Titel), und klappt erst während der Kamerafahrt auf (ZT.klinik).
+  // Das Krankenhaus bleibt stehen, bis die Seite wirklich umgeblättert wird: Es klappt erst mit dem Blättern zu und liegt flach, lange bevor das Blatt darüber ankommt.
+  const alt = D.offen.bind(D), ZU = D.f.zu; D.offen = (t, y, v = 0, d = .62) => y < 0 ? alt(t, y, v, d) : t < ZT.klinik + v ? 0 : t < ZU - .32 ? auf(t, ZT.klinik + v, d) : 1 - ss(ZU - .05, ZU + .30, t);
   const FL = {u: new Blatt(0, true), o: new Blatt(0, true)}, fl = (f, z, d, c, y = -1, m = 0) => {for (const s of Array.isArray(f) ? f : [f]) {const e = new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: false, curveSegments: 14}); e.translate(0, 0, z); FL[y < 0 ? 'u' : 'o'].roh(e, c, m, 0, 0);}}, R = zufall(505);
 
   // ---------- Türkise Streifen ----------
@@ -137,7 +138,7 @@ export function bauen(D) {
   const muenze = (vor, w, s, z0 = .092) => {const g = vor.clone(); D.unten.add(g); D.teile.push({stelle: t => {const q = s(t), o = Math.min(1, D.offen(t, -5, .1, .35)); g.visible = q !== null && q < w.len - .02 && o > .02; if (!g.visible) return; const [x, y] = w.at(q); g.position.set(x, y, z0 + (w === W.rtw ? .088 * ss(-6.45, -6.80, y) * (1 - ss(-9.25, -9.62, y)) : 0)); g.scale.setScalar(o * (w === W.rtw ? 1 - .35 * ss(-1.5, -2.2, x) : 1));}});};
   ['b', 'c', 'a', 'd'].forEach((k, j) => {for (let i = 0; i < 3; i++) {const s0 = .70 + (2 - i) * .64, t0 = ZT.rein + j * .07 + i * .15; muenze(M1, W[k], t => s0 + (W[k].len - s0) * s5(t0, t0 + .72, t));}});      // von den Menschen zur Kasse
   for (let i = 0; i < 6; i++) {const t0 = ZT.raus + i * .13; muenze(M2, W.rtw, t => t < t0 ? null : W.rtw.len * cl((t - t0) / 1.0) ** .9);}      // von der Kasse zum Rettungswagen
-  {const t0 = ZT.raus + .5, v = W.kh.len / (ZT.an + .05 - t0); for (let i = 0; i < 6; i++) muenze(M2, W.kh, t => t < t0 + i * .17 ? null : (t - t0 - i * .17) * v);}      // über den Falz zum Krankenhaus
+  {const t0 = ZT.muenz, v = W.kh.len / (ZT.an + .08 - t0); for (let i = 0; i < 6; i++) muenze(M2, W.kh, t => t < t0 + i * .12 ? null : (t - t0 - i * .12) * v);}      // über den Falz zum Krankenhaus, sobald es aufklappt (vorher liegen dort die flachen Bögen)
 
   // ---------- Fahrzeuge ----------
   const wagen = (y, x, gr = .82) => {const r = rtw(D), z = new THREE.Group(), vorn = y < 0; z.add(r.g); D.ziel(y).add(z); r.g.scale.set(gr, gr * 1.2, gr);
@@ -155,7 +156,7 @@ export function bauen(D) {
   {const h = D.haus(0, 6.9, {verzug: .02, dauer: .70}), uT = {value: 0}, uB = {value: .10}, uD = {value: 1}, mat = papier(h.uG), roh = mat.onBeforeCompile;
     // Fenster mit Nummer: glut = Nummer + Stärke; uT läuft über die Nummern, davor sind die Fenster dunkel
     mat.onBeforeCompile = s => {roh(s); s.uniforms.uT = uT; s.uniforms.uB = uB; s.uniforms.uD = uD; s.fragmentShader = s.fragmentShader.replace('diffuseColor.rgb *= 1. - l;', 'diffuseColor.rgb *= (1. - l) * uD;').replace('uniform float uG;', 'uniform float uG; uniform float uD; uniform float uT; uniform float uB; float feli(){ float n = floor(vP.y + .001), e = smoothstep(n, n + 5., uT); return mix(uB, 1.12, e) + .75 * e * (1. - smoothstep(n + 4., n + 15., uT)); }').replace('clamp(uG, 0., 1.)', 'clamp(feli(), 0., 1.)').replace('diffuseColor.rgb * vP.y * uG', 'diffuseColor.rgb * fract(vP.y + .001) * feli()');}; mat.customProgramCacheKey = () => 'papierNummer'; h.mat = mat;
-    D.teile.push({stelle: t => {uT.value = 62 * cl((t - ZT.an) / .85); uD.value = .62 + .38 * ss(ZT.flach + .1, ZT.an - .1, t);}}); const nr = (x, z) => Math.min(46, Math.round(Math.hypot(x * .9, (z - 1) * 1.15) * 7)), w0 = 12, w1 = 10.4, w2 = 7.6, SI = [.1755, .012], SV = [.1635, .010], HT = ['#eac9a4', '#c08a62', '#f0d6b8', '#8f6242'];
+    D.teile.push({stelle: t => {uT.value = 62 * cl((t - ZT.an) / .75); uD.value = .62 + .38 * ss(ZT.flach + .1, ZT.an - .1, t);}}); const nr = (x, z) => Math.min(46, Math.round(Math.hypot(x * .9, (z - 1) * 1.15) * 7)), w0 = 12, w1 = 10.4, w2 = 7.6, SI = [.1755, .012], SV = [.1635, .010], HT = ['#eac9a4', '#c08a62', '#f0d6b8', '#8f6242'];
     // Zimmer hinter dem Pergament: 0 Bett mit Tropf, 1 Bett mit Pflegerin, 2 Besuch, 3 Bett mit Vorhang, 4 Arzt am Tisch, 5 Vorhänge mit Pflanze
     const zimmer = (B, x, z, w, art, n) => {const L = (f, c, y = SI) => B.lage(f, y, c, {glut: n + .22, ton: 0}), b = z + .02, l = x - w / 2 + .04, r = x + w / 2 - .04, ht = HT[(art + n) % 4], de = [TK, F.himmelD, F.fliederD, F.salbeiD, F.honigD][(art * 2 + n) % 5];
       const bett = s => {const X = v => s > 0 ? l + v : r - v, q = (a, c, d, e) => rect(Math.min(X(a), X(d)), c, Math.max(X(a), X(d)), e); L([q(0, b, .035, b + .36), q(.62, b, .655, b + .24)], F.schiefer); L(q(.03, b + .12, .63, b + .19), WE); L(q(.05, b + .19, .19, b + .26), '#f6efe0'); L(kreis(X(.17), b + .27, .062), ht, SV); const d = [[X(.24), b + .17], [X(.62), b + .17], [X(.62), b + .25], [X(.44), b + .30], [X(.26), b + .27]]; L(poly(s > 0 ? d : d.reverse()), de, SV);};
@@ -202,9 +203,9 @@ export function bauen(D) {
   FL.u.netz(D.mat, D.unten); FL.o.netz(D.mat, D.oben);
 
   return {druck: P => druck(P, HX, HY, YS),
-    kamera: [[K0 - .18, .05, -5.9, 1.75, 6, 32.5, 13.9, 58, .55], [ZT.bei - .02, .05, -6.1, 1.8, 5, 32, 13.5, 58, .55], [ZT.betont - .1, 0, -6.1, 1.7, 3.5, 31.5, 13.2, 58, .50], [ZT.flach - .20, 0, -5.9, 1.6, 4, 31.5, 13.25, 58, .48], [ZT.an + .10, .3, 3.15, 2.7, 11.3, 31, 14.4, 58, .32], [ZU - .28, .3, 3.3, 2.8, 10.5, 30.6, 13.9, 58, .32]],
-    ereignisse: [{t: D.f.von + .5, was: 'Krankenkasse und Krankenhaus richten sich auf', art: 'auf_gross', x: 0}, {t: ZT.rein, bis: ZT.rein + 1.1, was: 'Münzen gleiten zur Kasse', art: 'muenzen', x: 0}, {t: ZT.raus + .1, bis: ZT.raus + 1.6, was: 'Münzen gleiten zum Rettungswagen', art: 'muenzen', x: .2}, {t: ZT.rtw + .35, bis: ZT.rtw + 2.4, was: 'Rettungswagen rollt an', art: 'faehrt', x: .3},
-      {t: ZT.bei, was: 'BEITRÄGE klappt auf', art: 'auf', x: -.4}, {t: ZT.steu, was: 'STEUERN klappt auf', art: 'auf', x: .4}, {t: ZT.un, was: 'Ungleichzeichen klappt auf', art: 'auf_gross', x: 0}, {t: ZT.flach + .34, was: 'Zeichen klappt zu', art: 'klapp', x: 0}, {t: ZT.an, bis: ZT.an + .75, was: 'Fenster gehen nacheinander an', art: 'klick', x: 0}, {t: ZT.offen, was: 'Schild dreht sich auf OFFEN', art: 'flattert', x: 0}, {t: ZT.offen + .38, was: 'Schild steht auf OFFEN', art: 'glocke', x: 0}, {t: ZU + .1, was: 'Krankenhaus klappt mit dem Umblättern zu', art: 'klapp', x: 0}]};
+    kamera: [[K0 - .18, .05, -5.9, 1.75, 6, 32.5, 13.9, 58, .55], [ZT.bei - .02, .05, -6.1, 1.8, 5, 32, 13.5, 58, .55], [ZT.betont - .1, 0, -6.1, 1.7, 3.5, 31.5, 13.2, 58, .50], [ZT.flach - .20, 0, -5.9, 1.6, 4, 31.5, 13.25, 58, .48], [wort('Krankenhaus') + .08, .3, 3.15, 2.7, 11.3, 31, 14.4, 58, .32], [ZU - .28, .3, 3.3, 2.8, 10.5, 30.6, 13.9, 58, .32]],
+    ereignisse: [{t: D.f.von + .5, was: 'Krankenkasse richtet sich auf', art: 'auf_gross', x: 0}, {t: ZT.rein, bis: ZT.rein + 1.1, was: 'Münzen gleiten zur Kasse', art: 'muenzen', x: 0}, {t: ZT.raus + .1, bis: ZT.raus + 1.6, was: 'Münzen gleiten zum Rettungswagen', art: 'muenzen', x: .2}, {t: ZT.rtw + .35, bis: ZT.rtw + 2.4, was: 'Rettungswagen rollt an', art: 'faehrt', x: .3},
+      {t: ZT.bei, was: 'BEITRÄGE klappt auf', art: 'auf', x: -.4}, {t: ZT.steu, was: 'STEUERN klappt auf', art: 'auf', x: .4}, {t: ZT.un, was: 'Ungleichzeichen klappt auf', art: 'auf_gross', x: 0}, {t: ZT.flach + .34, was: 'Zeichen klappt zu', art: 'klapp', x: 0}, {t: ZT.muenz + .08, bis: ZT.an + .45, was: 'Münzen gleiten zum Krankenhaus', art: 'muenzen', x: .3}, {t: ZT.klinik + .04, was: 'Krankenhaus klappt auf', art: 'auf_gross', x: 0}, {t: ZT.an, bis: ZT.an + .65, was: 'Fenster gehen nacheinander an', art: 'klick', x: 0}, {t: ZT.offen, was: 'Schild dreht sich auf OFFEN', art: 'flattert', x: 0}, {t: ZT.offen + .38, was: 'Schild steht auf OFFEN', art: 'glocke', x: 0}, {t: ZU + .1, was: 'Krankenhaus klappt mit dem Umblättern zu', art: 'klapp', x: 0}]};
 }
 
 // ---------- kleine Tiere und Dinge ----------
