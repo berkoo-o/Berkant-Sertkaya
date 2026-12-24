@@ -13,7 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppin
 .z{font-weight:600;font-size:44px;line-height:58px;letter-spacing:-.4px;text-shadow:0 0 22px rgba(250,246,238,.95),0 0 8px rgba(250,246,238,.85)}
 .z.k{font-weight:500;font-size:35px;line-height:46px;letter-spacing:-.1px}.z.r{color:#cb1522;text-shadow:0 0 26px rgba(250,246,238,1),0 0 12px rgba(250,246,238,1),0 0 4px rgba(250,246,238,.9)}   /* etwas tieferes Rot, damit es auch auf Grün und Blau steht */
 
-#tx .n{left:0}
+#tx .n{left:0;will-change:transform}
 .n{font-family:'Inter Tight';font-weight:800;font-size:40px;line-height:44px;letter-spacing:-.4px;color:#fff;text-shadow:0 1px 10px rgba(20,30,40,.55),0 0 3px rgba(20,30,40,.45)}
 .z u{display:inline-block;width:27px;height:27px;border-radius:7px;margin-right:13px;vertical-align:-2px}.z b{font-weight:600;margin-right:36px}
 .m s{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin:0 17px 10px;opacity:.8}
@@ -92,7 +92,7 @@ window.setT = t => {
   T.forEach(o => { vis(o.e, an(o) * weg(o)); o.e.style.transform = `translateY(${(o.y + hoch(o, 26)).toFixed(3)}px)`; if (o.rot) { const q = ss(o.ra, o.ra + .14, t); o.rot.style.visibility = q > .002 && t > o.a && t < o.b ? 'visible' : 'hidden'; o.rot.style.opacity = q.toFixed(4); o.rot.style.transform = `scale(${(1 + .16 * (1 - out((t - o.ra) / .30))).toFixed(4)})`; o.rot.style.transformOrigin = '0 60%' } });
   Z.forEach(o => { const [x, y] = o.unter, u = x.u + (y ? (y.u - x.u) * s5((t - y.a + .34) / .42) : 0) + o.dy; vis(o.e, an(o) * weg(o)); o.e.style.transform = `translateY(${(u + hoch(o, 18)).toFixed(3)}px)` });
   M.forEach(o => { vis(o.e, an(o, .2) * weg(o)); o.e.style.transform = `translate(${(-(1 - out((t - o.a) / .45)) * 34).toFixed(3)}px,${MARKE}px)` });
-  NA.forEach(o => { const v = an(o) * weg(o); vis(o.e, v); if (v > .002) { const x = t * 50 - o.f0, i = Math.max(0, Math.min(o.o.length - 2, Math.floor(x))), u = x - i, [a, b] = [o.o[i], o.o[i + 1]]; o.e.style.transform = `translate(${(a[0] + (b[0] - a[0]) * u - o.w / 2).toFixed(2)}px,${(a[1] + (b[1] - a[1]) * u - 22 + hoch(o, 14)).toFixed(2)}px)` } });
+  NA.forEach(o => { const v = an(o) * weg(o); vis(o.e, v); if (v > .002) { const x = t * 50 - o.f0, i = Math.max(0, Math.min(o.o.length - 2, Math.floor(x))), u = x - i, [a, b] = [o.o[i], o.o[i + 1]]; o.e.style.transform = `translate(${(a[0] + (b[0] - a[0]) * u - o.w / 2).toFixed(2)}px,${(a[1] + (b[1] - a[1]) * u - 22 + hoch(o, 14)).toFixed(2)}px) rotate(.02deg)` } });
   { const k = SRC.findLastIndex(q => t >= q[0]), n = SRC[k + 1], [a, s] = SRC[k]; $('src').textContent = s; $('src').style.opacity = (ss(a, a + .2, t) * (n ? 1 - ss(n[0] - .16, n[0], t) : 1)).toFixed(4) }
   { const s = SUB.findLast(s => t >= s[0]), o = s && t < s[1] ? (s[4] ? 1 : ss(s[0], s[0] + .12, t)) * (s[3] ? 1 : 1 - ss(s[1] - .12, s[1], t)) : 0; $('sub').innerHTML = o ? s[2] : ''; $('sub').style.opacity = o.toFixed(4) }
   // Blase „Folgen“: springt aus der Spitze auf, nickt zweimal
