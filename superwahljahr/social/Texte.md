@@ -9,7 +9,7 @@ Wohnst du in einem dieser fünf Länder? Dann wählst du 2027 neu. In Bremen reg
 
 Welche Regierung wird abgewählt?
 
-Quellen: Infratest dimap, INSA, Bundeswahlleiterin, Bundesrat · Stand: 24.12.2026
+Quellen: Infratest dimap, INSA, bpb, Bundeswahlleiterin · Stand: 24.12.2026
 
 #function #Superwahljahr #Landtagswahl #Politik #Deutschland
 ```
