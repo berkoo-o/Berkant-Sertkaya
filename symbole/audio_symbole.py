@@ -1,4 +1,4 @@
-# Ton beider Videos als nahtloser Loop (56,72 s = 26 Takte bei 110 BPM): python audio_symbole.py V1|V2 → mix_V1_music.flac / mix_V1_fx.flac
+# Ton beider Videos als nahtloser Loop (56,72 s; V1 „Hanso“ mit 24 Takten, V2 „Displaced“ mit 26 Takten): python audio_symbole.py V1|V2 → mix_V1_music.flac / mix_V1_fx.flac
 import sys, os, glob, subprocess, tempfile, numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, sosfilt, resample
@@ -60,15 +60,18 @@ hit('Touch Screen, Tap', 48.45, .24, .01, .1); ding(48.60, .15, 1.2); wh(49.35, 
 # ---- Frage ----
 for i in range(6): pop(ST[6] - .20 + .16 * i, .22, .85 + .09 * i); 
 wh(55.25, .20, 1.1, 2)
-# ---- Musik „Displaced“: 26 Takte, Schleife an der ähnlichsten Stelle ----
-mu = s('music_displaced', 0, 400); BAR = 60 / 110 * 4; X = int(.12 * SR); env = lambda x: lp(np.abs(x), 60); E = env(mu); best = None
-for i0 in range(SR * 2, len(mu) - N - 3 * SR, int(BAR / 2 * SR)):
-    A = E[i0 - SR:i0 + SR:48]; c, q = max((np.corrcoef(A, E[i0 + N + q - SR:i0 + N + q + SR:48][:len(A)])[0, 1], q) for q in range(-960, 961, 48)); lv = abs(np.log(A.mean() / E[i0 + N - SR:i0 + N + SR].mean())); w = c - .5 * lv - (.4 if E[i0:i0 + N].mean() < .7 * E.mean() else 0)
+# ---- Musik: Stück, genaues Tempo, Takte je Schleife, Beginn (None = ähnlichste Stelle suchen). Das Tempo wird um höchstens 1 % auf die Videolänge gezogen ----
+TITEL, BPM, TAKTE, AB, LAUT = {'V1': ('Hanso', 100.98, 24, 121.49, -19.5), 'V2': ('music_displaced', 110, 26, None, -22)}[V]   # LAUT: Anteil über 250 Hz unter der Stimme (dB)
+mu = s(TITEL, 0, 400); BAR = 60 / BPM * 4; L = round(TAKTE * BAR * SR); X = int(.12 * SR); env = lambda x: lp(np.abs(x), 60); E = env(mu); best = None
+for i0 in ([round(AB * SR)] if AB else range(SR * 2, len(mu) - L - 3 * SR, int(BAR / 2 * SR))):
+    A = E[i0 - SR:i0 + SR:48]; c, q = max((np.corrcoef(A, E[i0 + L + q - SR:i0 + L + q + SR:48][:len(A)])[0, 1], q) for q in range(-960, 961, 48)); lv = abs(np.log(A.mean() / E[i0 + L - SR:i0 + L + SR].mean())); w = c - .5 * lv - (.4 if E[i0:i0 + L].mean() < .7 * E.mean() else 0)
     if best is None or w > best[0]: best = (w, i0, q, c)
-_, i0, q, c = best; print('Musikschleife ab', round(i0 / SR, 2), 's, Ähnlichkeit', round(c, 2)); k = np.linspace(0, 1, X); mus = mu[i0:i0 + N].copy(); mus[:X] = mu[i0:i0 + X] * np.sqrt(k) + mu[i0 + N + q:i0 + N + q + X] * np.sqrt(1 - k)
+_, i0, q, c = best; r = (L + q) / N; print(TITEL, 'ab', round(i0 / SR, 2), 's, Ähnlichkeit', round(c, 2), 'Versatz', round(q / SR * 1000), 'ms, Tempo', f'{100 * (r - 1):+.2f} %')
+ro = mu[i0 - SR:i0 + L + q + SR]; ro = resample(ro, round(len(ro) / r)); o = round(SR / r); k = np.linspace(0, 1, X); a, b = ro[o:o + X], ro[o + N:o + N + X]
+co = max(0, np.corrcoef(a, b)[0, 1]); print('Überblendung, Gleichlauf der Wellen', round(co, 2)); mus = ro[o:o + N].copy(); mus[:X] = (a * np.sqrt(k) + b * np.sqrt(1 - k)) / np.sqrt(1 + 2 * co * np.sqrt(k * (1 - k)))
 # ---- Mischung auf dem Ring ----
 T3 = lambda x: np.tile(x, 3); mid = lambda x: x[N:2 * N]; ve = lp(np.abs(T3(vo)), 4); ve /= ve.max(); duck = mid(lp(1 - .42 * np.clip(ve * 6, 0, 1), 3)); msh = mid(T3(mus) - .6 * lp(T3(mus), 120, 2)); h4 = butter(4, 250, 'high', fs=SR, output='sos')
-m_hi = np.sqrt(np.mean(sosfilt(h4, msh) ** 2)) * duck.mean(); v_hi = np.sqrt(np.mean(sosfilt(h4, vo)[np.abs(vo) > .004] ** 2)); mus = msh * (v_hi / m_hi) * 10 ** (-22 / 20) * duck; fxn = fx * .66
+m_hi = np.sqrt(np.mean(sosfilt(h4, msh) ** 2)) * duck.mean(); v_hi = np.sqrt(np.mean(sosfilt(h4, vo)[np.abs(vo) > .004] ** 2)); mus = msh * (v_hi / m_hi) * 10 ** (LAUT / 20) * duck; fxn = fx * .66
 for kind, y in [('music', vo + mus + fxn), ('fx', vo + fxn)]:
     tmp = f'{TMP}/sy_{V}_{kind}.wav'; y = T3(y); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); pre = 'acompressor=threshold=-20dB:ratio=2.2:attack=8:release=150:makeup=1'; G = 0.
     for _ in range(4):

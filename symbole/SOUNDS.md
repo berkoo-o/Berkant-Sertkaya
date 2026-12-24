@@ -1,6 +1,8 @@
 # Geräusche (Epidemic Sound, geladen mit `node kit/epidemic.mjs get <id> symbole/sfx`)
 
-Musik: „Displaced“ (Robert Ruth, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9), 26 Takte als Schleife. Mischung mit `python symbole/audio_symbole.py V1|V2` (V1 Kassenband, V2 Kühlschrank).
+Musik Kassenband (V1, seit 24.12.2026 auf Wunsch des Nutzers statt „Displaced“): „Hanso“ (Martin Landström, Acid Jazz/Lounge mit Vibraphon und E-Piano, 101 BPM, ID c16df2d7-2363-4337-aa15-7d326c5d5acf), 24 Takte ab 121,49 s als Schleife, 0,55 % schneller gezogen. Laden mit `node kit/epidemic.mjs music <ID> symbole/sfx`.
+
+Musik Kühlschrank (V2): „Displaced“ (Robert Ruth, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9), 26 Takte als Schleife. Mischung mit `python symbole/audio_symbole.py V1|V2` (V1 Kassenband, V2 Kühlschrank).
 
 | Einsatz | Aufnahme | ID |
 |---|---|---|
