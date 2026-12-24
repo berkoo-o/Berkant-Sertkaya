@@ -93,7 +93,7 @@ Nicht nötig, alles entsteht in Blender ohne Credits.
 
 ## I Social-Texte
 
-Folgen mit dem fertigen Video in `social/Texte.md`.
+Stehen in `social/Texte.md`.
 
 ## Faktencheck
 
