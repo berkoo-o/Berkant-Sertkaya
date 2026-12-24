@@ -1,11 +1,17 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-Der Nutzer wollte kein Zeichen mit Punkt, nichts, „was jeder hat“, und es muss nicht 3D sein. Gewählte Richtung: „1 und 2“, also abstrakte Form und roter Faden. Drei flache Vorschläge, er wählt noch (`Uebersicht.png`):
+Gewählte Idee des Nutzers: Eine einzige Linie beginnt als Knoten und endet als Schlüssel (kompliziert wird verständlich, roter Faden). Flach, ohne Punkt, ohne 3D. Echter Überhandknoten mit drei abwechselnden Kreuzungen, der Griff ist eine Raute mit runden Ecken.
 
-- `1_tau`: Stück Schiffstau mit einer roten Litze. Der Ausdruck „roter Faden“ geht auf Goethes „Wahlverwandtschaften“ (1809) zurück, wo er die Taue der englischen Marine mit eingedrehtem rotem Faden beschreibt.
-- `2_tauring`: dasselbe Tau zum endlosen Ring geschlossen (Empfehlung)
-- `3_schluessel`: eine Linie, die als Knoten beginnt und als Schlüssel endet
+Offen ist nur noch die Farbe (`Uebersicht.png`):
 
-Farben: Rot #E01E2B, Blau #12304A, Hanf #E9CB94, Hell #F6EFE0. Absichtlich kein Schwarz-Weiß-Rot (Reichsflagge). Tau und Ring zeichnet `tau_zeichnen.py` (braucht shapely).
+- A `schluessel_sand`: Knoten blau, Schlüssel rot, Grund Sand (Empfehlung)
+- B `schluessel_blau`: Knoten Hanf, Schlüssel rot, Grund blau
+- C `schluessel_rot`: einfarbig hell auf Rot
 
-Abgelehnt: `abgelehnt_punkt/` (Würfel mit Kern, Quadrat zu Punkt, Treppe mit Kugel) und ein Specht.
+Je Farbe: `Profilbild_*.png` (1080 × 1080, zum Hochladen), `Emblem_*_transparent.png` und SVG mit und ohne Grund. Gezeichnet mit `schluessel_zeichnen.py` und `knoten.py` (brauchen shapely).
+
+Farben: Rot #E01E2B (auf Blau #F0303C), Blau #12304A, Sand #EBDDC0, Hanf #E9CB94, Hell #F6EFE0. Kein Schwarz-Weiß-Rot (Reichsflagge).
+
+Ähnlichkeit: Sichtprüfung am 24.12.2026 ohne nahen Treffer. Eine Markenrecherche bei DPMA und EUIPO wurde nicht gemacht.
+
+Abgelehnt: `abgelehnt_punkt/`, `abgelehnt_tau/` (Tau, Tauring, erster Schlüssel mit Kleeblattgriff) und ein Specht.
