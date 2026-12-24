@@ -1,17 +1,16 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-Gewählte Idee des Nutzers: Eine einzige Linie beginnt als Knoten und endet als Schlüssel (kompliziert wird verständlich, roter Faden). Flach, ohne Punkt, ohne 3D. Echter Überhandknoten mit drei abwechselnden Kreuzungen, der Griff ist eine Raute mit runden Ecken.
+Wünsche des Nutzers: keine Buchstaben, kein Punkt, nichts, „was jeder hat“, muss nicht 3D sein. Zuletzt gewählte Richtung: ein Wollknäuel, aus dem der rote Faden gerade herausläuft (Verwickeltes wird klar). Er wählt noch zwischen sechs Stilen (`knaeuel/Uebersicht.png`):
 
-Offen ist nur noch die Farbe (`Uebersicht.png`):
+1. Rotes Knäuel auf Hell
+2. Blaues Knäuel, nur ein Faden ist rot, Grund Sand (Empfehlung)
+3. Hanffarbenes Knäuel auf Blau mit rotem Gürtel
+4. Hell auf Rot (gleiche Form wie 1 und 2)
+5. Großer Anschnitt, Rot auf Hanf
+6. Faden wird zur Treppe
 
-- A `schluessel_sand`: Knoten blau, Schlüssel rot, Grund Sand (Empfehlung)
-- B `schluessel_blau`: Knoten Hanf, Schlüssel rot, Grund blau
-- C `schluessel_rot`: einfarbig hell auf Rot
-
-Je Farbe: `Profilbild_*.png` (1080 × 1080, zum Hochladen), `Emblem_*_transparent.png` und SVG mit und ohne Grund. Gezeichnet mit `schluessel_zeichnen.py` und `knoten.py` (brauchen shapely).
+Je Stil: `knaeuel/Profilbild_<Nr>.png` (1080 × 1080, zum Hochladen) und `knaeuel/Knaeuel_<Nr>.svg`.
 
 Farben: Rot #E01E2B (auf Blau #F0303C), Blau #12304A, Sand #EBDDC0, Hanf #E9CB94, Hell #F6EFE0. Kein Schwarz-Weiß-Rot (Reichsflagge).
 
-Ähnlichkeit: Sichtprüfung am 24.12.2026 ohne nahen Treffer. Eine Markenrecherche bei DPMA und EUIPO wurde nicht gemacht.
-
-Abgelehnt: `abgelehnt_punkt/`, `abgelehnt_tau/` (Tau, Tauring, erster Schlüssel mit Kleeblattgriff) und ein Specht.
+`schluessel/`: Knoten wird Schlüssel, fertig in drei Farben, vom Nutzer zuerst bevorzugt, dann kam der Wunsch nach dem Knäuel. Abgelehnt: `abgelehnt_punkt/`, `abgelehnt_tau/` und ein Specht. Eine Markenrecherche bei DPMA und EUIPO wurde nicht gemacht; Wollknäuel sind bei Handarbeitsmarken verbreitet.
