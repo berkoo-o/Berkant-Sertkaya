@@ -1,6 +1,10 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-**Vorschlag, der dem Nutzer am 24.12.2026 geschickt wurde (seine Entscheidung steht noch aus):** `kuppel/`, die Reichstagskuppel, in der sich die rote Rampe als roter Faden nach oben windet. Profilbild zum Hochladen: `kuppel/Profilbild_Kuppel.png` (1080 × 1080). Bauskripte in `kuppel/bau/`.
+**Aktueller Stand: Die Kuppel war „noch nicht ganz“, der Nutzer wollte mehr Logos.** Deshalb gibt es neun neue, wirklich verschiedene Entwürfe in `auswahl2/` (`Uebersicht.png`, dazu je Nummer `Emblem_<Nr>.svg` und `Profilbild_<Nr>.png` in 1080 × 1080). Er soll eine Nummer wählen, danach wird dieser Entwurf fein ausgearbeitet. Noten von drei KI-Testzuschauern (bleibt hängen / gefällt): 1 Wal mit Tür 9,0 / 8,0, 2 Reißverschluss 8,0 / 7,7, 3 Knoten 5,7 / 6,0, 4 Labyrinth 6,3 / 5,7, 5 Büroklammer 6,0 / 6,0, 6 Brezel 7,3 / 5,3, 7 Band 4,7 / 5,3, 8 Haus zum Aufklappen 5,7 / 5,7, 9 Kurve 4,0 / 4,7. Bekannte Nähe: Wal zu Docker und Vineyard Vines, Brezel zu Bäckereien.
+
+## Vorherige Vorschläge: Kuppel und Apfel
+
+**Vorschlag vom 24.12.2026 („noch nicht ganz“):** `kuppel/`, die Reichstagskuppel, in der sich die rote Rampe als roter Faden nach oben windet. Profilbild zum Hochladen: `kuppel/Profilbild_Kuppel.png` (1080 × 1080). Bauskripte in `kuppel/bau/`.
 
 **Zweiter Vorschlag:** `apfel/`, der geschälte Apfel, dessen Schale zum roten Faden wird.
 
