@@ -41,9 +41,8 @@ class Guss:
         r_ = {o for o, _ in s.rest}; daten = {o.data for o in s.weg}
         for k, _ in s.rest:
             if k.parent in nr and k.parent not in r_: k.parent = eltern
-        [bpy.data.objects.remove(o) for o in s.weg]
-        for d in daten:
-            if d.users == 0: bpy.data.meshes.remove(d)
+        bpy.data.batch_remove(s.weg)          # alle auf einmal: einzeln geht Blender bei jedem Stück die ganze Stadt durch (zehn Minuten statt Sekunden)
+        bpy.data.batch_remove([d for d in daten if d.users == 0])
     def stelle(s, X, f):
         f = max(0., min(len(X) - 1., f)); i = min(int(f), len(X) - 2); q = f - i; A, B = X[i], X[i + 1]; T = A[:, :3] * (1 - q) + B[:, :3] * q; a, b = A[:, 3:], B[:, 3:]; b = np.where((a * b).sum(1, keepdims=True) < 0, -b, b); r = a * (1 - q) + b * q; r = r / np.linalg.norm(r, axis=1, keepdims=True); w, x, y, z = r.T
         R = np.stack([np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], 1), np.stack([2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], 1), np.stack([2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)], 1)], 1).astype(np.float32); T = T.astype(np.float32)

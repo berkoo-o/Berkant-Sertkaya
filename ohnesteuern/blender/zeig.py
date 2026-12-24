@@ -2,23 +2,29 @@
 zeit = Sekunde im Einsturz; 0 = heil. Mit „nah:x,y,z,weite“ statt einer Zeit zusätzlich eine Nahaufnahme im heilen Zustand.
 Das Modul (g_<name>.py) liefert: bauen() → Haus, umfeld() (Umgebung, ruft platte(…) auf), start(o, c), PHYSIK = dict(…), KAMERA = dict(…), wahlweise STAUB = dict(…).
 LICHT_AUS = Sekunde, ab der die Innenlampen über LICHT_DAUER (0,4 s) verlöschen (kurz davor flackern sie), LICHT_REST = Anteil, der bleibt.
-Sperren: Es läuft immer nur ein Render auf der Grafikkarte, höchstens zwei Aufbauten gleichzeitig. Der Einsturz wird je Fassung nur einmal gerechnet."""
-import sys, os, time, hashlib, importlib, msvcrt
+Sperren: Es läuft immer nur ein Render auf der Grafikkarte, höchstens zwei Aufbauten gleichzeitig. Der Einsturz wird je Fassung nur einmal gerechnet.
+FUNCTION_PARALLEL=1 schaltet die Sperren ab: Auf dem gemieteten Rechner laufen mehrere Blender absichtlich nebeneinander."""
+import sys, os, time, hashlib, importlib, vorrat; from vorrat import abdruck
+try: import msvcrt; _zu = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); _auf = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+except ImportError:
+    try: import fcntl; _zu = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); _auf = lambda f: fcntl.flock(f, fcntl.LOCK_UN)          # Linux
+    except ImportError: _zu = _auf = lambda f: None
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); os.environ.setdefault('FUNCTION_GPU', 'OPTIX')
 LAGER = os.path.join(HIER, '..', '..', 'pc-out', 'ohnesteuern'); os.makedirs(LAGER, exist_ok=True)
 class Sperre:
     """Dateisperre; fällt von selbst weg, wenn das Programm endet"""
     def __init__(s, name, plaetze=1): s.p = [os.path.join(LAGER, f'sperre_{name}{i}') for i in range(plaetze)]
     def __enter__(s):
-        t = time.time()
+        t = time.time(); s.f = None
+        if os.environ.get('FUNCTION_PARALLEL'): return s
         while True:
             for q in s.p:
                 f = open(q, 'a+')
-                try: f.seek(0); msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); s.f = f; print('Sperre', os.path.basename(q), 'nach', round(time.time() - t), 's', flush=True); return s
+                try: f.seek(0); _zu(f); s.f = f; print('Sperre', os.path.basename(q), 'nach', round(time.time() - t), 's', flush=True); return s
                 except OSError: f.close()
             time.sleep(1.5)
-    def __exit__(s, *a): s.f.seek(0); msvcrt.locking(s.f.fileno(), msvcrt.LK_UNLCK, 1); s.f.close()
-def abdruck(mod): return hashlib.md5(b''.join(open(os.path.join(HIER, f), 'rb').read() for f in ('stk.py', 'netzbau.py', mod + '.py'))).hexdigest()[:10]
+    def __exit__(s, *a):
+        if s.f: s.f.seek(0); _auf(s.f); s.f.close()
 if __name__ == '__main__':
     mod, out, w, spp = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); Z = sys.argv[5:]; os.makedirs(out, exist_ok=True); platz = Sperre('platz', 3).__enter__()     # höchstens drei Szenen gleichzeitig im Arbeitsspeicher
     with Sperre('bau', 2):
@@ -27,9 +33,8 @@ if __name__ == '__main__':
         G = importlib.import_module(mod); H = G.bauen(); print('Haus', len(H.teile), 'Stücke', round(time.time() - t0, 1), 's', flush=True); licht_und_himmel(**getattr(G, 'LICHT', {})); cam = kamera(**G.KAMERA); X = None
         zeiten = [float(z) for z in Z if not z.startswith('nah:')]
         if any(z > 0 for z in zeiten):
-            f = os.path.join(LAGER, f'lagen_{mod}_{abdruck(mod)}.npz')
-            if os.path.exists(f): X = np.load(f)['x']
-            else: X = physik(H, G.start, **G.PHYSIK); np.savez_compressed(f, x=X)
+            X = vorrat.haus(mod)
+            if X is None: vorrat.nur_pc(f'lagen_{mod}_{abdruck(mod)}'); X = physik(H, G.start, **G.PHYSIK); np.savez_compressed(os.path.join(LAGER, f'lagen_{mod}_{abdruck(mod)}.npz'), x=X)
             d = np.linalg.norm(X[1, :, :3] - X[0, :, :3], axis=1).max(); print('Ruhe am Anfang:', round(float(d), 4), 'm; Endhöhe', round(float(X[-1, :, 2].max()), 2), 'm; am weitesten', round(float(np.abs(X[-1, :, :2]).max()), 1), 'm', flush=True)
         G.umfeld(); print('Umfeld', round(time.time() - t0, 1), 's', flush=True); st = Staub(H, X, **getattr(G, 'STAUB', {})) if X is not None else None; kr = Kruemel(H, X, **getattr(G, 'KRUEMEL', {})) if X is not None else None
         with Sperre('gpu'):

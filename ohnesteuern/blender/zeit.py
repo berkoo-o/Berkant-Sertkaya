@@ -42,15 +42,15 @@ class Karte:
     def rueckwaerts(s, t): return t > s.z[0]
 
 # ---------- Ereignisse ----------
-ROT_AUS = B('steuer') + .75                     # „keinen einzigen Cent“: Die roten Leitungen erlöschen von der Staatskasse aus
+ROT_AUS = B('steuer') + .30                     # gleich im ersten Augenblick: Die roten Leitungen erlöschen von der Staatskasse aus
 _r0 = B('welches') + .95                        # „… zuerst wieder auf“: alles läuft zurück
 def _zur(i, n=6): d = max(2.6, L - .55 - _r0); return (_r0 + i * .16, _r0 + i * .16 + d - (n - 1) * .16)
 KARTE = dict(
-    theater=Karte([(E('steuer') - 2.10, 0.), (E('steuer') + .35, 2.45), (B('theater') + .85, 2.55), (B('theater') + 7.30, 9.0)], _zur(0)),            # Schauseite schlägt genau am Ende des ersten Satzes auf, der Saal bricht erst beim Theatersatz
+    theater=Karte([(E('steuer') - 2.55, 0.), (E('steuer') + 1.10, 3.65), (B('theater') + .85, 3.75), (B('theater') + 7.30, 10.2)], _zur(0)),          # Bruch schon nach einer Sekunde, Aufschlag auf „Steuern“; dann hält nur der Saal (stadt.py schiebt 1,2 s ein, in denen die Fassade zur Ruhe kommt) und bricht beim Theatersatz
     feuerwehr=Karte([(B('feuer') + 2.6, 0.), (B('feuer') + 2.6 + 8.8, 8.8)], _zur(2)),
-    schule=Karte([(B('schule') + .25, 0.), (B('schule') + 1.95, 1.70), (E('schule') - 1.3, 2.00), (E('schule') - 1.3 + 6.8, 8.8)], _zur(4)),                 # Vorderwand fällt, Blick in die Klassen in Zeitlupe, dann bricht die Mitte
-    polizei=Karte([(B('polizei') - .75, 0.), (B('polizei') - .75 + 8.8, 8.8)], _zur(3)),
-    rathaus=Karte([(B('rathaus') - .35, 0.), (B('rathaus') - .35 + 8.8, 8.8)], _zur(1)))
+    schule=Karte([(B('schule') + .55, 0.), (B('schule') + 2.25, 1.70), (E('schule') - 1.3, 2.00), (E('schule') - 1.3 + 6.8, 8.8)], _zur(4)),                 # Vorderwand fällt, Blick in die Klassen in Zeitlupe, dann bricht die Mitte
+    polizei=Karte([(B('polizei') - .35, 0.), (B('polizei') - .35 + 8.8, 8.8)], _zur(3)),
+    rathaus=Karte([(B('rathaus') + .05, 0.), (B('rathaus') + .05 + 8.8, 8.8)], _zur(1)))
 STRASSE = E('gerettet') + .12                   # Fahrbahn bricht vor dem Müllwagen weg
 STRASSE_ZUR = _zur(5)
 RTW_LOS = B('rtw') - .55                        # Rettungswagen rollt aus dem Staub

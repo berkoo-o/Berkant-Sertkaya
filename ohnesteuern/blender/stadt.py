@@ -1,12 +1,13 @@
 """Die ganze Miniaturstadt: sechs Gebäude aus g_*.py an festen Plätzen, dazu Straßennetz, Gehwege, Rasen, Bäume, Nachbarhäuser.
 Raster: Spalten im Abstand PX, Reihen im Abstand PY. Jede Zelle hat ihr eigenes Koordinatensystem (Vorderseite y = 0, Straße y −12,5 … −6, wie in den Einzelbildern) und hängt an einem leeren Objekt.
-Die gespeicherten Einstürze (pc-out/ohnesteuern/lagen_*.npz) laufen unverändert weiter.
+Die gespeicherten Einstürze (pc-out/ohnesteuern/lagen_*.npz, verkleinert in daten/, siehe vorrat.py) laufen unverändert weiter.
     S = Stadt()                     alles bauen (S = Stadt(('theater', 'schule')) nur einzelne Gebäude)
     S.stelle('theater', tau, cam)   Gebäude in die Lage tau Sekunden nach Beginn seines Einsturzes bringen (tau ≤ 0: heil); jedes Bild einzeln, auch rückwärts
     S.w('theater', (x, y, z))       Zellkoordinaten → Stadtkoordinaten"""
 import sys, os, time, importlib, hashlib
 from umfeld import *
-import umfeld as U
+import umfeld as U, vorrat
+from vorrat import abdruck
 HIER = os.path.dirname(os.path.abspath(__file__)); LAGER = os.path.join(HIER, '..', '..', 'pc-out', 'ohnesteuern')
 PX, PY = 36., 32.
 PLATZ = dict(theater=(0, 0), feuerwehr=(0, 1), krankenhaus=(0, 2), schule=(1, 2), polizei=(1, 1), rathaus=(1, 0))      # (Spalte, Reihe), Reihe 0 vorn; Reihenfolge = Weg der Kamera: links nach hinten, rechts wieder nach vorn
@@ -18,7 +19,6 @@ PLATZ_X, PLATZ_Y = (7.5, 28.5), (-33.5, -15.)               # gepflasterter Plat
 QA, QB = 14.7, 21.3                                          # Fahrbahn der Querstraße
 WA, WB = 13.2, 22.8                                          # Außenkanten ihrer Gehwege
 SEG = ((XA, QA), (QB, XB))                                   # Gehwege links und rechts der Querstraße
-def abdruck(mod): return hashlib.md5(b''.join(open(os.path.join(HIER, f), 'rb').read() for f in ('stk.py', 'netzbau.py', mod + '.py'))).hexdigest()[:10]
 def zelle(name): c, r = PLATZ[name]; return Vector((c * PX, r * PY, 0))
 
 class StaubS(Staub):
@@ -39,10 +39,20 @@ class Stadt:
     # ---------- ein Gebäude samt Vorplatz ----------
     def _haus(s, g):
         vorher = set(bpy.data.objects); mod = 'g_' + g; G = importlib.import_module(mod); c, r = PLATZ[g]; lo, hi = (XA, WA) if c == 0 else (WB - PX, XB - PX)
-        G.platte = lambda *a, **k: s._zelle(g, lo, hi, *a, **k); H = G.bauen(); X = None; f = os.path.join(LAGER, f'lagen_{mod}_{abdruck(mod)}.npz')
+        G.platte = lambda *a, **k: s._zelle(g, lo, hi, *a, **k); H = G.bauen(); X = None
         if g != 'krankenhaus':
-            if not os.path.exists(f): raise SystemExit(f'Einsturz von {g} fehlt: erst python zeig.py g_{g} <ordner> 270 1 1.0')
-            X = np.load(f)['x']; bpy.context.view_layer.update(); ab = max(np.linalg.norm(np.array(o['heim'][:]) - X[0, i, :3]) for i, o in enumerate(H.teile)); assert X.shape[1] == len(H.teile) and ab < .05, f'{g}: Lagen passen nicht ({ab:.3f} m)'
+            X = vorrat.haus(mod)
+            if X is None: raise SystemExit(f'Einsturz von {g} fehlt: auf dem PC erst python rechnen.py {g}, dann python vorrat.py packen')
+            for i in {'feuerwehr': (983,)}.get(g, ()):      # Klimagerät, das zehn Meter weit hinter die Rettungswache fliegt: verschwindet, sobald es hinter dem Haus unten ist
+                k = int(np.argmax((X[:, i, 1] > 10.5) & (X[:, i, 2] < 3.))); X[k:, i, 2] = -80. if k else X[k:, i, 2]
+            if g == 'rathaus':      # die Papierblätter enden in der Rechnung nach 4,8 s in der Luft: hier sinken sie weiter bis auf den Boden
+                u = np.arange(len(X) - 239) / 50
+                for i, o in enumerate(H.teile):
+                    if o['g'] == 'frei' and X[239, i, 2] > .1: z = float(X[239, i, 2]); b = max(0., 2 * (z - 3.96) / 12.96); X[239:, i, 2] = np.maximum(.03, z - 1.1 * u - b / 2 * u * u); X[239:, i, 0] += .3 * np.sin(4 * u + i) * np.minimum(1, u)
+            if g == 'theater':      # 60 eingeschobene Bilder: Die umgefallene Fassade kommt zur Ruhe, während der Saal noch steht (sonst hingen ihre Trümmer im Halt in der Luft)
+                n = np.arange(len(X) + 60); m = len(X) - 1; fas = np.linalg.norm(X[100, :, :3] - X[0, :, :3], axis=1) > .05; X = np.where(fas[None, :, None], X[np.clip(np.maximum(np.minimum(n, 182), n - 60), 0, m)], X[np.clip(np.maximum(np.minimum(n, 122), n - 60), 0, m)])
+            X[X[:, :, 2] < -2., :3] = (0., 6., -.95)      # ausgeblendete Stücke stecken unsichtbar in der Holzplatte statt darunter zu schweben
+            bpy.context.view_layer.update(); ab = max(np.linalg.norm(np.array(o['heim'][:]) - X[0, i, :3]) for i, o in enumerate(H.teile)); assert X.shape[1] == len(H.teile) and ab < .05, f'{g}: Lagen passen nicht ({ab:.3f} m)'
         G.umfeld(); s.st[g] = StaubS(H, X, **getattr(G, 'STAUB', {})) if X is not None else None; s.kr[g] = Kruemel(H, X, **getattr(G, 'KRUEMEL', {})) if X is not None else None
         E = bpy.data.objects.new('zelle_' + g, None); link(E); E.location = zelle(g); neu = [o for o in bpy.data.objects if o not in vorher and o is not E]; s.leute[g] = [o for o in neu if o.name.startswith('mensch') and o.location.y > -12]
         for o in neu:
@@ -121,7 +131,7 @@ class Stadt:
         for k in range(REIHEN): o = link(bpy.data.objects.new('laterne', la)); o.location = (WA + .5, k * PY + 6.5, 0); o.rotation_euler = (0, 0, math.pi / 2); o = link(bpy.data.objects.new('laterne', la)); o.location = (WB - .5, k * PY + 12., 0); o.rotation_euler = (0, 0, -math.pi / 2)
         # Bäume auf dem Streifen zwischen den Reihen und am Rand
         W = [(-15.5, 15.6, 1, .72), (-6., 15.2, 0, .70), (4., 15.8, 1, .78), (25.5, 15.3, 2, .62), (32.5, 15.8, 1, .74), (41.5, 15.2, 0, .7), (51.5, 15.6, 1, .76)]
-        for k in range(REIHEN - 1): [kopie(B[i], (x + r.uniform(-.8, .8), y + k * PY, -.03), r.random() * TAU, q, name='baum') for x, y, i, q in W if not (k == 1 and -9 < x < 13)]          # frei: Blick auf Müllwagen und Loch
+        for k in range(REIHEN - 1): [kopie(B[i], (x + r.uniform(-.8, .8), y + k * PY, -.03), r.random() * TAU, q, name='baum') for x, y, i, q in W if not (k == 1 and x < 13)]          # frei: Blick auf Müllwagen und Loch
         y = (REIHEN - 1) * PY
         for x, yy, i, q in ((-14., 15., 2, 1.), (-3., 17., 0, .9), (8., 15.5, 1, 1.), (27., 15., 0, 1.), (38., 17.5, 2, 1.), (50., 15., 1, 1.05), (-17., 27., 1, 1.1), (11., 30., 0, 1.1), (26., 31., 2, 1.), (52., 29., 0, 1.1)): kopie(B[i], (x, y + yy, -.03), r.random() * TAU, q, name='baum')
         if gras:
@@ -150,7 +160,7 @@ class Stadt:
             if s.X[g] is None: continue
             k = zeit.KARTE[g]; tau = k(t); H = s.H[g]
             if s.tau[g] != tau:
-                s.tau[g] = tau; s._lage(g, tau); G = s.G[g]; innenlicht(H, tau, getattr(G, 'LICHT_AUS', 1.), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.))
+                s.tau[g] = tau; s._lage(g, tau); G = s.G[g]; innenlicht(H, tau, getattr(G, 'LICHT_AUS', 1.) + 1.2 * (g == 'theater'), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.))
             if s.leute[g]: [setattr(o, 'hide_render', True) for o in s.leute[g]]; s.leute[g] = []          # vor Häusern, die einstürzen, steht niemand; die Leute in Bewegung baut verkehr.py
             K, D = s.kr[g], s.st[g]
             if not hasattr(K, 'geb'): K.geb = np.array([k.geburt(q) for q in K.t0]); K.alt = K.t0; D.geb = [k.geburt(q[1] / 50) for q in D.P]
@@ -161,7 +171,7 @@ class Stadt:
         """tau = Sekunden nach Beginn des Einsturzes; ändert nur etwas, wenn sich tau geändert hat"""
         if s.X[g] is None or s.tau[g] == tau: return
         s.tau[g] = tau; f = max(0., tau) * 50; s._lage(g, max(0., tau)); s.st[g].pose(f if tau > 0 else -1e3, cam); s.kr[g].pose(f); G = s.G[g]
-        innenlicht(s.H[g], tau, getattr(G, 'LICHT_AUS', 1.), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.)); [setattr(o, 'hide_render', tau > 0) for o in s.leute[g]]
+        innenlicht(s.H[g], tau, getattr(G, 'LICHT_AUS', 1.) + 1.2 * (g == 'theater'), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.)); [setattr(o, 'hide_render', tau > 0) for o in s.leute[g]]
 
 def blick(cam, ziel, azimut=-30., hoehe=23., weite=24., abstand=110., fokus=None, blende=.05, roll=0.):
     """Kamera stellen: wie umfeld.kamera(), aber für jedes Bild neu (keine neue Kamera). kleiner Abstand = Weitwinkel mit starker Perspektive"""

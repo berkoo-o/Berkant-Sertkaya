@@ -19,3 +19,8 @@ cd /c/Users/sertk/function/ohnesteuern/blender; export PYTHONUTF8=1 PYTHONDONTWR
 "$LOCALAPPDATA/function-blender/Scripts/python.exe" probe.py <module> <gebäude|-|alle> <ordner> 540 16 "12.5@18,-25.5,4,-30,23,22,110" 2>&1 | grep -v "WARNING\|render   \|^$"
 ```
 `-` statt der Gebäude baut nur Straßen und Boden (schnell); nur die Gebäude dazunehmen, die im Bild sind. Ein Render nach dem anderen, `probe.py` wartet selbst (timeout 600000 setzen, bei langen Reihen im Hintergrund laufen lassen). Kein anderes Blender starten, nichts von anderen beenden.
+
+## Ganzes Video rendern (auch auf dem gemieteten Rechner)
+- `run.py film anim|still|bilder|probe …` ist die Schnittstelle zu `kit/blender_pc.mjs` und `kit/mietrechner.sh` (Abschnitte in `../render.json`); `film.py` bleibt für schnelle Vorschauen. Der Aufbau dauert Minuten, deshalb rechnen alle laufenden Blender gemeinsam: zuerst jedes vierte Bild des ganzen Films, dann der Rest.
+- Einstürze, Straßenbruch und Münzen liegen als Original in `pc-out/ohnesteuern` und verkleinert in `daten/` (`vorrat.py`). **Nach jeder neuen Physik-Rechnung `python vorrat.py packen`** und `daten/` mit hochladen, sonst bricht der gemietete Rechner beim Aufbau ab. `python vorrat.py pruefen` zeigt, ob alles zusammenpasst (beides mit dem Python, in dem Blender steckt). Auf dem gemieteten Rechner wird nie neu simuliert.
+- `FUNCTION_NUR_DATEN=1` nimmt nur `daten/` (Probe auf dem PC), `FUNCTION_PARALLEL=1` schaltet die Sperren aus `zeig.py` ab.

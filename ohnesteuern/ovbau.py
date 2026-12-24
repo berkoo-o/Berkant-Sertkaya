@@ -20,12 +20,12 @@ T=[('t',-1,B('frage')-.18,'<b class="h">Deutschland<br>ohne Steuern</b>'),
 ('t',B('gerettet')-.05,E('gerettet')+.95,'Ist die Stadt<br>gerettet?'),
 ('t',B('nein')-.05,E('nein')+.14,'Nicht ganz!'),
 ('t',B('strasse')-.02,E('strasse')+.18,'Für Straßen fehlt<br>das Steuergeld'),
-('t',B('schule')+.10,wort('schule','weil')-.10,'Schule ist<br>kostenlos'),
+('t',B('schule')+.10,wort('schule','zehn')-.22,'Warum ist Schule<br>kostenlos?'),
 ('n',wort('schule','zehn')-.05,E('schule')+.75,'10.500<i class="r">€</i><small>pro Kind und Jahr im Schnitt</small>'),
 ('t',B('polizei')-.05,E('polizei')+.2,'Auch die Polizei<br>lebt von Steuern'),
 ('t',B('rathaus')-.02,E('rathaus')+1.0,'Am Ende<br>fällt das Rathaus'),
 ('t',B('antwort')+.05,wort('antwort','ein')-.14,'Die Kasse<br>wäre leer'),
-('n',wort('antwort','ein')-.02,E('antwort')+.5,'1 bis 2<small>Monate, rein rechnerisch und ohne neue Schulden</small>'),
+('n',wort('antwort','ein')-.02,E('antwort')+.5,'1 bis 2<i class="r">Monate</i><small>rein rechnerisch, ohne neue Schulden</small>'),
 ('t',B('welches')-.05,wort('welches','oder')-.12,'Was baust du<br>zuerst wieder auf?'),
 ('t',wort('welches','oder')+.02,E('welches')+.28,'Oder behältst du<br>das Geld?'),
 ('t',B('denn')+.02,99,'<b class="h">Deutschland<br>ohne Steuern</b>')]
@@ -47,6 +47,11 @@ sr=', '.join(f"[{a:.2f}, '{x}']" for a,x in src); c0,c1=E('klinik')-.6,E('muell'
 h=open('symbole/ov.html',encoding='utf-8').read(); i=h.index('const C = {'); j=h.index("const P = new URLSearchParams")
 h=h[:i]+f"const C = {{\n V: {{ c: '14,18,24', a: [0.66, 0.66], m: .66, ct: [{c0:.2f}, {c1:.2f}], src: [{sr}],\n  blocks: [{bl}],\n  sub: [{su}] }} }};\n"+h[j:]
 h=h.replace("C[P.get('c') || 'V1']","C.V").replace("// Textebene beider Videos","// Textebene").replace("`Quelle: ${S.src[k][1]} · Modell vereinfacht`","S.src[k][1].startsWith('Einstürze') ? 'Gedankenspiel · Einstürze sinnbildlich' : `Gedankenspiel · Quelle: ${S.src[k][1]}`")
+h=h.replace('max-width:900px','max-width:780px').replace('top:1400px','top:1340px')      # Untertitel frei von den TikTok-Knöpfen rechts und der Beschreibung unten
 open('ohnesteuern/ov.html','w',encoding='utf-8',newline='\n').write(h)
-m=open('symbole/ov.mjs',encoding='utf-8').read().replace('symbole/','ohnesteuern/').replace('<A|B|C>','V'); open('ohnesteuern/ov.mjs','w',encoding='utf-8',newline='\n').write(m)
+# ov.mjs schreibt die Textbilder mit kit/textebene.mjs (startet den Browser neu, wenn eine Aufnahme misslingt)
+open('ohnesteuern/ov.mjs','w',encoding='utf-8',newline='\n').write('''// Textebene als durchsichtige PNG-Bilder: node ohnesteuern/ov.mjs V <ordner> <bilder> [fps] [erstes]      (geschrieben von ovbau.py)
+import { textebene } from '../kit/textebene.mjs'; const [c, dir, n, fps = 50, f0 = 0] = process.argv.slice(2);
+await textebene(`ohnesteuern/ov.html?c=${c}`, ['tx', 'sub', 'src', 'cta', 'shade'], dir, n, fps, f0);
+''')
 print(len(T),'Titel',len(sub),'Untertitel')

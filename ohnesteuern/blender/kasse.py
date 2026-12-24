@@ -4,7 +4,7 @@ Alles in Ortskoordinaten: Ursprung = KASSE auf Höhe des Platzes, +y zur Stadt; 
 Bewegung: Die Münzen sind echte Physik (kasse_muenzen.mjs, einmal vorab gerechnet, liegt in pc-out/ohnesteuern). tau_speicher(t) und tau_rohr(t) ordnen jeder Videozeit eine Sekunde der Rechnung zu;
 im Rückwärtslauf zurück bis 0, deshalb hängt jedes Bild nur von t ab. Sichtbar gemacht werden nur Münzen am Glas und an der Oberfläche."""
 from umfeld import *
-import stadt, zeit, json
+import stadt, zeit, json, vorrat
 from scipy.interpolate import PchipInterpolator
 from mathutils import Quaternion
 HIER = os.path.dirname(os.path.abspath(__file__)); LAGER = os.path.join(HIER, '..', '..', 'pc-out', 'ohnesteuern')
@@ -261,10 +261,6 @@ def platz(S):
     zu = lambda x, y, tx, ty: math.atan2(tx - x, -(ty - y)); lt = ((3.1, -5.9, 'schaut', 'p4', 0, 0), (7.1, -4.6, 'arme', 'p7', 7.9, -4.2), (7.9, -4.2, 'steht2', 'p2', 7.1, -4.6)); [figuren.mensch(w, l, (KX + x, KY + y, .006), zu(x, y, tx, ty)) for x, y, l, w, tx, ty in lt]; figuren.mensch('p8', 'sitzt', (KX + 5.05, KY - 7.10, .02), math.pi)
 
 # ====================================================================== Physik lesen, Zeitplan, Bewegung
-def lade(name):
-    f = os.path.join(LAGER, name)
-    if not os.path.exists(f): raise SystemExit(f'{name} fehlt: erst node kasse_muenzen.mjs {name[6:-4]}')
-    b = open(f, 'rb').read(); k, n = np.frombuffer(b, np.int32, 2); fps = float(np.frombuffer(b, np.float32, 1, 8)[0]); return np.frombuffer(b, np.int16, offset=16).reshape(k, n, 7), fps
 def kreisel(X, fps, letzte, t0):
     """Die letzten Münzen: springen hochkant, drehen sich auf der Kante und trudeln wie eine Euler-Scheibe aus (Neigung sinkt, der Auflagepunkt läuft immer schneller um). Schreibt ihre Lagen ab t0 in eine Kopie der Rechnung"""
     X = X.copy(); r = random.Random(4); f0 = int(math.ceil(t0 * fps)); n = len(X); nei = math.atan2(SP['z0'] - SP['z1'], SP['r'] - SP['loch']); dt = 1 / 240
@@ -283,7 +279,7 @@ ZUR = zeit._zur(0)                                           # Rückwärtslauf, 
 LEER = zeit.E('antwort') - .2
 class Teil:
     def __init__(s, S):
-        gebaeude(); s.L = Leitung(); platz(S); s.X, s.fps = lade('kasse_speicher.bin'); s.Y, s.fps2 = lade('kasse_rohr.bin'); J = json.load(open(os.path.join(LAGER, 'kasse_speicher.json'))); s.leer = J['leer']; s.X = kreisel(s.X, s.fps, J['letzte'], J['stoss']); s.ende = (len(s.X) - 1) / s.fps; s.ende2 = (len(s.Y) - 1) / s.fps2
+        gebaeude(); s.L = Leitung(); platz(S); s.X, s.fps = vorrat.muenzen('kasse_speicher'); s.Y, s.fps2 = vorrat.muenzen('kasse_rohr'); J = vorrat.angaben('kasse_speicher'); s.leer = J['leer']; s.X = kreisel(s.X, s.fps, J['letzte'], J['stoss']); s.ende = (len(s.X) - 1) / s.fps; s.ende2 = (len(s.Y) - 1) / s.fps2
         Mz = [muenze_netz(i) for i in range(3)]; s.S1 = Schwarm('speicher', Mz); s.S2 = Schwarm('spritzer', Mz); s.S3 = Schwarm('zufluss', Mz, s.L.dreh, (0, -YE, 0)); s.alt = {}; s._stand(); s._plan(); s._zeiger_skala()
         r = np.random.default_rng(5); k = 10; s.sch_d = .171; s.sch_n = k; w = np.arange(k) / k * TAU; s.sch = [(np.array((.045 * math.cos(3 * a + 1), 0, .045 * math.sin(2 * a))), Euler((math.pi / 2 + .42 * math.sin(a), .42 * math.cos(a + .6), 2 * a)).to_quaternion()) for a in w]
     # ---------- Füllstand der Rechnung ----------
@@ -296,7 +292,7 @@ class Teil:
     def _plan(s):
         """Stand am Glas (0 … 1 der Skala), der zur Videozeit t erreicht sein soll → Sekunde der Rechnung, weich verbunden; in ruhigen Strecken rutschen die Münzen schubweise nach"""
         B, E = zeit.B, zeit.E; f = np.arange(len(s.hoehe)) / s.fps; H = s.hoehe + np.linspace(1e-6, 0, len(f)); tief = lambda y: float(np.interp(-y, -H, f)); t0 = tief(.985)
-        P = [(KNALL + .25, 0.), (E('steuer'), .30 * t0), (B('kasse') - .10, t0), (E('kasse') + .4, tief(.50)), (B('antwort') + .05, tief(.32)), (B('antwort') + .42 * (LEER - B('antwort')), tief(.22)), (LEER, s.leer)]; s.P = [p[0] for p in P]; s.kurve = PchipInterpolator(s.P, [p[1] for p in P]); s.schub = ((s.P[1], s.P[2]), (s.P[3], s.P[4])); print('Speicher', [(round(a, 2), round(b, 2)) for a, b in P], 'leer', round(s.leer, 2), 'Ende', round(s.ende, 2))
+        P = [(KNALL + .25, 0.), (E('steuer'), .30 * t0), (E('lohn') - .20, t0), (E('kasse') - .15, tief(.50)), (B('antwort') + .05, tief(.32)), (B('antwort') + .42 * (LEER - B('antwort')), tief(.22)), (LEER, s.leer)]; s.P = [p[0] for p in P]; s.kurve = PchipInterpolator(s.P, [p[1] for p in P]); s.schub = ((s.P[1], s.P[2]), (s.P[3], s.P[4])); print('Speicher', [(round(a, 2), round(b, 2)) for a, b in P], 'leer', round(s.leer, 2), 'Ende', round(s.ende, 2))
     def tau_speicher(s, t):
         def vor(t):
             if t <= s.P[0]: return 0.

@@ -5,13 +5,13 @@ Schichten von oben: Asphaltdecke, Binder, Schotter, Kies, Lehm. Im Schacht enden
 from umfeld import *
 from stadt import LOCH, LAGER
 from mathutils import noise, Quaternion
-import time, zeit, muellwagen
+import time, zeit, muellwagen, vorrat
 X0, X1, Y0, Y1 = LOCH; ZO, ZD, ZB = -.06, -.31, -1.75          # Oberkante Fahrbahn, Unterkante der Platten, Boden des Schachts
 MX, MY = (X0 + X1) / 2, (Y0 + Y1) / 2; SX, SY = 18.15, 54.75     # Mitte des Lochs, tiefster Punkt der Senke
 BILDER = 230; TE = (BILDER - 1) / 50                            # Länge des gerechneten Sturzes
 KARTE = zeit.Karte([(zeit.STRASSE, 0.), (zeit.STRASSE + TE, TE)], zeit.STRASSE_ZUR)
 ROTX, ROTB = 16.3, .34                                          # rote Leitung in der Fahrbahn: Mitte und Breite
-WASSER = (19.55, 57.15, -.92); WV = .25                       # Bruchstelle des Wasserrohrs; Verzögerung, damit das Wasser erst durch die gebrochene Fahrbahn kommt
+WASSER = (19.55, 57.15, -.92); WV = .80                       # Bruchstelle des Wasserrohrs; Verzögerung, damit das Wasser erst durch die gebrochene Fahrbahn kommt
 BUCKEL = ((16.9, 54.6, .55, .8, .42), (18.6, 55.6, .7, .5, .50), (19.7, 54.0, .5, .9, .38), (17.6, 56.3, .5, .4, .30), (18.2, 53.2, .7, .4, .34))      # Erdhaufen am Grund (x, y, Breite, Tiefe, Höhe): Die Platten bleiben schräg darauf liegen
 LATERNE, SCHILD = (22.25, 58.85), (24.35, 58.55)
 
@@ -176,10 +176,13 @@ def rechnen(H, hart):
     for o in H.teile: o.animation_data_clear(); o.scale = (1, 1, 1)
     S.frame_set(1); bpy.ops.rigidbody.world_remove(); [bpy.data.objects.remove(bpy.data.objects[n]) for n in N_ if n in bpy.data.objects]; X[0, :, :3] = [o['heim'][:] for o in H.teile]; X[0, :, 3:] = (1, 0, 0, 0)
     v = np.linalg.norm(np.diff(X[:, :, :3], axis=0), axis=2) * fps; e = X[-1, :, :3]; print('Straße:', len(H.teile), 'Stücke,', round(time.time() - t0, 1), 's; schnellstes', round(float(v.max()), 1), 'm/s; am Ende noch', round(float(v[-1].max()), 3), 'm/s; höchster Punkt', round(float(X[:, :, 2].max()), 2), 'm; tiefster', round(float(e[:, 2].min()), 2), '; außerhalb', int(((e[:, 0] < X0 - .3) | (e[:, 0] > X1 + .3) | (e[:, 1] < Y0 - .3) | (e[:, 1] > Y1 + .3)).sum()), '; noch oben', int(((e[:, 2] > -.4) & np.array([o['start'] >= 0 for o in H.teile])).sum()), flush=True); return X
+def abdruck(H, hart):
+    h = hashlib.md5(); [h.update(np.round(np.array([v.co[:] for v in o.data.vertices]) + np.array(o['heim'][:]), 4).tobytes() + f"{o['start']:.4f}".encode()) for o in H.teile]; [h.update(np.round(np.array([v.co[:] for v in list(o.data.vertices)[::7]]), 3).tobytes()) for o in hart]; h.update(repr([c for c in _senke.__code__.co_consts if isinstance(c, (int, float))]).encode() + repr([[round(v, 4) for v in o.get('achse', ())] + [round(o.get('neig', 0), 4), round(o.get('ab', 0), 4)] for o in H.teile]).encode() + str(BILDER).encode() + b'v1'); return h.hexdigest()[:10]
 def lagen(H, hart):
-    h = hashlib.md5(); [h.update(np.round(np.array([v.co[:] for v in o.data.vertices]) + np.array(o['heim'][:]), 4).tobytes() + f"{o['start']:.4f}".encode()) for o in H.teile]; [h.update(np.round(np.array([v.co[:] for v in list(o.data.vertices)[::7]]), 3).tobytes()) for o in hart]; h.update(repr([c for c in _senke.__code__.co_consts if isinstance(c, (int, float))]).encode() + repr([[round(v, 4) for v in o.get('achse', ())] + [round(o.get('neig', 0), 4), round(o.get('ab', 0), 4)] for o in H.teile]).encode() + str(BILDER).encode() + b'v1'); f = os.path.join(LAGER, f'lagen_strasse_{h.hexdigest()[:10]}.npz')
-    if os.path.exists(f): return np.load(f)['x']
-    X = rechnen(H, hart); np.savez_compressed(f, x=X); return X
+    n = f'lagen_strasse_{abdruck(H, hart)}'; X = vorrat.lagen(n)
+    if X is None and not vorrat.RECHNEN: X = vorrat.aehnlich('lagen_strasse_', [o['heim'][:] for o in H.teile])
+    if X is None: vorrat.nur_pc(n); X = rechnen(H, hart); np.savez_compressed(os.path.join(LAGER, n + '.npz'), x=X)
+    return X
 
 # ====================================================================== Wasser, Laterne, Schild
 class Wasser:
@@ -230,7 +233,7 @@ class Teil:
         Y = X.copy(); Y[:, :, 2] -= ZO; K = s.K2 = Kruemel(H, Y, n=5200, mats=[farbe('#4a4b4d', .95), farbe('#6a675f', .95), farbe('#9a9384', .95)], seed=4); K.o.location.z = ZO; g_ = np.random.default_rng(6); a = np.arctan2(K.p[:, 1] - MY, K.p[:, 0] - MX) + g_.normal(size=5200) * .5; w = g_.uniform(.5, 2.6, 5200); K.v = np.stack([np.cos(a) * w, np.sin(a) * w, g_.uniform(.8, 2.6, 5200)], 1); K.p[:, 2] = -.02; K.g *= .55; fl = (K.v[:, 2] + np.sqrt(K.v[:, 2] ** 2 + 19.62 * .02)) / 9.81; e = K.p[:, :2] + K.v[:, :2] * (fl + .35)[:, None]; m_ = .06; weg = (e[:, 0] > X0 - m_) & (e[:, 0] < X1 + m_) & (e[:, 1] > Y0 - m_) & (e[:, 1] < Y1 + m_) | (e[:, 0] < 15.8) & (e[:, 1] < 55); weg |= (np.minimum(np.abs(K.p[:, 0] - X0), np.abs(K.p[:, 0] - X1)) > .9) & (np.minimum(np.abs(K.p[:, 1] - Y0), np.abs(K.p[:, 1] - Y1)) > .9); K.t0 = np.where(weg, 1e6, K.t0 * .6 + .38)
         # Gischt um die Fontäne
         G_i = s.G = Staub(H, X, anzahl=1, ton='#eef4f6', kraft=.55, seed=2); pu = G_i.P[0][0].data; [bpy.data.objects.remove(p[0]) for p in G_i.P]; G_i.P = []
-        for j in range(46): u0 = .50 + 1.9 * (j / 46) ** 1.2; k = Wasser.druck(u0); h = r.uniform(.2, .95) * (1.3 + 5.6 * k) ** 2 / 19.62; o = link(bpy.data.objects.new('gischt', pu)); o.visible_shadow = False; G_i.P.append((o, u0 * 50, Vector((WASSER[0] - .06 * h + r.uniform(-.12, .12), WASSER[1] - .30 * h - .1 + r.uniform(-.12, .12), WASSER[2] + h - .2)), Vector((r.uniform(-.5, .3), r.uniform(-.9, -.1), -.9)), r.uniform(.20, .38) * (.5 + k), r.random() * TAU, r.uniform(.55, 1.0)))
+        for j in range(46): u0 = .70 + 1.7 * (j / 46) ** 1.2; k = Wasser.druck(u0); h = r.uniform(.2, .95) * (1.3 + 5.6 * k) ** 2 / 19.62 * min(1., .15 + (u0 - .70) / .5); o = link(bpy.data.objects.new('gischt', pu)); o.visible_shadow = False; G_i.P.append((o, u0 * 50, Vector((WASSER[0] - .06 * h + r.uniform(-.12, .12), WASSER[1] - .30 * h - .1 + r.uniform(-.12, .12), WASSER[2] + h - .2)), Vector((r.uniform(-.5, .3), r.uniform(-.9, -.1), -.9)), r.uniform(.20, .38) * (.5 + k), r.random() * TAU, r.uniform(.55, 1.0)))
         s.M = [Mast(laterne(S), LATERNE, math.radians(-38), math.radians(15.), 1.40, 1., .50, .32)]; sn = schild_netz(); setort(sn); m = Mast(sn, SCHILD, math.radians(-16), math.radians(12.), 1.75, 1., .85, .26, (-1, -.6)); s.M.append(m); o = link(bpy.data.objects.new('name', Flaeche('x', -.069, -1).feld(-.61, .61, 1.612, 1.828, .001, bildmat('strassenname', schriftbild('Hauptstraße', 1.22, .216, '#1f4f8a', '#ffffff', 'font_IT600.ttf', .74, 420, '#ffffff'), .35, .5)))); o.parent = m.E; o.rotation_euler = (0, 0, math.radians(-16))
         # zwei Tonnen warten am Straßenrand
         t_ = tonne_netz('#4b545a', '#3c444a'); setort(t_); [kopie(t_, (x, 51.15, 0), math.pi + a, name='tonne') for x, a in ((2.55, .06), (3.35, -.09))]
@@ -240,6 +243,7 @@ class Teil:
             if o.name.startswith('baum') and 46 < o.location.y < 49 and -8.5 < o.location.x < 13: o.hide_render = True
         for o in S.obj.get('krankenhaus', ()):
             x, y = o.location.x, o.location.y
+            if o.name.startswith('kran:laterne') and abs(x - 8.4) < .1 and y < -12: o.hide_render = True      # stünde genau vor dem Müllwagen
             if o.parent is S.E['krankenhaus'] and ((':auto' in o.name and abs(x - 4.6) < .1 and abs(y + 10.9) < .1) or (':kh_person' in o.name and abs(x + 1.9) < .1 and abs(y + 9.6) < .1)): o.hide_render = True
     def pose(s, t, cam):
         s.W.pose(t); tau = KARTE(t); u = t - zeit.STRASSE; rueck = KARTE.rueckwaerts(t)
