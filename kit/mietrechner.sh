@@ -131,7 +131,7 @@ def lauf(t):
     c, a, b, m = t; name = f'{c[-1]}_{a:04d}'; o = f'{ziel}/{name}'
     r = subprocess.run([sys.executable, *c, 'anim', breite, spp, o, str(m), str(m + 3)], cwd=f"{P}/{B['cwd']}", env={**E, **B.get('env', {})}, capture_output=True, text=True)
     z = [float(x) for x in re.findall(r'^F \d+ ([\d.]+)', r.stdout, re.M)]; auf = re.search(r'^Aufbau ([\d.]+)', r.stdout, re.M)
-    if len(z) < 3: print(f'✖ {name}: {(r.stderr or r.stdout)[-600:]}', flush=True); return None
+    if len(z) < 3: print(f'✖ {name}: Ende mit {r.returncode}, {len(z)} von 3 Bildern: {(r.stdout[-400:] + chr(10) + r.stderr[-400:])}', flush=True); return None
     s = min(z[1:]); print(f"✔ {name}: Aufbau {auf.group(1) if auf else '?'} s, erstes Bild {z[0]} s, danach {z[1]} und {z[2]} s je Bild · {b - a} Bilder", flush=True); return s * (b - a) + float(auf.group(1) if auf else 0) + z[0]
 t0 = time.time(); print(f'{len(teile)} Abschnitte, {breite} px, {spp} Abtastungen, {procs} nebeneinander', flush=True)
 with ThreadPoolExecutor(procs) as X: L = list(X.map(lauf, teile))

@@ -26,6 +26,10 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 6. Das abgeholte Video prüfen: `bash kit/film_pruefen.sh <video.mp4> <arbeitsordner>`. Einzelne Bilder tauscht `kit/bilder_ersetzen.py` aus, ohne dass der Rechner noch laufen muss.
 7. Über Nacht geht das in einem einzigen, vorher genannten Befehl: auf `teil` warten, Stand einmal holen, `rendern`, dazu der Film ohne Text für spätere Korrekturen, eine Stunde Zeit zum Abholen, abschalten.
 
+## Wenn Blender auf der Karte abstürzt
+
+Am 24.12.2026 ist in einer Probe (RTX 3090 Ti, OptiX) ein Blender ohne Fehlermeldung ausgestiegen, auf dem Prozessor lief dieselbe Stelle 16-mal sauber. Seitdem macht `kit/blender_pc.mjs` nach einem Absturz sofort im selben Abschnitt weiter, abwechselnd von vorn und von hinten (`ZURUECK=1` in `run.py`, für neue Szenen übernehmen). Was dann noch fehlt, versucht es einzeln, danach mit CUDA statt OptiX und bei höchstens 60 Bildern mit dem Prozessor. In `blender.log` steht dafür je eine Zeile mit `ABBRUCH`.
+
 ## Nur neu rendern, was sich geändert hat
 
 - Jede Szene hat einen Fingerabdruck aus ihrem Skript, allen Modulen, die sie importiert, und den Datendateien, die darin vorkommen. Ändert sich ein gemeinsames Modul (zum Beispiel `kzlib.py`), wird alles neu gerendert. Kurz vor Schluss deshalb nur noch die Datei der einen Szene anfassen.

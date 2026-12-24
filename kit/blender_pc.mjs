@@ -134,8 +134,11 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
 
   // ---- Bilder: mehrere Blender nebeneinander; fehlt danach etwas, ein zweiter Versuch einzeln und zuletzt mit dem Prozessor ----
   const logF = path.join(OUT, 'blender.log'); fs.rmSync(logF, {force: true});
-  for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], ...(gpu && process.env.FUNCTION_NUR_GPU ? [] : [[1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']])]) {   // auf dem gemieteten Rechner nie auf den Prozessor ausweichen
+  // stürzt Blender mitten in einem Abschnitt ab, geht es dort sofort weiter: erst an derselben Stelle, dann vom anderen Ende her (ZURUECK=1 in run.py), damit ein einzelnes Bild nicht den Rest aufhält
+  const lueckeIn = c => { const t = teile[B.cmds.indexOf(c)]; if (!t) return 0; let k = 0; for (let n = t.von; n < t.bis; n++) { try { k += fs.statSync(path.join(BI, t.ziel, B.pattern.replace('%04d', String(n).padStart(4, '0')))).size <= 5000; } catch { k++; } } return k; };
+  for (const [procs, g, hinweis] of [[B.procs || 2, gpu, ''], [1, gpu, 'Einige Bilder fehlen noch, zweiter Versuch …'], ...(gpu === 'OPTIX' ? [[1, 'CUDA', 'Es fehlen noch Bilder, nächster Versuch mit CUDA statt OptiX …']] : []), [1, '', 'Es fehlen noch Bilder, letzter Versuch mit dem Prozessor …']]) {
     halbe(); let k0 = zahl(); if (k0 === M) break;
+    if (!g && gpu && process.env.FUNCTION_NUR_GPU && M - k0 > 60) break;   // auf dem gemieteten Rechner nur für einzelne Bilder auf den Prozessor ausweichen
     if (hinweis) console.log('\n▶ ' + hinweis);
     console.log(`▶ ${job.name}: ${M - k0} von ${M} Bildern${nur.length ? ` (nur ${nur.join(', ')})` : ''} sind zu rendern. Du kannst das Fenster jederzeit schließen und später weitermachen.`);
     const offen = dran.slice(), t0 = Date.now(); let tErst = 0, kErst = k0;
@@ -143,8 +146,11 @@ export default async function blenderVideo({ROOT, folder, cfg, OUT, base, fail, 
       const r = tErst && k > kErst ? (Date.now() - tErst) / (k - kErst) : 0;
       process.stdout.write(`\r  ${k}/${M} Bilder` + (r ? ` · ${(r / 1000).toFixed(1).replace('.', ',')} s je Bild · noch etwa ${minuten(r * (M - k))}` : ` · Szene wird aufgebaut (${minuten(Date.now() - t0)})`) + '        '); }, 4000);
     const log = fs.openSync(path.join(OUT, 'blender.log'), 'a');
-    await Promise.all(Array.from({length: procs}, async () => { while (offen.length) { const c = offen.shift().map(x => x.replace('{OUT}', BI));
-      await warte(spawn(py, c, {cwd, stdio: ['ignore', log, log], env: {...process.env, ...B.env, FUNCTION_GPU: g, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1'}})); } }));
+    await Promise.all(Array.from({length: procs}, async () => { while (offen.length) { const c0 = offen.shift(), c = c0.map(x => x.replace('{OUT}', BI)); let still = 0, vor = lueckeIn(c0); if (!vor && teile[B.cmds.indexOf(c0)]?.von >= 0) continue;   // dieser Abschnitt ist schon vollständig
+      for (let v = 0; v < 12; v++) {
+        const code = await warte(spawn(py, c, {cwd, stdio: ['ignore', log, log], env: {...process.env, ...B.env, FUNCTION_GPU: g, ...(v % 2 ? {ZURUECK: '1'} : {}), PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1'}})), jetzt = lueckeIn(c0);
+        if (!code && !jetzt) break; still = jetzt < vor ? 0 : still + 1; vor = jetzt; if (jetzt) fs.writeSync(log, `ABBRUCH ${c[1]} ${c.slice(-2).join('-')}: Ende mit ${code}, es fehlen ${jetzt}\n`); if (!jetzt || still > 1) break;
+      } } }));
     clearInterval(uhr); fs.closeSync(log); if (!zahl() && /KeyError|OSError|ImportError|ModuleNotFound|FileNotFound|NameError/.test(fs.readFileSync(logF, 'utf8'))) { process.stdout.write('\n'); break; }   // Fehler im Aufbau: ein zweiter Versuch hilft nicht
     process.stdout.write(`\r  ${zahl()}/${M} Bilder in ${minuten(Date.now() - t0)}                                        \n`);
   }
