@@ -16,6 +16,8 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 
 - Mindestens CUDA 13.0 verlangen (Blender 5.3 braucht den NVIDIA-Treiber ab 580), Ubuntu 24.04, 40 GB Platte ohne zusätzlichen Speicher, Port `8000/http`, Umgebungsvariable `NVIDIA_DRIVER_CAPABILITIES=all`, `stopAt` als Notbremse.
 - Freie private Karten nur mit `get-gpu-type` oder `list-gpu-types` und `cloud: COMMUNITY` suchen. `get-capacity` mischt den Bestand der Rechenzentren mit dem privaten Preis und zeigt deshalb Karten als frei an, die sich privat nicht mieten lassen (24.12.2026, viele vergebliche Versuche).
+- Kommt trotz freier Karte „no longer any instances available“, mit kleinerer Platte noch einmal versuchen: Am 24.12.2026 ging dieselbe RTX 4090 mit 40 GB nicht und mit 20 GB sofort. Für 3400 Bilder in 810 × 1440 braucht es rund 19 GB, für 1080 × 1920 mehr.
+- Meldet die Einrichtung „OPTIX geht nicht: keine Karte“ und „CUDA geht nicht: keine Karte“, obwohl `nvidia-smi` die Karte zeigt, ist der Treiber des Vermieters defekt (`cuInit` 999, `/dev/nvidia-uvm` mit Ein-/Ausgabefehler). Von innen lässt sich das nicht beheben: sofort löschen und einen anderen Rechner nehmen. Betroffen war eine RTX 4090 mit 18 Kernen und 94 GB Speicher.
 - Das nackte Ubuntu hat kein `curl` und keine Zertifikate: zuerst `apt-get install -y curl ca-certificates`.
 - Ohne zusätzlichen Speicher ist die Platte nach dem Anhalten leer. Alles vorher abholen, danach den Rechner löschen.
 
