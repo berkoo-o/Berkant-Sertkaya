@@ -43,7 +43,7 @@ const SUBS = [['Wohnst du in einem dieser fünf Länder?', 7], ['Dann wählst du
   ['Du wohnst woanders?', 3], ['Dann betrifft es dich trotzdem:', 5], ['Diese fünf Länder haben', 4], ['fast ein Drittel der Stimmen im Bundesrat.', 7], ['Und der hat 2026', 4], ['die steuerfreie 1.000-Euro-Prämie', 3], ['gestoppt.', 1],
   ['Welche Regierung wird 2027 abgewählt?', 5], ['Schreib das Land in die Kommentare.', 6], ['Und verrat mir noch:', 4]];
 // ---- heller Schein oben und unten, im ganzen Video gleich (kein Flackern), sehr weich auslaufend
-const VO = [[0, .66], [160, .70], [300, .72], [400, .71], [480, .65], [560, .50], [640, .29], [720, .12], [790, .03], [850, 0]], VU = [[0, .46], [180, .53], [330, .62], [430, .64], [510, .58], [590, .40], [670, .21], [750, .08], [820, .02], [880, 0]], SC = '248,243,233';
+const VO = [[0,0.409],[160,0.434],[300,0.446],[400,0.44],[480,0.403],[560,0.31],[640,0.18],[720,0.074],[790,0.019],[850,0.0]], VU = [[0,0.23],[180,0.265],[330,0.31],[430,0.32],[510,0.29],[590,0.2],[670,0.105],[750,0.04],[820,0.01],[880,0.0]], SC = '248,243,233';
 $('shade').style.background = `linear-gradient(to bottom,${VO.map(([y, k]) => `rgba(${SC},${k}) ${y}px`)}),linear-gradient(to top,${VU.map(([y, k]) => `rgba(${SC},${k}) ${y}px`)})`;
 const BREIT = 936, YO = 222, YM = 298, MARKE = 206;        // größte Titelbreite, Oberkante der Großbuchstaben ohne und mit Platzmarke, Oberkante der Marke
 let L, T = [], Z = [], M = [], SRC = [], SUB = [], CTA;

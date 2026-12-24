@@ -4,6 +4,7 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 
 ## Was der Nutzer entschieden hat
 
+- **Stand 24.12.2026, 02:06 Uhr:** Gemietet wird nur für das Superwahljahr-Video („Nein Miete für das Wahl Video lass mich jetzt alles freigeben“). Das Kriegs-Video rendert er auf seinem PC oder in der Cloud, nicht auf einem gemieteten Rechner.
 - Nur **private Anbieter** („Private nehmen“, bei Runpod `cloud: COMMUNITY`). Eine Karte im Rechenzentrum hat er abgelehnt.
 - Genommen wird die schnellste freie Karte, die **höchstens 0,34 pro Stunde** kostet („Die schnellsten Karten bis 0.34€“). Karte und Stundenpreis immer vorher nennen und auf das Ja warten; ändert sich der Preis, noch einmal fragen.
 - Viele einzelne Freigaben stören ihn. Jeder Befehl auf dem Rechner (`exec-pod`) braucht eine eigene Freigabe, deshalb alles in **einen** Befehl bündeln und vorher sagen, was er tut.

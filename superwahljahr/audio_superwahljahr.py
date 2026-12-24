@@ -7,11 +7,11 @@ from scipy.signal import butter, sosfiltfilt, sosfilt, resample
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); sys.dont_write_bytecode = True; sys.path.insert(0, f'{D}/blender'); import plan as P
 SR = 48000; N = round(P.L * SR); L = N / SR; TMP = tempfile.gettempdir(); fx = np.zeros((N, 2)); PLAN = []
 E = f'{R}/wirecard/sfx/epidemic/'; I = f'{R}/israel/sfx/epidemic/'; KE = f'{R}/kennzeichen/sfx/'; KO = f'{R}/konto/sfx/'
-Q = {k: f'{E}{k}.48k.wav' for k in ('boom', 'whoosh', 'safe_close', 'pop')} | {'musik': E + 'music_displaced.48k.wav', 'stamp': I + 'stamp.48k.wav', 'clicks': I + 'clicks.48k.wav'}
+Q = {k: f'{E}{k}.48k.wav' for k in ('boom', 'whoosh', 'safe_close', 'pop')} | {'musik': E + 'music_displaced.48k.wav', 'stamp': I + 'stamp.48k.wav'}
 Q |= {k: f'{KE}{k}.48k.wav' for k in ('paper', 'cloth', 'rev_cymbal', 'press')} | {k: f'{KO}{k}.48k.wav' for k in ('cabinet', 'door', 'roll')} | {k: f'{R}/krieg/sfx/{k}.wav' for k in ('gully', 'steine', 'ball')} | {k: f'{R}/boeller/sfx/soundza/{k}.wav' for k in ('stiefel', 'vantuer')}
 Q |= {'stempel': f'{R}/abschiebung/sfx/soundza-traditional-rubber-stamp.wav', 'papier': f'{D}/sfx/soundza/papier.wav', 'zaehler': f'{R}/nichtwaehlen/sfx/soundza/zaehler.wav', 'holzfall': f'{R}/nichtwaehlen/sfx/soundza/holzfall.wav'}
 
-# ==== Zeiten aus den Bildmodulen: Kamerafahrten aus sz.py, Bundesrat aus rat.py, Zählwerk und Rennen aus saeulen.py werden gelesen; Kalender und Wappen wie wappen.py; Faden nach plan.py ====
+# ==== Zeiten aus den Bildmodulen: Kamerafahrten aus sz.py, Bundesrat aus rat.py, Zählwerk und Rennen aus saeulen.py werden gelesen; Kalender und Wappen wie wappen.py, Nadeln und Faden wie faden.py ====
 def aus(datei, *namen):
     """liest Zeitkonstanten aus einem Blender-Modul, ohne es zu laden (bpy fehlt hier)"""
     v = {'plan': P} | {k: getattr(P, k) for k in dir(P) if k.isupper()}
@@ -25,7 +25,8 @@ _f = re.findall(r'^    \((-?[\d.]+), (-?[\d.]+), orb', open(f'{D}/blender/sz.py'
 FLUG = [(a[1], b[0]) for a, b in zip(FAHRT, FAHRT[1:])]; assert len(FLUG) == 12, 'FAHRT in sz.py hat sich geändert: Zuordnung der Flüge prüfen'      # 0 Steigen, 1 hinten, 2 Rangliste, 3–7 zu den Ländern, 8 Bundesrat, 9 Prämie, 10 zurück, 11 Anfang
 ANLAUF = .13                                                # so lange vor dem Anschlag schießt ein Block los (AUF in sz.py)
 WAPPEN = (.45, -.55, .43)                                   # Wappen fährt nach dem Anschlag aus dem Schlitz; vor dem Versinken des Blocks wieder hinein, Dauer
-NADEL = {'SH': P.RANGLISTE} | {k: P.LAND[k] for k in P.REIHE[1:]}                       # Stecknadel sticht ein (Annahme, faden.py)
+NADEL = {'SH': P.RANGLISTE, 'NW': 23.69, 'SL': 31.95, 'NI': 41.77, 'HB': 49.29, 'RAT': 62.67}; FUEHR = 23.43      # Einschlag der Stecknadeln und der kleinen Führungsnadel (faden.Bahn().ein, ausgerechnet am 24.12.2026)
+FADEN = {'NW': (P.WEG['SH'] - .25, P.LAND['NW'] - .12), 'SL': (P.WEG['NW'] - .25, P.LAND['SL'] - .12), 'NI': (P.WEG['SL'] - .25, P.LAND['NI'] - .12), 'HB': (P.WEG['NI'] - .25, P.LAND['HB'] - .12)}; FADEN_EIN = (P.FRAGE + .6, P.SINK['HB'] - .75)      # LEG und ZUR in faden.py
 OBEN = .44                                                  # eine Säule fährt aus dem Schacht und ist nach .44 s oben (feder() in saeulen.py), die nächste folgt .12 s später
 PARTNER = (.92, 1.46)                                       # graue Säule: steht im Schacht auf, gleitet dann an die SPD-Säule
 ZAEHLER, ZAUF, (ZAB, _), RENN = aus('saeulen', 'LAUF', 'ZAUF', 'ZAB', 'RENN'); RENN = RENN[1] - RENN[0]      # Zählwerk: Lauf 1945 … 2026, Auf- und Abfahrt; Bremen: Dauer des Rennens der zwei Säulen
@@ -33,8 +34,7 @@ SCHLAG = P.WERT['HB'][1] + .15                              # Bremen: die CDU-S�
 a, b, AB0, AB1, TAKT, G0, G1, B0, B1, FL = aus('rat', 'AUF0', 'AUF1', 'AB0', 'AB1', 'TAKT', 'GELD0', 'GELD1', 'BLATT0', 'BLATT1', 'FLUG'); BUEHNE, AB, GELD, BLATT = (a, b), (AB0, AB1), (G0, G1), (B0, B1)      # Klappen und Bühne auf / ab, Geld aus dem Schacht, Dokument aus dem Schlitz
 KUGELN = P.RAT + FL + TAKT * np.arange(22)                  # 22 Kugeln landen
 BLAETTER = {'SH': 3, 'NW': 3, 'SL': 3, 'NI': 5, 'HB': 4}    # umfallende Blätter je Kalender (seiten() in wappen.py)
-FADEN_EIN = (75.55, 76.25)                                  # Faden wird eingezogen (Annahme)
-PAN = {'SH': .10, 'NW': -.30, 'SL': -.35, 'NI': .15, 'HB': 0.}; TON = {'NW': .84, 'NI': .92, 'SH': 1.01, 'SL': 1.12}
+PAN = {'SH': .10, 'NW': -.30, 'SL': -.35, 'NI': .15, 'HB': 0., 'RAT': .2}; TON = {'NW': .84, 'NI': .92, 'SH': 1.01, 'SL': 1.12}
 
 CA = {}
 def s(k):
@@ -88,12 +88,14 @@ gleit(6.2, .65, -20, 1.1, was='zwei weiße Säulen fahren aus'); dumpf(6.2 + OBE
 v = P.HINTEN + .24; gleit(P.HINTEN - .05, .32, -16, 1.3); add('door', v, -8., .28, .24, .002, .14, .80, f=900, auf=True, was='Säule sackt ab: tiefer weicher Stoß'); tiefschlag(v, -2., .95, .7)
 whoosh(np.mean(FLUG[1]), -20, 1.7, 'Kamera sinkt näher an die Karte'); whoosh(np.mean(FLUG[2]), -20, 1.3, 'Kamera weicht zurück')
 def nadel(k, t, db=-11.): add('stamp', t, db, 0., .07, .001, .04, 1.45, PAN[k], h=160, auf=True, was=f'Stecknadel {k} sticht ein'); klick(t + .012, db - 7, 1.7, PAN[k], 1500)
-for k in P.REIHE: nadel(k, NADEL[k])
+for k in NADEL: nadel(k, NADEL[k], -11. if k == 'SH' else -13.)
+add('stamp', FUEHR, -20, 0., .06, .001, .04, 1.9, 0, h=300, auf=True)
 
 # ==== je Land: Fahrt mit dem Faden, Kalender, Säulen, Maßklammer ====
 SEITE = ((.24, .17), (3.28, .17), (.40, .17), (4.68, .17), (3.42, .18)); RF = np.random.default_rng(27)      # einzelne Raschler für die Blätter
 for i, k in enumerate(P.REIHE):
-    a, b = FLUG[3 + i]; whoosh((a + b) / 2, -17.5, 1.15 * (b - a), f'Fahrt zu {P.NAME[k]}'); add('roll', a, -25, 1.6, min(2.4, (b - a) * 1.5), .25, .25, 1.5, h=500, f=5000, was='… roter Faden gleitet mit')
+    a, b = FLUG[3 + i]; whoosh((a + b) / 2, -17.5, 1.15 * (b - a), f'Fahrt zu {P.NAME[k]}')
+    if k in FADEN: a, b = FADEN[k]; add('roll', a, -25, 1.6, 2.4, .25, .35, 2.4 / (b - a), h=500, f=5000, was='… roter Faden fliegt mit')
     D0 = P.DATUM[k]; e = D0 + .12; m = BLAETTER[k]; v = np.linspace(D0 - .63, D0 - .24, m)      # Beginn jedes Blatts, es fällt in .36 s (kalender_lage in wappen.py)
     klick(D0 - .80, -20, 1.1, PAN[k] * .5, 500)
     for j in range(m): a, d = SEITE[(j + i) % 5]; add('paper', v[j] + .10, -17.5, a, d, .03, .06, .95 + .05 * j, PAN[k] * .5 + .12 * (-1) ** j, h=450); add('stamp', v[j] + .34, -22, 0., .06, .001, .04, 1.9, PAN[k] * .5, h=500, auf=True)
@@ -128,7 +130,7 @@ add('papier', BLATT[0], -15.5, .27, .72, .08, .30, .80, 0, h=300, was='Dokument 
 add('cloth', P.STOPP - .14, -10, .055, .14, .04, .006, 1., 0, h=250, rueck=True); add('stempel', P.STOPP, -1.5, .20, .45, .002, .25, .88, f=5000, auf=True, was='Stempel „GESTOPPT“ schlägt auf'); add('stamp', P.STOPP, -6, 0., .16, .001, .08, .8, auf=True); tiefschlag(P.STOPP, 2., 1., .8, was='… tiefer Schlag')
 
 # ==== Schluss: Kamera zurück, Faden ein, Blöcke fahren bündig in die Karte ====
-whoosh(np.mean(FLUG[10]), -17, 2.0, 'Kamera fährt zurück zur ganzen Karte'); gleit(AB[0], .85, -20, .9, .25, 1200, was='Bühne sinkt wieder ein'); dumpf(AB[1] - .05, -17, .9, .25, 1000); a, b = FADEN_EIN; add('roll', a, -21, 1.6, 2.4, .25, .10, 2.4 / (b - a), h=500, f=6000, was='roter Faden wird eingezogen'); klick(b, -17, 1.5, 0, 900)
+whoosh(np.mean(FLUG[10]), -17, 2.0, 'Kamera fährt zurück zur ganzen Karte'); gleit(AB[0], .85, -20, .9, .25, 1200, was='Bühne sinkt wieder ein'); dumpf(AB[1] - .05, -17, .9, .25, 1000); a, b = FADEN_EIN; add('roll', a, -23, 1.6, 2.4, .50, .40, 2.4 / (b - a), h=500, f=6000, was='roter Faden wird eingezogen')
 for i, (k, t) in enumerate(sorted(P.SINK.items(), key=lambda q: q[1])): r = {'HB': 1.35, 'SL': 1.12, 'SH': 1.04, 'NI': .96, 'NW': .88}[k]; add('safe_close', t + WAPPEN[1] + WAPPEN[2], -20, .125, .10, .001, .05, r, PAN[k], h=500, auf=True); gleit(t, .55, -18.5, r, PAN[k], 1600); dumpf(t + .52, -12.5 if k != 'HB' else -15, r, PAN[k], 1000, f'Block {k} liegt bündig in der Karte'); tiefschlag(t + .52, -7 if k != 'HB' else -13, r * 1.1, .30)
 whoosh(np.mean(FLUG[11]), -19, 1.7, 'Kamera sinkt an den Anfang zurück')
 

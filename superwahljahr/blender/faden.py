@@ -9,16 +9,16 @@ from g_teile import Bau, G_, _map, _rau, _bump, _mal, _misch, _bereich
 TAU = 2 * math.pi
 
 # ===================================================================== Orte: Vorschlag für plan.NADEL (die Punkte des Plans lagen teils neben den Blöcken oder der Faden lief durch Wappen und Säulen)
-NADEL = {'SH': (-.02, 1.60, .264), 'NW': (-.49, .285, .264), 'SL': (-1.28, -.925, .264), 'NI': (.17, .66, .264), 'HB': (-.51, 1.18, .384)}
-FUEHR = (.155, .80, .264)                                           # kleine Führungsnadel mit Messingkopf: lenkt SH → NW östlich um Säulen und Wappen von Niedersachsen herum
+NADEL = {'SH': (-.02, 1.60, .264), 'NW': (-.50, .262, .264), 'SL': (-1.28, -.925, .264), 'NI': (.185, .64, .264), 'HB': (-.51, 1.18, .384)}
+FUEHR = (.155, .77, .264)                                           # kleine Führungsnadel mit Messingkopf: lenkt SH → NW östlich um Säulen und Wappen von Niedersachsen herum
 RATN = (plan.RATM[0], plan.RATM[1] + .112 / .58 * plan.RATG, plan.RATM[2])      # Nadel im Bundesrat: Mitte, zwischen Schild und Rednerpult
 PLATZ = [(k, x, y, .045) for k, (x, y, z) in NADEL.items()] + [('NI', *FUEHR[:2], .035)]      # (Land, x, y, r) frei von Bäumen, Häusern, Hügeln
 RF, RN, RA = .0080, .0036, .0122                                    # Radius des Fadens, der Nadel, der Wicklung (Fadenmitte um die Nadelachse)
 KUGEL, KLEIN_ = .028, .0135                                         # Radius der roten Kugel, des Messingkopfs der Führungsnadel
-STEIG = .0172                                                       # Höhe je Windung
+STEIG = .0182                                                       # Höhe je Windung
 FREI_, FREI0, UEB = .055, .020, .070                                # gestrecktes freies Ende beim Wickeln, beim Anlegen, Übergangsweg; in Ruhe steht das Ende FREI_ + UEB / 2 = 9 cm über (in Karteneinheiten .09)
 # je Halt: Name, x, y, Boden, Höhe der ersten Windung über dem Boden, Mindestdrehung (Umläufe), Kugelradius
-HALT = [('SH', *NADEL['SH'], .222, 1.9, KUGEL), ('FN', *FUEHR, .172, .75, KLEIN_), ('NW', *NADEL['NW'], .222, 1.75, KUGEL), ('SL', *NADEL['SL'], .222, 1.75, KUGEL), ('NI', *NADEL['NI'], .222, 1.75, KUGEL), ('HB', *NADEL['HB'], .222, 1.75, KUGEL), ('RA', *RATN, .275, 1.75, KUGEL)]
+HALT = [('SH', *NADEL['SH'], .222, 1.9, KUGEL), ('FN', *FUEHR, .172, .75, KLEIN_), ('NW', *NADEL['NW'], .222, 1.75, KUGEL), ('SL', *NADEL['SL'], .222, 1.75, KUGEL), ('NI', *NADEL['NI'], .222, 1.75, KUGEL), ('HB', *NADEL['HB'], .222, 1.75, KUGEL), ('RA', *RATN, .33, 1.75, KUGEL)]
 DS = .0034                                                          # Abstand der Garnringe
 GANG = .043                                                         # eine volle Drehung des Zwirns
 
@@ -27,7 +27,7 @@ AN0 = (12.52, 13.80)                                                # der Faden 
 LEG = [(WEG['SH'] - .25, LAND['NW'] - .12, 0, 2), (WEG['NW'] - .25, LAND['SL'] - .12, 2, 3), (WEG['SL'] - .25, LAND['NI'] - .12, 3, 4), (WEG['NI'] - .25, LAND['HB'] - .12, 4, 5), (plan.WOANDERS + .3, plan.RAT + .5, 5, 6)]      # Beginn, Ende (die Spitze ist spätestens LAND − .35 an der Nadel, danach rollt das Wickeln aus), Halt von, bis
 ZUR = (plan.FRAGE + .6, plan.SINK['HB'] - .75)                      # Rückzug
 HOCH = {0: .17, 1: .15, 2: .30, 3: .34, 4: .30, 5: .30}             # Bogenhöhe der fliegenden Spitze je Stück (Halt i → i + 1)
-SEIT_ = {0: .05, 1: -.05, 2: .10, 3: .12, 4: .06, 5: .10}           # seitlicher Schwung (plus = links der Flugrichtung)
+SEIT_ = {0: .05, 1: -.05, 2: .10, 3: .12, 4: -.05, 5: .10}           # seitlicher Schwung (plus = links der Flugrichtung)
 
 def weich(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * x * (x * (6 * x - 15) + 10)
 def flugzeit(x): x = cl(x); return x ** 3 * (20 + x * (-45 + x * (36 - 10 * x)))             # zügig los, lang ausrollend (Tempo ~ x²(1 − x)³)
@@ -44,7 +44,7 @@ class Bahn:
         H = HALT; n = len(H); P = np.array([h[1:3] for h in H]); d = P[1:] - P[:-1]; th = np.arctan2(d[:, 1], d[:, 0]); V = []; b.s1, b.s2 = [0.] * n, [0.] * n; laenge = lambda: sum(np.linalg.norm(np.diff(np.vstack(V), axis=0), axis=1)) if V else 0.
         rund = lambda i, ph, r, z: np.stack([P[i, 0] + r * np.cos(ph), P[i, 1] + r * np.sin(ph), z], 1); b.z0 = [h[3] + h[4] for h in H]; b.zo = []
         # SH: aus dem Ring am Fuß senkrecht heraus, in einer Schraube die Nadel hinauf, dann die Wicklung
-        ph1 = th[0] - math.pi / 2; w = np.linspace(0, 1, 1500); auf = 1.35 * TAU; dre = TAU * 2.0; phc = ph1 - dre - auf; b.ring = (P[0, 0] + .0285 * math.cos(phc), P[0, 1] + .0285 * math.sin(phc)); hz = H[0][4] + .045; b.boden = H[0][3]
+        ph1 = th[0] - math.pi / 2; w = np.linspace(0, 1, 1500); auf = (ph1 + math.radians(118.)) % TAU; dre = TAU * 2.0; phc = ph1 - dre - auf; b.ring = (P[0, 0] + .0285 * math.cos(phc), P[0, 1] + .0285 * math.sin(phc)); hz = H[0][4] + .045; b.boden = H[0][3]
         f = w ** 2.3; k0 = STEIG * auf / TAU * 2.3; z = H[0][3] - .045 + (hz - k0) * (1 - (1 - w) ** 1.9) + STEIG * auf / TAU * f; z = z - z[-1] + b.z0[0]; r = RA + (.0285 - RA) * (1 - weich(.10, .42, w)); V.append(rund(0, phc + auf * f, r, z)); b.s1[0] = laenge(); w = np.linspace(0, 1, 900)[1:]; V.append(rund(0, ph1 - dre + dre * w, np.full(len(w), RA), b.z0[0] + STEIG * dre / TAU * w)); b.s2[0] = laenge(); b.zo.append(b.z0[0] + STEIG * dre / TAU)
         for i in range(1, n):
             a, e = V[-1][-1], np.array((*(P[i] + RA * np.array((math.cos(th[i - 1] - math.pi / 2), math.sin(th[i - 1] - math.pi / 2)))), b.z0[i])); D_ = np.linalg.norm(e[:2] - a[:2]); u = np.linspace(0, 1, 700)[1:]; q = a + (e - a) * u[:, None]; q[:, 2] -= 4 * DURCH * D_ * u * (1 - u); V.append(q); b.s1[i] = laenge()
@@ -53,7 +53,7 @@ class Bahn:
             w = np.linspace(0, 1, 900)[1:]; p0 = th[i - 1] - math.pi / 2; V.append(rund(i, p0 + dr * w, np.full(len(w), RA), b.z0[i] + STEIG * dr / TAU * w)); b.s2[i] = laenge(); b.zo.append(b.z0[i] + STEIG * dr / TAU)
         T = V[-1][-1] - V[-1][-2]; T /= np.linalg.norm(T); V.append(V[-1][-1] + T * np.linspace(0, FREI_ + UEB, 120)[1:, None])
         Q = np.vstack(V); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; b.n = round(s_[-1] / DS); b.S = np.arange(b.n) * DS; b.C = np.stack([np.interp(b.S, s_, Q[:, j]) for j in range(3)], 1)
-        z = b.C[:, 2]; b.C[:, 2] = gl(z, .0095)                      # Höhe: sanfte Übergänge zwischen Durchhang und Schraube
+        z = b.C[:, 2]; b.C[:, 2] = gl(z, .0065)                      # Höhe: sanfte Übergänge zwischen Durchhang und Schraube
         b.T = np.gradient(b.C, DS, axis=0); b.T /= np.linalg.norm(b.T, axis=1)[:, None]; b.ablauf()
         # Bezugsrichtung für die Drehung des Zwirns: an der Kletterstelle nach außen, sonst nach oben
         ra = b.C - np.array((*P[0], 0)); ra[:, 2] = 0; ra /= np.linalg.norm(ra, axis=1)[:, None]; w = weich(b.s1[0] - .03, b.s1[0] + .06, b.S)[:, None]; b.A = ra * (1 - w) + np.array((0, 0, 1.)) * w
@@ -121,7 +121,7 @@ class Bahn:
                 x = t - b.an[i + 1]
                 if 0 < x < 2.5: a = .020 * math.sin(TAU * 3.4 * x) * math.exp(-3.4 * x) * (1 - math.exp(-(x / .10) ** 2)); X[:, 2] -= a * b.U[i]; X += b.quer[i] * (.55 * a * b.U[i])[:, None]
         k = min(int(l / DS), b.n - 2); f = l / DS - k; ti = X[k] * (1 - f) + X[k + 1] * f; X[k + 1:] = ti; return X, l, A, k
-DURCH = .042                                                        # Durchhang je Länge
+DURCH = .038                                                        # Durchhang je Länge
 
 # ===================================================================== Garn: feste Lage aller Netzpunkte im Querschnitt
 def garn(b, seed=5):

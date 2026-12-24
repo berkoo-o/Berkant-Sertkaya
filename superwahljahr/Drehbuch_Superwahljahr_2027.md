@@ -1,43 +1,45 @@
-# Superwahljahr 2027: Welcher Chefsessel wackelt?
+# Superwahljahr 2027: Wohnst du in einem dieser fünf Länder?
 
-Stand: 24.12.2026 · neue Fassung des alten Videos `wahljahr/` (Wunsch: „Ich wollte ein Video über superwahljahr nur besser“, danach „Fang damit an, ja.“ zum Umbau des alten Videos) · Länge 69,8 Sekunden · Stimme Tom (Take 2) · nahtloser Loop · Bild: die alte Karte mit denselben fünf Landesfarben, neu gebaut als Landschaftsmodell in Blender
+Stand: 24.12.2026 · das alte Video `wahljahr/` neu in Blender gebaut (Wunsch: „nimm das alte, arbeite mit Blender und gib dein bestes“, „verändere es so wie nötig“, danach „Meinst du nicht, das ist zu viel Details?“) · Länge 78,5 Sekunden (36 Takte) · Stimme Tom (Take 1) · nahtloser Loop
 
-**Was besser ist als beim alten Video:** Die fünf Wahlen sind keine Terminliste mehr, sondern eine Rangliste vom festesten bis zum wackligsten Stuhl. Die Auflösung (Bremen) kommt zum Schluss. Dazu kommt, was es den Zuschauer angeht (Bundesrat und 1.000-Euro-Prämie). Das Wort „Superwahljahr“ bleibt.
+**Was besser ist als beim alten Video:** Die fünf Wahlen sind keine Terminliste mehr, sondern eine Rangliste vom deutlichsten bis zum knappsten Vorsprung. Die Auflösung (Bremen) kommt zum Schluss. Dazu kommt, warum es auch alle anderen betrifft (Bundesrat und 1.000-Euro-Prämie). Karte, Landesfarben, Wappen, Wahrzeichen, Datumskarten und roter Faden bleiben, alles ruhig und klar statt kleinteilig.
 
 ## A Drei Hook-Varianten
 
-1. „Einer dieser fünf Chefsessel wackelt gewaltig.“
-2. „Fünf Länder wählen 2027 neu. Und ein Chef muss richtig zittern.“
-3. „Seit über 80 Jahren sitzt hier dieselbe Partei. 2027 könnte Schluss sein.“
+1. „Wohnst du in einem dieser fünf Länder?“
+2. „Fünf Länder wählen 2027 neu. In einem könnte nach 80 Jahren Schluss sein.“
+3. „Seit über 80 Jahren regiert hier dieselbe Partei. Jetzt liegt sie hinten.“
 
 ## B Beste Hook mit Begründung
 
 - Hook 1
-- Kurz, nach etwa drei Sekunden gesagt, macht sofort neugierig: welcher?
-- Bild erklärt sich ohne Ton: Ein angesägtes Stuhlbein bricht, der rote Sessel kippt
-- Rangliste hält bis zum Schluss: Platz eins kommt erst nach rund 35 Sekunden
-- Der letzte Satz („Denn:“) führt nahtlos in den ersten zurück
+- Direkte Frage an den Zuschauer, in zwei Sekunden gesagt, jeder prüft sofort sein Bundesland
+- Rund 40 Millionen Menschen wohnen in den fünf Ländern
+- Bild erklärt sich ohne Ton: Fünf bunte Länder schießen mit Schlägen aus der hellen Karte
+- Gleich danach das Rätsel: „In einem davon liegt inzwischen die Partei hinten, die dort seit über achtzig Jahren regiert“
+- Der letzte Satz („Und verrat mir noch:“) führt nahtlos in den ersten zurück
 
 ## C Drehbuch (Zeiten nach der Sprachaufnahme)
 
 | Zeit | Station | Bild | Text im Bild |
 |---|---|---|---|
-| 0,0–3,2 | Hook | Säge zieht die letzten zwei Züge, Stuhlbein bricht, Sessel kippt und wippt nach, Kamera fährt auf | „Welcher Stuhl kippt?“ |
-| 3,2–8,1 | Superwahljahr | ganzes Kartenmodell, fünf Länder in ihren Farben, auf jedem ein roter Sessel | „Superwahljahr 2027“ · „Fünf Länder wählen neu“ |
-| 8,1–12,0 | Rangliste | Totale, Sessel wackeln unterschiedlich stark | „Vom festesten zum wackligsten“ · Leiste 5 4 3 2 ? |
-| 12,0–20,0 | Platz 5 Schleswig-Holstein | Sessel steht fest, Leuchtturm, Holstentor, zwei Säulen wachsen | „+14 Punkte“ · „CDU 33 %, Grüne 19 %“ |
-| 20,0–28,2 | Platz 4 Nordrhein-Westfalen | Kölner Dom, Sessel knarzt leicht | „+12 Punkte“ · „CDU 30 %, AfD 18 %“ |
-| 28,2–38,0 | Platz 3 Saarland | Förderturm, Sessel wackelt, grauer Partnersessel rückt daneben | „+12 Punkte“ · „Alleinregierung wackelt“ |
-| 38,1–45,6 | Platz 2 Niedersachsen | Windmühle, Sessel wackelt deutlich | „+6 Punkte“ · „SPD 27 %, CDU und AfD je 21 %“ |
-| 45,6–55,7 | Platz 1 Bremen | Stadtmusikanten, Zähler 1945 bis 2026, dann sägt es wieder am Bein | „−1 Punkt“ · „Rot-Grün-Rot hätte weiter eine Mehrheit“ |
-| 55,7–65,7 | Dein Geld | Bundesrat fährt aus dem Tisch, 22 Kugeln in Landesfarben fliegen auf ihre Plätze, Geldbündel, Stempel | „22 von 69“ · „1.000 €“ durchgestrichen · Stempel „GESTOPPT“ |
-| 65,7–69,8 | Frage und Loop | Totale, alle Sessel wackeln, Kamera taucht zum angesägten Bein | „Welcher Stuhl kippt zuerst?“ |
+| 0,0–2,7 | Hook | flache Karte, fünf Länder schießen nacheinander heraus, Bremen zuletzt mit einem „Plopp“, Wappen fahren aus | „Wohnst du hier?“ · „Superwahljahr 2027“ |
+| 2,7–5,0 | Superwahljahr | Überblick mit allen fünf Wappen | „5 Länder“ · „wählen 2027 neu“ |
+| 5,0–10,9 | Rätsel | zwei weiße Säulen mit Fragezeichen, eine sackt ab | „Seit über 80 Jahren an der Macht.“ · „Jetzt liegt sie hinten.“ |
+| 10,9–15,2 | Rangliste | erste Stecknadel, roter Faden startet | „Die Rangliste“ · „von deutlich bis hauchdünn“ |
+| 15,4–23,3 | Platz 5 Schleswig-Holstein | Wappen, Kalender blättert, zwei Säulen, Leuchtturm, Holstentor | „18. April“ · „+14 Punkte“ |
+| 23,5–31,5 | Platz 4 Nordrhein-Westfalen | Wappen, Kalender, zwei Säulen, Dom | „25. April“ · „+12 Punkte“ |
+| 31,7–41,3 | Platz 3 Saarland | dazu rückt eine graue Säule mit Fragezeichen an die SPD-Säule | „18. April“ · „+12 Punkte“ · „Alleinregierung? Reicht nicht mehr.“ |
+| 41,5–48,8 | Platz 2 Niedersachsen | drei Säulen, Windmühle | „26. September“ · „+6 Punkte“ |
+| 49,0–60,6 | Platz 1 Bremen | Zählwerk 1945 bis 2026, dann Kopf-an-Kopf-Rennen der Säulen, Stadtmusikanten | „30. Mai“ · „Seit 1945“ · „1 Punkt“ |
+| 60,7–72,3 | Betrifft alle | Bundesrat fährt aus der Karte, 22 Kugeln in Landesfarben auf ihre Plätze, Geldstapel, Stempel | „22 von 69“ · „1.000-€-Prämie gestoppt“ |
+| 72,3–78,5 | Frage und Loop | Überblick, Faden wird eingezogen, Länder sinken bündig in die Karte | „Wer wird abgewählt?“ · „Wohnst du hier?“ |
 
-## D Sprechertext für Tom (so aufgenommen, Take 2)
+## D Sprechertext für Tom (so aufgenommen, Take 1)
 
-[curious] Einer dieser fünf Chefsessel wackelt gewaltig.
+[curious] Wohnst du in einem dieser fünf Länder? [explaining] Dann wählst du zweitausendsiebenundzwanzig neu. Und in einem davon liegt inzwischen die Partei hinten, die dort seit über achtzig Jahren regiert.
 
-[explaining] Zweitausendsiebenundzwanzig ist Superwahljahr: Fünf Bundesländer wählen neu. Hier ist die Rangliste, vom festesten Stuhl bis zum wackligsten.
+Hier ist das Superwahljahr als Rangliste, von deutlich bis hauchdünn.
 
 Platz fünf: Schleswig-Holstein, am achtzehnten April. Die CDU von Daniel Günther liegt in der Umfrage vierzehn Punkte vorn.
 
@@ -47,20 +49,22 @@ Platz drei: das Saarland, ebenfalls am achtzehnten April. Die SPD von Anke Rehli
 
 Platz zwei: Niedersachsen, am sechsundzwanzigsten September. Die SPD von Olaf Lies hat nur noch sechs Punkte Vorsprung.
 
-[short pause] Und Platz eins? Bremen, am dreißigsten Mai. Hier regiert die SPD seit über achtzig Jahren. In der letzten Umfrage liegt die CDU einen Punkt vorn.
+[curious] Und Platz eins? [short pause] Bremen, das kleinste Land, am dreißigsten Mai. Hier regiert die SPD seit neunzehnhundertfünfundvierzig. In der letzten Umfrage liegt die CDU einen Punkt vorn.
 
-[serious] Das betrifft auch dein Geld: Diese fünf Länder haben fast ein Drittel der Stimmen im Bundesrat. Und der hat zweitausendsechsundzwanzig die steuerfreie Tausend-Euro-Prämie gestoppt.
+[serious] Du wohnst woanders? Dann betrifft es dich trotzdem: Diese fünf Länder haben fast ein Drittel der Stimmen im Bundesrat. Und der hat zweitausendsechsundzwanzig die steuerfreie Tausend-Euro-Prämie gestoppt.
 
-[warm] Welcher Stuhl kippt zuerst? Schreib das Land in die Kommentare. Denn:
+[warm] Welche Regierung wird zweitausendsiebenundzwanzig abgewählt? Schreib das Land in die Kommentare. Und verrat mir noch:
+
+(Der Satz „Wohnst du in einem dieser fünf Länder?“ ist am Ende noch einmal mitgesprochen und bildet den Anfang, damit der Loop klingt wie aus einem Guss.)
 
 ## E Szenenplan
 
 - Eine einzige Szene, eine durchgehende Kamerafahrt ohne Schnitt
-- Großes Kartenbrett aus Holz: flache Holzplatten für die übrigen Länder, die fünf Wahlländer als angehobene Landschaften mit Feldern, Orten, Bäumen und Flüssen, Kanten in ihrer Landesfarbe
-- Farben wie im alten Video: Schleswig-Holstein Blau, Niedersachsen Gelb, Nordrhein-Westfalen Grün, Saarland Violett, Bremen Orange
-- Bremen und Saarland vergrößert, damit der Sessel darauf Platz hat („Modell vereinfacht“)
-- Auf jedem Land: derselbe rote Leder-Chefsessel auf einer runden Scheibe, ein Wahrzeichen, zwei Prozentsäulen (ein Plättchen = ein Prozent)
-- Nördlich der Karte: Bundesrat mit 69 Plätzen, fährt nur für seine Szene aus dem Tisch
+- Helle, ruhige Karte: glattes cremefarbenes Deutschland, hellblaues Meer, nach Norden heller Dunst für die Schrift
+- Fünf satinierte Blöcke in den Landesfarben des alten Videos: Schleswig-Holstein Blau, Niedersachsen Gelb, Nordrhein-Westfalen Grün, Saarland Violett, Bremen Orange; keine Häuser, wenige Baumgruppen in der Landesfarbe
+- Bremen und Saarland vergrößert („Modell vereinfacht“)
+- Auf jedem Land: Wappen aus Emaille, Tischkalender mit Wahltag, Umfrage-Säulen in Parteifarben, ein Wahrzeichen in hellem Stein
+- Roter Wollfaden mit Stecknadeln führt von Land zu Land und zum Bundesrat
 
 ## F Higgsfield-Prompts
 
@@ -68,29 +72,30 @@ Nicht nötig, das Video ist vollständig in Blender gebaut (keine Credits verbra
 
 ## G Animation und Kamera
 
-- Wackeln: Sessel kippelt auf seinen Beinen, kein Bein sinkt ein; Stärke steigt von 0° (Schleswig-Holstein) bis rund 3,6° (Bremen)
-- Bruch bei 0,62 s: freier Fall über die Stuhldiagonale, drei kleiner werdende Aufschläge, Splitter, Stumpf rollt weg
-- Säulen fahren mit kleinem Überschwinger aus dem Boden und nach der Station wieder hinein
-- Kamera: ruhige Drift an jeder Station, dazwischen weiche Flüge (Ort und Tempo stimmen an beiden Enden), Brennweite 50, geringe Tiefenschärfe, Bewegungsunschärfe
-- Loop: 3491 Bilder bei 50 Bildern/s; die Sägebewegung läuft über die Naht weiter, Bild 3491 gleicht Bild 0
-- Dateien: `blender/plan.py` (Zeiten, Orte), `karte_teile.py`, `sz.py` (Szene, Kamera), `wz.py` (Wahrzeichen), `rat.py` (Bundesrat), `ov.html` (Text), `audio_superwahljahr.py` (Ton)
+- Einstieg: Blöcke schießen in 0,13 s aus der Karte und federn nach (0,16 / 0,50 / 0,82 / 1,12 / 1,46 s), kleiner Kameraruck bei jedem Anschlag
+- Alles taucht aus Schlitzen und Schächten auf und fährt dorthin zurück, nichts wird eingeblendet
+- Kalender blättert bis zum Wahlmonat, roter Kreis um den Tag
+- Bremen: Zählwerk 1945 bis 2026, Säulen Kopf an Kopf, die CDU schiebt sich im letzten Moment um einen Punkt vor
+- Kamera: ruhige Drift an jeder Station, dazwischen weiche Flüge entlang des Fadens, Brennweite 50, geringe Tiefenschärfe, Bewegungsunschärfe
+- Loop: 3927 Bilder bei 50 Bildern/s; am Ende sinken die Blöcke bündig ein, Bild 3927 gleicht Bild 0
+- Dateien in `blender/`: `plan.py` (Zeiten, Orte), `karte_hell.py` (Karte), `sz.py` (Szene, Kamera), `wappen.py`, `saeulen.py`, `faden.py`, `rat.py`, `wz.py`; dazu `ov.html` (Text), `audio_superwahljahr.py` (Ton)
 
 ## H Übergänge und Sounddesign
 
-- Einstieg: zwei Sägezüge, lauter Holzbruch mit tiefem Schlag, Aufprall des Sessels, leiser werdende Holzschläge, Whoosh beim Auffahren
-- Danach ruhiger: leiser Whoosh je Flug, Holzklick je Säule, Knarzen je nach Wackelstärke
-- Bremen: Knacken und Sägezüge im Takt der Bewegung
-- Bundesrat: weiche Klicks der landenden Kugeln, Papier, wuchtiger Stempelschlag
-- Schluss: Sägen schwillt an und läuft über die Naht in den Einstieg
-- Musik „Displaced“, 32 Takte als Schleife ohne Ein- und Ausblenden, −14 LUFS
+- Einstieg: vier tiefe, trockene Schläge, von Schlag zu Schlag höher, Bremen als kleines „Plopp“
+- Danach ruhig: Papierblättern beim Kalender, weiches Gleiten der Säulen, Nadelstich, leiser Whoosh je Flug
+- Bremen: Rollenzähler rattert, klarer Schlag beim letzten Punkt
+- Bundesrat: weiche Klicks der landenden Kugeln, wuchtiger Stempelschlag
+- Schluss: Faden wird eingezogen, Blöcke gleiten in die Karte, danach überrascht der erste Schlag wieder
+- Musik „Displaced“, 36 Takte als Schleife ohne Ein- und Ausblenden, voller Beat ab „Hier ist das Superwahljahr“, −14 LUFS
 
 ## I TikTok-Beschreibung (Entwurf)
 
-Superwahljahr 2027: Fünf Bundesländer wählen neu, und ein Chefsessel wackelt gewaltig. In Bremen regiert die SPD seit über 80 Jahren, jetzt liegt die CDU in der letzten Umfrage knapp vorn. Welcher Stuhl kippt zuerst?
+Wohnst du in einem dieser fünf Länder? Dann wählst du 2027 neu. In Bremen regiert die SPD seit 1945, jetzt liegt die CDU in der letzten Umfrage einen Punkt vorn. Welche Regierung wird abgewählt?
 
 Quellen: Infratest dimap, INSA, Bundeswahlleiterin, Bundesrat · Stand: 24.12.2026
 
-#function #superwahljahr #wahl2027 #politik #deutschland
+#function #superwahljahr #landtagswahl #politik #deutschland
 
 ## Faktencheck
 

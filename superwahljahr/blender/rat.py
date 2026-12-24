@@ -1,6 +1,6 @@
 """Superwahljahr, Baustein „Bundesrat und die gestoppte Prämie“: heller Halbkreis mit 69 Plätzen auf einer runden Versenkbühne, 22 Kugeln in den Landesfarben,
 Bündel 1.000 €, Dokument „Steuerfreie Prämie“, Stempel GESTOPPT.
-Aufruf:  vor karte():  [KH.FREI[k].append(rat.FREI_KREIS) for k in rat.FREI_LAND];  nach karte():  R = rat.bauen();  R.setze(t) je Bild;  R.mov, R.vals wie üblich.
+Aufruf:  vor karte():  rat.freihalten();  nach karte():  R = rat.bauen();  R.setze(t) je Bild;  R.mov, R.vals wie üblich.
 bauen() schneidet die Öffnung der Bühne in Karte und Meer (loch()) und braucht karte_hell.GR für die fünf Messingringe hinter den Wappen.
 Alles ist eine reine Funktion von t. Maße im Modell sind Bausteinmaße (Halbkreis Radius .96), das Leerobjekt rat_buehne verkleinert mit plan.RATG."""
 import sys, os; sys.dont_write_bytecode = True
@@ -15,7 +15,7 @@ REIHEN = ((.440, 12), (.570, 15), (.700, 19), (.830, 23))            # Radius, P
 ZT_ = -.004; ZI = .006; ZR = tuple(.045 + .055 * k for k in range(4))              # Unterkante, Boden der Mitte, Höhe der vier Stufen (0 = Oberkante der Bühne)
 FOLGE = ('SL', 'NW', 'HB', 'NI', 'SH')                           # von links: 3 | 6 | 3 | 6 | 4, das wirkt spiegelgleich
 ERSTER = 23                                                      # die 22 Plätze liegen in der Mitte (23 frei links, 24 frei rechts)
-KR = .029; KRW = KR * GS; SITZH = .050                           # Kugelradius im Modell und in der Welt, Oberkante Sitzpolster über der Stufe
+KR = .033; KRW = KR * GS; SITZH = .050                           # Kugelradius im Modell und in der Welt, Oberkante Sitzpolster über der Stufe
 # ---- runde Bühne (Welt)
 R_LOCH, R_SOCKEL, R_BUEHNE = .623, .676, .6205                   # Öffnung, Außenrand des Sockels, bewegte Platte
 FREI_KREIS = (MX, MY, .70); FREI_LAND = ('BE', 'BB', 'ST', 'SN', 'MV')             # hier bleiben Bäume, Häuser und Hügel weg
@@ -23,8 +23,15 @@ TIEF = .345; KL_D, KL_Z = .014, -.022                            # so weit fähr
 AUF0, AUF1 = plan.WOANDERS + .4, plan.TROTZDEM + .5; AB0, AB1 = plan.FRAGE + 1.6, plan.FRAGE + 3.0; NEU = AB1 + .12     # Heben, Senken, danach (verdeckt) wieder der Zustand von Bild 0
 # ---- Kugeln
 TAKT = .036; FLUG = (plan.DRITTEL + .58 - plan.RAT) - 21 * TAKT  # Abstand der Starts, Flugzeit; die letzte sitzt bei DRITTEL + .58
-DUESE = .062                                                     # so weit nördlich hinter dem Wappen liegt der Messingring, aus dem die Kugeln kommen
-HOCH = (0.,) * 22
+DUESE = {'SH': (-.01, .056, 'SH'), 'NW': (0., .062, 'NW'), 'SL': (.080, .052, 'SL'), 'NI': (0., .062, 'NI'), 'HB': (0., .092, 'NI')}       # Messingringe hinter den Wappen, aus denen die Kugeln kommen: Abstand vom Wappen (x, y), Block
+BAUCH = {'SH': .42, 'NW': .10, 'SL': .10, 'NI': 0., 'HB': 0.}     # seitliche Wölbung der Flugbahn (Karteneinheiten); bei SH nötig, damit die Kugeln am Schild vorbeikommen
+def duese_ort(l): (x, y, z), (dx, dy, k) = plan.WAPPEN[l], DUESE[l]; return Vector((x + dx, y + dy, plan.OBEN[k] + .0014))
+def freihalten():
+    """vor karte_hell.karte() aufrufen"""
+    import karte_hell as KH
+    for k in FREI_LAND: KH.FREI[k].append(FREI_KREIS)
+    for l in DUESE: KH.FREI[DUESE[l][2]].append((*duese_ort(l)[:2], .032))
+HOCH = (.035, .063, .080, -.036, .063, .056, -.023, -.016, .084, -.006, -.017, .048, -.040, .012, -.006, .022, .030, .036, .005, .073, .065, .080)      # Bogenhöhe je Kugel, so gesucht, dass zwischen zwei Kugeln immer Luft bleibt (geprüft: mindestens .024)
 # ---- Tisch mit Geld und Dokument (Tischebene: y = die Schräge hinauf, z = Flächennormale; Nullpunkt = vordere Oberkante)
 PN = math.radians(15.); TB, TY, TZ = .82, -.815, .040             # Neigung, Breite, Vorderkante (y), ihre Höhe
 D1, STUFE, SH_L = .350, .024, .300                               # Tiefe des Dokumentfelds, Höhe der Stufe zum Geldfeld, Tiefe des Geldschachts
@@ -227,8 +234,8 @@ def duesen():
     except Exception: GR = {}
     O = {}; du = matt('rat_dunkel', '#2b2621', .8)
     for l in FOLGE:
-        x, y, z = plan.WAPPEN[l]; y += DUESE; z += .0062; r = KRW + .0022; b = Bau('rat_duese_' + l); b.dreh([(r + .0055, -.012), (r + .0055, .0010), (r + .0045, .0022), (r + .0010, .0022), (r, .0010), (r, -.001)], (0, 0, 0), ms_(), 40); b.dreh([(r + .001, .0002), (0, .0002)], (0, 0, 0), du, 40); o = b.fertig((x, y, z)); O[l] = Vector((x, y, z))
-        if l in GR: o.parent = GR[l]
+        x, y, z = duese_ort(l); r = KRW + .0022; b = Bau('rat_duese_' + l); b.dreh([(r + .0055, -.012), (r + .0055, .0010), (r + .0045, .0022), (r + .0010, .0022), (r, .0010), (r, -.001)], (0, 0, 0), ms_(), 40); b.dreh([(r + .001, .0002), (0, .0002)], (0, 0, 0), du, 40); o = b.fertig((x, y, z)); O[l] = Vector((x, y, z))
+        if DUESE[l][2] in GR: o.parent = GR[DUESE[l][2]]
     return O
 
 # =====================================================================  Bewegung
@@ -248,8 +255,8 @@ class Rat:
         for j in range(6):
             for l in FOLGE:
                 if j >= plan.STIMMEN[l]: continue
-                n = len(s.kugel); p, r, z, k = s.platz[je[l][j]]; a = s.wo[l] - Vector((0, 0, KRW + .0015)); zi = Vector((MX + GS * (r - .002) * math.cos(p), MY + GS * (r - .002) * math.sin(p), ZP + GS * (z + .0010 + SITZH + KR - .0010))); o = kopie(km, a, 0., 1., f'rat_kugel{n:02d}'); o.color = srgb(plan.FARBE[l])
-                s.kugel.append((o, a, zi, plan.RAT + n * TAKT, srgb(plan.FARBE[l]), s.sitz[je[l][j]], -.055 - j * .037)); s.mov.append(o); s.vals.append((s.sitz[je[l][j]], 'color'))
+                n = len(s.kugel); p, r, z, k = s.platz[je[l][j]]; a = s.wo[l] - Vector((0, 0, KRW + .0015)); zi = Vector((MX + GS * (r - .011) * math.cos(p), MY + GS * (r - .011) * math.sin(p), ZP + GS * (z + .0010 + SITZH + KR - .0010))); o = kopie(km, a, 0., 1., f'rat_kugel{n:02d}'); o.color = srgb(plan.FARBE[l])
+                s.kugel.append((o, a, zi, plan.RAT + n * TAKT, srgb(plan.FARBE[l]), s.sitz[je[l][j]], -.055 - j * .037, BAUCH[l])); s.mov.append(o); s.vals.append((s.sitz[je[l][j]], 'color'))
         s.mov += [s.hub, s.deckel, s.lift, s.doku, s.abdruck, s.stempel] + s.klappen; s.setze(0.)
     def ort(s, x, y, z=0.):
         """Weltpunkt eines Punkts der Tischebene bei gehobener Bühne"""
@@ -258,9 +265,9 @@ class Rat:
     def geld_ort(s): return s.ort(0, SH_Y, STUFE + s.zg)
     def flug(s, i, t):
         """Ort der Kugel i: ruht verdeckt unter der Karte, schießt durch den Ring hoch, fliegt im Bogen und setzt sich von oben in den Sessel"""
-        o, a, z, t0, c, _, tief = s.kugel[i]; h = .62 + .10 * (z - a).length + HOCH[i]; x = t - t0; v0 = 4 * h / FLUG + (z.z - a.z) / FLUG
+        o, a, z, t0, c, _, tief, ba = s.kugel[i]; h = .33 + .09 * (z - a).length + HOCH[i]; x = t - t0; v0 = 4 * h / FLUG + (z.z - a.z) / FLUG
         if x < 0: p = a.copy(); p.z = max(tief, a.z + v0 * x); return p
-        u = cl(x / FLUG); w = s5(0., 1., cl(u * .97 / .95)); p = a.lerp(z, w); p.z = lerp(a.z, z.z, u) + 4 * h * u * (1 - u); x -= FLUG
+        u = cl(x / FLUG); w = s5(0., 1., cl(u * .97 / .95)); p = a.lerp(z, w); d = (z - a).to_2d().normalized(); q = ba * math.sin(math.pi * w); p.x -= d.y * q; p.y += d.x * q; p.z = lerp(a.z, z.z, u) + 4 * h * u * (1 - u); x -= FLUG
         if 0 < x < .34: p.z += .018 * abs(math.sin(math.pi * x / .17)) * (1. if x < .17 else .25)
         return p
     def setze(s, t):
@@ -270,7 +277,7 @@ class Rat:
         for o, q in zip(s.klappen, (-1, 1)): o.location = (MX + q * kl_s * (R_LOCH + .03), MY, ZP + .0002 + (KL_Z - ZP) * kl_d)
         # Kugeln und Sessel
         ne = srgb(NEUTRAL)
-        for i, (o, a, z, t0, c, si, tief) in enumerate(s.kugel):
+        for i, (o, a, z, t0, c, si, tief, _) in enumerate(s.kugel):
             if t < NEU: p = s.flug(i, t); p.z += dz if t > AB0 else 0.
             else: p = Vector((a.x, a.y, tief))
             o.location = p; tl = t0 + FLUG; f = ss(tl - .03, tl + .22, t) if t < NEU else 0.; bl = ss(tl - .03, tl + .06, t) * (1 - ss(tl + .06, tl + .45, t)); si.color = (*(lerp(ne[q], c[q], f) for q in range(3)), .30 * bl)

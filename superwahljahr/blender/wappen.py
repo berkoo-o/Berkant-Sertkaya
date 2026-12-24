@@ -3,7 +3,7 @@
 import sys, json, datetime, types; sys.dont_write_bytecode = True; import plan
 from plan import WAPPEN, KALENDER, STOSS, SINK, AN, DATUM, WEG, TERMIN, ROT, L
 from karte_hell import *
-from st_tafel_teile import K, messing, rundkoerper, platte, glaetten, pil_font
+from st_tafel_teile import K, rundkoerper, platte, glaetten, pil_font
 from g_teile import _map, _rau, _bump
 from scipy.sparse import lil_matrix; from scipy.sparse.linalg import spsolve
 WT = f'{D}/wappen_tex'; UM = json.load(open(f'{WT}/umriss.json')); FH, FB = .0055, .0085    # Schlitzrahmen: Höhe, Breite
@@ -18,6 +18,11 @@ def kreise():
     return A
 PLATZ = kreise()
 def freihalten(): [FREI[k].append((x, y, r)) for k, x, y, r in PLATZ]
+
+def messing():
+    """helles, poliertes Messing ohne Wolken (flache Teile wirken sonst unter dem Himmel braun)"""
+    def f(nt, b): b.inputs['Metallic'].default_value = 1.; b.inputs['Base Color'].default_value = srgb('#f4d28c'); nt.links.new(_rau(nt, _map(nt, (1, 1, 1)), 60., 3, .3, .7, .20, .29), b.inputs['Roughness'])
+    return G_('wp_messing', f)
 
 # ===================================================================== Wappen
 def emaille(k):
@@ -52,6 +57,12 @@ def schild(k):
 def schlitz(name, W, ort, eltern):
     """flacher Messingrahmen mit dunklem Inneren; ort = Standfläche"""
     b = Bau(name); m = messing(); dk = M('wp_schacht', '#120f0c', .95); f = FB; rundkoerper(b, W + 2 * f, SPALT + 2 * f, SPALT / 2 + f, [(0, -.004), (0, FH - .002), (.0006, FH - .0006), (.002, FH), (f - .002, FH), (f - .0006, FH - .0006), (f, FH - .002), (f, -.004)], m, ebene='xy', n=10); rundkoerper(b, W + .004, SPALT + .004, SPALT / 2 + .002, [(0, .0022), (.001, .0023)], dk, ebene='xy', deckel=(False, True), n=10); o = glaetten(b.fertig(ort), 40); o.parent = eltern; return o
+def klappen(name, W, ort, eltern):
+    """zwei Messingklappen schließen den leeren Schlitz und schwenken nach innen unten weg; Drehpunkt an der Außenkante"""
+    r = SPALT / 2 - .0006; a = np.linspace(0, math.pi / 2, 11); X = W / 2 - .0006 - r; A = []
+    for s_ in (-1, 1): P = [(-X - r * math.cos(q), s_ * (r * math.sin(q) - r)) for q in a] + [(X + r * math.sin(q), s_ * (r * math.cos(q) - r)) for q in a]; P[0], P[-1] = (P[0][0], -s_ * (r - .0002)), (P[-1][0], -s_ * (r - .0002)); b = Bau(name); b.prisma(P[::-s_], -.0008, .0008, messing(), 'z'); o = b.fertig((ort[0], ort[1] + s_ * r, ort[2] + .0038)); bm_normal(o.data); o.parent = eltern; A.append(o)
+    return A
+def klappe_zu(A, zu): [setattr(o, 'rotation_euler', (s_ * (1 - zu) * math.radians(92), 0, 0)) for o, s_ in zip(A, (-1, 1))]
 ZG = .021                                                                        # Höhe des Gelenks
 def fuss(k):
     """Messingfuß: schließt oben den Schlitz wie ein Deckel, darauf ein gedrehter Sockel mit Kugelgelenk"""
@@ -100,7 +111,7 @@ def filzkreis(tag):
     for l in me.loops: uv.data[l.index].uv = (.004 + .99 * s[l.vertex_index // 2], l.vertex_index % 2)
     me.update(); o = link(bpy.data.objects.new('filzkreis', me)); o.visible_shadow = False; return o, nt.nodes['stift'].outputs[0]
 def kalender(k):
-    e = empty('kalender_' + k); m = messing('messing_spirale', '#e2bb74', .22); b = Bau('spirale')
+    e = empty('kalender_' + k); m = messing(); b = Bau('spirale')
     for x in RX: [b.ring(RR, (x + q, 0, 0), m, .00105, 32, 8) for q in (-.0017, .0017)]
     o = b.fertig(); o.parent = e; pa = satin('wp_pappe', '#efe6d5', .5, .12); T = []
     for s_ in (-1, 1):                                                           # vordere (−1) und hintere Pappe: Keil, damit die Blätter genau auf ihr liegen
@@ -147,18 +158,19 @@ def kalender_lage(K_, t):
     for i in range(n):
         p = 0. if i == n - 1 or t > z + 1. else cl((t - a - BEG - i * st) / TB); w, v = blaettern(p, 0); vo, hi = al + KEIL + (n - i) * DEL, TAU - al - KEIL - (i + 1) * DEL; W.append((lerp(vo, hi, w), v if 0 < p < 1 else 0.))
     return h, al, wi, W, cl((t - D0 - .2) / .5) if t < z + 1. else 0.
+def zu(t, a, z): return 1 - ss(a - .14, a + .01, t) if t < (a + z) / 2 else ss(z, z + .16, t)      # Klappen: 1 = geschlossen; offen von a bis z
 def bauen(gr=None):
     gr = GR if gr is None else gr; R = types.SimpleNamespace(mov=[], vals=[]); WP, KA_ = [], []
     for k, (x, y, z) in WAPPEN.items():
-        schlitz('wschlitz_' + k, breite(k), (x, y, z), gr.get(k)); f = fuss(k); s, g = schild(k); f.parent = gr.get(k)
-        for q in [s] : q.parent = f
-        s.data.transform(Matrix.Translation((0, 0, -ZG))); [c.data.transform(Matrix.Translation((0, 0, -ZG))) for c in s.children]; s.location = (0, 0, ZG); s.rotation_mode = 'XYZ'; WP.append((k, f, s, g)); R.mov += [f, s]; R.vals.append((g, 'default_value'))
+        schlitz('wschlitz_' + k, breite(k), (x, y, z), gr.get(k)); kl = klappen('wklappe_' + k, breite(k), (x, y, z), gr.get(k)); f = fuss(k); s, g = schild(k); f.parent = gr.get(k)
+        s.parent = f
+        s.data.transform(Matrix.Translation((0, 0, -ZG))); [c.data.transform(Matrix.Translation((0, 0, -ZG))) for c in s.children]; s.location = (0, 0, ZG); s.rotation_mode = 'XYZ'; WP.append((k, f, s, g, kl)); R.mov += [f, s, *kl]; R.vals.append((g, 'default_value'))
     for k, (x, y, z) in KALENDER.items():
-        g = gr.get(KALLAND[k]) if KALLAND[k] else None; schlitz('kschlitz_' + k, KSCHL, (x, y, z), g); q = kalender(k); q.e.parent = g; KA_.append(q); R.mov += [q.e, *q.pappe, *[o for o, _ in q.bl]]; R.vals += [(s, 'value') for _, S in q.bl for s in S] + [(q.stift, 'default_value')]
+        g = gr.get(KALLAND[k]) if KALLAND[k] else None; schlitz('kschlitz_' + k, KSCHL, (x, y, z), g); q = kalender(k); q.kl = klappen('kklappe_' + k, KSCHL, (x, y, z), g); q.e.parent = g; KA_.append(q); R.mov += [q.e, *q.pappe, *[o for o, _ in q.bl], *q.kl]; R.vals += [(s, 'value') for _, S in q.bl for s in S] + [(q.stift, 'default_value')]
     def setze(t):
         t = t % L
-        for k, f, s, g in WP: h, ne, dr, gl = wappen_lage(k, t); x, y, z = WAPPEN[k]; f.location = (x, y, z + h); s.rotation_euler = (-ne, 0, dr); g.default_value = gl
+        for k, f, s, g, kl in WP: h, ne, dr, gl = wappen_lage(k, t); klappe_zu(kl, zu(t, STOSS[k] + .45, SINK[k] - .10)); x, y, z = WAPPEN[k]; f.location = (x, y, z + h); s.rotation_euler = (-ne, 0, dr); g.default_value = gl
         for q in KA_:
-            h, al, wi, W, st = kalender_lage(q, t); x, y, z = KALENDER[q.k]; q.e.location = (x, y, z + h); q.e.rotation_euler = (wi, 0, 0); q.pappe[0].rotation_euler = (-al, 0, 0); q.pappe[1].rotation_euler = (al, 0, 0); q.stift.default_value = st
+            h, al, wi, W, st = kalender_lage(q, t); klappe_zu(q.kl, zu(t, DATUM[q.k] - 1.15, WEG[q.k] + .94)); x, y, z = KALENDER[q.k]; q.e.location = (x, y, z + h); q.e.rotation_euler = (wi, 0, 0); q.pappe[0].rotation_euler = (-al, 0, 0); q.pappe[1].rotation_euler = (al, 0, 0); q.stift.default_value = st
             for (o, (vor, nach)), (w, v) in zip(q.bl, W): o.rotation_euler = (-w, 0, 0); vor.value = max(0., v); nach.value = max(0., -v)
     R.setze = setze; R.wappen, R.kalender = WP, KA_; setze(0.); return R
