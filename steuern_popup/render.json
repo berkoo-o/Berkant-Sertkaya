@@ -1,0 +1,13 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 50,
+  "crf": 14,
+  "tabs": 2,
+  "upload": ["_mit_Musik"],
+  "title": "Deutschland ohne Steuern (Pop-up-Buch, 67,6 s, 50 fps)",
+  "jobs": [
+    {"name": "Deutschland_ohne_Steuern_Pop-up-Buch", "query": "?fps=50&n=96", "frames": 3382, "audio": [{"file": "mix_popup_music.flac", "suffix": "_mit_Musik"}]}
+  ]
+}

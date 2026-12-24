@@ -1,0 +1,807 @@
+[
+ {
+  "seite": 1,
+  "t": 0.1,
+  "was": "Lasche ruckt",
+  "art": "zug",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 0.32,
+  "bis": 1.45,
+  "was": "Rote Lasche wird herausgezogen",
+  "art": "zug_gross",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 1.8,
+  "bis": 2.55,
+  "was": "Lasche schule",
+  "art": "zug",
+  "x": -0.3
+ },
+ {
+  "seite": 1,
+  "t": 1.98,
+  "bis": 2.73,
+  "was": "Lasche feuerwehr",
+  "art": "zug",
+  "x": 0.3
+ },
+ {
+  "seite": 1,
+  "t": 2.2,
+  "bis": 2.95,
+  "was": "Lasche polizei",
+  "art": "zug",
+  "x": 0.3
+ },
+ {
+  "seite": 1,
+  "t": 2.36,
+  "bis": 3.11,
+  "was": "Lasche rathaus",
+  "art": "zug",
+  "x": 0.3
+ },
+ {
+  "seite": 1,
+  "t": 2.48,
+  "was": "Theater klappt zu",
+  "art": "klapp_gross",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 3,
+  "was": "schule klappt zu",
+  "art": "klapp",
+  "x": -0.25
+ },
+ {
+  "seite": 1,
+  "t": 3.18,
+  "was": "feuerwehr klappt zu",
+  "art": "klapp",
+  "x": 0.2
+ },
+ {
+  "seite": 1,
+  "t": 3.4,
+  "was": "polizei klappt zu",
+  "art": "klapp",
+  "x": 0.2
+ },
+ {
+  "seite": 1,
+  "t": 3.58,
+  "was": "rathaus klappt zu",
+  "art": "klapp",
+  "x": 0.2
+ },
+ {
+  "seite": 1,
+  "t": 5.304,
+  "bis": 6.254,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 2,
+  "t": 5.854,
+  "was": "Lohnabrechnung klappt auf",
+  "art": "auf_gross",
+  "x": -0.1
+ },
+ {
+  "seite": 2,
+  "t": 7.9,
+  "bis": 8.85,
+  "was": "Lohnsteuer-Streifen wird herausgezogen",
+  "art": "zug_gross",
+  "x": 0.3
+ },
+ {
+  "seite": 2,
+  "t": 8.82,
+  "bis": 9.74,
+  "was": "Nettolohn rollt hoch",
+  "art": "rad",
+  "x": 0.1
+ },
+ {
+  "seite": 2,
+  "t": 8.96,
+  "was": "Fächer aus Geldscheinen",
+  "art": "auf",
+  "x": 0.5
+ },
+ {
+  "seite": 2,
+  "t": 9.2,
+  "was": "Figur jubelt",
+  "art": "rascheln",
+  "x": 0.7
+ },
+ {
+  "seite": 2,
+  "t": 10.65,
+  "was": "Lohnabrechnung legt sich hin",
+  "art": "klapp",
+  "x": 0
+ },
+ {
+  "seite": 2,
+  "t": 10.76,
+  "bis": 11.682,
+  "was": "Rote Lasche der Staatskasse",
+  "art": "zug",
+  "x": 0.4
+ },
+ {
+  "seite": 2,
+  "t": 10.96,
+  "bis": 11.682,
+  "was": "Münzstand sinkt",
+  "art": "muenzen",
+  "x": 0
+ },
+ {
+  "seite": 2,
+  "t": 11.922,
+  "bis": 12.822,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 12.472,
+  "was": "Saal richtet sich auf",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 12.872,
+  "was": "Kulissen richten sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 13.76,
+  "was": "Karte ruckt",
+  "art": "zug",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 14.12,
+  "bis": 15.12,
+  "was": "Rote Eintrittskarte wird herausgezogen",
+  "art": "zug_gross",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 14.56,
+  "was": "Licht im Saal geht aus",
+  "art": "klick",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 14.86,
+  "bis": 15.33,
+  "was": "Vorhang gleitet zu",
+  "art": "rascheln",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 14.88,
+  "was": "Nachthimmel klappt um",
+  "art": "klapp",
+  "x": 0.1
+ },
+ {
+  "seite": 3,
+  "t": 15.105,
+  "was": "Schloss klappt um",
+  "art": "klapp",
+  "x": -0.2
+ },
+ {
+  "seite": 3,
+  "t": 15.33,
+  "was": "Ritter und Prinzessin klappen um",
+  "art": "klapp",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 15.46,
+  "was": "Sitzreihen klappen um",
+  "art": "flattert",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 15.915,
+  "was": "Portal legt sich hin",
+  "art": "klapp_gross",
+  "x": 0
+ },
+ {
+  "seite": 3,
+  "t": 16.065,
+  "bis": 16.965,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 4,
+  "t": 16.565,
+  "was": "Feuerwache und Rettungswache richten sich auf",
+  "art": "auf_gross",
+  "x": -0.2
+ },
+ {
+  "seite": 4,
+  "t": 17.36,
+  "bis": 18.86,
+  "was": "Feuerwehrleute schieben sich nacheinander hoch",
+  "art": "auf",
+  "x": -0.1
+ },
+ {
+  "seite": 4,
+  "t": 19.6,
+  "bis": 20.6,
+  "was": "Löschfahrzeug rollt aus dem Tor",
+  "art": "faehrt",
+  "x": -0.2
+ },
+ {
+  "seite": 4,
+  "t": 20.58,
+  "bis": 21.38,
+  "was": "Lasche des Löschfahrzeugs",
+  "art": "zug",
+  "x": -0.2
+ },
+ {
+  "seite": 4,
+  "t": 21.34,
+  "bis": 22.09,
+  "was": "Lasche der Wache",
+  "art": "zug_gross",
+  "x": -0.6
+ },
+ {
+  "seite": 4,
+  "t": 21.48,
+  "was": "Löschfahrzeug klappt zu",
+  "art": "klapp",
+  "x": -0.2
+ },
+ {
+  "seite": 4,
+  "t": 22.071,
+  "was": "Feuerwehrleute gleiten in den Schlitz",
+  "art": "rascheln",
+  "x": -0.1
+ },
+ {
+  "seite": 4,
+  "t": 22.661,
+  "was": "Feuerwache klappt zu",
+  "art": "klapp_gross",
+  "x": -0.25
+ },
+ {
+  "seite": 4,
+  "t": 23.102,
+  "bis": 26.6,
+  "was": "Rettungswagen fährt",
+  "art": "faehrt",
+  "x": 0.3
+ },
+ {
+  "seite": 4,
+  "t": 23.202,
+  "was": "Martinshorn kurz",
+  "art": "sirene_kurz",
+  "x": 0.4
+ },
+ {
+  "seite": 4,
+  "t": 26.35,
+  "was": "Rettungswagen bremst",
+  "art": "bremst",
+  "x": 0
+ },
+ {
+  "seite": 4,
+  "t": 26.46,
+  "was": "Fragezeichen klappt auf",
+  "art": "auf",
+  "x": 0.05
+ },
+ {
+  "seite": 4,
+  "t": 27.44,
+  "bis": 28.34,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 27.94,
+  "was": "Krankenkasse und Krankenhaus richten sich auf",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 28.84,
+  "bis": 29.94,
+  "was": "Münzen gleiten zur Kasse",
+  "art": "muenzen",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 29.36,
+  "bis": 30.86,
+  "was": "Münzen gleiten zum Rettungswagen",
+  "art": "muenzen",
+  "x": 0.2
+ },
+ {
+  "seite": 5,
+  "t": 30.02,
+  "was": "BEITRÄGE klappt auf",
+  "art": "auf",
+  "x": -0.4
+ },
+ {
+  "seite": 5,
+  "t": 30.37,
+  "bis": 32.42,
+  "was": "Rettungswagen rollt an",
+  "art": "faehrt",
+  "x": 0.3
+ },
+ {
+  "seite": 5,
+  "t": 30.74,
+  "was": "STEUERN klappt auf",
+  "art": "auf",
+  "x": 0.4
+ },
+ {
+  "seite": 5,
+  "t": 31.18,
+  "was": "Ungleichzeichen klappt auf",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 32.502,
+  "was": "Zeichen klappt zu",
+  "art": "klapp",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 33.12,
+  "bis": 33.87,
+  "was": "Fenster gehen nacheinander an",
+  "art": "klick",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 33.38,
+  "was": "Schild dreht sich auf OFFEN",
+  "art": "flattert",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 33.76,
+  "was": "Schild steht auf OFFEN",
+  "art": "glocke",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 34.337,
+  "bis": 35.187,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 5,
+  "t": 34.437,
+  "was": "Krankenhaus klappt mit dem Umblättern zu",
+  "art": "klapp",
+  "x": 0
+ },
+ {
+  "seite": 6,
+  "t": 35.012,
+  "bis": 36.08,
+  "was": "Müllwagen kommt",
+  "art": "faehrt",
+  "x": -0.4
+ },
+ {
+  "seite": 6,
+  "t": 36.08,
+  "was": "Müllwagen hält",
+  "art": "bremst",
+  "x": -0.2
+ },
+ {
+  "seite": 6,
+  "t": 36.32,
+  "was": "Greifer fasst die Tonne",
+  "art": "klick",
+  "x": -0.1
+ },
+ {
+  "seite": 6,
+  "t": 36.4,
+  "bis": 37.16,
+  "was": "Hebearm schwenkt die Tonne",
+  "art": "auf",
+  "x": -0.1
+ },
+ {
+  "seite": 6,
+  "t": 37.2,
+  "bis": 37.61,
+  "was": "Müll rutscht heraus",
+  "art": "rascheln",
+  "x": -0.1
+ },
+ {
+  "seite": 6,
+  "t": 37.22,
+  "bis": 37.82,
+  "was": "türkise Lasche wippt",
+  "art": "zug",
+  "x": -0.7
+ },
+ {
+  "seite": 6,
+  "t": 38.369,
+  "bis": 42.29,
+  "was": "Müllwagen rollt weiter",
+  "art": "faehrt",
+  "x": 0.1
+ },
+ {
+  "seite": 6,
+  "t": 40.72,
+  "was": "rote Lasche zuckt",
+  "art": "zug",
+  "x": 0.8
+ },
+ {
+  "seite": 6,
+  "t": 41.711,
+  "bis": 42.511,
+  "was": "rote Lasche nimmt den Asphalt mit",
+  "art": "zug_gross",
+  "x": 0.7
+ },
+ {
+  "seite": 6,
+  "t": 42.29,
+  "was": "Müllwagen bremst",
+  "art": "bremst",
+  "x": 0.2
+ },
+ {
+  "seite": 6,
+  "t": 42.65,
+  "was": "Vorderrad kippt ins Schlagloch",
+  "art": "klapp_gross",
+  "x": 0.3
+ },
+ {
+  "seite": 6,
+  "t": 43.07,
+  "was": "Leitkegel fällt um",
+  "art": "klick",
+  "x": 0.5
+ },
+ {
+  "seite": 6,
+  "t": 43.787,
+  "bis": 44.637,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 44.167,
+  "was": "Schule richtet sich auf",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 44.41,
+  "bis": 45.51,
+  "was": "Schulglocke läutet",
+  "art": "schulglocke",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 45.11,
+  "bis": 45.85,
+  "was": "Vorderwand öffnet sich wie zwei Flügeltüren",
+  "art": "auf_gross",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 45.77,
+  "was": "Kinder melden sich",
+  "art": "rascheln",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 46.09,
+  "was": "Lasche Länder zuckt",
+  "art": "zug",
+  "x": -0.7
+ },
+ {
+  "seite": 7,
+  "t": 46.57,
+  "was": "Lasche Gemeinden zuckt",
+  "art": "zug",
+  "x": 0.7
+ },
+ {
+  "seite": 7,
+  "t": 49.99,
+  "bis": 50.71,
+  "was": "beide Laschen werden herausgezogen",
+  "art": "zug_gross",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 50.01,
+  "was": "Kinder ducken sich",
+  "art": "rascheln",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 50.37,
+  "was": "Flügel schlagen zu",
+  "art": "klapp",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 50.945,
+  "was": "Schule klappt flach",
+  "art": "klapp_gross",
+  "x": 0
+ },
+ {
+  "seite": 7,
+  "t": 51.012,
+  "bis": 51.862,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 8,
+  "t": 52.3,
+  "bis": 53.2,
+  "was": "Lasche der Polizei wird gezogen",
+  "art": "zug",
+  "x": -0.4
+ },
+ {
+  "seite": 8,
+  "t": 53.06,
+  "was": "Polizeiwache klappt zu",
+  "art": "klapp",
+  "x": -0.35
+ },
+ {
+  "seite": 8,
+  "t": 53.78,
+  "bis": 54.78,
+  "was": "Lasche des Rathauses wird gezogen",
+  "art": "zug_gross",
+  "x": 0.1
+ },
+ {
+  "seite": 8,
+  "t": 54.45,
+  "was": "Zifferblatt springt heraus",
+  "art": "glocke",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 54.57,
+  "was": "Turm faltet sich, Stockwerk 1",
+  "art": "klapp",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 54.735,
+  "was": "Turm faltet sich, Stockwerk 2",
+  "art": "klapp",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 54.9,
+  "was": "Turm faltet sich, Stockwerk 3",
+  "art": "klapp",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 54.92,
+  "bis": 55.74,
+  "was": "Zifferblatt rollt über den Markt",
+  "art": "rad",
+  "x": -0.2
+ },
+ {
+  "seite": 8,
+  "t": 55.065,
+  "was": "Turm faltet sich, Stockwerk 4",
+  "art": "klapp",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 55.23,
+  "was": "Turm faltet sich, Stockwerk 5",
+  "art": "klapp",
+  "x": 0.15
+ },
+ {
+  "seite": 8,
+  "t": 55.88,
+  "was": "Rathaus klappt zu",
+  "art": "klapp_gross",
+  "x": 0.1
+ },
+ {
+  "seite": 8,
+  "t": 55.9,
+  "was": "Zifferblatt fällt um",
+  "art": "klapp",
+  "x": -0.45
+ },
+ {
+  "seite": 8,
+  "t": 56.187,
+  "bis": 57.087,
+  "was": "umblättern",
+  "art": "blaettern",
+  "x": 0
+ },
+ {
+  "seite": 9,
+  "t": 56.737,
+  "was": "Staatskasse klappt auf",
+  "art": "auf_gross",
+  "x": -0.1
+ },
+ {
+  "seite": 9,
+  "t": 57.3,
+  "bis": 61.26,
+  "was": "Münzstand sinkt",
+  "art": "muenzen",
+  "x": -0.1
+ },
+ {
+  "seite": 9,
+  "t": 59.66,
+  "was": "Tresortür geht auf",
+  "art": "klick",
+  "x": -0.1
+ },
+ {
+  "seite": 9,
+  "t": 60.04,
+  "bis": 61.22,
+  "was": "Letzte Münze rollt",
+  "art": "muenze",
+  "x": 0
+ },
+ {
+  "seite": 9,
+  "t": 60.21,
+  "was": "Blatt 1. Monat",
+  "art": "flattert",
+  "x": 0.5
+ },
+ {
+  "seite": 9,
+  "t": 60.61,
+  "was": "Blatt 2. Monat",
+  "art": "flattert",
+  "x": 0.5
+ },
+ {
+  "seite": 9,
+  "t": 61.58,
+  "was": "Münze fällt um",
+  "art": "muenze",
+  "x": 0.2
+ },
+ {
+  "seite": 1,
+  "t": 63.272,
+  "was": "krankenhaus richtet sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 63.942,
+  "was": "schule richtet sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 64.302,
+  "was": "feuerwehr richtet sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 64.662,
+  "was": "polizei richtet sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 65.022,
+  "was": "rathaus richtet sich auf",
+  "art": "auf",
+  "x": 0
+ },
+ {
+  "seite": 1,
+  "t": 65.672,
+  "was": "theater richtet sich auf",
+  "art": "auf_gross",
+  "x": 0
+ }
+]
