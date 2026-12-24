@@ -294,7 +294,7 @@ def druecker(add, a, b, weg, t0, dauer, fps=50):
     o = schieber(add, a, b, weg, t0, dauer, fps); o.rigid_body.collision_collections = [i in (0, 2, 3, 4) for i in range(20)]; return o
 KISTEN = (((-11.9, -8.55, 0), (-8.35, -6.65, 1.40)), ((-8.35, -8.55, 0), (-7.1, -6.65, .92)), ((2.25, -11.85, 0), (5.75, -9.95, 1.40)), ((.85, -11.85, 0), (2.25, -9.95, .92)), ((-13.6, -5.5, 0), (-13.4, -5.3, 5)), ((13.4, -5.5, 0), (13.6, -5.3, 5)), ((-12.15, -1.35, 0), (-10.25, -.78, .86)), ((-10.15, -1.35, 0), (-9.65, -.78, .95)),
     ((TURM[0] - .66, TURM[1] - .66, 0), (TURM[0] + .66, TURM[1] + .66, 2.6)), ((TURM[0] - .28, TURM[1] - 2.75, 0), (TURM[0] + .28, TURM[1] - .66, .75))) + tuple(((x - .10, y - .10, 0), (x + .10, y + .10, 1.0)) for x, y in STIFTE) + tuple(((RAD[0] + i * .9 - .10, RAD[1] - .85, 0), (RAD[0] + i * .9 + .26, RAD[1] + .85, .95)) for i in (0, 1, 3))
-PHYSIK = dict(bilder=230, kleber=.6, halt=1.3, schwach=1.2, trenn=trenn, hilfe=lambda add: [druecker(add, (X0 + .5, Y0 + D_ + .01, ZS + .3), (X1 - .5, Y0 + D_ + .06, ZD - .3), (0, -.75, 0), .10, .34)], kisten=KISTEN)
+PHYSIK = dict(bilder=440, kleber=.6, halt=1.3, schwach=1.2, trenn=trenn, hilfe=lambda add: [druecker(add, (X0 + .5, Y0 + D_ + .01, ZS + .3), (X1 - .5, Y0 + D_ + .06, ZD - .3), (0, -.75, 0), .10, .34)], kisten=KISTEN)
 LICHT_AUS = 2.2
 KAMERA = dict(ziel=(0.2, 3.2, 5.1), azimut=-30, hoehe=23, weite=22.5)
 STAUB = dict(anzahl=240, gr=1.15, kraft=.24)

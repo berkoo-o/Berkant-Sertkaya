@@ -398,7 +398,7 @@ def autokisten(x, y, i, d):
     """parkendes Auto als drei Kisten (Haube, Fahrgastzelle, Heck), damit nichts über Haube oder Heck in der Luft liegt"""
     L_, B, H, hv, hh, gu, (g0, g1, g2, g3), he = AUTO[AUTOS[i][1]]; a, b = (g0 + g1) / 2, (g2 + g3) / 2; return [((x - d * p, y - B / 2, 0), (x - d * q, y + B / 2, h - .06)) for p, q, h in ((-L_ / 2, a, hh), (a, b, H), (b, L_ / 2, max(he, .5)))]
 def klotz(x, y, r, h): return ((x - r, y - r, 0), (x + r, y + r, h))
-PHYSIK = dict(bilder=235, kleber=.85, halt=1.5, schwach=1.0, trenn=getrennt, hilfe=hilfe, kisten=(((RX0 - .02, RY0 - .05, 0), (RX1, RY1, RZ + .5)), ((RX0 - .15, -1.5, RZ + .5), (RX0 + .02, Y1 + .5, 14.)), *wagenkisten(), *(k for w in WAGEN for k in autokisten(*w)), klotz(.2, -13., .11, 5.), klotz(-13.5, -5.4, .1, 5.), klotz(13.5, -5.4, .1, 5.), ((-8.3, .2, 0), (-6.1, 2.8, 1.5)), klotz(-7., -4.9, .2, .85),
+PHYSIK = dict(bilder=440, kleber=.85, halt=1.5, schwach=1.0, trenn=getrennt, hilfe=hilfe, kisten=(((RX0 - .02, RY0 - .05, 0), (RX1, RY1, RZ + .5)), ((RX0 - .15, -1.5, RZ + .5), (RX0 + .02, Y1 + .5, 14.)), *wagenkisten(), *(k for w in WAGEN for k in autokisten(*w)), klotz(.2, -13., .11, 5.), klotz(-13.5, -5.4, .1, 5.), klotz(13.5, -5.4, .1, 5.), ((-8.3, .2, 0), (-6.1, 2.8, 1.5)), klotz(-7., -4.9, .2, .85),
     ((TX0 - .3, -.42, 0), (X0 - .25, -.02, .50)), ((TX0 - .75, -.42, 0), (TX0 - .35, TY1 + .4, .50)), ((-12.12, -1.34, 0), (-10.28, -.88, .47)), ((-12.12, -.88, 0), (-10.28, -.78, .9)), klotz(-9.9, -1.05, .27, .95), ((6.33, -.08, 2.5), (7.82, RY0, 2.95)), klotz(6.32, .72, .33, 1.05), *(klotz(x, y, .07, .82) for x in (-5.95, 5.95) for y in (-5.2, -3.2))))
 LICHT_AUS = 1.75
 KAMERA = dict(ziel=(2.0, 3.0, 5.2), azimut=-30, hoehe=23, weite=25.)
