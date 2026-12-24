@@ -21,6 +21,14 @@ SEG = ((XA, QA), (QB, XB))                                   # Gehwege links und
 def abdruck(mod): return hashlib.md5(b''.join(open(os.path.join(HIER, f), 'rb').read() for f in ('stk.py', 'netzbau.py', mod + '.py'))).hexdigest()[:10]
 def zelle(name): c, r = PLATZ[name]; return Vector((c * PX, r * PY, 0))
 
+class StaubS(Staub):
+    """wie Staub, setzt aber nur, was sich ändert (sonst prüft Blender in jedem Bild über tausend unsichtbare Flächen neu)"""
+    def pose(s, f, cam):
+        for o, f0, p, v, r, ro, dau in s.P:
+            u = (f - f0) / s.fps; k = u / dau; aus = u < 0 or k >= 1
+            if o.hide_render != aus: o.hide_render = aus
+            if aus: continue
+            q = 1 - math.exp(-1.9 * u); o.location = p + v * q + Vector((0, 0, .2 + 1.7 * q)); g = r * (.55 + 1.9 * q); o.scale = (g, g, g); o.color = (1, 1, 1, s.kraft * ss(0, .12, u) * (1 - ss(.25, 1, k))); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = cam.rotation_quaternion @ Euler((0, 0, ro + .25 * u)).to_quaternion()
 class Stadt:
     def __init__(s, namen=tuple(PLATZ), nachbarn=True, gras=True, loch=False):
         s.loch = loch
@@ -35,7 +43,7 @@ class Stadt:
         if g != 'krankenhaus':
             if not os.path.exists(f): raise SystemExit(f'Einsturz von {g} fehlt: erst python zeig.py g_{g} <ordner> 270 1 1.0')
             X = np.load(f)['x']; bpy.context.view_layer.update(); ab = max(np.linalg.norm(np.array(o['heim'][:]) - X[0, i, :3]) for i, o in enumerate(H.teile)); assert X.shape[1] == len(H.teile) and ab < .05, f'{g}: Lagen passen nicht ({ab:.3f} m)'
-        G.umfeld(); s.st[g] = Staub(H, X, **getattr(G, 'STAUB', {})) if X is not None else None; s.kr[g] = Kruemel(H, X, **getattr(G, 'KRUEMEL', {})) if X is not None else None
+        G.umfeld(); s.st[g] = StaubS(H, X, **getattr(G, 'STAUB', {})) if X is not None else None; s.kr[g] = Kruemel(H, X, **getattr(G, 'KRUEMEL', {})) if X is not None else None
         E = bpy.data.objects.new('zelle_' + g, None); link(E); E.location = zelle(g); neu = [o for o in bpy.data.objects if o not in vorher and o is not E]; s.leute[g] = [o for o in neu if o.name.startswith('mensch') and o.location.y > -12]
         for o in neu:
             if o.parent is None: o.parent = E
@@ -112,22 +120,29 @@ class Stadt:
         fest(n); la = s._laterne(); B = s._baeume()
         for k in range(REIHEN): o = link(bpy.data.objects.new('laterne', la)); o.location = (WA + .5, k * PY + 6.5, 0); o.rotation_euler = (0, 0, math.pi / 2); o = link(bpy.data.objects.new('laterne', la)); o.location = (WB - .5, k * PY + 12., 0); o.rotation_euler = (0, 0, -math.pi / 2)
         # Bäume auf dem Streifen zwischen den Reihen und am Rand
-        W = [(-15.5, 15.6, 1, .72), (-6., 15.2, 0, .70), (4., 15.8, 1, .78), (10.8, 15., 2, .62), (25.5, 15.3, 2, .62), (32.5, 15.8, 1, .74), (41.5, 15.2, 0, .7), (51.5, 15.6, 1, .76)]
-        for k in range(REIHEN - 1): [kopie(B[i], (x + r.uniform(-.8, .8), y + k * PY, -.03), r.random() * TAU, q, name='baum') for x, y, i, q in W]
+        W = [(-15.5, 15.6, 1, .72), (-6., 15.2, 0, .70), (4., 15.8, 1, .78), (25.5, 15.3, 2, .62), (32.5, 15.8, 1, .74), (41.5, 15.2, 0, .7), (51.5, 15.6, 1, .76)]
+        for k in range(REIHEN - 1): [kopie(B[i], (x + r.uniform(-.8, .8), y + k * PY, -.03), r.random() * TAU, q, name='baum') for x, y, i, q in W if not (k == 1 and -9 < x < 13)]          # frei: Blick auf Müllwagen und Loch
         y = (REIHEN - 1) * PY
         for x, yy, i, q in ((-14., 15., 2, 1.), (-3., 17., 0, .9), (8., 15.5, 1, 1.), (27., 15., 0, 1.), (38., 17.5, 2, 1.), (50., 15., 1, 1.05), (-17., 27., 1, 1.1), (11., 30., 0, 1.1), (26., 31., 2, 1.), (52., 29., 0, 1.1)): kopie(B[i], (x, y + yy, -.03), r.random() * TAU, q, name='baum')
         if gras:
-            h_ = bpy.data.materials['halm']; Q = [buschel_netz(i, 14, .17, h_) for i in range(3)]; GR = [[], [], []]
+            import park; h_ = bpy.data.materials['halm']; Q = [buschel_netz(i, 14, .17, h_) for i in range(3)]; GR = [[], [], []]
             F = [(XA, px0, YA, -15., 6.), (px1, XB, YA, -15., 6.), (px0, px1, YA, py0, 6.)] + [(a, b, k * PY, k * PY + (17. if k < REIHEN - 1 else 26.), 5.) for k in range(REIHEN) for a, b in ((XA, WA), (WB, XB))]
             for a, b, c, d, dichte in F:
                 for _ in range(int((b - a) * (d - c) * dichte)):
                     x, y_ = r.uniform(a + .1, b - .1), r.uniform(c + .06, d - .06)
-                    if not any(q0 - .05 < x < q1 + .05 and q2 - .05 < y_ < q3 + .05 for q0, q1, q2, q3 in s.frei): GR[r.randrange(3)].append((x, y_, -.03, r.random() * TAU, r.uniform(.7, 1.35)))
+                    if not any(q0 - .05 < x < q1 + .05 and q2 - .05 < y_ < q3 + .05 for q0, q1, q2, q3 in s.frei) and not park.belegt(x, y_): GR[r.randrange(3)].append((x, y_, -.03, r.random() * TAU, r.uniform(.7, 1.35)))
             [streuen(f'gras{i}', Q[i], GR[i]) for i in range(3)]
         if nachbarn:
             T1, T2 = ziegelton('#97573f'), ziegelton('#6a554c', .22)
             for i, a in enumerate(((-10., 22., 11., 9., 3, 4.2, klinker('#9c5a42', '#7d4433'), T2), (4., 21., 10.5, 9., 2, 4.4, putz('#e2d7c0'), T1), (30., 21., 11., 9., 3, 4., putz('#b9c3b2'), T2), (45., 22., 11., 9., 2, 4.4, putz('#c98f74'), T1))): nachbarhaus(a[0], a[1] + (REIHEN - 1) * PY, *a[2:], seed=i + 3, art=i % 2)
     # ---------- Bewegung ----------
+    def giessen(s):
+        """erst aufrufen, wenn alle Bausteine stehen: fasst die Stücke jedes Hauses zu wenigen Netzen zusammen (guss.py). Danach gibt es S.H[g].teile nicht mehr"""
+        from guss import Guss
+        s.guss = {g: Guss(s.H[g], s.E[g]) for g in s.G if s.X[g] is not None}; print('Guss (Stücke zusammengefasst, einzeln geblieben, Eckpunkte):', {g: q.zahl for g, q in s.guss.items()}, flush=True)
+    def _lage(s, g, tau):
+        if hasattr(s, 'guss'): s.guss[g].stelle(s.X[g], tau * 50)
+        else: stellen(s.H[g], s.X[g], tau * 50)
     def pose(s, t, cam):
         """ganze Stadt zur Videozeit t (zeit.py): Einstürze samt Halt, Zeitlupe und Rückwärtslauf; Staub und Krümel laufen in Videozeit weiter, auch wenn der Einsturz gerade hält"""
         import zeit
@@ -135,8 +150,8 @@ class Stadt:
             if s.X[g] is None: continue
             k = zeit.KARTE[g]; tau = k(t); H = s.H[g]
             if s.tau[g] != tau:
-                s.tau[g] = tau; stellen(H, s.X[g], tau * 50); G = s.G[g]; innenlicht(H, tau, getattr(G, 'LICHT_AUS', 1.), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.))
-            [setattr(o, 'hide_render', t > k.P[0][0] - 1.2 and t < k.z[1]) for o in s.leute[g]]          # vor dem Einsturz ist der Platz leer (die Kamera schaut dann noch nicht hin)
+                s.tau[g] = tau; s._lage(g, tau); G = s.G[g]; innenlicht(H, tau, getattr(G, 'LICHT_AUS', 1.), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.))
+            if s.leute[g]: [setattr(o, 'hide_render', True) for o in s.leute[g]]; s.leute[g] = []          # vor Häusern, die einstürzen, steht niemand; die Leute in Bewegung baut verkehr.py
             K, D = s.kr[g], s.st[g]
             if not hasattr(K, 'geb'): K.geb = np.array([k.geburt(q) for q in K.t0]); K.alt = K.t0; D.geb = [k.geburt(q[1] / 50) for q in D.P]
             if k.rueckwaerts(t): K.t0 = K.alt; K.pose(tau * 50); D.pose(-1e3, cam)          # rückwärts: Krümel fliegen auf ihren Bahnen zurück, kein Staub
@@ -145,7 +160,7 @@ class Stadt:
     def stelle(s, g, tau, cam):
         """tau = Sekunden nach Beginn des Einsturzes; ändert nur etwas, wenn sich tau geändert hat"""
         if s.X[g] is None or s.tau[g] == tau: return
-        s.tau[g] = tau; f = max(0., tau) * 50; stellen(s.H[g], s.X[g], f); s.st[g].pose(f if tau > 0 else -1e3, cam); s.kr[g].pose(f); G = s.G[g]
+        s.tau[g] = tau; f = max(0., tau) * 50; s._lage(g, max(0., tau)); s.st[g].pose(f if tau > 0 else -1e3, cam); s.kr[g].pose(f); G = s.G[g]
         innenlicht(s.H[g], tau, getattr(G, 'LICHT_AUS', 1.), getattr(G, 'LICHT_DAUER', .4), getattr(G, 'LICHT_REST', 0.)); [setattr(o, 'hide_render', tau > 0) for o in s.leute[g]]
 
 def blick(cam, ziel, azimut=-30., hoehe=23., weite=24., abstand=110., fokus=None, blende=.05, roll=0.):

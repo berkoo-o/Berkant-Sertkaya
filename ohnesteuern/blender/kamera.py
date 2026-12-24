@@ -8,13 +8,12 @@ from zeit import B, E, L
 def punkte():
     R = Z.KARTE; f0 = R['feuerwehr'].P[0][0]; s0 = R['schule'].P[0][0]; h0 = R['rathaus'].P[0][0]; p0 = R['polizei'].P[0][0]
     return [
-        (0., 15.5, 3., 3.5, -26., 29., 50., 62.),                                   # Totale, gleitet schon auf das Theater zu
+        (0., 17.4, 1., 3.6, -26., 28.5, 53., 62.),                                  # Totale mit Theater, Rathaus und Staatskasse, gleitet schon auf das Theater zu
         (E('steuer') - .25, 5.0, -1., 4.6, -23., 23.5, 29., 78.),                   # Schauseite schlägt auf
         (E('frage') - .95, 2.4, -2.2, 3.9, -22., 22., 24., 93.),                     # heiles Kassenhäuschen im Fenster
-        (B('lohn') + 1.15, 11.2, -28.6, 2.7, -30., 20., 12.4, 110.),
-        (E('lohn') - .25, 11.4, -28.8, 2.7, -29., 19.5, 11.4, 110.),
-        (B('kasse') + .45, 17.6, -25.5, 4.9, -29., 21., 17.8, 110.),
-        (E('kasse') - .45, 17.3, -25.0, 5.0, -28., 21.5, 17.8, 110.),
+        (B('lohn') + 1.15, 10.85, -28.9, 2.55, -30., 20., 9.6, 110.),
+        (E('lohn') + .20, 11.0, -29.0, 2.6, -30., 20., 8.9, 110.),
+        (B('kasse') + 1.05, 17.6, -25.4, 4.9, -28.5, 21., 17.8, 110.),
         (B('theater') + 1.35, .1, 3.0, 5.4, -22., 21., 22.6, 110.),
         (E('theater') + .20, -.2, 3.4, 5.2, -20., 22., 20.6, 110.),
         (f0 - .55, 1.8, 35., 5.6, -30., 23., 25.6, 110.),
@@ -26,7 +25,7 @@ def punkte():
         (B('muell') + 1.2, -3.0, 58.0, 3.4, -30., 25., 20., 110.),                  # dem Müllwagen nach
         (E('muell') - .3, 7.0, 56.4, 2.8, -30., 25.5, 19., 110.),
         (Z.STRASSE - .15, 13.6, 55.4, 2.0, -31., 27., 19.4, 110.),
-        (E('strasse') - .15, 15.6, 55.2, 1.5, -32., 29., 17.6, 110.),
+        (E('strasse') - .15, 16.4, 55.2, 1.5, -32., 29., 17.6, 110.),
         (s0 + .75, 36.0, 67.0, 5.3, -30., 23., 23.2, 110.),
         (E('schule') - .1, 36.3, 67.2, 4.9, -29., 23.5, 21.6, 110.),
         (p0 + 1.75, 35.6, 23., 5.4, -30., 23., 32., 110.),                          # Polizei (hinten) und Rathaus (vorn) in einem Bild: erst fällt der Mast, dann ohne Sprung nach vorn zum Uhrturm
@@ -35,8 +34,8 @@ def punkte():
         (E('rathaus') + .85, 35.9, 2.8, 5.6, -29., 23.5, 23.4, 110.),
         (B('antwort') + 1.9, 17.9, -25.6, 5.0, -30., 21., 17.8, 110.),
         (E('antwort') + .15, 17.9, -25.4, 4.8, -31., 21.5, 16.6, 105.),
-        (B('welches') + 1.9, 18.6, 2., 4.2, -33., 31., 58., 66.),
-        (L - .9, 16.8, 4., 3.8, -28.4, 30., 53.4, 63.)]
+        (B('welches') + 1.9, 18.6, 1., 4.2, -32., 30.5, 60., 66.),
+        (L - .9, 18.0, 1.4, 3.9, -28.2, 29.4, 56.4, 63.)]
 def _um(p): return (p[0], p[1], p[2], p[3], p[4], p[5], math.log(p[6]), math.log(p[7]))
 P = [_um(p) for p in punkte()]; assert all(a[0] < b[0] for a, b in zip(P, P[1:])), [(round(a[0], 2), round(b[0], 2)) for a, b in zip(P, P[1:]) if a[0] >= b[0]]
 def _rund(i): n = len(P); k, j = divmod(i, n); return (P[j][0] + k * L,) + P[j][1:]
@@ -60,7 +59,7 @@ def werte(t):
     return (v[0], v[1], v[2]), v[3], v[4], math.exp(v[5]), math.exp(v[6])
 def stelle(cam, t):
     from stadt import blick
-    z, az, ho, w, d = werte(t); blick(cam, z, az, ho, w, d, blende=.05 * (110. / d) ** 2.6)
+    z, az, ho, w, d = werte(t); blick(cam, z, az, ho, w, d, blende=.05 * (110. / d) ** 5)          # Totale fast durchgehend scharf, Tele mit geringer Tiefenschärfe
 if __name__ == '__main__':
     n = 0; alt = None
     for j in range(int(L * 4) + 1):
