@@ -34,4 +34,4 @@ else:
     a, b = int(sys.argv[6]), int(sys.argv[7]); st = int(sys.argv[8]) if len(sys.argv) > 8 else 1; todo = [f for f in range(a, b, st) if not (os.path.exists(os.path.join(out, f'f{f:04d}.png')) and os.path.getsize(os.path.join(out, f'f{f:04d}.png')) > 5000)]
     if todo:
         bake(todo[0], todo[-1]); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
-        for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); print('F', f, round(render(os.path.join(out, f'f{f:04d}.png')), 1), flush=True)
+        for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); getattr(pose, 'netz', None) and pose.netz(f / FPS); print('F', f, round(render(os.path.join(out, f'f{f:04d}.png')), 1), flush=True)

@@ -1,83 +1,141 @@
-# Geräusche „Superwahljahr 2027: Welcher Chefsessel wackelt?“
+# Geräusche „Superwahljahr 2027: Wohnst du in einem dieser fünf Länder?“
 
-Mischung mit `python3 superwahljahr/audio_superwahljahr.py` (mit `-v` samt Prüfwerten und Ablaufplan), Zeiten aus `blender/plan.py`. Ausgabe `mix_superwahljahr_music.flac` und `mix_superwahljahr_fx.flac`: Stereo, 48 kHz, 24 Bit, 3.351.273 Samples (69,818 s = 32 Takte bei 110 BPM), −14 LUFS, Spitzen −1,7 dBTP. Alles liegt auf einem Ringpuffer für die nahtlose Schleife.
+Stand: 24.12.2026. Mischung mit `python3 superwahljahr/audio_superwahljahr.py` (mit `-v` samt Prüfwerten und Ablaufplan). Ausgabe `mix_superwahljahr_music.flac` (mit Musik) und `mix_superwahljahr_nomusic.flac` (nur Stimme und Geräusche): Stereo, 48 kHz, 24 Bit, 3.769.920 Samples (78,54 s), −14 LUFS, Spitzen −1,5 dBTP. Alles liegt auf einem Ringpuffer für die nahtlose Schleife. `mix_superwahljahr_fx.flac` gehört noch zur verworfenen Fassung mit Säge und Stuhl.
 
-**Musik:** „Displaced“ (Robert Ruth, Epidemic Sound, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9), Takte 24 bis 55 der Aufnahme. Der erste Takt ist noch zurückhaltend und lässt dem Bruch Platz, der Beat setzt bei 2,18 s mit der auffahrenden Kamera ein. Die Naht liegt genau auf der Eins; überblendet wird nur in den letzten 50 ms. Über 250 Hz liegt die Musik 22 dB unter der Stimme, Sub-Bass abgesenkt, sanftes Ducking.
+**Musik:** „Displaced“ (Robert Ruth, Epidemic Sound, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9), Takte 20 bis 55 der Aufnahme. Die ersten fünf Takte sind ruhig und lassen den Einschlägen Platz, der volle Beat setzt genau bei 10,91 s ein („Hier ist das Superwahljahr als Rangliste“). Die Naht liegt auf der Eins; überblendet wird nur in den letzten 50 ms, die 36 Takte sind um 0,007 % gestaucht. Über 250 Hz liegt die Musik 22 dB unter der Stimme, Sub-Bass abgesenkt, sanftes Ducking.
 
-**Alle Geräusche sind als Aufnahmen geführt, keines ist mit KI erzeugt oder selbst synthetisiert** (nur `boom` ist ein gestalteter tiefer Schlag von Epidemic). Die Dateien kommen nicht ins Repository.
+**Alle Geräusche sind als Aufnahmen geführt, keines ist mit KI erzeugt oder selbst synthetisiert** (`boom`, `pop` und `whoosh` sind gestaltete Klänge von Epidemic). Die Dateien liegen nur lokal in den `sfx/`-Ordnern und kommen nicht ins Repository.
 
 ## Quellen
 
-Soundza: kommerziell nutzbar, ohne Namensnennung ([Lizenz](https://soundza.com/license)). Eigene Dateien in `superwahljahr/sfx/soundza/`.
+Soundza: kommerziell nutzbar, ohne Namensnennung ([Lizenz](https://soundza.com/license)). Epidemic Sound: Abo des Nutzers. Wo keine ID steht, ist sie in den älteren SOUNDS.md nicht vermerkt.
 
-| Datei | Aufnahme | ID | Lizenz | Einsatz |
-|---|---|---|---|---|
-| `saege_c.wav` | Soundza, [Handsaw](https://soundza.com/sound/handsaw) | cmv5o1bxk02gv06l4fwivj3ou | Soundza Standard | Sägezüge (Grundklang), einzeln geschnitten, ein Zug je 0,30 s |
-| `saege_a.wav` | Soundza, [Hand Saw Cutting Wood](https://soundza.com/sound/hand-saw-cutting-wood) | cmukdgurwovup0pf0db8ko9pc | Soundza Standard | hohler Holzton unter jedem Hinzug |
-| `krach.wav` | Soundza, [Break Crack Door](https://soundza.com/sound/break-crack-door) | cmsf4rge3001004jlkunwstcy | Soundza Standard | Bein bricht (0,62 s), Knacken in Bremen (54,26 s) |
-| `bruch.wav` | Soundza, [Breaking 3](https://soundza.com/sound/breaking-3) | cmv5o3mqs02ly06l4l5x8ufyv | Soundza Standard | helles Splittern zu beiden Brüchen |
-| `kiste.wav` | Soundza, [Wooden Crate Breaking](https://soundza.com/sound/wooden-crate-breaking) | cmx89rsdrztacax3ujetm5x1n | Soundza Standard | Fasern reißen nach |
-| `einsturz.wav` | Soundza, [Wood Collapse](https://soundza.com/sound/wood-collapse) | cmvou5h3yg55w6ppejz8q7277 | Soundza Standard | Sessel schlägt auf, Holz poltert (Original-Aufnahme, nicht die KI-Varianten) |
-| `stuhl_knarzt.wav` | Soundza, [Chair Creak Tension](https://soundza.com/sound/chair-creak-tension) | cmx5oecv7hkcq4l18y4pbd57i | Soundza Standard | Knarzen beim Schaukeln, NW, SL, NI |
-| `diele.wav` | Soundza, [Floor Creak 3](https://soundza.com/sound/floor-creak-3) | cmwx9eplk00ee08jpgiz2fhnk | Soundza Standard | Knarzen SL, Ächzen in Bremen |
-| `stuhl_schieben.wav` | Soundza, [Chair Scrape Drag 5](https://soundza.com/sound/chair-scrape-drag-5) | cmv5swogr00qm06l6pes9o1jw | Soundza Standard | grauer Sessel rückt heran |
-| `papier.wav` | Soundza, [Paper Rustle Slide](https://soundza.com/sound/paper-rustle-slide) | cmukby4jej1z2td8905bzxb8b | Soundza Standard | Geldbündel gleitet heran |
-| `nichtwaehlen/sfx/soundza/holzfall.wav` | Soundza, [Wooden Impact Fall](https://soundza.com/sound/wooden-impact-fall) | cmx89m18tb6y6nb4cfq27ui6l | Soundza Standard | Aufprall, Schaukeln, Säulen, Tritt (SH), Wackeln (NI), 22 Kugeln im Bundesrat, Klappern bei der Frage |
-| `abschiebung/sfx/soundza-traditional-rubber-stamp.wav` | Soundza, [Traditional Rubber Stamp](https://soundza.com/sound/traditional-rubber-stamp) | cmx5g971ltoy19fj3co7f20kf | Soundza Standard | Stempel „gestoppt“ |
-| `wirecard/sfx/epidemic/boom.48k.wav` | Epidemic Sound, Designed Boom | 2f0a40ab-f23a-4927-a911-1d70459d52e7 | Epidemic Sound (Abo des Nutzers) | tiefer Schlag unter Bruch, Aufprall, Tritt, Stempel |
-| `wirecard/sfx/epidemic/whoosh.48k.wav` | Epidemic Sound, vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | Epidemic Sound (Abo des Nutzers) | Kamerafahrten |
-| `wirecard/sfx/epidemic/music_displaced.48k.wav` | Epidemic Sound, Displaced – Robert Ruth | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | Epidemic Sound (Abo des Nutzers) | Musik |
+| Datei | Aufnahme | ID | Einsatz |
+|---|---|---|---|
+| `konto/sfx/cabinet` | Soundza, [Cabinet Door Close](https://soundza.com/sound/cabinet-door-close) | – | Einschlag Nordrhein-Westfalen und Schleswig-Holstein, Schlag in Bremen |
+| `konto/sfx/door` | Soundza, [Door Closing](https://soundza.com/sound/door-closing) | – | Einschlag Niedersachsen, Säule sackt ab |
+| `konto/sfx/roll` | Soundza, [Glass Bottle Rolling on Wood](https://soundza.com/sound/glass-bottle-rolling-on-wood) | cmvr5jgjnss782qqmd8u45xrd | 22 Kugeln, roter Faden |
+| `nichtwaehlen/sfx/soundza/holzfall.wav` | Soundza, [Wooden Impact Fall](https://soundza.com/sound/wooden-impact-fall) | cmx89m18tb6y6nb4cfq27ui6l | Einschlag Saarland |
+| `nichtwaehlen/sfx/soundza/zaehler.wav` | Soundza, [Tally Counter Clicks](https://soundza.com/sound/tally-counter-clicks) | cmx5gtunaxz8dj8bmdfzwyid5 | Rollenzähler |
+| `krieg/sfx/gully.wav` | Soundza, [Manhole Open](https://soundza.com/sound/manhole-open) | – | Schaben im Schacht, Stein- und Mechanik-Anteil, graue Säule |
+| `krieg/sfx/steine.wav` | Soundza, [Rock Debris Crash](https://soundza.com/sound/rock-debris-crash) | – | Stein-Anteil, rieselnde Bröckchen |
+| `krieg/sfx/ball.wav` | Soundza, [Basketball Bounce Short](https://soundza.com/sound/basketball-bounce-short) | – | trockener tiefer Kern der Einschläge und des Plopps |
+| `boeller/sfx/soundza/stiefel.wav` | Soundza | cmv5mxljc00go06l495su9pit | weiche Anschläge (Säulen, Zählwerk, Bühne, Blöcke am Schluss) |
+| `boeller/sfx/soundza/vantuer.wav` | Soundza, Van Sliding Door | cmwe8yu1dg1h7n7yrrwp7f1er | sanftes Gleiten (Säulen, Zählwerk, Bühne, Geld, Blöcke am Schluss) |
+| `kennzeichen/sfx/paper` | Soundza, [Rustling Paper](https://soundza.com/sound/rustling-paper) | – | Kalenderblätter |
+| `kennzeichen/sfx/cloth` | Soundza, [Fast Cloth Whoosh](https://soundza.com/sound/fast-cloth-whoosh) | – | Luftzug vor den Einschlägen und dem Stempel (rückwärts) |
+| `kennzeichen/sfx/rev_cymbal` | Soundza, [High Reversed Crash Cymbal](https://soundza.com/sound/high-reversed-crash-cymbal) | – | Spannung in Bremen |
+| `kennzeichen/sfx/press` | Soundza, [Mechanical Hydraulic Loop](https://soundza.com/sound/mechanical-hydraulic-loop) | – | tiefes Brummen unter Säulen und Bühne |
+| `superwahljahr/sfx/soundza/papier.wav` | Soundza, [Paper Rustle Slide](https://soundza.com/sound/paper-rustle-slide) | cmukby4jej1z2td8905bzxb8b | Dokument gleitet aus dem Schlitz |
+| `abschiebung/sfx/soundza-traditional-rubber-stamp.wav` | Soundza, [Traditional Rubber Stamp](https://soundza.com/sound/traditional-rubber-stamp) | cmx5g971ltoy19fj3co7f20kf | Stempel „GESTOPPT“ |
+| `israel/sfx/epidemic/stamp` | Epidemic Sound, Stempel | – | Stecknadeln, Aufsetzen der Kalenderblätter, Stempel |
+| `wirecard/sfx/epidemic/safe_close` | Epidemic Sound, Safe, Small, Desktop, Close Then Lock | ddb3d876-dd6b-4473-b226-f202eb2b4d3e | Wappen, Kalender, Maßlehre, Zähler (feine Metallklicks) |
+| `wirecard/sfx/epidemic/boom` | Epidemic Sound, Designed Boom | 2f0a40ab-f23a-4927-a911-1d70459d52e7 | tiefer Schlag unter Einschlägen, Bremen, Stempel |
+| `wirecard/sfx/epidemic/pop` | Epidemic Sound, Pops | ae397789-f558-4e6f-975b-d9aed7258bee | Bremen springt heraus, Blase „Folgen“ |
+| `wirecard/sfx/epidemic/whoosh` | Epidemic Sound, vom Nutzer geliefert (`paket-test/sfx_epidemic/whoosh.mp3`) | – | Kamerafahrten |
+| `wirecard/sfx/epidemic/music_displaced` | Epidemic Sound, Displaced – Robert Ruth | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | Musik |
 
 ## Ablaufplan
 
-Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück). Der Ausschnitt beginnt je nach Aufnahme kurz vor dem Schlag, damit die lauteste Stelle genau auf dem Bild sitzt.
+Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück; bei `boom` über das ganze Band, sonst 200 bis 8.000 Hz).
 
-| Beginn (s) | Bild | Datei | Pegel (dB) |
+| Zeit (s) | Bild | Datei | Pegel (dB) |
 |---|---|---|---|
-| 0.00 | die letzten zwei Sägezüge (0,00 und 0,30 s) | saege_c + saege_a | -4.0 |
-| 0.61 | Bein bricht: trockener Holzkrach | krach | +2.0 |
-| 0.62 | … dazu helles Splittern | bruch | -1.0 |
-| 0.62 | … tiefer Schlag | boom | +1.5 |
-| 0.68 | … Fasern reißen nach | kiste | -8.0 |
-| 0.82 | Sessel schlägt auf, Holz poltert | einsturz | -5.0 |
-| 0.89 | … harter Aufprall | holzfall | +0.0 |
-| 0.90 | … tiefer Schlag | boom | +2.5 |
-| 1.41 | Sessel springt nach und schlägt wieder auf | holzfall | -5.0 |
-| 1.50 | leises Knarzen beim Schaukeln | stuhl_knarzt | -13.0 |
-| 1.68 | Kamera fährt auf (1,6 bis 3,2 s) | whoosh | -8.5 |
-| 1.79 | Sessel springt nach und schlägt wieder auf | holzfall | -9.0 |
-| 2.04 | Sessel springt nach und schlägt wieder auf | holzfall | -13.5 |
-| 2.22 | … zweiter, hellerer Schwung | whoosh | -13.0 |
-| 11.95 | Fahrt zu Schleswig-Holstein | whoosh | -17.0 |
-| 16.52 | Säulen SH haben ihre Höhe (leiser Vorschlag 0,22 s davor) | holzfall | -13.5 |
-| 18.41 | SH: Sessel steht, fester dumpfer Tritt | holzfall | -5.0 |
-| 19.95 | Fahrt zu Nordrhein-Westfalen | whoosh | -17.0 |
-| 24.72 | Säulen NW haben ihre Höhe (leiser Vorschlag 0,22 s davor) | holzfall | -13.5 |
-| 25.68 | NW: kurzes Knarzen | stuhl_knarzt | -9.0 |
-| 28.25 | Fahrt zu Saarland | whoosh | -17.0 |
-| 32.82 | Säulen SL haben ihre Höhe (leiser Vorschlag 0,22 s davor) | holzfall | -13.5 |
-| 34.20 | SL: Knarzen | diele | -8.0 |
-| 36.20 | grauer Sessel wird herangeschoben | stuhl_schieben | -9.0 |
-| 37.25 | … steht | holzfall | -13.0 |
-| 38.15 | Fahrt zu Niedersachsen | whoosh | -17.0 |
-| 42.74 | Säulen NI haben ihre Höhe (leiser Vorschlag 0,22 s davor) | holzfall | -13.5 |
-| 43.85 | NI: Sessel wackelt | holzfall | -6.0 |
-| 44.16 | NI: Sessel wackelt | holzfall | -9.0 |
-| 45.74 | Fahrt zu Bremen | whoosh | -17.0 |
-| 52.30 | Säge am Bremer Sessel, blendet bis 55,5 s aus | saege_c + saege_a | -8.5 |
-| 53.05 | Säulen HB haben ihre Höhe (leiser Vorschlag 0,35 s davor) | holzfall | -13.5 |
-| 54.21 | HB: kräftiges Knacken im Bein | krach | -6.0 |
-| 54.73 | HB: Bein ächzt | diele | -10.0 |
-| 55.85 | Fahrt zum Bundesrat | whoosh | -17.0 |
-| 58.40 | 22 Kugeln landen nacheinander, von links nach rechts, bis 59,24 s | holzfall | -19.5 |
-| 60.90 | Pult mit dem Geldbündel gleitet von rechts heran | papier | -14.0 |
-| 64.71 | Stempel „gestoppt“ | stempel | +1.5 |
-| 64.72 | … tiefer Schlag | boom | +1.5 |
-| 65.27 | Kamera fährt zurück zur Karte | whoosh | -18.0 |
-| 65.70 | alle fünf Sessel wackeln, leises Klappern bis 67,1 s | holzfall | -11.0 |
-| 67.50 | Säge kommt zurück und steigt bis über die Naht an | saege_c + saege_a | -10.0 |
-| 68.38 | Kamera fährt zurück zum Bein | whoosh | -17.0 |
+| 0.16 | … tiefer Schlag | boom | +3.5 |
+| 0.16 | Block Nordrhein-Westfalen schlägt oben an (Anlauf mit Luftzug und Schaben 0,13 s davor) | cabinet | -4.0 |
+| 0.16 | … Stein und Mechanik | gully | -8.5 |
+| 0.32 | … feine Bröckchen rieseln | steine | -19.0 |
+| 0.50 | … tiefer Schlag | boom | +3.0 |
+| 0.50 | Block Niedersachsen schlägt oben an (Anlauf mit Luftzug und Schaben 0,13 s davor) | door | -4.0 |
+| 0.50 | … Stein und Mechanik | steine | -9.5 |
+| 0.61 | Wappen NW springt aus dem Schlitz: leises Klicken | safe_close | -14.5 |
+| 0.66 | … feine Bröckchen rieseln | steine | -19.0 |
+| 0.82 | … tiefer Schlag | boom | +2.5 |
+| 0.82 | Block Schleswig-Holstein schlägt oben an (Anlauf mit Luftzug und Schaben 0,13 s davor) | cabinet | -4.0 |
+| 0.82 | … Stein und Mechanik | gully | -9.5 |
+| 0.95 | Wappen NI springt aus dem Schlitz: leises Klicken | safe_close | -14.5 |
+| 0.95 | Kamera steigt, bis alle fünf Länder zu sehen sind | whoosh | -10.5 |
+| 0.98 | … feine Bröckchen rieseln | steine | -19.0 |
+| 1.12 | … tiefer Schlag | boom | +2.0 |
+| 1.12 | Block Saarland schlägt oben an (Anlauf mit Luftzug und Schaben 0,13 s davor) | holzfall | -4.0 |
+| 1.12 | … Stein und Mechanik | steine | -10.5 |
+| 1.27 | Wappen SH springt aus dem Schlitz: leises Klicken | safe_close | -14.5 |
+| 1.28 | … feine Bröckchen rieseln | steine | -19.0 |
+| 1.46 | Bremen springt heraus: kleines frisches Plopp | pop | -1.5 |
+| 1.57 | Wappen SL springt aus dem Schlitz: leises Klicken | safe_close | -14.5 |
+| 1.91 | Wappen HB springt aus dem Schlitz: leises Klicken | safe_close | -14.5 |
+| 4.86 | Kamera sinkt näher an die Karte | whoosh | -20.0 |
+| 6.20 | zwei weiße Säulen fahren aus | vantuer | -20.0 |
+| 7.69 | Säule sackt ab: tiefer weicher Stoß | door | -8.0 |
+| 10.25 | Kamera weicht zurück | whoosh | -20.0 |
+| 12.35 | Stecknadel SH sticht ein | stamp | -11.0 |
+| 13.82 | Fahrt zu Schleswig-Holstein | whoosh | -17.5 |
+| 17.25 | Kalender SH: 3 Blätter fallen nacheinander um | paper | -17.5 |
+| 17.90 | … 18. April steht | safe_close | -13.5 |
+| 19.15 | 2 Säulen SH fahren aus den Schächten | vantuer | -16.5 |
+| 19.59 | … stehen nacheinander | stiefel | -13.5 |
+| 22.00 | Maßlehre SH ist ausgefahren und rastet ein | safe_close | -12.0 |
+| 23.05 | … roter Faden fliegt mit | roll | -25.0 |
+| 23.18 | Fahrt zu Nordrhein-Westfalen | whoosh | -17.5 |
+| 23.69 | Stecknadel NW sticht ein | stamp | -13.0 |
+| 25.25 | Kalender NW: 3 Blätter fallen nacheinander um | paper | -17.5 |
+| 25.90 | … 25. April steht | safe_close | -13.5 |
+| 27.40 | 2 Säulen NW fahren aus den Schächten | vantuer | -16.5 |
+| 27.84 | … stehen nacheinander | stiefel | -13.5 |
+| 29.44 | Maßlehre NW ist ausgefahren und rastet ein | safe_close | -12.0 |
+| 31.25 | … roter Faden fliegt mit | roll | -25.0 |
+| 31.40 | Fahrt zu Saarland | whoosh | -17.5 |
+| 31.95 | Stecknadel SL sticht ein | stamp | -13.0 |
+| 33.81 | Kalender SL: 3 Blätter fallen nacheinander um | paper | -17.5 |
+| 34.46 | … 18. April steht | safe_close | -13.5 |
+| 35.55 | 2 Säulen SL fahren aus den Schächten | vantuer | -16.5 |
+| 35.99 | … stehen nacheinander | stiefel | -13.5 |
+| 36.66 | Blase „Folgen“ erscheint (sehr leise) | pop | -19.0 |
+| 37.92 | Maßlehre SL ist ausgefahren und rastet ein | safe_close | -12.0 |
+| 39.06 | graue Säule fährt aus dem Schacht | vantuer | -17.5 |
+| 39.98 | … rückt an die SPD-Säule heran | vantuer | -16.0 |
+| 40.52 | … Stein an Stein | stiefel | -12.0 |
+| 41.05 | … roter Faden fliegt mit | roll | -25.0 |
+| 41.18 | Fahrt zu Niedersachsen | whoosh | -17.5 |
+| 41.77 | Stecknadel NI sticht ein | stamp | -13.0 |
+| 43.09 | Kalender NI: 5 Blätter fallen nacheinander um | paper | -17.5 |
+| 43.74 | … 26. September steht | safe_close | -13.5 |
+| 45.40 | 3 Säulen NI fahren aus den Schächten | vantuer | -16.5 |
+| 45.84 | … stehen nacheinander | stiefel | -13.5 |
+| 47.52 | Maßlehre NI ist ausgefahren und rastet ein | safe_close | -12.0 |
+| 48.55 | … roter Faden fliegt mit | roll | -25.0 |
+| 48.78 | Fahrt zu Bremen | whoosh | -17.5 |
+| 49.29 | Stecknadel HB sticht ein | stamp | -13.0 |
+| 52.13 | Kalender HB: 4 Blätter fallen nacheinander um | paper | -17.5 |
+| 52.78 | … 30. Mai steht | safe_close | -13.5 |
+| 53.59 | Zählwerk fährt aus dem Schacht | vantuer | -18.0 |
+| 53.99 | … steht | stiefel | -13.0 |
+| 55.42 | Rollenzähler rattert von 1945 bis 2026 (23 Ticks), läuft an und aus | zaehler | -16.0 |
+| 56.62 | Zähler rastet bei 2026 ein | safe_close | -9.5 |
+| 57.26 | 2 Säulen HB fahren aus den Schächten | vantuer | -16.5 |
+| 57.43 | Kopf an Kopf: leiser Spannungsaufbau | rev_cymbal | -14.5 |
+| 59.45 | CDU einen Punkt vorn: klarer Schlag | cabinet | -4.5 |
+| 59.93 | Maßlehre HB rastet ein | safe_close | -12.0 |
+| 61.02 | Fahrt zum Bundesrat | whoosh | -17.0 |
+| 61.13 | Klappen im Boden gehen auf | vantuer | -18.0 |
+| 61.69 | Bühne des Bundesrats fährt hoch | vantuer | -17.0 |
+| 62.67 | Stecknadel RAT sticht ein | stamp | -13.0 |
+| 63.40 | … rastet oben ein | stiefel | -12.0 |
+| 64.88 | 22 Kugeln landen nacheinander, bis 65,64 s | roll | -22.0 |
+| 67.83 | Kamera fährt an das Geld heran | whoosh | -20.0 |
+| 68.24 | Geldbündel fährt aus dem Schacht | vantuer | -17.0 |
+| 69.10 | … steht | stiefel | -14.0 |
+| 69.14 | Dokument gleitet aus dem Schlitz | papier | -15.5 |
+| 71.42 | … tiefer Schlag | boom | +2.0 |
+| 71.42 | Stempel „GESTOPPT“ schlägt auf | stempel | -1.5 |
+| 72.76 | Kamera fährt zurück zur ganzen Karte | whoosh | -17.0 |
+| 72.94 | roter Faden wird eingezogen | roll | -23.0 |
+| 73.94 | Bühne sinkt wieder ein | vantuer | -20.0 |
+| 76.58 | Kamera sinkt an den Anfang zurück | whoosh | -19.0 |
+| 77.37 | Block HB liegt bündig in der Karte | stiefel | -15.0 |
+| 77.62 | Block SL liegt bündig in der Karte | stiefel | -12.5 |
+| 77.84 | Block SH liegt bündig in der Karte | stiefel | -12.5 |
+| 78.06 | Block NI liegt bündig in der Karte | stiefel | -12.5 |
+| 78.28 | Block NW liegt bündig in der Karte | stiefel | -12.5 |
 
-**Raster der Säge:** Die Züge beginnen bei t = L − 0,3 · k, also am Ende der Schleife genau auf der Naht und dann bei 0,00 und 0,30 s (Hinzug bei geradem k, Herzug bei ungeradem k). Der erste Zug in Bremen liegt dadurch bei 52,418 s.
-
-**Abgleich mit dem Bild:** Aufschläge des Sessels aus `plan.STOSS`, Takt und Flugzeit der 22 Kugeln aus `blender/rat.py`, Anschlag der Säulen 0,43 und 0,65 s nach Beginn, in Bremen 0,41 und 0,76 s (`SAEULE`), wie `hub()` in `blender/sz.py`, Fahrten mittig zwischen den Stationen wie `FAHRT` in `sz.py`. Ändert sich dort etwas, das Skript neu laufen lassen oder `SAEULE` und die `whoosh`-Zeiten anpassen.
+**Abgleich mit dem Bild:** Anschläge, Daten und Werte kommen aus `blender/plan.py`. Kamerafahrten (`FAHRT` in `sz.py`), Bundesrat (`rat.py`) sowie Zählwerk und Rennen (`saeulen.py`) liest das Skript bei jedem Lauf direkt aus den Modulen. Fest eingetragen und bei Änderungen nachzuziehen sind die Einschläge der Nadeln (`NADEL`, `FUEHR`, aus `faden.py` ausgerechnet), die Kalenderblätter und Wappen (`wappen.py`), die Fahrzeit der Säulen (`OBEN`) und die graue Säule (`PARTNER`).
