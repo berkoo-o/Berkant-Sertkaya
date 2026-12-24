@@ -1,7 +1,15 @@
-﻿Was wäre, wenn Deutschland keine Steuern mehr hätte?
+<!-- von kit/hochladen.mjs -->
+# Was wäre, wenn Deutschland keine Steuern mehr hätte? (Miniaturstadt)
 
-===== TikTok =====
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Deutschland_ohne_Steuern_Blender/Deutschland_ohne_Steuern_mit_Musik.mp4)
 
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Deutschland_ohne_Steuern_Blender/Thumbnail_ohnesteuern.png)
+
+<img src="Thumbnail_ohnesteuern.png" width="240">
+
+## TikTok
+
+```text
 Ab morgen zahlst du keinen Cent Steuern mehr. 💥 Rein rechnerisch wäre die Staatskasse ohne neue Schulden nach ein bis zwei Monaten leer.
 
 Welches Haus würdest du zuerst wieder aufbauen?
@@ -9,10 +17,11 @@ Welches Haus würdest du zuerst wieder aufbauen?
 Quellen: Destatis, BMF, eigene Rechnung · Stand: 24.12.2026
 
 #function #Steuern #Deutschland #Gedankenspiel #Wissen
+```
 
+## Instagram
 
-===== Instagram =====
-
+```text
 Keine Steuern mehr: Als Single mit Durchschnittslohn hättest du rund 740 Euro mehr im Monat. Dafür fehlen in der Schule im Schnitt 10.500 Euro pro Kind und Jahr. 🏫
 
 Behältst du lieber das Geld oder die Stadt?
@@ -20,10 +29,11 @@ Behältst du lieber das Geld oder die Stadt?
 Quellen: BMF-Steuerrechner, Destatis · Stand: 24.12.2026
 
 #function #Steuern #Deutschland #Gedankenspiel #Wissen
+```
 
+## Facebook
 
-===== Facebook =====
-
+```text
 Was passiert mit deiner Stadt, wenn niemand mehr Steuern zahlt? Theater, Schule und Polizei leben vor allem von Steuergeld. Der Rettungswagen fährt vorerst weiter, denn den bezahlen vor allem die Krankenkassen.
 
 Welches Haus würdest du zuerst wieder aufbauen?
@@ -31,15 +41,17 @@ Welches Haus würdest du zuerst wieder aufbauen?
 Quellen: Destatis, Bundestag, Deutscher Bühnenverein · Stand: 24.12.2026
 
 #function #Steuern #Deutschland #Gedankenspiel #Wissen
+```
 
+## YouTube-Titel
 
-===== YouTube-Titel =====
-
+```text
 Was wäre, wenn Deutschland keine Steuern mehr hätte?
+```
 
+## YouTube-Beschreibung
 
-===== YouTube-Beschreibung =====
-
+```text
 Ein Gedankenspiel in einer Miniaturstadt: Welche Gebäude leben von Steuern, welche von Kassenbeiträgen und Gebühren, und wie lange würde die Staatskasse reichen? Die Einstürze sind sinnbildlich.
 
 Welches Haus würdest du zuerst wieder aufbauen?
@@ -47,8 +59,10 @@ Welches Haus würdest du zuerst wieder aufbauen?
 Quellen: Destatis, BMF, Bundestag, Bundesgesundheitsministerium, Deutscher Bühnenverein, Deutscher Feuerwehrverband, eigene Rechnung · Stand: 24.12.2026
 
 #function #Steuern #Deutschland #Gedankenspiel #Staatskasse #Schule #Politik #Wissen
+```
 
+## Angepinnter Kommentar
 
-===== Angepinnter Kommentar =====
-
+```text
 740 Euro mehr im Monat, aber keine kostenlose Schule mehr: Würdest du tauschen?
+```

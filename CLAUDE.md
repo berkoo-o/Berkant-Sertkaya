@@ -76,6 +76,10 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 
 ### Weitere Looks, die der Nutzer gewählt hat
 
+- **Pop-up-Buch aus Papier** (`steuern_popup/`, gewählt am 24.12.2026 aus drei Stiltests: Domino-Stadt aus Bauklötzen, Pop-up-Buch, Hüpfburg-Stadt, alle in `steuern_domino/`). Je Station eine Doppelseite, dazwischen wird umgeblättert, rote Laschen = Steuergeld. Bauanleitung `steuern_popup/BAUEN.md`.
+- Wünsche dazu (24.12.2026): Einstürze und Zerstörung **nicht zu real** zeigen, sondern spielerisch, damit die Zuschauer weiter aufmerksam zuhören; trotzdem **viele Details**. Auch wenn ein Video nur „noch einmal anders“ gemacht werden soll, **zuerst drei Stiltests als kurze Clips** schicken, der Nutzer erwartet das.
+- Technik für hochwertige Three.js-Bilder ohne Blender: Mehrfachbelichtung in `steuern_popup/src/szene.js` (`Belichter`, 96 Teilbilder je Bild mit versetzter Sonne, Himmelsrichtung, Linse und Zeit): echte weiche Schatten, Tiefenschärfe und Bewegungsunschärfe, auf der GTX 1060 rund 45 Minuten für 67 Sekunden mit 50 Bildern/s.
+
 - Ohne Diorama: dunkler Abreißkalender im Cover-Look mit rotem Filzstift als rotem Faden (`jahr2027/kalender.html`).
 - Modernes Podest in Violett (`gesetze/podest.html`), Tilt-Shift-Miniatur und isometrische Spielbrett-Welt (`bankrun/modell.html?s=1|2`).
 - Seit Dezember 2026: Knesset als Architekturmodell in der Blauen Stunde (`israel/`), schwarzer Look mit grauen 3D-Objekten (`wirecard/`), blaue Scheibe im hellen Studio (`dexit/`), Plenarsaal-Modell (`rundfunk_kuendigung/`), Papier-Panorama (`bahn/`), Papierkarte mit Wappen (`wahljahr/`), Weißes Studio und Miniatur-Bundesrat (`afdverbot/`), Flughafenhalle als Modell mit Fallblatt-Tafel (`abschiebung/`).
