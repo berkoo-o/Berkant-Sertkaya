@@ -62,7 +62,7 @@ for i in range(6): pop(ST[6] - .20 + .16 * i, .22, .85 + .09 * i);
 wh(55.25, .20, 1.1, 2)
 # ---- Musik: Stück, genaues Tempo, Takte je Schleife, Beginn (None = ähnlichste Stelle suchen). Das Tempo wird um höchstens 1 % auf die Videolänge gezogen ----
 MUSIK = {'miles': ('Miles', 93.08, 22, 36.58, -22), 'fauna': ('fauna', 97.01, 23, 89.12, -22), 'tiny': ('Tiny Treasure', 110, 26, 64.35, -22), 'hanso': ('Hanso', 100.98, 24, 121.49, -19.5), 'displaced': ('music_displaced', 110, 26, None, -22)}
-PROBE = sys.argv[2] if len(sys.argv) > 2 else ''; TITEL, BPM, TAKTE, AB, LAUT = MUSIK[PROBE or {'V1': 'miles', 'V2': 'displaced'}[V]]   # LAUT: Anteil über 250 Hz unter der Stimme (dB)
+PROBE = sys.argv[2] if len(sys.argv) > 2 else ''; TITEL, BPM, TAKTE, AB, LAUT = MUSIK[PROBE or {'V1': 'fauna', 'V2': 'displaced'}[V]]   # LAUT: Anteil über 250 Hz unter der Stimme (dB)
 mu = s(TITEL, 0, 400); BAR = 60 / BPM * 4; L = round(TAKTE * BAR * SR); X = int(.12 * SR); env = lambda x: lp(np.abs(x), 60); E = env(mu); best = None
 for i0 in ([round(AB * SR)] if AB else range(SR * 2, len(mu) - L - 3 * SR, int(BAR / 2 * SR))):
     A = E[i0 - SR:i0 + SR:48]; c, q = max((np.corrcoef(A, E[i0 + L + q - SR:i0 + L + q + SR:48][:len(A)])[0, 1], q) for q in range(-960, 961, 48)); lv = abs(np.log(A.mean() / E[i0 + L - SR:i0 + L + SR].mean())); w = c - .5 * lv - (.4 if E[i0:i0 + L].mean() < .7 * E.mean() else 0)
