@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><base href="/">
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:transparent;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#shade{position:absolute;inset:0}
+.t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-1.8px;max-width:920px;text-shadow:0 3px 22px rgba(0,0,0,.5);text-wrap:balance}
+.t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25;opacity:.94}
+.n{position:absolute;left:76px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:136px;line-height:1;letter-spacing:-4px;white-space:nowrap;text-shadow:0 3px 22px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 .2em 0 0}.n i.f{margin-right:0}.n i.r{margin:0 0 0 .24em}.n b{display:inline-block;text-align:right}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:43px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.t b.h{display:block;font-size:108px;line-height:1.02;letter-spacing:-3px;font-weight:800;margin-top:-8px}
+.t,.n{opacity:0}
+#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-family:Poppins;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28)) drop-shadow(0 1px 1.5px rgba(22,23,27,.16));visibility:hidden}
+#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
+#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}
+#cta svg{position:absolute;inset:0;width:46px;height:46px}
+</style><img id="bg"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div>
+<script>
+// Textebene (durchsichtig über den Blender-Bildern). setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein.
+const C = {
+ V: { c: '14,18,24', a: [0.66, 0.66], m: .66, ct: [33.74, 37.61], src: [[-1.00, 'Einstürze sinnbildlich'], [5.47, 'BMF-Lohnsteuerrechner 2026 · 4.851 € brutto, Steuerklasse I'], [12.06, 'Theaterstatistik 2023/24, miz.org'], [16.24, 'Feuerwehrverband, BHKG NRW'], [23.10, 'Deutscher Bundestag, Drucksache 21/7027'], [32.06, 'Bundesgesundheitsministerium'], [34.50, 'Kommunalabgabengesetz NRW'], [40.52, 'Straßengesetze der Länder'], [43.93, 'Destatis 2024, alle öffentlichen Schulen'], [51.39, 'Eurostat 2024'], [56.66, 'eigene Rechnung, Daten: Destatis, Ende 2025'], [61.98, 'Einstürze sinnbildlich']],
+  blocks: [{ k: 't', a: -1.00, b: 3.30, h: '<b class="h">Deutschland<br>ohne Steuern</b>' },
+   { k: 't', a: 3.46, b: 5.60, h: 'Wie lange<br>geht das gut?' },
+   { k: 'n', a: 7.83, b: 10.41, h: '740<i class="r">€</i><small>Lohnsteuer im Monat gespart</small>' },
+   { k: 't', a: 10.54, b: 12.10, h: 'Die Staatskasse<br>schrumpft' },
+   { k: 't', a: 12.34, b: 13.94, h: 'Dem Stadttheater<br>fehlt Geld' },
+   { k: 'n', a: 14.10, b: 16.18, h: '190<i class="r">€</i><small>Zuschuss pro Besuch im Schnitt</small>' },
+   { k: 't', a: 16.54, b: 18.92, h: 'Die meisten<br>helfen freiwillig' },
+   { k: 't', a: 19.08, b: 22.60, h: 'Wache und Fahrzeug<small>bezahlt vor allem die Gemeinde</small>' },
+   { k: 't', a: 23.25, b: 25.99, h: 'Der Rettungswagen<br>fährt weiter' },
+   { k: 't', a: 26.25, b: 27.64, h: 'Warum der?' },
+   { k: 't', a: 27.90, b: 29.78, h: 'Ihn bezahlen<br>die Krankenkassen' },
+   { k: 't', a: 29.92, b: 32.04, h: 'Beiträge sind<br>keine Steuern' },
+   { k: 't', a: 32.24, b: 34.52, h: 'Das Krankenhaus<br>bleibt offen<small>zunächst</small>' },
+   { k: 't', a: 34.68, b: 38.21, h: 'Die Müllabfuhr<br>kommt noch<small>bezahlt aus Gebühren</small>' },
+   { k: 't', a: 38.36, b: 40.35, h: 'Ist die Stadt<br>gerettet?' },
+   { k: 't', a: 40.67, b: 41.56, h: 'Nicht ganz!' },
+   { k: 't', a: 41.67, b: 43.97, h: 'Für Straßen fehlt<br>das Steuergeld' },
+   { k: 't', a: 44.23, b: 45.79, h: 'Schule ist<br>kostenlos' },
+   { k: 'n', a: 47.48, b: 51.14, h: '10.500<i class="r">€</i><small>pro Kind und Jahr im Schnitt</small>' },
+   { k: 't', a: 51.54, b: 53.35, h: 'Auch die Polizei<br>lebt von Steuern' },
+   { k: 't', a: 53.50, b: 56.57, h: 'Am Ende<br>fällt das Rathaus' },
+   { k: 't', a: 57.01, b: 60.02, h: 'Die Kasse<br>wäre leer' },
+   { k: 'n', a: 60.14, b: 62.02, h: '1 bis 2<small>Monate, rein rechnerisch und ohne neue Schulden</small>' },
+   { k: 't', a: 62.23, b: 64.40, h: 'Was baust du<br>zuerst wieder auf?' },
+   { k: 't', a: 64.54, b: 66.18, h: 'Oder behältst du<br>das Geld?' },
+   { k: 't', a: 66.32, b: 99.00, h: '<b class="h">Deutschland<br>ohne Steuern</b>' }],
+  sub: [[-0.20, 1.11, 'Ab morgen zahlst du'], [1.16, 3.24, 'keinen einzigen Cent Steuern mehr.'], [3.48, 5.46, 'Wie lange würde Deutschland funktionieren?'], [5.72, 7.11, 'Als Single mit Durchschnittslohn'], [7.16, 10.45, 'sparst du rund 740 Euro Lohnsteuer im Monat.'], [10.56, 12.10, 'Dafür schrumpft die Staatskasse.'], [12.36, 14.07, 'Dem Stadttheater fehlen dann im Schnitt'], [14.12, 16.26, 'gut 190 Euro pro Besuch.'], [16.44, 17.35, 'Und bei der Feuerwehr'], [17.40, 18.98, 'helfen die meisten freiwillig,'], [19.04, 20.51, 'aber Wache und Löschfahrzeug'], [20.56, 22.07, 'bezahlt vor allem die Gemeinde.'], [23.30, 24.73, 'Nur der Rettungswagen nebenan'], [24.78, 25.99, 'fährt erst mal weiter.'], [26.30, 27.64, 'Warum ausgerechnet der?'], [27.92, 29.81, 'Den bezahlen vor allem die Krankenkassen,'], [29.90, 32.06, 'und Kassenbeiträge sind keine Steuern.'], [32.26, 34.56, 'Deshalb bleibt auch das Krankenhaus zunächst offen.'], [34.70, 36.57, 'Sogar die Müllabfuhr kommt vorerst noch,'], [36.62, 38.23, 'weil du dafür Gebühren zahlst.'], [38.41, 39.62, 'Ist die Stadt gerettet?'], [40.72, 41.64, 'Nicht ganz.'], [41.69, 44.01, 'Für kaputte Straßen fehlt das Steuergeld.'], [44.13, 45.84, 'Und die Schule ist nur kostenlos,'], [45.89, 47.48, 'weil Länder und Gemeinden im Schnitt'], [47.53, 50.61, '10.500 Euro pro Kind und Jahr bezahlen.'], [51.59, 53.37, 'Auch die Polizei lebt von Steuern,'], [53.52, 55.79, 'und am Ende sackt das Rathaus zusammen.'], [56.96, 58.91, 'Ohne neue Schulden wäre die Staatskasse'], [58.96, 61.74, 'rein rechnerisch nach ein bis zwei Monaten leer.'], [62.28, 64.32, 'Welches Haus baust du zuerst wieder auf,'], [64.52, 66.12, 'oder behältst du lieber das Geld?'], [66.30, 67.64, 'Überleg nicht zu lange, denn']] } };
+const P = new URLSearchParams(location.search), S = C.V, $ = i => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3);
+const shade = A1 => $('shade').style.background = `linear-gradient(to bottom,rgba(${S.c},${S.a[0]}) 0,rgba(${S.c},${S.a[0] * .82}) 330px,rgba(${S.c},${S.a[0] * .4}) 490px,rgba(${S.c},0) 640px),linear-gradient(to top,rgba(${S.c},${A1}) 0,rgba(${S.c},${A1 * .86}) 330px,rgba(${S.c},${A1 * (S.m || .5)}) 480px,rgba(${S.c},0) 640px)`;
+shade(S.a[1]); if (!Array.isArray(S.src)) $('src').textContent = S.src; const EL = S.blocks.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e });
+window.setT = t => {
+  if (S.a0) shade(S.a0[0] + (S.a[1] - S.a0[0]) * ss(S.a0[1], S.a0[2], t) * (S.a1 ? 1 - ss(S.a1[0], S.a1[1], t) : 1)); if ($('w')) $('w').style.opacity = ss(4.26, 4.6, t);
+  document.querySelectorAll('[data-a]').forEach(e => e.style.opacity = ss(+e.dataset.a, +e.dataset.a + .3, t) * (e.tagName === 'SMALL' ? .94 : 1));
+  if (Array.isArray(S.src)) { const k = S.src.findLastIndex(q => t >= q[0]), n_ = S.src[k + 1], same = n_ && n_[1] === S.src[k][1]; $('src').textContent = S.src[k][1].startsWith('Einstürze') ? 'Gedankenspiel · Einstürze sinnbildlich' : `Gedankenspiel · Quelle: ${S.src[k][1]}`; $('src').style.opacity = (k ? ss(S.src[k][0], S.src[k][0] + .2, t) : 1) * (n_ && !same ? 1 - ss(n_[0] - .2, n_[0], t) : 1) }
+  if (S.ct) { const [a, b] = S.ct, e = $('cta'), k = cl((t - a) / .5), pop = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, u = cl((t - a - .6) / 1.0), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * .35), o = ss(a, a + .2, t) * (1 - ss(b - .3, b, t));
+    e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1054 - w}px,${742 + 7 * nod}px) scale(${.6 + .4 * pop})` }
+  S.blocks.forEach((b, i) => { const a = b.a < 0 ? 1 : ss(b.a, b.a + .26, t), z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = a * z; EL[i].style.transform = `translateY(${(1 - (b.a < 0 ? 1 : out((t - b.a) / .4))) * 26 - (1 - z) * 14}px)`;
+    if (b.num) EL[i].querySelector('b').textContent = (Math.round(10 ** (b.num[3] || 0) * b.num[2] * out((t - b.num[0]) / (b.num[1] - b.num[0]))) / 10 ** (b.num[3] || 0)).toLocaleString('de-DE', { minimumFractionDigits: b.num[3] || 0 }) });
+  const s = S.sub.find(s => t >= s[0] - .06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - .06, s[0] + .1, t), 1 - ss(s[1] - .12, s[1], t)) : 0;
+};
+window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '500 43px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
+</script>

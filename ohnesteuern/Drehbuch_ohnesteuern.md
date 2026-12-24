@@ -1,6 +1,6 @@
 # Was wäre, wenn Deutschland plötzlich keine Steuern mehr hätte?
 
-Stand: 24.12.2026 · rund 72 Sekunden (33 bis 34 Takte „Displaced“ bei 110 BPM, je nach Stimme) · 1080 × 1920, 50 Bilder/s · nahtloser Loop ohne Outro
+Stand: 24.12.2026 · 67,6 Sekunden (31 Takte „Displaced“ bei 110 BPM) · 1080 × 1920, 50 Bilder/s · nahtloser Loop ohne Outro
 
 Thema und Einstiegssatz vom Nutzer. Look (Miniaturstadt in Blender) am 24.12.2026 mit „Passt“ bestätigt. Drei Textfassungen, danach Prüfung auf Fakten, Spannung und Sprache.
 
@@ -18,23 +18,23 @@ Thema und Einstiegssatz vom Nutzer. Look (Miniaturstadt in Blender) am 24.12.202
 - Satz ist zugleich das Ende: „Überleg nicht zu lange, denn“ führt hinein
 - Rückwärtslauf der Stadt steht am Schluss statt am Anfang, weil er dort zur Frage „Was baust du zuerst wieder auf?“ passt
 
-## C Drehbuch (Zeiten geschätzt, bis die Stimme vorliegt)
+## C Drehbuch (Zeiten gerundet, genau in `voice/saetze.json`)
 
 | Zeit | Sprechertext | Bild |
 |---|---|---|
 | 0–6 s | „Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?“ | Ganze Stadt, rote Leitungen erlöschen, Theaterfront kippt, Kassenhäuschen bleibt im Fenster stehen |
-| 6–11 s | „Als Single mit Durchschnittslohn sparst du rund 740 Euro Lohnsteuer im Monat.“ | Große Lohnabrechnung, Zeile Lohnsteuer wird gestrichen, Münzstapel wächst |
-| 11–14 s | „Dafür schrumpft die Staatskasse.“ | Glaszylinder voller Münzen, Stand sinkt |
-| 14–18 s | „Dem Stadttheater fehlen dann im Schnitt gut 190 Euro pro Besuch.“ | Blick in den Saal, Dach bricht, Kronleuchter fällt |
-| 18–26 s | „Und bei der Feuerwehr helfen die meisten freiwillig, aber Wache und Löschfahrzeug bezahlt vor allem die Gemeinde.“ | Schlauchturm fällt in die Halle, Pause für den Aufschlag |
-| 26–35 s | „Nur der Rettungswagen nebenan fährt erst mal weiter. Warum ausgerechnet der? Den bezahlen vor allem die Krankenkassen, und Kassenbeiträge sind keine Steuern.“ | Rettungswagen rollt heil aus dem Staub, Kamera folgt ihm, helle Leitungen leuchten auf |
-| 35–38 s | „Deshalb bleibt auch das Krankenhaus zunächst offen.“ | Krankenhaus steht hell und heil, Folgen-Blase |
-| 38–44 s | „Sogar die Müllabfuhr kommt vorerst noch, weil du dafür Gebühren zahlst. Ist die Stadt gerettet?“ | Müllwagen fährt vor |
-| 44–48 s | „Nicht ganz. Für kaputte Straßen fehlt das Steuergeld.“ | Kreuzung bricht vor dem Müllwagen weg |
-| 48–56 s | „Und die Schule ist nur kostenlos, weil Länder und Gemeinden im Schnitt 10.500 Euro pro Kind und Jahr bezahlen.“ | Vorderwand fällt, Blick in die Klassenzimmer, dann bricht die Mitte ein |
-| 56–61 s | „Auch die Polizei lebt von Steuern, und am Ende sackt das Rathaus zusammen.“ | Hinten knickt der Funkmast, vorn sackt der Uhrturm weg |
-| 61–67 s | „Ohne neue Schulden wäre die Staatskasse rein rechnerisch nach ein bis zwei Monaten leer.“ | Letzte Münzen rutschen weg, leeres Glas |
-| 67–72 s | „Welches Haus baust du zuerst wieder auf, oder behältst du lieber das Geld? Überleg nicht zu lange, denn“ | Totale, alles läuft rückwärts, die Stadt baut sich auf |
+| 6–10 s | „Als Single mit Durchschnittslohn sparst du rund 740 Euro Lohnsteuer im Monat.“ | Große Lohnabrechnung, Zeile Lohnsteuer wird gestrichen, Münzstapel wächst |
+| 10–12 s | „Dafür schrumpft die Staatskasse.“ | Glaszylinder voller Münzen, Stand sinkt |
+| 12–16 s | „Dem Stadttheater fehlen dann im Schnitt gut 190 Euro pro Besuch.“ | Blick in den Saal, Dach bricht, Kronleuchter fällt |
+| 16–23 s | „Und bei der Feuerwehr helfen die meisten freiwillig, aber Wache und Löschfahrzeug bezahlt vor allem die Gemeinde.“ | Schlauchturm fällt in die Halle, Pause für den Aufschlag |
+| 23–32 s | „Nur der Rettungswagen nebenan fährt erst mal weiter. Warum ausgerechnet der? Den bezahlen vor allem die Krankenkassen, und Kassenbeiträge sind keine Steuern.“ | Rettungswagen rollt heil aus dem Staub, Kamera folgt ihm, helle Leitungen leuchten auf |
+| 32–34 s | „Deshalb bleibt auch das Krankenhaus zunächst offen.“ | Krankenhaus steht hell und heil, Folgen-Blase |
+| 34–40 s | „Sogar die Müllabfuhr kommt vorerst noch, weil du dafür Gebühren zahlst. Ist die Stadt gerettet?“ | Müllwagen fährt vor |
+| 40–44 s | „Nicht ganz. Für kaputte Straßen fehlt das Steuergeld.“ | Kreuzung bricht vor dem Müllwagen weg |
+| 44–51 s | „Und die Schule ist nur kostenlos, weil Länder und Gemeinden im Schnitt 10.500 Euro pro Kind und Jahr bezahlen.“ | Vorderwand fällt, Blick in die Klassenzimmer, dann bricht die Mitte ein |
+| 51–57 s | „Auch die Polizei lebt von Steuern, und am Ende sackt das Rathaus zusammen.“ | Hinten knickt der Funkmast, vorn sackt der Uhrturm weg |
+| 57–62 s | „Ohne neue Schulden wäre die Staatskasse rein rechnerisch nach ein bis zwei Monaten leer.“ | Letzte Münzen rutschen weg, leeres Glas |
+| 62–68 s | „Welches Haus baust du zuerst wieder auf, oder behältst du lieber das Geld? Überleg nicht zu lange, denn“ | Totale, alles läuft rückwärts, die Stadt baut sich auf |
 | Loop | „Ab morgen zahlst du …“ | Letztes Bild gleich erstes Bild |
 
 ## D Sprechertext für Tom
@@ -59,7 +59,7 @@ Auch die Polizei lebt von Steuern, und am Ende sackt das Rathaus zusammen. [shor
 [warm] Welches Haus baust du zuerst wieder auf, oder behältst du lieber das Geld? [curious] Überleg nicht zu lange, denn ab morgen zahlst du keinen einzigen Cent Steuern mehr.
 ```
 
-- Stimme „Tom Magic“ (`xouqnknI7nCiPaJ9gwt8`), eleven_v4, zwei Takes. **Noch nicht aufgenommen:** ElevenLabs-Guthaben am 24.12.2026 leer, erneuert sich am 01.01.2027 um 22:46 Uhr
+- Stimme „Tom Magic“ (`xouqnknI7nCiPaJ9gwt8`), eleven_v4, zwei Takes. Aufgenommen am 24.12.2026, verwendet wird Take 2
 - Der letzte Satz hängt absichtlich an „denn“: Dieser Satz kommt im Video an den Anfang, damit die Betonung über die Nahtstelle passt
 - Danach Satzzeiten nach `voice/saetze.json` ({"takte": n, "satz": {"steuer": [von, bis], …}}), alle Bausteine richten sich von selbst danach
 
