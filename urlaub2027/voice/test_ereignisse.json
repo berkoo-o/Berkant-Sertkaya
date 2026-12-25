@@ -1,0 +1,218 @@
+{
+ "urlaub_4_plakat": [
+  {
+   "t": 0.08,
+   "art": "schwarze Rasterlinien schneiden schnell durch das rote Band, die Ränder schießen weg: Papierschnitt, mehrere kurze Schnitte bis 0,35",
+   "staerke": 2
+  },
+  {
+   "t": 0.78,
+   "art": "Raster schnappt zu, vier Felder klappen kurz nacheinander schwarz zu (0,80 / 0,85 / 0,89 / 0,94), rote Streifen schießen aus dem Bild: schwerer Schlag mit Reißen",
+   "staerke": 3
+  },
+  {
+   "t": 2.6,
+   "art": "Kamerafahrt ins schwarze Loch des 1. Mai (2,46 bis 2,88): anschwellendes Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 3.34,
+   "art": "heller Balken Samstag klappt auf und spaltet die riesige 1: wuchtiger Schlag",
+   "staerke": 3
+  },
+  {
+   "t": 3.82,
+   "art": "Stamm der 1 schießt durchs Bild und wird zur roten Fläche: schnelles Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 4.24,
+   "art": "heller Balken Sonntag klappt auf und spaltet die riesige 3: wuchtiger Schlag",
+   "staerke": 3
+  },
+  {
+   "t": 4.86,
+   "art": "Balken schnappt zu, Zoom durch die schwarze 3 (4,78 bis 5,02): tiefes Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 5.19,
+   "art": "rote Kachel 25 schlägt von oben auf: schwerer Aufprall",
+   "staerke": 3
+  },
+  {
+   "t": 5.56,
+   "art": "rote Kachel 26 schlägt daneben auf: schwerer Aufprall",
+   "staerke": 3
+  },
+  {
+   "t": 6.48,
+   "art": "beide hohen Kacheln sacken auf ihre Größe zusammen: dumpfer Schlag",
+   "staerke": 2
+  },
+  {
+   "t": 6.86,
+   "art": "Kachel 1 fällt in den Samstag-Schacht und rastet ein: Aufprall mit Klick",
+   "staerke": 3
+  },
+  {
+   "t": 7.18,
+   "art": "Kachel 3 fällt in den Sonntag-Schacht und rastet ein: Aufprall mit Klick",
+   "staerke": 3
+  },
+  {
+   "t": 8.21,
+   "art": "SA und SO fallen als Deckel, der Riegel schießt zu: schwerer Schlag, dann Metallriegel bei 8,35",
+   "staerke": 3
+  },
+  {
+   "t": 8.68,
+   "art": "die vier Kacheln rütteln zweimal am Riegel (8,68 und 8,84) und bleiben gefangen: dumpfes Klopfen",
+   "staerke": 1
+  }
+ ],
+ "urlaub_5_app": [
+  {
+   "t": 0.12,
+   "art": "Der Berührungspunkt tippt den 1. Mai an, feiner Tipp-Klick (gleiche Klicks bei 0.25, 0.37 und 0.45)",
+   "staerke": 1
+  },
+  {
+   "t": 0.74,
+   "art": "Vier rote Tage reißen sich aus dem Raster los und springen groß heraus, kräftiges Reißen/Ploppen",
+   "staerke": 3
+  },
+  {
+   "t": 1.22,
+   "art": "Die vier Kacheln schlagen nacheinander in die Zählmarke ein, vier schnelle Klacks (1.15, 1.21, 1.26, 1.32), die helle Meldung klappt auf",
+   "staerke": 2
+  },
+  {
+   "t": 1.8,
+   "art": "Tippen auf „Rückgängig machen“, die Meldung schüttelt sich und lehnt ab, dumpfes Doppelbrummen",
+   "staerke": 2
+  },
+  {
+   "t": 2.6,
+   "art": "Die Meldung ist zur Marke geschrumpft, durchgehender Zoom vom Jahr in den Mai, Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 3.3,
+   "art": "Der 1. Mai rastet unter SA ein, schwerer, kurzer Einrast-Klick",
+   "staerke": 3
+  },
+  {
+   "t": 3.94,
+   "art": "Schneller Kameraschwenk mit Zoom vom Mai in den Oktober, Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 4.28,
+   "art": "Der 3. Oktober rastet unter SO ein, schwerer Einrast-Klick",
+   "staerke": 3
+  },
+  {
+   "t": 5.02,
+   "art": "Schneller Schwenk nach rechts in den Dezember, Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 5.46,
+   "art": "Der 25. Dezember rastet unter SA ein, Einrast-Klick",
+   "staerke": 3
+  },
+  {
+   "t": 5.8,
+   "art": "Der 26. Dezember hüpft daneben unter SO, Einrast-Klick etwas heller",
+   "staerke": 2
+  },
+  {
+   "t": 6.42,
+   "art": "Die Ansicht zoomt zurück aufs ganze Jahr, langes Wischen",
+   "staerke": 2
+  },
+  {
+   "t": 6.95,
+   "art": "365 Punkte fließen in sieben Wochentagsspalten, feines Rieseln bis etwa 7.5",
+   "staerke": 1
+  },
+  {
+   "t": 8.16,
+   "art": "SA und SO springen auf, die vier Tage werden zu großen Kacheln, Montag bis Freitag fällt leer; schwerer Schlag",
+   "staerke": 3
+  }
+ ],
+ "urlaub_6_panorama": [
+  {
+   "t": 0.02,
+   "art": "Kamera schnellt nach vorn, eine Welle läuft von links nach rechts durch die neun roten Sonnen (kurzes, weiches Wischen)",
+   "staerke": 1
+  },
+  {
+   "t": 0.18,
+   "art": "gestrichelte Schnittlinie läuft um vier Sonnen, fertig bei etwa 0,6 (Schneiden, Papier oder Schere)",
+   "staerke": 2
+  },
+  {
+   "t": 0.7,
+   "art": "vier Sonnen fallen auf „klaut“ aus ihren Löchern, Abstand je 0,045 s (Reißen und schneller Fall)",
+   "staerke": 3
+  },
+  {
+   "t": 0.97,
+   "art": "Aufschlag hinter dem Horizont, letzter bei 1,10, Bild ruckt, Vögel fliegen auf (dumpfer schwerer Schlag, Flügel)",
+   "staerke": 3
+  },
+  {
+   "t": 1.28,
+   "art": "Sa, So, Sa, So springen in die leeren Löcher, bei 1,28 / 1,35 / 1,42 / 1,49 (vier leise Klicks)",
+   "staerke": 1
+  },
+  {
+   "t": 2.62,
+   "art": "Kamera taucht in den Mai ein, die übrigen Sonnen fliegen vorbei (großes Wischen)",
+   "staerke": 3
+  },
+  {
+   "t": 3.54,
+   "art": "Sonne 1. Mai sinkt hinter den Hügel (kurzer Fall, dumpf)",
+   "staerke": 2
+  },
+  {
+   "t": 3.76,
+   "art": "schnelle Fahrt über Viadukt und Bucht in den Oktober (Wischen)",
+   "staerke": 2
+  },
+  {
+   "t": 4.66,
+   "art": "Sonne 3. Oktober sinkt hinter den Wald (kurzer Fall, dumpf)",
+   "staerke": 2
+  },
+  {
+   "t": 4.95,
+   "art": "schnelle Fahrt in die Winternacht (Wischen, etwas kühler)",
+   "staerke": 2
+  },
+  {
+   "t": 6.26,
+   "art": "25. und 26. Dezember fallen auf „fallen“ nacheinander, zweite bei 6,34 (Fall)",
+   "staerke": 3
+  },
+  {
+   "t": 6.64,
+   "art": "Kamera kippt zurück und unter die Wasserlinie (tiefes Wischen, Eintauchen)",
+   "staerke": 3
+  },
+  {
+   "t": 6.98,
+   "art": "vier Scheiben setzen am Seegrund auf, bei 6,98 / 7,24 / 7,50 / 7,76, mit Blasen (gedämpfte Schläge unter Wasser)",
+   "staerke": 2
+  },
+  {
+   "t": 8.2,
+   "art": "auf „Wochenende“ rasten alle vier im Grund ein, Samstag und Sonntag springen darunter auf (festes Einrasten)",
+   "staerke": 3
+  }
+ ]
+}

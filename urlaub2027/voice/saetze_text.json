@@ -1,0 +1,77 @@
+[
+ [
+  "klau",
+  "Der Kalender klaut dir vier Feiertage.",
+  0.5
+ ],
+ [
+  "vier",
+  "Der erste Mai, der dritte Oktober und beide Weihnachtstage fallen zweitausendsiebenundzwanzig aufs Wochenende.",
+  0.4
+ ],
+ [
+  "monate",
+  "Und nach Pfingsten kommt unter der Woche fast elf Monate lang kein bundesweiter Feiertag mehr.",
+  0.7
+ ],
+ [
+  "zurueck",
+  "Aber die Tage klaust du dir jetzt zurück.",
+  0.4
+ ],
+ [
+  "zehn",
+  "Arbeitest du von Montag bis Freitag, werden aus zehn Urlaubstagen zweiundzwanzig freie Tage.",
+  0.6
+ ],
+ [
+  "ostern",
+  "Nimm zuerst die vier Tage nach Ostermontag, vom dreißigsten März bis zum zweiten April.",
+  0.3
+ ],
+ [
+  "osternfrei",
+  "Damit hast du ab Karfreitag zehn Tage frei.",
+  0.6
+ ],
+ [
+  "mai",
+  "Im Mai nimmst du Freitag, den siebten, und die ganze Woche danach.",
+  0.3
+ ],
+ [
+  "maifrei",
+  "Das sind ab Himmelfahrt sogar zwölf freie Tage.",
+  0.4
+ ],
+ [
+  "einreichen",
+  "Reich die Tage schnell ein, bevor es dein Team tut.",
+  1.2
+ ],
+ [
+  "briten",
+  "In Großbritannien klaut der Kalender nichts.",
+  0.3
+ ],
+ [
+  "nachholen",
+  "Dort werden solche Feiertage einfach nachgeholt.",
+  0.4
+ ],
+ [
+  "recht",
+  "Bei uns gibt es darauf keinen gesetzlichen Anspruch.",
+  0.6
+ ],
+ [
+  "frage",
+  "Sollten wir das auch so machen, oder haben wir schon genug Feiertage?",
+  0.7
+ ],
+ [
+  "loop",
+  "Und sobald dein Urlaub genehmigt ist, verrätst du jedem im Team:",
+  0
+ ]
+]
