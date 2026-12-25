@@ -1,4 +1,4 @@
-// Textebene (Fassung Plenarsaal): nur die Daten; Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md). Untertitel und Quellen gelten für beide Fassungen.
+// Textebene beider Fassungen: nur die Daten; die Zahlen stehen schon im Bild (Anzeige bzw. Metallziffern), deshalb Titel ohne doppelte Zahl. Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md). 
 import {textebene} from '../../schrift/schrift.js'; import {FOLGEN, WORTE} from './zeit.js';
 export const SUB = [
   [-0.2, 1.69, "Wäre heute Bundestagswahl,"],
@@ -36,22 +36,22 @@ export const QUELLEN = [
   [58.91, "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"]];
 export const TITEL = [
   ["t", -1, 3.95, "Wenn heute<br>Wahl wäre"],
-  ["n", 4.1, 5.6, "328 → 245<small>Sitze für Union und SPD</small>", {"neu": 4.4}],
+  ["t", 4.1, 5.6, "Minus 83 Sitze<small>Union und SPD zusammen</small>"],
   ["t", 5.9, 9.9, "Keine Vorhersage<small>Schnitt aus 8 Umfragen</small>"],
-  ["n", 12.2, 17.75, "152 → 201<small>Sitze für die AfD</small>", {"neu": 13.96}],
+  ["t", 12.2, 17.75, "AfD: 49 Sitze mehr<small>als bei der Wahl 2025</small>"],
   ["t", 18.1, 20.25, "Grüne +26,<br>Linke +8<small>Sitze mehr als 2025</small>"],
   ["t", 20.7, 24.25, "Unter 5 Prozent<small>FDP 3,4 % · BSW 3,1 %</small>"],
   ["t", 25.05, 27.0, "Wer regiert?"],
-  ["n", 28.45, 30.5, "316<small>Sitze braucht eine Mehrheit</small>"],
+  ["t", 28.45, 30.5, "Mehrheit<small>mehr als die Hälfte von 630</small>"],
   ["t", 30.75, 33.4, "Welches Duo<br>reicht?"],
-  ["n", 33.6, 35.9, "347<small>Sitze für AfD und Union zusammen</small>"],
+  ["t", 33.6, 35.9, "AfD und Union:<br>347 Sitze"],
   ["t", 36.55, 41.5, "Zwei Absagen<small>an die AfD und an die Linke</small>"],
   ["t", 42.0, 44.6, "Was bleibt übrig?"],
-  ["n", 45.75, 47.2, "356<small>Union, SPD und Grüne zusammen</small>"],
+  ["t", 45.75, 47.2, "Zu dritt<br>reicht es"],
   ["t", 47.5, 49.35, "Nur eine<br>Momentaufnahme"],
   ["t", 49.6, 51.85, "Nächste Wahl:<br>Anfang 2029"],
   ["t", 52.4, 55.6, "So ginge es<br>früher"],
   ["t", 55.85, 58.45, "Neuwahl binnen<br>60 Tagen"],
   ["t", 59.25, 61.45, "Deine Meinung?<small>Schreib sie in die Kommentare</small>"],
   ["t", 61.7, 99, "Wenn heute<br>Wahl wäre"]];
-export const setOv = document.body.classList.contains('bild-schwarz') ? null : textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});
+export const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});

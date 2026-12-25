@@ -8,11 +8,11 @@
  "upload": [
   "_mit_Musik"
  ],
- "title": "Deutschland ohne Zugewanderte (Pop-up-Buch)",
+ "title": "Deutschland ohne Zugewanderte",
  "jobs": [
   {
    "name": "Deutschland_ohne_Zugewanderte",
-   "query": "?fps=50&n=96",
+   "query": "?fps=50&n=128",
    "frames": 3055,
    "audio": [
     {

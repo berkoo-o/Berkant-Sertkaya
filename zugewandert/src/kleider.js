@@ -1,0 +1,84 @@
+// Kleider: Sorten (ein gebautes Stück), Stücke am Haken mit Bewegung (abgleiten, zurückkommen, schwingen), Abdrücke auf der Wand, Haken und Schilder.
+// Klasse Abschnitt (in den Modulen „D“) ist der Baukasten für einen Wandabschnitt. Örtliche Maße in dm: x nach rechts, z = 0 am Halsansatz, Haken bei z + 1,2, Wand bei y = WY.
+import * as THREE from 'three';
+import {Z, Netz, Kleid, wo, M, WY, HAK, MES, baue, haken as hakenBau, buegel, lade, kasten} from './schnitt.js';
+import {STOFF, TIEFE, zweiListen, wandMat, anschliessen, flaeche, quader, V, cl, sm, PI, BODEN, DECKE} from './wand.js';
+import {L} from './zeit.js';
+const s5 = (a, b, x) => {x = cl((x - a) / (b - a)); return x * x * x * (x * (6 * x - 15) + 10);}, wickel = d => ((d % L) + L) % L;
+export {lade};
+
+// ---------- Sorte: ein Stück Kleidung oder ein Gegenstand, einmal gebaut, beliebig oft aufgehängt ----------
+const SORTEN = new Map(); let maler = null; export const setzeMaler = r => {maler = r;};
+export class Sorte {
+  constructor(name, fn, {fein = 1, stoff = null, holz = '#4a3020', spiegel = false, umriss = true} = {}) {this.name = name; const n = baue(() => {const bau = () => {const k = stoff ? new Kleid(stoff) : null; if (k && k.d.iN && holz) buegel(holz, k); fn(k); this.L = k ? k.L * 10 : 0;}; spiegel ? wo(new THREE.Matrix4().makeScale(-1, 1, 1), true, bau) : bau();}, {fein}); this.geo = n.geo(); this.geo.computeBoundingBox(); this.dreiecke = n.i.length / 3; if (umriss) this._maske();}
+  // Umriss von vorn als Maske (für den Abdruck); Feld 11 × 14 dm
+  _maske() {const b = this.geo.boundingBox, x0 = b.min.x - .8, x1 = b.max.x + .8, z0 = b.min.z - .8, z1 = Math.min(b.max.z, HAK + .1) + .8, w = x1 - x0, h = z1 - z0, k = Math.min(76, 1024 / Math.max(w, h)); this.feld = [x0, x1, z0, z1]; const rt = new THREE.WebGLRenderTarget(Math.round(w * k), Math.round(h * k), {format: THREE.RedFormat, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, samples: 4}); rt.texture.anisotropy = 8;
+    const s = new THREE.Scene(), m = new THREE.Mesh(this.geo, new THREE.MeshBasicMaterial({color: '#fff', side: THREE.DoubleSide})); m.frustumCulled = false; s.add(m); const c = new THREE.OrthographicCamera(x0, x1, z1, z0, 1, 100); c.up.set(0, 0, 1); c.position.set(0, -50, 0); c.lookAt(0, 0, 0); const tm = maler.toneMapping, sh = maler.shadowMap.enabled; maler.toneMapping = THREE.NoToneMapping; maler.shadowMap.enabled = false; maler.setRenderTarget(rt); maler.setClearColor(0, 1); maler.clear(); maler.render(s, c); maler.setRenderTarget(null); maler.toneMapping = tm; maler.shadowMap.enabled = sh; m.material.dispose(); this.maske = rt.texture;}}
+export const sorte = (name, fn, o) => {if (!SORTEN.has(name)) SORTEN.set(name, new Sorte(name, fn, o)); return SORTEN.get(name);};
+
+// ---------- Bewegung ----------
+// Weg vom Haken: erst anheben, dann nach vorn, dann seitlich aus dem Bild (u = 0 … 1)
+function weg(u, [dx, vor, dz]) {const w = cl((u - .14) / .86), f = w * w * (1.6 - .6 * w); return [dx * f, vor * s5(.07, .46, u), .55 * s5(0, .24, u) * (1 - .3 * s5(.4, 1, u)) + dz * f];}
+export class Stueck {
+  constructor(sorte, x, z, o) {Object.assign(this, {sorte, x, z, y: 0, skala: 1, breit: 1, ph: (x * 12.9898 + z * 78.233) % 6.283, ruhe: .006, abdruck: true, ...o}); this.P = []; this.S = []; this.st = {}; this.n = 9 + Math.floor(Math.abs(this.ph * 7.3) % 5);}
+  // vom Haken gleiten ab Sekunde t: nach = [dx, dy, dz] bis außerhalb des Bildes (dy negativ = zur Kamera hin)
+  abgleiten(t, {dauer = 1.1, nach = [30, -3.8, 0], anheben = true} = {}) {this.P.push({art: 'ab', t, d: dauer, nach, anheben}); return this;}
+  // zurück an den Haken: Ankunft bei t + dauer, danach schwingt das Stück aus
+  zurueck(t, {dauer = 1, nach = [30, -3.8, 0], stoss = .05} = {}) {this.P.push({art: 'zu', t, d: dauer, nach}); if (stoss) this.stoss(t + dauer, -Math.sign(nach[0] || 1) * stoss, {f: 1.35}); return this;}
+  // Anstoß: gedämpftes Schwingen; k in rad, f in Hz, d = Dämpfung je s; bauch = Schwingen nach vorn; pendel = Zubehör
+  stoss(t, k = .05, {f = 1.1, d = 1.9, bauch = 0, pendel = 0} = {}) {this.S.push({t, k, f, d, bauch, pendel}); return this;}
+  ort(t) {let r = [0, 0, 0], da = true, frei = 0; for (const p of this.P) {if (t < p.t) break; const u = cl((t - p.t) / p.d); if (p.art === 'ab') {r = weg(u, p.nach); if (!p.anheben) r[2] = p.nach[2] * s5(0, 1, u); da = u < 1; frei = sm(.02, .26, u);} else {r = weg(1 - u, p.nach); da = true; frei = 1 - sm(.80, .99, u);}} return {r, da, frei};}
+  stelle(t) {const o = this.ort(t), s = this.st, e = .012, a = this.ort(t - e).r, b = this.ort(t + e).r, vx = (b[0] - a[0]) / (2 * e), bew = o.r[0] !== 0 || o.r[1] !== 0; let phi = this.ruhe * Math.sin(2 * PI * this.n * t / L + this.ph), lag = 0, bauch = 0, pen = this.ruhe * 1.5 * Math.sin(2 * PI * (this.n + 3) * t / L + this.ph * 2);
+    if (bew && o.da) {phi += -.34 * Math.tanh(vx * .011); lag += -.26 * Math.tanh(vx * .012); bauch += .25 * s5(0, 1, Math.min(1, Math.abs(o.r[1]) / 3));}
+    for (const q of this.S) {const tau = wickel(t - q.t); if (tau > 9) continue; const h = Math.exp(-q.d * tau), w = 2 * PI * q.f; phi += q.k * h * Math.sin(w * tau); lag += q.k * .7 * h * Math.sin(w * tau - .55) + q.k * .7 * Math.sin(.55) * h * Math.exp(-6 * tau); bauch += q.bauch * h * Math.sin(w * tau) ** 2; pen += q.pendel * h * Math.sin(w * .82 * tau);}
+    s.p = [this.x + o.r[0], this.y + o.r[1], this.z + o.r[2]]; s.sch = [phi, lag, bauch, pen]; s.da = o.da; s.frei = o.frei; return s;}
+}
+
+// ---------- Schilder ----------
+const SB = 1.62, SH = .6, SPX = 128;
+
+// ---------- Abschnitt: Baukasten eines Moduls ----------
+export class Abschnitt {
+  constructor(buehne, root, x0, z0) {this.B = buehne; this.root = root; this.x0 = x0; this.z0 = z0; this.boden = BODEN - z0; this.decke = DECKE - z0; this.g = new THREE.Group(); this.netz = new Netz(); this.stuecke = []; this.waende = []; this.schilder = []; this.hakenOrte = []; this.nachher = [];}
+  // Wandfläche: o = {art, f1, f2, hf, m, y, z0, z1} (Arten und Vorgaben in wand.js). Abdrücke übernehmen das Material der Wand, vor der sie hängen.
+  wand(x0, x1, o) {const y = o.y || 0, z0 = o.z0 ?? this.boden, z1 = o.z1 ?? this.decke, m = new THREE.Mesh(flaeche(x0, x1, z0, z1, WY + y), wandMat(o)); m.receiveShadow = true; m.frustumCulled = false; if (o.wirft) m.castShadow = true; this.g.add(m); this.waende.push({x0, x1, z0, z1, y, o}); return m;}
+  // Vorsprung mit Wandmaterial (Pfeiler, Sims, Rahmen): ragt tief dm vor die Wand
+  vorsprung(x0, x1, z0, z1, tief, o) {const mt = wandMat(o); mt.shadowSide = THREE.DoubleSide; const m = new THREE.Mesh(quader(x0, x1, z0, z1, tief, o.y || 0), mt); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.g.add(m); return m;}
+  bodenflaeche(x0, x1, o = {}) {const g = new THREE.PlaneGeometry(x1 - x0, 60, Math.round((x1 - x0) / 3), 20); g.translate((x0 + x1) / 2, WY - 30 + (o.tief || 0), this.boden); const m = new THREE.Mesh(g, wandMat({art: 'boden', ...o})); m.receiveShadow = true; m.frustumCulled = false; this.g.add(m); return m;}
+  // Festes: alles, was in fn mit form, kasten, rohr, gitter … gebaut wird, kommt in ein gemeinsames Netz
+  fest(fn) {const a = Z.N, T = Z.T; Z.N = this.netz; Z.T = new THREE.Matrix4(); fn(); Z.N = a; Z.T = T;}
+  // Bewegliches Teil: eigenes Netz in einer Gruppe, die in stelle(t) verschoben und gedreht wird
+  teil(fn, {eltern = this.g, fein = 1} = {}) {const g = new THREE.Group(); g.add(this._mesh(baue(fn, {fein}).geo())); eltern.add(g); return g;}
+  _mesh(geo, n) {const m = n ? new THREE.InstancedMesh(geo, STOFF, n) : new THREE.Mesh(geo, STOFF); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.customDepthMaterial = TIEFE; return zweiListen(m);}
+  // Viele gleiche Teile: n Instanzen einer Sorte; setze(i, matrix) und fertig()
+  viele(fn, n) {const m = this._mesh(baue(fn).geo(), n); m.geometry.setAttribute('aSch', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.g.add(m); m.setze = (i, mat) => mat.toArray(m.instanceMatrix.array, i * 16); m.fertig = () => {m.instanceMatrix.needsUpdate = true;}; return m;}
+  // Bemalte Tafel b × h dm: malen(g, w, h, px je dm); Blick nach vorn (−y); o = {px, glut, rauh, metall, durchsichtig, eltern}
+  bild(b, h, malen, ort, {px = 60, glut = 0, rauh = .8, metall = 0, durchsichtig = false, eltern = this.g} = {}) {const c = document.createElement('canvas'); c.width = Math.round(b * px); c.height = Math.round(h * px); malen(c.getContext('2d'), c.width, c.height, px); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; const g = new THREE.PlaneGeometry(b, h); g.rotateX(PI / 2);
+    const mt = anschliessen(new THREE.MeshStandardMaterial({map: t, roughness: rauh, metalness: metall, transparent: durchsichtig, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, emissive: '#fff', emissiveMap: t, emissiveIntensity: .02 + glut})), m = new THREE.Mesh(g, mt); m.receiveShadow = true; m.frustumCulled = false; if (ort) m.applyMatrix4(ort); eltern.add(m); return m;}
+  // Selbstleuchtende Fläche oder Lampe; .an(k) stellt die Helligkeit
+  leuchte(geo, farbe, ort, eltern = this.g) {const c = new THREE.Color(farbe), mt = new THREE.MeshBasicMaterial({color: c.clone(), toneMapped: false}), m = new THREE.Mesh(geo, mt); m.frustumCulled = false; if (ort) m.applyMatrix4(ort); eltern.add(m); m.an = k => mt.color.copy(c).multiplyScalar(k); return m;}
+  glas(geo, ort, {farbe = '#dfeae8', deck = .10, rauh = .05, eltern = this.g, spiegel = 1.6} = {}) {const m = new THREE.Mesh(geo, anschliessen(new THREE.MeshStandardMaterial({color: farbe, roughness: rauh, metalness: 0, transparent: true, opacity: deck, envMapIntensity: spiegel, depthWrite: false, side: THREE.DoubleSide}))); m.renderOrder = 4; m.frustumCulled = false; if (ort) m.applyMatrix4(ort); eltern.add(m); return m;}
+  // Zusatzlicht (heller Fleck) an örtlicher Stelle; in stelle(t): l.an = 0…1
+  licht({x, z, ...o}) {return this.B.licht2({x: x + this.x0, z: z + this.z0, g: null, abschnitt: this, ...o});}
+  // Haken mit Rosette bei (x, z); text = Beschriftung des Messingschilds, '' = leeres Schild, undefined = kein Schild; o.sx, o.sz = Lage des Schilds
+  haken(x, z, text, {y = 0, sx = 2.12, sz = HAK + .12} = {}) {this.hakenOrte.push([x, y, z]); const s = {x, y, z}; if (text !== undefined) {s.schild = {x: x + sx, y, z: z + sz, text, an: text ? 1 : 0}; this.schilder.push(s.schild);} return s;}
+  // Kleidungsstück an einen Haken hängen (setzt den Haken mit); o = {schild, skala (Länge), breit, y, haken: false}
+  haenge(so, x, z, o = {}) {const s = new Stueck(so, x, z, o); if (o.haken !== false) {const h = this.haken(x, z, o.schild, {y: s.y, sx: o.sx, sz: o.sz}); s.schild = h.schild;} this.stuecke.push(s); return s;}
+  // nach dem Aufbau: Instanzen, Abdrücke, Haken und Schilder erzeugen
+  fertig() {const G = new Map(); for (const s of this.stuecke) {if (!G.has(s.sorte)) G.set(s.sorte, []); G.get(s.sorte).push(s);} this.gruppen = [];
+    for (const [so, S] of G) {const geo = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(so.geo.attributes)) geo.setAttribute(k, a); geo.setIndex(so.geo.index); geo.userData = so.geo.userData; geo.setAttribute('aSch', new THREE.InstancedBufferAttribute(new Float32Array(S.length * 4), 4).setUsage(THREE.DynamicDrawUsage)); const m = this._mesh(geo, S.length); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.g.add(m); const o = {m, S, D: []}; this.gruppen.push(o);
+      // Abdrücke dieser Sorte, nach Wandmaterial getrennt
+      if (so.maske) {const W = new Map(); for (const s of S) if (s.abdruck) {const w = this.waende.findLast(w => s.x >= w.x0 && s.x < w.x1 && w.y === s.y && s.z - 2 > w.z0 && s.z - 2 < w.z1); if (!w) {console.warn('[Abdruck] keine Wand hinter', so.name, s.x, s.z); continue;} if (!W.has(w.o)) W.set(w.o, []); W.get(w.o).push([s, w]);}
+        for (const [wo_, A] of W) {const p = [], n = [], ab = [], ix = [], [x0, x1, z0, z1] = so.feld, q = 6; A.forEach(([s, w], i) => {const b = p.length / 3; for (let j = 0; j <= q; j++) for (let k = 0; k <= q; k++) {const u = k / q, v = j / q; p.push(s.x + (x0 + (x1 - x0) * u) * s.breit, WY + w.y - .002, s.z + HAK + (z0 + (z1 - z0) * v - HAK) * s.skala); n.push(0, -1, 0); ab.push(u, v, i);} for (let j = 0; j < q; j++) for (let k = 0; k < q; k++) {const a = b + j * (q + 1) + k; ix.push(a, a + 1, a + q + 2, a, a + q + 2, a + q + 1);}});
+          const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); ge.setAttribute('aAb', new THREE.Float32BufferAttribute(ab, 3)); ge.setIndex(ix); const deck = new Float32Array(24), me = new THREE.Mesh(ge, wandMat(wo_, {uMaske: {value: so.maske}, uDeck: {value: deck}})); if (A.length > 24) throw new Error('höchstens 24 Abdrücke je Sorte und Wand'); me.receiveShadow = true; me.frustumCulled = false; me.renderOrder = 1; this.g.add(me); o.D.push({me, deck, A});}}}
+    if (this.hakenOrte.length) {const geo = baue(hakenBau).geo(), n = this.hakenOrte.length; geo.setAttribute('aSch', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); const m = this._mesh(geo, n); this.hakenOrte.forEach(([x, y, z], i) => m.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, y, z))); this.g.add(m);}
+    if (this.schilder.length) this._schilder(); if (this.netz.i.length) this.g.add(this._mesh(this.netz.geo())); this.root.add(this.g);}
+  _schilder() {const S = this.schilder, n = S.length, sp = 6, ze = Math.ceil(n / sp), c = document.createElement('canvas'), bw = Math.round(SB * SPX), bh = Math.round(SH * SPX); c.width = bw * sp; c.height = bh * ze; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    S.forEach((s, i) => {if (!s.text) return; const x = (i % sp) * bw, y = Math.floor(i / sp) * bh; let fs = bh * .56; do {g.font = `600 ${fs--}px "Inter Tight"`;} while (g.measureText(s.text).width > bw * .9); g.fillText(s.text, x + bw / 2, y + bh * .54);}); const t = new THREE.CanvasTexture(c); t.anisotropy = 16;
+    this.fest(() => S.forEach(s => kasten(s.x, WY + s.y - .035, s.z, SB + .14, .07, SH + .14, .06, '#a57c3c', MES)));
+    const p = [], nn = [], uv = [], id = [], ix = []; S.forEach((s, i) => {const b = p.length / 3, k = i % sp, j = Math.floor(i / sp); for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {p.push(s.x + (u - .5) * SB, WY + s.y - .078, s.z + (v - .5) * SH); nn.push(0, -1, 0); uv.push((k + u) / sp, 1 - (j + 1 - v) / ze); id.push(u, v, i);} ix.push(b, b + 1, b + 2, b, b + 2, b + 3);}); const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', new THREE.Float32BufferAttribute(nn, 3)); ge.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ge.setAttribute('aId', new THREE.Float32BufferAttribute(id, 3)); ge.setIndex(ix);
+    this.sDeck = new Float32Array(48); if (n > 48) throw new Error('höchstens 48 Schilder je Abschnitt'); const u = {uText: {value: t}, uSD: {value: this.sDeck}}, mt = new THREE.MeshStandardMaterial({color: '#efe9dc', roughness: .8}); mt.userData.key = 'schild'; anschliessen(mt, s => {Object.assign(s.uniforms, u); s.vertexShader = 'attribute vec3 aId; varying vec3 vId; varying vec2 vU;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vId = aId; vU = uv;'); s.fragmentShader = 'varying vec3 vId; varying vec2 vU; uniform sampler2D uText; uniform float uSD[48];\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float te = (1. - texture2D(uText, vU).r) * uSD[int(vId.z + .5)]; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.022, .018, .016), te); diffuseColor.rgb *= 1. - .16 * smoothstep(.80, 1., vId.y);');}); const m = new THREE.Mesh(ge, mt); m.receiveShadow = true; m.frustumCulled = false; this.g.add(m);}
+  // jedes Teilbild: alle Stücke stellen
+  bewege(t) {const A = new THREE.Matrix4(), NULL = new THREE.Matrix4().makeScale(0, 0, 0); for (const o of this.gruppen) {const im = o.m.instanceMatrix.array, sc = o.m.geometry.attributes.aSch.array; let i = 0; for (const s of o.S) {const q = s.stelle(t); if (q.da) A.makeScale(s.breit, 1, s.skala).setPosition(q.p[0], q.p[1], q.p[2] + HAK * (1 - s.skala)); (q.da ? A : NULL).toArray(im, i * 16); sc.set(q.sch, i * 4); if (s.schild && s.schild.text) s.schild.an = 1 - sm(.35, 1, q.frei); i++;} o.m.instanceMatrix.needsUpdate = true; o.m.geometry.attributes.aSch.needsUpdate = true; for (const d of o.D) d.A.forEach(([s], i) => {d.deck[i] = s.st.frei;});}
+    if (this.sDeck) this.schilder.forEach((s, i) => {this.sDeck[i] = s.an;});}
+}

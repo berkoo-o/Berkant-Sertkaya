@@ -1,13 +1,57 @@
-// Textebene als HTML über dem 3D-Bild: wenige, kurze Titel (nur was mehr sagt als der Untertitel), große Zahlen, Untertitel, Quelle, Folgen-Blase
-import {FOLGEN} from './zeit.js';
-const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x);}, out = x => 1 - Math.pow(1 - cl(x), 3);
-export const TITEL = [["t", -1, 3.05, "<b class=\"h\">Gedankenspiel</b><small>Was wäre ohne Zugewanderte?</small>"], ["t", 3.38, 5.15, "Öffnet dein<br>Krankenhaus noch?"], ["n", 7.9, 10.58, "1 von 5<small>ist selbst eingewandert</small>"], ["n", 14.55, 15.76, "1 von 4<small>Klinikärzten fehlt, mindestens</small>"], ["t", 16.47, 18.32, "Wer putzt<br>den OP-Saal?"], ["n", 19.55, 21.13, "6 von 10<small>fehlen fast in der Reinigung</small>"], ["t", 22.02, 25.29, "Busse und Lkw<br>bleiben stehen"], ["t", 25.92, 27.82, "Bricht alles<br>zusammen?"], ["t", 32.75, 36.85, "Millionen<br>Wohnungen frei"], ["t", 37.58, 43.83, "Der Staat spart<small>früheres Bürgergeld: rund jeder Zweite zugewandert</small>"], ["n", 46.1, 48.93, "9 Mio.<small>Erwerbstätige fehlen ihm</small>"], ["t", 49.82, 56.13, "Kostet oder<br>bringt es Geld?"], ["t", 56.87, 58.78, "Was würdest du<br>zuerst merken?"], ["t", 58.91, 99, "<b class=\"h\">Gedankenspiel</b><small>Was wäre ohne Zugewanderte?</small>"]];
-export const SUB = [[-0.2, 1.17, "Morgen fehlt jeder,"], [1.22, 3.0, "der nach Deutschland zugewandert ist."], [3.33, 5.02, "Öffnet dein Krankenhaus dann noch?"], [5.71, 6.72, "In diesem Gedankenspiel"], [6.77, 8.64, "fehlt rund jeder Fünfte im Land,"], [8.69, 10.75, "darunter Millionen mit deutschem Pass."], [11.23, 13.04, "Die Kliniktüren gehen wohl noch auf,"], [13.09, 15.93, "aber dahinter fehlt mindestens jeder vierte Arzt."], [16.45, 18.24, "Und wer putzt dann den OP-Saal?"], [18.56, 19.24, "In der Reinigung"], [19.29, 21.3, "fehlen fast 6 von 10 Leuten."], [21.77, 23.16, "Auch viele Busse und Lastwagen"], [23.21, 23.92, "bleiben stehen,"], [23.97, 25.46, "weil ihre Fahrer nicht mehr kommen."], [25.92, 27.64, "Bricht also alles zusammen?"], [28.1, 29.28, "Das weiß niemand genau,"], [29.33, 30.24, "denn es fehlen ja auch"], [30.29, 32.21, "Patienten, Kunden und Mieter."], [32.65, 34.89, "Plötzlich stehen Millionen Wohnungen leer,"], [35.01, 37.02, "und die Wohnungssuche wird viel leichter."], [37.48, 38.76, "Der Staat spart Milliarden"], [38.81, 40.34, "beim früheren Bürgergeld."], [40.58, 41.56, "Rund jeder Zweite,"], [41.61, 43.85, "der vor allem davon lebt, ist zugewandert."], [44.2, 45.23, "Gleichzeitig verliert er"], [45.28, 46.48, "die Steuern und Beiträge"], [46.52, 48.1, "von rund 9 Millionen Menschen,"], [48.15, 49.1, "die heute arbeiten."], [49.72, 51.2, "Kostet Zuwanderung den Staat"], [51.24, 52.44, "unterm Strich Geld,"], [52.48, 53.79, "oder bringt sie welches?"], [54.24, 56.25, "Darüber streiten Ökonomen bis heute."], [56.87, 58.55, "Was würdest du als Erstes merken?"], [58.91, 59.99, "Geh deinen Tag mal durch"], [60.04, 99, "und stell dir vor,"]];
-const QU = [[-1, ""], [5.41, "Destatis, Mikrozensus 2025: 16,4 von 82,7 Mio."], [10.93, "DKG/DKI 2026, Krankenhausärzte ohne deutschen Pass, Stand 2024"], [16.15, "Destatis, Mikrozensus 2025, Reinigungsberufe bundesweit"], [21.47, "Destatis, Mikrozensus 2025, Lkw-, Bus- und Taxifahrer u. a."], [25.62, "Destatis, Mikrozensus 2025, eigene Rechnung"], [37.18, "Destatis, Mikrozensus 2025 · Türme nicht maßstäblich"], [49.42, "Raffelhüschen u. a. 2024, Werding 2025"], [56.57, ""]];
-const EL = TITEL.map(([k, , , h]) => {const e = document.createElement('div'); e.className = k; e.innerHTML = h; $('tx').append(e); return e;});
-export function setOv(t) {
-  TITEL.forEach(([, a, b], i) => {const u = a < 0 ? 1 : ss(a, a + 0.26, t), z = 1 - ss(b - 0.16, b, t), e = EL[i]; e.style.opacity = u * z; e.style.transform = `translateY(${(1 - (a < 0 ? 1 : out((t - a) / 0.4))) * 26 - (1 - z) * 14}px)`;});
-  const s = SUB.find(s => t >= s[0] - 0.06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - 0.06, s[0] + 0.1, t), 1 - ss(s[1] - 0.12, s[1], t)) : 0;
-  const k = QU.findLastIndex(q => t >= q[0]), n = QU[k + 1]; $('src').textContent = QU[k][1] ? `Gedankenspiel · ${QU[k][1]}` : 'Gedankenspiel · Modell vereinfacht'; $('src').style.opacity = (k ? ss(QU[k][0], QU[k][0] + 0.2, t) : 1) * (n ? 1 - ss(n[0] - 0.2, n[0], t) : 1);
-  const [a, b] = FOLGEN, e = $('cta'), q = cl((t - a) / 0.5), pop = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2, u = cl((t - a - 0.6)), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * 0.35), o = ss(a, a + 0.2, t) * (1 - ss(b - 0.3, b, t));
-  e.style.visibility = o > 0.002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1003 - w}px,${864 + 7 * nod}px) scale(${0.6 + 0.4 * pop})`;}
+// Textebene: nur die Daten; Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md)
+import {textebene} from '../../schrift/schrift.js'; import {FOLGEN, WORTE} from './zeit.js';
+export const TITEL = [
+  ["t", -1, 3.1, "Gedankenspiel<small>Was wäre ohne Zugewanderte?</small>"],
+  ["t", 3.4, 5.3, "Beispiel<br>Krankenhaus"],
+  ["n", 7.65, 10.7, "1 von 5<small>ist selbst eingewandert</small>"],
+  ["n", 13.95, 15.95, "1 von 4<small>Klinikärzten fehlt mindestens</small>"],
+  ["t", 16.5, 18.35, "OP-Saal<br>ohne Reinigung"],
+  ["n", 19.35, 21.4, "Fast 6 von 10<small>fehlen in der Reinigung</small>"],
+  ["t", 22.0, 25.55, "Tempo 0<small>für viele Busse und Lkw</small>"],
+  ["t", 25.95, 27.85, "Hält das Land<br>das aus?"],
+  ["t", 28.2, 32.3, "Auch die Nachfrage<br>fehlt"],
+  ["t", 32.75, 37.1, "Mehr Auswahl<small>bei der Wohnungssuche</small>"],
+  ["t", 37.55, 40.4, "Ausgaben sinken<small>beim früheren Bürgergeld</small>"],
+  ["n", 40.7, 43.95, "Rund 1 von 2<small>Beziehern ist zugewandert</small>"],
+  ["t", 44.3, 46.3, "Einnahmen<br>sinken auch"],
+  ["n", 46.55, 49.25, "Rund 9 Mio.<small>Erwerbstätige fehlen</small>"],
+  ["t", 49.85, 53.95, "Kosten<br>oder Gewinn?"],
+  ["t", 54.3, 56.35, "Keine Einigkeit<small>Studien kommen zu verschiedenen Ergebnissen</small>"],
+  ["t", 56.95, 58.75, "Deine Antwort?<small>Schreib sie in die Kommentare</small>"],
+  ["t", 58.95, 99, "Gedankenspiel<small>Was wäre ohne Zugewanderte?</small>"]];
+export const SUB = [
+  [-0.2, 3.0, "Morgen fehlt jeder,|der nach Deutschland zugewandert ist."],
+  [3.33, 5.02, "Öffnet dein Krankenhaus|dann noch?"],
+  [5.71, 8.64, "In diesem Gedankenspiel fehlt|rund jeder Fünfte im Land,"],
+  [8.69, 10.75, "darunter Millionen|mit deutschem Pass."],
+  [11.23, 13.04, "Die Kliniktüren|gehen wohl noch auf,"],
+  [13.09, 15.93, "aber dahinter fehlt|mindestens jeder vierte Arzt."],
+  [16.45, 18.24, "Und wer putzt dann den OP-Saal?"],
+  [18.56, 21.3, "In der Reinigung|fehlen fast 6 von 10 Leuten."],
+  [21.77, 23.92, "Auch viele Busse und Lastwagen|bleiben stehen,"],
+  [23.97, 25.46, "weil ihre Fahrer|nicht mehr kommen."],
+  [25.92, 27.64, "Bricht also alles zusammen?"],
+  [28.1, 29.28, "Das weiß niemand genau,"],
+  [29.33, 32.21, "denn es fehlen ja auch|Patienten, Kunden und Mieter."],
+  [32.65, 34.89, "Plötzlich stehen|Millionen Wohnungen leer,"],
+  [35.01, 37.02, "und die Wohnungssuche|wird viel leichter."],
+  [37.48, 40.34, "Der Staat spart Milliarden|beim früheren Bürgergeld."],
+  [40.58, 43.85, "Rund jeder Zweite, der vor allem|davon lebt, ist zugewandert."],
+  [44.2, 46.48, "Gleichzeitig verliert er|die Steuern und Beiträge"],
+  [46.52, 49.1, "von rund 9 Millionen Menschen,|die heute arbeiten."],
+  [49.72, 52.44, "Kostet Zuwanderung den Staat|unterm Strich Geld,"],
+  [52.48, 53.79, "oder bringt sie welches?"],
+  [54.24, 56.25, "Darüber streiten Ökonomen|bis heute."],
+  [56.87, 58.55, "Was würdest du als Erstes merken?"],
+  [58.91, 99, "Geh deinen Tag mal durch|und stell dir vor,"]];
+export const QUELLEN = [
+  [-1, "Gedankenspiel · Modell vereinfacht"],
+  [5.41, "Destatis, Mikrozensus 2025: 16,4 von 82,7 Mio."],
+  [10.93, "DKG/DKI 2026, Klinikärzte ohne deutschen Pass, Stand 2024"],
+  [16.15, "Destatis, Mikrozensus 2025, Reinigungsberufe bundesweit"],
+  [21.47, "Destatis, Mikrozensus 2025, Lkw-, Bus- und Taxifahrer u. a."],
+  [25.62, "Destatis, Mikrozensus 2025, eigene Rechnung"],
+  [37.18, "Destatis, Mikrozensus 2025 · Münzstände nicht maßstäblich"],
+  [49.42, "Raffelhüschen u. a. 2024, Werding 2025"],
+  [56.57, "Gedankenspiel · Modell vereinfacht"]];
+export const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});

@@ -1,0 +1,241 @@
+[
+ {
+  "station": 1,
+  "t": 0.1,
+  "bis": 1.2,
+  "art": "gleiten",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 3.4,
+  "bis": 4.2,
+  "art": "fahrt",
+  "x": 0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 2,
+  "t": 7.549,
+  "bis": 8.849,
+  "art": "gleiten",
+  "x": -0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": 2,
+  "t": 9.689,
+  "bis": 10.489,
+  "art": "heft",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 11.749,
+  "bis": 12.949,
+  "art": "schiebetuer",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 3,
+  "t": 14.869,
+  "bis": 16.019,
+  "art": "gleiten",
+  "x": 0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 4,
+  "t": 16.569,
+  "bis": 17.069,
+  "art": "lampe",
+  "x": -0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": 4,
+  "t": 17.509,
+  "art": "mopp",
+  "x": 0.3,
+  "staerke": 0.6
+ },
+ {
+  "station": 4,
+  "t": 19.808,
+  "bis": 21.108,
+  "art": "gleiten",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 5,
+  "t": 23.308,
+  "bis": 24.028,
+  "art": "tacho",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 5,
+  "t": 24.288,
+  "bis": 25.588,
+  "art": "gleiten",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 6,
+  "t": 26.937,
+  "bis": 28.687,
+  "art": "buegel_beben",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 6,
+  "t": 30.187,
+  "bis": 31.187,
+  "art": "gleiten",
+  "x": -0.4,
+  "staerke": 0.7
+ },
+ {
+  "station": 6,
+  "t": 30.867,
+  "bis": 31.867,
+  "art": "gleiten",
+  "x": 0,
+  "staerke": 0.7
+ },
+ {
+  "station": 6,
+  "t": 31.547,
+  "bis": 32.547,
+  "art": "schluessel",
+  "x": 0.4,
+  "staerke": 0.7
+ },
+ {
+  "station": 7,
+  "t": 33.546,
+  "art": "schluessel_haken",
+  "x": -0.313,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 33.966,
+  "art": "schluessel_haken",
+  "x": 0.313,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 34.286,
+  "art": "schluessel_haken",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 34.526,
+  "art": "schluessel_haken",
+  "x": 0.313,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 35.906,
+  "bis": 36.906,
+  "art": "schluessel_vor",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 8,
+  "t": 38.276,
+  "bis": 39.626,
+  "art": "muenzen",
+  "x": -0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 8,
+  "t": 41.026,
+  "bis": 42.286,
+  "art": "gleiten",
+  "x": 0,
+  "staerke": 0.7
+ },
+ {
+  "station": 8,
+  "t": 44.795,
+  "bis": 46.145,
+  "art": "muenzen",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 8,
+  "t": 46.905,
+  "bis": 48.776,
+  "art": "gleiten_folge",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 9,
+  "t": 49.718,
+  "bis": 56.032,
+  "art": "waage",
+  "x": 0,
+  "staerke": 0.3
+ },
+ {
+  "station": 9,
+  "t": 51.905,
+  "art": "papier",
+  "x": -0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 9,
+  "t": 52.705,
+  "art": "papier",
+  "x": 0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 9,
+  "t": 54.545,
+  "art": "papier",
+  "x": -0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 9,
+  "t": 54.545,
+  "art": "papier",
+  "x": 0.4,
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 60.284,
+  "bis": 60.941,
+  "art": "gleiten_zurueck",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 1,
+  "t": 60.921,
+  "bis": 61.091,
+  "art": "haken",
+  "x": 0,
+  "staerke": 0.8
+ }
+]
