@@ -1,25 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Wenn heute Bundestagswahl wäre (Pop-up-Buch)</title><style>
-@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
-@font-face{font-family:Poppins;font-weight:600;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
-@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
-@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#8c9f8c;color:#fff}
+<!doctype html><html><head><meta charset="utf-8"><title>Wenn heute Bundestagswahl wäre (Plenarsaal)</title><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1b2229;color:#fff}
 canvas{position:absolute;inset:0;width:1080px;height:1920px;display:block}
-#shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(38,30,50,.52) 0,rgba(38,30,50,.46) 300px,rgba(38,30,50,.24) 470px,rgba(38,30,50,0) 640px),linear-gradient(to top,rgba(38,30,50,.68) 0,rgba(38,30,50,.64) 330px,rgba(38,30,50,.56) 480px,rgba(38,30,50,.42) 560px,rgba(38,30,50,.14) 660px,rgba(38,30,50,0) 740px)}
-.t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:78px;line-height:1.08;letter-spacing:-1.8px;max-width:920px;text-shadow:0 3px 20px rgba(38,30,50,.42);opacity:0}
-.t small,.n small{display:flex;align-items:center;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25}
-.t b.h{display:block;font-size:108px;line-height:1.02;letter-spacing:-3px;margin-top:-8px;font-weight:800}
-.n{position:absolute;left:76px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:142px;line-height:1;letter-spacing:-4px;white-space:nowrap;text-shadow:0 3px 20px rgba(38,30,50,.42);opacity:0}
-.n i.r{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin-left:.24em}
-.q{display:inline-block;width:34px;height:34px;border-radius:7px;margin-right:16px;box-shadow:0 3px 10px rgba(38,30,50,.35),inset 0 2px 0 rgba(255,255,255,.28)}.rot{background:#E01E2B}.tk{background:#17a69c}
-#subw{position:absolute;left:0;right:0;top:1402px;text-align:center}
-#sub{display:inline-block;max-width:800px;font-weight:500;font-size:45px;line-height:1.28;text-wrap:balance;text-shadow:0 0 10px rgba(8,20,30,.85),0 2px 18px rgba(8,20,30,.85),0 0 3px rgba(8,20,30,.7)}
-#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.8);text-shadow:0 1px 8px rgba(8,20,30,.6)}
-#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28));visibility:hidden}
-#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
-#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}#cta svg{position:absolute;inset:0;width:46px;height:46px}
-body.ohne #ov{display:none}
-</style></head><body><canvas id="gl" width="1080" height="1920"></canvas><div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div>
+</style>
+<link rel="stylesheet" href="../schrift/schrift.css"></head><body class="bild-hell"><canvas id="gl" width="1080" height="1920"></canvas><div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div>
 <div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div></div>
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
 <script type="module" src="./src/video.js"></script></body></html>

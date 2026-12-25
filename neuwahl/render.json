@@ -4,15 +4,15 @@
  "height": 1920,
  "fps": 50,
  "crf": 16,
- "tabs": 2,
+ "tabs": 1,
  "upload": [
   "_mit_Musik"
  ],
- "title": "Wenn heute Bundestagswahl wäre (Pop-up-Buch)",
+ "title": "Wenn heute Bundestagswahl wäre (Plenarsaal)",
  "jobs": [
   {
    "name": "Wenn_heute_Bundestagswahl_waere",
-   "query": "?fps=50&n=96",
+   "query": "?fps=50&n=64&z=8",
    "frames": 3164,
    "audio": [
     {

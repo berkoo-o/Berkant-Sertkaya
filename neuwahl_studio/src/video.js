@@ -1,0 +1,12 @@
+// Das ganze Video „Schwarzes Studio“: window.renderFrame(f) zeichnet Bild f (bei ?fps=50 Sekunde f/50) unabhängig von der Reihenfolge.
+// Adresse: ?fps=50 · ?n=48 Teilbilder · ?z=6 Zeitstufen · ?t=<s> Standbild · ?ohne (ohne Text) · ?nur=2,5 (nur diese Stationen laden) · ?cam=x,y,z,az,ho,breite,abstand,blende (feste Kamera)
+import * as THREE from 'three'; import {Werk} from './werk.js'; import * as P from './bau.js'; import {Sitze, SITZE, STAND} from './sitze.js'; import {Raum} from './raum.js'; import {kamera, saalhell} from './kamera.js'; import {L} from '../../neuwahl/src/zeit.js'; import {setOv} from './ov.js';
+const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 50), N = +(Q.get('n') || 48), Z = +(Q.get('z') || 6); if (Q.has('ohne')) document.body.classList.add('ohne');
+await Promise.all(['500 40px "Inter Tight"', '600 60px "Inter Tight"', '700 60px "Inter Tight"', '800 60px "Inter Tight"', '500 40px Poppins', '600 40px Poppins'].map(f => document.fonts.load(f, 'Wahl 630ö%→'))); await P.ladeSchrift();
+const w = new Werk(document.getElementById('gl')), sitze = new Sitze(w), raum = new Raum(w, sitze), nur = Q.has('nur') ? Q.get('nur').split(',') : null, M = [], D = {P, w, sitze, raum, SITZE, STAND, lampe: o => w.lampe(o)};
+for (const name of ['anzeige', 'st2_umfragen', 'st4_huerde', 'st5_mehrheit', 'st6_waende', 'st7_termin', 'st8_abstimmung']) if (!nur || nur.some(q => name.includes(q))) try {const q = await import(`./${name}.js`), m = q.bauen(D); w.S.add(m.g); M.push({name, ...m}); D[name.split('_').pop()] = m;} catch (e) {if (/fetch dynamically/.test(e.message)) console.warn('[Station] noch ohne Modul: ' + name); else console.error(`[Station] ${name}: ${e.stack}`);}
+const f2 = Q.has('cam') ? Q.get('cam').split(',').map(Number) : null; window.CAM = f2;
+const stelle = t => {t = ((t % L) + L) % L; w.zeit(t); sitze.hell = saalhell(t); sitze.stelle(t); raum.licht(.45 + .55 * sitze.hell); for (const m of M) m.stelle(t); w.kamera(window.CAM ? [...window.CAM, .03].slice(0, 8) : kamera(t));};
+window.setT = t => {w.bild(t, stelle, N, Z); setOv(((t % L) + L) % L);}; window.TOTAL = Math.round(L * FPSQ); window.renderFrame = f => {window.setT(f / FPSQ); const g = w.r.getContext(), p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p);};
+window.WERK = w; window.KAM = kamera; window.INFO = w.r.info; window.EREIGNISSE = M.flatMap(m => (m.ereignisse || []).map(e => ({station: m.name, ...e}))).sort((a, b) => a.t - b.t);
+window.setT(+(Q.get('t') || 0)); window.ready = true;

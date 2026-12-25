@@ -1,13 +1,57 @@
-// Textebene als HTML über dem 3D-Bild: wenige, kurze Titel (nur was mehr sagt als der Untertitel), große Zahlen, Untertitel, Quelle, Folgen-Blase
-import {FOLGEN} from './zeit.js';
-const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x);}, out = x => 1 - Math.pow(1 - cl(x), 3);
-export const TITEL = [["t", -1, 4.0, "<b class=\"h\">Wenn heute<br>Wahl wäre</b>"], ["n", 4.05, 5.24, "328 → 245<small>Sitze für Union und SPD</small>"], ["t", 5.83, 9.77, "Keine Vorhersage<small>Schnitt aus 8 Umfragen</small>"], ["n", 11.48, 17.75, "152 → 201<small>Sitze für die AfD</small>"], ["t", 18.0, 19.98, "Grüne +26, Linke +8<small>Sitze mehr als 2025</small>"], ["t", 20.74, 24.31, "FDP 3,4 %<br>BSW 3,1 %"], ["t", 24.99, 26.79, "Wer könnte<br>regieren?"], ["n", 28.43, 30.48, "316<small>Sitze braucht eine Mehrheit</small>"], ["n", 30.91, 34.04, "347<small>Sitze für AfD und Union zusammen</small>"], ["t", 34.79, 41.43, "Zwei Absagen<small>an AfD und Linke</small>"], ["n", 42.17, 46.59, "356<small>Union, SPD und Grüne zusammen</small>"], ["t", 47.55, 51.66, "Reguläre Wahl:<br>Anfang 2029"], ["t", 52.37, 58.3, "So ginge es<br>früher"], ["t", 59.21, 61.52, "Welches<br>Bündnis?"], ["t", 61.74, 99, "<b class=\"h\">Wenn heute<br>Wahl wäre</b>"]];
-export const SUB = [[-0.2, 1.69, "Wäre heute Bundestagswahl,"], [1.74, 3.24, "müssten Union und SPD"], [3.29, 5.16, "83 Stühle räumen."], [5.83, 7.23, "Das ist keine Vorhersage,"], [7.28, 8.51, "sondern ein Gedankenspiel"], [8.56, 9.94, "mit aktuellen Umfragen."], [10.48, 12.96, "Die meisten dieser Stühle bekäme die AfD."], [13.16, 15.15, "Sie hätte dann rund 200 Sitze,"], [15.2, 17.77, "bei der letzten Wahl waren es 152."], [18.0, 20.15, "Auch Grüne und Linke würden zulegen."], [20.64, 22.55, "FDP und BSW blieben"], [22.6, 24.28, "an der Fünf-Prozent-Hürde hängen."], [24.99, 26.96, "Aber wer könnte dann regieren?"], [27.54, 28.36, "Für eine Mehrheit"], [28.41, 30.5, "braucht man 316 Sitze."], [30.61, 32.45, "Zu zweit schaffen das im Umfrageschnitt"], [32.49, 34.21, "nur AfD und Union."], [34.69, 36.36, "Mit der AfD will im Bundestag"], [36.41, 38.35, "aber keine andere Partei koalieren."], [38.49, 39.76, "Und die CDU lehnt auch"], [39.81, 41.45, "ein Bündnis mit der Linken ab."], [41.77, 42.74, "Bleibt es dabei,"], [42.79, 44.34, "reicht es rechnerisch nur für"], [44.39, 46.66, "Union, SPD und Grüne zusammen."], [47.45, 49.27, "Umfragen können aber danebenliegen,"], [49.32, 50.47, "und regulär gewählt wird"], [50.52, 51.84, "erst in gut zwei Jahren."], [52.27, 53.46, "Früher geht es zum Beispiel,"], [53.51, 55.7, "wenn der Kanzler die Vertrauensfrage verliert"], [55.75, 56.86, "und der Bundespräsident"], [56.91, 58.42, "den Bundestag auflöst."], [59.21, 59.78, "Welches Bündnis"], [59.83, 61.24, "könntest du dir vorstellen?"], [61.74, 99, "Überleg ruhig schon mal, denn"]];
-const QU = [[-1, "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"], [5.53, "wahlrecht.de, 8 Umfragen, 12.549 Befragte"], [10.18, "eigene Rechnung nach Sainte-Laguë, 630 Sitze"], [20.34, "wahlrecht.de, § 4 Bundeswahlgesetz"], [27.23, "Art. 63 Grundgesetz, eigene Rechnung"], [34.39, "YouGov, Mai 2026 · CDU-Beschluss vom 08.12.2018"], [47.15, "Bundeswahlleiterin, Forschungsgruppe Wahlen"], [51.97, "Art. 68 und 39 Grundgesetz"], [58.91, "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"]];
-const EL = TITEL.map(([k, , , h]) => {const e = document.createElement('div'); e.className = k; e.innerHTML = h; $('tx').append(e); return e;});
-export function setOv(t) {
-  TITEL.forEach(([, a, b], i) => {const u = a < 0 ? 1 : ss(a, a + 0.26, t), z = 1 - ss(b - 0.16, b, t), e = EL[i]; e.style.opacity = u * z; e.style.transform = `translateY(${(1 - (a < 0 ? 1 : out((t - a) / 0.4))) * 26 - (1 - z) * 14}px)`;});
-  const s = SUB.find(s => t >= s[0] - 0.06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - 0.06, s[0] + 0.1, t), 1 - ss(s[1] - 0.12, s[1], t)) : 0;
-  const k = QU.findLastIndex(q => t >= q[0]), n = QU[k + 1]; $('src').textContent = QU[k][1] ? `Gedankenspiel · ${QU[k][1]}` : 'Gedankenspiel · Modell vereinfacht'; $('src').style.opacity = (k ? ss(QU[k][0], QU[k][0] + 0.2, t) : 1) * (n ? 1 - ss(n[0] - 0.2, n[0], t) : 1);
-  const [a, b] = FOLGEN, e = $('cta'), q = cl((t - a) / 0.5), pop = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2, u = cl((t - a - 0.6)), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * 0.35), o = ss(a, a + 0.2, t) * (1 - ss(b - 0.3, b, t));
-  e.style.visibility = o > 0.002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1003 - w}px,${864 + 7 * nod}px) scale(${0.6 + 0.4 * pop})`;}
+// Textebene (Fassung Plenarsaal): nur die Daten; Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md). Untertitel und Quellen gelten für beide Fassungen.
+import {textebene} from '../../schrift/schrift.js'; import {FOLGEN, WORTE} from './zeit.js';
+export const SUB = [
+  [-0.2, 1.69, "Wäre heute Bundestagswahl,"],
+  [1.74, 5.16, "müssten Union und SPD|83 Stühle räumen."],
+  [5.83, 8.51, "Das ist keine Vorhersage,|sondern ein Gedankenspiel"],
+  [8.56, 9.94, "mit aktuellen Umfragen."],
+  [10.48, 12.96, "Die meisten dieser Stühle|bekäme die AfD."],
+  [13.16, 15.15, "Sie hätte dann rund 200 Sitze,"],
+  [15.2, 17.77, "bei der letzten Wahl waren es 152."],
+  [18.0, 20.15, "Auch Grüne und Linke|würden zulegen."],
+  [20.64, 24.28, "FDP und BSW blieben|an der Fünf-Prozent-Hürde hängen."],
+  [24.99, 26.96, "Aber wer könnte dann regieren?"],
+  [27.54, 30.5, "Für eine Mehrheit|braucht man 316 Sitze."],
+  [30.61, 34.21, "Zu zweit schaffen das im|Umfrageschnitt nur AfD und Union."],
+  [34.69, 38.35, "Mit der AfD will im Bundestag|aber keine andere Partei koalieren."],
+  [38.49, 41.45, "Und die CDU lehnt auch|ein Bündnis mit der Linken ab."],
+  [41.77, 44.34, "Bleibt es dabei,|reicht es rechnerisch nur für"],
+  [44.39, 46.66, "Union, SPD und Grüne zusammen."],
+  [47.45, 49.27, "Umfragen können aber danebenliegen,"],
+  [49.32, 51.84, "und regulär gewählt wird|erst in gut zwei Jahren."],
+  [52.27, 53.46, "Früher geht es zum Beispiel,"],
+  [53.51, 55.7, "wenn der Kanzler|die Vertrauensfrage verliert"],
+  [55.75, 58.42, "und der Bundespräsident|den Bundestag auflöst."],
+  [59.21, 61.24, "Welches Bündnis|könntest du dir vorstellen?"],
+  [61.74, 99, "Überleg ruhig schon mal, denn"]];
+export const QUELLEN = [
+  [-1, "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"],
+  [5.53, "wahlrecht.de, 8 Umfragen, 12.549 Befragte"],
+  [10.18, "Eigene Rechnung nach Sainte-Laguë, 630 Sitze"],
+  [20.34, "wahlrecht.de, § 4 Bundeswahlgesetz"],
+  [27.23, "Art. 63 Grundgesetz, eigene Rechnung"],
+  [34.39, "YouGov, Mai 2026 · CDU-Beschluss vom 08.12.2018"],
+  [47.15, "Bundeswahlleiterin, Forschungsgruppe Wahlen"],
+  [51.97, "Art. 68 und 39 Grundgesetz"],
+  [58.91, "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"]];
+export const TITEL = [
+  ["t", -1, 3.95, "Wenn heute<br>Wahl wäre"],
+  ["n", 4.1, 5.6, "328 → 245<small>Sitze für Union und SPD</small>", {"neu": 4.4}],
+  ["t", 5.9, 9.9, "Keine Vorhersage<small>Schnitt aus 8 Umfragen</small>"],
+  ["n", 12.2, 17.75, "152 → 201<small>Sitze für die AfD</small>", {"neu": 13.96}],
+  ["t", 18.1, 20.25, "Grüne +26,<br>Linke +8<small>Sitze mehr als 2025</small>"],
+  ["t", 20.7, 24.25, "Unter 5 Prozent<small>FDP 3,4 % · BSW 3,1 %</small>"],
+  ["t", 25.05, 27.0, "Wer regiert?"],
+  ["n", 28.45, 30.5, "316<small>Sitze braucht eine Mehrheit</small>"],
+  ["t", 30.75, 33.4, "Welches Duo<br>reicht?"],
+  ["n", 33.6, 35.9, "347<small>Sitze für AfD und Union zusammen</small>"],
+  ["t", 36.55, 41.5, "Zwei Absagen<small>an die AfD und an die Linke</small>"],
+  ["t", 42.0, 44.6, "Was bleibt übrig?"],
+  ["n", 45.75, 47.2, "356<small>Union, SPD und Grüne zusammen</small>"],
+  ["t", 47.5, 49.35, "Nur eine<br>Momentaufnahme"],
+  ["t", 49.6, 51.85, "Nächste Wahl:<br>Anfang 2029"],
+  ["t", 52.4, 55.6, "So ginge es<br>früher"],
+  ["t", 55.85, 58.45, "Neuwahl binnen<br>60 Tagen"],
+  ["t", 59.25, 61.45, "Deine Meinung?<small>Schreib sie in die Kommentare</small>"],
+  ["t", 61.7, 99, "Wenn heute<br>Wahl wäre"]];
+export const setOv = document.body.classList.contains('bild-schwarz') ? null : textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});
