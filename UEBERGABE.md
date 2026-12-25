@@ -19,6 +19,7 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 **Wo der Chat läuft**
 - **Am besten auf dem PC** (Claude-App, neuer Chat im Ordner `C:\Users\sertk\function`, vor der ersten Nachricht den PC statt der Cloud auswählen). Dort rendert Claude selbst mit `node render-pc.mjs <ordner>`.
 - Ein Cloud-Chat erreicht den PC nicht (am 21. und 22.12.2026 versucht). Dann den Auftrag in `pc-auftrag.json` eintragen und pushen, der Nutzer klickt doppelt auf „function. rendern“. Bleibt das Fenster offen, startet es neue Aufträge von selbst.
+- **Fertig: „2027 klaut dir vier Feiertage“ (`urlaub2027/`, 25.12.2026, PC-Chat).** Reine 2D-Animation als Kalender-App, 63,3 s, −14 LUFS, nahtloser Loop. Der Nutzer hat drei 3D-Stile (Strand, Tresor, Ermittlerwand) zugunsten von „einfach 2D Motion“ abgelehnt und aus drei 2D-Stilen die Kalender-App gewählt, mit anderem Einstieg und ruhigeren Bewegungen. Aufbau und Befehle in `urlaub2027/Drehbuch_Urlaub_2027.md` (Abschnitt E bis H). Der Ordner in `00_Hochladen` heißt `0_Urlaub_2027`, damit die übrigen Nummern und Links gleich bleiben. **Schneller rendern auf dem PC:** `TABS=6 JE_BROWSER=1 node kit/render_three.mjs rendern <ordner>` schafft bei 2D rund 10- bis 14-mal so viele Bilder wie `render-pc.mjs` (getrennte Browser, das PNG-Packen läuft sonst nur auf einem Kern).
 - **Vier Videos fertig am 25.12.2026 (PC-Chat), alle in Three.js, mit der gemeinsamen Textebene `schrift/`, −14 LUFS, nahtloser Loop:**
   - `zeichen/` „Geheime Zeichen auf der Straße“ (Scheinwerfer bei Nacht, 63,3 s). Quiz: Zeichen 3 bleibt offen, die Auflösung steht in `zeichen/social/Texte.md` und gehört etwa einen Tag nach dem Hochladen unter den angepinnten Kommentar. Die Stimme hat der Nutzer beanstandet („passt manchmal nicht“, Grund: einzeln nachgesprochene Sätze klangen anders), sie wurde komplett in einem Stück neu aufgenommen und mit `zeichen/stimme_neu.py` ohne neuen Render auf die Bildzeiten gesetzt.
   - `neuwahl/` „Wenn heute Bundestagswahl wäre“ (Plenarsaal, 63,3 s) und `neuwahl_studio/` dieselbe Geschichte im schwarzen Studio. Beide nicht am selben Tag auf demselben Kanal hochladen.
@@ -252,6 +253,8 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 9. **Metricool:** Claude kann auswerten, wie deine bisherigen Videos gelaufen sind, also welche Hooks halten und wann deine Zuschauer online sind.
 
 ## 9. Ideenspeicher
+
+**Neueste geprüfte Liste (25.12.2026):** `ideen/Shorts_Maenner_ab_45.md`, 14 Ideen für das YouTube-Publikum mit Hooks, Fristen und Quellen (Klasse 3, D-Mark, Männer ab 45 und die Wahl, Reserve der Bundeswehr, Rente und Pension und weitere).
 
 Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
 

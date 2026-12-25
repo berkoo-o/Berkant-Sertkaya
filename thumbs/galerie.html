@@ -74,6 +74,7 @@ const DATA = {
   zeichen: ['Straße', 'Kennst du alle', 'sechs Zeichen?'],   // Tanklaster mit Tafel X423 aus zeichen/thumb.mjs (DIR=motive_modell)
   neuwahl: ['Politik', 'Wenn heute', 'Bundestagswahl wäre'],   // Fächer der 630 Sessel mit 83 Lücken aus neuwahl/thumb.mjs (DIR=motive_modell)
   neuwahl_studio: ['Politik', 'Bundestagswahl heute:', 'Wer könnte regieren?'],   // leerer Kanzlersessel aus neuwahl_studio/thumb.mjs (DIR=motive_modell)
+  urlaub2027: ['Urlaub 2027', 'Aus 10 Urlaubstagen', 'werden 22 freie Tage'],   // Kalender-App aus urlaub2027/thumb.mjs (DIR=motive_modell)
   zugewandert: ['Gedankenspiel', 'Deutschland', 'ohne Zugewanderte'],   // Garderobenwand mit 25 Haken, fünf leer, aus zugewandert/thumb.mjs (DIR=motive_modell)
   afdreg: ['Politik', 'Was wäre, wenn die AfD', 'regiert?']};   // Landschaftsplatte mit Tafel „130“ aus gruene/video.html?thumb (DIR=motive_modell)
 const [topic, t1, t2] = DATA[VID];
@@ -83,7 +84,7 @@ const img = await new Promise(r => {const i = new Image(); i.onload = () => r(i)
 const BB = (() => {const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
   for (let y = 0; y < c.height; y += 2) for (let xx = 0; xx < c.width; xx += 2) if (d[(y * c.width + xx) * 4 + 3] > 60) {x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, y); y1 = Math.max(y1, y);}
-  return {x0, y0, w: x1 - x0, h: y1 - y0};})();
+  return {x0, y0, w: Math.min(c.width - x0, x1 - x0 + 2), h: Math.min(c.height - y0, y1 - y0 + 2)};})(); // gesucht wird in Zweierschritten, deshalb 2 px Zugabe
 const T = (t, x, y, font, col, o = {}) => {g.save(); g.font = font; g.fillStyle = col; g.textAlign = o.align || 'left'; g.letterSpacing = o.ls || '0px'; g.fillText(t, x, y); g.restore();};
 // background: warm light grey with a soft light in the middle and a little grain
 {const gr = g.createRadialGradient(540, 960, 0, 540, 960, 1300); gr.addColorStop(0, '#F4F2EE'); gr.addColorStop(1, '#DEDAD3'); g.fillStyle = gr; g.fillRect(0, 0, W, H);}
