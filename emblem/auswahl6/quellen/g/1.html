@@ -1,0 +1,83 @@
+<body><script src="rahmen.js"></script><script src="lib.js"></script><script>
+rahmen({SS:2,szene:SDF+`
+#define LICHT vec3(-.62,.66,.66)
+#define RIM .0
+uniform float N,gr,hx,hy,lift,tilt,su,sy;
+const float Z=1.13;                       // Ausschnitt
+const float SK=1.2;
+const vec3 HC=vec3(-.075,-.675,-.03),PIV=vec3(0,.42,.05);
+const float BO=-.12,TR=.16;               // Boden, Traufe
+#define HM (rx(-.42)*ry(.60))
+float fin(vec3 p,vec3 a,vec3 b,vec3 c,vec3 d,float r){float f=cap(p,a,b,r*1.12,r*1.06);f=smin(f,cap(p,b,c,r*1.06,r*.93),.02);f=smin(f,cap(p,c,d,r*.97,r*.84),.02);return f;}
+vec3 bild(vec3 p){return p*Z-vec3(.03,.118,0.);}
+vec3 hl(vec3 p){return HM*(p-HC)/SK;}
+vec3 wachs(vec3 q){q.y-=BO;q/=su;q.y/=sy;q.y+=BO;return q;}
+vec3 dl(vec3 p){vec3 q=wachs(hl(p-vec3(0,lift,0)));return rz(-tilt)*(q-PIV)+PIV;}
+vec3 dwelt(vec3 q){return transpose(HM)*(rz(tilt)*(q-PIV)+PIV)*SK+HC;}   // ohne Hub
+const vec2 NS=vec2(.669,.743);
+vec2 haus(vec3 p){if(su<.004)return vec2(9.,0.);
+ vec3 q=wachs(hl(p));float m=su*min(1.,sy*1.2),id=2.;
+ float h=(TR-BO)*.5,d=box(q-vec3(0,(TR+BO)*.5,0),vec3(.27,h,.31),.003);
+ d=max(d,-box(q-vec3(0,BO+.03+h*2.,0),vec3(.235,h*2.,.275),.002));
+ // Bewohner und Tisch
+ float f=cap(q,vec3(-.075,BO+.05,-.07),vec3(-.075,BO+.165,-.07),.066,.054);
+ f=min(f,length(q-vec3(-.075,BO+.292,-.07))-.057);
+ if(f<d){d=f;id=7.;}
+ float t=min(box(q-vec3(.13,BO+.125,-.12),vec3(.075,.010,.095),.004),box(q-vec3(.13,BO+.07,-.12),vec3(.018,.06,.018),.002));
+ 
+ q=dl(p);
+ float g=max(dot(vec2(abs(q.x),q.y-TR),NS)-.215,-(q.y-TR-.004));g=max(g,abs(q.z)-.30);if(g<d){d=g;id=6.;}
+ float s=dot(vec2(abs(q.x),q.y-TR),NS)-.237;
+ float r=max(max(abs(s)-.022,abs(q.z)-.38),-(q.y-TR+.045));if(r<d){d=r;id=3.;}
+ return vec2(d*m*SK,id);}
+vec2 hand(vec3 p){p-=vec3(hx,hy+lift,0);
+ vec3 off=vec3(.0,-.0,0);
+ vec3 nI=transpose(HM)*(rz(tilt)*vec3(-NS.x,NS.y,0)),nT=transpose(HM)*(rz(tilt)*vec3(NS.x,NS.y,0));
+ vec3 tI=dwelt(vec3(-.115,.402,.12))+nI*.088,tT=dwelt(vec3(.115,.402,.13))+nT*.088;
+ float o=1.-gr;
+ tI+=vec3(-.14,.10,.0)*o;tT+=vec3(.17,.08,.04)*o;
+ p.y+=.225;tI.y+=.225;tT.y+=.225;   // Handmasse sind auf das alte Dach bezogen
+ vec3 pI=vec3(-.15,.62,.14)+vec3(-.05,.06,0)*o,dI=mix(pI,tI,.56)+vec3(-.115,.045,.03);
+ float d=fin(p,vec3(.30,.70,.06),pI,dI,tI,.102);
+ d=smin(d,fin(p,vec3(.34,.74,-.14),vec3(-.07,.71,-.10)+vec3(-.03,.04,0)*o,vec3(-.27,.43,-.12)+vec3(-.04,.04,0)*o,vec3(-.17,.22,-.14)+vec3(-.05,.05,0)*o,.103),.02);
+ d=smin(d,fin(p,vec3(.40,.74,-.36),vec3(.04,.73,-.34),vec3(-.12,.47,-.36),vec3(-.0,.27,-.36),.10),.02);
+ d=smin(d,fin(p,vec3(.46,.70,-.54),vec3(.18,.63,-.54),vec3(.06,.43,-.56),vec3(.16,.26,-.52),.085),.02);
+ float h=cap(p,vec3(.38,.69,.03),vec3(.72,.98,.0),.155,.19);
+ h=smin(h,cap(p,vec3(.44,.68,-.34),vec3(.74,.98,-.2),.17,.19),.18);
+ h=smin(h,cap(p,vec3(.62,.88,-.1),vec3(1.5,2.0,-.1),.225,.21),.16);
+ d=smin(d,h,.09);
+ vec3 a=vec3(.60,.76,.12),b=vec3(.49,.46,.27)+vec3(.04,.03,0)*o,c=vec3(.33,.24,.29)+vec3(.09,.05,0)*o;
+ float th=cap(p,a,b,.17,.128);
+ th=smin(th,cap(p,b,c,.112,.100),.06);
+ vec3 e=tT;th=smin(th,cap(p,c,e,.104,.090),.03);
+ d=smin(d,th,.07);
+ vec3 ax=normalize(e-c),nn=vec3(.25,.45,1.);nn=normalize(nn-ax*dot(nn,ax));vec3 bb=cross(ax,nn);
+ vec3 r=p-(e-ax*.005+nn*.044);r=vec3(dot(r,ax),dot(r,bb),dot(r,nn));
+ float na=ell(r,vec3(.080,.058,.054)),nr=ell(r+vec3(.006,0,.004),vec3(.090,.067,.0525));
+ if(na<min(d,nr))return vec2(na,5.);
+ return nr<d?vec2(nr,8.):vec2(d,1.);}
+vec2 map(vec3 p){p=bild(p);vec2 A=hand(p),B=haus(p);A=A.x<B.x?A:B;A.x/=Z;return A;}
+float LINIE(vec3 p,float id){p=bild(p);if(id<1.5)return (p.y-p.z*.55)*N/1.06+.3;
+ if(id<2.5||id>8.5||(id>6.5&&id<7.5)){vec3 q=wachs(hl(p));return id<2.5?((q.y-BO)*sy*su+BO)*N*1.05:(q.y-q.z*.35)*N*1.3;}
+ vec3 q=dl(p);if(id<3.5)return q.z*su*N*.92+.2;return ((q.y-BO)*sy*su+BO)*N*1.05;}
+`+MARCH.replace('o=vec4(LINIE',`
+  if(h.y>7.5&&h.y<8.5)l=0.;else if(h.y>4.5&&h.y<5.5)l=1.2;
+  else if(h.y<1.5)l=.065+l*1.12;
+  else{vec3 pp=bild(p);vec3 q=wachs(hl(pp)),r=dl(pp);float eig=max(dot(n,normalize(vec3(-.5,.4,.75))),0.);
+   if(h.y<2.5){
+    bool innen=max(abs(q.x)-.2365,abs(q.z)-.2765)<0.;
+    if(innen&&q.y<BO+.05)l=0.;
+    else if(innen)l=.06+.34*eig;
+    else if(q.y>TR-.004)l=1.2;                       // Mauerkrone
+    else{l=max(l,q.z>.30?.62*eig+.12:.0);l=.12+l*1.2;l=min(l,1.09);
+     if(q.z>.30){
+      if(abs(q.x)<.056&&q.y<.055)l=0.;
+      vec2 f=vec2(abs(q.x)-.160,q.y-.01);if(max(abs(f.x),abs(f.y))<.052)l=min(abs(f.x),abs(f.y))<.0085?1.2:0.;}
+     if(q.x>.26){vec2 f=vec2(abs(q.z)-.14,q.y-.01);if(max(abs(f.x),abs(f.y))<.060)l=max(abs(f.x),abs(f.y))<.044?1.2:0.;}}
+   }else if(h.y<3.5){l=.05+l*.80;if(r.z>.372)l=1.2;else if(r.y<TR-.040)l=0.;}
+   else if(h.y<6.5){l=max(.12+l*1.2,.62);l=min(l,1.09);if(r.z>.29){vec2 f=vec2(r.x,r.y-.235);float w=length(f);if(w<.056)l=w<.040?0.:1.2;}}
+   else if(h.y<7.5){float e2=dot(n,normalize(vec3(-.75,.45,.5)));l=e2>.12?1.2:0.;}
+   else l=n.y>.7?1.2:0.;}
+  o=vec4(LINIE`),linien:DRUCK,
+param:t=>{let k=Math.min(1,Math.max(0,(t-1.30)/.97));k=k*k*(3-2*k);return{N:23,pal:window.PALETTE||0,grund:.30,glc:0,su:ease(t,0,.62),sy:.03+.97*ease(t,.22,.85),gr:ease(t,.92,1.34),hx:1.05*(1-ease(t,.15,1.1)),hy:1.35*(1-ease(t,.15,1.1)),lift:.345*k,tilt:.13*k}}});
+</script>

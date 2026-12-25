@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf8><body><script>
+window.AAN=2;
+window.PARAM=t=>[1];
+window.MOTIV=`
+// Kugel aus Schalen, vorderes oberes Viertel offen, innen Terrassen wie ein Plenum
+float gM,gK;
+const int N=5;
+float ri(int k){return 1.-float(k)*.17;}
+float opn(int k){return A[0];}
+mat3 rot; 
+float map(vec3 p){
+  p=rot*p; float r=length(p),d=1e9; gM=0.;gK=0.;
+  float u=(p.y+p.z)*.70711, v=(p.y-p.z)*.70711;
+  for(int k=0;k<N;k++){
+    float R1=ri(k), R0=k==N-1?0.:ri(k+1);
+    float a=opn(k), h=a*PI*.25;
+    float c=-float(k)*.085*a+.0;
+    float w=u*sin(h)-abs(v)*cos(h)-c;           // >0 = weggeschnitten
+    float s=r-R1+.004; if(k<N-1) s=max(s,R0-.03-r);
+    float e=smax(s,w,.045);
+    if(e<d){d=e;gM=float(k);gK=0.;}
+  }
+  // Sitze auf den Bodenstufen
+  for(int k=1;k<N-1;k++){
+    float y=-float(k)*.085*1.41421*.0; 
+  }
+  float core=r-.17; if(core<d){d=core;gM=9.;}
+  return d;
+}
+vec3 nor(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+float shadow(vec3 o,vec3 d,float m){float s=1.,t=.02;for(int i=0;i<40;i++){float h=map(o+d*t);s=min(s,9.*h/t);t+=clamp(h,.015,.15);if(s<.005||t>m)break;}s=clamp(s,0.,1.);return s*s*(3.-2.*s);}
+float ao(vec3 p,vec3 n){float a=0.,s=1.;for(int i=1;i<=5;i++){float h=.05*float(i);a+=(h-map(p+n*h))*s;s*=.75;}return clamp(1.-2.2*a,0.,1.);}
+vec3 bg(vec2 q){
+  vec3 a=hex(0xFF7A3D),b=hex(0xFF2E63),c=hex(0x7A1FD0);
+  float g=dot(q,normalize(vec2(-.45,1.)))*.5+.5;
+  vec3 k=mix(c,b,smoothstep(0.,.55,g));k=mix(k,a,smoothstep(.45,1.1,g));
+  return k;}
+vec3 lay(float k){
+  if(k<.5)return hex(0xE01E2B); if(k<1.5)return hex(0xFF2F6E); if(k<2.5)return hex(0xFF4B2E); if(k<3.5)return hex(0xFF8A1F); if(k<4.5)return hex(0xFFC23A); return hex(0xFFF3C8);}
+vec3 pixel(vec2 q){
+  q/=.80; 
+  float yaw=.5,pit=-.62; mat2 Y=R(yaw),X=R(pit);
+  rot=mat3(1.); 
+  vec3 ro=vec3(q*1.02,4.),rd=vec3(0,0,-1);
+  // Modell drehen
+  mat3 mx=mat3(1,0,0, 0,cos(pit),sin(pit), 0,-sin(pit),cos(pit));
+  mat3 my=mat3(cos(yaw),0,-sin(yaw),0,1,0,sin(yaw),0,cos(yaw));
+  rot=my*mx;
+  vec3 col=bg(q*.8);
+  float t=2.8;bool hit=false;
+  if(length(q)<1.1)for(int i=0;i<110;i++){vec3 p=ro+rd*t;float h=map(p);if(h<.0008){hit=true;break;}t+=h*.8;if(t>5.4)break;}
+  if(!hit)return col;
+  vec3 p=ro+rd*t;map(p);float m=gM;vec3 n=nor(p),v=-rd;map(p);
+  vec3 L=normalize(vec3(-.55,.85,.65));
+  float dif=max(dot(n,L),0.),sh=dif>0.?shadow(p+n*.01,L,2.):0.,o=ao(p,n);
+  vec3 c=lay(m);
+  if(m<.5){ c=mix(hex(0x8E1AC8),c,smoothstep(-1.,.25,p.y-p.x*.3)); c=mix(c,hex(0xFF5A36),smoothstep(.3,1.1,p.y-p.x*.4)); }
+  float r=length(p);
+  if(m>8.)return hex(0xFFF6DA);
+  vec3 col2=c*(.42*o+.85*dif*sh+.18*max(n.y,0.)*o);
+  // Licht aus dem Kern
+  vec3 l=-p;float ld=length(l);l/=ld; float g=max(dot(n,l),0.)*1.2/(1.+5.*ld*ld);
+  if(m>.5)col2+=c*hex(0xFFD08A)*(g*1.6+.35*exp(-3.*ld));
+  float f=pow(1.-max(dot(n,v),0.),3.);col2+=hex(0xFF9AD0)*f*.5*o;
+  vec3 hh=normalize(L+v);col2+=vec3(1,.9,.85)*pow(max(dot(n,hh),0.),60.)*.35*sh;
+  return col2;
+}`;
+</script><script src=lib.js></script>

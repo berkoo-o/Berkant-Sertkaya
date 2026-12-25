@@ -1,0 +1,15 @@
+<!doctype html><body><script src="papier.js"></script><script>
+// Haeuserkranz: Blick nach oben, Silhouetten ragen von allen Seiten nach innen
+const M=7, rnd=(s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9E3779B9|0)>>>0)/4294967296)(11);
+const haus=(x,w,h,k)=>{ x.beginPath(); x.moveTo(-w/2,-2);x.lineTo(-w/2,h); if(k==0){x.lineTo(w/2,h);} else if(k==1){x.lineTo(0,h+w*.55);x.lineTo(w/2,h);} else if(k==2){x.lineTo(w/2,h+w*.4);} else if(k==3){const s=w/4;for(let i=0;i<4;i++){x.lineTo(-w/2+i*s,h+s*.9);x.lineTo(-w/2+(i+1)*s,h);}} else if(k==4){x.lineTo(-w*.28,h);x.lineTo(-w*.28,h+w*.3);x.lineTo(w*.28,h+w*.3);x.lineTo(w*.28,h);x.lineTo(w/2,h);} x.lineTo(w/2,-2);x.closePath();x.fill(); };
+const turm=(x,h)=>{x.fillRect(-.016,-2,.032,2+h*.78);x.beginPath();x.arc(0,h*.62,.048,0,7);x.fill();x.fillRect(-.007,0,.014,h);};
+const layers=[];
+for(let k=0;k<M;k++) layers.push(sdf(x=>{ const Rk=1.08; x.beginPath();x.rect(-3,-3,6,6);x.arc(0,0,Rk,0,Math.PI*2,true);x.fill('evenodd'); let a=k*.9; const end=a+Math.PI*2; while(a<end-.05){ const w=.14+rnd()*.13, h=.10+rnd()*.26+(rnd()>.8?.14:0); x.save();x.rotate(a+w/2);x.translate(0,-Rk);x.translate(0,-.02); if(rnd()>.88)turm(x,h+.28); else haus(x,w*.94,h,Math.floor(rnd()*5)); x.restore(); a+=w/Rk*1.06; } }));
+const N=M+1;
+const R=papier({N,tex:{size:768,data:layers},uniforms:{U:0},body:`
+ float lz(int i){ return U*float(i)*.30*(i==N-1?1.1:1.); }
+ vec3 lc(int i,vec2 q){ float t=float(i)/float(N-1); return ramp(t*.9+(i==N-1?.1:.04)); }
+ float sd(int i,vec2 q){ if(i==N-1) return -1.; return texture(S,vec3((q)/3.2+.5,float(i))).r; }
+ vec3 post(vec3 c,vec2 p){ return c; }`});
+window.setT=t=>R({U:1});
+</script>

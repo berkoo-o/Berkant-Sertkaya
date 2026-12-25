@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;width:540px;height:540px;overflow:hidden}#bg,#v{position:absolute;inset:0;width:540px;height:540px}</style>
+<div id=bg></div><canvas id=v></canvas>
+<script type=importmap>{"imports":{"three":"file:///home/user/Berkant-Sertkaya/node_modules/three/build/three.module.min.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const q=new URLSearchParams(location.search), S='2';
+const ST={
+ 1:{bg:'radial-gradient(circle at 50% 42%,#FBF9F5 0%,#F1EDE6 55%,#DDD6CB 100%)',top:'#FF4A4F',ris:'#C9121F',out:'#E01E2B',dark:'#6E0612',sh:'90,10,14',sa:.38},
+ 2:{bg:'radial-gradient(circle at 50% 40%,#F0303A 0%,#DB1A28 50%,#A90C1B 100%)',top:'#FFF4EA',ris:'#FF6A66',out:'#B40F1E',dark:'#5A0410',sh:'70,0,10',sa:.55},
+ 3:{bg:'radial-gradient(circle at 50% 42%,#FFD9CF 0%,#FFB9AE 100%)',top:'#FF5A55',ris:'#B80D1C',out:'#DE1C2A',dark:'#5E0410',sh:'150,20,20',sa:.45},
+}[S];
+document.getElementById('bg').style.background=ST.bg;
+const PHI=44*Math.PI/180,N=13,R=1,RW=.30,r=.205,W=.42,M=14;
+const cv=document.getElementById('v'); cv.style.filter=`drop-shadow(0 10px 7px rgba(${ST.sh},${ST.sa*.55})) drop-shadow(0 30px 26px rgba(${ST.sh},${ST.sa}))`;
+const ren=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true}); ren.setPixelRatio(devicePixelRatio*2); ren.setSize(540,540,false);
+const cam=new T.OrthographicCamera(-1,1,1,-1,-50,50), sc=new T.Scene();
+// Pfad: th = Winkel (0 = links, Lauf nach hinten); ground = Kreis + Drift zur Kamera
+const dz=r*Math.cos(PHI)/Math.sin(PHI);
+const TH0=Math.PI*1.0; // links
+function rate(th,L){ // Tangente (nach hinten bei links): pos=(R cos, -R sin)?? th waechst im Uhrzeigersinn von oben gesehen
+  const tx=-Math.sin(th),tz=Math.cos(th); // Tangente bei pos=(cos,sin) ; z zur Kamera
+  // |R*w*t+(0,dz)|=L  -> R²w²+2Rw tz dz+dz²-L²=0
+  const b=tz*dz; return (-b+Math.sqrt(b*b-(dz*dz-L*L)))/R; }
+function lauf(L){let th=TH0,K=200,o=[th];for(let i=0;i<N*K;i++){th+=rate(th,L)/K;if((i+1)%K==0)o.push(th)}return o}
+let lo=dz*1.05,hi=2;for(let i=0;i<50;i++){const m=(lo+hi)/2;lauf(m).at(-1)-TH0>2*Math.PI?hi=m:lo=m}
+const TK=lauf(lo);
+const geo=new T.BufferGeometry(),P=[],A=[],K=[],C=[],I=[]; // A: s (Lage im Lauf), rad(-1..1), h (0 unten,1 oben) ; K: Stufe ; C: Flaeche 0 oben 1 Setz 2 aussen 3 innen 4 hinten 5 unten
+const V=(k,u,s,h,f,a,b)=>{P.push(0,0,0);A.push(u,s,h);K.push(k);C.push(f,a,b);return K.length-1};
+const Q=(a,b,c,d)=>I.push(a,b,c,a,c,d);
+for(let k=0;k<N;k++){
+ for(let i=0;i<M;i++){const u=i/M,w=(i+1)/M;
+  Q(V(k,u,-1,1,0,u,0),V(k,u,1,1,0,u,1),V(k,w,1,1,0,w,1),V(k,w,-1,1,0,w,0));
+  Q(V(k,u,1,0,2,u,0),V(k,w,1,0,2,w,0),V(k,w,1,1,2,w,1),V(k,u,1,1,2,u,1));
+  Q(V(k,u,-1,0,3,u,0),V(k,w,-1,0,3,w,0),V(k,w,-1,1,3,w,1),V(k,u,-1,1,3,u,1));
+  Q(V(k,u,-1,0,5,u,0),V(k,u,1,0,5,u,1),V(k,w,1,0,5,w,1),V(k,w,-1,0,5,w,0));}
+ for(const [u,f] of [[0,1],[1,4]]) Q(V(k,u,-1,0,f,0,0),V(k,u,1,0,f,1,0),V(k,u,1,1,f,1,1),V(k,u,-1,1,f,0,1));
+}
+geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('fl',new T.Float32BufferAttribute(C,3));geo.setIndex(I);
+geo.setAttribute('nn',new T.Float32BufferAttribute(new Float32Array(P.length),3));
+const col=c=>new T.Color(c);
+const mat=new T.ShaderMaterial({side:2,uniforms:{cT:{value:col(ST.top)},cR:{value:col(ST.ris)},cO:{value:col(ST.out)},cD:{value:col(ST.dark)},ho:{value:r/W}},
+ vertexShader:`attribute vec3 fl,nn;varying vec3 f,n;void main(){f=fl;n=nn;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec3 f,n;uniform vec3 cT,cR,cO,cD;uniform float ho;
+ void main(){vec3 c;float k=f.x;vec3 N=normalize(n);
+ if(k<.5){ float ao=smoothstep(.0,.55,1.-f.y); c=mix(mix(cT,cR,.42),cT,ao); c=mix(c,vec3(1.,.93,.88),.16*smoothstep(.75,1.,1.-f.y)); c*=1.0;}
+ else if(k<1.5||(k>3.5&&k<4.5)){ c=mix(cD,cR,.35+.65*smoothstep(1.-ho,1.,f.z)); }
+ else if(k<3.5){ float l=.5+.5*dot(N,normalize(vec3(-.75,0.,.55))); c=mix(cD,cO,smoothstep(.0,.95,l)); c=mix(c,cT,.25*smoothstep(.85,1.,l)); c=mix(c,cD,.55*(1.-smoothstep(0.,1.,f.z))); }
+ else c=cD*.8;
+ gl_FragColor=vec4(c,1.); 
+ #include <colorspace_fragment>
+ }`});
+sc.add(new T.Mesh(geo,mat));
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function form(t){ // m_k: wie weit Stufe k angehoben ist
+ const p=geo.attributes.position.array,n=geo.attributes.nn.array;
+ const h=k=>{let s=0;for(let j=1;j<=k;j++)s+=ez((t-.10-.045*j)/.8);return s};
+ const HH=[];for(let k=0;k<=N;k++)HH.push(h(k));
+ for(let i=0;i<K.length;i++){const k=K[i],u=A[3*i],s=A[3*i+1],hh=A[3*i+2];
+  const th=TK[k]+(TK[k+1]-TK[k])*u,d=(HH[k]+(HH[k+1]-HH[k])*u-(0))*dz, rr=R+s*RW, y=HH[k]*r;
+  p[3*i]=rr*Math.cos(th);p[3*i+2]=rr*Math.sin(th)+d;p[3*i+1]=y-(1-hh)*W;
+  n[3*i]=s*Math.cos(th);n[3*i+1]=0;n[3*i+2]=s*Math.sin(th);}
+ geo.attributes.position.needsUpdate=geo.attributes.nn.needsUpdate=true;return HH;}
+window.setT=t=>{
+ const HH=form(t); const e=io((t-.25)/2.0);
+ const az=(1-e)*-1.9, el=PHI+(1-e)*(.35-PHI)*Math.sin(Math.PI*Math.min(1,.5+e*.5))*1;
+ const mid=(HH[N]*dz)/2, mh=HH[N]*r/2;
+ const c=new T.Vector3(0,mh*(1-e),mid*(1-e)); // Ziel: Bildmitte des Rings
+ cam.position.set(c.x+Math.sin(az)*Math.cos(el)*10,c.y+Math.sin(el)*10,c.z+Math.cos(az)*Math.cos(el)*10);cam.lookAt(c);
+ const z=1.62+(1-e)*.9*Math.min(1,HH[N]/N); const oy=+(q.get('oy')||-.17);
+ cam.left=-z;cam.right=z;cam.top=z+oy;cam.bottom=-z+oy;cam.updateProjectionMatrix();
+ ren.render(sc,cam);
+};
+</script>

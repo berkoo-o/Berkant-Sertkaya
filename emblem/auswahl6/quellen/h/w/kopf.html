@@ -1,0 +1,81 @@
+<!doctype html><body style="margin:0;background:#ddd"><script src="heads.js"></script><script src="eyes.js"></script><script src="cav.js"></script>
+<script type="importmap">{"imports":{"three":"file:///home/user/Berkant-Sertkaya/node_modules/three/build/three.module.js","three/addons/":"file:///home/user/Berkant-Sertkaya/node_modules/three/examples/jsm/"}}</script>
+<script type="module">import * as T from 'three'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'; import {NOISE} from './paint.js';
+const Q=new URLSearchParams(location.search), PAL={
+ a:{bg:'#F4F2EE',c:['#E01E2B','#FF4A1C','#FF2E7E','#FFB3C7','#B0082A'],inn:'#9a1038'},
+ b:{bg:'#C9B6FF',c:['#E01E2B','#FF4A1C','#FF2E7E','#FFD9E2','#B0082A'],inn:'#5a0838'},
+ d:{bg:'#150d18',c:['#E01E2B','#FF5A1F','#FF2E8E','#FFC9B0','#A00730'],inn:'#8a0f3a'},
+ e:{bg:'#FFB8D2',c:['#E01E2B','#FF4A1C','#FF1F6E','#FFE3EA','#A00730'],inn:'#6a0830'},
+ f:{bg:'#150d1c',c:['#E01E2B','#FF5A1F','#FF2E8E','#FFD3BC','#A00730'],inn:'#4a22c8'},
+ g:{bg:'#F4F2EE',c:['#E01E2B','#FF4A1C','#FF2E7E','#FFC3D0','#B0082A'],inn:'#4a22c8'},
+ h:{bg:'#3517b8',c:['#E01E2B','#FF5A1F','#FF2E8E','#FFD3BC','#A00730'],inn:'#1c0a6e'},
+ i:{bg:'#FFC9DC',c:['#E01E2B','#FF4A1C','#FF2E7E','#FFE3EA','#B0082A'],inn:'#4a22c8'},
+ j:{bg:'#260d46',c:['#E01E2B','#FF5A1F','#FF2E8E','#FFD3BC','#A00730'],inn:'#5a2be6'},
+}[Q.get('p')||'j'];
+const D=(s,A)=>new A(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer), C=x=>new T.Color(x), num=(k,d)=>Q.has(k)?+Q.get(k):d;
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(num('ss',2)*devicePixelRatio);r.setSize(540,540);document.body.append(r.domElement);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NoToneMapping;
+const s=new T.Scene();s.background=C(PAL.bg);const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.03).texture;s.environmentIntensity=num('env',.42);
+const key=new T.DirectionalLight('#fff',num('k',4));key.position.set(num('kx',-1.5),2.9,num('kz',2.3));key.target.position.set(0,1.6,0);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-.35,right:.35,top:.35,bottom:-.35,near:.5,far:5});key.shadow.bias=-.0006;key.shadow.normalBias=.001;key.shadow.radius=5;s.add(key,key.target);
+const rim=new T.DirectionalLight('#ffd9e6',1.4);rim.position.set(2.5,2.2,-1.5);rim.target.position.set(0,1.6,0);s.add(rim,rim.target);s.add(new T.HemisphereLight('#ffe0ea','#ff5a86',num('hl',.7)));
+const PITCH=num('pitch',.074),W=num('w',.85),PH=num('ph',.7),TA=num('ta',-.03),TB=num('tb',-.06),U0=num('u0',8),UL=num('ul',11.2),UX=UL+num('tl',.75), S1=.02,KS=num('ks',.78),CEN=new T.Vector3(0,1.655,-.012),RR=.098;
+const U={uEnd:{value:99},uC:{value:PAL.c.map(C)},uIn:{value:C(PAL.inn)}};
+const f=x=>"("+x.toFixed(5)+")";
+const COMMON=NOISE+`varying vec3 vP;varying vec3 vH;varying float vC;uniform float uEnd;uniform vec3 uC[5];uniform vec3 uIn;
+vec2 helix(vec3 P){vec3 p=P-vec3(0.,1.655,-.012); float a=${f(TA)},b=${f(TB)}; p.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy; p.yz=mat2(cos(b),sin(b),-sin(b),cos(b))*p.yz;
+ float rr=length(p.xz); float s=p.y>0.?${f(RR)}*atan(p.y,rr):p.y; s=s>${f(S1)}?${f(S1)}+(s-${f(S1)})*${f(KS)}:s; float ph=fract(.5-atan(p.x,-p.z)/6.2831853);
+ float q=s/${f(PITCH)}-ph+10.+${f(PH)}; float k=floor(q); return vec2(k+ph,q-k);}
+vec2 HX(vec3 P){return vH.z>.5?vH.xy:helix(P);}
+float yy(vec2 h){return (h.y-.5)/${f(W)}+.5;}
+float bristleH(vec2 h){return bristle(vec2(h.x*8.,yy(h)));}
+float cover(vec2 h){ float L=h.x*8.; float Y=yy(h); float y=Y*2.-1.;
+ float jag=(vn(vec2(L*.8,y>0.?3.:9.))-.5)*.10; float c=1.-abs(y)+jag;
+ float st=vn(vec2(L*.45,Y*34.))*.6+vn(vec2(L*.9+50.,Y*90.))*.4;            // Straehnen
+ float dry=.62*pow(smoothstep(${f(UL-.12)},${f(UX)},h.x),.8)+.05; dry+=.45*smoothstep(.30,.0,c);  // trockener Auslauf, ausgefranste Raender
+ float a=min(c,(st-dry+.02)*1.2);
+ float tip=${f(UX)}-.32*vn(vec2(Y*26.,3.))-.10*vn(vec2(Y*80.,8.))-h.x; a=min(a,tip*3.);
+ float st0=h.x-${f(U0)}-.05*vn(vec2(Y*20.,31.))-.03*vn(vec2(Y*70.,37.))-.10*y*y; a=min(a,st0*6.);
+ a=min(a,(uEnd-h.x+ .05*(vn(vec2(Y*30.,51.))-.5))*6.);
+ return a; }
+bool lob(vec3 P,vec2 h){return vH.z<.5&&P.x>.063+.10*clamp(P.z+.03,0.,.05)&&P.z<-.004&&P.z>-.06&&P.y<1.636&&P.y>1.604&&h.y>.5&&h.y<.96;}
+float HH(vec2 h){return (bristleH(h)*1.15+smoothstep(0.,.10,cover(h))*.8)*.0017;}
+`;
+const VS=o=>{o.vertexShader=o.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vP;varying vec3 vH;attribute vec3 aH;attribute float aC;varying float vC;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vH=aH;vC=aC;');};
+const m=new T.MeshPhysicalMaterial({color:'#fff',roughness:.40,clearcoat:.6,clearcoatRoughness:.2,side:2});
+m.onBeforeCompile=o=>{Object.assign(o.uniforms,U);VS(o);
+ o.fragmentShader=o.fragmentShader.replace('#include <common>','#include <common>\n'+COMMON).replace('#include <map_fragment>',`
+  vec2 h=HX(vP); float cv=cover(h); if(cv<0.||lob(vP,h)||(vH.z<-.5&&(h.y<.4||vP.z<.060||!gl_FrontFacing))||(vH.z<.5&&h.x>${f(UL)})) discard; vec2 bq=vec2(h.x*8.,yy(h)); float bh=bristle(bq);
+  float wv=(fb(vec2(bq.x*.35,bq.y*2.))-.5)*.16; float Y=bq.y+wv;
+  float t0=vn(vec2(bq.x*.10,Y*4.2+3.)),t2=vn(vec2(bq.x*.22+9.,Y*15.)),t3=vn(vec2(bq.x*.5+30.,Y*60.));
+  vec3 col=mix(uC[0],uC[1],smoothstep(.56,.72,t0+.22*(t3-.5)+.12*(t2-.5))); col=mix(col,uC[2],smoothstep(.62,.74,t2+.2*(t3-.5))); col=mix(col,uC[4],smoothstep(.68,.80,vn(vec2(bq.x*.3+70.,Y*24.)))*.85); col=mix(col,uC[3],smoothstep(.80,.88,vn(vec2(bq.x*.28+120.,Y*30.))));
+  col*=.78+.44*bh; if(vH.z<-.5)col*=mix(1.15,.30,smoothstep(1.6505,1.6570,vP.y)); float ca=smoothstep(.03,.30,vC)*${f(num('ca',1))}; col=mix(col,vec3(.16,.0,.10),ca*.85); col*=1.+.35*smoothstep(-.02,-.14,vC); diffuseColor.rgb=(gl_FrontFacing||vH.z>.5)?col:uIn*(.6+.8*bh);`)
+ .replace('#include <normal_fragment_maps>',`{vec3 vsp=-vViewPosition; vec3 sx=dFdx(vsp),sy=dFdy(vsp); float H0=HH(h),Hx,Hy; if(vH.z>.5){Hx=HH(h+dFdx(vH.xy));Hy=HH(h+dFdy(vH.xy));}else{Hx=HH(helix(vP+dFdx(vP)));Hy=HH(helix(vP+dFdy(vP)));}
+   vec3 R1=cross(sy,normal),R2=cross(normal,sx); float det=dot(sx,R1); vec3 g=sign(det)*(clamp(Hx-H0,-.0006,.0006)*R1+clamp(Hy-H0,-.0006,.0006)*R2); normal=normalize(abs(det)*normal-g); clearcoatNormal=normalize(mix(nonPerturbedNormal,normal,.8));}`)
+ .replace('#include <clearcoat_normal_fragment_begin>','').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nvec3 clearcoatNormal=nonPerturbedNormal;');};
+m.shadowSide=2;
+const dep=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:2});dep.onBeforeCompile=o=>{Object.assign(o.uniforms,U);VS(o);o.fragmentShader=o.fragmentShader.replace('#include <common>','#include <common>\n'+COMMON).replace('#include <map_fragment>',`{vec2 h=HX(vP);if(cover(h)<0.||lob(vP,h)||(vH.z<-.5&&(h.y<.4||vP.z<.060||!gl_FrontFacing))||(vH.z<.5&&h.x>${f(UL)}))discard;}`);};
+const G=new T.Group();s.add(G);
+const add=(pos,nor,idx,aH,cav)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));if(nor)g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('aH',new T.BufferAttribute(aH||new Float32Array(pos.length),3));g.setAttribute('aC',new T.BufferAttribute(cav||new Float32Array(pos.length/3),1));g.setIndex(new T.BufferAttribute(idx,1));if(!nor)g.computeVertexNormals();const o=new T.Mesh(g,m);o.customDepthMaterial=dep;o.castShadow=o.receiveShadow=true;G.add(o);return o;};
+const HK=Q.get('g')||'f'; const head=add(D(HEADS[HK].p,Float32Array),D(HEADS[HK].n,Float32Array),D(HEADS[HK].i,Uint32Array),null,D(HEADS[HK].c,Float32Array)); const HEADS_E_N=D(HEADS.e.p,Float32Array).length; if(HK=='f')add(D(HEADS.e.p,Float32Array),D(HEADS.e.n,Float32Array),D(HEADS.e.i,Uint32Array),new Float32Array(HEADS_E_N).fill(-1),D(HEADS.e.c,Float32Array));
+// --- Auslauf: der Strich verlaesst den Kopf und fliegt als trockene Fahne davon
+const rc=new T.Raycaster(), inv=(x,y,z)=>{const cb=Math.cos(TB),sb=Math.sin(TB),ca=Math.cos(TA),sa=Math.sin(TA); // GLSL mat2 spaltenweise: v'=M*v; hier Umkehrung
+  let y1=cb*y+sb*z, z1=-sb*y+cb*z; return new T.Vector3(ca*x+sa*y1,-sa*x+ca*y1,z1);};
+const surf=(u,v)=>{const k=Math.floor(u),ph=u-k,s0=(v+k+ph-10-PH)*PITCH, s=s0>S1?S1+(s0-S1)/KS:s0, el=s/RR, an=(.5-ph)*2*Math.PI; const d=inv(Math.sin(an)*Math.cos(el),Math.sin(el),-Math.cos(an)*Math.cos(el)).normalize(); rc.set(CEN.clone().addScaledVector(d,.3),d.clone().negate()); const q=rc.intersectObject(head)[0]; return q?q.point:null;};
+window.dbg=()=>[surf(UL,.5),surf(UL-.1,.5)];
+{ const NV=28,NU=90,pos=[],aH=[],idx=[]; const e=.012,PV=[],PM=[];for(let j=0;j<=NV;j++){PV.push(surf(UL,j/NV));PM.push(surf(UL-e,j/NV));} const len=UX-UL, up=new T.Vector3(num('bx',.1),num('by',.05),num('bz',-.02));
+ for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const v=j/NV,P=PV[j],Pm=PM[j],Pc=PM[NV/2],PC=PV[NV/2]; const q=i/NU,d=q*len; const Tn=P.clone().sub(Pm).normalize(), Tc=PC.clone().sub(Pc).normalize(); const TT=Tn.lerp(Tc,Math.min(1,q*2)*.8).normalize(); const W0=P.clone().sub(PC); const X=P.clone().addScaledVector(TT,q*num('ts',.24)).addScaledVector(up,q*q).addScaledVector(W0,q*num('fan',.25)); pos.push(X.x,X.y,X.z);aH.push(UL+d,v,1);}
+ for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;idx.push(a,a+1,b,b,a+1,b+1);}
+ add(new Float32Array(pos),null,new Uint32Array(idx),new Float32Array(aH)); }
+// Spritzer am Auslauf
+const DR=[]; { const A0=num('a',.62), R=new T.Vector3(Math.cos(A0),0,-Math.sin(A0)), V=new T.Vector3(0,1,0), Z=new T.Vector3(Math.sin(A0),0,Math.cos(A0)), P0=surf(UL,.5);
+ const L=[[.080,.062,.0036,0],[.060,.054,.0017,2],[.101,.071,.0015,1],[.110,-.0225,.0021,0],[.138,-.019,.0033,2],[.127,-.0335,.0014,3],[.157,-.013,.0017,1]];
+ for(const [x,y,sz,ci] of L){const o=new T.Mesh(new T.SphereGeometry(1,32,24),new T.MeshPhysicalMaterial({color:PAL.c[ci],roughness:.35,clearcoat:.7,clearcoatRoughness:.15}));o.castShadow=false;
+  const E=P0.clone().addScaledVector(R,x).addScaledVector(V,y).addScaledVector(Z,.0); const S=P0.clone().addScaledVector(R,x*.35).addScaledVector(V,y*.35+.012); o.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),R.clone().multiplyScalar(Math.cos(.27)).addScaledVector(V,Math.sin(.27)));G.add(o);DR.push({o,E,S,sz,d:.05*(DR.length%4)});} }
+const c=new T.PerspectiveCamera(16,1,.1,10), A=num('a',.62), cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),4), eio=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)};
+// weiche Bewegung mit kurzem Anlauf und langem Ausklang
+const glide=x=>{x=cl(x);const a=.22;return x<a?x*x/(2*a)/(a/2+(1-a)/2.6):(a/2+(1-a)/2.6*(1-Math.pow(1-(x-a)/(1-a),2.6)))/(a/2+(1-a)/2.6)};
+window.setT=t=>{const E=eio((t+.12)/2.62)*.35+glide(t/2.2)*.65; U.uEnd.value=t>=2.2?99:U0+.24+(UX+.05-U0-.24)*(glide(t/2.2)*.62+eio(t/2.2)*.38);
+ G.rotation.y=2*Math.PI*num('spin',1)*(1-(glide(t/2.28)*.6+eio(t/2.28)*.4)); G.position.set(0,0,0);
+ for(const d of DR){const p=eo((t-1.62-d.d)/.52);d.o.visible=p>0;d.o.position.lerpVectors(d.S,d.E,p);d.o.scale.set(d.sz*(1.55+1.6*(1-p)),d.sz*Math.min(1,p*1.6),d.sz*Math.min(1,p*1.6));}
+ const y=num('cy',1.655),d=num('cd',1.34);c.position.set(Math.sin(A)*d,y+.02,Math.cos(A)*d);c.lookAt(num('cx',.045)*Math.cos(A),y,-num('cx',.045)*Math.sin(A));r.render(s,c);};
+</script>
