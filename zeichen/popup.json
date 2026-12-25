@@ -71,14 +71,8 @@
   [
    "t",
    "Bring+0.1",
-   25.6,
-   "Die Laterne<br>geht nachts aus"
-  ],
-  [
-   "t",
-   25.75,
    "Ering+0.2",
-   "Parkleuchte an<small>im Ort genügt die Seite zur Fahrbahn</small>"
+   "Was bedeutet<br>dieser Ring?<small>Antwort in die Kommentare</small>"
   ],
   [
    "t",
@@ -137,8 +131,8 @@
   [
    "t",
    "Bfrage",
-   "Efrage+0.35",
-   "Behalten oder<br>abschalten?"
+   "Efrage+0.55",
+   "Was bedeutet<br>der Ring?<small>Antwort in die Kommentare</small>"
   ],
   [
    "t",
@@ -158,7 +152,7 @@
   ],
   [
    "Bring-0.3",
-   "Quelle: StVO, Zeichen 394 und § 17"
+   ""
   ],
   [
    "Bkarte-0.3",
@@ -175,6 +169,10 @@
   [
    "Bseltener-0.3",
    "1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"
+  ],
+  [
+   "Bfrage-0.2",
+   ""
   ],
   [
    "Bbrennt-0.3",
@@ -226,20 +224,24 @@
   ],
   "ring": [
    [
-    "Dieser rot-weiße Ring verrät:",
-    4
+    "Und was bedeutet",
+    3
    ],
    [
-    "Die Laterne geht nachts aus,",
+    "dieser rot-weiße Ring?",
+    3
+   ],
+   [
+    "Das verrate ich dir nicht.",
     5
    ],
    [
-    "und im Dunkeln braucht",
-    4
+    "Schreib deine Antwort",
+    3
    ],
    [
-    "dein geparktes Auto eigenes Licht.",
-    5
+    "in die Kommentare.",
+    3
    ]
   ],
   "karte": [
@@ -327,6 +329,16 @@
    ],
    [
     "ob man sie abschaltet.",
+    4
+   ]
+  ],
+  "frage": [
+   [
+    "Und, weißt du,",
+    3
+   ],
+   [
+    "was der Ring bedeutet?",
     4
    ]
   ]

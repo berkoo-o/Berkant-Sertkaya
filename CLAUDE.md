@@ -26,6 +26,8 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 - Der Nutzer lädt selbst hoch. Fertige Videos und Thumbnails schickt Claude ihm direkt hier in den Chat (SendUserFile).
 - **Ordner `00_Hochladen/`** (Wunsch vom 23.12.2026: „wo alles, was ich über das Video brauche zum Hochladen, immer parat ist“): Zu jedem fertigen Video liegen dort Videodatei, Thumbnail und alle Texte in einem eigenen Unterordner, das neueste Video ganz oben. Nach jedem fertigen Video einen Eintrag in `kit/hochladen.json` ergänzen, `node kit/hochladen.mjs` starten und pushen, erst dann das Video im Chat schicken. Hat der Nutzer ein Video hochgeladen, den Eintrag löschen (das Original bleibt im Projektordner). `upload/` ist nur noch das alte Archiv.
 
+- **Quizvideos** (Wunsch vom 25.12.2026): Bei „Kennst du alle 6?“ bleibt eine Frage im Video absichtlich unbeantwortet, und die Zuschauer schreiben die Lösung in die Kommentare. Die Schlussfrage greift genau diese offene Frage auf, im Bild verrät nichts die Lösung, und die Auflösung liegt als spätere Antwort auf den angepinnten Kommentar bereit (Muster `zeichen/social/Texte.md`).
+
 ## Ablauf und Freigaben
 
 - Erst Drehbuch und Testbilder, Vorschau-Clips und Kontaktbögen zeigen. **Gerendert wird erst nach dem ausdrücklichen „Go“ des Nutzers**; vorher den Nutzer nicht zum Rendern auffordern.
