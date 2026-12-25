@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Wenn heute Bundestagswahl wäre (Plenarsaal)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Wenn_heute_Bundestagswahl_waere/Wenn_heute_Bundestagswahl_waere_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Wenn_heute_Bundestagswahl_waere/Wenn_heute_Bundestagswahl_waere.mp4)
+
+Das Video ist **63 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Wenn_heute_Bundestagswahl_waere/Thumbnail_neuwahl.png)
 
