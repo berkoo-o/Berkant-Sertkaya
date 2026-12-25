@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Bundestagswahl heute: Wer könnte regieren? (Schwarzes Studio)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Bundestagswahl_heute_Schwarzes_Studio/Wenn_heute_Bundestagswahl_waere_Studio_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Bundestagswahl_heute_Schwarzes_Studio/Wenn_heute_Bundestagswahl_waere_Studio.mp4)
+
+Das Video ist **63 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Bundestagswahl_heute_Schwarzes_Studio/Thumbnail_neuwahl_studio.png)
 
