@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Symbole auf Verpackungen (Kassenband)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Symbole_auf_Verpackungen/Symbole_auf_Verpackungen_Kassenband_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Symbole_auf_Verpackungen/Symbole_auf_Verpackungen_Kassenband_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Symbole_auf_Verpackungen/Thumbnail_symbole.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Symbole_auf_Verpackungen/Thumbnail_symbole.png)
 
 <img src="Thumbnail_symbole.png" width="240">
 

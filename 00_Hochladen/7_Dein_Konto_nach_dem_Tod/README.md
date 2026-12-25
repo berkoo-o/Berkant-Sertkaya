@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Dein Konto nach dem Tod
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/6_Dein_Konto_nach_dem_Tod/Dein_Konto_nach_dem_Tod_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Dein_Konto_nach_dem_Tod/Dein_Konto_nach_dem_Tod_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/6_Dein_Konto_nach_dem_Tod/Thumbnail_konto.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Dein_Konto_nach_dem_Tod/Thumbnail_konto.png)
 
 <img src="Thumbnail_konto.png" width="240">
 
