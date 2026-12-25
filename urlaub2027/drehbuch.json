@@ -1,24 +1,24 @@
 {
- "titel": "Urlaub 2027: Der Kalender klaut dir vier Feiertage",
+ "titel": "Urlaub 2027: 2027 klaut dir vier Feiertage",
  "hooks": [
   "Der Kalender klaut dir vier Feiertage.",
   "Zweitausendsiebenundzwanzig klaut dir der Kalender vier Feiertage.",
   "Reich diese zehn Urlaubstage ein, bevor es dein Team tut."
  ],
- "beste_hook": "Der Kalender klaut dir vier Feiertage. (Begründung: Der Satz ist nach gut zwei Sekunden fertig, und schon in der ersten Sekunde hört man „Der Kalender klaut dir“. In der Fassung mit der Jahreszahl vorn vergeht die erste Sekunde allein mit „Zweitausendsiebenundzwanzig“. Das Jahr steht stattdessen vom ersten Bild an im Titel „2027 fehlen dir 4 Feiertage“. Die Vier ist nachgerechnet und wird vom ADAC genauso genannt: 1. Mai (Samstag), 3. Oktober (Sonntag), 25. Dezember (Samstag) und 26. Dezember (Sonntag). Genau auf „klaut“ verschwinden im Bild die vier roten Tage. Als wörtliche Rede passt der Satz außerdem hinter „verrätst du jedem im Team:“ und schließt so den Loop.)",
+ "beste_hook": "2027 klaut dir vier Feiertage. (Wunsch des Nutzers vom 25.12.2026: Der Dieb ist das Jahr 2027. Solange Tom die Jahreszahl spricht, tippt im Bild ein Finger die vier Feiertage an, auf „klaut“ sind sie weg.)",
  "saetze": [
   {
    "key": "klau",
    "tag": "[curious]",
-   "text": "Der Kalender klaut dir vier Feiertage.",
-   "untertitel": "Der Kalender klaut dir 4 Feiertage.",
+   "text": "Zweitausendsiebenundzwanzig klaut dir vier Feiertage.",
+   "untertitel": "2027 klaut dir 4 Feiertage.",
    "pause_danach": 0.25
   },
   {
    "key": "vier",
    "tag": "[explaining]",
-   "text": "Der erste Mai, der dritte Oktober und beide Weihnachtstage fallen zweitausendsiebenundzwanzig aufs Wochenende.",
-   "untertitel": "Der 1. Mai, der 3. Oktober und beide Weihnachtstage fallen 2027 aufs Wochenende.",
+   "text": "Der erste Mai, der dritte Oktober und beide Weihnachtstage fallen aufs Wochenende.",
+   "untertitel": "Der 1. Mai, der 3. Oktober und beide Weihnachtstage fallen aufs Wochenende.",
    "pause_danach": 0.2
   },
   {
@@ -80,15 +80,15 @@
   {
    "key": "briten",
    "tag": "[curious]",
-   "text": "In Großbritannien klaut der Kalender nichts.",
-   "untertitel": "In Großbritannien klaut der Kalender nichts.",
+   "text": "In Großbritannien geht übrigens kein Feiertag verloren.",
+   "untertitel": "In Großbritannien geht übrigens kein Feiertag verloren.",
    "pause_danach": 0.15
   },
   {
    "key": "nachholen",
    "tag": "[explaining]",
-   "text": "Dort werden solche Feiertage einfach nachgeholt.",
-   "untertitel": "Dort werden solche Feiertage einfach nachgeholt.",
+   "text": "Dort werden sie einfach nachgeholt.",
+   "untertitel": "Dort werden sie einfach nachgeholt.",
    "pause_danach": 0.2
   },
   {
