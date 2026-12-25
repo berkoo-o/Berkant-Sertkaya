@@ -8,6 +8,7 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 - **24.12.2026, 14:20 Uhr:** Für „Deutschland ohne Steuern“ (`ohnesteuern/`) ebenfalls freigegeben („Mach über pod“, dann „Okay passt“): RTX 4090 von einem privaten Anbieter für 0,34 $ pro Stunde, ersatzweise RTX 3090 für 0,22 $, höchstens vier Stunden, danach löschen. Das gilt nur für dieses eine Video; für jedes weitere wieder Karte und Preis nennen und auf das Ja warten.
 - **24.12.2026, 16:05 Uhr:** Für dasselbe Video freigegeben („Ja mach das“): die nächste passende private Karte bis 0,34 $ pro Stunde, sobald eine frei wird, höchstens drei Stunden, danach löschen. Abgelehnt hat er vorher die RTX 5090 im Rechenzentrum für 1,39 $ („Ist zu teuer“).
 - **24.12.2026, 17:45 Uhr:** „miete enfach so das es in 3-4h fertig st“. Weil privat nichts zu bekommen war, lief das Video auf einer RTX PRO 4500 im Rechenzentrum (0,72 $ pro Stunde, knapp 1 $ insgesamt), danach gelöscht. Gilt nur für dieses eine Video.
+- **25.12.2026, 05:26 Uhr:** Freigegeben („Ja dann nimm von Rechenzentrum“): RTX 4090 im Rechenzentrum für 0,89 $ pro Stunde für vier Videos (`zeichen/`, `neuwahl/`, `neuwahl_studio/`, `zugewandert/`), zusammen höchstens vier Stunden (3,56 $), der Rechner wird nach jedem Video gelöscht und schaltet sich spätestens nach einer Stunde selbst ab. Private Karten waren nicht frei. Gilt nur für diese vier Videos.
 - Nur **private Anbieter** („Private nehmen“, bei Runpod `cloud: COMMUNITY`). Eine Karte im Rechenzentrum hat er abgelehnt.
 - Genommen wird die schnellste freie Karte, die **höchstens 0,34 pro Stunde** kostet („Die schnellsten Karten bis 0.34€“). Karte und Stundenpreis immer vorher nennen und auf das Ja warten; ändert sich der Preis, noch einmal fragen.
 - Viele einzelne Freigaben stören ihn. Jeder Befehl auf dem Rechner (`exec-pod`) braucht eine eigene Freigabe, deshalb alles in **einen** Befehl bündeln und vorher sagen, was er tut.
@@ -31,6 +32,25 @@ Stand: 23.12.2026, erprobt mit `krieg/` (3273 Bilder, 1080 × 1920, 50 fps).
 5. Neuen Stand holen (`einrichten`), dann `rendern <ordner>`. Das fertige Video liegt in Teilen zu 45 MB mit Prüfsummen zum Abholen bereit.
 6. Das abgeholte Video prüfen: `bash kit/film_pruefen.sh <video.mp4> <arbeitsordner>`. Einzelne Bilder tauscht `kit/bilder_ersetzen.py` aus, ohne dass der Rechner noch laufen muss.
 7. Über Nacht geht das in einem einzigen, vorher genannten Befehl: auf `teil` warten, Stand einmal holen, `rendern`, dazu der Film ohne Text für spätere Korrekturen, eine Stunde Zeit zum Abholen, abschalten.
+
+## Three.js-Videos
+
+Stand: 25.12.2026, noch nie auf einem gemieteten Rechner gelaufen. Auf dem PC geprüft sind das Rendern, die Wiederaufnahme, der Neustart nach einem Absturz, der Schnitt und der Ablauf; die Suche nach der Grafikkarte unter Linux lässt sich nur dort prüfen. Auch hier gilt: Karte und Preis nennen und auf das Ja warten.
+
+1. **Vor dem Mieten auf dem PC** `node kit/render_three.mjs pruefen <ordner> …` starten. Es meldet, was auf GitHub noch fehlt (Tondatei, geänderte Skripte). Der Mietrechner bekommt nur, was gepusht ist. Eine fehlende Tondatei hält das Rendern nicht auf, das Video heißt dann `…_ohne_Ton.mp4`, und der Ton lässt sich auf dem PC ergänzen.
+2. **So aussehen lassen wie auf dem Mietrechner:** `GPU_WIE_MIETE=1` vor jedem Skript mit `kit/gpu.mjs` (zum Beispiel `GPU_WIE_MIETE=1 node zeichen/film.mjs …`) zeichnet auf dem PC über Vulkan. Beim Zeichen-Video hatte die nasse Straße dabei am 25.12.2026 eckige Flecken. Schuld ist die Streufunktion `fract(p * vec2(123.34, 345.45))`; mit `p = floor(p + .5);` als erster Anweisung verschwinden sie.
+3. **Rechner:** Image `ubuntu:24.04`, RTX 4090, 8 bis 16 Kerne, 40 GB Platte (ein Video braucht während des Renderns rund 8 bis 11 GB), Port `8000/http`, `NVIDIA_DRIVER_CAPABILITIES=all`, `stopAt` als Notbremse. CUDA 13.0 ist hier nicht nötig.
+4. **Startzeile** (Befehl des Containers, Ordner anpassen):
+
+```bash
+bash -c 'apt-get update -qq; apt-get install -y -qq curl ca-certificates; cd /root && curl -fsSL --retry 5 -O https://raw.githubusercontent.com/berkoo-o/Berkant-Sertkaya/claude/nice-galileo-neyrpn/kit/mietrechner_three.sh && WACHE=4 bash mietrechner_three.sh alles zeichen neuwahl; sleep infinity'
+```
+
+`alles` richtet ein, sucht die Startweise, mit der Chromium wirklich auf der NVIDIA-Karte zeichnet (sonst bricht es ab), macht erst alle Proben und rendert dann ein Video nach dem anderen. `WACHE=4` hält den Rechner nach vier Stunden an, auch wenn noch gerechnet wird; ohne zusätzlichen Speicher ist die Platte danach leer, also genug Zeit zum Abholen einrechnen. Nach einem Push dauert es bis zu fünf Minuten, bis GitHub unter dieser Adresse die neue Fassung des Startskripts ausliefert.
+
+5. **Zusehen und abholen:** Das Containerprotokoll nennt kurz nach dem Start die Adresse mit dem geheimen Pfad. `stand.txt` zeigt Fortschritt und Protokoll, `probe_<ordner>.jpg` den Kontaktbogen, `bild_<ordner>.jpg` das neueste Bild, `liste.txt` alle Dateien. Das fertige Video liegt in `video_<ordner>_<uhrzeit>/` in Teilen zu 45 MB mit `pruefsummen.txt`, dazu ein Kontaktbogen und `naht_….jpg` (letztes Bild links, erstes rechts). Zusammensetzen: `cat <name>.mp4.part* > <name>.mp4`.
+6. **Einzeln:** `einrichten <ordner> …`, `probe`, `rendern`, `stand`, `wache <stunden>`. `rendern` macht nach einem Abbruch dort weiter, wo es aufgehört hat. Ändert sich eine geladene Datei, die Adresse oder die Grafikkarte, zählen die alten Bilder nicht mehr.
+7. **Stellschrauben:** `TABS` (Bilder gleichzeitig; ohne Angabe halb so viele wie Kerne, höchstens acht, begrenzt durch den Grafikspeicher), `JE_BROWSER` (Tabs je Browser), `CRF` (14 wie `render-pc.mjs`, das den Wert `crf` aus `render.json` nicht beachtet), `MB` (95; ist das Video größer, folgt ein zweiter Durchgang mit passender Bitrate), `ZUSATZ` (weitere Projektordner, falls eine Seite daraus lädt).
 
 ## Wenn Blender auf der Karte abstürzt
 
@@ -61,3 +81,11 @@ Beim Kriegs-Video ist nach dem Filter eine einzelne Aufnahme der Textebene gesch
 ## Gemessen beim Miniaturstadt-Video (24.12.2026)
 
 RTX PRO 4500 Blackwell mit 8 zugeteilten Kernen und 62 GB Speicher, fünf Blender nebeneinander, 810 × 1440 mit 16 Abtastungen: Einrichten 1,5 Minuten, Probe 8 Minuten, alle 3382 Bilder samt Filter, Textebene und Schnitt 62 Minuten. Der Aufbau der Szene dauert 8 Minuten, weil fünf Programme gleichzeitig bauen. Die ganze Miete lief 77 Minuten.
+
+### Erfahrungen vom 25.12.2026 (Three.js auf der RTX 4090 im Rechenzentrum, 0,89 $/h)
+- „Geheime Zeichen“ (n = 96) lief mit 7 bis 8 Bildern/s, die Neuwahl im Plenarsaal (n = 64) mit 14 bis 15. Einrichten 1,5 Minuten, Render 4 bis 7, Schnitt 2 bis 4 Minuten. Beide Videos zusammen kosteten mit aller Fehlersuche 0,77 $.
+- **Pinker Grund hinter Schrift:** Ganz leere (durchsichtige) Kacheln von Schrifttexturen werden dort in den verkleinerten Texturstufen pink, auf dem PC nie. Abhilfe: Zeichenflächen zuerst mit `rgba(0,0,0,.004)` füllen (eingebaut in `neuwahl/src/bau.js`, `neuwahl_studio/src/bau.js`, `zugewandert/src/kleider.js`).
+- Die Zeile „nicht bitgleich (Abstand … dB)“ der Probe ernst nehmen: unter etwa 60 dB stimmt etwas nicht, dann `probe_<ordner>.jpg` und die Bilder vergleichen. Normal sind 75 bis 110 dB.
+- Startweise `gl-egl` taugt nicht, die Textebene bekommt schwarze Balken. `GPU_LINUX_ART` von Hand wird von `gpu_three` überschrieben.
+- Das Speicherleck in `render_three.mjs` (Absturz nach rund 1.100 Bildern) ist behoben. Beim Beenden über `exec-pod` immer Prozessnummern nehmen, `pkill -f` trifft sonst den eigenen Befehl. `stopAt` beim Mieten setzen, die Notbremse im Skript greift nicht (Schlüssel fehlt).
+- Wunsch vom 25.12.2026, 8 Uhr: Die übrigen Videos (schwarzes Studio, Garderobe) auf dem PC rendern.

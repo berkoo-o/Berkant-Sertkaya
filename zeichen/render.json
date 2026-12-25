@@ -1,0 +1,25 @@
+{
+ "page": "video.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 50,
+ "crf": 14,
+ "tabs": 2,
+ "upload": [
+  "_mit_Musik"
+ ],
+ "title": "Geheime Zeichen auf der Straße",
+ "jobs": [
+  {
+   "name": "Geheime_Zeichen_auf_der_Strasse",
+   "query": "?fps=50&n=96&z=12",
+   "frames": 3164,
+   "audio": [
+    {
+     "file": "mix_zeichen_music.flac",
+     "suffix": "_mit_Musik"
+    }
+   ]
+  }
+ ]
+}

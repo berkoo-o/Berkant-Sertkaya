@@ -41,3 +41,8 @@ krieg/sfx/
 */sfx/
 superwahljahr/blender/ni_tex/
 superwahljahr/blender/__pycache__/
+
+# große, aus Skripten erzeugte Figuren- und Stoffdaten der Stiltests
+stiltests/zugewandert_5_klinik_figuren/*.bin
+
+symbole/nachweis/

@@ -1,0 +1,79 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Textebene, Entwurf B „Eine Achse“</title>
+<!-- Aufruf: entwurf_b.html?bild=1..4  &zustand=titel|quiz|zahl|volt|gedanke  &ut=1..3 (0 = keiner)  &ui=1 (TikTok-Oberfläche)  &zonen=1  &folgen=1  &spiel=1 (Bewegung ansehen)
+     Für Videos: window.setText(t) zeigt den Ablauf zum Zeitpunkt t in Sekunden, unabhängig von der Reihenfolge der Bilder. -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:600;src:url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:'Schibsted Grotesk';font-weight:800;src:url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff2)}
+:root{--S:'Schibsted Grotesk',sans-serif}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0d12;color:#fff}
+#bild{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.sch{position:absolute;left:0;right:0;mix-blend-mode:multiply}#so{top:0;height:980px}#su{bottom:0;height:860px}
+.kopf{position:absolute;left:84px;width:912px;font-family:var(--S);font-weight:800;letter-spacing:-.02em;font-variant-numeric:lining-nums proportional-nums;font-kerning:normal;text-shadow:0 1px 3px rgba(5,10,24,.28),0 4px 28px rgba(5,10,24,.34)}
+.kopf>span{display:block;white-space:nowrap;width:max-content}
+.kopf small{display:block;font-family:var(--S);font-weight:600;font-size:42px;line-height:52px;letter-spacing:-.002em;text-wrap:balance}
+.kopf .alt{opacity:.66}.kopf .zz{font-variant-numeric:lining-nums tabular-nums}.kopf .eh{font-size:.52em;letter-spacing:-.01em;margin-left:.2em}
+.kopf svg{height:.705em;width:.8em;margin:0 .2em 0 .17em;overflow:visible;filter:drop-shadow(0 3px 14px rgba(5,10,24,.3))}
+#ut{position:absolute;left:84px;width:806px;top:1389px;font-family:var(--S);font-weight:600;font-size:48px;line-height:58px;letter-spacing:-.004em;text-wrap:balance;text-shadow:0 0 2px rgba(5,10,24,.5),0 1px 6px rgba(5,10,24,.55),0 2px 22px rgba(5,10,24,.5)}
+#qu{position:absolute;left:84px;width:806px;top:1540px;font-family:var(--S);font-weight:600;font-size:24px;line-height:30px;letter-spacing:.004em;white-space:nowrap;opacity:.84;text-shadow:0 0 2px rgba(5,10,24,.5),0 1px 8px rgba(5,10,24,.6)}
+#leiste{position:absolute;left:84px;top:280px;display:none;gap:10px}#leiste div{width:48px;height:48px;border-radius:11px;box-sizing:border-box;border:2.5px solid rgba(255,255,255,.62);background:rgba(8,14,32,.28);font:600 27px/43px var(--S);text-align:center;color:rgba(255,255,255,.85)}
+#leiste div.v{background:#fff;border-color:#fff}#leiste svg{width:43px;height:43px;display:block}
+#cta{position:absolute;display:none;align-items:center;left:0;top:0;font-family:var(--S);font-weight:600;font-size:36px;line-height:46px;padding:10px 24px 10px 10px;border-radius:40px;background:#fff;color:#14171d;filter:drop-shadow(0 8px 18px rgba(5,10,24,.3))}
+#cta::after{content:"";position:absolute;right:38px;bottom:-14px;border:13px solid transparent;border-bottom:0;border-top:15px solid #fff}#cta i{width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:12px}#cta svg{display:block}
+#ui,#zo{position:absolute;inset:0;display:none}
+</style></head><body><img id="bild" alt=""><div class="sch" id="so"></div><div class="sch" id="su"></div>
+<div id="tx"><div id="leiste"></div><div id="koepfe"></div><div id="ut"></div><div id="qu"></div><div id="cta"><i><svg viewBox="0 0 60 60" width="46" height="46"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></i>Folgen</div></div><div id="zo"></div><div id="ui"></div>
+<script>
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+// Pfeil gezeichnet, weil → in keiner Schriftdatei (latin) steht; Strich so stark wie der Stamm der Ziffern
+const PF='<svg viewBox="0 0 80 70.5"><path d="M0 35.2H72M43 5.5L73 35.2 43 65" fill="none" stroke="currentColor" stroke-width="14"/></svg>';
+const TX={titel:['Wenn heute','Wahl wäre'],quiz:['Kennst du alle','6 Zeichen?',,'Das letzte kann dein Leben retten'],zahl:[`<span class="alt">328</span>${PF}<span class="neu">245</span>`,,1,'Sitze für Union und SPD'],volt:['15.000<span class="eh">Volt</span>',,1,'üblich bei der Bahn'],gedanke:['Gedankenspiel',,,'Was wäre ohne Zugewanderte?']};
+const UT=['','Die Ladung reagiert|gefährlich mit Wasser.','83 Stühle räumen.','ein Pfeil blinden Menschen|die Richtung'];
+const QU={1:'Modell vereinfacht · Quelle: BAM, ADR',2:'Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung',3:'Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung',4:'Modell vereinfacht · Quelle: Destatis'};
+const STD={1:['quiz',1],2:['titel',2],3:['zahl',3],4:['gedanke',2]};
+// Abdunklung je Video: [oben, unten], 0 = keine, 1 = stark; Zielwert ist der gemessene Kontrast, nicht der Geschmack
+const DU={1:[.7,.7],2:[.9,.78],3:[.3,.3],4:[.76,.82]};
+// Ton der Abdunklung = Eigenfarbe des Bildes, nur dunkler; so bleibt der Himmel blau und der Boden warm statt grau
+const TON={1:[92,92,138],2:[92,112,142],3:[90,100,130],4:[138,112,100]};
+const I={tafel:'<rect x="6" y="13" width="48" height="34" rx="2" fill="#F47A00" stroke="#111" stroke-width="4"/><path d="M6 30h48M24 17l12 10M36 17L24 27" stroke="#111" stroke-width="4"/>'};
+const gl=t=>t*t*t*(t*(6*t-15)+10),farbe=(k,a)=>`rgb(${a.map(c=>Math.round(255-(255-c)*k)).join(',')})`;
+const linear=(s,h,voll,r,a)=>{const S=[];for(let i=0;i<=14;i++){const y=i/14;S.push(farbe(s*(1-gl(Math.max(0,(y-voll)/(1-voll)))),a)+` ${Math.round(h*y)}px`);}return `linear-gradient(${r},${S.join(',')})`;};
+const oval=(s,voll,a,y0)=>{const S=[];for(let i=0;i<=14;i++){const y=i/14;S.push(farbe(s*(1-gl(Math.max(0,(y-voll)/(1-voll)))),a)+` ${(y*100).toFixed(1)}%`);}return `radial-gradient(ellipse 1150px 470px at 280px ${y0}px,${S.join(',')})`;};
+const CAP=.705; // Versalhöhe von Schibsted Grotesk in em
+const LADEN=()=>Promise.all([document.fonts.load("800 90px 'Schibsted Grotesk'",'ÄÖÜß„“Hx0'),document.fonts.load("600 40px 'Schibsted Grotesk'",'ÄÖÜß„“Hx0')]);
+// Kopf (Titel oder große Zahl) bauen: Versaloberkante immer auf derselben Höhe, breite Texte schrumpfen auf höchstens 912 px
+function kopf([a,b,zahl,c],{q=0,o={}}={}){
+  const K=document.createElement('div'),G0=zahl?(o.gz||176):(o.gt||98),L=zahl?1:1.07;K.className='kopf';
+  K.innerHTML=`<span>${a}</span>${b?`<span>${b}</span>`:''}${c?`<small>${c}</small>`:''}`;K.style.fontSize=G0+'px';K.style.lineHeight=L;$('koepfe').append(K);
+  const w=Math.max(...[...K.querySelectorAll(':scope>span')].map(e=>e.offsetWidth)),G=Math.min(G0,Math.floor(G0*912/w));K.style.fontSize=G+'px';
+  K.style.top=((q?358:296)-(L-CAP)/2*G)+'px';const sm=K.querySelector('small');if(sm)sm.style.marginTop=(zahl?.02*G+10:14)+'px';return K;}
+function leiste(q){$('leiste').style.display=q?'flex':'none';if(q)$('leiste').innerHTML=[I.tafel,0,0,0,0,0].map(s=>s?`<div class="v"><svg viewBox="0 0 60 60">${s}</svg></div>`:'<div>?</div>').join('');}
+async function grund(bild,o={},q=0){
+  const du=o.du||DU[bild],ton=o.ton||TON[bild];if($('bild').dataset.n!=bild){$('bild').src=`entwurf_b_bilder/${bild}.jpg`;$('bild').dataset.n=bild;await $('bild').decode();}
+  $('so').style.background=oval(du[0],.34,ton,q?390:310);$('su').style.background=linear(du[1],860,.46,'to top',ton);
+  $('ui').style.display=(o.ui??Q.get('ui'))?'block':'none';$('ui').innerHTML=UI;$('zo').style.display=(o.zonen??Q.get('zonen'))?'block':'none';$('zo').innerHTML=ZO;}
+const ut=t=>{t=t.replace('|','<br>');if($('ut').dataset.t!==t){$('ut').dataset.t=t;$('ut').innerHTML=t;}};
+// Standbild
+window.zeige=async(o={})=>{
+  const bild=+(o.bild||Q.get('bild')||1),z=o.zustand||Q.get('zustand')||STD[bild][0],u=o.ut??Q.get('ut')??STD[bild][1],q=o.leiste??(z==='quiz');
+  await LADEN();await grund(bild,o,q);
+  $('koepfe').textContent='';kopf(o.tx||TX[z],{q,o});leiste(q);ut(isNaN(u)?u:UT[+u]);$('ut').style.opacity=1;$('qu').textContent=o.qu??QU[bild];
+  const C=$('cta');C.style.display=(o.folgen??Q.get('folgen'))?'flex':'none';C.style.transform=`translate(${1004-C.offsetWidth}px,${942-14-C.offsetHeight}px)`;
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));};
+// Bewegung: Beispielablauf [Zustand, Anfang, Ende] und Untertitel [Anfang, Ende, Text]
+const LAENGE=9.6,ABL=[['quiz',-1,3.1],['zahl',3.3,6.3],['volt',6.5,9.6]],SU=[[-.2,1.6,'Diesen Laster darf|nicht mal die Feuerwehr'],[1.65,3.2,'einfach mit Wasser löschen.'],[3.6,4.9,'83 Stühle räumen.'],[4.95,6.2,UT[3]],[6.7,8.2,UT[1]],[8.25,9.3,'üblich bei der Bahn']];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),weich=x=>1-Math.pow(1-cl(x),4),ein=(a,d,t)=>cl((t-a)/d);let EL=null;
+window.setText=t=>{
+  ABL.forEach(([z,a,b],i)=>{const e=EL[i],aus=1-ein(b-.14,.14,t),an=t>=a-.001&&t<b;e.style.visibility=an?'visible':'hidden';if(!an)return;e.style.opacity=aus;
+    // Zeilen steigen 20 px auf, die zweite 70 ms später; der allererste Titel steht schon im ersten Bild
+    [...e.children].forEach((c,k)=>{const s=a+k*.07,p=a<0?1:weich((t-s)/.45);c.style.opacity=a<0?1:ein(s,.18,t);c.style.transform=p<1?`translateY(${20*(1-p)}px)`:'none';});
+    if(z==='zahl'){const pf=e.querySelector('svg'),n=e.querySelector('.neu'),v=e.querySelector('.alt'),w=a+.55,p=weich((t-w)/.35);pf.style.clipPath=`inset(-30% ${100*(1-p)-5*p}% -30% -5%)`;n.style.opacity=ein(w+.25,.12,t);v.style.opacity=1-.34*ein(w+.2,.3,t);}});
+  // Untertitel: harter Wechsel wie im Fernsehen; ein- und ausgeblendet wird nur an echten Sprechpausen (ab 0,3 s)
+  const i=SU.findIndex((s,k)=>t>=s[0]&&t<(SU[k+1]&&SU[k+1][0]-s[1]<.3?SU[k+1][0]:s[1]));let d=0;if(i>=0){const s=SU[i],vor=i&&s[0]-SU[i-1][1]<.3,nach=SU[i+1]&&SU[i+1][0]-s[1]<.3;d=(vor?1:ein(s[0],.1,t))*(nach?1:1-ein(s[1]-.12,.12,t));ut(s[2]);}$('ut').style.opacity=d;};
+window.ablauf=async(bild=1,o={})=>{await LADEN();await grund(bild,o,1);$('koepfe').textContent='';EL=ABL.map(([z])=>kopf(TX[z],{q:1}));leiste(1);$('qu').textContent=QU[bild];setText(0);};
+const kr=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,tt=(x,y,s,t,w=600)=>`<text x="${x}" y="${y}" fill="#fff" font-family="Arial" font-weight="${w}" font-size="${s}">${t}</text>`;
+// Nachbau der TikTok-Oberfläche nach der Messung am iPhone (Video-Pixel) und Zonen aller drei Plattformen
+const UI=`<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="52" height="1920" fill="#000"/><rect x="1028" width="52" height="1920" fill="#000"/><rect x="170" y="163" width="818" height="84" rx="22" fill="none" stroke="#fff" stroke-width="3"/>${tt(262,217,35,'Finde ähnliche Inhalte',400)+tt(830,217,35,'Suchen')}${kr(953,1006,53,'#E01E2B')}${kr(953,1058,29,'#fff')}<path d="M953 1212c-60-42-36-68-18-68 12 0 18 12 18 12s6-12 18-12c18 0 42 26-18 68z" fill="#fff"/>${kr(953,1338,34,'#fff')}<path d="M927 1470h52v60l-26-20-26 20z" fill="#fff"/><path d="M918 1690c0-34 22-40 40-40v-22l32 34-32 34v-22c-20 0-30 4-40 16z" fill="#fff"/>${kr(953,1838,48,'#E01E2B')}<rect x="82" y="1589" width="720" height="114" rx="20" fill="rgba(40,40,44,.62)"/>${tt(98,1634,35,'automatische Untertitel von TikTok')+tt(98,1682,35,'liegen genau hier')+tt(82,1766,38,'Kanalname')+tt(82,1836,35,'Beschreibung des Videos in zwei',400)+tt(82,1884,35,'Zeilen … mehr',400)}</svg>`;
+const re=(x,y,w,h,f,s='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}" stroke-width="3"/>`;
+const ZO=`<svg viewBox="0 0 1080 1920" width="1080" height="1920">${re(0,0,1080,270,'rgba(224,30,43,.3)')+re(0,1575,1080,345,'rgba(224,30,43,.3)')+re(890,953,190,622,'rgba(224,30,43,.3)')+re(84,270,912,683,'none','#5fe08a')+re(84,1390,806,185,'none','#5fe08a')}</svg>`;
+(async()=>{if(Q.has('leer'));else if(Q.has('spiel')||Q.has('t')){await ablauf(+(Q.get('bild')||1));if(Q.has('t'))setText(+Q.get('t'));else{const n=performance.now(),f=()=>{setText((performance.now()-n)/1000%LAENGE);requestAnimationFrame(f);};f();}}else await zeige();window.ready=true;})();
+</script></body></html>

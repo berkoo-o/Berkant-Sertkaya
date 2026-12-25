@@ -1,0 +1,17 @@
+// Das ganze Video: eine Fahrt durch die Nacht, unser Scheinwerfer trifft ein Zeichen nach dem anderen. window.renderFrame(f) zeichnet Bild f (bei ?fps=50 Sekunde f/50) unabhängig von der Reihenfolge.
+// Adresse: ?fps=50 · ?n=96 Teilbilder · ?z=16 Zeitstufen · ?t=<s> Standbild · ?ohne (ohne Text) · ?nur=4 (nur diese Stationen laden) · ?cam=x,y,z,az,ho,breite,abstand,blende (feste Kamera, Weltmaß)
+import * as THREE from 'three'; import {Werk, P} from './werk.js'; import {L} from './zeit.js'; import {setOv} from './ov.js'; import {setLeiste} from './leiste.js'; import {STATIONEN, kamerafahrt} from './strecke.js';
+const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), $ = i => document.getElementById(i), N = +(Q.get('n') || 48), Z = Math.min(N, +(Q.get('z') || 16)); if (Q.has('ohne')) document.body.classList.add('ohne');
+await Promise.all(['800 60px "Inter Tight"', '600 60px "Inter Tight"'].map(f => document.fonts.load(f, 'Kennst X423ö')));
+const w = new Werk($('gl')), nur = Q.has('nur') ? Q.get('nur').split(',').map(Number) : null, M = [], fehlt = [];
+for (const [i, [name, y0]] of STATIONEN.entries()) {let m = null; const root = new THREE.Group(); root.position.y = y0; w.S.add(root); if (!nur || nur.includes(i + 1)) try {const q = await import(`./${name}.js`); m = q.bauen({y0, P, w, lampe: o => w.lampe(o, root)}); root.add(m.g); if (m.strasse) {w.g.save(); w.g.translate(0, y0); m.strasse(w.g); w.g.restore();}} catch (e) {if (!/fetch dynamically/.test(e.message)) console.error(`[Station] ${name}: ${e.stack}`); fehlt.push(name); m = null;} M.push(m ? {...m, root, y0, von: m.von ?? -14, bis: m.bis ?? 26} : null);}
+if (fehlt.length) console.warn('[Station] noch ohne Modul: ' + fehlt.join(', ')); w.strasseFertig();
+w.wald((x, y) => M.some(m => m && (m.baumfrei || [[-12, 12, -8, 18]]).some(([a, b, c, d]) => {const q = ((y - m.y0 - c) % P + P) % P; return x > a && x < b && q < d - c;}))); w.umgebung();
+const kam = kamerafahrt(M); window.CAM = Q.has('cam') ? Q.get('cam').split(',').map(Number) : null;
+// Stationen, die in dieser Zeit außer Sicht sind (spart Rechenzeit; Nummer ab 0)
+const AUS = {0: [[29.6, 34.3], [55.8, 60.0]], 1: [[29.6, 34.3], [53.4, 59.8]], 4: [[29.6, 34.3], [45.4, 60.0]], 5: [[29.6, 34.3], [53.4, 61.0]], 6: [[29.6, 34.3]]};
+const stelle = t => {t = ((t % L) + L) % L; w.zeit(t); const c = window.CAM, k = c ? [...c, ...[0, 0, 0, 0, 0, 0, 0, .02, 3.3, .34, 0, 0, 0, 1, 1, 1].slice(c.length)] : kam(t), y = k[1] - Math.cos(k[3] * Math.PI / 180) * Math.cos(k[4] * Math.PI / 180) * k[6];
+  for (const m of M) if (m) {m.root.position.y = m.y0 + P * Math.round((y + 15 - m.y0) / P); const d = m.root.position.y - y; m.root.visible = d + m.bis > -4 && d + m.von < 75 && !(AUS[M.indexOf(m)] || []).some(([a, b]) => t > a && t < b); if (m.root.visible && m.stelle) {m.stelle(t); if (m.g.visible === false) m.root.visible = false;}} w.kamera(k);};
+window.setT = t => {w.bild(t, stelle, N, Z); const u = ((t % L) + L) % L; setOv(u); setLeiste(u);}; window.TOTAL = Math.round(L * FPSQ); window.renderFrame = f => {window.setT(f / FPSQ); const g = w.r.getContext(), p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p);};
+window.WERK = w; window.S = w.S; window.M = M; window.INFO = w.r.info; window.KAM = kam; window.EREIGNISSE = M.flatMap((m, i) => m ? (m.ereignisse || []).map(e => ({station: i + 1, ...e})) : []).sort((a, b) => a.t - b.t);
+window.setT(+(Q.get('t') || 0)); window.ready = true;

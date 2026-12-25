@@ -1,0 +1,617 @@
+[
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 2.25,
+  "art": "Motor und Reifen auf nasser Straße",
+  "x": 0.2,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0.1,
+  "bis": 0.62,
+  "art": "Lichthupe",
+  "x": 0.2,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 0.16,
+  "bis": 0.62,
+  "art": "leuchtet im Scheinwerfer auf",
+  "x": 0.1,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 0.977,
+  "bis": 1.504,
+  "art": "Strahlrohr heben",
+  "x": -0.6,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 1.35,
+  "bis": 2.25,
+  "art": "Bremsen",
+  "x": 0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 2.404,
+  "bis": 2.654,
+  "art": "Wasserstoß",
+  "x": -0.4,
+  "staerke": 1.2
+ },
+ {
+  "station": 1,
+  "t": 2.41,
+  "bis": 3.05,
+  "art": "Druckluft zischt",
+  "x": 0.2,
+  "staerke": 0.7
+ },
+ {
+  "station": 1,
+  "t": 2.464,
+  "bis": 2.864,
+  "art": "X springt heraus",
+  "x": 0.1,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 2.754,
+  "bis": 3.154,
+  "art": "Strahlrohr senken",
+  "x": -0.6,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 3.124,
+  "bis": 3.404,
+  "art": "Schritt",
+  "x": -0.6,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 5.868,
+  "bis": 6.518,
+  "art": "Tankwand öffnet sich",
+  "x": 0,
+  "staerke": 0.7
+ },
+ {
+  "station": 1,
+  "t": 6.958,
+  "bis": 7.558,
+  "art": "Tropfen fällt",
+  "x": 0,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 7.558,
+  "bis": 8.958,
+  "art": "Zischen",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 1,
+  "t": 8.308,
+  "bis": 9.028,
+  "art": "Kamera steigt",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 9.028,
+  "bis": 9.328,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 9.215,
+  "bis": 9.515,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 9.435,
+  "bis": 9.735,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 9.635,
+  "bis": 9.935,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 10.315,
+  "bis": 10.615,
+  "art": "Letztes Licht an",
+  "x": 0.2,
+  "staerke": 0.9
+ },
+ {
+  "station": 2,
+  "t": 12.4,
+  "bis": 21.34,
+  "art": "läutewerk",
+  "x": 0.5,
+  "staerke": 0.5
+ },
+ {
+  "station": 2,
+  "t": 12.821,
+  "bis": 14.164,
+  "art": "schranke senkt",
+  "x": 0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 2,
+  "t": 14.311,
+  "art": "aufleuchten",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 2,
+  "t": 14.951,
+  "bis": 17.309,
+  "art": "brummen",
+  "x": 0,
+  "staerke": 0.35
+ },
+ {
+  "station": 2,
+  "t": 17.309,
+  "bis": 19.499,
+  "art": "brummen Stromstoß",
+  "x": 0.1,
+  "staerke": 0.7
+ },
+ {
+  "station": 2,
+  "t": 19.499,
+  "bis": 20.059,
+  "art": "lichtbogen",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 2,
+  "t": 20.059,
+  "bis": 20.7,
+  "art": "funken",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
+  "station": 2,
+  "t": 20.2,
+  "bis": 21.8,
+  "art": "zug",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 2,
+  "t": 21.34,
+  "bis": 21.89,
+  "art": "schranke öffnet",
+  "x": 0.3,
+  "staerke": 0.4
+ },
+ {
+  "station": 3,
+  "t": 22.1,
+  "bis": 28.6,
+  "art": "Regen auf Dorfstraße, tropfende Rinnen",
+  "x": 0,
+  "staerke": 0.3
+ },
+ {
+  "station": 3,
+  "t": 24.008,
+  "bis": 24.308,
+  "art": "Scheinwerfer trifft Ring",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 25.048,
+  "bis": 25.768,
+  "art": "Fragezeichen dreht sich heraus",
+  "x": 0.3,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 26.328,
+  "bis": 26.728,
+  "art": "Glasblase öffnet sich",
+  "x": -0.3,
+  "staerke": 0.7
+ },
+ {
+  "station": 3,
+  "t": 26.888,
+  "bis": 27.288,
+  "art": "Tipp-Punkte laufen durch",
+  "x": -0.3,
+  "staerke": 0.35
+ },
+ {
+  "station": 3,
+  "t": 27.448,
+  "bis": 27.748,
+  "art": "Blase springt nach vorn",
+  "x": -0.3,
+  "staerke": 0.55
+ },
+ {
+  "station": 4,
+  "t": 30.22,
+  "bis": 30.52,
+  "art": "Schild strahlt auf",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 4,
+  "t": 32.2,
+  "bis": 32.68,
+  "art": "T und Zahlen leuchten nacheinander auf",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 4,
+  "t": 33.36,
+  "bis": 34.13,
+  "art": "Maßband rattert",
+  "x": -0.2,
+  "staerke": 0.9
+ },
+ {
+  "station": 4,
+  "t": 34.14,
+  "bis": 34.49,
+  "art": "schwerer Eisendeckel klappt auf",
+  "x": -0.3,
+  "staerke": 1
+ },
+ {
+  "station": 4,
+  "t": 34.24,
+  "bis": 34.8,
+  "art": "Wasser rauscht im Rohr",
+  "x": -0.3,
+  "staerke": 0.4
+ },
+ {
+  "station": 5,
+  "t": 36.7,
+  "bis": 37.3,
+  "art": "aermel",
+  "x": 0.4,
+  "staerke": 0.3
+ },
+ {
+  "station": 5,
+  "t": 37.636,
+  "art": "tastendruck",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 5,
+  "t": 37.836,
+  "art": "taste_zurueck",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 5,
+  "t": 38.336,
+  "art": "tastendruck",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 5,
+  "t": 38.536,
+  "art": "taste_zurueck",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 5,
+  "t": 39.45,
+  "bis": 40.55,
+  "art": "langstock_schritte",
+  "x": 0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": 5,
+  "t": 40.68,
+  "bis": 41.2,
+  "art": "kamera_taucht",
+  "x": 0,
+  "staerke": 0.6
+ },
+ {
+  "station": 5,
+  "t": 41.2,
+  "bis": 41.52,
+  "art": "aermel",
+  "x": 0.3,
+  "staerke": 0.3
+ },
+ {
+  "station": 5,
+  "t": 42.414,
+  "bis": 43.014,
+  "art": "lichtstreifen",
+  "x": 0,
+  "staerke": 0.7
+ },
+ {
+  "station": 5,
+  "t": 43.174,
+  "bis": 44.274,
+  "art": "vibration",
+  "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": 5,
+  "t": 43.174,
+  "art": "ampel_gruen",
+  "x": 0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": 5,
+  "t": 43.5,
+  "bis": 44.4,
+  "art": "schritte_langstock",
+  "x": 0.3,
+  "staerke": 0.7
+ },
+ {
+  "station": 6,
+  "t": 46.53,
+  "bis": 47.11,
+  "art": "aufleuchten",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 6,
+  "t": 46.95,
+  "bis": 48.949,
+  "art": "lichtimpuls",
+  "x": -0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": 6,
+  "t": 47.52,
+  "art": "tick",
+  "x": 0,
+  "staerke": 0.35
+ },
+ {
+  "station": 6,
+  "t": 47.72,
+  "art": "blinker",
+  "x": -0.5,
+  "staerke": 0.3
+ },
+ {
+  "station": 6,
+  "t": 47.98,
+  "art": "tick",
+  "x": -0.3,
+  "staerke": 0.35
+ },
+ {
+  "station": 6,
+  "t": 48.949,
+  "art": "aufleuchten",
+  "x": 0.2,
+  "staerke": 0.7
+ },
+ {
+  "station": 6,
+  "t": 50.72,
+  "bis": 51.14,
+  "art": "klappe",
+  "x": 0,
+  "staerke": 0.6
+ },
+ {
+  "station": 6,
+  "t": 50.88,
+  "art": "auto vorbei",
+  "x": -0.2,
+  "staerke": 0.25
+ },
+ {
+  "station": 6,
+  "t": 51.729,
+  "art": "taste",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 6,
+  "t": 51.749,
+  "bis": 52.3,
+  "art": "licht an",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 7,
+  "t": 54.475,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.4
+ },
+ {
+  "station": 7,
+  "t": 54.531,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.43
+ },
+ {
+  "station": 7,
+  "t": 54.572,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.46
+ },
+ {
+  "station": 7,
+  "t": 54.607,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.49
+ },
+ {
+  "station": 7,
+  "t": 54.64,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.52
+ },
+ {
+  "station": 7,
+  "t": 54.67,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.55
+ },
+ {
+  "station": 7,
+  "t": 54.7,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.58
+ },
+ {
+  "station": 7,
+  "t": 54.73,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.61
+ },
+ {
+  "station": 7,
+  "t": 54.76,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.64
+ },
+ {
+  "station": 7,
+  "t": 54.79,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.67
+ },
+ {
+  "station": 7,
+  "t": 54.823,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.7
+ },
+ {
+  "station": 7,
+  "t": 54.858,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.73
+ },
+ {
+  "station": 7,
+  "t": 54.899,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.76
+ },
+ {
+  "station": 7,
+  "t": 54.955,
+  "art": "licht aus",
+  "x": 0.5,
+  "staerke": 0.79
+ },
+ {
+  "station": 7,
+  "t": 56.335,
+  "bis": 56.585,
+  "art": "flackern",
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 57.155,
+  "bis": 57.435,
+  "art": "flackern",
+  "staerke": 1
+ },
+ {
+  "station": 7,
+  "t": 57.72,
+  "bis": 59.35,
+  "art": "fahrt",
+  "staerke": 0.4
+ },
+ {
+  "station": 7,
+  "t": 59.484,
+  "art": "ring leuchtet",
+  "staerke": 1
+ },
+ {
+  "station": 7,
+  "t": 59.534,
+  "art": "fragezeichen",
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 61.073,
+  "bis": 63.273,
+  "art": "Motor und Reifen auf nasser Straße",
+  "x": 0.2,
+  "staerke": 0.9
+ }
+]

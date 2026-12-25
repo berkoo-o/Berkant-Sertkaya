@@ -2,6 +2,8 @@
 
 Stand: 23.12.2026 · rund 65,5 Sekunden (geschätzt, bis die Stimme vorliegt) · 1080 × 1920 · Stil noch offen, drei Vorschläge unten · Szenen in Blender · nahtloser Loop ohne Outro
 
+> **Geändert am 25.12.2026 (Wünsche des Nutzers):** Stil „Scheinwerfer bei Nacht“, durchgehend Dämmerung (Bauanleitung `BAUEN.md`). **Zeichen 3 (Laternenring) bleibt im Video unbeantwortet**, die Zuschauer sollen die Antwort in die Kommentare schreiben. Neuer Text für den Ring: „Und was bedeutet dieser rot-weiße Ring? Das verrate ich dir nicht. Schreib deine Antwort in die Kommentare.“ Neue Schlussfrage: „Und, weißt du, was der Ring bedeutet?“ (statt „Würdest du sie behalten oder abschalten?“). Die Lösung steht nur in `social/Texte.md` als spätere Antwort auf den angepinnten Kommentar. Maßgeblich für Text und Zeiten ist `src/zeit.js`.
+
 **Die Idee in einem Satz:** Das ganze Video ist eine einzige Runde mit einem Tanklaster: Das erste Zeichen trägt er selbst, an den anderen fünf rollt er vorbei. Jedes verrät etwas, das man von außen nicht sieht. Am Schluss dreht sich die Kamera von der Notrufsäule zurück zur Fahrbahn, und dort rollt derselbe Laster mit derselben Tafel schon wieder heran.
 
 ## Drei Stile für die Stiltests

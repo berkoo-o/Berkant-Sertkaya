@@ -96,7 +96,7 @@ grafikkarte() {
 webordner() {   # geheimer Ordner im Webserver (Port 8000), nur zum Abholen; setzt G
   local s; [ -s "$BASIS/pfad" ] || head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$BASIS/pfad"
   G=$WWW/$(cat "$BASIS/pfad"); mkdir -p "$G"; : > "$WWW/index.html"; : > "$G/index.html"; s=$(command -v python3 || ls "$PY" 2> /dev/null)
-  [ -z "$s" ] || pgrep -f 'http.server 8000' > /dev/null || (cd "$WWW" && setsid nohup "$s" -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null 9>&- &)
+  [ -z "$s" ] || pgrep -f 'http.server 8000' > /dev/null || (exec 9>&-; cd "$WWW" && setsid nohup "$s" -m http.server 8000 --bind 0.0.0.0 > "$BASIS/www.log" 2>&1 < /dev/null 9>&- &)
 }
 
 sperre() { exec 9> "$BASIS/sperre"; flock -n 9 || { sagt "es läuft schon ein Durchlauf ($(cat "$BASIS/zustand" 2> /dev/null)), bitte erst abwarten"; exit 1; }; }   # nie zwei Durchläufe zugleich
@@ -109,6 +109,7 @@ umgebung() {   # Einstellungen für render-pc.mjs und run.py
   sagt "Karte: ${FUNCTION_GPU:-Prozessor} · $k Kerne"
 }
 
+[ -z "${NUR_FUNKTIONEN:-}" ] || return 0   # kit/mietrechner_three.sh übernimmt nur die Funktionen oben
 case "$SCHRITT" in
 einrichten)
   [ -n "$ORDNER" ] || stirb 'Ordner fehlt'; echo einrichten > "$BASIS/zustand"; sagt "Richte ein: $ORDNER"

@@ -1,0 +1,374 @@
+{
+ "titel": "Wenn heute Bundestagswahl wäre: Wer bekäme welchen Sitz?",
+ "hooks": [
+  "Wäre heute Bundestagswahl, müssten Union und SPD dreiundachtzig Stühle räumen.",
+  "Wäre heute Bundestagswahl, hätten Union und SPD zusammen keine Mehrheit mehr.",
+  "Sechshundertdreißig Stühle und nur eine Frage: Wer säße wo, wenn heute Bundestagswahl wäre?"
+ ],
+ "beste_hook": "Wäre heute Bundestagswahl, müssten Union und SPD dreiundachtzig Stühle räumen. (Begründung: Das Thema ist nach drei Wörtern klar, und das Bild macht genau das, was Tom sagt, denn 83 Papierstühle klappen um. Die Zahl ist nachgerechnet: 245 statt 328 Sitze, DAWUM kommt ebenfalls auf 245. In jeder der acht Einzelumfragen verlieren beide zusammen 73 bis 95 Sitze. Außerdem gehen im Umfrageschnitt genau diese 83 Stühle an AfD (49), Grüne (26) und Linke (8), deshalb erzählt Seite 3 die Geschichte ohne Bruch weiter. Der Satz schließt grammatisch sauber an „denn“ an und trägt so auch den Loop.)",
+ "saetze": [
+  {
+   "key": "wahl",
+   "tag": "[curious]",
+   "text": "Wäre heute Bundestagswahl, müssten Union und SPD dreiundachtzig Stühle räumen.",
+   "untertitel": "Wäre heute Bundestagswahl, müssten Union und SPD 83 Stühle räumen.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "spiel",
+   "tag": "[explaining]",
+   "text": "Das ist keine Vorhersage, sondern ein Gedankenspiel mit aktuellen Umfragen.",
+   "untertitel": "Das ist keine Vorhersage, sondern ein Gedankenspiel mit aktuellen Umfragen.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "afd",
+   "tag": "",
+   "text": "Die meisten dieser Stühle bekäme die AfD.",
+   "untertitel": "Die meisten dieser Stühle bekäme die AfD.",
+   "pause_danach": 0.15
+  },
+  {
+   "key": "zweihundert",
+   "tag": "",
+   "text": "Sie hätte dann rund zweihundert Sitze, bei der letzten Wahl waren es hundertzweiundfünfzig.",
+   "untertitel": "Sie hätte dann rund 200 Sitze, bei der letzten Wahl waren es 152.",
+   "pause_danach": 0.15
+  },
+  {
+   "key": "zulegen",
+   "tag": "",
+   "text": "Auch Grüne und Linke würden zulegen.",
+   "untertitel": "Auch Grüne und Linke würden zulegen.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "huerde",
+   "tag": "",
+   "text": "FDP und BSW blieben an der Fünf-Prozent-Hürde hängen.",
+   "untertitel": "FDP und BSW blieben an der 5-Prozent-Hürde hängen.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "frage",
+   "tag": "[curious]",
+   "text": "Aber wer könnte dann regieren?",
+   "untertitel": "Aber wer könnte dann regieren?",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "mehrheit",
+   "tag": "[explaining]",
+   "text": "Für eine Mehrheit braucht man dreihundertsechzehn Sitze.",
+   "untertitel": "Für eine Mehrheit braucht man 316 Sitze.",
+   "pause_danach": 0.15
+  },
+  {
+   "key": "duo",
+   "tag": "",
+   "text": "Zu zweit schaffen das im Umfrageschnitt nur AfD und Union.",
+   "untertitel": "Zu zweit schaffen das im Umfrageschnitt nur AfD und Union.",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "keine",
+   "tag": "",
+   "text": "Mit der AfD will im Bundestag aber keine andere Partei koalieren.",
+   "untertitel": "Mit der AfD will im Bundestag aber keine andere Partei koalieren.",
+   "pause_danach": 0.15
+  },
+  {
+   "key": "cdu",
+   "tag": "",
+   "text": "Und die CDU lehnt auch ein Bündnis mit der Linken ab.",
+   "untertitel": "Und die CDU lehnt auch ein Bündnis mit der Linken ab.",
+   "pause_danach": 0.2
+  },
+  {
+   "key": "bleibt",
+   "tag": "[curious]",
+   "text": "Bleibt es dabei, reicht es rechnerisch nur für Union, SPD und Grüne zusammen.",
+   "untertitel": "Bleibt es dabei, reicht es rechnerisch nur für Union, SPD und Grüne zusammen.",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "termin",
+   "tag": "[explaining]",
+   "text": "Umfragen können aber danebenliegen, und regulär gewählt wird erst in gut zwei Jahren.",
+   "untertitel": "Umfragen können aber danebenliegen, und regulär gewählt wird erst in gut 2 Jahren.",
+   "pause_danach": 0.25
+  },
+  {
+   "key": "vertrauen",
+   "tag": "",
+   "text": "Früher geht es zum Beispiel, wenn der Kanzler die Vertrauensfrage verliert und der Bundespräsident den Bundestag auflöst.",
+   "untertitel": "Früher geht es zum Beispiel, wenn der Kanzler die Vertrauensfrage verliert und der Bundespräsident den Bundestag auflöst.",
+   "pause_danach": 0.35
+  },
+  {
+   "key": "schluss",
+   "tag": "[warm]",
+   "text": "Welches Bündnis könntest du dir vorstellen?",
+   "untertitel": "Welches Bündnis könntest du dir vorstellen?",
+   "pause_danach": 0.3
+  },
+  {
+   "key": "denn",
+   "tag": "[curious]",
+   "text": "Überleg ruhig schon mal, denn",
+   "untertitel": "Überleg ruhig schon mal, denn …",
+   "pause_danach": 0
+  }
+ ],
+ "seiten": [
+  {
+   "name": "1 Plenarsaal wie nach der Wahl 2025",
+   "saetze": [
+    "wahl"
+   ],
+   "bild": "Der Plenarsaal steht offen, 630 Papierstühle im Halbrund in der Verteilung von 2025. Gleich zu Beginn (0,1 bis 0,45 s) rutscht vorn ein großer Papierstimmzettel in den Schlitz der Wahlurne und gibt den Anstoß. Hauptbewegung ist eine einzige Klappwelle: Auf „Union“ legen sich 62 schwarze Stühle flach nach vorn, auf „SPD“ 21 rote. Auf „dreiundachtzig“ rastet das Zahlenrad am Rand von 328 auf 245 ein.",
+   "details": "Etwa 4,6 s. Sitzordnung wie in der amtlichen Grafik, vom Besucherplatz aus: links AfD (hellblau), dann Union (schwarz), Grüne (grün), SPD (rot), rechts Linke (magenta), dazu ein einzelner heller SSW-Stuhl hinter den Grünen. Präsidium auf der hinteren Seite, davor Rednerpult, Stenografentisch, Regierungs- und Bundesratsbank. Papierkuppel mit Lamellen, Besuchertribüne mit gesichtslosen Figuren, Wassergläser, Mappen, kleine Mikrofone, Uhr, Saaltüren. Kein Bundesadler, keine Parteilogos. Zurück bleiben 83 gestrichelte Stuhlumrisse. Der Titel steht schon im ersten Bild.",
+   "einblendung": "Titel „Wenn heute Bundestagswahl wäre“, dann „Union + SPD: 328 → 245 Sitze“, klein „Gedankenspiel“",
+   "quelle": "Bundeswahlleiterin; Schnitt aus 8 Umfragen, eigene Rechnung"
+  },
+  {
+   "name": "2 Die Umfrage-Maschine",
+   "saetze": [
+    "spiel"
+   ],
+   "bild": "Eine Rechenmaschine aus Karton steht auf der Seite. Hauptbewegung auf „Umfragen“: Acht Fragebögen gleiten als Fächer in den Einwurf, und vorn schiebt sich ein einziger Streifen mit der Aufschrift „Durchschnitt“ heraus.",
+   "details": "Etwa 4,4 s. Auf jedem Bogen stehen Institut und Veröffentlichungstag: Forsa 22.12., INSA 21.12., Allensbach 20.12., Verian 18.12., YouGov 15.12., Forschungsgruppe Wahlen 10.12., GMS 07.12., Infratest dimap 03.12. Dazu Papierzahnräder, Kurbel, Lochstreifen, Telefon, Tablet, Klemmbrett und eine kleine Schlange gesichtsloser Figuren mit Sprechblasen. Nur Schriftzüge, keine Institutslogos.",
+   "einblendung": "„Gedankenspiel, keine Vorhersage“, darunter „8 Umfragen · 12.549 Befragte“",
+   "quelle": "wahlrecht.de, Umfragen vom 03. bis 22.12.2026"
+  },
+  {
+   "name": "3 Der neue Saal",
+   "saetze": [
+    "afd",
+    "zweihundert",
+    "zulegen"
+   ],
+   "bild": "Der Saal in neuer Sitzordnung: 547 Stühle stehen schon, 83 Plätze sind nur gestrichelt. Hauptbewegung ist das Gegenstück zur Welle von Seite 1: Auf „AfD“ klappen 49 hellblaue Stühle hoch, das Zahlenrad springt auf „zweihundert“ von 152 auf 201. Auf „Grüne“ folgen 26 grüne, auf „Linke“ 8 magentafarbene Stühle, dann ist der Saal voll.",
+   "details": "Etwa 9,8 s. Hinter jedem Block steht ein gleich großes Schild: AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72, SSW 1. Kleine Zweitzeile auf jedem Schild mit dem Wert von 2025. Saaldiener aus Papier tragen Stühle über den Gang, dazu Teppichkante, Tribüne, Lampen, Garderobe und Tischkarten ohne Namen. Alle Blöcke sind gleich sorgfältig gestaltet und gleich hell beleuchtet. Die Schilder von Union und SPD stehen von Anfang an, damit alle fünf Fraktionen durchgehend zu sehen sind.",
+   "einblendung": "„AfD: 152 → 201“, dann „Grüne: 85 → 111 · Linke: 64 → 72“",
+   "quelle": "Eigene Rechnung nach Sainte-Laguë, 630 Sitze; Vergleich: Wahl 2025, Bundeswahlleiterin"
+  },
+  {
+   "name": "4 Die Fünf-Prozent-Hürde",
+   "saetze": [
+    "huerde",
+    "frage"
+   ],
+   "bild": "Vor dem Saaleingang liegt eine gestreifte Stange auf der Marke „5 %“. Hauptbewegung auf „hängen“: Zwei Papiersäulen, gelb für FDP und violett für BSW, fahren an einer Messlatte hoch und halten unter der Stange an. Auf „regieren“ geht dahinter die Saaltür auf, man sieht einen leeren Kanzlersessel, und die Seite blättert um.",
+   "details": "Etwa 5,3 s. Die Säulen stehen bei 3,4 % und 3,1 %, nichts fällt um. Daneben steht eine kleine Seitentür offen, davor ein Wegweiser „SSW: von der Hürde befreit“, dahinter der Norden als liebevolles Detail: Leuchtturm, Reetdachhaus, Deich mit Schafen, Möwen, Fischerboot, Strandkorb. Garderobenständer, Schirmständer, Saalpläne und Figuren mit Aktentaschen im Foyer.",
+   "einblendung": "„FDP 3,4 % · BSW 3,1 %“, klein „SSW: 1 Sitz, von der Hürde befreit“",
+   "quelle": "wahlrecht.de; § 4 BWahlG; SSW-Wert von 2025 angenommen"
+  },
+  {
+   "name": "5 Die 316er-Schnur",
+   "saetze": [
+    "mehrheit",
+    "duo"
+   ],
+   "bild": "Auf „dreihundertsechzehn“ spannt sich eine naturfarbene Paketschnur mit weißem Fähnchen „316“ quer über die Seite. Hauptbewegung auf „AfD und Union“: Ein hellblauer und ein schwarzer Stuhlstreifen gleiten zusammen und ragen über die Schnur.",
+   "details": "Etwa 6,8 s. Die Seite ist wie ein Maßband gestaltet, mit Marken bei 100, 200, 300 und 316. Die übrigen Zweierpaare liegen schon als Streifen vor der Schnur: AfD + Grüne 312, AfD + SPD 300, AfD + Linke 273, Union + Grüne 257, Union + SPD 245. Alle Streifen haben dieselbe Bauart und Breite. Dazu Schere, Garnrolle, Stecknadeln, Lineal, Aktenkoffer und Figuren, die Zettel tauschen. Die Schnur ist bewusst nicht rot, weil Rot hier die Farbe der SPD ist. Hier (etwa 27 bis 30 s) passt die kleine „Folgen“-Blase über dem Profilbild.",
+   "einblendung": "„Mehrheit: 316 von 630“, dann „AfD + CDU/CSU: 347“, klein „im Schnitt aus 8 Umfragen“",
+   "quelle": "Art. 63 GG; eigene Rechnung"
+  },
+  {
+   "name": "6 Der Verhandlungstisch",
+   "saetze": [
+    "keine",
+    "cdu",
+    "bleibt"
+   ],
+   "bild": "Vier gleich gebaute Bündnisstreifen liegen auf einem langen Tisch, alle ragen über die Schnur. Auf „keine andere“ schiebt sich ein grauer Papierriegel vor AfD + Union, auf „Linken“ schieben sich zwei gleiche Riegel vor die beiden Streifen mit Union und Linke. Hauptbewegung auf „Union, SPD und Grüne“: Der letzte freie Streifen gleitet nach vorn in die Tischmitte.",
+   "details": "Etwa 11,4 s in drei ruhigen Schritten. Streifen: AfD + Union 347, Union + Grüne + Linke 329, Union + SPD + Linke 317, Union + SPD + Grüne 356. Eine Karteikarte am Rand trägt „Dreierbündnisse mit AfD: 372 bis 458“, vor ihr liegt derselbe Riegel. Alle Riegel sind gleich groß, gleich grau und nur beschriftet mit „ausgeschlossen“. Beim Streifen mit 317 liegt eine Papierlupe über dem einen Stuhl jenseits der Schnur. Ringsum gesichtslose Figuren, Kaffeekannen, Aktenstapel, Wanduhr, Zimmerpflanzen, Kekse, Notizzettel.",
+   "einblendung": "„Alle anderen Parteien: keine Koalition mit der AfD“, dann „CDU-Beschluss von 2018: auch nicht mit der Linken“, dann „CDU/CSU + SPD + Grüne: 356“",
+   "quelle": "YouGov, Mai 2026; CDU-Parteitag 08.12.2018; eigene Rechnung"
+  },
+  {
+   "name": "7 Der Kalender",
+   "saetze": [
+    "termin"
+   ],
+   "bild": "Ein großer Abreißkalender klappt aus der Seite. Hauptbewegung auf „zwei Jahren“: Die Blätter von 2027 und 2028 blättern in einem Zug um und halten bei Anfang 2029.",
+   "details": "Etwa 4,9 s. Auf „danebenliegen“ pendelt ein kleiner Papierzeiger zwischen „−3“ und „+3“ und kommt zur Ruhe. Auf dem letzten Kalenderblatt ist der Zeitraum vom 26. Januar bis zum 25. März 2029 umrandet. Dazu Reichstagsgebäude mit gläserner Kuppel, Bäume, Radfahrer, Besucherschlange, Spree mit Ausflugsboot, Litfaßsäule mit leeren Wahlplakaten in allen Farben, kleine Zeichnungen der Jahreszeiten auf den Blättern.",
+   "einblendung": "„Fehlerbereich: rund ±2 bis 3 Punkte“, dann „Nächste reguläre Wahl: 26.01. bis 25.03.2029“",
+   "quelle": "Forschungsgruppe Wahlen; Bundeswahlleiterin"
+  },
+  {
+   "name": "8 Die Vertrauensfrage",
+   "saetze": [
+    "vertrauen"
+   ],
+   "bild": "Links steht das Kanzleramt, rechts Schloss Bellevue, dazwischen eine Papierwaage mit Stimmkarten. Hauptbewegung auf „verliert“: Die Waage kippt auf die Nein-Seite. Auf „auflöst“ dreht sich ein Papierschlüssel, der in einer Schiene vor dem Schloss liegt, und ein Schild klappt auf „Neuwahl“.",
+   "details": "Etwa 7 s. Auf der Seite ist ein Zeitstrahl gedruckt: „Antrag, 48 Stunden, Abstimmung, bis 21 Tage, Auflösung, bis 60 Tage, Neuwahl“. Stimmkarten in neutralem Weiß und Grau, Pult mit leerem Blatt, Laternen, Fahrräder, Gartenhecken, Fahne am Schloss. Die Figuren sind gesichtslos und ähneln niemandem.",
+   "einblendung": "„Vertrauensfrage verloren → Auflösung → Neuwahl in höchstens 60 Tagen“, klein „Selbst auflösen darf sich der Bundestag nicht“",
+   "quelle": "Art. 68 und 39 GG; bpb"
+  },
+  {
+   "name": "Zurück zu Seite 1",
+   "saetze": [
+    "schluss",
+    "denn"
+   ],
+   "bild": "Alle Seiten blättern zurück. Auf „vorstellen“ richtet sich der Plenarsaal auf, die 83 umgeklappten Stühle stellen sich hin, und das Zahlenrad dreht von 245 zurück auf 328. Auf „denn“ schwebt der Stimmzettel genau dort über der Urne, wo das erste Bild beginnt.",
+   "details": "Etwa 4,3 s, keine neunte Doppelseite, sondern der Übergang in den Loop. Letztes Bild gleich erstes Bild: gleiche Kamera, alle 630 Stühle aufrecht, gleiche Lage aller Figuren. Auch die Schrift muss passen: Die Schlussfrage ist vor der Naht weg, und der Titel „Wenn heute Bundestagswahl wäre“ steht wieder da.",
+   "einblendung": "„Welches Bündnis könntest du dir vorstellen?“, danach wieder der Titel",
+   "quelle": "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung, Modell vereinfacht"
+  }
+ ],
+ "loop": "Der letzte Satz endet auf „denn“ und läuft ohne Bruch in den ersten: „Überleg ruhig schon mal, denn … wäre heute Bundestagswahl, müssten Union und SPD dreiundachtzig Stühle räumen.“ Für die Aufnahme beides an einem Stück sprechen lassen und den Satz „Wäre heute …“ an den Anfang schneiden, so wie beim Video ohne Steuern. Im Bild ist die Kamera wieder am Startpunkt, alle 630 Stühle stehen, das Zahlenrad zeigt 328, der Titel ist wieder eingeblendet, und der Stimmzettel schwebt über der Urne.",
+ "faktencheck": [
+  {
+   "aussage": "Union und SPD hätten 83 Sitze weniger (245 statt 328).",
+   "beleg": "Selbst nachgerechnet: Der Schnitt der acht Umfragen ergibt Union 146 und SPD 99, zusammen 245. Bei der Wahl 2025 waren es 208 und 120. In den acht Einzelumfragen liegt das Minus zwischen 73 und 95 Sitzen. DAWUM zeigt ebenfalls 245 (Seite selbst geöffnet).",
+   "quelle": "DAWUM Wahltrend 22.12.2026; eigene Rechnung",
+   "link": "https://dawum.de/Bundestag/",
+   "sicher": "hoch (als Rechnung aus Umfragen, nicht als Prognose)"
+  },
+  {
+   "aussage": "Grundlage sind die neuesten Umfragen von acht Instituten mit 12.549 Befragten.",
+   "beleg": "Tabelle am 25.12.2026 selbst gelesen und mit den Rohdaten von DAWUM abgeglichen: Forsa 22.12., INSA 21.12., Allensbach 20.12., Verian 18.12., YouGov 15.12., Forschungsgruppe Wahlen 10.12., GMS 07.12., Infratest dimap 03.12.2026. Nicht enthalten sind Ipsos (10.12.) und pollytix (03.12.), weil sie nicht in der Haupttabelle stehen. Mit beiden wären es Union 145, AfD 201, SPD 100, Grüne 111, Linke 72, SSW 1. Das Bild ändert sich also nicht.",
+   "quelle": "wahlrecht.de, Abruf 25.12.2026",
+   "link": "https://www.wahlrecht.de/umfragen/",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Durchschnitt: AfD 28,0 %, Union 20,3 %, Grüne 15,6 %, SPD 13,8 %, Linke 10,0 %, FDP 3,4 %, BSW 3,1 %.",
+   "beleg": "Ungewichteter Mittelwert, je Institut nur die neueste Umfrage, beim BSW nur aus den vier Instituten, die es ausweisen. DAWUM gewichtet nach dem letzten Befragungstag und nimmt zehn Umfragen.",
+   "quelle": "wahlrecht.de; eigene Rechnung",
+   "link": "https://www.wahlrecht.de/umfragen/",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Sitze: AfD 201, Union 146, Grüne 111, SPD 99, Linke 72, SSW 1, zusammen 630. Gesprochen: AfD rund 200.",
+   "beleg": "Mit eigenem Skript nach Sainte-Laguë neu gerechnet, gleiches Ergebnis wie im Entwurf. DAWUM zeigt ohne SSW 202 / 145 / 111 / 100 / 72. In den Einzelumfragen liegt die AfD zwischen 192 und 211 Sitzen.",
+   "quelle": "Eigene Rechnung nach § 4 und § 5 BWahlG; Vergleich DAWUM",
+   "link": "https://www.gesetze-im-internet.de/bwahlg/__5.html",
+   "sicher": "hoch, je nach Rechenweg etwa ein Sitz Unterschied je Partei"
+  },
+  {
+   "aussage": "Die meisten der 83 Stühle bekäme die AfD, auch Grüne und Linke würden zulegen.",
+   "beleg": "Im Umfrageschnitt AfD plus 49, Grüne plus 26, Linke plus 8, zusammen genau 83. Die AfD gewinnt in jeder der acht Umfragen am meisten dazu (plus 40 bis 59). Die Linke läge nur bei YouGov leicht unter ihrem Wert von 2025 (62 statt 64).",
+   "quelle": "Eigene Rechnung",
+   "link": "https://dawum.de/Bundestag/",
+   "sicher": "hoch für den Schnitt"
+  },
+  {
+   "aussage": "Die AfD bekam bei der letzten Wahl 152 Sitze.",
+   "beleg": "Endgültiges Ergebnis selbst gelesen: CDU 164, AfD 152, SPD 120, Grüne 85, Linke 64, dazu CSU 44 und SSW 1. Heute dürften es in der AfD-Fraktion 150 sein, weil Sieghard Knodel im Mai 2025 austrat und Jan Wenzel Schmidt im März 2026 ausgeschlossen wurde (Wikipedia, Liste fraktionsloser Abgeordneter, Stand Juli 2026). Deshalb sagt Tom ausdrücklich „bei der letzten Wahl“. Eine Neuauszählung gibt es nicht, das Bundesverfassungsgericht hat die Beschwerde des BSW im November 2026 als unzulässig verworfen (Suchtreffer ZDFheute und taz).",
+   "quelle": "Bundeswahlleiterin, endgültiges Ergebnis",
+   "link": "https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html",
+   "sicher": "hoch (152), mittel (heute 150)"
+  },
+  {
+   "aussage": "Der Bundestag hat 630 Sitze.",
+   "beleg": "Die Bundeswahlleiterin verweist auf § 1 Absatz 1 BWahlG mit 630 Abgeordneten. Mehr Sitze gäbe es nur im Sonderfall des § 4 Absatz 4 BWahlG, der hier nicht zutrifft.",
+   "quelle": "Bundeswahlgesetz",
+   "link": "https://www.gesetze-im-internet.de/bwahlg/__1.html",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "FDP und BSW blieben an der Fünf-Prozent-Hürde hängen.",
+   "beleg": "Im Schnitt 3,4 % und 3,1 %. Höchste Einzelwerte: FDP genau 5 % und BSW 4 %, beide bei YouGov. Ausnahme nach geltendem Recht (Fußnote zu § 4 selbst gelesen, Urteil vom 30.07.2024): Wer in mindestens drei Wahlkreisen die meisten Erststimmen holt, zählt auch unter 5 % mit.",
+   "quelle": "wahlrecht.de; § 4 BWahlG mit Fußnote",
+   "link": "https://www.gesetze-im-internet.de/bwahlg/__4.html",
+   "sicher": "hoch für den Schnitt"
+  },
+  {
+   "aussage": "Nur im Bild: Für den SSW gilt die Hürde nicht, er bekäme einen Sitz.",
+   "beleg": "§ 4 Absatz 2 BWahlG nimmt Parteien nationaler Minderheiten aus. Der Bundestag bestätigt den Status für die dänische Minderheit und die Friesen. 2025 reichten 76.138 Zweitstimmen für einen Sitz. Umfragen weisen den SSW nicht aus, angesetzt ist sein Ergebnis von 2025.",
+   "quelle": "Deutscher Bundestag; Bundeswahlleiterin",
+   "link": "https://www.bundestag.de/parlament/bundestagswahl/nationale-minderheiten-852886",
+   "sicher": "hoch (Regel), mittel (angenommener Sitz)"
+  },
+  {
+   "aussage": "Für eine Mehrheit braucht man 316 Sitze.",
+   "beleg": "Artikel 63 GG verlangt die Mehrheit der Mitglieder des Bundestages, bei 630 sind das 316. Kommt sie nicht zustande, reicht im letzten Wahlgang die relative Mehrheit, dann ernennt der Bundespräsident oder er löst auf.",
+   "quelle": "Grundgesetz, Artikel 63",
+   "link": "https://www.gesetze-im-internet.de/gg/art_63.html",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Zu zweit schaffen das im Umfrageschnitt nur AfD und Union.",
+   "beleg": "AfD + Union 347 (in allen acht Umfragen eine Mehrheit, 331 bis 353). Darunter bleiben AfD + Grüne 312, AfD + SPD 300, AfD + Linke 273, Union + Grüne 257, Union + SPD 245. „Im Umfrageschnitt“ ist nötig: In zwei Einzelumfragen (Verian, Forschungsgruppe) kämen auch AfD + Grüne auf 318, bei INSA AfD + SPD auf 320. CDU und CSU zählen als eine Fraktion.",
+   "quelle": "Eigene Rechnung; DAWUM zeigt ebenfalls 347",
+   "link": "https://dawum.de/Bundestag/",
+   "sicher": "hoch für den Schnitt"
+  },
+  {
+   "aussage": "Mit der AfD will im Bundestag keine andere Partei koalieren.",
+   "beleg": "YouGov schreibt im Mai 2026, dass alle anderen im Bundestag vertretenen Parteien Koalitionen mit der AfD auf Bundes- und Landesebene ausschließen (Seite selbst gelesen). Dasselbe berichtete dpa im Februar 2025. Neuere Einzelbelege: Der Grünen-Leitantrag vom 08.10.2026 schließt Mehrheiten mit der AfD aus, CSU-Chef Söder bekräftigte die Abgrenzung am 18.10.2026. Gegenposition: AfD-Chefin Weidel lehnt die Brandmauer ab und sieht die CDU als nötigen Koalitionspartner (Dezember 2026, laut Particle nach WELT).",
+   "quelle": "YouGov, Sonntagsfrage Mai 2026",
+   "link": "https://yougov.com/de-de/artikel/54743-yougov-sonntagsfrage-mai-2026-afd-baut-vorsprung-aus-zustimmung-fur-friedrich-merz-sinkt-weiter",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Die CDU lehnt auch ein Bündnis mit der Linken ab.",
+   "beleg": "Beschluss des 31. Parteitags vom 08.12.2018 im Original gelesen: Die CDU lehnt Koalitionen und ähnliche Formen der Zusammenarbeit mit Linkspartei und AfD ab. Eine Aufhebung ist nicht bekannt. In Sachsen-Anhalt soll laut Medienberichten ab Januar 2027 eine Kommission der Landes-CDU über den Umgang mit beiden Parteien beraten, das betrifft nicht den Bundesbeschluss.",
+   "quelle": "CDU Deutschlands, Unsere Haltung zu Linkspartei und AfD",
+   "link": "https://archiv.cdu.de/system/tdf/media/dokumente/cdu_deutschlands_unsere_haltung_zu_linkspartei_und_afd_0.pdf?file=1",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Bleibt es dabei, reicht es rechnerisch nur für Union, SPD und Grüne zusammen.",
+   "beleg": "Ohne Bündnisse mit der AfD und ohne Union mit Linke bleiben Union + SPD + Grüne mit 356 Sitzen, das ist in allen acht Umfragen eine Mehrheit (339 bis 369). SPD + Grüne + Linke kämen nur auf 282, in keiner Umfrage reicht es. Ausgeschlossen sind Union + Grüne + Linke (329) und Union + SPD + Linke (317). Der Satz ist reine Rechnung: CSU-Chef Söder hat ein Bündnis mit den Grünen im Bund 2024 abgelehnt, eine aktuelle Aussage dazu habe ich nicht gefunden.",
+   "quelle": "Eigene Rechnung; DAWUM zeigt ebenfalls 356",
+   "link": "https://dawum.de/Bundestag/",
+   "sicher": "hoch als Rechnung"
+  },
+  {
+   "aussage": "Umfragen können danebenliegen.",
+   "beleg": "Politbarometer vom 10.12.2026: Fehlerbereich rund ±3 Punkte bei 40 % und rund ±2 Punkte bei 10 %. Bei der Wahl 2025 lagen die letzten Umfragen laut DAWUM im Mittel 1,06 Punkte daneben, höchstens 4,8 Punkte. Ein Prozentpunkt entspricht hier rund sieben Sitzen (eigene Rechnung).",
+   "quelle": "Forschungsgruppe Wahlen; DAWUM",
+   "link": "https://www.forschungsgruppe.de/Umfragen/Politbarometer/Archiv/Politbarometer_2026/Dezember_2026/",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Regulär gewählt wird erst in gut zwei Jahren.",
+   "beleg": "Der Wahltermin muss zwischen Freitag, 26.01.2029, und Sonntag, 25.03.2029, liegen (Seite selbst gelesen). Ein genauer Termin steht noch nicht fest.",
+   "quelle": "Bundeswahlleiterin, Bundestagswahl 2029",
+   "link": "https://www.bundeswahlleiterin.de/bundestagswahlen/2029.html",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Früher geht es zum Beispiel, wenn der Kanzler die Vertrauensfrage verliert und der Bundespräsident den Bundestag auflöst.",
+   "beleg": "Artikel 68 GG: Zwischen Antrag und Abstimmung liegen 48 Stunden. Ohne Mehrheit kann der Bundespräsident auf Vorschlag des Kanzlers binnen 21 Tagen auflösen. Nach Artikel 39 GG wird dann innerhalb von 60 Tagen gewählt. „Zum Beispiel“ ist nötig, weil auch eine gescheiterte Kanzlerwahl nach Artikel 63 zur Auflösung führen kann. Das konstruktive Misstrauensvotum (Artikel 67) wechselt nur den Kanzler. Letztes Beispiel: Abstimmung 16.12.2024, Auflösung 27.12.2024, Wahl 23.02.2025.",
+   "quelle": "Grundgesetz, Artikel 68 und 39",
+   "link": "https://www.gesetze-im-internet.de/gg/art_68.html",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Nur im Bild: Der Bundestag darf sich nicht selbst auflösen.",
+   "beleg": "Die Bundeszentrale für politische Bildung schreibt, dass es kein Selbstauflösungsrecht des Bundestages gibt (Seite selbst gelesen).",
+   "quelle": "bpb, Vorzeitige Auflösung des Bundestages",
+   "link": "https://www.bpb.de/themen/politisches-system/wahlen-in-deutschland/558540/vorzeitige-aufloesung-des-bundestages/",
+   "sicher": "hoch"
+  },
+  {
+   "aussage": "Hintergrund, nicht im Text: Es gibt eine Debatte über Neuwahlen, ein laufendes Verfahren dazu habe ich nicht gefunden.",
+   "beleg": "Laut Bild und The Pioneer bereitet sich der AfD-Vorstand auf mögliche Wahlen ab Herbst 2027 vor, Weidel rechnet laut einem Sprecher nicht mit Neuwahlen 2027 (t-online, 24.12.2026). Merz sagte am 08.12.2026 zur Frage, ob die Koalition bis 2029 hält, er habe keine Veranlassung, etwas anderes anzunehmen (ZDFheute). In einer INSA-Umfrage wünschten sich 58 % vorgezogene Neuwahlen, 26 % nicht (t-online, 18.11.2026).",
+   "quelle": "t-online, 24.12.2026",
+   "link": "https://www.t-online.de/nachrichten/deutschland/parteien/id_101588720/afd-plant-neuwahl-szenario-strategiepapier-soll-optionen-klaeren.html",
+   "sicher": "mittel bis hoch (Medienberichte)"
+  },
+  {
+   "aussage": "Bild: Sitzordnung vom Besucherplatz aus AfD, Union, Grüne, SPD, Linke.",
+   "beleg": "Amtliche Grafik selbst angesehen: Präsidium oben, darunter von links nach rechts hellblau, schwarz, grün, rot, magenta, ein einzelner heller Platz hinter den Grünen.",
+   "quelle": "Deutscher Bundestag, Sitzverteilung",
+   "link": "https://www.bundestag.de/parlament/plenum/sitzverteilung",
+   "sicher": "hoch"
+  }
+ ],
+ "social": {
+  "tiktok": "Wäre heute Bundestagswahl, müssten Union und SPD 83 Stühle räumen. Im Papier-Bundestag siehst du, wie sich die 630 Sitze neu verteilen würden. Das ist ein Gedankenspiel mit acht aktuellen Umfragen, keine Vorhersage.\n\nWelches Bündnis könntest du dir vorstellen?\n\nQuellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, eigene Rechnung · Stand: 25.12.2026\n\n#function #Bundestag #Bundestagswahl #Umfrage #Politik",
+  "instagram": "630 Stühle aus Papier und eine Frage: Wer säße wo, wenn heute Bundestagswahl wäre? Zu zweit kämen im Umfrageschnitt nur AfD und Union auf eine Mehrheit, ohne die AfD bräuchte es mindestens drei Fraktionen.\n\nWelches Bündnis könntest du dir vorstellen?\n\nQuellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, eigene Rechnung · Stand: 25.12.2026\n\n#function #Bundestag #Bundestagswahl #Umfrage #Politik",
+  "facebook": "Regulär wird der Bundestag erst Anfang 2029 neu gewählt. Im Schnitt von acht aktuellen Umfragen hätten Union und SPD heute zusammen 245 statt 328 Sitze, für eine Mehrheit braucht man 316. Das ist ein Gedankenspiel und keine Vorhersage.\n\nWer sollte deiner Meinung nach zusammen regieren?\n\nQuellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, eigene Rechnung · Stand: 25.12.2026\n\n#function #Bundestag #Bundestagswahl #Umfrage #Politik",
+  "youtube_titel": "Wenn heute Bundestagswahl wäre: Wer bekäme welchen Sitz?",
+  "youtube": "Ein Gedankenspiel im Pop-up-Buch: Wir verteilen die 630 Sitze des Bundestags nach dem Durchschnitt von acht aktuellen Umfragen neu. Das Ergebnis wäre AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72 und SSW 1. Umfragen haben Fehlerspannen und sind keine Vorhersage.\n\nWelches Bündnis könntest du dir vorstellen?\n\nQuellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, YouGov, CDU, Bundeswahlgesetz, Grundgesetz, eigene Rechnung (Sainte-Laguë, Umfragen vom 03. bis 22.12.2026) · Stand: 25.12.2026\n\n#function #Bundestag #Bundestagswahl #Umfrage #Sonntagsfrage #Politik #Koalition #Wissen",
+  "kommentar": "Für eine Mehrheit braucht man 316 von 630 Sitzen. Welches Bündnis könntest du dir vorstellen, und warum?"
+ },
+ "hinweise": "LÄNGE: 1.006 Zeichen (selbst gezählt, mit Leerzeichen, gesprochene Fassung). Beim Video ohne Steuern kam Tom samt Pausen auf 17,3 Zeichen je Sekunde, das ergibt rund 58 Sekunden. Gesprochene Zahlen: 83, 200, 152, 316 und „gut zwei Jahre“. Die Fünf-Prozent-Hürde ist als fester Begriff nicht mitgezählt.\n\nWAS ICH GEÄNDERT HABE\n1. Die Frage „Wer könnte dann regieren?“ blieb im Entwurf ohne Antwort. Jetzt folgt die Auflösung: Mit der AfD will keine andere Partei koalieren, die CDU schließt auch die Linke aus, rechnerisch bleiben Union, SPD und Grüne (356 Sitze, Mehrheit in allen acht Umfragen).\n2. Vorher stand nur die CDU als Neinsagerin da. Das war unvollständig und angreifbar, weil alle anderen Bundestagsparteien die AfD ebenfalls ausschließen. Der Beleg dafür fehlte im Entwurf und ist jetzt da (YouGov, Mai 2026).\n3. „Genau einen Sitz mehr als nötig“ ist gestrichen. Der Wert stimmt im Schnitt, aber nur in vier von acht Umfragen reicht es, und mit CDU und CSU getrennt gerechnet wären es genau 316. Im Bild bleibt er als Detail unter der Lupe. Auch Hook 3 hing daran und ist ersetzt.\n4. Hook 2 im Entwurf („Nur zwei Parteien …“) war falsch gezählt, weil die Union aus zwei Parteien besteht, und galt nur im Schnitt. Er ist ersetzt.\n5. Die 83 Stühle gehen im Schnitt genau an AfD (49), Grüne (26) und Linke (8). Text und Bild von Seite 3 bauen jetzt darauf auf, so gibt es Gewinner und Verlierer gleichermaßen.\n6. Der SSW-Satz ist aus dem Sprechertext heraus, weil er kurz vor der wichtigsten Frage bremst. Er steht weiter im Bild. Wer ihn möchte, ergänzt nach der Hürde: „Für den SSW gilt sie nicht, er vertritt die Dänen und Friesen im Norden.“ Das kostet gut vier Sekunden, und der Text läge mit 1.078 Zeichen über dem Rahmen.\n7. „Selbst auflösen darf sich der Bundestag nicht“ ist jetzt eine Einblendung, dafür ist der Satz zur Vertrauensfrage leichter zu verstehen.\n8. Die Mehrheitsschnur ist nicht mehr rot, weil Rot hier die SPD ist. Beim Loop muss auch der Titel im letzten Bild wieder stehen.\n\nSKRIPT (getestet, Python ohne Zusatzpakete)\nfrom fractions import Fraction as F\nP = ['Union','AfD','SPD','Gruene','Linke','FDP','BSW']\nU = {'Forsa':(20,28,15,16,10,3,None), 'INSA':('19.5',29,15,'13.5','9.5',4,'3.5'), 'Allensbach':(22,27,14,16,'9.5','3.5',None), 'Verian':(20,29,13,16,11,3,3), 'YouGov':(20,28,14,15,9,5,4), 'FGW':(20,28,13,16,10,3,None), 'GMS':(21,28,13,16,10,3,2), 'Infratest':(20,27,13,16,11,3,None)}\ndef sl(v, n=630):\n    s = dict.fromkeys(v, 0)\n    for _ in range(n):\n        q = max(v, key=lambda p: F(v[p]) / (2*s[p]+1)); s[q] += 1\n    return s\nm = {p: (lambda x: sum(x)/len(x))([F(u[i]) for u in U.values() if u[i] is not None]) for i, p in enumerate(P)}\nv = {p: x for p, x in m.items() if x >= 5}; v['SSW'] = F(7613800, 49649512)\nprint(sl(v))   # Union 146, AfD 201, SPD 99, Gruene 111, Linke 72, SSW 1\nRechenweg: ungewichteter Mittelwert, Parteien unter 5 % fallen weg, SSW mit seinem Ergebnis von 2025.\n\nVOR DER VERÖFFENTLICHUNG OFFEN\n- wahlrecht.de noch einmal öffnen. Bei neuen Umfragen die Zahlen im Skript ersetzen und vor allem 83, 201, 49/26/8, 347 und 356 prüfen, bevor Tom aufgenommen wird.\n- Prüfen, ob sich an den Koalitionsaussagen etwas geändert hat. Nach der Wahl des AfD-Ministerpräsidenten in Sachsen-Anhalt am 08.12.2026 wird in der CDU über den Umgang mit AfD und Linken gestritten.\n- Die heutige Größe der AfD-Fraktion (150) ist aus Wikipedia abgeleitet und nicht amtlich bestätigt. Im Video kommt sie nicht vor.\n- Eine aktuelle Aussage der CSU zu einem Bündnis mit den Grünen im Bund habe ich nicht gefunden, nur Söders Absage von 2024. Deshalb muss „rechnerisch“ im Satz bleiben.\n- Die Weidel-Aussage kenne ich nur aus einer Zusammenfassung, nicht aus dem Original. Sie steht nur im Faktencheck.\n- Die Seitenzeiten sind geschätzt und müssen nach der Aufnahme an Toms Worte gehängt werden.\n\nBAU: Seite 1 und 3 nutzen dasselbe Saalmodul mit genau 630 Stühlen inklusive SSW (Instanzen, höchstens rund 1.000 Dreiecke je Stuhl). Riegel und Streifen auf Seite 6 müssen für alle Parteien identisch aussehen."
+}
