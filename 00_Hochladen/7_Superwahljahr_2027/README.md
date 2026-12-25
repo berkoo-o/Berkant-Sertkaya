@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Superwahljahr 2027: Wohnst du hier?
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Superwahljahr_2027/Superwahljahr_2027_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Superwahljahr_2027/Superwahljahr_2027.mp4)
+
+Das Video ist **79 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Superwahljahr_2027/Thumbnail_superwahljahr.png)
 
