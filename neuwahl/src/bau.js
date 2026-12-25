@@ -41,7 +41,7 @@ export const RAUSCH = `varying vec3 vW, vO; varying float vI;
   float hs(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float ns(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(hs(i), hs(i + vec3(1,0,0)), f.x), mix(hs(i + vec3(0,1,0)), hs(i + vec3(1,1,0)), f.x), f.y), mix(mix(hs(i + vec3(0,0,1)), hs(i + vec3(1,0,1)), f.x), mix(hs(i + vec3(0,1,1)), hs(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fb(vec3 p){ return ns(p) * .5 + ns(p * 2.03 + 7.) * .27 + ns(p * 4.1 + 3.) * .15 + ns(p * 8.3) * .08; }
-  float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); } float hg(vec2 p){ return h1(floor(p + .5)); }
   uniform float nahAn; float gNah = 0.;\n`;
 const NAHF = `
   float nahSchatten(sampler2D t, vec4 c, float bias, float gr){ if (nahAn < .001) return 1.; vec2 e = min(c.xy, 1. - c.xy); gNah = c.z > 1. ? 0. : smoothstep(.0, .10, min(e.x, e.y)) * nahAn; if (gNah < .001) return 1.; float z = c.z + bias, p = 1. / gr;
