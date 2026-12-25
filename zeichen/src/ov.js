@@ -1,13 +1,50 @@
-// Textebene als HTML über dem 3D-Bild: wenige, kurze Titel (nur was mehr sagt als der Untertitel), große Zahlen, Untertitel, Quelle, Folgen-Blase
-import {FOLGEN} from './zeit.js';
-const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x);}, out = x => 1 - Math.pow(1 - cl(x), 3);
-export const TITEL = [["t", -1, 3.78, "Kennst du alle<b class=\"h\">6 Zeichen?</b><small>Das letzte kann dein Leben retten</small>"], ["n", 4.3, 8.06, "X<small>Wasser nur mit Zustimmung von Sachverständigen</small>"], ["t", 8.61, 12.21, "Noch<b class=\"h\">5 Zeichen</b>"], ["t", 12.81, 15.78, "Oberleitung<br>unter Spannung"], ["n", 17.2, 19.0, "15.000 Volt<small>üblich bei der Bahn</small>"], ["t", 19.1, 21.54, "Auch ohne<br>Berührung"], ["t", 22.22, 28.37, "Was bedeutet<br>dieser Ring?<small>Antwort in die Kommentare</small>"], ["t", 29.28, 32.0, "Schatzkarte<br>der Feuerwehr"], ["t", 32.15, 34.78, "Erst zur Seite,<br>dann nach vorn"], ["t", 35.48, 39.28, "Kein Trick für<br>schnelleres Grün"], ["t", 39.81, 44.27, "Pfeil = Richtung<small>Vibration = Grün</small>"], ["t", 44.93, 48.35, "Weg zur<br>Notrufsäule"], ["n", 48.75, 50.4, "unter 1 km<small>meist bis zur nächsten Säule</small>"], ["t", 50.55, 52.55, "Auch ohne<br>Handynetz"], ["n", 53.08, 55.6, "<span id=\"zahl\">167.000</span><small id=\"zahlj\">Meldungen im Jahr 2009</small>"], ["t", 55.75, 57.91, "Noch nicht<br>entschieden"], ["t", 58.46, 60.67, "Was bedeutet<br>der Ring?<small>Antwort in die Kommentare</small>"], ["t", 61.69, 99, "Kennst du alle<b class=\"h\">6 Zeichen?</b><small>Das letzte kann dein Leben retten</small>"]];
-export const SUB = [[-0.2, 0.85, "Diesen Laster darf"], [0.9, 1.87, "nicht mal die Feuerwehr"], [1.92, 3.25, "einfach mit Wasser löschen."], [4.2, 5.75, "Das X auf der Tafel heißt:"], [5.8, 8.13, "Die Ladung reagiert gefährlich mit Wasser."], [8.61, 9.94, "Fünf Zeichen kommen noch,"], [9.99, 12.18, "und das letzte kann dir das Leben retten."], [12.71, 13.99, "Am Bahnübergang warnt"], [14.04, 15.8, "dieser Blitz vor der Oberleitung."], [16.12, 16.94, "Bei der Bahn führt sie"], [16.99, 18.62, "meist 15.000 Volt,"], [18.67, 20.18, "und der Strom kann überspringen,"], [20.23, 21.51, "bevor du sie berührst."], [22.12, 23.05, "Und was bedeutet"], [23.1, 24.55, "dieser rot-weiße Ring?"], [24.92, 26.28, "Das verrate ich dir nicht."], [26.33, 27.2, "Schreib deine Antwort"], [27.25, 28.39, "in die Kommentare."], [29.18, 30.77, "Daneben hängt eine Schatzkarte"], [30.82, 31.92, "für die Feuerwehr:"], [32.14, 33.77, "Unter dem T stehen die Meter"], [33.82, 34.7, "bis zum Hydranten."], [35.38, 36.97, "Der Knopf unter dem Ampelkasten"], [37.02, 38.13, "ist kein Geheimtrick"], [38.18, 39.3, "für schnelleres Grün."], [39.71, 40.96, "An vielen Ampeln zeigt dort"], [41.01, 42.88, "ein Pfeil blinden Menschen die Richtung"], [42.93, 44.19, "und vibriert bei Grün."], [44.83, 45.88, "Auf der Autobahn zeigt"], [45.93, 46.88, "dieser kleine Pfeil"], [46.93, 48.42, "zur nächsten Notrufsäule."], [48.65, 50.56, "Sie ist meist keinen Kilometer entfernt"], [50.61, 52.52, "und funktioniert auch ohne Handynetz."], [52.98, 54.08, "Doch heute werden die Säulen"], [54.12, 55.44, "viel seltener genutzt,"], [55.48, 56.66, "und gerade wird geprüft,"], [56.71, 57.88, "ob man sie abschaltet."], [58.46, 59.11, "Und, weißt du,"], [59.16, 60.34, "was der Ring bedeutet?"], [61.59, 99, "Und falls es hier brennt:"]];
-const QU = [[-1, "Quelle: BAM, ADR"], [12.41, "Quelle: StVO, Deutsche Bahn"], [21.82, ""], [28.88, "Quelle: Hamburg Wasser"], [35.08, "Quelle: Land Berlin, Stadt Köln"], [44.53, "Quelle: ADAC, ACE"], [52.68, "1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"], [58.26, ""], [61.29, "Quelle: BAM, ADR"]];
-const EL = TITEL.map(([k, , , h]) => {const e = document.createElement('div'); e.className = k; e.innerHTML = h; $('tx').append(e); return e;});
-export function setOv(t) {
-  TITEL.forEach(([, a, b], i) => {const u = a < 0 ? 1 : ss(a, a + 0.26, t), z = 1 - ss(b - 0.16, b, t), e = EL[i]; e.style.opacity = u * z; e.style.transform = `translateY(${(1 - (a < 0 ? 1 : out((t - a) / 0.4))) * 26 - (1 - z) * 14}px)`;});
-  const s = SUB.find(s => t >= s[0] - 0.06 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(ss(s[0] - 0.06, s[0] + 0.1, t), 1 - ss(s[1] - 0.12, s[1], t)) : 0;
-  const k = QU.findLastIndex(q => t >= q[0]), n = QU[k + 1]; $('src').textContent = QU[k][1] ? `Modell vereinfacht · ${QU[k][1]}` : 'Modell vereinfacht'; $('src').style.opacity = (k ? ss(QU[k][0], QU[k][0] + 0.2, t) : 1) * (n ? 1 - ss(n[0] - 0.2, n[0], t) : 1);
-  const [a, b] = FOLGEN, e = $('cta'), q = cl((t - a) / 0.5), pop = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2, u = cl((t - a - 0.6)), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * 0.35), o = ss(a, a + 0.2, t) * (1 - ss(b - 0.3, b, t));
-  e.style.visibility = o > 0.002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1003 - w}px,${864 + 7 * nod}px) scale(${0.6 + 0.4 * pop})`;}
+// Textebene: nur die Daten; Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md)
+import {textebene} from '../../schrift/schrift.js'; import {FOLGEN, WORTE} from './zeit.js';
+export const TITEL = [
+  ["t", -1, 3.98, "Kennst du alle<br>6 Zeichen?<small>Das letzte kann dein Leben retten</small>"],
+  ["n", 4.3, 8.1, "X<small>Wasser nur mit Zustimmung von Sachverständigen</small>"],
+  ["t", 8.61, 12.25, "Noch 5 Zeichen"],
+  ["t", 12.81, 15.9, "Oberleitung<br>unter Spannung"],
+  ["n", 16.4, 18.85, "15.000<i class=\"r\">Volt</i><small>üblich bei der Bahn</small>"],
+  ["t", 19.05, 21.6, "Auch ohne<br>Berührung"],
+  ["t", 22.3, 28.5, "Zeichen 3:<br>Weißt du es?<small>Antwort in die Kommentare</small>"],
+  ["t", 29.35, 31.95, "Schatzkarte<br>der Feuerwehr"],
+  ["t", 32.15, 34.9, "Erst zur Seite,<br>dann nach vorn"],
+  ["t", 35.5, 39.4, "Kein Trick für<br>schnelleres Grün"],
+  ["t", 39.81, 44.3, "Pfeil = Richtung<small>Vibration = Grün</small>"],
+  ["t", 44.95, 48.45, "Weg zur<br>Notrufsäule"],
+  ["n", 48.75, 50.45, "unter 1<i class=\"r\">km</i><small>meist bis zur nächsten Säule</small>"],
+  ["t", 50.65, 52.55, "Auch ohne<br>Handynetz"],
+  ["n", 53.0, 55.55, "<span id=\"zahl\">167.000</span><small id=\"zahlj\">Meldungen im Jahr 2009, gerundet</small>"],
+  ["t", 55.75, 57.95, "Noch nicht<br>entschieden"],
+  ["t", 58.46, 60.75, "Zeichen 3<br>ist noch offen<small>Antwort in die Kommentare</small>"],
+  ["t", 61.3, 99, "Kennst du alle<br>6 Zeichen?<small>Das letzte kann dein Leben retten</small>"]];
+export const SUB = [
+  [-0.2, 1.97, "Diesen Laster darf|nicht mal die Feuerwehr"],
+  [2.02, 3.35, "einfach mit Wasser löschen."],
+  [4.2, 5.75, "Das X auf der Tafel heißt:"],
+  [5.8, 8.13, "Die Ladung reagiert gefährlich mit Wasser."],
+  [8.61, 9.94, "Fünf Zeichen kommen noch,"],
+  [9.99, 12.18, "und das letzte kann dir das Leben retten."],
+  [12.71, 15.8, "Am Bahnübergang warnt dieser Blitz|vor der Oberleitung."],
+  [16.12, 18.62, "Bei der Bahn führt sie|meist 15.000 Volt,"],
+  [18.67, 21.51, "und der Strom kann überspringen,|bevor du sie berührst."],
+  [22.12, 24.55, "Und was bedeutet|dieser rot-weiße Ring?"],
+  [24.92, 26.28, "Das verrate ich dir nicht."],
+  [26.33, 28.39, "Schreib deine Antwort|in die Kommentare."],
+  [29.18, 31.92, "Daneben hängt eine Schatzkarte|für die Feuerwehr:"],
+  [32.14, 34.7, "Unter dem T stehen die Meter|bis zum Hydranten."],
+  [35.38, 38.13, "Der Knopf unter dem Ampelkasten|ist kein Geheimtrick"],
+  [38.18, 39.3, "für schnelleres Grün."],
+  [39.71, 42.88, "An vielen Ampeln zeigt dort ein Pfeil|blinden Menschen die Richtung"],
+  [42.93, 44.19, "und vibriert bei Grün."],
+  [44.83, 46.88, "Auf der Autobahn zeigt|dieser kleine Pfeil"],
+  [46.93, 48.42, "zur nächsten Notrufsäule."],
+  [48.65, 50.56, "Sie ist meist keinen Kilometer entfernt"],
+  [50.61, 52.52, "und funktioniert auch ohne Handynetz."],
+  [52.98, 55.44, "Doch heute werden die Säulen|viel seltener genutzt,"],
+  [55.48, 57.88, "und gerade wird geprüft,|ob man sie abschaltet."],
+  [58.46, 60.34, "Und, weißt du,|was der Ring bedeutet?"],
+  [61.59, 99, "Und falls es hier brennt:"]];
+export const QUELLEN = [[-1, "Modell vereinfacht · Quelle: BAM, ADR"], [12.41, "Modell vereinfacht · Quelle: StVO, Deutsche Bahn"], [21.82, "Modell vereinfacht"], [28.88, "Modell vereinfacht · Quelle: Hamburg Wasser"], [35.08, "Modell vereinfacht · Quelle: Land Berlin, Stadt Köln"], [44.53, "Modell vereinfacht · Quelle: ADAC, ACE"], [52.68, "Modell vereinfacht · 1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"], [58.26, "Modell vereinfacht"], [61.29, "Modell vereinfacht · Quelle: BAM, ADR"]];
+export const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});
