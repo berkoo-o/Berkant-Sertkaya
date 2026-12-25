@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Was wäre, wenn Deutschland keine Steuern mehr hätte? (Pop-up-Buch)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/5_Deutschland_ohne_Steuern_Pop-up-Buch/Deutschland_ohne_Steuern_Pop-up-Buch_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/5_Deutschland_ohne_Steuern_Pop-up-Buch/Deutschland_ohne_Steuern_Pop-up-Buch.mp4)
+
+Das Video ist **68 Sekunden** lang (41 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/5_Deutschland_ohne_Steuern_Pop-up-Buch/Thumbnail_steuern_popup.png)
 
