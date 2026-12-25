@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Vorbereitet für den Krieg
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Vorbereitet_fuer_den_Krieg/Vorbereitet_fuer_den_Krieg_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Vorbereitet_fuer_den_Krieg/Vorbereitet_fuer_den_Krieg.mp4)
+
+Das Video ist **65 Sekunden** lang (41 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Vorbereitet_fuer_den_Krieg/Thumbnail_krieg.png)
 
