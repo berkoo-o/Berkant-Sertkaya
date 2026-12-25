@@ -23,78 +23,78 @@
  },
  {
   "station": "st2_umfragen",
-  "t": 5.55,
-  "bis": 6.05,
+  "t": 5.56,
+  "bis": 6.1,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": -0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 5.75,
-  "bis": 6.25,
+  "t": 5.725,
+  "bis": 6.265,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": -0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 5.95,
-  "bis": 6.45,
+  "t": 5.89,
+  "bis": 6.43,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": -0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 6.15,
-  "bis": 6.65,
+  "t": 6.055,
+  "bis": 6.595,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": 0,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 6.35,
-  "bis": 6.85,
+  "t": 6.22,
+  "bis": 6.76,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": 0,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 6.55,
-  "bis": 7.05,
+  "t": 6.385,
+  "bis": 6.925,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": 0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 6.75,
-  "bis": 7.25,
+  "t": 6.65,
+  "bis": 7.19,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": 0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 6.95,
-  "bis": 7.45,
+  "t": 6.915,
+  "bis": 7.455,
   "art": "papier_gleitet",
-  "x": -0.1,
+  "x": 0.15,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
   "t": 8.524,
-  "bis": 9.528,
+  "bis": 9.458,
   "art": "papier_schiebt",
   "staerke": 1
  },
  {
   "station": "st2_umfragen",
-  "t": 9.528,
+  "t": 9.458,
   "art": "papier_stapel",
   "staerke": 1
  },
@@ -181,16 +181,16 @@
  },
  {
   "station": "st4_huerde",
-  "t": 24.4,
-  "art": "strahler_an",
+  "t": 24.8,
+  "bis": 26.8,
+  "art": "sessel_dreht",
   "x": 0.5,
   "staerke": 0.6
  },
  {
   "station": "st4_huerde",
-  "t": 24.7,
-  "bis": 27,
-  "art": "sessel_dreht",
+  "t": 25.12,
+  "art": "strahler_an",
   "x": 0.5,
   "staerke": 0.6
  },
@@ -258,7 +258,7 @@
  {
   "station": "st6_waende",
   "t": 36.514,
-  "bis": 38.014,
+  "bis": 38.064,
   "art": "glas_auf",
   "x": 0.4,
   "staerke": 1
@@ -270,16 +270,20 @@
   "staerke": 0.7
  },
  {
-  "station": "st6_waende",
-  "t": 40.404,
-  "bis": 41.904,
-  "art": "glas_auf",
-  "x": -0.5,
-  "staerke": 1
+  "station": "st5_mehrheit",
+  "t": 40.654,
+  "art": "block_an",
+  "staerke": 0.7
  },
  {
   "station": "st5_mehrheit",
-  "t": 40.654,
+  "t": 42.097,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.897,
   "art": "block_an",
   "staerke": 0.7
  },
@@ -304,14 +308,15 @@
  {
   "station": "st6_waende",
   "t": 47,
-  "bis": 48.2,
+  "bis": 48.3,
   "art": "glas_ab",
+  "x": 0.4,
   "staerke": 0.5
  },
  {
   "station": "st7_termin",
-  "t": 48.27,
-  "bis": 49.75,
+  "t": 48.24,
+  "bis": 49.76,
   "art": "grenzen_schwanken",
   "staerke": 0.5
  },
@@ -324,133 +329,49 @@
  },
  {
   "station": "st8_abstimmung",
-  "t": 52.85,
+  "t": 53.925,
   "art": "karte",
   "x": -0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
-  "t": 52.98,
+  "t": 54.135,
   "art": "karte",
   "x": 0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.12,
+  "t": 54.355,
   "art": "karte",
   "x": -0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.265,
+  "t": 54.555,
   "art": "karte",
   "x": 0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.39,
+  "t": 54.755,
   "art": "karte",
   "x": -0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.55,
+  "t": 54.915,
   "art": "karte",
   "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 53.66,
-  "art": "karte",
-  "x": -0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 53.835,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 53.93,
-  "art": "karte",
-  "x": -0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.12,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.2,
-  "art": "karte",
-  "x": -0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.405,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.47,
-  "art": "karte",
-  "x": -0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.69,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.74,
-  "art": "karte",
-  "x": -0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 54.975,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.01,
-  "art": "karte",
-  "x": -0.2,
   "staerke": 0.5
  },
  {
   "station": "st8_abstimmung",
   "t": 55.066,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.126,
   "art": "karte",
   "x": 0.2,
   "staerke": 0.5
@@ -471,13 +392,6 @@
  },
  {
   "station": "st8_abstimmung",
-  "t": 55.246,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
   "t": 55.306,
   "art": "karte",
   "x": 0.2,
@@ -485,21 +399,7 @@
  },
  {
   "station": "st8_abstimmung",
-  "t": 55.366,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
   "t": 55.426,
-  "art": "karte",
-  "x": 0.2,
-  "staerke": 0.5
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.486,
   "art": "karte",
   "x": 0.2,
   "staerke": 0.5

@@ -400,4 +400,8 @@ export function bake(h) {h.g.updateMatrixWorld(true); const inv = new THREE.Matr
     if (!gg.attributes.color) {const c = m.material.color, n = gg.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) {a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b;} gg.setAttribute('color', new THREE.BufferAttribute(a, 3));}
     gg.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); geos.push(gg);});
   return mergeGeometries(geos, false);}
+// Für kleine Bewegungen ohne viele Netze: Kopf und (auf Wunsch) Rumpf samt Armen getrennt zusammenfassen, z zeigt nach oben. → {rest, rumpf, kopf, hals, taille} (Drehpunkte in derselben Lage)
+export function teile(h, trenne = ['kopf']) {h.g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(h.g.matrixWorld).invert(), T = {rest: [], rumpf: [], kopf: []}, auf = o => new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).applyMatrix4(inv).applyMatrix4(new THREE.Matrix4().makeRotationX(PI / 2));
+  h.g.traverse(m => {if (!m.isMesh) return; let k = 'rest'; for (let o = m; o; o = o.parent) {if (o === h.J.head && trenne.includes('kopf')) {k = 'kopf'; break;} if (o === h.J.torso && trenne.includes('rumpf')) {k = 'rumpf'; break;}} T[k].push(m.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)).rotateX(PI / 2));});
+  const r = {hals: auf(h.J.head), taille: auf(h.J.torso)}; for (const [k, l] of Object.entries(T)) if (l.length) r[k] = mergeGeometries(l, false); return r;}
 export const bakedMat = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.78, metalness: 0});
