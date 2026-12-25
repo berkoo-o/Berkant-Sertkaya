@@ -1,6 +1,19 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-**Aktueller Stand (sechste Auswahl, 25.12.2026): Zu allen 39 bisherigen Entwürfen schrieb der Nutzer „es gefällt mir gar keins“.** Alle waren flach und hatten dieselben gedämpften Farben. Deshalb gibt es neun völlig verschiedene Stile, teils in 3D (Blender), je ein bewegtes Logo (40 bis 48) und ein zweites als Standbild (49 bis 57) in `auswahl6/`: `Logos_40-48_animiert.mp4`, zwei Übersichten, `Profilbild_<Nr>.png` (1080 × 1080), `Bewegung_<Nr>.mp4` (480 × 480, 25 Bilder je Sekunde) und die Baupläne in `quellen/<Buchstabe>/`.
+**Aktueller Stand (siebte Auswahl, 25.12.2026):** Zur sechsten Auswahl schrieb der Nutzer, die Ideen und das Konzept seien „sehr gut“, auch das Auge. Es solle aber kein komplettes Haus sein, und das Zeichen müsse später auch auf einer **Klamottenmarke** gut aussehen. Deshalb gibt es sechs einzelne, einfarbige Zeichen mit Auge (58 bis 63) in `auswahl7/`: `Uebersicht.png`, `Logo_<Nr>.png` (auf T-Shirt, als Stickerei und auf dem Einnäher), `Logo_58_bewegt.mp4`, `Logo_58_Muster_und_Rot.png`, `Profilbild_<Nr>.png` und die Zeichen selbst als SVG und durchsichtiges PNG in `zeichen/`.
+
+| Nr. | Zeichen | Idee | Noten der drei KI-Betrachter (von 10) | bekannte Schwäche |
+|---|---|---|---|---|
+| 58 | Kurvenauge (b1) | zwei gespiegelte Kurven, wie der Graph einer mathematischen Funktion, bilden das Auge; läuft als endloses Muster weiter | 8, 8, 8 | entfernt an das alte Zeichen von Time Warner (Auge und Ohr), an AT&T und das „allsehende Auge“ |
+| 59 | Webauge (b2) | Linien wie Fäden im Stoff verwebt | 8, 7, 7 | an ein Schutzamulett, klein werden die Ecken krümelig |
+| 60 | Halbrund (a1) | Iris ist der Plenarsaal von oben | 7, 6, 6 | an AT&T, klein laufen die Linien zu |
+| 61 | Ein Faden (c1) | alles ist eine einzige Linie | 7, 6, 5 | an Falten oder einen Fingerabdruck |
+| 62 | Zwei Lider (g1) | außen und innen tauschen die Plätze | 5, 7, 6 | an einen Wirbelsturm |
+| 63 | Halbes Lid (e1) | unter dem Lid steigt eine Wendeltreppe auf | 5, 5, 5 | an Pilz oder Muschel, wirkt schief |
+
+Weggelassen: Winkel im Kreis (d1, h1: nie in Schwarz-Gelb, sonst Nähe zum Zeichen der Identitären; h1 schwarz auf weißem Kreis in Rot geht gar nicht), Horus-Auge (c2, a2), Kopf in Streifen (f1), Ladekreis (e2). Eine Markenprüfung (DPMA, EUIPO, Klasse 25 Bekleidung) hat für kein Zeichen stattgefunden; vor dem Verkauf von Kleidung ist sie nötig, auch für das Wort „function“ (in Klasse 25 gibt es bereits Marken mit diesem Wortbestandteil, zum Beispiel „FUNCTION 65“ von Jack Wolfskin). Stoffbilder neu rendern: `quellen/mock/mock.py` (Blender als Python-Modul), Schautafeln `quellen/mock/tafel.py`.
+
+**Sechste Auswahl (25.12.2026): Zu allen 39 bisherigen Entwürfen schrieb der Nutzer „es gefällt mir gar keins“.** Alle waren flach und hatten dieselben gedämpften Farben. Deshalb gibt es neun völlig verschiedene Stile, teils in 3D (Blender), je ein bewegtes Logo (40 bis 48) und ein zweites als Standbild (49 bis 57) in `auswahl6/`: `Logos_40-48_animiert.mp4`, zwei Übersichten, `Profilbild_<Nr>.png` (1080 × 1080), `Bewegung_<Nr>.mp4` (480 × 480, 25 Bilder je Sekunde) und die Baupläne in `quellen/<Buchstabe>/`.
 
 | Nr. | Motiv | Stil | Quelle | bekannte Schwäche |
 |---|---|---|---|---|
