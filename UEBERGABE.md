@@ -1,4 +1,4 @@
-# Übergabe: function. (Stand 22.12.2026)
+# Übergabe: function. (Stand 25.12.2026)
 
 Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: wo alles liegt, wie ein Video entsteht, welche Regeln gelten, welche Videos fertig sind und was als Nächstes ansteht. Sie ist für dich gedacht und für jede neue Claude-Sitzung, die ohne Vorwissen weitermachen soll.
 
@@ -10,7 +10,7 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 
 ---
 
-## Kurzfassung für den nächsten Chat (22.12.2026)
+## Kurzfassung für den nächsten Chat (25.12.2026)
 
 **Zuerst**
 - Branch `claude/nice-galileo-neyrpn`. `CLAUDE.md` lesen (feste Regeln, geht allem vor), dann diese Kurzfassung. `STATUS.md` nur für Einzelheiten zu einem Video.
@@ -19,6 +19,11 @@ Diese Datei fasst auf einen Blick zusammen, was du für deine Videos brauchst: w
 **Wo der Chat läuft**
 - **Am besten auf dem PC** (Claude-App, neuer Chat im Ordner `C:\Users\sertk\function`, vor der ersten Nachricht den PC statt der Cloud auswählen). Dort rendert Claude selbst mit `node render-pc.mjs <ordner>`.
 - Ein Cloud-Chat erreicht den PC nicht (am 21. und 22.12.2026 versucht). Dann den Auftrag in `pc-auftrag.json` eintragen und pushen, der Nutzer klickt doppelt auf „function. rendern“. Bleibt das Fenster offen, startet es neue Aufträge von selbst.
+- **Vier Videos fertig am 25.12.2026 (PC-Chat), alle in Three.js, mit der gemeinsamen Textebene `schrift/`, −14 LUFS, nahtloser Loop:**
+  - `zeichen/` „Geheime Zeichen auf der Straße“ (Scheinwerfer bei Nacht, 63,3 s). Quiz: Zeichen 3 bleibt offen, die Auflösung steht in `zeichen/social/Texte.md` und gehört etwa einen Tag nach dem Hochladen unter den angepinnten Kommentar. Die Stimme hat der Nutzer beanstandet („passt manchmal nicht“, Grund: einzeln nachgesprochene Sätze klangen anders), sie wurde komplett in einem Stück neu aufgenommen und mit `zeichen/stimme_neu.py` ohne neuen Render auf die Bildzeiten gesetzt.
+  - `neuwahl/` „Wenn heute Bundestagswahl wäre“ (Plenarsaal, 63,3 s) und `neuwahl_studio/` dieselbe Geschichte im schwarzen Studio. Beide nicht am selben Tag auf demselben Kanal hochladen.
+  - `zugewandert/` „Deutschland ohne Zugewanderte“ (Leere Garderobe, 61,1 s).
+  - Lehre für neue Aufnahmen: Einzelne Sätze nicht nachsprechen lassen, sondern immer den ganzen Text neu aufnehmen. Erfahrungen mit dem Mietrechner (zwei Videos für 0,77 $) in `kit/MIETRECHNER.md`, Prüfrunde als Vorlage in `kit/film_pruefen.workflow.js`.
 - **Fertig: „Deutschland ohne Steuern“ als Pop-up-Buch (`steuern_popup/`, 24.12.2026, PC-Chat).** Zweite Fassung desselben Videos ohne Blender (Three.js), gleicher Text, gleiche Stimme. Neun Doppelseiten mit Umblättern, am Schluss blättert das Buch zurück (nahtloser Loop). Bauanleitung `BAUEN.md`, Drehbuch `Drehbuch_popup.md`, Ton `ereignisse.mjs` → `audio_popup.py`, Render `node render-pc.mjs steuern_popup`. Die beiden nicht gewählten Stiltests (Domino-Stadt, Hüpfburg-Stadt) liegen lauffähig in `steuern_domino/`.
 - **Fertig: „Was wäre, wenn Deutschland keine Steuern mehr hätte?“ (`ohnesteuern/`, 24.12.2026, PC-Chat).** Blender-Miniaturstadt, in der sechs Gebäude einstürzen (Theater, Feuerwehr, Schule, Polizei, Rathaus; das Krankenhaus bleibt stehen). 67,6 s, 50 Bilder pro Sekunde, 1080 × 1920 (3D in 810 × 1440), −14 LUFS, Loop passt, `kit/bildpruefung.py` ohne Ausreißer. Gerendert auf einem Mietrechner in 62 Minuten, geschickt um 19:10 Uhr. Datei in `ohnesteuern/renders/` und `00_Hochladen/1_Deutschland_ohne_Steuern/`, Drehbuch mit Quellen in `Drehbuch_ohnesteuern.md`, Bauanleitung und Erfahrungen in `blender/BAUEN.md` und `blender/STADT.md`. Die Gebäude und Einstürze lassen sich für andere Videos wiederverwenden.
 - **Der Nutzer nimmt das Kassenband, mit der Musik „fauna“ (24.12.2026).** Er hat „fauna“ (bomull) nach Hörproben selbst gewählt; den Lounge-Titel „Hanso“ hat er abgelehnt, die Musik wollte er etwas leiser. IDs und Mischung in `symbole/SOUNDS.md`. Bildspur, Stimme und Geräusche sind unverändert, nur der Ton wurde getauscht (kein neuer Render). Datei in `symbole/renders/` und `00_Hochladen/4_Symbole_auf_Verpackungen/`. Die Kühlschrank-Fassung wird nicht gebraucht.
