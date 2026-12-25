@@ -1,6 +1,23 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-**Aktueller Stand (siebte Auswahl, 25.12.2026):** Zur sechsten Auswahl schrieb der Nutzer, die Ideen und das Konzept seien „sehr gut“, auch das Auge. Es solle aber kein komplettes Haus sein, und das Zeichen müsse später auch auf einer **Klamottenmarke** gut aussehen. Deshalb gibt es sechs einzelne, einfarbige Zeichen mit Auge (58 bis 63) in `auswahl7/`: `Uebersicht.png`, `Logo_<Nr>.jpg` (auf T-Shirt, als Stickerei und auf dem Einnäher), `Logo_58_bewegt.mp4`, `Logo_58_Muster_und_Rot.jpg`, `Profilbild_<Nr>.png` und die Zeichen selbst als SVG und durchsichtiges PNG in `zeichen/`.
+**Aktueller Stand (achte Auswahl, 25.12.2026):** Zehn neue Logos, Nummern 64 bis 73, in `auswahl8/`: `Uebersicht.png`, `Kleidung.jpg` (T-Shirts aus Blender), `Profilbild_<Nr>.png` (1080 × 1080), `zeichen/Logo_<Nr>.svg` und `_durchsichtig.png` (einfarbig), `zeichen/Profilbild_<Nr>.svg`, `quellen/` (alle 18 Entwürfe, Bauskripte). Vorgabe des Nutzers: „passend für mich, nicht zu viel, nicht zu wenig“, also eine Idee, die man in einer Sekunde erkennt, rund 5 bis 14 Formen, kräftige frische Farben. Noten von drei KI-Testzuschauern ohne Erklärung (bleibt hängen, gern getragen, passt zum Kanal; Schnitt von 10):
+
+| Nr. | Name | Idee | Schnitt | Bekannte Schwäche |
+|---|---|---|---|---|
+| 64 | Guckloch-Zeitung (f1) | hinter der Zeitung schaut jemand skeptisch hervor | 8,9 (bei allen drei Platz 1) | bekannter Agentenwitz, kann als Misstrauen gegen die Presse gelesen werden |
+| 65 | Jalousieblick (b1) | ein Auge schaut durch die Lamellen | 7,9 | neugieriger Nachbar, durch den Zugstab rechts schwerer |
+| 66 | Kiste mit Auge (h1) | Deckel geht auf, ein Auge schaut heraus | 6,9 | Monster in der Kiste |
+| 67 | Doppelblick (e2) | versetzter Kopf schaut in beide Richtungen | 7,6 | für manche brutal, eher Kunstplakat |
+| 68 | Hinterm Vorhang (i2) | der Vorhangspalt ist ein Kopf | 7,2 | Theater |
+| 69 | Tür im Kopf (e1) | Tür auf, Treppe führt hinein | 6,7 | Coaching |
+| 70 | Schlüsselloch-Hoodie (d1) | der Pulli ist das Schloss | 6,1 | Hacker; **nie in Weiß drucken**, eine weiße Kapuzenfigur kann an den Ku-Klux-Klan erinnern |
+| 71 | Reißverschluss-Auge (a1) | Reißverschluss geht auf, Auge dahinter | 5,8 | für manche gruselig |
+| 72 | Kopf im Kopf (d2) | aufklappen, darin steckt der nächste | 5,8 | klein unruhig |
+| 73 | Vom Knäuel zur Treppe (g1) | aus Wirrwarr wird Klarheit | 4,3 | Strickladen; ist dabei, weil der Nutzer früher das Knäuel mochte |
+
+Aussortiert: Hand mit Auge (b2, alle drei dachten an Esoterik oder Illuminaten), Nadelöhr (a2), Explosionsauge, Kugel mit Kerbe, abgezogenes Lächeln, Knopf, unmögliche Tür, Sitz aus der Reihe. Die Hände bei 64 und die Farben wurden nach der Prüfung geändert. Eine Marken-Recherche fehlt für alle zehn.
+
+**Siebte Auswahl (25.12.2026):** Zur sechsten Auswahl schrieb der Nutzer, die Ideen und das Konzept seien „sehr gut“, auch das Auge. Es solle aber kein komplettes Haus sein, und das Zeichen müsse später auch auf einer **Klamottenmarke** gut aussehen. Deshalb gibt es sechs einzelne, einfarbige Zeichen mit Auge (58 bis 63) in `auswahl7/`: `Uebersicht.png`, `Logo_<Nr>.jpg` (auf T-Shirt, als Stickerei und auf dem Einnäher), `Logo_58_bewegt.mp4`, `Logo_58_Muster_und_Rot.jpg`, `Profilbild_<Nr>.png` und die Zeichen selbst als SVG und durchsichtiges PNG in `zeichen/`.
 
 | Nr. | Zeichen | Idee | Noten der drei KI-Betrachter (von 10) | bekannte Schwäche |
 |---|---|---|---|---|
