@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Was wäre, wenn morgen alle Zugewanderten fehlen würden?
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Deutschland_ohne_Zugewanderte/Deutschland_ohne_Zugewanderte_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Deutschland_ohne_Zugewanderte/Deutschland_ohne_Zugewanderte.mp4)
+
+Das Video ist **61 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Deutschland_ohne_Zugewanderte/Thumbnail_zugewandert.png)
 
