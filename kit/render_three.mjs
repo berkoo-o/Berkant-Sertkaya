@@ -64,17 +64,18 @@ process.on('exit', () => {try {server?.kill();} catch {}});
 // ---------- Browser und Seite ----------
 const ERNST = /\[(Station|Abschnitt)\]|THREE\.WebGLProgram|Shader Error|CONTEXT_LOST/;   // eine Station fehlt oder ein Material lässt sich nicht übersetzen: so ein Bild darf nicht ins Video
 async function seite(b, adresse) {
-  await serverDa(); const p = await b.newPage({viewport: {width: B, height: H}}), M = {fehler: [], fehlt: new Set(), geladen: new Set(), gl: new Set()}; let kaputt; const schluss = new Promise((_, no) => {kaputt = no;}); schluss.catch(() => {});
+  await serverDa(); const p = await b.newPage({viewport: {width: B, height: H}}), M = {fehler: [], fehlt: new Set(), geladen: new Set(), gl: new Set()}; let tot = null; const offen = new Set(), kaputt = e => {tot ||= e; for (const no of [...offen]) no(tot);};
+  const oder = q => new Promise((ja, no) => {if (tot) return no(tot); offen.add(no); Promise.resolve(q).then(ja, no).finally(() => offen.delete(no));});   // bricht ab, sobald die Seite kaputt ist. Kein Promise.race mit einem Dauerversprechen: das hielt jedes fertige Bild im Speicher (25.12.2026: Absturz nach 1.134 Bildern)
   p.on('pageerror', e => {M.fehler.push('Seitenfehler: ' + e.message.slice(0, 300)); setTimeout(() => kaputt(new Error('Seitenfehler: ' + e.message.slice(0, 300))), 20000).unref();}); p.on('crash', () => kaputt(new Error('Der Tab ist abgestürzt'))); b.on('disconnected', () => kaputt(new Error('Der Browser ist abgestürzt')));
   p.on('console', m => {if (ERNST.test(m.text())) M.fehler.push(m.text().slice(0, 600)); else if (/INVALID_(OPERATION|VALUE|ENUM|FRAMEBUFFER)/.test(m.text())) M.gl.add(m.text().replace(/^\[[^\]]*\]/, '').slice(0, 200));});
   p.on('response', r => {const u = new URL(r.url()); if (u.origin !== BASE || /favicon/.test(u.pathname)) return; if (r.status() >= 400) M.fehlt.add(u.pathname); else M.geladen.add(decodeURIComponent(u.pathname));});
   await p.addInitScript(() => addEventListener('webglcontextlost', () => {window.__grafikWeg = true;}, true));
-  await p.goto(adresse, {timeout: LADE}); await Promise.race([p.waitForFunction('window.ready===true', null, {timeout: LADE, polling: 250}), schluss]);
-  if (M.fehler.length) throw Object.assign(new Error(M.fehler.slice(0, 5).join(' | ')), {seite: true}); p.merk = M; p.schluss = schluss; p.cdp = await p.context().newCDPSession(p); return p;
+  await p.goto(adresse, {timeout: LADE}); await oder(p.waitForFunction('window.ready===true', null, {timeout: LADE, polling: 250}));
+  if (M.fehler.length) throw Object.assign(new Error(M.fehler.slice(0, 5).join(' | ')), {seite: true}); p.merk = M; p.oder = oder; p.cdp = await p.context().newCDPSession(p); return p;
 }
 let mittel = 0, gemessen = 0; const frist = () => gemessen < 10 ? FRIST : Math.min(FRIST, Math.max(60000, mittel * 20));   // hängt ein Bild, geht es nach dem 20-Fachen der üblichen Zeit weiter
 async function bild(p, f, ziel) {   // ein Bild zeichnen und verlustfrei speichern; [ms Zeichnen, ms Foto, PNG]. optimizeForSpeed packt das PNG nur schwächer (Punkt für Punkt gleich wie page.screenshot(), aber rund fünfmal so schnell)
-  const t0 = Date.now(), oder = (q, was) => mitFrist(Promise.race([q, p.schluss]), frist(), `${was} ${f}`); await oder(p.evaluate(n => window.renderFrame(n), f), 'Bild'); const t1 = Date.now(), d = Buffer.from((await oder(p.cdp.send('Page.captureScreenshot', {format: 'png', optimizeForSpeed: true, captureBeyondViewport: false}), 'Foto')).data, 'base64');
+  const t0 = Date.now(), oder = (q, was) => mitFrist(p.oder(q), frist(), `${was} ${f}`); await oder(p.evaluate(n => window.renderFrame(n), f), 'Bild'); const t1 = Date.now(), d = Buffer.from((await oder(p.cdp.send('Page.captureScreenshot', {format: 'png', optimizeForSpeed: true, captureBeyondViewport: false}), 'Foto')).data, 'base64');
   if (await oder(p.evaluate(() => !!window.__grafikWeg), 'Prüfung')) throw new Error(`Bild ${f}: Die Grafikkarte hat die Seite verloren`); if (p.merk.fehler.length) throw Object.assign(new Error(p.merk.fehler[0]), {seite: true});
   if (d.readUInt32BE(16) !== B || d.readUInt32BE(20) !== H) throw new Error(`Bild ${f} hat ${d.readUInt32BE(16)} × ${d.readUInt32BE(20)} statt ${B} × ${H} Punkte`);
   if (ziel) {fs.writeFileSync(ziel + '.neu', d); fs.renameSync(ziel + '.neu', ziel);} gemessen++; mittel += (Date.now() - t0 - mittel) / Math.min(gemessen, 50); return [t1 - t0, Date.now() - t1, d];

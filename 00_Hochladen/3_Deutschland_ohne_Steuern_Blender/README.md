@@ -1,16 +1,16 @@
 <!-- von kit/hochladen.mjs -->
-# Was wäre, wenn Deutschland keine Steuern mehr hätte? (Pop-up-Buch)
+# Was wäre, wenn Deutschland keine Steuern mehr hätte? (Miniaturstadt)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Deutschland_ohne_Steuern_Pop-up-Buch/Deutschland_ohne_Steuern_Pop-up-Buch_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Deutschland_ohne_Steuern_Blender/Deutschland_ohne_Steuern_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Deutschland_ohne_Steuern_Pop-up-Buch/Thumbnail_steuern_popup.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Deutschland_ohne_Steuern_Blender/Thumbnail_ohnesteuern.png)
 
-<img src="Thumbnail_steuern_popup.png" width="240">
+<img src="Thumbnail_ohnesteuern.png" width="240">
 
 ## TikTok
 
 ```text
-Ab morgen zahlst du keinen Cent Steuern mehr. 📖 Rein rechnerisch wäre die Staatskasse ohne neue Schulden nach ein bis zwei Monaten leer.
+Ab morgen zahlst du keinen Cent Steuern mehr. 💥 Rein rechnerisch wäre die Staatskasse ohne neue Schulden nach ein bis zwei Monaten leer.
 
 Welches Haus würdest du zuerst wieder aufbauen?
 
@@ -52,7 +52,7 @@ Was wäre, wenn Deutschland keine Steuern mehr hätte?
 ## YouTube-Beschreibung
 
 ```text
-Ein Gedankenspiel in einer Stadt aus Papier: Welche Gebäude leben von Steuern, welche von Kassenbeiträgen und Gebühren, und wie lange würde die Staatskasse reichen? Rote Laschen stehen für Steuergeld, türkise für Beiträge und Gebühren.
+Ein Gedankenspiel in einer Miniaturstadt: Welche Gebäude leben von Steuern, welche von Kassenbeiträgen und Gebühren, und wie lange würde die Staatskasse reichen? Die Einstürze sind sinnbildlich.
 
 Welches Haus würdest du zuerst wieder aufbauen?
 

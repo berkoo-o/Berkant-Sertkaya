@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Superwahljahr 2027: Wohnst du hier?
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Superwahljahr_2027/Superwahljahr_2027_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Superwahljahr_2027/Superwahljahr_2027_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Superwahljahr_2027/Thumbnail_superwahljahr.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Superwahljahr_2027/Thumbnail_superwahljahr.png)
 
 <img src="Thumbnail_superwahljahr.png" width="240">
 
