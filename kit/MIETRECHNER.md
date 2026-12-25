@@ -81,3 +81,11 @@ Beim Kriegs-Video ist nach dem Filter eine einzelne Aufnahme der Textebene gesch
 ## Gemessen beim Miniaturstadt-Video (24.12.2026)
 
 RTX PRO 4500 Blackwell mit 8 zugeteilten Kernen und 62 GB Speicher, fünf Blender nebeneinander, 810 × 1440 mit 16 Abtastungen: Einrichten 1,5 Minuten, Probe 8 Minuten, alle 3382 Bilder samt Filter, Textebene und Schnitt 62 Minuten. Der Aufbau der Szene dauert 8 Minuten, weil fünf Programme gleichzeitig bauen. Die ganze Miete lief 77 Minuten.
+
+### Erfahrungen vom 25.12.2026 (Three.js auf der RTX 4090 im Rechenzentrum, 0,89 $/h)
+- „Geheime Zeichen“ (n = 96) lief mit 7 bis 8 Bildern/s, die Neuwahl im Plenarsaal (n = 64) mit 14 bis 15. Einrichten 1,5 Minuten, Render 4 bis 7, Schnitt 2 bis 4 Minuten. Beide Videos zusammen kosteten mit aller Fehlersuche 0,77 $.
+- **Pinker Grund hinter Schrift:** Ganz leere (durchsichtige) Kacheln von Schrifttexturen werden dort in den verkleinerten Texturstufen pink, auf dem PC nie. Abhilfe: Zeichenflächen zuerst mit `rgba(0,0,0,.004)` füllen (eingebaut in `neuwahl/src/bau.js`, `neuwahl_studio/src/bau.js`, `zugewandert/src/kleider.js`).
+- Die Zeile „nicht bitgleich (Abstand … dB)“ der Probe ernst nehmen: unter etwa 60 dB stimmt etwas nicht, dann `probe_<ordner>.jpg` und die Bilder vergleichen. Normal sind 75 bis 110 dB.
+- Startweise `gl-egl` taugt nicht, die Textebene bekommt schwarze Balken. `GPU_LINUX_ART` von Hand wird von `gpu_three` überschrieben.
+- Das Speicherleck in `render_three.mjs` (Absturz nach rund 1.100 Bildern) ist behoben. Beim Beenden über `exec-pod` immer Prozessnummern nehmen, `pkill -f` trifft sonst den eigenen Befehl. `stopAt` beim Mieten setzen, die Notbremse im Skript greift nicht (Schlüssel fehlt).
+- Wunsch vom 25.12.2026, 8 Uhr: Die übrigen Videos (schwarzes Studio, Garderobe) auf dem PC rendern.
