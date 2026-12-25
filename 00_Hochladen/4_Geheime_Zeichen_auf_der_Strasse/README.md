@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Kennst du alle 6 Zeichen? (Geheime Zeichen auf der Straße)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Geheime_Zeichen_auf_der_Strasse/Geheime_Zeichen_auf_der_Strasse_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Geheime_Zeichen_auf_der_Strasse/Geheime_Zeichen_auf_der_Strasse_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Geheime_Zeichen_auf_der_Strasse/Thumbnail_zeichen.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Geheime_Zeichen_auf_der_Strasse/Thumbnail_zeichen.png)
 
 <img src="Thumbnail_zeichen.png" width="240">
 

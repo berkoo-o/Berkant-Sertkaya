@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Vorbereitet für den Krieg
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Vorbereitet_fuer_den_Krieg/Vorbereitet_fuer_den_Krieg_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Vorbereitet_fuer_den_Krieg/Vorbereitet_fuer_den_Krieg_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/7_Vorbereitet_fuer_den_Krieg/Thumbnail_krieg.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/8_Vorbereitet_fuer_den_Krieg/Thumbnail_krieg.png)
 
 <img src="Thumbnail_krieg.png" width="240">
 

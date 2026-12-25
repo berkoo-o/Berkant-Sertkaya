@@ -36,15 +36,5 @@ Eintrag in `G` in `stoff.py`, dann `"C:/Program Files/Blender Foundation/Blender
 - `node zugewandert/ereignisse.mjs` schreibt `ereignisse.json` für den Ton. Rendern nach dem „Go“: `node render-pc.mjs zugewandert`.
 - Rechenzeit: rund 0,4 bis 0,9 s je Bild mit 128 Teilbildern auf der GTX 1060, Grenze 1,1 s.
 
-## Noch grob (Feinarbeit)
-- **1 Garderobe:** Schilder sind in der Totalen sehr klein; Kittel in der Nahaufnahme könnte weichere Falten und feinere Steppnähte vertragen.
-- **2 Jeder Fünfte:** Zu Beginn sind neun bis zehn Mäntel zu sehen, danach acht; Hüte und Schal auf der Ablage noch schlicht, Messingfächer sehr glatt.
-- **3 Ärzte:** Boden und Fußmatte leer, neben der Tür fehlen Details (Türöffner, Desinfektionsspender, Wegweiser). Zwischen 13,0 und 14,9 s bewegt sich nur die Kamera.
-- **4 OP und Reinigung:** Leuchte ohne sichtbaren Lichtschein, Kittel alle gleich gefaltet, Edelstahltisch noch grob, Mopp steht am Bildrand.
-- **5 Busdepot:** Jacken sehr dunkel; Lenkrad liegt halb unter dem Untertitel; Spinde ohne Griffe und Schlösser.
-- **6 Zusammen, Kunden:** Beben ist sanft, dürfte sichtbarer sein; Bank ohne Schuhe; Baguette und Gemüse vereinfacht.
-- **7 Wohnungen:** Die drei anderen Schlüssel sind klein; Brett ohne Glastür oder Patina.
-- **8 Staat:** Münzen fallen nicht, sie sinken als Ganzes; die neun Kleider gleiten teils kreuzend vor anderen vorbei.
-- **9 Waage:** Papierbündel ohne Beschriftung; Skala hinter dem Zeiger sehr zart.
-- **Übergänge:** Pfeiler, Rohre und Rahmen sind da, aber schlicht. Boden wechselt an den Grenzen hart (liegt fast immer im Dunkel unter dem Untertitel).
-- **Ton:** `ereignisse.json` ist erzeugt, Mischung `mix_zugewandert_music.flac` fehlt noch (Tonskript der älteren Papier-Fassung gibt es nicht).
+## Stand 25.12.2026: fertig gerendert
+Die Prüfrunde ist eingebaut, der frühere Abschnitt „Noch grob“ ist erledigt. `src/uebergang.js` baut Pfeiler, Sockel, Leuchten und weiche Bodenwechsel zwischen den Abschnitten; die Tabelle `RAHMEN` in `src/strecke.js` verschiebt einzelne Kamerastützen, ohne die Stationsdateien anzufassen. Nach Änderungen an Zeiten: `node zugewandert/ereignisse.mjs`, `node zugewandert/fahrt.mjs`, dann `audio_zugewandert.py -v`. Render: 45 Minuten auf dem PC (n = 128).

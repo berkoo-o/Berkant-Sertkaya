@@ -1,16 +1,16 @@
 <!-- von kit/hochladen.mjs -->
-# Bundestagswahl heute: Wer könnte regieren? (Schwarzes Studio)
+# Wenn heute Bundestagswahl wäre (Plenarsaal)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Bundestagswahl_heute_Schwarzes_Studio/Wenn_heute_Bundestagswahl_waere_Studio_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Wenn_heute_Bundestagswahl_waere/Wenn_heute_Bundestagswahl_waere_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Bundestagswahl_heute_Schwarzes_Studio/Thumbnail_neuwahl_studio.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Wenn_heute_Bundestagswahl_waere/Thumbnail_neuwahl.png)
 
-<img src="Thumbnail_neuwahl_studio.png" width="240">
+<img src="Thumbnail_neuwahl.png" width="240">
 
 ## TikTok
 
 ```text
-Wer könnte regieren, wenn heute Bundestagswahl wäre? Im Schnitt von acht Umfragen käme zu zweit nur ein Bündnis auf die 316 Sitze, die man für eine Mehrheit braucht. Das ist ein Gedankenspiel, keine Vorhersage.
+Wäre heute Bundestagswahl, müssten Union und SPD 83 Stühle räumen. Hier siehst du, wie sich die 630 Sitze neu verteilen würden. Das ist ein Gedankenspiel mit acht aktuellen Umfragen, keine Vorhersage.
 
 Welches Bündnis könntest du dir vorstellen?
 
@@ -46,13 +46,13 @@ Quellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, eigene Rechnung · Stand: 25.1
 ## YouTube-Titel
 
 ```text
-Bundestagswahl heute: Wer könnte dann regieren?
+Wenn heute Bundestagswahl wäre: Wer bekäme welchen Sitz?
 ```
 
 ## YouTube-Beschreibung
 
 ```text
-Ein Gedankenspiel in einem schwarzen Studio: Wir verteilen die 630 Sitze des Bundestags nach dem Durchschnitt von acht aktuellen Umfragen neu. Das Ergebnis wäre AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72 und SSW 1. Umfragen haben Fehlerspannen und sind keine Vorhersage.
+Ein Gedankenspiel im 3D-Plenarsaal: Wir verteilen die 630 Sitze des Bundestags nach dem Durchschnitt von acht aktuellen Umfragen neu. Das Ergebnis wäre AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72 und SSW 1. Umfragen haben Fehlerspannen und sind keine Vorhersage.
 
 Welches Bündnis könntest du dir vorstellen?
 

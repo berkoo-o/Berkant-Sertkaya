@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Die ungewöhnlichsten Kennzeichen
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/10_Ungewoehnliche_Kennzeichen/Kennzeichen_50fps_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/11_Ungewoehnliche_Kennzeichen/Kennzeichen_50fps_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/10_Ungewoehnliche_Kennzeichen/Thumbnail_kennzeichen_welt.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/11_Ungewoehnliche_Kennzeichen/Thumbnail_kennzeichen_welt.png)
 
 <img src="Thumbnail_kennzeichen_welt.png" width="240">
 
