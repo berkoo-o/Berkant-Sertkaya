@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Kennst du alle 6 Zeichen? (Geheime Zeichen auf der Straße)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Geheime_Zeichen_auf_der_Strasse/Geheime_Zeichen_auf_der_Strasse_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Geheime_Zeichen_auf_der_Strasse/Geheime_Zeichen_auf_der_Strasse.mp4)
+
+Das Video ist **63 Sekunden** lang (41 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Geheime_Zeichen_auf_der_Strasse/Thumbnail_zeichen.png)
 
