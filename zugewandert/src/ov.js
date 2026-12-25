@@ -1,24 +1,24 @@
 // Textebene: nur die Daten; Schrift, Lage, Umbruch und Bewegung kommen aus ../../schrift/ (Regeln: schrift/ANLEITUNG.md)
 import {textebene} from '../../schrift/schrift.js'; import {FOLGEN, WORTE} from './zeit.js';
 export const TITEL = [
-  ["t", -1, 3.1, "Gedankenspiel<small>Was wäre ohne Zugewanderte?</small>"],
-  ["t", 3.4, 5.3, "Beispiel<br>Krankenhaus"],
-  ["n", 7.65, 10.7, "1 von 5<small>ist selbst eingewandert</small>"],
-  ["n", 13.95, 15.95, "1 von 4<small>Klinikärzten fehlt mindestens</small>"],
-  ["t", 16.5, 18.35, "OP-Saal<br>ohne Reinigung"],
-  ["n", 19.35, 21.4, "Fast 6 von 10<small>fehlen in der Reinigung</small>"],
-  ["t", 22.0, 25.55, "Tempo 0<small>für viele Busse und Lkw</small>"],
+  ["t", -1, 3.1, "Wer fehlt morgen?<small>Gedankenspiel: ohne Zugewanderte</small>"],
+  ["t", 3.6, 5.1, "Beispiel<br>Krankenhaus"],
+  ["n", 7.4, 9.2, "1 von 5<small>ist selbst eingewandert</small>"],
+  ["n", 13.95, 15.95, "Mind. 1 von 4<small>Klinikärzten würde fehlen</small>"],
+  ["t", 16.5, 18.1, "OP-Saal<br>ohne Reinigung"],
+  ["n", 19.35, 21.3, "Fast 6 von 10<small>fehlen in der Reinigung</small>"],
+  ["t", 22.0, 25.45, "Viele Busse<br>ohne Fahrer"],
   ["t", 25.95, 27.85, "Hält das Land<br>das aus?"],
-  ["t", 28.2, 32.3, "Auch die Nachfrage<br>fehlt"],
+  ["t", 28.2, 32.3, "Auch Nachfrage<br>fällt weg"],
   ["t", 32.75, 37.1, "Mehr Auswahl<small>bei der Wohnungssuche</small>"],
   ["t", 37.55, 40.4, "Ausgaben sinken<small>beim früheren Bürgergeld</small>"],
-  ["n", 40.7, 43.95, "Rund 1 von 2<small>Beziehern ist zugewandert</small>"],
-  ["t", 44.3, 46.3, "Einnahmen<br>sinken auch"],
-  ["n", 46.55, 49.25, "Rund 9 Mio.<small>Erwerbstätige fehlen</small>"],
+  ["n", 40.7, 43.95, "Rund 1 von 2<small>die vor allem davon leben, ist zugewandert</small>"],
+  ["t", 44.3, 46.3, "Einnahmen sinken<small>bei Steuern und Beiträgen</small>"],
+  ["n", 46.55, 49.1, "Rund 9 Mio.<small>Erwerbstätige fehlen</small>"],
   ["t", 49.85, 53.95, "Kosten<br>oder Gewinn?"],
-  ["t", 54.3, 56.35, "Keine Einigkeit<small>Studien kommen zu verschiedenen Ergebnissen</small>"],
+  ["t", 54.3, 56.25, "Keine Einigkeit<small>Je nach Studie ein Minus oder ein Plus</small>"],
   ["t", 56.95, 58.75, "Deine Antwort?<small>Schreib sie in die Kommentare</small>"],
-  ["t", 58.95, 99, "Gedankenspiel<small>Was wäre ohne Zugewanderte?</small>"]];
+  ["t", 58.95, 99, "Wer fehlt morgen?<small>Gedankenspiel: ohne Zugewanderte</small>"]];
 export const SUB = [
   [-0.2, 3.0, "Morgen fehlt jeder,|der nach Deutschland zugewandert ist."],
   [3.33, 5.02, "Öffnet dein Krankenhaus|dann noch?"],
@@ -47,11 +47,14 @@ export const SUB = [
 export const QUELLEN = [
   [-1, "Gedankenspiel · Modell vereinfacht"],
   [5.41, "Destatis, Mikrozensus 2025: 16,4 von 82,7 Mio."],
+  [9.3, "Destatis, Mikrozensus 2025: 5,8 Mio. mit deutschem Pass"],
   [10.93, "DKG/DKI 2026, Klinikärzte ohne deutschen Pass, Stand 2024"],
   [16.15, "Destatis, Mikrozensus 2025, Reinigungsberufe bundesweit"],
   [21.47, "Destatis, Mikrozensus 2025, Lkw-, Bus- und Taxifahrer u. a."],
   [25.62, "Destatis, Mikrozensus 2025, eigene Rechnung"],
-  [37.18, "Destatis, Mikrozensus 2025 · Münzstände nicht maßstäblich"],
+  [37.18, "Bundestagsdrucksache 21/6855 · Münzstände nicht maßstäblich"],
+  [40.45, "Destatis, Mikrozensus 2025 · Münzstände nicht maßstäblich"],
+  [46.5, "Destatis, Mikrozensus 2025 · 1 Kleidungsstück = 1 Mio. Menschen"],
   [49.42, "Raffelhüschen u. a. 2024, Werding 2025"],
   [56.57, "Gedankenspiel · Modell vereinfacht"]];
 export const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});

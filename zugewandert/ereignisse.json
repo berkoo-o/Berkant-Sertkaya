@@ -1,11 +1,43 @@
 [
  {
   "station": 1,
-  "t": 0.1,
-  "bis": 1.2,
+  "t": 0,
+  "bis": 1,
+  "art": "gleiten",
+  "x": -0.3,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 1.08,
+  "art": "gleiten",
+  "x": 0.3,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0.413,
+  "bis": 1.613,
   "art": "gleiten",
   "x": 0,
-  "staerke": 1
+  "staerke": 0.85
+ },
+ {
+  "station": 1,
+  "t": 1.433,
+  "bis": 2.633,
+  "art": "gleiten",
+  "x": -0.7,
+  "staerke": 0.85
+ },
+ {
+  "station": 1,
+  "t": 1.973,
+  "bis": 3.173,
+  "art": "gleiten",
+  "x": 0.7,
+  "staerke": 0.85
  },
  {
   "station": 1,
@@ -25,10 +57,10 @@
  },
  {
   "station": 2,
-  "t": 9.689,
-  "bis": 10.489,
+  "t": 9.329,
+  "bis": 10.079,
   "art": "heft",
-  "x": 0,
+  "x": -0.25,
   "staerke": 0.8
  },
  {
@@ -41,8 +73,8 @@
  },
  {
   "station": 3,
-  "t": 14.869,
-  "bis": 16.019,
+  "t": 14.716,
+  "bis": 15.866,
   "art": "gleiten",
   "x": 0.4,
   "staerke": 0.8
@@ -64,24 +96,24 @@
  },
  {
   "station": 4,
-  "t": 19.808,
-  "bis": 21.108,
+  "t": 19.558,
+  "bis": 20.783,
   "art": "gleiten",
   "x": 0,
   "staerke": 1
  },
  {
   "station": 5,
-  "t": 23.308,
-  "bis": 24.028,
+  "t": 22.708,
+  "bis": 23.588,
   "art": "tacho",
   "x": 0,
   "staerke": 0.9
  },
  {
   "station": 5,
-  "t": 24.288,
-  "bis": 25.588,
+  "t": 24.228,
+  "bis": 25.328,
   "art": "gleiten",
   "x": 0,
   "staerke": 0.9
@@ -96,10 +128,34 @@
  },
  {
   "station": 6,
+  "t": 29.327,
+  "bis": 29.767,
+  "art": "klapptafel",
+  "x": -0.5,
+  "staerke": 0.6
+ },
+ {
+  "station": 6,
+  "t": 29.567,
+  "bis": 30.007,
+  "art": "klapptafel",
+  "x": -0.1,
+  "staerke": 0.6
+ },
+ {
+  "station": 6,
+  "t": 29.767,
+  "bis": 30.207,
+  "art": "klapptafel",
+  "x": 0.3,
+  "staerke": 0.6
+ },
+ {
+  "station": 6,
   "t": 30.187,
   "bis": 31.187,
   "art": "gleiten",
-  "x": -0.4,
+  "x": -0.5,
   "staerke": 0.7
  },
  {
@@ -107,7 +163,7 @@
   "t": 30.867,
   "bis": 31.867,
   "art": "gleiten",
-  "x": 0,
+  "x": -0.1,
   "staerke": 0.7
  },
  {
@@ -115,41 +171,41 @@
   "t": 31.547,
   "bis": 32.547,
   "art": "schluessel",
-  "x": 0.4,
+  "x": 0.3,
   "staerke": 0.7
  },
  {
   "station": 7,
-  "t": 33.546,
+  "t": 33.566,
   "art": "schluessel_haken",
   "x": -0.313,
   "staerke": 0.8
  },
  {
   "station": 7,
-  "t": 33.966,
+  "t": 33.986,
   "art": "schluessel_haken",
   "x": 0.313,
   "staerke": 0.8
  },
  {
   "station": 7,
-  "t": 34.286,
+  "t": 34.306,
   "art": "schluessel_haken",
   "x": 0,
   "staerke": 0.8
  },
  {
   "station": 7,
-  "t": 34.526,
+  "t": 34.546,
   "art": "schluessel_haken",
   "x": 0.313,
   "staerke": 0.8
  },
  {
   "station": 7,
-  "t": 35.906,
-  "bis": 36.906,
+  "t": 35.146,
+  "bis": 36.146,
   "art": "schluessel_vor",
   "x": 0,
   "staerke": 0.8
@@ -157,31 +213,31 @@
  {
   "station": 8,
   "t": 38.276,
-  "bis": 39.626,
+  "bis": 40.276,
   "art": "muenzen",
   "x": -0.4,
   "staerke": 0.8
  },
  {
   "station": 8,
-  "t": 41.026,
-  "bis": 42.286,
+  "t": 42.766,
+  "bis": 43.966,
   "art": "gleiten",
   "x": 0,
   "staerke": 0.7
  },
  {
   "station": 8,
-  "t": 44.795,
-  "bis": 46.145,
+  "t": 44.425,
+  "bis": 46.425,
   "art": "muenzen",
   "x": 0,
   "staerke": 0.8
  },
  {
   "station": 8,
-  "t": 46.905,
-  "bis": 48.776,
+  "t": 47.145,
+  "bis": 48.545,
   "art": "gleiten_folge",
   "x": 0,
   "staerke": 0.9
@@ -224,15 +280,15 @@
  },
  {
   "station": 1,
-  "t": 60.284,
-  "bis": 60.941,
+  "t": 59.72,
+  "bis": 60.88,
   "art": "gleiten_zurueck",
   "x": 0,
   "staerke": 0.9
  },
  {
   "station": 1,
-  "t": 60.921,
+  "t": 60.88,
   "bis": 61.091,
   "art": "haken",
   "x": 0,

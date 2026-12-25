@@ -1,22 +1,27 @@
-// Abschnitt 6 „Bricht also alles zusammen?“ und „… es fehlen ja auch Patienten, Kunden und Mieter“: heller Flur mit Fensterlicht, oben eine Kleiderstange mit leeren Holzbügeln. Auf „zusammen“ läuft ein sanftes Beben durch alle Bügel, die Wand steht.
-// Danach gleiten Patientenhemd, Einkaufstasche und Haustürschlüssel genau auf ihrem Wort ab.
-import {B as K, kasten, rohr, M, WY, HAK, MES, HOL, WO, STA} from './schnitt.js'; import {sorte, lade} from './kleider.js'; import {wort, B, E} from './zeit.js';
-import {pfeiler, rohre, zyl, scheibe, dreh, kugel, leererBuegel, tasche, bund, MESSING, MATT, LACK, NUSS} from './teile.js'; import {V} from './wand.js';
-const PUTZ = {art: 'putz', f1: '#a3927a', f2: '#5f6b63', hf: '#f3e6cf', m: [-13.2, .7, 0, 0]}, ZS = 8.6;
+// Abschnitt 6 „Bricht also alles zusammen?“ und „… es fehlen ja auch Patienten, Kunden und Mieter“: heller Flur mit Fensterlicht, oben eine Kleiderstange mit leeren Holzbügeln. Auf „zusammen“ läuft eine Welle von links nach rechts durch alle Bügel, die Wand steht.
+// Dann klappen drei Messingtafeln um („Patienten“, „Kunden“, „Mieter“), danach gleiten Patientenhemd, Einkaufstasche und Haustürschlüssel genau auf ihrem Wort ab; die Tafeln bleiben stehen. Alles hängt im hellen Fensterfeld (das liegt fest im Weltmaß, siehe fenster() in wand.js).
+import {B as K, kasten, rohr, M, WY, HAK, MES, HOL, wo} from './schnitt.js'; import {sorte, lade} from './kleider.js'; import {wort, B, E, s5} from './zeit.js';
+import {pfeiler, zyl, scheibe, kugel, leererBuegel, MESSING} from './teile.js'; import {einkauf, hausschluessel, klappschild, schuh, stiefel} from './w56_teile.js'; import {PI} from './wand.js';
+const PUTZ = {art: 'putz', f1: '#b3a189', f2: '#66746b', hf: '#fbeed7', m: [-13.2, .7, 0, 0]}, ZS = 8.6, XH = -14.5, XT = -7.3, XS = -.95, ZT = 3.95;
 export async function bauen(D) {
-  await lade('patient'); const bo = D.boden;
-  D.wand(-22, 22, PUTZ); D.bodenflaeche(-22, 22, {f1: '#5a4530', f2: '#3b2c1e', m: [36, 2.4, 0, 0]}); pfeiler(D, -22, 4, 1.8, {art: 'putz', f1: '#8f8371', f2: '#515c55', m: [-13.2, .7, 0, 0]}, {messing: false});
-  D.fest(() => {kasten(0, WY - .18, -13.0, 44, .36, .7, .1, '#4a3322', HOL); kasten(0, WY - .14, bo + .8, 44, .28, 1.6, .08, '#4a3322', HOL);
+  await lade('patient'); await document.fonts.load('700 60px "Inter Tight"', 'Patienten'); const bo = D.boden;
+  D.wand(-22, 22, PUTZ); D.bodenflaeche(-22, 22, {f1: '#6a5239', f2: '#463524', m: [36, 2.4, 0, 0]}); pfeiler(D, -22, 4, 1.8, {art: 'putz', f1: '#9a8d79', f2: '#57635b', m: [-13.2, .7, 0, 0]}, {messing: false});
+  D.fest(() => {kasten(0, WY - .18, -13.0, 44, .36, .7, .1, '#5b3f29', HOL); kasten(0, WY - .14, bo + .8, 44, .28, 1.6, .08, '#5b3f29', HOL);
     // Kleiderstange an drei Wandhaltern
-    rohr([[-18.6, -1.7, ZS + HAK - .04], [18.6, -1.7, ZS + HAK - .04]], .13, MESSING, MES, {seg: 2, n: 18}); for (const x of [-18.6, 18.6]) kugel(.24, M(x, -1.7, ZS + HAK - .04), MESSING, MES); for (const x of [-15.0, -.4, 14.8]) {rohr([[x, WY, ZS + 2.4], [x, -.6, ZS + 2.35], [x, -1.7, ZS + 1.9], [x, -1.7, ZS + HAK - .1]], .11, MESSING, MES, {n: 12}); scheibe(.42, .12, M(x, WY - .06, ZS + 2.4), MESSING, MES, 28);}
-    // Bank mit Schuhen
-    const by = -4.4; kasten(15, by, bo + 4.6, 13, 3.4, .5, .12, '#6b482e', HOL); for (const x of [9.4, 20.6]) for (const y of [by - 1.3, by + 1.3]) zyl(.2, .26, 4.4, M(x, y, bo + 2.2), '#4a3020', HOL, 16);});
+    rohr([[-18.6, -1.7, ZS + HAK - .04], [18.6, -1.7, ZS + HAK - .04]], .13, MESSING, MES, {seg: 2, n: 18}); for (const x of [-18.6, 18.6]) kugel(.24, M(x, -1.7, ZS + HAK - .04), MESSING, MES); for (const x of [-14.6, -.3, 14.8]) {rohr([[x, WY, ZS + 2.4], [x, -.6, ZS + 2.35], [x, -1.7, ZS + 1.9], [x, -1.7, ZS + HAK - .1]], .11, MESSING, MES, {n: 12}); scheibe(.42, .12, M(x, WY - .06, ZS + 2.4), MESSING, MES, 28);}
+    // Bank rechts, darauf und darunter Schuhe
+    const by = -2.6, x0 = 5.6, x1 = 18.4, z = bo + 4.6; kasten((x0 + x1) / 2, by, z, x1 - x0, 3.4, .5, .12, '#7d5636', HOL); kasten((x0 + x1) / 2, by, bo + 1.5, x1 - x0 - 1.4, 2.6, .3, .08, '#6b482e', HOL); for (const x of [x0 + .9, x1 - .9]) for (const y of [by - 1.3, by + 1.3]) zyl(.2, .26, 4.4, M(x, y, bo + 2.2), '#5a3d27', HOL, 16);
+    const paar = (fn, x, y, h, a, o) => {for (const s of [-1, 1]) fn(M(x + s * .66, y, h, 0, 0, a + s * .07), o);}; paar(schuh, 7.6, by + 1.3, z + .25, .12, {}); paar(schuh, 11.4, by + 1.35, z + .25, -.10, {f: '#dfe3e2', sohle: '#f0efe9', bund: '#8fa3b0', schnur: '#ffffff', s: [.6, 0, 1, .6]}); paar(stiefel, 15.0, by + 1.4, z + .25, .06); paar(schuh, 9.6, by + 1.2, bo + 1.65, .05, {f: '#3a4048', bund: '#8d959c', schnur: '#c9ced2'}); paar(schuh, 13.6, by + 1.2, bo + 1.65, -.08, {f: '#8a5f3c', bund: '#c9b28c'});});
   // leere Holzbügel, ungleich verteilt, leicht verdreht
-  const T = ['#6b4a2e', '#4a3020', '#8a6440'].map((f, i) => sorte('leerer_buegel' + i, leererBuegel(f), {umriss: false})), BX = [-17.3, -12.6, -7.7, -3.0, 2.2, 7.0, 12.2], bu = BX.map((x, i) => D.haenge(T[i % 3], x, ZS, {y: -1.7, haken: false, abdruck: false, ruhe: .014}));
-  // drei Dinge an drei Haken
-  const hemd = D.haenge(sorte('w6_hemd', k => K.patient(k, '#a5b8c1'), {stoff: 'patient', holz: '#8a6440'}), -8.6, 0, {schild: 'Patienten', ruhe: .008, sx: 0, sz: HAK + 1.5}), tas = D.haenge(sorte('w6_tasche', () => tasche()), -.7, 0, {schild: 'Kunden', ruhe: .008, sx: 0, sz: HAK + 1.5}), sch = D.haenge(sorte('w6_schluessel', () => bund()), 5.9, 0, {schild: 'Mieter', ruhe: .012, sx: 0, sz: HAK + 1.5});
-  const tz = wort('zusammen'); [...bu, hemd, tas, sch].forEach((s, i) => s.stoss(tz + .10 + (s.x + 26) * .006, (i % 2 ? -1 : 1) * (i < bu.length ? .15 : .06), {f: i < bu.length ? 1.75 : 1.3, d: 1.35, bauch: .2}));
+  const T = ['#8a6240', '#5e412a', '#a37b52'].map((f, i) => sorte('leerer_buegel' + i, leererBuegel(f), {umriss: false})), BX = [-17.1, -11.8, -6.5, -1.4, 4.0, 9.3, 16.4], bu = BX.map((x, i) => D.haenge(T[i % 3], x, ZS, {y: -1.7, haken: false, abdruck: false, ruhe: .014}));
+  // drei Dinge an drei Haken, darüber je eine Klapptafel
+  const hemd = D.haenge(sorte('w6_hemd', k => K.patient(k, '#b4cad6'), {stoff: 'patient', holz: '#8a6440'}), XH, 0, {ruhe: .008, breit: .95, skala: .95}), tas = D.haenge(sorte('w6_tasche', () => wo(M(0, 0, HAK * -.12, 0, 0, 0, 1.12), false, () => einkauf())), XT, 0, {ruhe: .008}), sch = D.haenge(sorte('w6_schluessel', () => hausschluessel()), XS, 0, {ruhe: .012});
+  const strahler = D.licht({x: XT, z: -5.0, r: 3.2, c: '#ffd9a8', k: 1.5});
+  const tz = wort('zusammen'), tk0 = [wort('denn'), wort('fehlen', 1) - .04, wort('ja') - .04], tafel = [[XH, 'Patienten'], [XT, 'Kunden'], [XS, 'Mieter']].map(([x, w], i) => ({g: klappschild(D, x, ZT, w), t: tk0[i], b: tz + .10 + (x + 18) * .016}));
+  bu.forEach(s => s.stoss(tz + .06 + (s.x + 18) * .016, .36, {f: 1.55, d: 1.05, bauch: .25})); [[hemd, .10], [tas, .11], [sch, .17]].forEach(([s, k]) => s.stoss(tz + .12 + (s.x + 18) * .016, k, {f: 1.25, d: 1.25, bauch: .2}));
   const tp = wort('Patienten') - .1, tk = wort('Kunden') - .06, tm = wort('Mieter') - .06; hemd.abgleiten(tp, {dauer: 1.05, nach: [-19, -5, 0]}); tas.abgleiten(tk, {dauer: 1.1, nach: [-27, -5.4, 0]}); sch.abgleiten(tm, {dauer: 1.0, nach: [-32, -4.6, 0]});
-  return {kamera: [[B('chaos') - .05, -17.5, .6, -6, 1.5, 42, 90, .28, {lr: 1.2}], [E('chaos') + .1, -9.5, .4, -3, 1.5, 38.5, 86, .28, {lr: 1.2}], [wort('niemand'), -2.6, -1.4, -3, 1.5, 33, 80, .3, {lr: 1.15}], [wort('Patienten') - .1, 1.2, -2.0, -1, 1.5, 31, 78, .3, {lr: 1.15}], [E('kunden') - .01, 1.7, -2.1, 2, 1.5, 30.6, 76, .3, {lr: 1.15}]],
-    ereignisse: [{t: tz + .05, bis: tz + 1.8, art: 'buegel_beben', x: 0, staerke: .9}, {t: tp, bis: tp + 1, art: 'gleiten', x: -.4, staerke: .7}, {t: tk, bis: tk + 1, art: 'gleiten', x: 0, staerke: .7}, {t: tm, bis: tm + 1, art: 'schluessel', x: .4, staerke: .7}]};
+  const nach = (t, k, f, d) => t > 0 ? k * Math.exp(-d * t) * Math.sin(2 * PI * f * t) : 0;
+  return {stelle(t) {strahler.an = 1; for (const q of tafel) q.g.rotation.x = PI * s5(q.t, q.t + .44, t) + nach(t - q.b, .16, 2.1, 1.7) + nach(t - q.t - .36, .13, 2.6, 5);},
+    kamera: [[B('chaos') + .05, -6.1, -1.1, -4, 1.5, 33.4, 82, .28, {lr: 1.25, hell: 1.22}], [E('chaos') + .1, -5.8, -1.5, -3, 1.5, 32.4, 81, .28, {lr: 1.25, hell: 1.22}], [wort('niemand') + .1, -5.6, -1.9, -2, 1.5, 31.3, 79, .3, {lr: 1.25, hell: 1.22}], [wort('Patienten') - .1, -5.5, -2.1, -1, 1.5, 30.8, 78, .3, {lr: 1.25, hell: 1.22}], [E('kunden') - .03, -5.3, -2.1, 1, 1.5, 30.4, 77, .3, {lr: 1.25, hell: 1.22}]],
+    ereignisse: [{t: tz + .05, bis: tz + 1.8, art: 'buegel_beben', x: 0, staerke: .9}, ...tafel.map((q, i) => ({t: q.t, bis: q.t + .44, art: 'klapptafel', x: [-.5, -.1, .3][i], staerke: .6})), {t: tp, bis: tp + 1, art: 'gleiten', x: -.5, staerke: .7}, {t: tk, bis: tk + 1, art: 'gleiten', x: -.1, staerke: .7}, {t: tm, bis: tm + 1, art: 'schluessel', x: .3, staerke: .7}]};
 }
