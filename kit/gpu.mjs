@@ -10,11 +10,11 @@ import {pathToFileURL} from 'node:url';
 export const GPU = process.platform === 'win32' && !process.env.SOFT;
 export const LINUX = process.platform === 'linux' && process.env.GPU_LINUX === '1' && !process.env.SOFT;
 export const args = GPU
-  ? ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.env.GPU_WIE_MIETE === '1' ? ['--use-angle=vulkan', '--disable-vulkan-surface'] : ['--use-angle=d3d11']), '--force_high_performance_gpu', '--enable-unsafe-swiftshader']
+  ? ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.env.GPU_WIE_MIETE === '1' ? ['--use-angle=vulkan', '--disable-vulkan-surface', '--disable-accelerated-2d-canvas'] : ['--use-angle=d3d11']), '--force_high_performance_gpu', '--enable-unsafe-swiftshader']
   : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
 // ---------- gemieteter Rechner (GPU_LINUX=1) ----------
-const IMMER = ['--headless=new', '--no-sandbox', '--disable-gpu-sandbox', '--ignore-gpu-blocklist', '--enable-gpu', '--disable-gpu-watchdog'];   // ohne Wächter, sonst beendet Chromium die Grafik bei langen Bildern
+const IMMER = ['--headless=new', '--no-sandbox', '--disable-gpu-sandbox', '--ignore-gpu-blocklist', '--enable-gpu', '--disable-gpu-watchdog', '--disable-accelerated-2d-canvas'];   // ohne Wächter, sonst beendet Chromium die Grafik bei langen Bildern. 2D-Zeichenflächen im Arbeitsspeicher: auf der Karte standen in einem von sechs Browsern pinke Blöcke hinter der Schrift (nicht gelöschter Speicher, 25.12.2026)
 const PW = 'CDPScreenshotNewSurface';   // setzt Playwright selbst; ein zweites --enable-features ersetzt das erste, deshalb hier wieder dabei
 export const ARTEN = {   // --use-angle=vulkan ohne X-Server empfiehlt Chromium selbst (docs/gpu/using-gpu-hardware-in-headless-chrome.md)
   vulkan: ['--use-angle=vulkan', `--enable-features=${PW},Vulkan,VulkanFromANGLE,DefaultANGLEVulkan`, '--disable-vulkan-surface'],

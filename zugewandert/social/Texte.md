@@ -47,7 +47,7 @@ Was wäre, wenn morgen alle Zugewanderten fehlen würden?
 ## YouTube-Beschreibung
 
 ```text
-Ein Gedankenspiel in einem Pop-up-Buch aus Papier: Was würde in Deutschland fehlen, was würde frei, und was sagen Ökonomen dazu? Gezählt sind alle, die selbst eingewandert sind, auch die Millionen mit deutschem Pass. Hier geborene Kinder zählen nicht dazu.
+Ein Gedankenspiel an einer langen Garderobenwand: Was würde in Deutschland fehlen, was würde frei, und was sagen Ökonomen dazu? Gezählt sind alle, die selbst eingewandert sind, auch die Millionen mit deutschem Pass. Hier geborene Kinder zählen nicht dazu.
 
 Was würdest du als Erstes merken?
 

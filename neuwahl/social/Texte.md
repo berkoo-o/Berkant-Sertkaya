@@ -5,7 +5,7 @@ TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschri
 ## TikTok
 
 ```text
-Wäre heute Bundestagswahl, müssten Union und SPD 83 Stühle räumen. Im Papier-Bundestag siehst du, wie sich die 630 Sitze neu verteilen würden. Das ist ein Gedankenspiel mit acht aktuellen Umfragen, keine Vorhersage.
+Wäre heute Bundestagswahl, müssten Union und SPD 83 Stühle räumen. Hier siehst du, wie sich die 630 Sitze neu verteilen würden. Das ist ein Gedankenspiel mit acht aktuellen Umfragen, keine Vorhersage.
 
 Welches Bündnis könntest du dir vorstellen?
 
@@ -17,7 +17,7 @@ Quellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, eigene Rechnung · Stand: 25.1
 ## Instagram
 
 ```text
-630 Stühle aus Papier und eine Frage: Wer säße wo, wenn heute Bundestagswahl wäre? Zu zweit kämen im Umfrageschnitt nur AfD und Union auf eine Mehrheit, ohne die AfD bräuchte es mindestens drei Fraktionen.
+630 Stühle und eine Frage: Wer säße wo, wenn heute Bundestagswahl wäre? Zu zweit kämen im Umfrageschnitt nur AfD und Union auf eine Mehrheit, ohne die AfD bräuchte es mindestens drei Fraktionen.
 
 Welches Bündnis könntest du dir vorstellen?
 
@@ -47,7 +47,7 @@ Wenn heute Bundestagswahl wäre: Wer bekäme welchen Sitz?
 ## YouTube-Beschreibung
 
 ```text
-Ein Gedankenspiel im Pop-up-Buch: Wir verteilen die 630 Sitze des Bundestags nach dem Durchschnitt von acht aktuellen Umfragen neu. Das Ergebnis wäre AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72 und SSW 1. Umfragen haben Fehlerspannen und sind keine Vorhersage.
+Ein Gedankenspiel im 3D-Plenarsaal: Wir verteilen die 630 Sitze des Bundestags nach dem Durchschnitt von acht aktuellen Umfragen neu. Das Ergebnis wäre AfD 201, CDU/CSU 146, Grüne 111, SPD 99, Linke 72 und SSW 1. Umfragen haben Fehlerspannen und sind keine Vorhersage.
 
 Welches Bündnis könntest du dir vorstellen?
 
@@ -61,3 +61,7 @@ Quellen: wahlrecht.de, DAWUM, Bundeswahlleiterin, YouGov, CDU, Bundeswahlgesetz,
 ```text
 Für eine Mehrheit braucht man 316 von 630 Sitzen. Welches Bündnis könntest du dir vorstellen, und warum?
 ```
+
+## Zweite Fassung (Schwarzes Studio, `neuwahl_studio/`)
+
+Die Texte sind dieselben. Beide Fassungen nicht am selben Tag auf demselben Kanal hochladen, denn Stimme und Inhalt sind gleich. Bei YouTube heißt es in der Beschreibung „in einem schwarzen Studio“ statt „im 3D-Plenarsaal“.
