@@ -107,6 +107,7 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
 | 0,05 | Lichtwelle läuft durch die Reihen: Lichtbänke schalten nacheinander | `licht1` `schalt4` `schlag1` `whoosh` `rohre1` | -4.3 |
+| 0,14 | Plätze steigen auf und rasten ein (83) | `sitz3` `polster3` `polster2` `sitz8` `sitz1` `sitz5` `stein4` | -11.8 |
 | 2,21 | Plätze versinken (62): Verriegelung löst sich mit sattem Schlag | `sitz3` `sitz8` `riegel1` `schlag1` `tief3` | -1.0 |
 | 2,21 | … und sinken als Welle in den Boden | `sitz1` `sitz3` `sitz8` `polster3` `polster2` `sitz5` `stein4` | -6.5 |
 | 2,65 | Plätze versinken (21): Verriegelung löst sich mit sattem Schlag | `sitz3` `sitz8` `riegel1` `schlag1` `tief3` | -5.6 |
@@ -169,8 +170,8 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 54,82 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -16.8 |
 | 54,98 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -18.8 |
 | 55,13 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -18.8 |
-| 55,19 | „verliert“: NEIN überwiegt | `schalt6` `licht1` `tief4` | -12.0 |
 | 55,25 | Stimmkarte fällt in die Urne | `brief1` `klirr2` | -18.8 |
+| 55,25 | „verliert“: NEIN überwiegt | `schalt6` `licht1` `tief4` | -12.0 |
 | 55,37 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -18.8 |
 | 55,49 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -18.8 |
 | 55,61 | Stimmkarte fällt in die Urne | `umschlag2` `klirr2` | -18.8 |
