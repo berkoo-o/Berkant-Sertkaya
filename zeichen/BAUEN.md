@@ -21,7 +21,7 @@ Video 1080 × 1920, 50 Bilder/s, 63,27 s, nahtloser Loop, Three.js. **Idee:** Wi
   - `baumfrei`: `[[x0, x1, y0, y1], …]` ohne Wald. `von`, `bis`: Ausdehnung in y (für die Sichtbarkeit).
   - `ereignisse`: `[{t, bis, art, x, staerke}]` für den Ton (art = kurzes deutsches Wort).
 - **Übergänge:** Zwischen den Stationen fahren wir schnell die Straße entlang. Jede Station beginnt mit einer Ankunftsstütze (rund 0,15 s vor bis 0,1 s nach Satzbeginn, weit: Ziel etwa `[1.8, -2, 1.9]`, az um −6, ho um 7, breite 7 bis 9, abstand 12 bis 14) und endet mit einer Abfahrtsstütze gleicher Art (0,1 bis 0,25 s nach Satzende, Ziel bei y ≈ 5 bis 8). Dazwischen wenige ruhige Stützen. Kamera nie durch Gegenstände, nie unter z = 0,1, rechts und links Platz lassen.
-- **Bildaufbau:** Titel oben links bis etwa y 470 px, Zeichenleiste y 146 bis 206, Untertitel um y 1410. Hauptmotiv zwischen y 520 und 1390, x 60 bis 1020 (rechts unten ab y 850 liegen bei x > 940 die Knöpfe von TikTok). Von 31,0 bis 34,4 s liegt rechts oben (x > 790, y 740 bis 840) die Folgen-Blase.
+- **Bildaufbau:** Titel oben links bis etwa y 470 px, Zeichenleiste y 146 bis 206, Untertitel um y 1410. Hauptmotiv zwischen y 520 und 1390, x 60 bis 1020 (rechts unten ab y 850 liegen bei x > 940 die Knöpfe von TikTok). Von 31,0 bis 34,4 s liegt rechts oben (x > 790, y 855 bis 950) die Folgen-Blase.
 
 ## Prüfen
 - `node film.mjs <bild.jpg> "12.8,14.3,…" 48 360 8 "&nur=2"` (Zeiten auch als `von:bis:schritt`; n = 48 zum Prüfen, 96 = Endqualität). Der Server läuft auf Port 8780. Nur ein Browser gleichzeitig.
