@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Symbole auf Verpackungen (Kassenband)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/10_Symbole_auf_Verpackungen/Symbole_auf_Verpackungen_Kassenband_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/10_Symbole_auf_Verpackungen/Symbole_auf_Verpackungen_Kassenband.mp4)
+
+Das Video ist **57 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/10_Symbole_auf_Verpackungen/Thumbnail_symbole.png)
 
