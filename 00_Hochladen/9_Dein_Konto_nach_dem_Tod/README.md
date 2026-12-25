@@ -1,7 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Dein Konto nach dem Tod
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/9_Dein_Konto_nach_dem_Tod/Dein_Konto_nach_dem_Tod_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/9_Dein_Konto_nach_dem_Tod/Dein_Konto_nach_dem_Tod.mp4)
+
+Das Video ist **52 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/9_Dein_Konto_nach_dem_Tod/Thumbnail_konto.png)
 
