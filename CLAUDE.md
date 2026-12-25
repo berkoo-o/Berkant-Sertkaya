@@ -77,7 +77,7 @@ Diese Datei enthält alle festen Wünsche und Regeln des Nutzers. Den aktuellen 
 ### Weitere Looks, die der Nutzer gewählt hat
 
 - **Pop-up-Buch aus Papier** (`steuern_popup/`, gewählt am 24.12.2026 aus drei Stiltests: Domino-Stadt aus Bauklötzen, Pop-up-Buch, Hüpfburg-Stadt, alle in `steuern_domino/`). Je Station eine Doppelseite, dazwischen wird umgeblättert, rote Laschen = Steuergeld. Bauanleitung `steuern_popup/BAUEN.md`.
-- Wünsche dazu (24.12.2026): Einstürze und Zerstörung **nicht zu real** zeigen, sondern spielerisch, damit die Zuschauer weiter aufmerksam zuhören; trotzdem **viele Details**. Auch wenn ein Video nur „noch einmal anders“ gemacht werden soll, **zuerst drei Stiltests als kurze Clips** schicken, der Nutzer erwartet das.
+- Wünsche dazu (24.12.2026): Einstürze und Zerstörung **nicht zu real** zeigen, sondern spielerisch, damit die Zuschauer weiter aufmerksam zuhören; trotzdem **viele Details**. Auch wenn ein Video nur „noch einmal anders“ gemacht werden soll, **zuerst drei Stiltests als kurze Clips** schicken, der Nutzer erwartet das. Das gilt auch, wenn er aus einer Ideenliste nur Nummern nennt (25.12.2026: „Warum? Sende doch erstmal Testbild und Styles“): vor dem Bauen zu jedem Video drei Stile als Testbild schicken, nebeneinander und nummeriert (Muster `stiltests/`).
 - Technik für hochwertige Three.js-Bilder ohne Blender: Mehrfachbelichtung in `steuern_popup/src/szene.js` (`Belichter`, 96 Teilbilder je Bild mit versetzter Sonne, Himmelsrichtung, Linse und Zeit): echte weiche Schatten, Tiefenschärfe und Bewegungsunschärfe, auf der GTX 1060 rund 45 Minuten für 67 Sekunden mit 50 Bildern/s.
 
 - Ohne Diorama: dunkler Abreißkalender im Cover-Look mit rotem Filzstift als rotem Faden (`jahr2027/kalender.html`).
