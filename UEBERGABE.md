@@ -254,6 +254,8 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 
 ## 9. Ideenspeicher
 
+- **„Nur Männer ab 45“ (nur YouTube, `maenner45/`):** Drehbuch, Zahlen und Toms Stimme liegen bereit, drei Stiltests (`stiltests/maenner_1_hifi`, `_2_menschen`, `_3_wahlabend`) sind am 26.12.2026 geschickt. Der Nutzer wählt noch den Stil.
+- **Geprüfte Ideen für alle Kanäle:** `ideen/Alle_Kanaele.md`.
 **Neueste geprüfte Liste (25.12.2026):** `ideen/Shorts_Maenner_ab_45.md`, 14 Ideen für das YouTube-Publikum mit Hooks, Fristen und Quellen (Klasse 3, D-Mark, Männer ab 45 und die Wahl, Reserve der Bundeswehr, Rente und Pension und weitere).
 
 Alle Zahlen werden vor dem Drehbuch noch einmal geprüft.
