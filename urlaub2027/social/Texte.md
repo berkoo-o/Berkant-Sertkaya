@@ -2,7 +2,7 @@
 
 ## TikTok
 ```text
-2027 fehlen dir vier Feiertage, weil sie aufs Wochenende fallen. Reichst du den 30. März bis 2. April, den 7. Mai und den 10. bis 14. Mai ein, werden aus 10 Urlaubstagen trotzdem 22 freie Tage. Das gilt für alle, die von Montag bis Freitag arbeiten.
+2027 klaut dir vier Feiertage, denn sie fallen aufs Wochenende. Reichst du den 30. März bis 2. April, den 7. Mai und den 10. bis 14. Mai ein, werden aus 10 Urlaubstagen trotzdem 22 freie Tage. Das gilt für alle, die von Montag bis Freitag arbeiten.
 
 Sollten Feiertage am Wochenende nachgeholt werden?
 

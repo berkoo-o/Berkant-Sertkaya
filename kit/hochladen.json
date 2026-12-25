@@ -1,4 +1,5 @@
 [
+  {"ordner": "0_Urlaub_2027", "titel": "2027 klaut dir vier Feiertage (Urlaub 2027)", "video": "urlaub2027/renders/Urlaub_2027_mit_Musik.mp4", "thumbnail": "urlaub2027/social/Thumbnail_urlaub2027.png", "texte": "urlaub2027/social/Texte.md"},
   {"ordner": "1_Deutschland_ohne_Zugewanderte", "titel": "Was wäre, wenn morgen alle Zugewanderten fehlen würden?", "video": "zugewandert/renders/Deutschland_ohne_Zugewanderte_mit_Musik.mp4", "thumbnail": "zugewandert/social/Thumbnail_zugewandert.png", "texte": "zugewandert/social/Texte.md"},
   {"ordner": "2_Bundestagswahl_heute_Schwarzes_Studio", "titel": "Bundestagswahl heute: Wer könnte regieren? (Schwarzes Studio)", "video": "neuwahl_studio/renders/Wenn_heute_Bundestagswahl_waere_Studio_mit_Musik.mp4", "thumbnail": "neuwahl_studio/social/Thumbnail_neuwahl_studio.png", "texte": "neuwahl_studio/social/Texte.md"},
   {"ordner": "3_Wenn_heute_Bundestagswahl_waere", "titel": "Wenn heute Bundestagswahl wäre (Plenarsaal)", "video": "neuwahl/renders/Wenn_heute_Bundestagswahl_waere_mit_Musik.mp4", "thumbnail": "neuwahl/social/Thumbnail_neuwahl.png", "texte": "neuwahl/social/Texte.md"},

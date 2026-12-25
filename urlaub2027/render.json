@@ -4,7 +4,7 @@
  "height": 1920,
  "fps": 50,
  "crf": 16,
- "tabs": 2,
+ "tabs": 6,
  "upload": ["_mit_Musik"],
  "title": "Urlaub 2027",
  "jobs": [{"name": "Urlaub_2027", "query": "?fps=50&n=16", "frames": 3164, "audio": [{"file": "mix_urlaub_music.flac", "suffix": "_mit_Musik"}]}]

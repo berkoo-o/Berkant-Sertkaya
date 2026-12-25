@@ -117,81 +117,89 @@
   {
    "name": "1 Der Klau",
    "saetze": [
-    "klau",
-    "vier"
+    "klau"
    ],
-   "bild": "Die neun bundesweiten Feiertage 2027 stehen als neun gleich große rote Objekte im Bild, jedes mit Datum und Wochentag beschriftet, zum Beispiel „1. Mai, Samstag“. Die Kamera ist vom ersten Bild an in ruhiger Fahrt. Hauptbewegung: Genau auf „klaut“ verschwinden vier rote Tage auf einen Schlag, und an ihrer Stelle bleiben leere Plätze zurück. Beim zweiten Satz leuchten die Schilder an den vier leeren Plätzen nacheinander auf, sobald Tom sie nennt: Samstag, Sonntag, Samstag, Sonntag.",
-   "einblendung": "Titel ab Bild 0: „2027 fehlen dir / 4 Feiertage“. Ab „aufs Wochenende“: „Mehr als 4 / trifft es nie“, kleine Unterzeile „bundesweit, in keinem Jahr“",
-   "quelle": "ADAC, 21.08.2026 · bundesweite Feiertage · Modell vereinfacht"
+   "bild": "Jahresansicht 2027 mit neun roten Feiertagen. Ein Berührungspunkt tippt vier davon an, auf „klaut“ reißen sie sich los und landen in der Meldung „4 Feiertage entfernt / Rückgängig nicht möglich“.",
+   "einblendung": "2027 klaut dir / 4 Feiertage",
+   "quelle": "ADAC, 21.08.2026 · bundesweite Feiertage"
   },
   {
-   "name": "2 Fast elf Monate",
+   "name": "2 Aufs Wochenende",
+   "saetze": [
+    "vier"
+   ],
+   "bild": "Drei echte Kalenderwochen untereinander, die vier Tage fliegen auf ihr Wort unter SA und SO.",
+   "einblendung": "Alle 4 liegen / am Wochenende, klein: Mehr sind es bundesweit in keinem Jahr",
+   "quelle": "ADAC, 21.08.2026 · Höchstwert: eigene Rechnung"
+  },
+  {
+   "name": "3 Fast elf Monate",
    "saetze": [
     "monate"
    ],
-   "bild": "Die Kamera löst sich vom letzten stehenden Feiertag, dem 17. Mai (Pfingstmontag), und gleitet an elf Monatsmarken vorbei, von Juni 2027 bis April 2028. An keiner Marke steht ein roter Tag. Hauptbewegung: Auf „elf Monate“ läuft das Licht die ganze leere Strecke entlang und bleibt erst am Karfreitag, dem 14. April 2028, an einem einzelnen roten Tag stehen.",
-   "einblendung": "Große Zahl „Fast 11 Monate“, Unterzeile „kein bundesweiter Feiertag von Montag bis Freitag“",
+   "bild": "Zwölf Monate von Mai 2027 bis April 2028, das Licht läuft Tag für Tag durch und bleibt am Karfreitag, 14. April 2028, stehen.",
+   "einblendung": "Fast 11 Monate / ohne Feiertag",
    "quelle": "Eigene Rechnung · regionale Feiertage kommen dazu"
   },
   {
-   "name": "3 Zurückklauen",
+   "name": "4 Zurückklauen",
    "saetze": [
     "zurueck",
     "zehn"
    ],
-   "bild": "Die Bewegung dreht sich um: Zehn einzelne Urlaubstage heben sich ab, vier rund um Ostern und sechs im Mai. Hauptbewegung: Auf „zweiundzwanzig“ schließen sich Wochenenden und Feiertage an, und aus den einzelnen Plätzen werden zwei lange Blöcke ohne Lücke.",
-   "einblendung": "Große Zahl „22“, Unterzeile „freie Tage für 10 Urlaubstage“",
+   "bild": "Die Meldung kommt zurück, wird angetippt und bricht in zehn Urlaubstage. Auf „zweiundzwanzig“ ordnen sie sich in zwei Blöcke, Wochenenden und Feiertage füllen die Lücken. Folgen-Blase bei 23,5 bis 25,5 s.",
+   "einblendung": "22 Tage frei / für nur 10 Urlaubstage",
    "quelle": "Eigene Rechnung, Wochenenden und Feiertage mitgezählt"
   },
   {
-   "name": "4 Ostern",
+   "name": "5 Ostern",
    "saetze": [
     "ostern",
     "osternfrei"
    ],
-   "bild": "Nahaufnahme auf den ersten Block mit zehn Plätzen vom 26. März bis zum 4. April, jeder mit Datum und Wochentag. Karfreitag und Ostermontag sind rot, die Wochenenden hell. Die vier Urlaubstage 30. März, 31. März, 1. April und 2. April klappen beim Nennen um. Hauptbewegung: Auf „zehn“ läuft das Licht einmal durch alle zehn Plätze, bis die Reihe geschlossen leuchtet.",
-   "einblendung": "„30. März / bis 2. April“, kleine Unterzeile „4 Urlaubstage, 10 Tage frei“",
+   "bild": "Vier Karten klappen um (30. März bis 2. April), ein roter Rahmen schließt alle zehn Tage ein, zwei Zähler laufen mit.",
+   "einblendung": "30. März / bis 2. April, dann 4 Urlaubstage / 10 Tage frei",
    "quelle": "Deutsche Handwerks Zeitung, 10.09.2026 · eigene Rechnung"
   },
   {
-   "name": "5 Himmelfahrt bis Pfingsten",
+   "name": "6 Mai",
    "saetze": [
     "mai",
     "maifrei"
    ],
-   "bild": "Die Kamera gleitet ohne Schnitt zum zweiten Block mit zwölf Plätzen vom 6. bis zum 17. Mai. Erst klappt Freitag, der 7. Mai, um, danach auf „die ganze Woche danach“ der 10. bis 14. Mai als geschlossene Reihe. Hauptbewegung: Auf „zwölf“ verbindet sich die Strecke von Himmelfahrt bis Pfingstmontag zu einem durchgehenden Block.",
-   "einblendung": "„7. Mai und / 10. bis 14. Mai“, kleine Unterzeile „6 Urlaubstage, 12 Tage frei“",
+   "bild": "Dasselbe mit dem 7. und dem 10. bis 14. Mai, der Rahmen reicht von Himmelfahrt bis Pfingstmontag.",
+   "einblendung": "7. Mai und / 10. bis 14. Mai, dann 6 Urlaubstage / 12 Tage frei",
    "quelle": "Heidelberg24, 16.12.2026 · eigene Rechnung"
   },
   {
-   "name": "6 Einreichen, das Bild zum Speichern",
+   "name": "7 Einreichen",
    "saetze": [
     "einreichen"
    ],
-   "bild": "Die Kamera fährt ein Stück zurück, bis beide Blöcke untereinander ganz im Bild stehen. An den Blöcken steht gut lesbar „30. März bis 2. April“ und „7. Mai und 10. bis 14. Mai“. Hauptbewegung: Auf „Reich“ rasten alle zehn Urlaubstage gleichzeitig fest ein. Danach bleibt das Bild samt Pause gut drei Sekunden ruhig, damit man es abfotografieren kann.",
-   "einblendung": "„Diese 10 Tage / einreichen“",
+   "bild": "Beide Blöcke mit Datum als Übersicht zum Abfotografieren, der Knopf wird zu „Eingereicht“.",
+   "einblendung": "Diese 10 Tage / einreichen",
    "quelle": "Eigene Rechnung für eine Woche von Montag bis Freitag"
   },
   {
-   "name": "7 London und Berlin",
+   "name": "8 Zwei Länder",
    "saetze": [
     "briten",
     "nachholen",
     "recht"
    ],
-   "bild": "Die Kamera fährt ans Jahresende. Dort steht die Weihnachtswoche 2027 zweimal nebeneinander, beschriftet mit „London“ und „Berlin“. Hauptbewegung: Auf „nachgeholt“ rücken auf der Londoner Seite die zwei roten Tage auf Montag, den 27., und Dienstag, den 28. Dezember. Auf der Berliner Seite bleiben Montag und Dienstag gewöhnliche Tage.",
-   "einblendung": "„London: Feiertag / Berlin: Werktag“, kleine Unterzeile „27. und 28. Dezember 2027“",
+   "bild": "Weihnachten 2027 zweimal: In Großbritannien gleiten beide Feiertage auf Montag und Dienstag, in Deutschland bleiben dort Arbeitstage.",
+   "einblendung": "Großbritannien / holt sie nach, dann Deutschland / holt nicht nach",
    "quelle": "GOV.UK · Verlag Dr. Otto Schmidt, 11.11.2025"
   },
   {
-   "name": "8 Frage und Loop",
+   "name": "9 Abstimmung und Loop",
    "saetze": [
     "frage",
     "loop"
    ],
-   "bild": "Bei der Frage stehen beide Weihnachtswochen gleich groß und gleich hell nebeneinander, damit das Bild keine Antwort nahelegt. Hauptbewegung: Auf „genehmigt“ fliegt die Kamera ruhig zurück zur Ausgangslage, und unterwegs kehren alle neun roten Feiertage an ihre Plätze zurück. Bei „im Team“ steht der Titel vom Anfang wieder fertig da.",
-   "einblendung": "„Nachholen / oder nicht?“, danach wieder „2027 fehlen dir / 4 Feiertage“",
-   "quelle": "ADAC, GOV.UK · Stand: 25.12.2026 · Modell vereinfacht"
+   "bild": "Zwei gleich große Antworten, keine wird gewählt. Danach „Urlaub eingereicht“ → „Urlaub genehmigt“, dahinter entsteht das Jahr vom Anfang, der Berührungspunkt kommt an derselben Stelle an.",
+   "einblendung": "Nachholen / oder so lassen?, dann Schick es / deinem Team",
+   "quelle": "Stand: 25.12.2026"
   }
  ],
  "loop": "Der letzte Satz endet mit einem Doppelpunkt und führt den Hook als wörtliche Rede ein: „Und sobald dein Urlaub genehmigt ist, verrätst du jedem im Team: … Der Kalender klaut dir vier Feiertage.“ Grammatisch passt das „dir“, weil „jedem“ eine einzelne Person ist. Inhaltlich greift der Satz den Witz aus „Reich die Tage schnell ein, bevor es dein Team tut“ wieder auf und bringt die Zuschauer auf die Idee, das Video weiterzuschicken. Für die Aufnahme werden beide Sätze an einem Stück gesprochen, danach kommt der Hook an den Anfang. Im letzten Bild ist die Kamera wieder an der Startposition und in derselben Fahrt, alle neun roten Feiertage stehen an ihrem Platz, der Titel „2027 fehlen dir / 4 Feiertage“ steht fertig da, und Musik und Grundgeräusch laufen über die Nahtstelle weiter. Erst danach verschwinden auf „klaut“ die vier Tage.",
@@ -276,7 +284,7 @@
   }
  ],
  "social": {
-  "tiktok": "2027 fehlen dir vier Feiertage, weil sie aufs Wochenende fallen. Reichst du den 30. März bis 2. April, den 7. Mai und den 10. bis 14. Mai ein, werden aus 10 Urlaubstagen trotzdem 22 freie Tage. Das gilt für alle, die von Montag bis Freitag arbeiten.\n\nSollten Feiertage am Wochenende nachgeholt werden?\n\nQuellen: ADAC, StVO, GOV.UK, Verlag Otto Schmidt, eigene Rechnung · Stand: 25.12.2026\n\n#function #Urlaub2027 #Brückentage #Feiertage #Urlaubsplanung",
+  "tiktok": "2027 klaut dir vier Feiertage, denn sie fallen aufs Wochenende. Reichst du den 30. März bis 2. April, den 7. Mai und den 10. bis 14. Mai ein, werden aus 10 Urlaubstagen trotzdem 22 freie Tage. Das gilt für alle, die von Montag bis Freitag arbeiten.\n\nSollten Feiertage am Wochenende nachgeholt werden?\n\nQuellen: ADAC, StVO, GOV.UK, Verlag Otto Schmidt, eigene Rechnung · Stand: 25.12.2026\n\n#function #Urlaub2027 #Brückentage #Feiertage #Urlaubsplanung",
   "instagram": "Speicher dir diese 10 Urlaubstage für 2027: 30. März bis 2. April, 7. Mai und 10. bis 14. Mai. Arbeitest du von Montag bis Freitag, werden daraus 22 freie Tage. Du wirst sie brauchen, denn vier Feiertage fallen aufs Wochenende.\n\nNachholen oder so lassen, was meinst du?\n\nQuellen: ADAC, StVO, GOV.UK, Verlag Otto Schmidt, eigene Rechnung · Stand: 25.12.2026\n\n#function #Urlaub2027 #Brückentage #Feiertage #Urlaubsplanung",
   "facebook": "Der 1. Mai, der 3. Oktober und beide Weihnachtstage fallen 2027 aufs Wochenende. In Großbritannien werden solche Feiertage nachgeholt, bei uns gibt es darauf keinen gesetzlichen Anspruch. Im Video siehst du, wie aus 10 Urlaubstagen trotzdem 22 freie Tage werden.\n\nSollten wir das auch so machen, oder haben wir schon genug Feiertage?\n\nQuellen: ADAC, StVO, GOV.UK, Verlag Otto Schmidt, eigene Rechnung · Stand: 25.12.2026\n\n#function #Urlaub2027 #Brückentage #Feiertage #Urlaubsplanung",
   "youtube_titel": "Urlaub 2027: So machst du aus 10 Urlaubstagen 22 freie Tage",
