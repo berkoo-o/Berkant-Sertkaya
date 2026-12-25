@@ -1,0 +1,150 @@
+{
+ "words": [
+  {
+   "text": "[explaining]",
+   "start": 40.88,
+   "end": 40.947,
+   "type": "word"
+  },
+  {
+   "text": "Gut",
+   "start": 40.96,
+   "end": 41.12,
+   "type": "word"
+  },
+  {
+   "text": "zwei",
+   "start": 41.2,
+   "end": 41.44,
+   "type": "word"
+  },
+  {
+   "text": "Euro",
+   "start": 41.6,
+   "end": 41.84,
+   "type": "word"
+  },
+  {
+   "text": "davon",
+   "start": 41.893,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "gehen",
+   "start": 42.32,
+   "end": 42.48,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 42.52,
+   "end": 42.56,
+   "type": "word"
+  },
+  {
+   "text": "die",
+   "start": 42.64,
+   "end": 42.68,
+   "type": "word"
+  },
+  {
+   "text": "Ukraine.",
+   "start": 42.72,
+   "end": 43.3,
+   "type": "word"
+  },
+  {
+   "text": "Seit",
+   "start": 43.76,
+   "end": 43.92,
+   "type": "word"
+  },
+  {
+   "text": "Kriegsbeginn",
+   "start": 43.96,
+   "end": 44.56,
+   "type": "word"
+  },
+  {
+   "text": "sind",
+   "start": 44.6,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "es",
+   "start": 44.8,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "laut",
+   "start": 44.96,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "Bundesregierung",
+   "start": 45.173,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "rund",
+   "start": 45.92,
+   "end": 46.16,
+   "type": "word"
+  },
+  {
+   "text": "hundert",
+   "start": 46.24,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "Milliarden",
+   "start": 46.64,
+   "end": 47.2,
+   "type": "word"
+  },
+  {
+   "text": "Euro,",
+   "start": 47.36,
+   "end": 47.74,
+   "type": "word"
+  },
+  {
+   "text": "die",
+   "start": 48.08,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "Hilfe",
+   "start": 48.187,
+   "end": 48.48,
+   "type": "word"
+  },
+  {
+   "text": "für",
+   "start": 48.56,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "Geflüchtete",
+   "start": 48.68,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "eingerechnet.",
+   "start": 49.28,
+   "end": 50.03,
+   "type": "word"
+  }
+ ],
+ "insert_at": 40.64,
+ "shift": 9.84
+}

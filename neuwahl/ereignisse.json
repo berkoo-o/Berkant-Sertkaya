@@ -1,0 +1,447 @@
+[
+ {
+  "t": 0.05,
+  "bis": 1.7,
+  "art": "lichtwelle",
+  "staerke": 0.6
+ },
+ {
+  "station": "st1_einstieg",
+  "t": 0.14,
+  "bis": 1.7,
+  "art": "sitze_auf",
+  "x": 0.15,
+  "staerke": 0.6,
+  "zahl": 83
+ },
+ {
+  "t": 2.205,
+  "bis": 4.105,
+  "art": "sitze_ab",
+  "x": 0.25,
+  "staerke": 1,
+  "zahl": 62
+ },
+ {
+  "t": 2.645,
+  "bis": 4.095,
+  "art": "sitze_ab",
+  "x": -0.4,
+  "staerke": 0.8,
+  "zahl": 21
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 5.56,
+  "bis": 6.1,
+  "art": "papier_gleitet",
+  "x": -0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 5.725,
+  "bis": 6.265,
+  "art": "papier_gleitet",
+  "x": -0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 5.89,
+  "bis": 6.43,
+  "art": "papier_gleitet",
+  "x": -0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 6.055,
+  "bis": 6.595,
+  "art": "papier_gleitet",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 6.22,
+  "bis": 6.76,
+  "art": "papier_gleitet",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 6.385,
+  "bis": 6.925,
+  "art": "papier_gleitet",
+  "x": 0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 6.65,
+  "bis": 7.19,
+  "art": "papier_gleitet",
+  "x": 0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 6.915,
+  "bis": 7.455,
+  "art": "papier_gleitet",
+  "x": 0.15,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 8.524,
+  "bis": 9.458,
+  "art": "papier_schiebt",
+  "staerke": 1
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 9.458,
+  "art": "papier_stapel",
+  "staerke": 1
+ },
+ {
+  "t": 12.064,
+  "bis": 13.914,
+  "art": "sitze_auf",
+  "x": 0.4,
+  "staerke": 1,
+  "zahl": 49
+ },
+ {
+  "station": "st3_lichter",
+  "t": 13.864,
+  "art": "licht_an",
+  "x": 0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": "st3_lichter",
+  "t": 16.444,
+  "art": "licht_wechsel",
+  "x": 0.4,
+  "staerke": 0.4
+ },
+ {
+  "t": 18.284,
+  "bis": 19.434,
+  "art": "sitze_auf",
+  "x": -0.1,
+  "staerke": 0.8,
+  "zahl": 26
+ },
+ {
+  "station": "st3_lichter",
+  "t": 18.284,
+  "art": "licht_an",
+  "x": -0.2,
+  "staerke": 0.5
+ },
+ {
+  "t": 18.764,
+  "bis": 19.764,
+  "art": "sitze_auf",
+  "x": -0.5,
+  "staerke": 0.6,
+  "zahl": 8
+ },
+ {
+  "station": "st3_lichter",
+  "t": 18.764,
+  "art": "licht_an",
+  "x": -0.6,
+  "staerke": 0.5
+ },
+ {
+  "station": "st4_huerde",
+  "t": 19.95,
+  "bis": 20.75,
+  "art": "huerde_auf",
+  "staerke": 0.7
+ },
+ {
+  "station": "st4_huerde",
+  "t": 20.643,
+  "bis": 21.843,
+  "art": "saeule_auf",
+  "x": -0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": "st4_huerde",
+  "t": 21.523,
+  "bis": 22.723,
+  "art": "saeule_auf",
+  "x": 0.2,
+  "staerke": 0.8
+ },
+ {
+  "station": "st4_huerde",
+  "t": 23.816,
+  "art": "saeule_stopp",
+  "staerke": 1
+ },
+ {
+  "station": "st4_huerde",
+  "t": 24.8,
+  "bis": 26.8,
+  "art": "sessel_dreht",
+  "x": 0.5,
+  "staerke": 0.6
+ },
+ {
+  "station": "st4_huerde",
+  "t": 25.12,
+  "art": "strahler_an",
+  "x": 0.5,
+  "staerke": 0.6
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 27.855,
+  "bis": 29.745,
+  "art": "zaehlen",
+  "staerke": 0.8
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 29.745,
+  "art": "marke",
+  "staerke": 1
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 30.765,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 30.765,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 31.455,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 31.455,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 31.895,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 31.895,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 32.735,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 33.535,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st6_waende",
+  "t": 36.514,
+  "bis": 38.064,
+  "art": "glas_auf",
+  "x": 0.4,
+  "staerke": 1
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 38.774,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 40.654,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.097,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.897,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 44.387,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 44.867,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 45.667,
+  "art": "block_an",
+  "staerke": 0.7
+ },
+ {
+  "station": "st6_waende",
+  "t": 47,
+  "bis": 48.3,
+  "art": "glas_ab",
+  "x": 0.4,
+  "staerke": 0.5
+ },
+ {
+  "station": "st7_termin",
+  "t": 48.24,
+  "bis": 49.76,
+  "art": "grenzen_schwanken",
+  "staerke": 0.5
+ },
+ {
+  "station": "st7_termin",
+  "t": 49.35,
+  "bis": 51.95,
+  "art": "zeitraffer",
+  "staerke": 1
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 53.925,
+  "art": "karte",
+  "x": -0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 54.135,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 54.355,
+  "art": "karte",
+  "x": -0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 54.555,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 54.755,
+  "art": "karte",
+  "x": -0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 54.915,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.066,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.186,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.251,
+  "art": "kippt",
+  "x": 0.2,
+  "staerke": 1
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.306,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.426,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 55.546,
+  "art": "karte",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": "st8_abstimmung",
+  "t": 56.046,
+  "bis": 56.996,
+  "art": "schreiben",
+  "x": 0.3,
+  "staerke": 0.8
+ },
+ {
+  "t": 57.566,
+  "bis": 58.766,
+  "art": "sitze_ab",
+  "x": 0,
+  "staerke": 1.3,
+  "zahl": 630
+ },
+ {
+  "t": 59.311,
+  "bis": 61.711,
+  "art": "sitze_auf",
+  "x": 0,
+  "staerke": 1.2,
+  "zahl": 630
+ }
+]

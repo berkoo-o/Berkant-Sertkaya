@@ -1,0 +1,32 @@
+// Testseite für das Flugzeug (plane.js): ?az=&el=&d=&tx=&ty=&tz=&fov=&ro=0..1 (Dach abheben), ?dbg=1 Raster auf dem Bug
+// Koordinaten wie im Video (Weltkoordinaten), Flugzeug an derselben Stelle. Beispiel: planetest.html?tx=19.6&ty=0.6&tz=-5.3&az=-8&el=14&d=4.8
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {buildStationE} from './plane.js';
+import {makeHuman, bake, bakedMat} from './human.js';
+const W = 1080, H = 1920, PI = Math.PI, Q = new URLSearchParams(location.search), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+await Promise.all(['600 60px "Inter Tight"', '800 60px "Inter Tight"', '600 40px Poppins'].map(f => document.fonts.load(f)));
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = 0.88;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#cfdcea');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.6;
+const ap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({color: '#a9a9a5', roughness: 0.92})); ap.rotation.x = -PI / 2; ap.position.y = -0.18; ap.receiveShadow = true; scene.add(ap);
+scene.add(new THREE.HemisphereLight('#ffffff', '#cfc5b6', 0.8));
+const SUN_DIR = V3(-0.35, 0.62, -0.7).normalize(), sun = new THREE.DirectionalLight('#fff3e2', 4.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.006;
+const fill = new THREE.DirectionalLight('#eef3ff', 1.5); fill.position.set(2.5, 3.5, 8); scene.add(fill);
+const PEX = 19.6, PL = 5.9, PR = 0.4, FY = 0.78, NOSEZ = -5.0, PEZ = NOSEZ - PL / 2 - 0.62;
+const t0 = performance.now();
+const P = buildStationE({scene, makeHuman, bake, BMAT: bakedMat(), POLICE: {top: '#1f2b44', pants: '#1c2536', hairStyle: 'short', uniform: true}, PEX, PL, PR, FY, NOSEZ, PEZ, debugGrid: Q.has('dbg')});
+console.log('build ms', Math.round(performance.now() - t0));
+const ro = +(Q.get('ro') || 0); P.ROOF.position.y = 1.2 * ro; for (const m of P.ROOFMATS) {m.opacity = 1 - ro; m.depthWrite = ro < 0.02;} P.ROOF.visible = ro < 0.995; P.CABIN.visible = ro > 0.001;
+const g = k => +(Q.get(k) ?? NaN);
+const tg = V3(isNaN(g('tx')) ? PEX : g('tx'), isNaN(g('ty')) ? 0.6 : g('ty'), isNaN(g('tz')) ? PEZ : g('tz')), az = (isNaN(g('az')) ? -30 : g('az')) * PI / 180, el = (isNaN(g('el')) ? 20 : g('el')) * PI / 180, d = isNaN(g('d')) ? 12 : g('d');
+const cam = new THREE.PerspectiveCamera(isNaN(g('fov')) ? 30 : g('fov'), W / H, Math.max(0.004, d * 0.02), 400);
+cam.position.copy(tg).add(V3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(d)); cam.lookAt(tg);
+const hs = Math.max(2.5, d * 0.9); Object.assign(sun.shadow.camera, {left: -hs, right: hs, top: hs, bottom: -hs, near: 1, far: 80}); sun.shadow.camera.updateProjectionMatrix();
+sun.target.position.copy(tg); sun.position.copy(tg).addScaledVector(SUN_DIR, 40); scene.add(sun, sun.target);
+renderer.render(scene, cam);
+window.INFO = {calls: renderer.info.render.calls, tris: renderer.info.render.triangles};
+console.log('info', JSON.stringify(window.INFO));
+window.ready = true;

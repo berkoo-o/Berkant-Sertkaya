@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#eee}</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {makeHuman, bake, bakedMat} from './abschiebung/src/human.js';
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true}); r.setSize(1080, 1920, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const s = new THREE.Scene(); s.background = new THREE.Color('#e9e6e0'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.5;
+const cam = new THREE.PerspectiveCamera(22, 1080 / 1920, 0.01, 50); cam.position.set(0.08, 0.3, 3.6); cam.lookAt(0.08, 0.2, 0);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({color: '#e2ddd4', roughness: 0.6})); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
+s.add(new THREE.HemisphereLight('#fff', '#cbbfae', 0.9)); const sun = new THREE.DirectionalLight('#fff4e4', 3); sun.position.set(-2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -1.5, right: 1.5, top: 1.5, bottom: -1.5}); s.add(sun);
+const specs = [{seed: 3, bag: 'roller', pose: 'hold'}, {seed: 7, pose: 'walk', phase: 0.8}, {seed: 11, coat: true, pose: 'look'}, {seed: 15, bag: 'backpack', pose: 'stand'}, {seed: 21, uniform: true, top: '#27324a', pants: '#27324a', hair: '#1e1a17', hairStyle: 'short', pose: 'stand'}];
+specs.forEach((o, i) => {const h = makeHuman(o); h.g.position.set(-0.36 + i * 0.18, 0, 0); h.g.rotation.y = i === 1 ? 1.2 : 0.35; s.add(h.g);});
+const seated = makeHuman({seed: 31, pose: 'sit'}); const m = new THREE.Mesh(bake(seated), bakedMat()); m.position.set(0.5, 0.05, 0.25); m.rotation.y = -0.6; m.castShadow = true; s.add(m);
+r.render(s, cam); window.ready = true;
+</script></body></html>

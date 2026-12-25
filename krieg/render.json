@@ -1,0 +1,25 @@
+{"width": 1080, "height": 1920, "fps": 50, "crf": 16, "upload": ["_mit_Musik"], 
+ "blender": {
+  "cwd": "krieg/blender", "pattern": "f%04d.png", "procs": 2, "stark": {"breite": 1080, "spp": 32, "procs": 3, "je": {"U": 56, "G": 48, "D": 48, "F": 40}}, "env": {"FPS": "50"},
+  "cmds": [
+   ["run.py", "S1", "anim", "810", "16", "{OUT}/vor", "3160", "3273"],
+   ["run.py", "S1", "anim", "810", "16", "{OUT}", "0", "136"],
+   ["run.py", "S2", "anim", "810", "16", "{OUT}", "136", "517"],
+   ["run.py", "S2", "anim", "810", "16", "{OUT}", "517", "898"],
+   ["run.py", "U", "anim", "810", "16", "{OUT}", "898", "1398"],
+   ["run.py", "H", "anim", "810", "16", "{OUT}", "1398", "1715"],
+   ["run.py", "G", "anim", "810", "16", "{OUT}", "1715", "2040"],
+   ["run.py", "D", "anim", "810", "16", "{OUT}", "2040", "2498"],
+   ["run.py", "F", "anim", "810", "16", "{OUT}", "2498", "2886"],
+   ["run.py", "F", "anim", "810", "16", "{OUT}", "2886", "3273"]],
+  "nachlauf": [
+   ["run.py", "S1", "anim", "810", "16", "{OUT}/vor", "3160", "3273"],
+   ["loop_einsetzen.py", "{OUT}"]],
+  "overlay": {"script": "krieg/ov.mjs"}, "filter": 2,
+  "neu": {"e2b432b69f3d069433fa8890c5a30ae836c7451d": [[793, 853]]},
+  "gleich": {"e2b432b69f3d069433fa8890c5a30ae836c7451d": "eb870433fb921a4c110037835778d489103a9f8a",
+             "871229aa6a073ceb977c17f101d4dda361040670": "6db9c46d64eeccf93a97783103da7962bd8655f6",
+             "7ff4e0b8dc22ee59191dcc646b296e1373a2f5be": "a5c332798b3a7c406e9831fbb85a2020f1dc2a4b",
+             "d727a14ed4ec8aa1a48e84392b0fa719595cc8ee": "60406d5df27ae9884a040f1b88991d423f882b50",
+             "0108a2f9d8bfe81db1ddf9c20dffe34cf4b923e1": "0ee27d711aa791d088530b2ef95ccfb1a4f1b06f"}},
+ "jobs": [{"name": "Vorbereitet_fuer_den_Krieg", "frames": 3273, "audio": [{"file": "mix_krieg_music.flac", "suffix": "_mit_Musik"}, {"file": "mix_krieg_fx.flac", "suffix": "_nur_Effekte"}]}]}

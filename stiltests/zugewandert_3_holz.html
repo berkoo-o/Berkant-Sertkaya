@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stiltest 3: Holzfiguren-Welt (Zugewandert)</title><style>
+@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#f0a94a;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(196,92,4,.20) 0,rgba(196,92,4,.25) 210px,rgba(196,92,4,.28) 370px,rgba(196,92,4,.12) 440px,rgba(196,92,4,0) 520px),linear-gradient(to bottom,rgba(58,36,26,0) 1330px,rgba(58,36,26,.46) 1420px,rgba(58,36,26,.46) 1500px,rgba(58,36,26,.24) 1600px,rgba(58,36,26,.22) 1760px,rgba(58,36,26,.42) 1920px)}
+.t{position:absolute;left:78px;top:222px;font-family:'Inter Tight';font-weight:800;font-size:112px;line-height:1.04;letter-spacing:-3px;text-shadow:0 3px 20px rgba(120,52,4,.50)}
+.t small{text-shadow:0 2px 14px rgba(120,52,4,.60),0 0 4px rgba(120,52,4,.35);display:block;font-family:Poppins;font-weight:500;font-size:39px;letter-spacing:0;margin-top:16px;line-height:1.25}
+#subw{position:absolute;left:0;right:0;top:1410px;text-align:center}
+#sub{display:inline-block;max-width:800px;font-weight:500;font-size:47px;line-height:1.28;text-shadow:0 0 10px rgba(40,22,14,.85),0 2px 18px rgba(40,22,14,.85),0 0 3px rgba(40,22,14,.7)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(40,22,14,.85),0 0 3px rgba(40,22,14,.6)}
+body.ohne #ov{display:none}
+</style></head><body><canvas id="gl" width="1080" height="1920"></canvas><div id="ov"><div id="shade"></div>
+<div class="t">Gedankenspiel<small>Was wäre ohne Zugewanderte?</small></div><div id="subw"><span id="sub">Morgen fehlt jeder,</span></div><div id="src">Gedankenspiel · Modell vereinfacht</div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./zugewandert_3_holz.js"></script></body></html>

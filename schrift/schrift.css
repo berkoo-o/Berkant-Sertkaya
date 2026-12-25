@@ -1,0 +1,60 @@
+/* Textebene der function.-Videos (1080 × 1920). Einbinden NACH dem eigenen <style>-Block der Seite:
+     <link rel="stylesheet" href="../schrift/schrift.css">   und   <body class="bild-nacht">  (oder bild-hell, bild-schwarz, bild-warm; bei Quizvideos dazu „quiz“)
+   Aufbau wie bisher: #ov > #shade, #tx (.t/.n), #subw > #sub, #src, #cta, #leiste. Zeilenumbruch, optische Kante, Pfeil und Bewegung macht schrift.js. Regeln: ANLEITUNG.md */
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2) format('woff2')}
+/* ğ, ł, š und so weiter in Namen, sonst springt eine Ersatzschrift ein */
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---- Stellschrauben am body ---- */
+body{--x:84px;--titel:288px;--kopf:540px;                                  /* linke Kante, Oberkante der Großbuchstaben, Unterkante des höchsten Kopfblocks (schrift.js misst sie) */
+  --ton:rgb(92 112 142);--oben:.84;--unten:.80;--dunkel:rgb(0 11 27)}      /* Verlauf: Farbton des Bildes, Stärke oben und unten; Grundwert = helles Bild */
+body.bild-hell{--ton:rgb(92 112 142);--oben:.84;--unten:.80;--dunkel:rgb(0 11 27)}
+body.bild-nacht{--ton:rgb(92 92 138);--oben:.66;--unten:.70;--dunkel:rgb(0 0 25)}
+body.bild-schwarz{--ton:rgb(90 100 130);--oben:.30;--unten:.30;--dunkel:rgb(0 5 21)}
+body.bild-warm{--ton:rgb(138 112 100);--oben:.80;--unten:.90;--dunkel:rgb(22 7 0)}
+body.quiz{--titel:366px;--kopf:618px}                                       /* Platz für die Zeichenleiste, der Titel bleibt im ganzen Video hier */
+
+/* ---- Verlauf: multipliziert das Bild mit seinem eigenen, dunkleren Farbton (kein grauer Schleier), bewegt sich nie ---- */
+#shade{position:absolute;inset:0;mix-blend-mode:multiply;--f:var(--ton);--k:100%;--o:calc(var(--oben)*var(--k));--u:calc(var(--unten)*var(--k));background:
+  linear-gradient(to bottom,color-mix(in srgb,var(--f) var(--o),transparent) calc(var(--kopf) - 20px),color-mix(in srgb,var(--f) calc(var(--o)*.991),transparent) calc(var(--kopf) + 5px),color-mix(in srgb,var(--f) calc(var(--o)*.942),transparent) calc(var(--kopf) + 30px),color-mix(in srgb,var(--f) calc(var(--o)*.837),transparent) calc(var(--kopf) + 55px),color-mix(in srgb,var(--f) calc(var(--o)*.683),transparent) calc(var(--kopf) + 80px),color-mix(in srgb,var(--f) calc(var(--o)*.5),transparent) calc(var(--kopf) + 105px),color-mix(in srgb,var(--f) calc(var(--o)*.317),transparent) calc(var(--kopf) + 130px),color-mix(in srgb,var(--f) calc(var(--o)*.163),transparent) calc(var(--kopf) + 155px),color-mix(in srgb,var(--f) calc(var(--o)*.058),transparent) calc(var(--kopf) + 180px),color-mix(in srgb,var(--f) calc(var(--o)*.009),transparent) calc(var(--kopf) + 205px),transparent calc(var(--kopf) + 230px)) top/100% calc(var(--kopf) + 230px) no-repeat,
+  linear-gradient(to top,color-mix(in srgb,var(--f) var(--u),transparent) 396px,color-mix(in srgb,var(--f) calc(var(--u)*.991),transparent) 442px,color-mix(in srgb,var(--f) calc(var(--u)*.942),transparent) 489px,color-mix(in srgb,var(--f) calc(var(--u)*.837),transparent) 535px,color-mix(in srgb,var(--f) calc(var(--u)*.683),transparent) 582px,color-mix(in srgb,var(--f) calc(var(--u)*.5),transparent) 628px,color-mix(in srgb,var(--f) calc(var(--u)*.317),transparent) 674px,color-mix(in srgb,var(--f) calc(var(--u)*.163),transparent) 721px,color-mix(in srgb,var(--f) calc(var(--u)*.058),transparent) 767px,color-mix(in srgb,var(--f) calc(var(--u)*.009),transparent) 814px,transparent 860px) bottom/100% 860px no-repeat}
+body.ebene #shade{mix-blend-mode:normal;--f:var(--dunkel);--k:63%}           /* Textebene als durchsichtige PNG (kit/textebene.mjs): Multiplizieren geht dort nicht, deshalb dunkle Fläche mit gleicher Wirkung */
+
+/* ---- Kopf: Titel (.t) und große Zahl (.n), immer nur einer zur gleichen Zeit ---- */
+.t,.n{position:absolute;left:var(--x);right:auto;width:max-content;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:var(--g);font-kerning:normal;text-align:left;text-shadow:none;color:#fff;opacity:0;-webkit-font-smoothing:antialiased;
+  filter:drop-shadow(0 1px 1.5px rgba(5,10,24,.30)) drop-shadow(0 4px 14px rgba(5,10,24,.32))}
+.t{--g:104px;top:calc(var(--titel) - var(--g)*.156);max-width:912px;line-height:1.0346;letter-spacing:-.013em;word-spacing:.02em}
+.n{--g:168px;top:calc(var(--titel) - var(--g)*.136);max-width:none;line-height:1;letter-spacing:-.026em;word-spacing:.06em;white-space:nowrap}
+.t b.h{display:block;margin:0;font:inherit;letter-spacing:inherit}          /* früher größer als die erste Zeile, jetzt gleich groß */
+.t .z,.n .z{display:block;width:max-content;white-space:nowrap}              /* Zeilen, von schrift.js gesetzt */
+.t small,.n small{display:block;width:max-content;max-width:912px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:42px;line-height:52px;letter-spacing:.006em;word-spacing:.04em;white-space:normal;text-wrap:balance;text-shadow:0 0 16px rgba(5,10,24,.42)}
+.t small{margin-top:calc(27px - var(--g)*.152)}.n small{margin-top:calc(27px - var(--g)*.137)}
+.n i,.t i.pf{font-style:normal}
+.n i.r{font-size:.5em;letter-spacing:-.02em;margin-left:.3em}                /* Einheit: 15.000<i class="r">Volt</i> */
+.n i.alt{opacity:.64}.n .tab{font-feature-settings:'tnum';letter-spacing:-.03em}          /* alter Wert vor dem Pfeil; Tabellenziffern nur, solange eine Zahl läuft (zaehle() in schrift.js) */
+i.pf{display:inline-block;width:.68em;height:.73em;margin:0 .15em 0 .16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 73'%3E%3Cpath d='M0 36.5H56M34.4 12.5L58.4 36.5L34.4 60.5' fill='none' stroke='%23fff' stroke-width='13.5'/%3E%3C/svg%3E") center/100% 100% no-repeat} /* Pfeil gezeichnet, „→“ fehlt in der Schrift */
+.q{display:inline-block;width:32px;height:32px;margin:0 14px 0 0;border-radius:7px;vertical-align:-3px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}.rot{background:#E01E2B}.tk{background:#17a69c} /* Farbmuster in der Unterzeile */
+
+/* ---- Untertitel: linke Kante, höchstens 2 Zeilen, ein Einzeiler steht in der oberen Zeile ---- */
+#subw{position:absolute;left:var(--x);right:auto;top:1389px;width:806px;text-align:left}
+#sub{display:block;max-width:none;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:48px;line-height:58px;letter-spacing:.006em;word-spacing:.04em;font-kerning:normal;white-space:pre-line;text-wrap:balance;color:#fff;text-shadow:none;
+  filter:drop-shadow(0 1px 1.5px rgba(5,10,24,.5)) drop-shadow(0 0 11px rgba(5,10,24,.5));-webkit-font-smoothing:antialiased}
+#sub .z{display:block;width:max-content;white-space:nowrap}
+#src{position:absolute;left:var(--x);right:auto;top:1534px;bottom:auto;max-width:806px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:24px;line-height:30px;letter-spacing:.012em;white-space:nowrap;color:rgba(255,255,255,.86);text-shadow:0 1px 2px rgba(5,10,24,.5),0 0 12px rgba(5,10,24,.4);-webkit-font-smoothing:antialiased}
+
+/* ---- Folgen-Blase: Lage kommt wie bisher aus translate(1003 − Breite, 864), Spitze bei x 953 / y 942, rechte Kante x 1004 ---- */
+#cta{position:absolute;left:1px;top:-3px;display:flex;align-items:center;box-sizing:border-box;height:66px;padding:0 26px 0 10px;border-radius:33px;background:#fff;color:#16171b;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:37px;line-height:1;letter-spacing:-.005em;white-space:nowrap;filter:drop-shadow(0 8px 16px rgba(5,10,24,.28));visibility:hidden;-webkit-font-smoothing:antialiased}
+#cta::after{content:"";position:absolute;right:38px;bottom:-15px;border:solid transparent;border-width:16px 13px 0;border-top-color:#fff}
+#cta .plus{position:relative;display:block;width:46px;height:46px;margin-right:11px;border-radius:50%;background:#E01E2B}#cta svg{position:absolute;inset:0;width:46px;height:46px}
+
+/* ---- Zeichenleiste (nur Quiz), y 288 bis 336. „!important“, weil leiste.js seine alten Maße direkt an die Elemente schreibt ---- */
+#leiste{position:absolute!important;left:var(--x)!important;top:288px!important;display:flex!important;gap:10px!important}
+#leiste>*{position:relative;display:block;width:48px!important;height:48px!important;box-sizing:border-box;border-radius:12px}
+#leiste>i,#leiste .l{font:600 26px/48px 'Inter Tight',sans-serif!important;text-align:center;color:rgba(255,255,255,.82)!important;background:rgba(5,10,24,.26)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)!important;border-radius:12px!important}
+#leiste>i.voll,#leiste .v{background:#f3f5f9!important;box-shadow:0 2px 10px rgba(5,10,24,.3)!important;border-radius:12px!important}
+#leiste svg{position:absolute;left:4px;top:4px;width:40px!important;height:40px!important;transform:none!important}
+#leiste .v>span{right:-6px!important;top:-6px!important;width:24px!important;height:24px!important;font:600 18px/24px 'Inter Tight',sans-serif!important}
+body.ohne #ov{display:none}

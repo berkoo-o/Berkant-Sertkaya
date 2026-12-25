@@ -1,0 +1,19 @@
+{
+  "page": "strasse.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Autokosten_ohne_Route",
+      "query": "?s=1&route=0&fps=45",
+      "frames": 2253,
+      "audio": [
+        {"file": "mix_auto_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_auto_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Was kostet dein Auto wirklich im Monat? (Look 1 Morgen-Miniatur, 45 fps, ohne rote Route)",
+  "upload": ["_mit_Musik"]
+}

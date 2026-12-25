@@ -1,0 +1,2024 @@
+{
+ "usable": [
+  {
+   "id": "geld:G1",
+   "claim": "Bund, Länder und Gemeinden haben 2025 zusammen 989,8 Milliarden Euro Steuern eingenommen, einschließlich des Teils, der an die EU geht.",
+   "number": "989,8 Mrd. Euro",
+   "as_of": "Ist 2025",
+   "verdict": "bestätigt",
+   "note": "Kassenmäßige Einnahmen vor der Steuerverteilung. Nicht verwechseln mit der VGR-Zahl (1.047,0 Mrd. Euro nach neuem Stand, siehe G9), die anders abgegrenzt ist. Sozialbeiträge sind keine Steuern und hier nicht enthalten.",
+   "reason": "Die Destatis-Seite vom 17.04.2026 nennt 989,8 Mrd. Euro vor der Steuerverteilung, davon 34,9 Mrd. an die EU. Unabhängig bestätigt durch das BMF (Steuerschätzung Oktober 2026, Spalte Ist 2025: 989,8). Sozialbeiträge sind nicht enthalten."
+  },
+  {
+   "id": "geld:G2",
+   "claim": "Für 2026 erwartet der Arbeitskreis Steuerschätzungen 997,9 Milliarden Euro Steuern, also knapp eine Billion: 379,1 Milliarden für den Bund, 420,5 Milliarden für die Länder, 152,6 Milliarden für die Gemeinden und 45,6 Milliarden für die EU.",
+   "number": "997,9 Mrd. Euro",
+   "as_of": "Schätzung für 2026, Stand 22.10.2026",
+   "verdict": "bestätigt",
+   "note": "Das ist die neueste amtliche Schätzung (171. Sitzung). Für 2027 werden 1.044,2 Mrd. Euro erwartet. Ein Ist-Wert für das ganze Jahr 2026 liegt am 24.12.2026 noch nicht vor.",
+   "reason": "Tabelle 2 im BMF-Monatsbericht November 2026 stimmt in allen fünf Werten, die Summe geht auf (997,8 durch Rundung). Es ist eine Schätzung vom 22.10.2026, deshalb im Video „voraussichtlich“ oder „laut Schätzung“ sagen."
+  },
+  {
+   "id": "geld:G3",
+   "claim": "Im Durchschnitt kommen 2026 jeden Tag rund 2,7 Milliarden Euro Steuern herein, das sind etwa 114 Millionen Euro pro Stunde (eigene Rechnung).",
+   "number": "2,73 Mrd. Euro pro Tag; 113,9 Mio. Euro pro Stunde; 31.600 Euro pro Sekunde",
+   "as_of": "2026 (Schätzung)",
+   "verdict": "bestätigt",
+   "note": "Rechenweg: 997,9 Mrd. / 365 = 2,734 Mrd.; / 24 = 113,9 Mio.; / 86.400 s = 31.643 Euro. Mit dem Ist 2025: 2,71 Mrd. pro Tag und 113,0 Mio. pro Stunde. Das ist ein Durchschnitt; tatsächlich kommt das Geld in Schüben um die Steuertermine (G24).",
+   "reason": "Nachgerechnet: 997,9 Mrd. / 365 = 2,734 Mrd., / 24 = 113,9 Mio., pro Sekunde 31.643 Euro. Das Wort „im Durchschnitt“ gehört dazu, weil das Geld stark schwankend hereinkommt (2025 zwischen 60 und 115 Mrd. Euro im Monat, ohne Gemeindesteuern)."
+  },
+  {
+   "id": "geld:G4",
+   "claim": "Rechnerisch sind das 2026 rund 12.000 Euro Steuern pro Einwohner und Jahr, also etwa 1.000 Euro im Monat. Darin stecken auch die Steuern der Unternehmen.",
+   "number": "rund 12.000 Euro pro Kopf und Jahr",
+   "as_of": "2026 (Schätzung), Bevölkerung 30.09.2026",
+   "verdict": "bestätigt",
+   "note": "Rechenweg: 997,9 Mrd. / 83,25 Mio. Einwohner (30.09.2026) = 11.987 Euro. Für 2025: 989,8 Mrd. / 83,49 Mio. = 11.855 Euro. Achtung: Das ist ein Durchschnitt über alle, auch Kinder, und enthält Steuern, die Unternehmen zahlen. Nicht sagen, dass jeder Bürger 12.000 Euro zahlt.",
+   "reason": "Destatis (21.12.2026) nennt 42,194 Mio. Frauen und 41,055 Mio. Männer zum 30.09.2026, zusammen 83,249 Mio. 997,9 Mrd. / 83,249 Mio. = 11.987 Euro, 999 Euro im Monat, 32,84 Euro am Tag. Nur mit „rechnerisch“ oder „pro Kopf“ verwenden, nicht als das, was jeder zahlt."
+  },
+  {
+   "id": "geld:G5",
+   "claim": "Die beiden größten Steuern waren 2025 die Umsatzsteuer mit 310,2 Milliarden Euro und die Lohnsteuer mit 262,7 Milliarden Euro. Zusammen bringen sie rund 58 Prozent aller Steuern.",
+   "number": "310,2 und 262,7 Mrd. Euro, zusammen rund 58 Prozent",
+   "as_of": "Ist 2025",
+   "verdict": "bestätigt",
+   "note": "Rechenweg: (310,2 + 262,7) / 989,8 = 57,9 Prozent. Die Umsatzsteuer enthält die Einfuhrumsatzsteuer. Die Lohnsteuer steht hier nach Abzug des Kindergeldes, das daraus ausgezahlt wird. Schätzung 2026: 320,1 und 274,4 Mrd. Euro (BMF-Monatsbericht Dezember 2026).",
+   "reason": "Destatis und BMF (310.206 und 262.688 Mio. Euro) stimmen überein. (310,2 + 262,7) / 989,8 = 57,9 Prozent. Die Lohnsteuer ist nach Abzug des Kindergeldes angegeben (Fußnote 2 der BMF-Tabelle), brutto liegt sie rund 55 Mrd. Euro höher."
+  },
+  {
+   "id": "geld:G6",
+   "claim": "Danach folgten 2025 die veranlagte Einkommensteuer mit 78,4 Milliarden, die Gewerbesteuer mit 76,4 Milliarden, die Körperschaftsteuer mit 39,2 Milliarden und die Energiesteuer mit 37,6 Milliarden Euro.",
+   "number": "78,4 / 76,4 / 39,2 / 37,6 Mrd. Euro",
+   "as_of": "Ist 2025",
+   "verdict": "bestätigt",
+   "note": "Gewerbesteuer brutto, also vor Abzug der Umlage an Bund und Länder. Weitere Werte 2025: Tabaksteuer 17,6 Mrd., Solidaritätszuschlag 12,9 Mrd., Kfz-Steuer 9,6 Mrd. Euro.",
+   "reason": "BMF-Tabelle: 78.362, 39.164 und 37.563 Mio. Euro. Gewerbesteuer 76,4 Mrd. laut Destatis. Die Reihenfolge gilt je einzelner Steuerart. Fasst man die beiden Kapitalertragsteuern zusammen (31,1 + 24,8 = 55,9 Mrd.), lägen sie vor der Körperschaftsteuer."
+  },
+  {
+   "id": "geld:G7",
+   "claim": "Bund, Länder, Gemeinden und Sozialversicherung haben 2025 zusammen rund 2.081 Milliarden Euro eingenommen und 2.208 Milliarden Euro ausgegeben. Schon mit Steuern fehlten also 127,3 Milliarden Euro.",
+   "number": "2.081 Mrd. Einnahmen, 2.208 Mrd. Ausgaben, 127,3 Mrd. Euro Defizit",
+   "as_of": "2025, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Finanzstatistik, Bund, Länder, Gemeinden und Sozialversicherung mit Extrahaushalten. Das sind rund 6 Mrd. Euro Ausgaben am Tag (2.208 / 365). Das Defizit nach Maastricht-Abgrenzung ist eine andere Zahl (im Februar 119,1 Mrd., inzwischen 132,1 Mrd. Euro).",
+   "reason": "Destatis PM 117 und Tabellen 71511-02/-03 (2.080,7 und 2.208,0 Mrd. Euro) stimmen. Vorläufige Werte der Kassenstatistik mit Extrahaushalten. Das Maastricht-Defizit ist anders abgegrenzt (nach neuem Stand 132,1 Mrd. Euro) und darf nicht daneben stehen."
+  },
+  {
+   "id": "geld:G8",
+   "claim": "Von allen Einnahmen des Staates waren 2025 rund 48 Prozent Steuern, 37 Prozent Sozialbeiträge und 15 Prozent Gebühren, Zinsen, Verkäufe und Sonstiges (eigene Rechnung mit Destatis-Daten).",
+   "number": "47,5 / 37,1 / 15,4 Prozent",
+   "as_of": "2025, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Rechenweg: Steuern 988,9 Mrd., Beiträge zur Sozialversicherung 771,5 Mrd., Rest 320,3 Mrd., zusammen 2.080,7 Mrd. Euro. Zum Rest gehören Gebühren und sonstige Entgelte von 134,3 Mrd. Euro.",
+   "reason": "In der Originaltabelle 71511-03 nachgelesen: Steuern 988,9 Mrd., Beitragseinnahmen 771,5 Mrd., bereinigte Einnahmen 2.080,7 Mrd. Euro. Das ergibt 47,5 / 37,1 / 15,4 Prozent. Gebühren und sonstige Entgelte machen 134,3 Mrd. Euro aus."
+  },
+  {
+   "id": "geld:G9",
+   "claim": "Knapp die Hälfte aller Staatseinnahmen sind Steuern (2025: 49 Prozent), 38,5 Prozent sind Sozialbeiträge.",
+   "number": "1.047,0 / 823,1 / 267,9 von 2.137,9 Mrd. Euro",
+   "as_of": "2025, vorläufig, Datenstand Herbst 2026",
+   "verdict": "bestätigt",
+   "note": "Die Werte stammen aus dem ausgelesenen PDF-Text; die Summe der drei Posten passt. Die ältere Destatis-Meldung vom Februar 2026 nennt 2.140,2 Mrd. Einnahmen und 1.031,5 Mrd. laufende Steuern. Für das Video genügt die Aussage, dass knapp die Hälfte der Staatseinnahmen Steuern sind.",
+   "reason": "Bundesbank-Monatsbericht Oktober 2026, Tabelle X.2, Zeile 2025: Einnahmen 2.137,9, Steuern 1.047,0, Sozialbeiträge 823,1, Sonstiges 267,9 Mrd. Euro, Defizit 132,1. Anteile 49,0 / 38,5 / 12,5 Prozent. Für das Video genügt „knapp die Hälfte“; Zahlen aus G8 und G9 nicht mischen."
+  },
+  {
+   "id": "geld:G10",
+   "claim": "Sozialbeiträge sind keine Steuern und liefen im Gedankenspiel weiter. Rente, Krankenkasse und Pflege stünden deshalb nicht sofort still. Der Sozialversicherung würden aber rund 152 Milliarden Euro im Jahr vom Bund fehlen, der größte Teil davon bei der Rente.",
+   "number": "771,5 Mrd. Euro Beiträge; 151,9 Mrd. Euro laufende Zahlungen des Bundes",
+   "as_of": "2025, vorläufig",
+   "verdict": "korrigiert",
+   "note": "Häufiges Missverständnis: Auf dem Lohnzettel fielen nur Lohnsteuer, Soli und Kirchensteuer weg, nicht die Sozialabgaben. Die Sozialversicherung hatte Ende 2025 eigene Bankguthaben von 107,1 Mrd. Euro (Destatis, Finanzvermögen). Das Geld ist zweckgebunden und steht nicht für Polizei oder Schulen zur Verfügung.",
+   "reason": "771,5 Mrd. Euro Beiträge und 151,9 Mrd. Euro laufende Zahlungen des Bundes stimmen (Tabellen 71511-03 und -02). Die 152 Mrd. gehen aber an die gesamte Sozialversicherung, auch an die Arbeitslosenversicherung, nicht nur an Rente, Kranken- und Pflegekasse. Laut BMF entfielen 2025 im Bundeshaushalt 114,1 Mrd. auf die Rente, 18,4 Mrd. auf die Krankenversicherung und 0,5 Mrd. auf die Pflege. „Nicht sofort“ heißt auch nicht „dauerhaft“: Die Rentenrücklage wird Ende 2026 auf nur rund 31 Mrd. Euro geschätzt (knapp eine Monatsausgabe, Rentenversicherungsbericht 2026). Bei rund 10 Mrd. Euro fehlendem Bundesgeld im Monat wäre sie nach etwa drei Monaten aufgebraucht (eigene Rechnung)."
+  },
+  {
+   "id": "geld:G11",
+   "claim": "Bund, Länder und Gemeinden hatten Ende 2025 zusammen rund 200 Milliarden Euro an Bankguthaben. Davon waren nur gut 70 Milliarden jederzeit verfügbar, der Rest war vor allem Termingeld und andere gebundene Einlagen.",
+   "number": "201,1 Mrd. Euro (91,9 + 43,1 + 66,0)",
+   "as_of": "31.12.2025",
+   "verdict": "korrigiert",
+   "note": "Einschließlich Extrahaushalte. Nur die Kernhaushalte: Bund 68,7, Länder 25,7, Gemeinden 54,3, zusammen 148,8 Mrd. Euro. Das ist der letzte amtliche Stichtag, der Stand am 24.12.2026 kann abweichen. Zum Vergleich Bundesbank, August 2026: bei Banken in Deutschland Länder 58,5 und Gemeinden 74,6 Mrd. Euro; die Bundeszahl dort (25,1 Mrd.) ist enger abgegrenzt.",
+   "reason": "Die Summe stimmt: Bund 91,95, Länder 43,12, Gemeinden 66,02 = 201,1 Mrd. Euro (Tabelle 71411-02, Kernhaushalte 148,8). In derselben Tabelle sind aber nur 73,5 Mrd. Bargeld und Sichteinlagen (Bund 9,5, Länder 22,0, Gemeinden 42,0). 127,6 Mrd. sind „Sonstige Einlagen“, die laut Destatis-Definition nicht jederzeit als Zahlungsmittel verwendbar sind (Termingelder, Sparbriefe, Barsicherheiten, Versorgungsrücklagen). Beim Bund sind das 82,5 von 91,9 Mrd. Die Bundesbank nennt zum gleichen Stichtag bei Banken in Deutschland höhere Werte für Länder (52,4) und Gemeinden (76,7 Mrd.), die Größenordnung passt also."
+  },
+  {
+   "id": "geld:G12",
+   "claim": "Rein rechnerisch würden die Bankguthaben von Bund, Ländern und Gemeinden ohne Steuern und ohne neue Schulden nur rund ein bis zwei Monate reichen (eigene Rechnung mit Daten von Destatis, Stand Ende 2025).",
+   "number": "33 bis 66 Tage, also rund ein bis zwei Monate",
+   "as_of": "Berechnet am 24.12.2026 mit Daten für 2025 und 2026",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: (1) Lücke pro Jahr = Steuern 988,9 Mrd. + ohnehin vorhandenes Defizit 127,3 Mrd. = 1.116,2 Mrd. Euro, das sind 3,06 Mrd. am Tag. Mit den Zahlen vom 1. Halbjahr 2026 sind es 3,22 Mrd. (2) Guthaben 201,1 Mrd. / 3,06 = 66 Tage (Obergrenze: alles in einem Topf, alte Schulden werden nicht zurückgezahlt). (3) Werden fällige Schulden getilgt, kommen rund 1,1 bis 1,3 Mrd. am Tag dazu: 201,1 / 4,2 = 48 Tage, mit den Tilgungen 2027 noch 46 Tage. (4) Nur Kernhaushalte (148,8 Mrd.), Ausgabentempo 2026 und Tilgungen: 33 Tage. Start am 25.12.2026 ergäbe Ende Januar bis Ende Februar 2027. Annahmen: Alle Ausgaben laufen voll weiter, Beiträge und Gebühren kommen weiter herein, die Reserven der Sozialversicherung bleiben unangetastet, die Wirtschaft reagiert nicht. Eine amtliche Zahl dazu gibt es nicht, deshalb im Video als eigene Rechnung kennzeichnen.",
+   "reason": "Der Rechenweg ist nachvollziehbar: Lücke (988,9 + 127,3) / 365 = 3,06 Mrd. Euro am Tag, im Tempo des 1. Halbjahrs 2026 3,21 Mrd. (nicht 3,22). 201,1 / 3,06 = 66 Tage, mit Tilgungen des Bundes 47 bis 49 Tage, nur Kernhaushalte mit Tilgungen 34 bis 36 Tage. Die Spanne „fünf bis neun Wochen“ klingt genauer, als sie ist, und die Untergrenze ist keine echte Untergrenze: (1) Nur die sofort verfügbaren 73,5 Mrd. reichen 24 Tage. (2) Der Bund hat laut BMF bis Ende November 2026 schon 37,2 Mrd. Euro Kassenmittel eingesetzt; zieht man das ab, sind es 26 bis 54 Tage. (3) Das Kindergeld (55,3 Mrd. Euro 2025) wird aus der Lohnsteuer bezahlt und fehlt in der Rechnung; damit steigt die Lücke auf 3,21 Mrd. am Tag und 66 werden zu 63 Tagen. Der Staat würde umgekehrt Mehrwertsteuer auf eigene Einkäufe sparen, was grob gegenläufig wirkt. Alle drei Ebenen wirtschaften getrennt, ein gemeinsamer Topf ist eine Vereinfachung. Eine amtliche oder wissenschaftliche Zahl habe auch ich nicht gefunden. „Rund ein bis zwei Monate“ hält allen Varianten im Kern stand, als eigene Rechnung kennzeichnen."
+  },
+  {
+   "id": "geld:G13",
+   "claim": "Der Bund allein käme mit einem Polster wie Ende 2025 rechnerisch etwa vier bis neun Wochen aus. Weil er 2026 schon einen Teil davon eingesetzt hat, könnten es heute auch nur zwei bis vier Wochen sein (eigene Rechnung).",
+   "number": "30 bis 66 Tage",
+   "as_of": "Berechnet mit Daten für 2025 und Soll 2026",
+   "verdict": "korrigiert",
+   "note": "Kernhaushalt 2026: Ausgaben 524,5 Mrd. minus nichtsteuerliche Einnahmen 39,2 Mrd. = 485,3 Mrd. im Jahr oder 1,33 Mrd. am Tag. Guthaben Ende 2025 68,7 Mrd. / 1,33 = 52 Tage, mit Tilgungen von 360,9 Mrd. im Jahr 30 Tage. Mit Extrahaushalten: 91,9 Mrd. / 1,39 Mrd. = 66 Tage, mit Tilgung 41 Tage. Vorsicht: Laut BMF hat der Bund bis Ende November 2026 schon 37,2 Mrd. Euro Kassenmittel eingesetzt; bis Jahresende ist im Soll ein Ausgleich vorgesehen. Wäre das Polster so weit abgeschmolzen, blieben grob nur zwei bis dreieinhalb Wochen.",
+   "reason": "Nachgerechnet: Kernhaushalt 485,3 Mrd. / 365 = 1,33 Mrd. am Tag, 68,7 Mrd. reichen 52 Tage, mit Tilgungen 30 Tage. Mit Extrahaushalten 66 Tage. Die angegebenen 41 Tage mit Tilgung lassen sich nicht nachvollziehen, es sind 37 bis 39 Tage. Laut BMF wurden bis Ende November 2026 37,2 Mrd. Euro Kassenmittel eingesetzt; mit dann 31,5 Mrd. wären es 24 Tage, mit Tilgung 14 Tage. Vorsicht: Die Deckungsposten in dieser BMF-Tabelle ergeben zusammen 96,9 statt 92,4 Mrd. Euro, die 37,2 also nur als Hinweis nutzen. Empfehlung: keine eigene Bundeszahl ins Video, sondern nur G12."
+  },
+  {
+   "id": "geld:G14",
+   "claim": "Die Länder bezahlen vor allem Schulen, Polizei, Gerichte und Hochschulen. Ihr Geldpolster war Ende 2025 im Durchschnitt das dünnste und würde ohne Steuern rechnerisch nur rund drei bis sieben Wochen reichen (eigene Rechnung).",
+   "number": "19 bis 39 Tage",
+   "as_of": "Berechnet mit Daten für 2025",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: Ausgaben 580,8 Mrd. minus nichtsteuerliche Einnahmen 177,7 Mrd. = 403,1 Mrd. im Jahr oder 1,10 Mrd. am Tag. Guthaben 43,1 Mrd. / 1,10 = 39 Tage, mit Tilgung alter Schulden 32 Tage. Fallen auch die Zuweisungen des Bundes weg, 31 Tage. Nur Kernhaushalte: 25,7 Mrd. reichen 23 Tage, mit Tilgung 19 Tage. Durchschnitt über 16 sehr unterschiedliche Länder. Im August 2026 lagen die Bankguthaben der Länder mit 58,5 Mrd. Euro höher (Bundesbank), das ergäbe gut sieben Wochen.",
+   "reason": "Rechnung bestätigt: (580,8 − 177,7) / 365 = 1,10 Mrd. am Tag, 43,1 Mrd. reichen 39 Tage, Kernhaushalte 23 Tage. Zwei Einwände: Mit den Bundesbank-Werten (52,4 Mrd. Ende 2025, 58,5 Mrd. August 2026) werden daraus 47 bis 53 Tage. Und „am schnellsten am Ende“ ist nicht sicher, denn wenn das Polster des Bundes 2026 so stark geschrumpft ist wie in G13, wäre der Bund zuerst dran. Außerdem streut der Wert extrem: Rheinland-Pfalz hatte 0,3 Mrd., Nordrhein-Westfalen 7,0 Mrd. Euro. Den Superlativ nur mit „Ende 2025“ und „im Durchschnitt“ verwenden."
+  },
+  {
+   "id": "geld:G15",
+   "claim": "Die Städte und Gemeinden kämen im rechnerischen Durchschnitt am längsten hin, ohne das Geld der Länder aber auch nur gut zehn Wochen. Viele arme Kommunen wären sofort am Ende, denn sie leben schon heute von Kassenkrediten (eigene Rechnung).",
+   "number": "rund 143 Tage mit, rund 74 Tage ohne Zuweisungen",
+   "as_of": "Berechnet mit Daten für 2025",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: Ausgaben 423,3 Mrd. minus nichtsteuerliche Einnahmen 255,0 Mrd. = 168,3 Mrd. im Jahr oder 0,46 Mrd. am Tag; 66,0 Mrd. / 0,46 = 143 Tage. Ohne Zuweisungen von anderen Ebenen (158,8 Mrd.) sind es 0,90 Mrd. am Tag und 74 Tage. Der Durchschnitt täuscht, weil das Geld sehr ungleich verteilt ist: Viele klamme Kommunen leben schon heute von Kassenkrediten (G16).",
+   "reason": "Rechnung bestätigt: 168,3 Mrd. / 365 = 0,46 Mrd. am Tag, 66,0 Mrd. reichen 143 Tage. Zuweisungen anderer Ebenen 158,8 Mrd. Euro aus Tabelle 71511-03 abgeleitet, ohne sie 74 Tage. „Das dickste Polster“ ist angreifbar: Bayern und Baden-Württemberg halten allein 42 Prozent dieser Guthaben, und Destatis schreibt in PM 125 vom 09.04.2026, die kommunalen Rücklagen seien weitestgehend aufgebraucht. Die vier bis fünf Monate nicht ins Video nehmen, weil die Länderzahlungen im Gedankenspiel mit wegfallen."
+  },
+  {
+   "id": "geld:G16",
+   "claim": "Viele Kommunen überziehen schon heute ihr Konto: Ihre Kassenkredite stiegen 2025 um 21,3 Prozent auf 38,6 Milliarden Euro, und ihr Defizit war mit 31,9 Milliarden Euro das höchste seit der deutschen Vereinigung.",
+   "number": "38,6 Mrd. Euro Kassenkredite; 31,9 Mrd. Euro Defizit",
+   "as_of": "Ende 2025 beziehungsweise Jahr 2025",
+   "verdict": "bestätigt",
+   "note": "Kassenkredite sind der Dispo der Städte. Die Zahlen gelten ohne die Stadtstaaten Berlin, Hamburg und Bremen.",
+   "reason": "KfW-Kommunalpanel 2026: Kassenkredite +21,3 Prozent auf 38,6 Mrd. Euro. Destatis PM 114: Defizit 31,9 Mrd. Euro, höchster Wert seit 1990, ohne Stadtstaaten. Eine Sekundärseite nennt 38,4 Mrd., vermutlich ein anderer Datenstand, deshalb bei der KfW als Quelle bleiben."
+  },
+  {
+   "id": "geld:G17",
+   "claim": "Bei der Bundesbank liegt nur wenig staatliches Geld: Alle öffentlichen Einleger zusammen hatten dort Ende 2025 nur 10,2 Milliarden Euro, im Tagesdurchschnitt 11,3 Milliarden.",
+   "number": "10,2 Mrd. Euro; im Tagesdurchschnitt 11,3 Mrd. Euro",
+   "as_of": "31.12.2025 beziehungsweise Jahresdurchschnitt 2025",
+   "verdict": "bestätigt",
+   "note": "Darin stecken Bund, Sondervermögen, Länder, Euro-Rettungsfonds und andere öffentliche Einleger. Den Stand des Zentralkontos des Bundes allein veröffentlicht die Bundesbank dort nicht. Der Rest der Bundesguthaben ist kurzfristig angelegt. Im Video deshalb nicht behaupten, der Staat habe nur 10 Milliarden.",
+   "reason": "Jahresabschluss 2025, Posten 4.1: 10.233 Mio. Euro am 31.12.2025 (Vorjahr 20.348), Tagesdurchschnitt 11.320 Mio. Euro. Enthalten sind auch ESM, EFSF, Sozialversicherung und Gemeinden. Nicht als „Kontostand des Bundes“ darstellen."
+  },
+  {
+   "id": "geld:G18",
+   "claim": "Der Bund muss 2027 alte Schulden von 360,9 Milliarden Euro zurückzahlen, also rund eine Milliarde Euro pro Tag. Allein in den ersten drei Monaten sind es 98,6 Milliarden.",
+   "number": "360,9 Mrd. Euro im Jahr; 98,6 Mrd. Euro im 1. Quartal",
+   "as_of": "2027, Stand 17.12.2026",
+   "verdict": "korrigiert",
+   "note": "Eigene Rechnung: 98,6 Mrd. / 90 Tage = 1,1 Mrd. am Tag. Mit den unterjährig fälligen Papieren erwartet die Finanzagentur 413,9 Mrd. Euro. Normalerweise wird das durch neue Schulden abgelöst (geplant sind 2027 rund 596 Mrd. Euro neue Wertpapiere). Ohne Steuern würde kaum noch jemand Geld leihen, das ist eine Einschätzung und kein Messwert.",
+   "reason": "Anlage 3 der Emissionsplanung vom 17.12.2026 bestätigt 360,9 und 98,6 Mrd. Euro (Bund und Sondervermögen). „Mehr als eine Milliarde pro Tag“ stimmt nur für das 1. Quartal (98,6 / 90 = 1,10 Mrd.) oder mit den unterjährigen Papieren (413,9 Mrd. = 1,13 Mrd. am Tag). Auf das ganze Jahr bezogen sind 360,9 / 365 = 0,99 Mrd., also knapp darunter."
+  },
+  {
+   "id": "geld:G19",
+   "claim": "Für Zinsen hat der Bund in seinem Haushalt von Januar bis November 2026 rund 29 Milliarden Euro ausgegeben. Alle staatlichen Ebenen zusammen zahlten im ersten Halbjahr 2026 31,2 Milliarden Euro, 21 Prozent mehr als ein Jahr zuvor.",
+   "number": "29,0 Mrd. Euro (Bund); 31,2 Mrd. Euro (Gesamtstaat, 1. Halbjahr)",
+   "as_of": "Januar bis November 2026 beziehungsweise 1. Halbjahr 2026",
+   "verdict": "bestätigt",
+   "note": "Beide Zahlen nicht addieren, der Bund steckt in der Gesamtzahl. Die Destatis-Zahl enthält auch die Extrahaushalte. Zinsen sind viel kleiner als die Tilgungen.",
+   "reason": "BMF Tabelle 2: Zinsausgaben 29.006 Mio. Euro bis November 2026. Destatis PM 351: 31,2 Mrd. Euro, +21,2 Prozent. Die BMF-Zahl gilt nur für den Kernhaushalt, die Destatis-Zahl schließt Sondervermögen und Extrahaushalte ein, deshalb nicht direkt vergleichen."
+  },
+  {
+   "id": "geld:G20",
+   "claim": "Der Staat ist bei Banken, Unternehmen und Anlegern im In- und Ausland mit 2.753,5 Milliarden Euro verschuldet, davon der Bund mit 1.907,1 Milliarden (Stand 30.06.2026).",
+   "number": "2.753,5 Mrd. Euro",
+   "as_of": "30.06.2026, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Der Schuldenstand nach Maastricht ist etwas anders abgegrenzt. Zahlen für das 3. Quartal 2026 lagen bei der Recherche noch nicht vor.",
+   "reason": "Destatis PM 341 vom 29.09.2026 bestätigt beide Zahlen als vorläufig. Eine Meldung zum 3. Quartal 2026 ist noch nicht auffindbar, im Vorjahr erschien sie erst im Januar. Stichtag nennen."
+  },
+  {
+   "id": "geld:G21",
+   "claim": "Die Notenbank darf nicht einspringen: Artikel 123 des EU-Vertrags verbietet der EZB und der Bundesbank, dem Staat Kredit zu geben oder ihm Staatsanleihen direkt abzukaufen.",
+   "number": "",
+   "as_of": "geltendes Recht, Abruf 24.12.2026",
+   "verdict": "bestätigt",
+   "note": "Verboten ist auch ein Überziehungskredit. Käufe bereits umlaufender Anleihen am Markt sind davon zu unterscheiden. Die Formel, der Staat drucke sich einfach Geld, wäre also falsch.",
+   "reason": "Der Wortlaut von Art. 123 Abs. 1 AEUV verbietet Überziehungs- und andere Kredite sowie den unmittelbaren Erwerb von Schuldtiteln, und zwar für alle staatlichen Ebenen. Genau genommen ist es der Vertrag über die Arbeitsweise der EU, die Kurzform „EU-Vertrag“ ist im Video vertretbar, besser „EU-Recht“."
+  },
+  {
+   "id": "geld:G22",
+   "claim": "Die Schuldenbremse begrenzt neue Schulden des Bundes grundsätzlich auf 0,35 Prozent der Wirtschaftsleistung. Dazu kommen Ausnahmen, vor allem für Verteidigung, für das Sondervermögen Infrastruktur und für Notlagen, die der Staat nicht selbst verursacht hat.",
+   "number": "0,35 Prozent des BIP",
+   "as_of": "geltendes Recht, Abruf 24.12.2026",
+   "verdict": "korrigiert",
+   "note": "Auch die Länder zusammen dürfen inzwischen 0,35 Prozent (Art. 109 Abs. 3 GG). Eine selbst beschlossene Abschaffung aller Steuern wäre kaum eine Notlage außerhalb der Kontrolle des Staates; das ist eine Einschätzung, kein Urteil. Zum Größenvergleich: 0,35 Prozent sind nur rund 16 Mrd. Euro, das deckt die Lücke von 3,06 Mrd. am Tag gut fünf Tage (eigene Rechnung, BIP rund 4,7 Billionen aus Steuerquote 21,2 Prozent).",
+   "reason": "0,35 Prozent und Notlagenklausel stehen so in Art. 115 Abs. 2 GG. Die Aufzählung der Ausnahmen ist aber unvollständig: Es fehlen das kreditfinanzierte Sondervermögen Infrastruktur und Klimaneutralität bis 500 Mrd. Euro (Art. 143h GG, Schuldenbremse ausdrücklich nicht anwendbar), der Konjunkturanteil sowie Zivilschutz, Nachrichtendienste, IT-Sicherheit und Hilfe für angegriffene Staaten oberhalb von 1 Prozent des BIP. Wer nur 0,35 Prozent (rund 16 Mrd.) nennt, bekommt den Einwand, dass der Bund 2026 allein im Kernhaushalt 98 Mrd. Euro neue Schulden plant. Dass eine selbst beschlossene Steuerabschaffung keine Notlage wäre, ist eine plausible Einschätzung, kein geprüftes Recht."
+  },
+  {
+   "id": "geld:G23",
+   "claim": "Der Bund hat einen gesetzlichen Dispo: 2026 darf er kurzfristige Kassenkredite bis zu 20 Prozent des Haushalts aufnehmen, also rund 105 Milliarden Euro. Das würde den Zeitraum für alle Ebenen zusammen höchstens um etwa fünf Wochen verlängern (eigene Rechnung).",
+   "number": "20 Prozent von 524,5 Mrd., rund 105 Mrd. Euro",
+   "as_of": "Haushaltsjahr 2026",
+   "verdict": "bestätigt",
+   "note": "104,9 Mrd. / 3,06 Mrd. am Tag = 34 Tage, für den Bund allein 79 Tage. Mit Guthaben und Dispo käme man auf 71 bis 100 Tage, also höchstens gut drei Monate. Das setzt voraus, dass Banken einem Staat ohne Steuereinnahmen noch Geld leihen. Weitere 20 Prozent sind nur für Pensionsgeschäfte mit eigenen Bundeswertpapieren erlaubt. Für 2027 gilt ein neues Haushaltsgesetz, dessen Wortlaut nicht geprüft wurde.",
+   "reason": "§ 2 Abs. 10 HG 2026 nennt 20 Prozent des Betrags aus § 1 (524,54 Mrd. Euro), das sind 104,9 Mrd. und bei 3,06 Mrd. am Tag 34 Tage. Offener Punkt geklärt: Der Regierungsentwurf zum HG 2027 (Drucksache 21/7300) enthält dieselben 20 Prozent, bei rund 556 Mrd. Euro wären das etwa 111 Mrd. Euro; den endgültigen Gesetzestext habe ich nicht eingesehen. Die Spanne „71 bis 100 Tage“ in der Notiz ist unten zu hoch angesetzt, mit Kernhaushalten und Tilgungen sind es rund 60 Tage. Fremde Einlagen beim Bund werden auf den Rahmen angerechnet, er ist also nicht voll frei."
+  },
+  {
+   "id": "geld:G24",
+   "claim": "Lohnsteuer und Umsatzsteuer sind grundsätzlich am 10. des Folgemonats fällig. Der nächste große Zahltag dafür wäre Montag, der 11. Januar 2027.",
+   "number": "10. des Monats; nächster Termin 11.01.2027",
+   "as_of": "geltendes Recht, Kalender 2027",
+   "verdict": "korrigiert",
+   "note": "Viele Unternehmen haben bei der Umsatzsteuer eine Dauerfristverlängerung um einen Monat (§ 46 UStDV), kleine Betriebe zahlen vierteljährlich oder jährlich. Die ersten zwei Wochen würde man in den Kassen deshalb wenig merken. Bezüge der Beamten werden dagegen monatlich im Voraus gezahlt (§ 3 Abs. 4 BBesG).",
+   "reason": "§ 18 Abs. 1 UStG, § 41a EStG und § 108 Abs. 3 AO bestätigen den Termin, der 10.01.2027 ist ein Sonntag. „Der erste große Zahltag, der ausfiele“ ist aber falsch: Nach § 8 Abs. 6 EnergieStG ist die Energiesteuer für November und für den 1. bis 18. Dezember schon am 27. Dezember fällig, 2026 ein Sonntag, also am 28.12. Im Dezember 2025 brachte die Energiesteuer 7,4 Mrd. Euro. Deshalb den Satz auf Lohn- und Umsatzsteuer beschränken. Viele Firmen zahlen die Umsatzsteuer dank Dauerfristverlängerung einen Monat später."
+  },
+  {
+   "id": "geld:G25",
+   "claim": "Der Dezember ist der stärkste Steuermonat: Im Dezember 2025 kamen 115,4 Milliarden Euro herein (ohne reine Gemeindesteuern), im November 2026 waren es nur 62,2 Milliarden.",
+   "number": "115,4 Mrd. Euro (Dezember 2025); 62,2 Mrd. Euro (November 2026)",
+   "as_of": "Dezember 2025 und November 2026",
+   "verdict": "bestätigt",
+   "note": "Ohne reine Gemeindesteuern. Dass der Dezember der stärkste Monat ist, folgt aus den vierteljährlichen Vorauszahlungen; einen Vergleich aller zwölf Monate habe ich nicht abgerufen, im Video daher lieber von einem sehr starken Monat sprechen. Die Kassen sind zum Jahreswechsel voller als sonst, die Rechnung in G12 ist also eher großzügig.",
+   "reason": "BMF: 115.418 Mio. Euro im Dezember 2025 und 62.206 Mio. Euro im November 2026. Den fehlenden Monatsvergleich habe ich nachgeholt (BMF-Monatsberichte 2025 und Bundesbank): Januar 66,8, Februar 69,3, März 86,2, April 64,1, Mai 62,8, Juni 98,5, Juli 65,7, August 63,2, September 88,4, Oktober 61,2, November 60,2. Dezember war 2025 also klar der stärkste Monat. Der Anteil von 12,8 Prozent bezieht sich auf 901,9 Mrd. ohne Gemeindesteuern, auf alle Steuern gerechnet wären es 11,7 Prozent."
+  },
+  {
+   "id": "geld:G26",
+   "claim": "Im öffentlichen Dienst arbeiten rund 5,5 Millionen Menschen, das sind etwa 12 Prozent aller Erwerbstätigen. Rund 5,1 Millionen davon sind bei Bund, Ländern und Gemeinden beschäftigt, der Rest bei der Sozialversicherung.",
+   "number": "5.476.100 Beschäftigte",
+   "as_of": "30.06.2025 (Tabelle Stand 01.12.2026)",
+   "verdict": "bestätigt",
+   "note": "1,81 Millionen sind Beamte und Richter, 168.100 Soldaten, 3,49 Millionen Angestellte. An Schulen arbeiten 1.069.600, in kommunalen Kitas 298.000 Menschen. Häufiger Fehler: Die meisten im öffentlichen Dienst sind keine Beamten. Zahlen für 2026 gibt es noch nicht.",
+   "reason": "Destatis-Tabelle (Stand 01.12.2026): 5.476,1 Tsd., davon Länder 2.716,6, Kommunen 1.843,9, Bund 530,6 und Sozialversicherung 385,0 Tsd. am 30.06.2025. Die 12 Prozent stehen in PM 215. Für das Video wichtig: Die 385.000 bei der Sozialversicherung werden aus Beiträgen bezahlt. Der Satz „5,5 Millionen bekämen kein Gehalt mehr“ wäre deshalb falsch."
+  },
+  {
+   "id": "geld:G27",
+   "claim": "Das Personal kostet den Staat rund 36 Milliarden Euro im Monat, einschließlich Pensionen und Sozialversicherung. Bund, Länder und Gemeinden allein zahlen rund 34 Milliarden.",
+   "number": "36,2 Mrd. Euro pro Monat (2025); 36,4 Mrd. Euro (1. Halbjahr 2026)",
+   "as_of": "2025 und 1. Halbjahr 2026, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Rechenweg: Personalausgaben 2025 434,4 Mrd. / 12 = 36,2 Mrd.; Bezüge, Entgelte und Nebenleistungen 329,1 Mrd. / 12 = 27,4 Mrd.; Versorgung 76,3 Mrd. / 12 = 6,4 Mrd. Euro. 1. Halbjahr 2026: 218,4 Mrd. / 6. Nicht durch die 5,5 Millionen teilen, weil die Ausgaben auch Extrahaushalte umfassen und die Personenkreise nicht genau gleich sind.",
+   "reason": "Tabelle 71511-02: Personalausgaben 2025 434,4 Mrd. / 12 = 36,2; Bezüge und Entgelte 329,1 / 12 = 27,4; Versorgung 76,3 und Beihilfen 25,0 Mrd. Erstes Halbjahr 2026: 218,4 / 6 = 36,4 Mrd. In den 36,2 stecken 2,4 Mrd. Euro im Monat für Personal der Sozialversicherung, das aus Beiträgen bezahlt wird. Für die Geschichte „ohne Steuern“ passt daher besser 33,8 Mrd. Euro, davon 25,3 Mrd. für aktive Beschäftigte."
+  },
+  {
+   "id": "geld:G28",
+   "claim": "Dazu kommen 1,43 Millionen Pensionärinnen und Pensionäre mit durchschnittlich 3.576 Euro brutto im Monat sowie 382.000 Hinterbliebene, die ihr Geld ebenfalls aus öffentlichen Kassen bekommen.",
+   "number": "1.427.200 Pensionäre; 3.576 Euro brutto im Monat",
+   "as_of": "Januar 2026",
+   "verdict": "bestätigt",
+   "note": "Pensionen sind etwas anderes als die gesetzliche Rente, die überwiegend aus Beiträgen bezahlt wird. Beide im Video nicht vermischen.",
+   "reason": "Destatis PM 439 vom 16.12.2026 nennt 1.427.200 Pensionierte, 3.576 Euro brutto und 382.000 Hinterbliebene (Januar 2026). Die Zahl kann leicht als Stimmungsmache gegen Beamte wirken und ist für das Video entbehrlich."
+  },
+  {
+   "id": "geld:G29",
+   "claim": "Selbst wenn Bund, Länder und Gemeinden zusätzlich alle Wertpapiere und börsennotierten Aktien verkaufen würden, wäre rechnerisch nach etwa dreieinhalb bis viereinhalb Monaten Schluss (eigene Rechnung).",
+   "number": "rund 141 Tage",
+   "as_of": "Berechnet mit Beständen vom 31.12.2025",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: Guthaben 201,1 + Wertpapiere 127,8 + börsennotierte Aktien 103,8 = 432,7 Mrd. / 3,06 Mrd. am Tag = 141 Tage, ohne Tilgung alter Schulden. Theoretische Obergrenze, weil große Teile in zweckgebundenen Fonds stecken und ein Notverkauf die Kurse drücken würde. Eher Hintergrund für Kommentare als eine Zahl für das Video.",
+   "reason": "Bestände stimmen: Guthaben 201,1 + Wertpapiere 127,8 + börsennotierte Aktien 103,8 = 432,7 Mrd. Euro, geteilt durch 3,06 Mrd. sind das 141 Tage. Diese Zahl unterstellt, dass keine alten Schulden zurückgezahlt werden. Mit den Tilgungen des Bundes und dem Ausgabentempo von 2026 sind es nur 103 Tage. Große Teile sind zweckgebunden. Nicht ins Video nehmen, höchstens als Antwort in den Kommentaren."
+  },
+  {
+   "id": "gebaeude:B00",
+   "claim": "Eigene Einordnung als Modell: STEHEN BLEIBEN zunächst Müllabfuhr, Wasserwerk, Kläranlage, Rundfunk, Rettungswagen, Krankenhausbetrieb und große Flughäfen, weil Gebühren, Beiträge und Entgelte weiter fließen. WACKELN: Rente (rund ein Viertel fehlt), Bus und Bahn (in NRW fehlen gut 60 Prozent), Gericht, Schwimmbad. FALLEN: Schule, Kita, Polizei, Feuerwehr, Gefängnis, Bibliothek, Theater, Grundsicherung, Rathaus, Gemeindestraßen samt Laternen. Die Bundeswehr gehört nicht in die Reihe 'hängt fast ganz an Steuern', weil sie 2026 überwiegend über Kredite finanziert werden darf. Dem Finanzamt geht vor allem die Aufgabe aus.",
+   "number": "",
+   "as_of": "12/2026",
+   "verdict": "korrigiert",
+   "note": "Keine amtliche Rangliste. 'Bleibt stehen' heißt nur, dass das eigene Geld weiter fließt. Mittelbare Folgen stehen in B27 bis B32.",
+   "reason": "Drei Fehler in der Einordnung. (1) Bundeswehr: 25,5 der 108,2 Mrd. Euro stammen 2026 aus dem schuldenfinanzierten Sondervermögen. Dazu sind 57,6 Mrd. Euro für Verteidigung und Sicherheit im Kernhaushalt von der Schuldenbremse ausgenommen (BMF-Sollbericht 2026). (2) Theater steht hier unter 'wackelt', in B26 aber unter 'fällt'. Bei 15,9 Prozent Eigenanteil passt nur 'fällt'. (3) Autobahn, Schiene, Universität und Rathaus fehlen in der Liste. Außerdem stehen die mittelbaren Folgen in B33 bis B36, nicht in B27 bis B32. Es gibt keine amtliche Rangliste, deshalb als Modell kennzeichnen."
+  },
+  {
+   "id": "gebaeude:B01",
+   "claim": "Steuern sind nach der Abgabenordnung Geldleistungen ohne konkrete Gegenleistung. Gebühren, Sozialbeiträge, Rundfunkbeitrag und Eintrittsgelder sind keine Steuern und würden in dem Gedankenspiel zunächst weiter fließen.",
+   "number": "",
+   "as_of": "geltendes Recht 2026",
+   "verdict": "bestätigt",
+   "note": "Häufiges Missverständnis: Auf dem Lohnzettel stehen Steuern und Sozialbeiträge. Ohne Steuern verschwinden nur die Steuern, nicht die Beiträge für Rente, Krankenkasse, Pflege und Arbeitslosigkeit.",
+   "reason": "Wortlaut von § 3 Abs. 1 AO gelesen, er trägt die Aussage. 'Zunächst' ergänzen, weil ein Teil der Sozialbeiträge auf Gehälter gezahlt wird, die der Staat aus Steuern bezahlt (B35). Zölle zählen nach § 3 Abs. 3 AO ebenfalls zu den Steuern."
+  },
+  {
+   "id": "gebaeude:B02",
+   "claim": "Müll- und Abwassergebühren dürfen Kommunen nur für die Leistung verwenden, für die sie erhoben werden, und sie dürfen höchstens die tatsächlichen Kosten decken. In Nordrhein-Westfalen sollen sie die Kosten in der Regel auch wirklich decken.",
+   "number": "in der Regel kostendeckend",
+   "as_of": "KAG NRW, Fassung 01.01.2024",
+   "verdict": "korrigiert",
+   "note": "Kommunalabgaben sind Landesrecht. Das Kostendeckungsprinzip gilt laut Finanzreport allgemein, die Soll-Vorschrift zur vollen Deckung ist hier nur für NRW belegt. Verpackungsmüll bezahlen die Hersteller über die dualen Systeme.",
+   "reason": "§ 6 KAG NRW und Finanzreport 2025, Kapitel 4.2.4, bestätigen das Kostendeckungsprinzip für kommunale Gebühren. Für Trinkwasser gilt es nicht allgemein, weil dort oft privatrechtliche Entgelte erhoben werden (das KAG lässt sie ausdrücklich zu). Laut KfW-Kommunalpanel 2026 führten Wasserbeteiligungen 2025 in 27 Prozent der betroffenen Kommunen Gewinne an den Haushalt ab. Wasser deshalb aus dem Satz streichen."
+  },
+  {
+   "id": "gebaeude:B03",
+   "claim": "Beteiligungen für Energie, Wasser und Abfall brauchten 2025 nur in sehr wenigen Kommunen Geld aus dem Haushalt (3, 8 und 7 Prozent). 51 Prozent der Kommunen mit Energiebeteiligung bekamen sogar Gewinn abgeführt, beim Abfall 16 Prozent. Bei Sport, Nahverkehr und Kultur musste die Mehrheit Verluste ausgleichen.",
+   "number": "51 % (Energie) und 16 % (Abfall) mit Gewinnabführung",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Befragung von Kommunen mit mehr als 2.000 Einwohnern, die Beteiligungen im jeweiligen Bereich haben. Stadtwerke stützen mit Energiegewinnen oft Bus und Schwimmbad (Querverbund).",
+   "reason": "Grafik 5.2 und Text im Original geprüft: Verlustabdeckung Sport 60, ÖPNV 52, Kultur 61 Prozent. Es sind Anteile der Kommunen mit einer Beteiligung im jeweiligen Bereich, keine Geldbeträge."
+  },
+  {
+   "id": "gebaeude:B04",
+   "claim": "Ein durchschnittlicher Haushalt zahlt für Trinkwasser rund 298 Euro im Jahr (Stand 01.01.2025, häufigster Tariftyp).",
+   "number": "298,38 Euro pro Haushalt und Jahr",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Gilt für Tarifgebiete mit Kubikmeter- und Grundentgelt, in denen rund 81,9 Millionen Menschen angeschlossen sind. Abwasser kommt hinzu: im häufigsten Tariftyp 2,71 Euro je Kubikmeter plus Niederschlagswasser.",
+   "reason": "Die Destatis-Tabelle nennt für 2025 genau 2,06 Euro je Kubikmeter, 107,43 Euro Grundentgelt und 298,38 Euro Kosten bei 81.862.517 angeschlossenen Menschen. Regional stark verschieden, zum Beispiel Berlin 158,65 Euro und NRW 360,00 Euro."
+  },
+  {
+   "id": "gebaeude:B05",
+   "claim": "ARD, ZDF und Deutschlandradio leben nicht von Steuern, sondern vor allem vom Rundfunkbeitrag. Er brachte 2025 rund 8,72 Milliarden Euro ein. Derzeit sind es 18,36 Euro im Monat je Wohnung (Stand 24.12.2026).",
+   "number": "8,72 Mrd. Euro; 18,36 Euro pro Monat",
+   "as_of": "2025 (Erträge), Urteil vom 18.07.2018",
+   "verdict": "bestätigt",
+   "note": "Die KEF empfiehlt 18,64 Euro ab 2027. Einen Beschluss aller Länder habe ich bis 24.12.2026 nicht gefunden, deshalb vorsichtig formulieren.",
+   "reason": "Der Jahresbericht 2025 des Beitragsservice nennt 8.719.922.074,37 Euro. Das Bundesverfassungsgericht hat 2018 ausdrücklich gesagt: keine Steuer, sondern Beitrag. Achtung Aktualität: Am 16.12.2026 hat der Landtag von Sachsen-Anhalt mit 43 zu 39 Stimmen die Landesregierung aufgefordert, die Rundfunkverträge zu kündigen. Einen Beschluss zu 18,64 Euro ab 2027 habe ich nicht gefunden. Vor dem Hochladen erneut prüfen."
+  },
+  {
+   "id": "gebaeude:B06",
+   "claim": "Den laufenden Betrieb der Krankenhäuser bezahlen vor allem die Krankenkassen, für Investitionen sind die Länder zuständig. Die gesetzlichen Kassen gaben 2025 rund 111,4 Milliarden Euro für Krankenhäuser aus, die Länder 2024 rund 4,2 Milliarden Euro für Investitionen.",
+   "number": "111,4 Mrd. Euro (Kassen 2025) zu 4,2 Mrd. Euro (Länder 2024)",
+   "as_of": "2024/2025",
+   "verdict": "bestätigt",
+   "note": "Steuergeld steckt trotzdem darin: 40 Prozent der Kommunen mit Gesundheitsbeteiligungen mussten 2025 Verluste ausgleichen (KfW-Kommunalpanel 2026).",
+   "reason": "GKV-Tabelle: 111.427 Mio. Euro (2025). BMG-Seite: 4,2 Mrd. Euro der Länder (2024). Unterschiedliche Jahre nennen. 'Vor allem' ergänzen, weil auch private Versicherungen und die steuerfinanzierte Beihilfe für Beamte zahlen."
+  },
+  {
+   "id": "gebaeude:B07",
+   "claim": "Die gesetzlichen Krankenkassen leben fast ganz von Beiträgen. Aus dem Bundeshaushalt kamen 2025 rund 15,9 von 350,3 Milliarden Euro Einnahmen des Gesundheitsfonds, also etwa 4,5 Prozent.",
+   "number": "rund 4,5 % (15,9 Mrd. Euro)",
+   "as_of": "2025, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Prozentwert selbst berechnet. In der Tabelle ergeben Beiträge und Bundeszuschüsse zusammen geringfügig mehr als die Gesamteinnahmen, deshalb nur gerundet verwenden.",
+   "reason": "Tabelle geprüft: Bundeszuschüsse 15.889 Mio., Einnahmen 350.334 Mio. Euro, das ergibt 4,54 Prozent. Vorläufige Werte. Beiträge, die der Staat selbst zahlt (für seine Beschäftigten und für Menschen in Grundsicherung), stecken zusätzlich in den Beitragseinnahmen."
+  },
+  {
+   "id": "gebaeude:B08",
+   "claim": "Die gesetzlichen Krankenkassen zahlten 2025 rund sieben Milliarden Euro für Rettungsfahrten. Schon 2018 stellte der Bundesrechnungshof fest, dass sie faktisch die Gesamtkosten des Rettungsdienstes tragen.",
+   "number": "rund 7 Mrd. Euro; knapp 8,1 Mio. Fahrten (2024)",
+   "as_of": "2025 (Fahrten 2024)",
+   "verdict": "korrigiert",
+   "note": "Gute Überraschung im Bild: Der Rettungswagen fährt noch, das Löschfahrzeug daneben hat kein Geld mehr. Notruf und Leitstelle hängen oft an der Feuerwehr, die Trennung ist in der Praxis nicht so sauber.",
+   "reason": "7.027,45 Mio. Euro (2025) und 8.092.790 Fahrten (2024) stehen in Drucksache 21/7027. Der Befund des Bundesrechnungshofs stammt aber aus einem Bericht vom August 2018 und darf nicht wie eine Aussage zu 2025 klingen. Laut derselben Drucksache kennt die Bundesregierung die tatsächlichen Kosten nicht, und Kassen können ihre Zahlung über Festbeträge begrenzen."
+  },
+  {
+   "id": "gebaeude:B09",
+   "claim": "In einer EU-weiten Befragung deckten alle 17 Flughäfen mit mehr als drei Millionen Fluggästen im Schnitt ihre Betriebskosten ohne Beihilfen. Von 14 befragten deutschen Regionalflughäfen schafften das neun nicht (ohne die Jahre 2020 und 2021).",
+   "number": "9 von 14 deutschen Regionalflughäfen im Minus",
+   "as_of": "Durchschnitt 2014 bis 2024 ohne 2020 und 2021",
+   "verdict": "bestätigt",
+   "note": "Die 17 großen Flughäfen liegen in der EU, nicht alle in Deutschland. Betriebskosten sind ohne Investitionen gerechnet. Zoll und Bundespolizei am Flughafen zahlt der Staat.",
+   "reason": "DIW Wochenbericht 49/2026 bestätigt beide Zahlen. Mit den Corona-Jahren sind es zehn von 14, das ist auch die Schlagzeile des DIW. Die Stichprobe ist laut DIW nicht repräsentativ. Es geht um EBITDA, also ohne Abschreibungen und Investitionen."
+  },
+  {
+   "id": "gebaeude:B10",
+   "claim": "Von 422,6 Milliarden Euro Einnahmen der Rentenversicherung kamen 2025 rund 97,8 Milliarden aus Bundeszuschüssen, etwa 23 Prozent. Mit den Beiträgen des Bundes für Kindererziehungszeiten sind es 117 Milliarden, etwa 28 Prozent.",
+   "number": "23 % (mit Kindererziehungszeiten 28 %)",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Prozentwerte selbst berechnet. Die Rente fiele also nicht auf null: Rund drei Viertel kommen aus Beiträgen. Wer 'Die Rente wird aus Steuern bezahlt' sagt, liegt falsch.",
+   "reason": "Abschnitt 6.1 der Drucksache 21/9300 nennt alle drei Beträge. Nachgerechnet 23,1 und 27,7 Prozent. Vorabfassung."
+  },
+  {
+   "id": "gebaeude:B11",
+   "claim": "Ende 2026 liegen geschätzt noch 31 Milliarden Euro in der Rücklage der Rentenversicherung, knapp eine Monatsausgabe. Fielen die Bundesmittel weg, wäre sie rechnerisch nach rund drei Monaten leer (eigene Rechnung).",
+   "number": "31,0 Mrd. Euro = 0,99 Monatsausgaben; gut 3 Monate",
+   "as_of": "Schätzung für Ende 2026",
+   "verdict": "korrigiert",
+   "note": "Die drei Monate sind eine eigene Rechnung: 31,0 geteilt durch ein Zwölftel von 97,6 plus 19,7 Milliarden Euro, ohne das ohnehin geplante Defizit. Reicht das Geld nicht, müsste laut § 214 SGB VI der Bund einspringen, der ohne Steuern selbst kein Geld hätte.",
+   "reason": "31,01 Mrd. Euro und 0,99 Monatsausgaben bestätigt. 'Gut drei Monate' ist zu optimistisch: Mit den Werten für 2026 und ohne Defizit ergeben sich 3,2 Monate. Für 2027 plant der Bericht aber ohnehin ein Minus von 21,9 Mrd. Euro. Mit den Bundesmitteln 2027 (98,7 plus 19,6 Mrd.) und diesem Minus sind es nur rund 2,7 Monate. Die Bundesgarantie steht in § 214 SGB VI."
+  },
+  {
+   "id": "gebaeude:B12",
+   "claim": "Eine öffentliche Schule kostet im Schnitt 10.500 Euro je Schülerin und Schüler im Jahr. Drei Viertel davon sind Personalkosten (2024, vorläufig).",
+   "number": "10.500 Euro pro Schüler und Jahr",
+   "as_of": "2024, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Bei rund 190 Schultagen sind das etwa 55 Euro pro Schultag (eigene Rechnung, Zahl der Schultage angenommen). Öffentliche Schulen erheben kein Schulgeld, das Geld kommt von Ländern und Kommunen.",
+   "reason": "Destatis PM 082/2026: 10.500 Euro, allgemeinbildende Schulen 11.300 Euro, Personal 7.900 Euro (75 Prozent). Die 55 Euro pro Schultag sind mit angenommenen 190 Schultagen nur eine Überschlagsrechnung."
+  },
+  {
+   "id": "gebaeude:B13",
+   "claim": "Die öffentliche Hand gab 2024 für Kindertagesbetreuung 52,4 Milliarden Euro aus. Dem standen nur rund 2,6 Milliarden Euro Einnahmen gegenüber, etwa 5 Prozent, unter anderem aus Gebühren.",
+   "number": "52,4 Mrd. Euro, davon rund 5 % durch Einnahmen gedeckt",
+   "as_of": "2024",
+   "verdict": "korrigiert",
+   "note": "Bei Kitas in freier Trägerschaft lag der private Anteil 2022 höher, bei 20 Prozent, einschließlich Essensgeld und Eigenmitteln der Träger.",
+   "reason": "Beträge bestätigt (2,6 von 52,4 sind 4,96 Prozent). 'Vor allem Gebühren' steht nicht in der Quelle. Destatis schreibt 'unter anderem aus Gebühren und Teilnahmebeiträgen', und das für die gesamte Kinder- und Jugendhilfe. Elternbeiträge, die direkt an freie Träger gehen, sind vermutlich nicht enthalten. Also nicht sagen, Eltern zahlten nur 5 Prozent."
+  },
+  {
+   "id": "gebaeude:B14",
+   "claim": "Kitas in freier Trägerschaft gaben 2022 im Schnitt 12.300 Euro je Kind aus, für unter Dreijährige 18.600 Euro.",
+   "number": "12.300 Euro pro Kind und Jahr",
+   "as_of": "2022",
+   "verdict": "bestätigt",
+   "note": "Gilt nur für freie Träger, zum Beispiel Kirchen und Vereine. Nicht mit den Schulkosten vermischen, weil Jahr und Abgrenzung anders sind.",
+   "reason": "Destatis PM 248/2024 bestätigt beide Werte. Das Jahr 2022 muss genannt werden, und im Durchschnitt sind auch Hortkinder enthalten (8.100 Euro)."
+  },
+  {
+   "id": "gebaeude:B15",
+   "claim": "Der Staat gab 2024 rund 32,6 Milliarden Euro für die Polizei aus, das sind rund 390 Euro pro Kopf oder gut ein Euro am Tag.",
+   "number": "32,6 Mrd. Euro; rund 390 Euro pro Kopf",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "Pro-Kopf-Wert selbst berechnet mit 83,5 Millionen Einwohnern. Es gibt keine nennenswerte Gebührenfinanzierung, bezahlt wird aus Länder- und Bundeshaushalt. Datenstand Eurostat 21.10.2026.",
+   "reason": "Eurostat-Schnittstelle selbst abgefragt: GF0301 = 32.589 Mio. Euro (2024, vorläufig), Bevölkerung 83.516.593. Ergibt 390,21 Euro im Jahr und 1,07 Euro am Tag."
+  },
+  {
+   "id": "gebaeude:B16",
+   "claim": "Rund 1,01 Millionen Menschen gehören zu Freiwilligen Feuerwehren, nur knapp 36.000 zu Berufsfeuerwehren (Ende 2022). Rund 94 Prozent aller Einsatzkräfte sind also bei Freiwilligen Feuerwehren.",
+   "number": "1.014.953 Freiwillige zu 35.754 Berufsfeuerwehrleuten",
+   "as_of": "31.12.2022",
+   "verdict": "bestätigt",
+   "note": "Neuere bundesweite Zahlen habe ich nicht gefunden. Überraschung: Die Leute kämen ohne Steuern womöglich noch, aber Fahrzeuge, Gerätehaus und Sprit bezahlt die Gemeinde. Eine eigene Quelle für die Kostenverteilung fehlt.",
+   "reason": "DFV-Statistik: 1.014.953 Freiwillige, 35.754 Berufs-, 33.616 Werkfeuerwehr, das ergibt 93,6 Prozent. Neuere bundesweite Zahlen habe ich nicht gefunden. Besser 'bei Freiwilligen Feuerwehren' statt 'Freiwillige' sagen, weil dort auch einzelne hauptamtliche Kräfte arbeiten können."
+  },
+  {
+   "id": "gebaeude:B17",
+   "claim": "Für Brandschutz im weiten Sinn gab der Staat 2024 rund 13,7 Milliarden Euro aus, rund 164 Euro pro Kopf. Darin steckt mehr als die Feuerwehr.",
+   "number": "13,7 Mrd. Euro; rund 164 Euro pro Kopf",
+   "as_of": "2024",
+   "verdict": "korrigiert",
+   "note": "Pro-Kopf-Wert selbst berechnet. Unklar ist, ob auch Teile des gebührenfinanzierten Rettungsdienstes oder des Katastrophenschutzes darin stecken. Lieber die Zahl der Freiwilligen verwenden.",
+   "reason": "Zahl bestätigt: GF0302 = 13.735 Mio. Euro (vorläufig), 164,46 Euro pro Kopf. Nach der Eurostat-Beschreibung umfasst der Posten aber auch Zivilschutzdienste wie Bergrettung, Strandaufsicht und Evakuierung bei Hochwasser. Diese Beschreibung habe ich nur im Suchauszug gelesen. Nicht als 'Kosten der Feuerwehr' ausgeben, am besten im Video weglassen."
+  },
+  {
+   "id": "gebaeude:B18",
+   "claim": "Ein Gefangener kostet in Nordrhein-Westfalen 215,17 Euro pro Tag (2025, mit Baukosten).",
+   "number": "215,17 Euro pro Tag",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Mit Baukosten, nur NRW. Bayern liegt 2025 bei 159,70 Euro ohne und rund 193 Euro mit Bau- und Investitionskosten. Der Anteil von 5 Prozent ist selbst berechnet (53,76 von 1.130,02 Millionen Euro).",
+   "reason": "Tabelle der Justiz NRW geprüft, der letzte Wert gehört zu 2025. Einnahmen 53,76 von 1.130,02 Mio. Euro ergeben 4,8 Prozent. Fehler in der Notiz: Die bayerischen Werte (159,70 Euro ohne, 192,95 Euro mit Investitionen) gelten für 2024, nicht für 2025 (Landtagsdrucksache 19/12406)."
+  },
+  {
+   "id": "gebaeude:B19",
+   "claim": "In Bayern nahmen Gerichte und Staatsanwaltschaften 2024 rund 1,22 Milliarden Euro ein und gaben 1,86 Milliarden Euro aus. Gebühren, Geldstrafen und andere Einnahmen deckten damit rund 65 Prozent, die Gebühren allein rund 55 Prozent.",
+   "number": "rund 65 %",
+   "as_of": "2024",
+   "verdict": "korrigiert",
+   "note": "Prozentwert selbst berechnet, gilt nur für Bayern. Pensionen und zentral gebuchte Ausgaben sind nicht enthalten. Bezieht man Ministerium, zentrale Ausgaben und Gefängnisse ein, deckt der Justizetat rund 40 Prozent.",
+   "reason": "Kapitel 04 04: Ist-Einnahmen 1.218,6 Mio., Ist-Ausgaben 1.861,7 Mio. Euro, das sind 65,5 Prozent. In den Einnahmen stecken aber 181,0 Mio. Euro Geldstrafen und Geldbußen sowie 12,3 Mio. Euro eingezogenes Vermögen. 'Deckten sich selbst' klingt sonst nach reinen Gebühren. Gilt nur für Bayern und wohl ohne zentral gebuchte Kosten wie Pensionen."
+  },
+  {
+   "id": "gebaeude:B20",
+   "claim": "In Nordrhein-Westfalen deckten Fahrgeld und andere Erlöse 2024 nur gut ein Drittel der Kosten des Nahverkehrs, in Rheinland-Pfalz deckten Fahrgelder 27 Prozent.",
+   "number": "rund 35 % (NRW), 27 % (Rheinland-Pfalz)",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "Keine bundesweite Zahl. Laut Bericht liegt Rheinland-Pfalz deutlich unter dem Bundesdurchschnitt. Städtische Betriebe können viel höher liegen, Frankfurt nennt für die VGF rund 70 Prozent. Zweite Quelle: zfk.de/mobilitaet/oepnv/so-teuer-waere-ein-attraktiver-nahverkehr-in-rheinland-pfalz",
+   "reason": "ZfK: 2,47 von 7,09 Mrd. Euro sind 34,8 Prozent. Der dort genannte Finanzierungsbedarf von 4,48 Mrd. Euro sind 63 Prozent, also 'gut 60 Prozent' statt 'zwei Drittel'. Die 27 Prozent für Rheinland-Pfalz stehen auch direkt beim VDV. Weitere VDV-Werte: Schleswig-Holstein 30 Prozent, Mecklenburg-Vorpommern 21 Prozent. NRW ist nur über die Fachpresse belegt, ein Bundeswert fehlt, Auftraggeber ist der Branchenverband."
+  },
+  {
+   "id": "gebaeude:B21",
+   "claim": "Der Bund investierte 2025 rechnerisch 222 Euro pro Einwohner in das Schienennetz (Branchenverband Allianz pro Schiene). 2026 kommt der größte Teil dieses Geldes aus Schulden, nicht aus Steuern.",
+   "number": "222 Euro pro Kopf",
+   "as_of": "2025",
+   "verdict": "korrigiert",
+   "note": "Zahl eines Branchenverbands. Nur Investitionen des Bundes in sein eigenes Netz, ein großer Teil kommt inzwischen aus dem schuldenfinanzierten Sondervermögen.",
+   "reason": "222 Euro bestätigt, dpa-Berichte nennen 198 Euro für 2024. Das Bild 'Schiene fällt ohne Steuern' ist aber schwach belegt: 2026 sind 16,3 Mrd. Euro für die Erhaltung der Schienenwege im Sondervermögen eingeplant, im Kernhaushalt nur 2,69 Mrd. Euro, und dort wird 2027 ein großer Teil aus der Lkw-Maut gedeckt (hib 651/2026). Besser weglassen oder als schuldenfinanziert zeigen."
+  },
+  {
+   "id": "gebaeude:B22",
+   "claim": "Die Lkw-Maut soll 2026 rund 13,5 Milliarden Euro bringen. Etwa die Hälfte davon ist gesetzlich für Autobahnen und Bundesstraßen reserviert, der Rest geht überwiegend in die Schiene. Die Autobahn GmbH bekommt aus dem Bundeshaushalt rund 6,3 Milliarden Euro.",
+   "number": "13,48 Mrd. Euro Maut; 6,3 Mrd. Euro Autobahn GmbH",
+   "as_of": "Haushalt 2026 (Soll), Netzlänge 01.01.2026",
+   "verdict": "korrigiert",
+   "note": "6,3 Milliarden sind selbst addiert (4,26 Investitionen plus 2,04 Betrieb und Verwaltung), Geld aus dem Sondervermögen kommt hinzu. Aus der Maut werden auch Bundesstraßen und Schiene bezahlt. Rechnerisch rund 475.000 Euro je Autobahnkilometer. Die Autobahn könnte also eher weiterlaufen als die Straße vor der Haustür.",
+   "reason": "13,48 Mrd. Euro Maut und 4,26 plus rund 2,04 Mrd. Euro stehen in hib 651/2026, die Netzlänge von 13.259 km in der Längenstatistik 2026. Ohne die Zweckbindung führt der Vergleich in die Irre: Nach § 11 Abs. 3 BFStrMG ist nur die Hälfte des dem Bund zustehenden Aufkommens für Bundesfernstraßen gebunden, das liegt etwa in Höhe des Bedarfs der Autobahn GmbH und nicht beim Doppelten. Hinzu kommen 3,25 Mrd. Euro aus dem Sondervermögen für Brücken und Tunnel."
+  },
+  {
+   "id": "gebaeude:B23",
+   "claim": "Das kommunale Straßennetz ist knapp 714.000 Kilometer lang. Schon heute beziffern die Kommunen ihren Investitionsrückstand bei Straßen und Verkehr auf rund 53,7 Milliarden Euro, bei Schulen auf 68,9 und insgesamt auf 231,2 Milliarden Euro.",
+   "number": "714.000 km; 53,7 Mrd. Euro Rückstand",
+   "as_of": "Netz 2023, Rückstand 2026",
+   "verdict": "bestätigt",
+   "note": "Der Rückstand ist eine Einschätzung der befragten Kommunen, kein gemessener Schaden. Der Verkehrsposten umfasst mehr als reine Fahrbahnen. Kfz- und Energiesteuer sind Steuern und fielen ebenfalls weg.",
+   "reason": "Alle drei Beträge im KfW-Kommunalpanel 2026 gefunden, die 714.000 km stammen aus der Difu-Studie 2023. Es sind Einschätzungen der Kämmereien, deshalb 'beziffern' statt 'fehlen'."
+  },
+  {
+   "id": "gebaeude:B24",
+   "claim": "Straßenlaternen haben keinen zahlenden Kunden, sie werden aus öffentlichen Kassen bezahlt. (Ohne Zahl erzählen.)",
+   "number": "484 Mio. Euro; knapp 6 Euro pro Kopf",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "Vermutlich zu niedrig, weil viele Laternen über Stadtwerke laufen. Pro-Kopf-Wert selbst berechnet. Oft genannt werden rund 9 Millionen Leuchten (PwC 2015), das ist veraltet. Für das Video genügt: Laternen haben keinen zahlenden Kunden.",
+   "reason": "Eurostat GF0604 nennt für 2024 tatsächlich 484 Mio. Euro (vorläufig), also 5,80 Euro pro Kopf. Als Gesamtkosten taugt der Wert nicht, weil Beleuchtung, die über Stadtwerke läuft, darin fehlen dürfte. Eine aktuelle zweite Quelle habe ich nicht gefunden. Zahl nicht auf den Bildschirm nehmen."
+  },
+  {
+   "id": "gebaeude:B25",
+   "claim": "Schwimmbäder decken nur einen kleinen Teil ihrer Kosten selbst, laut einer älteren Schätzung rund 30 Prozent. In Berlin kamen 2025 auf jeden Besuch rund 14 Euro Zuschuss für den Betrieb.",
+   "number": "rund 30 % Kostendeckung; Berlin rund 12 Euro Zuschuss je Besuch",
+   "as_of": "2015/2017 (bundesweit), 2024 (Berlin)",
+   "verdict": "korrigiert",
+   "note": "Der bundesweite Wert ist alt, der Berliner Wert ist selbst berechnet und schließt Schulen und Vereine ein. Berliner Quelle: berlinerbaeder.de, 2024_Geschaeftsbericht_BBB.pdf",
+   "reason": "KfW 2017 (Daten von 2015) bestätigt rund 30 Prozent und 5 bis 10 Euro. Die Berliner Werte für 2024 stimmen (15,405 Mio. Erlös, 74,082 Mio. Zuschuss, 6,2 Mio. Besuche, 11,95 Euro). Es gibt aber schon den Bericht 2025: 13,7 Mio. Euro Schwimmbad-Erlöse, 75,0 Mio. Euro Zuschuss, 5,4 Mio. Besuche, also 13,90 Euro je Besuch. Energie- und Bauzuschüsse kommen dazu, Schulen und Vereine sind bei den Besuchen enthalten."
+  },
+  {
+   "id": "gebaeude:B26",
+   "claim": "Öffentliche Theater nahmen in der Spielzeit 2023/24 nur rund 16 Prozent ihrer Ausgaben selbst ein. Jeder Besuch wurde im Schnitt mit 191 Euro bezuschusst.",
+   "number": "191,27 Euro Zuschuss je Besuch; 15,9 % Eigenanteil",
+   "as_of": "Spielzeit 2023/24",
+   "verdict": "bestätigt",
+   "note": "Gilt für öffentlich getragene Theater, nicht für Privattheater oder Musicalhäuser. 2018/19 waren es 141 Euro.",
+   "reason": "Originalseite des Musikinformationszentrums (Stand Mai 2026) gelesen: 15,9 Prozent, 191,27 Euro, 2018/19 141,15 Euro. Mit dieser Zahl gehört das Theater zu 'fällt', nicht zu 'wackelt' wie in B00."
+  },
+  {
+   "id": "gebaeude:B27",
+   "claim": "Öffentliche Bibliotheken gaben 2024 rund 1,2 Milliarden Euro aus. Rund 91 Prozent kamen vom Träger, nur gut 5 Prozent aus eigenen Einnahmen. Bei 110,6 Millionen Besuchen kostet ein Besuch rund 11 Euro.",
+   "number": "88 % vom Träger; rund 11 Euro je Besuch",
+   "as_of": "2023",
+   "verdict": "korrigiert",
+   "note": "Anteile selbst berechnet. Träger sind überwiegend Kommunen, aber auch Kirchen. Die Teilnahme an der Statistik ist freiwillig.",
+   "reason": "Die Werte für 2023 stimmen (87,6 und 5,7 Prozent, 10,97 Euro), sind aber überholt. Die Gesamtstatistik 2024 nennt 1.198,5 Mio. Euro Ausgaben, 1.086,7 Mio. vom Träger, 65,5 Mio. eigene Einnahmen und 110.594.380 Besuche, das sind 90,7 und 5,5 Prozent sowie 10,84 Euro. Teilnahme freiwillig, Träger sind auch Kirchen."
+  },
+  {
+   "id": "gebaeude:B28",
+   "claim": "Hochschulen gaben 2024 rund 79,2 Milliarden Euro aus und nahmen 55 Prozent davon selbst ein. Rund 95 Prozent der Einnahmen aus wirtschaftlicher Tätigkeit und Vermögen stammen aber aus den medizinischen Einrichtungen, vor allem der Krankenbehandlung.",
+   "number": "75,2 Mrd. Euro; 55 % eigenfinanziert",
+   "as_of": "2023",
+   "verdict": "korrigiert",
+   "note": "Nicht als '55 Prozent ohne Steuern' erzählen. Auch Drittmittel sind großteils Steuergeld: Von 10,7 Milliarden Euro kamen 3,3 vom Bund und 3,2 von der Deutschen Forschungsgemeinschaft, nur 1,54 aus der Wirtschaft.",
+   "reason": "Die Werte für 2023 stimmen, es gibt aber neuere: Destatis PM 106 vom 26.03.2026 nennt 79,2 Mrd. Ausgaben, 43,5 Mrd. Einnahmen, weiter 55 Prozent und 95 statt 94 Prozent. Drittmittel 2024: 10,7 Mrd., davon Bund 3,4, DFG 3,2 und Wirtschaft 1,7 Mrd. Euro. Die Warnung, nicht '55 Prozent ohne Steuern' zu sagen, bleibt richtig."
+  },
+  {
+   "id": "gebaeude:B29",
+   "claim": "Für Verteidigung sind 2026 rund 108 Milliarden Euro eingeplant, knapp 300 Millionen Euro am Tag. Der größte Teil darf inzwischen über Kredite finanziert werden, die Bundeswehr hängt also nicht nur an Steuern.",
+   "number": "108,2 Mrd. Euro (2026); 139,4 Mrd. Euro (2027)",
+   "as_of": "2026/2027, zweite Beratung am 25.11.2026",
+   "verdict": "korrigiert",
+   "note": "Tageswerte selbst berechnet. Darin steckt das Sondervermögen, also Schulden: 25,5 Milliarden Euro 2026 und 29,6 Milliarden Euro 2027.",
+   "reason": "Beträge und Tageswerte stimmen (82,7 plus 25,5 Mrd. ergeben 296 Mio. am Tag, 2027 139,4 Mrd. ergeben 382 Mio. am Tag). Falsch sind die Einordnung 'fällt' und die Notiz, nur das Sondervermögen seien Schulden: 2026 sind zusätzlich 57,6 Mrd. Euro für Verteidigung und Sicherheit im Kernhaushalt von der Schuldenbremse ausgenommen. Zusammen bis zu 83 Mrd. Euro, wobei darin auch Posten wie Ukraine-Hilfe und Nachrichtendienste stecken. Im Video besser ganz weglassen."
+  },
+  {
+   "id": "gebaeude:B30",
+   "claim": "Das Bürgergeld heißt seit dem 1. Juli 2026 Grundsicherungsgeld. Für die Grundsicherung für Arbeitsuchende plant der Bund 2026 rund 51 Milliarden Euro ein.",
+   "number": "51,02 Mrd. Euro",
+   "as_of": "Haushalt 2026 (Soll)",
+   "verdict": "bestätigt",
+   "note": "Im Video den neuen Namen verwenden oder 'früher Bürgergeld' sagen. Nicht verwechseln mit dem Arbeitslosengeld, das aus Beiträgen kommt. Die Kommunen tragen einen Teil der Wohnkosten zusätzlich.",
+   "reason": "hib 653/2026: 51,02 Mrd. Euro, davon 28,05 Mrd. Grundsicherungsgeld und 13 Mrd. Beteiligung an Wohnkosten. Die Umbenennung bestätigt die Bundesagentur für Arbeit. Es ist ein Planwert (Soll), kein Ist."
+  },
+  {
+   "id": "gebaeude:B31",
+   "claim": "In den deutschen Finanzämtern arbeiten umgerechnet rund 97.000 Vollzeitkräfte (2024). Ohne neue Steuern ginge ihnen nach und nach die Aufgabe aus.",
+   "number": "96.901 Vollzeitäquivalente",
+   "as_of": "2024",
+   "verdict": "korrigiert",
+   "note": "Dazu kommen rund 10.000 Kräfte in anderen Bereichen der Steuerverwaltung der Länder. Das Finanzamt eignet sich als erstes Gebäude, das zumacht.",
+   "reason": "96.900,97 Vollzeitäquivalente in Drucksache 21/2452 bestätigt. 'Sofort nichts mehr zu tun' ist falsch: Steuern für vergangene Jahre müssen weiter festgesetzt, eingezogen oder erstattet werden. Die Festsetzungsfrist beträgt nach § 169 AO in der Regel vier Jahre, bei Hinterziehung zehn. Eine Szene, in der das Finanzamt als erstes schließt, wäre leicht angreifbar."
+  },
+  {
+   "id": "gebaeude:B32",
+   "claim": "2024 kamen 35 Prozent der kommunalen Einnahmen aus Steuern und 41 Prozent aus Zuweisungen von Bund und Ländern, die sich selbst überwiegend aus Steuern finanzieren. Nur 14 Prozent waren Gebühren und andere Entgelte.",
+   "number": "35 % Steuern, 41 % Zuweisungen, 14 % Gebühren",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "Ohne Stadtstaaten. Rund drei Viertel des Geldes hängen also direkt oder indirekt an Steuern. Schon mit Steuern machten die Kommunen 2025 ein Rekorddefizit von 31,9 Milliarden Euro (Destatis).",
+   "reason": "Abbildung 10 im Finanzreport: 35,1, 40,9 und 14,0 Prozent. Das Rekorddefizit von 31,9 Mrd. Euro für 2025 bestätigt Destatis PM 114/2026 (vorläufig, ohne Stadtstaaten)."
+  },
+  {
+   "id": "gebaeude:B33",
+   "claim": "Nur 9 Prozent der Krankenhäuser können ihre laufenden Kosten unbegrenzt aus vorhandenem Geld decken. Bei den übrigen reicht es im mittleren Fall sechs Wochen (Umfrage, Anfang 2026).",
+   "number": "6 Wochen (Median)",
+   "as_of": "1. Quartal 2026",
+   "verdict": "bestätigt",
+   "note": "Gilt für den Fall, dass gar kein Geld mehr hereinkommt. Solange die Kassen zahlen, läuft der Betrieb weiter. Als Satz geeignet: 'Fällt auch die Krankenkasse aus, ist im Schnitt nach sechs Wochen Schluss.'",
+   "reason": "DKI-Konjunkturbarometer Q1/2026 (Stand 4. Mai 2026) bestätigt 9 Prozent und den Median von 6 Wochen. Es ist eine Befragung. 'Im Schnitt' ist ungenau, besser 'im mittleren Fall' oder 'bei der Hälfte höchstens sechs Wochen'. Gilt nur, wenn gar kein Geld mehr hereinkommt."
+  },
+  {
+   "id": "gebaeude:B34",
+   "claim": "Die eigenen Reserven der gesetzlichen Krankenkassen betrugen Ende September 2026 rund 8,3 Milliarden Euro, das sind 0,27 Monatsausgaben oder rechnerisch rund acht Tage.",
+   "number": "0,18 Monatsausgaben, gut 5 Tage",
+   "as_of": "Ende 2025, vorläufig",
+   "verdict": "korrigiert",
+   "note": "Tage selbst berechnet. Der Gesundheitsfonds hat eine eigene Reserve, die hier nicht enthalten ist.",
+   "reason": "5,1 Mrd. Euro und 0,18 Monatsausgaben stimmen für Ende 2025, sind aber überholt. Das Bundesgesundheitsministerium meldet für das 1. bis 3. Quartal 2026 nun 8,3 Mrd. Euro und 0,27 Monatsausgaben (mal 30,4 Tage ergibt 8,2). Die Reserve des Gesundheitsfonds (rund 7,2 Mrd. Euro Mitte Januar 2026) kommt hinzu."
+  },
+  {
+   "id": "gebaeude:B35",
+   "claim": "Rund 5,5 Millionen Menschen arbeiten im öffentlichen Dienst, etwa 12 Prozent aller Erwerbstätigen. Bekämen sie kein Gehalt mehr, fehlten auch der Renten- und der Krankenversicherung Beiträge.",
+   "number": "5,5 Mio. Beschäftigte, rund 12 %",
+   "as_of": "30.06.2025, vorläufig",
+   "verdict": "bestätigt",
+   "note": "Die Schlussfolgerung ist eigene Überlegung. Beamte zahlen keine Rentenbeiträge, betroffen wären vor allem die Tarifbeschäftigten.",
+   "reason": "Destatis PM 215/2026 bestätigt 5,5 Millionen und 12 Prozent (30.06.2025, vorläufig). Die Folge ist eine eigene, plausible Überlegung ohne bezifferte Quelle. Sie trifft vor allem die Tarifbeschäftigten. Nicht alle 5,5 Millionen werden aus Steuern bezahlt, zum Beispiel gehören auch Hochschulkliniken dazu."
+  },
+  {
+   "id": "gebaeude:B36",
+   "claim": "Die Müllentsorgung gilt gesetzlich als kritische Dienstleistung, weil das Funktionieren des Gemeinwesens davon abhängt. Sie hat eigenes Geld aus Gebühren, braucht aber befahrbare Straßen und eine Verwaltung, die die Gebühren einzieht.",
+   "number": "",
+   "as_of": "2026",
+   "verdict": "bestätigt",
+   "note": "Belegt ist die Einstufung als kritisch. Die Abhängigkeit von Straßen und Rathaus ist eine naheliegende Folgerung, für die ich keine Studie mit Zeitangabe gefunden habe. Deshalb ohne Zahl erzählen.",
+   "reason": "§ 10 Abs. 1 BSI-Kritisverordnung im Wortlaut geprüft. Der zweite Satz ist eine naheliegende Folgerung ohne eigene Quelle und darf nur ohne Zeitangabe erzählt werden."
+  },
+  {
+   "id": "vorbilder:F01",
+   "claim": "Als Detroit 2013 pleiteging, waren rund 40 Prozent der 88.000 Straßenlaternen dunkel.",
+   "number": "ca. 40 % von 88.000 Laternen",
+   "as_of": "April 2013",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Stärkstes belegtes Bild für „die Lichter gehen aus“. Ursache laut Dokument vor allem Verfall und Vernachlässigung über Jahre, nicht ein plötzlicher Ausfall.",
+   "reason": "Im Gerichtsdokument (13-53846, Doc 11-1) selbst gelesen: „As of April 2013“ waren rund 40 % außer Betrieb, an zweiter Stelle steht dieselbe Quote mit Bezug auf 88.000 Laternen. Der Insolvenzantrag trägt das Datum 18.07.2013. NPR und AP berichten ähnlich, andere Schätzungen lagen bei rund der Hälfte. Als Ursache nennt das Dokument jahrelangen Verfall und Vernachlässigung, kein plötzliches Abschalten. Das darf das Video nicht anders darstellen."
+  },
+  {
+   "id": "vorbilder:F02",
+   "claim": "Anfang 2013 waren in Detroit häufig nur 10 bis 14 der 36 Rettungswagen einsatzbereit.",
+   "number": "10 bis 14 von 36 Rettungswagen",
+   "as_of": "1. Quartal 2013",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. „Häufig“ gehört dazu, es war kein Dauerzustand.",
+   "reason": "Wörtlich im Dokument: Im ersten Quartal 2013 waren „frequently only 10 to 14 of the City's 36 ambulances“ im Dienst. „Häufig“ muss stehen bleiben. Eine unabhängige Zweitquelle habe ich nicht gefunden, die Zahl stammt aus dem Gläubigerpapier der Stadt."
+  },
+  {
+   "id": "vorbilder:F03",
+   "claim": "Detroits Feuerwehr durfte ihre Drehleitern ab Februar 2013 nur noch bei unmittelbarer Lebensgefahr benutzen, weil sie seit Jahren nicht geprüft worden waren. Für die Prüfung spendete ein Automobilklub 23.500 Dollar.",
+   "number": "23.500 US-Dollar Spende",
+   "as_of": "Februar bis Mai 2013",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Kaum bekanntes, sehr bildhaftes Detail für die Feuerwache in der Miniaturstadt.",
+   "reason": "Im Original bestätigt: Anordnung vom Februar 2013, Prüfungen fehlten „for years“, AAA Michigan spendete am 15.05.2013 23.500 Dollar für die Prüfung von Fahrzeug- und Bodenleitern, weil die Stadt sie nicht bezahlen konnte. Die Spende war ein Beitrag zu den Prüfungen, nicht zwingend die gesamten Kosten."
+  },
+  {
+   "id": "vorbilder:F04",
+   "claim": "Detroit schloss im Haushaltsjahr 2008/09 210 von 317 Parks. 2013 standen in der Stadt rund 78.000 verlassene und verfallene Gebäude.",
+   "number": "210 von 317 Parks; 78.000 Gebäude",
+   "as_of": "2008/09 bzw. 2013",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Der Leerstand kam vor allem vom Bevölkerungsverlust, nicht allein vom fehlenden Geld.",
+   "reason": "Beide Zahlen stehen so im Dokument (minus 66 % der Parks, 317 auf 107). 78.000 sind „abandoned and blighted structures“, davon rund 38.000 als gefährlich eingestuft. Der Leerstand hängt laut Dokument auch mit Zwangsversteigerungen und Bränden zusammen und ist kein Beleg für fehlende Steuern allein."
+  },
+  {
+   "id": "vorbilder:F05",
+   "claim": "In Detroit brauchte die Polizei 2013 bei den dringendsten Notrufen nach internen Akten im Schnitt rund 41 Minuten.",
+   "number": "58 Minuten (umstritten), intern ca. 41 Minuten",
+   "as_of": "2013",
+   "verdict": "korrigiert",
+   "note": "NICHT als gesicherte Zahl verwenden. Bridge Michigan hat die 58 Minuten widerlegt, der Polizeichef hielt sie selbst für unglaubwürdig. Besser die Laternen oder Rettungswagen nehmen oder „mehr als 40 Minuten“ sagen.",
+   "reason": "Die 58 Minuten stehen im Gläubigerpapier, Bridge Michigan widerlegt sie aber mit internen Wochenberichten: rund 41 Minuten in den ersten sieben Monaten 2013, 35 Minuten im Jahr 2012. Zwei Wortfehler: Kevyn Orr war kein Insolvenzverwalter, sondern der vom Bundesstaat eingesetzte Notfallverwalter (Emergency Manager). Die 11 Minuten sind der US-Durchschnitt, nicht der von Michigan. Am besten ganz weglassen."
+  },
+  {
+   "id": "vorbilder:F06",
+   "claim": "Colorado Springs schaltete 2010 rund ein Drittel seiner Straßenlaternen ab, nachdem die Wähler eine höhere Grundsteuer abgelehnt hatten.",
+   "number": "ein Drittel der Straßenlaternen",
+   "as_of": "2010",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Vorgeschichte aus Suchtreffern (NPR, Globe and Mail): Die Wähler hatten 2009 eine höhere Grundsteuer mit deutlicher Mehrheit abgelehnt. Bis Ende 2012 leuchteten die Lampen wieder. Das ist der passendste Fall für „weniger Steuern, Licht aus“, Auslöser war aber auch die Wirtschaftskrise.",
+   "reason": "CBS bestätigt das Drittel der Laternen, das Ende der Müllabfuhr in Parks, geschlossene Bäder und den Verkauf der Polizeihubschrauber. NPR nennt rund ein Drittel von 24.512 Laternen (nur im Suchtreffer gesehen), CNN schrieb 2011, die Lichter seien wieder an (ebenfalls Suchtreffer). Auslöser war laut CBS der Einbruch der Umsatzsteuer in der Rezession, die Wähler hatten danach eine Verdreifachung der Grundsteuer abgelehnt. Es gab also weiter Steuern, nur weniger."
+  },
+  {
+   "id": "vorbilder:F07",
+   "claim": "2010 ließ die Feuerwehr von South Fulton in Tennessee ein Haus abbrennen, weil der Besitzer die Jahresgebühr von 75 Dollar nicht bezahlt hatte. Sie kam erst, um das Grundstück des Nachbarn zu schützen, der bezahlt hatte.",
+   "number": "75 US-Dollar im Jahr",
+   "as_of": "September/Oktober 2010",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Der stärkste echte Fall für das Video: Er zeigt, was „Leistung nur gegen Gebühr“ heißt. Einschränkung: Das Haus lag außerhalb der Stadt in einem Landkreis ohne eigene Feuerwehr, es war kein Privatunternehmen, sondern eine städtische Feuerwehr mit Gebührenmodell für Auswärtige.",
+   "reason": "NBC und NPR stimmen überein: Brand am 29.09.2010, 75 Dollar im Jahr, der Besitzer sagt, er habe die Zahlung vergessen. Das Haus lag außerhalb der Stadt in einem Landkreis ohne eigenen Feuerwehrdienst. Drei Hunde und eine Katze starben, Menschen kamen nicht ums Leben. Laut einem späteren NPR-Bericht rückt die Feuerwehr heute im Umkreis zu allen Bränden aus und berechnet Nichtzahlern 3.500 Dollar. Nicht als heutigen Zustand erzählen."
+  },
+  {
+   "id": "vorbilder:F08",
+   "claim": "Im Juli 2012 ging der US-Stadt Scranton das Geld aus. Fast 400 Beschäftigte, auch Polizei und Feuerwehr, bekamen für eine Gehaltsperiode nur den Mindestlohn von 7,25 Dollar. Danach waren noch rund 5.000 Dollar auf dem Konto.",
+   "number": "7,25 US-Dollar pro Stunde; rund 5.000 US-Dollar Restguthaben",
+   "as_of": "Juli 2012",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Ein Gericht untersagte die Kürzung, der Lohn wurde später nachgezahlt (Suchtreffer Fox News). NBC nennt 398 Beschäftigte.",
+   "reason": "NHPR/NPR bestätigt 7,25 Dollar, fast 400 Beschäftigte und rund 5.000 Dollar Restguthaben. Zweitquellen nennen 398 Beschäftigte. Wichtig ist der Zusatz: Die Kürzung betraf eine Gehaltsperiode, ein Gericht hatte sie untersagt, der Lohn wurde mit Zinsen nachgezahlt. Laut NPR kam noch am selben Tag weiteres Geld auf das Konto."
+  },
+  {
+   "id": "vorbilder:F09",
+   "claim": "In Josephine County in Oregon verlor das Sheriff-Büro 2012 mehr als die Hälfte seines Geldes. Danach kam abends und am Wochenende keine Streife des Sheriffs mehr zu Notrufen.",
+   "number": "mehr als die Hälfte des Budgets",
+   "as_of": "2012, Bericht vom Mai 2013",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Grund war der Wegfall von Bundeszahlungen, höhere Steuern lehnten die Wähler ab. Der im Bericht geschilderte Einzelfall ist ein Gewaltverbrechen und gehört nicht ins Video.",
+   "reason": "Der NPR-Bericht bestätigt „more than half of its funding“ und keine Einsätze der Deputies am Abend und am Wochenende. Die Zeitung Spokesman-Review vom 17.05.2012 bestätigt die abgelehnte Abgabe und Kündigungen für 70 Beschäftigte. Die Staatspolizei gab es weiter, sie hatte aber oft niemanden frei. Grund waren wegfallende Bundeszahlungen."
+  },
+  {
+   "id": "vorbilder:F10",
+   "claim": "Der Shutdown der US-Regierung im Herbst 2025 dauerte 43 Tage. Rund 670.000 Bundesbeschäftigte wurden freigestellt, rund 730.000 arbeiteten vorerst ohne Lohn.",
+   "number": "43 Tage; 670.000 freigestellt; 730.000 ohne Lohn",
+   "as_of": "01.10. bis 12.11.2025",
+   "verdict": "bestätigt",
+   "note": "Achtung, Rekord inzwischen teilweise überholt, siehe F11. Ein Shutdown ist kein Steuerausfall: Das Geld war da, es fehlte nur das Haushaltsgesetz. Später wurden Löhne nachgezahlt.",
+   "reason": "ABC nennt alle drei Zahlen, die 43 Tage ergeben sich auch rechnerisch (01.10. bis 12.11.). Forbes und NPR geben das Bipartisan Policy Center mit derselben Größenordnung wieder (zusammen rund 1,4 Millionen). Andere Schätzungen liegen bei bis zu 750.000 Freigestellten, deshalb „rund“. Kein Beispiel für fehlende Steuern, es fehlte das Haushaltsgesetz."
+  },
+  {
+   "id": "vorbilder:F11",
+   "claim": "Der längste Shutdown einer einzelnen US-Behörde endete am 30. April 2026: Das Heimatschutzministerium war seit dem 14. Februar ohne regulären Haushalt.",
+   "number": "rund 75 Tage",
+   "as_of": "14.02. bis 30.04.2026",
+   "verdict": "bestätigt",
+   "note": "NPR bestätigt Beginn und „längster Behörden-Shutdown“. Die Tageszahl schwankt je Quelle zwischen 75 und 76. Wer 2025 als „längsten Shutdown“ nennt, muss „der gesamten Regierung“ dazusagen.",
+   "reason": "NPR und AP bestätigen Beginn, Ende und Rekord. Das Repräsentantenhaus stimmte am 76. Tag ab, eine Time-Überschrift nennt 75 Tage. „Rund 75 Tage“ ist sauber. Teile des Ministeriums (Einwanderungsbehörden) hatten eigenes Geld und liefen weiter."
+  },
+  {
+   "id": "vorbilder:F12",
+   "claim": "Als US-Fluglotsen im Herbst 2025 wochenlang ohne Lohn arbeiteten, mussten an 40 großen Flughäfen bis zu 6 Prozent der Inlandsflüge gestrichen werden.",
+   "number": "bis 6 % weniger Inlandsflüge an 40 Flughäfen",
+   "as_of": "07. bis 17.11.2025",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Häufiger Fehler: Die geplanten 10 Prozent wurden NIE erreicht. Laut Branchenverband Airlines for America waren rund 5,2 Millionen Fluggäste von Verspätungen oder Ausfällen durch Personalmangel betroffen (nur aus Medienberichten).",
+   "reason": "Das FAA-Dokument vom 16.11.2025 bestätigt: ohne Bezahlung vom 03.10. bis 12.11., Anordnung vom 07.11., geplante 10 % nie erreicht, Absenkung auf 6 und dann 3 %, aufgehoben am 17.11. um 6 Uhr."
+  },
+  {
+   "id": "vorbilder:F13",
+   "claim": "Das Haushaltsbüro des US-Kongresses schätzte den dauerhaften Schaden eines sechswöchigen Shutdowns auf rund 11 Milliarden Dollar.",
+   "number": "ca. 11 Mrd. US-Dollar",
+   "as_of": "Prognose vom Oktober 2025 für sechs Wochen",
+   "verdict": "bestätigt",
+   "note": "Prognose für ein Sechs-Wochen-Szenario, keine Endabrechnung. CBO-Original war nicht abrufbar (Fehler 403).",
+   "reason": "Am CBO-Original geprüft (Kopie beim Abgeordneten Arrington): Im Sechs-Wochen-Szenario bleiben dauerhaft 11 Milliarden Dollar in Preisen von 2025 verloren, bei vier Wochen 7, bei acht Wochen 14. Es ist eine Prognose vor dem Ende des Shutdowns, keine Abrechnung. Deshalb „schätzte“, nicht „kostete“."
+  },
+  {
+   "id": "vorbilder:F14",
+   "claim": "In Kansas beendeten 2015 mindestens sieben Schulbezirke das Schuljahr früher, weil Landesgeld gekürzt wurde.",
+   "number": "mindestens 7 Schulbezirke",
+   "as_of": "Mai 2015",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Bloomberg nennt acht Bezirke. Es ging um Tage, nicht Monate (z. B. Concordia sechs Tage früher). Unmittelbarer Auslöser war ein neues Schulfinanzierungsgesetz, das Haushaltsloch wird mit den Steuersenkungen verbunden.",
+   "reason": "Education Week bestätigt sieben Bezirke und als Grund ein neues Finanzierungsgesetz, das 51 Millionen Dollar Ausgleichsgeld strich. Den Zusammenhang mit der Steuersenkung von 2012 stellt dieser Artikel nicht her. Beide Sätze direkt hintereinander legen eine Ursache nahe, die so nicht belegt ist. Es ging um Tage."
+  },
+  {
+   "id": "vorbilder:F15",
+   "claim": "Kansas nahm 2017 große Teile seiner Steuersenkung von 2012 zurück. Die Erhöhung sollte über zwei Jahre 1,2 Milliarden Dollar bringen und ein erwartetes Loch von 900 Millionen Dollar schließen.",
+   "number": "1,2 Mrd. US-Dollar mehr Steuern; 900 Mio. US-Dollar Lücke",
+   "as_of": "06.06.2017",
+   "verdict": "korrigiert",
+   "note": "Aus Suchtreffern (NPR, Bond Buyer, KCUR), Originalseite nicht abrufbar. Politisch aufgeladenes Thema, deshalb nur nüchtern erwähnen. Die Sätze liegen weiter unter dem Stand vor 2012.",
+   "reason": "Der Zeitraum fehlt in der Aussage. Der NPR-Text (auf der Partnerseite KPBS vollständig gelesen) sagt ausdrücklich, dass beide Beträge für die kommenden zwei Jahre gelten. Lawrence Journal-World bestätigt „more than $1.2 billion over the next two years“. Ein Teil des Geldes war wegen eines Gerichtsurteils für Schulen vorgesehen. Datum 06.06.2017 stimmt."
+  },
+  {
+   "id": "vorbilder:F16",
+   "claim": "In Griechenland blieben die Banken 2015 drei Wochen geschlossen. An Geldautomaten gab es höchstens 60 Euro am Tag.",
+   "number": "rund 3 Wochen; 60 Euro pro Tag",
+   "as_of": "28.06. bis 20.07.2015",
+   "verdict": "bestätigt",
+   "note": "Letzte Beschränkungen fielen erst im September 2019. Ursache war die Schulden- und Bankenkrise, nicht das Fehlen von Steuern.",
+   "reason": "Yale bestätigt den 28.06. bis 20.07.2015 und das Ende der letzten Beschränkungen im September 2019, NBC und AP die 60 Euro am Tag. Auslöser war die Schulden- und Bankenkrise. Der Fall belegt nicht, was ohne Steuern passiert."
+  },
+  {
+   "id": "vorbilder:F17",
+   "claim": "Im April 2015 verpflichtete Griechenland per Dekret rund 1.400 bis 1.500 öffentliche Einrichtungen, darunter Städte und Universitäten, freies Bargeld bei der Zentralbank zu hinterlegen, um Löhne, Renten und Schulden bezahlen zu können.",
+   "number": "rund 1.400 Einrichtungen",
+   "as_of": "20.04.2015",
+   "verdict": "korrigiert",
+   "note": "Nur aus Suchtreffern. Andere Berichte sprechen von 1.500 Stellen. Die erhoffte Summe schwankt je Quelle zwischen 0,4 und 3 Milliarden Euro, deshalb keine Summe nennen.",
+   "reason": "Das Datum 20.04.2015 stimmt. Die Zahl schwankt: rund 1.400 (stol.it, nur als Suchtreffer, die Seite selbst zeigte keinen Text), 1.500 (Protothema). „Abzugeben“ ist zu stark: Nach mehreren Berichten wurde das Geld dem Staat gegen Sicherheiten kurzfristig geliehen und verzinst zurückgezahlt. Pensionsfonds und einige Staatsfirmen waren laut RTE ausgenommen. Neben Löhnen und Renten stand eine Rückzahlung von fast 1 Milliarde Euro an den IWF an."
+  },
+  {
+   "id": "vorbilder:F18",
+   "claim": "Deutschlands Städte, Gemeinden und Kreise machten 2025 ein Rekordminus von 31,9 Milliarden Euro, das höchste seit 1990.",
+   "number": "31,9 Mrd. Euro",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Kern- und Extrahaushalte ohne Stadtstaaten. Im 1. Halbjahr 2026 kamen laut Destatis weitere 20,1 Milliarden Euro Minus dazu.",
+   "reason": "Im Original bestätigt: Kern- und Extrahaushalte ohne Stadtstaaten, vorläufiges Ergebnis, Vorjahr 24,8 Milliarden. Das 1. Halbjahr 2026 lag mit 20,1 Milliarden Euro etwa auf Vorjahresniveau. Ursache laut Destatis: Die Ausgaben stiegen schneller als die Einnahmen, die Steuereinnahmen selbst wuchsen um 3,4 %."
+  },
+  {
+   "id": "vorbilder:F19",
+   "claim": "Schon heute fehlen in Deutschlands Städten und Gemeinden nach eigener Einschätzung 231 Milliarden Euro an Investitionen, die meisten bei Schulen und Straßen.",
+   "number": "231,2 Mrd. Euro",
+   "as_of": "2026",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Es ist der von den Kommunen selbst „wahrgenommene“ Rückstand aus einer Umfrage, keine Bauprüfung. Zeigt: Schon mit Steuern bröckelt es.",
+   "reason": "Im KfW-Kommunalpanel 2026 gelesen: 231,2 Milliarden Euro, davon 68,9 Milliarden Schulen (29,8 %) und 53,7 Milliarden Straßen und Verkehr (23,2 %). Hochrechnung aus einer Befragung, nur Kommunen mit mehr als 2.000 Einwohnern. „Nach eigener Einschätzung“ gehört dazu."
+  },
+  {
+   "id": "vorbilder:F20",
+   "claim": "2026 verhängten auch Großstädte wie Nürnberg und Dortmund eine Haushaltssperre.",
+   "number": "",
+   "as_of": "2026",
+   "verdict": "bestätigt",
+   "note": "Beide Stadtseiten gelesen. Dortmund: https://www.dortmund.de/newsroom/nachrichten-dortmund.de/stadt-dortmund-verhaengt-haushaltssperre-fuer-das-vierte-quartal-2026.html . Häufiges Missverständnis: Haushaltssperre heißt nicht pleite. Pflichtausgaben laufen weiter, nur Verschiebbares wird gestoppt.",
+   "reason": "Beide Stadtseiten gelesen: Nürnberg ab 29.07.2026 „bis auf Weiteres“, Dortmund für das vierte Quartal ab 01.10.2026. Beide Städte betonen, dass Pflichtaufgaben und unaufschiebbare Ausgaben weiterlaufen. Nicht als Pleite erzählen."
+  },
+  {
+   "id": "vorbilder:F21",
+   "claim": "Die Dresdner Carolabrücke stürzte am 11. September 2024 teilweise ein. Laut Gutachten lag die Ursache in der Bauzeit, nicht im fehlenden Geld für Prüfungen.",
+   "number": "",
+   "as_of": "11.09.2024, Gutachten Mai 2025",
+   "verdict": "bestätigt",
+   "note": "WICHTIG: NICHT als Beispiel für Geldmangel verwenden, das wäre falsch. Das Gutachten sagt ausdrücklich, dass der Einsturz nicht vorhersagbar war und Prüfvorgaben eingehalten wurden. Als Bildvorbild für eine einstürzende Brücke geeignet, als Beleg nicht.",
+   "reason": "Die Stadt Dresden bestätigt Datum, wasserstoffinduzierte Spannungsrisskorrosion aus der Bauphase und Ermüdung der Spannstähle. Der Einsturz war nicht vorhersagbar, Prüfvorgaben waren eingehalten. Auslöser waren Temperatursturz und Verkehrslast. Darf nicht als Beleg für Geldmangel dienen. Auch das Bild einer einstürzenden Brücke sollte nicht erkennbar an Dresden erinnern."
+  },
+  {
+   "id": "vorbilder:F22",
+   "claim": "In den Vereinigten Arabischen Emiraten gibt es keine Steuer auf den Lohn, aber 5 Prozent Mehrwertsteuer und 9 Prozent Unternehmensteuer.",
+   "number": "0 % Einkommensteuer; 5 % Mehrwertsteuer; 9 % Unternehmensteuer",
+   "as_of": "2026",
+   "verdict": "bestätigt",
+   "note": "Mehrere PwC-Seiten gelesen. Die 9 Prozent gelten oberhalb eines Freibetrags von 375.000 Dirham Gewinn. „Steuerfrei“ heißt also nur: keine Steuer auf den Lohn.",
+   "reason": "PwC bestätigt alle drei Sätze. Die 9 % gelten ab 375.000 Dirham Gewinn, auch für Selbstständige mit mehr als 1 Million Dirham Umsatz. Große Konzerne müssen auf effektiv 15 % kommen. „Keine Steuer auf den Lohn“ ist genauer als „keine Einkommensteuer“."
+  },
+  {
+   "id": "vorbilder:F23",
+   "claim": "Katar besteuert Löhne nicht. Für 2026 plante der Staat rund 78 Prozent seiner Einnahmen aus Öl und Gas ein.",
+   "number": "ca. 78 % (155 von 199 Mrd. Riyal)",
+   "as_of": "Haushaltsplan 2026",
+   "verdict": "korrigiert",
+   "note": "Im Original gelesen, Anteil selbst berechnet. Unternehmen zahlen in Katar durchaus Steuern.",
+   "reason": "155 von 199 Milliarden Riyal sind 77,9 % der geplanten Einnahmen, nicht des Haushalts. Die geplanten Ausgaben liegen bei 220,8 Milliarden, daran gemessen wären es 70 %, der Rest war als Defizit geplant. Die Planzahl ist überholt: Im zweiten Quartal 2026 kamen nur 0,87 von 25,64 Milliarden Riyal aus Öl und Gas (F24). Immer „plante“ sagen. PwC bestätigt, dass Löhne steuerfrei sind."
+  },
+  {
+   "id": "vorbilder:F24",
+   "claim": "Als Katars Öl- und Gaseinnahmen im zweiten Quartal 2026 wegen des Iran-Kriegs von 34 Milliarden Riyal im Vorjahresquartal auf unter eine Milliarde fielen, entstand ein Loch von 21,2 Milliarden Riyal.",
+   "number": "von 34 Mrd. auf 0,874 Mrd. Riyal; Defizit 21,2 Mrd. Riyal",
+   "as_of": "2. Quartal 2026",
+   "verdict": "bestätigt",
+   "note": "Bericht gelesen. Sehr aktueller Beleg: Auch ein Staat ohne Lohnsteuer braucht eine Geldquelle, und wenn sie versiegt, entsteht sofort ein Loch. Katar hat allerdings große Rücklagen.",
+   "reason": "Der Reuters-Bericht bei Zawya bestätigt 874 Millionen gegen 34 Milliarden Riyal, 21,2 Milliarden Defizit (5,82 Milliarden Dollar) und den Krieg als Hauptgrund. „Im Vergleich zum Vorjahresquartal“ sollte dabeistehen. Katar kürzte zugleich die Ausgaben von 60,6 auf 46,9 Milliarden."
+  },
+  {
+   "id": "vorbilder:F25",
+   "claim": "Monaco erhebt von den meisten Einwohnern keine Einkommensteuer. Mehr als die Hälfte der Staatseinnahmen kommt aus der Mehrwertsteuer.",
+   "number": "über 50 % (51,5 %) der Einnahmen aus Mehrwertsteuer",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "„Mehr als die Hälfte“ im Bericht gelesen, 51,5 % nur aus dem Suchtreffer zum amtlichen PDF, eine ältere Fassung nennt 52,4 %. Deshalb nur „mehr als die Hälfte“ sagen. Die Mehrwertsteuer entspricht der französischen mit 20 Prozent.",
+   "reason": "Monaco Life mit Verweis auf das Statistikamt IMSEE bestätigt „more than half“ für 2024, Suchtreffer zum amtlichen Dokument ebenso. Für 2023 nennt IMSEE 52,4 %, für 2022 aber 48,2 %. Die 51,5 % konnte ich nicht bestätigen (amtliches PDF nicht abrufbar), deshalb keine Prozentzahl einblenden. Die Ausnahme für Franzosen habe ich nicht selbst nachgelesen."
+  },
+  {
+   "id": "vorbilder:F26",
+   "claim": "Auf den Bahamas gibt es keine Einkommensteuer. Der Staat lebt vor allem von Mehrwertsteuer, Zöllen, Grundsteuer und Lizenzgebühren.",
+   "number": "0 % Einkommensteuer; 10 % Mehrwertsteuer",
+   "as_of": "2026",
+   "verdict": "bestätigt",
+   "note": "Fehlende Einkommensteuer im Original gelesen, Mehrwertsteuersatz und Einnahmequellen aus Suchtreffern (PwC, OECD, Zentralbank). Laut OECD kamen 2022 46,8 Prozent des Steueraufkommens aus der Mehrwertsteuer.",
+   "reason": "PwC bestätigt keine Einkommensteuer und 10 % Regelsatz bei der Mehrwertsteuer. Ermäßigt sind 5 %, unverarbeitete Lebensmittel sind seit dem 01.04.2026 befreit. Die Einnahmequellen bestätigen weitere Steuerübersichten. Die 46,8 % der OECD habe ich nicht gefunden, bitte nicht verwenden."
+  },
+  {
+   "id": "vorbilder:F27",
+   "claim": "Vollzeitbeschäftigte verdienten in Deutschland 2025 im Durchschnitt 4.851 Euro brutto im Monat, ohne Sonderzahlungen.",
+   "number": "4.851 Euro brutto im Monat",
+   "as_of": "2025",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Nur Vollzeit, Teilzeit und Minijobs fehlen. Hohe Gehälter ziehen den Durchschnitt hoch: Der mittlere Verdienst (Median) lag 2025 mit Sonderzahlungen bei 54.066 Euro im Jahr.",
+   "reason": "Destatis-Zeitreihe (Stand 01.04.2026) nennt genau 4.851 Euro. Der Median von 54.066 Euro im Jahr mit Sonderzahlungen ist ebenfalls bestätigt. Die Hälfte der Vollzeitkräfte verdient also weniger. Nicht „der normale Arbeitnehmer“ sagen, sondern „im Durchschnitt“ und „Vollzeit“."
+  },
+  {
+   "id": "vorbilder:F28",
+   "claim": "Von 4.851 Euro brutto gehen bei einem kinderlosen Single 2026 rund 740 Euro Lohnsteuer im Monat ab.",
+   "number": "742,25 Euro Lohnsteuer im Monat",
+   "as_of": "Lohnsteuertabelle 2026",
+   "verdict": "bestätigt",
+   "note": "Selbst abgefragt: Steuerklasse I, gesetzlich versichert, Zusatzbeitrag 2,9 %, kinderlos, Soli 0 Euro. In Steuerklasse III wären es nur 379 Euro. Beim mittleren Jahresverdienst von 54.066 Euro sind es 7.818 Euro im Jahr, also rund 650 Euro im Monat. Kirchensteuer nicht enthalten. Die geplante Einkommensteuerreform 2027 war auf der Seite der Bundesregierung noch als „im parlamentarischen Verfahren“ geführt.",
+   "reason": "BMF-Rechner selbst abgefragt: 742,25 Euro in Steuerklasse I, Soli 0 Euro. Steuerklasse III: rund 371 Euro kinderlos, rund 379 Euro mit Kindern. Median 54.066 Euro: 7.818 Euro im Jahr. Der Lohn ist von 2025, die Steuer von 2026, das ist vertretbar. Das Video erscheint wohl 2027: „Stand 2026“ einblenden, denn die Reform 2027 war nach letztem Stand der Bundesregierung noch nicht verabschiedet."
+  },
+  {
+   "id": "vorbilder:F29",
+   "claim": "Ohne Steuern hätte ein kinderloser Single mit Durchschnittslohn grob 900 Euro mehr im Monat, allein rund 740 Euro davon sind Lohnsteuer. (Eigene Schätzung, wenn die Preise im gleichen Maß sinken.)",
+   "number": "rund 900 Euro im Monat",
+   "as_of": "2026 (Konsum 2025)",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: (1) Lohnsteuer 742 Euro. (2) Mehrwertsteuer: Ein Einpersonenhaushalt gibt 2.097 Euro im Monat aus, davon 714 Euro Miete ohne Mehrwertsteuer; Rest je Posten mit 19 %, 7 % oder steuerfrei gerechnet ergibt rund 153 Euro. (3) Kraftstoff: 52 Euro im Monat geteilt durch rund 1,70 Euro je Liter sind 31 Liter mal 65,45 Cent = 20 Euro. Summe 915 Euro. Nur als „rund 900 Euro“ und als eigene Rechnung nennen. Annahme: Händler geben den Wegfall voll weiter. Gilt für Alleinlebende, nicht für jeden.",
+   "reason": "Meine eigene Nachrechnung aus der Destatis-Tabelle ergibt 148 bis 166 Euro Mehrwertsteuer für einen Einpersonenhaushalt und rund 20 Euro Energiesteuer, zusammen also 910 bis 930 Euro. Als gesicherte Zahl geht das nicht: (1) Beim Tankrabatt im Frühjahr 2026 kamen laut Kartellamt nur rund 78 bis 83 % an. (2) 2.097 Euro Konsum gelten für alle Alleinlebenden, auch Rentner, nicht für Vollzeitkräfte. (3) Strom-, Tabak-, Kfz-, Versicherungs- und Grundsteuer fehlen. Sicher ist nur der Lohnsteuerteil. Alternative: „mindestens 740 Euro“."
+  },
+  {
+   "id": "vorbilder:F30",
+   "claim": "Ein durchschnittlicher Haushalt zahlt beim Einkaufen mindestens rund 250 Euro Mehrwertsteuer im Monat (eigene Schätzung).",
+   "number": "rund 250 Euro im Monat",
+   "as_of": "Konsum 2025",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: 3.318 Euro Konsum minus 975 Euro Miete, restliche Posten mit dem jeweiligen Satz gerechnet = 257 Euro, das sind knapp 8 Prozent der Ausgaben. Eher vorsichtig geschätzt. Häufiger Fehler: 19 Prozent vom gesamten Einkommen zu rechnen. Miete, Arztbesuche und Versicherungen sind mehrwertsteuerfrei, Lebensmittel meist mit 7 Prozent belegt.",
+   "reason": "Mit denselben Destatis-Daten komme ich auf 249 bis 280 Euro, der Rechenweg stimmt also. Die Zahl ist aber eine Untergrenze: 2025 brachte die Umsatzsteuer insgesamt 310,2 Milliarden Euro, das sind rechnerisch rund 620 Euro je Haushalt und Monat. Darin stecken auch Staat, Wohnungsbau und steuerbefreite Betriebe. Die Haushaltsbefragung erfasst außerdem weniger Konsum als die Gesamtrechnung. „Mindestens“ macht den Satz unangreifbar."
+  },
+  {
+   "id": "vorbilder:F31",
+   "claim": "In jedem Liter Benzin stecken laut Gesetz gut 65 Cent Energiesteuer, bei Diesel gut 47 Cent.",
+   "number": "65,45 Cent (Benzin); 47,04 Cent (Diesel); befristet minus 14 Cent",
+   "as_of": "Gesetz, Senkung 01.10. bis 31.12.2026",
+   "verdict": "bestätigt",
+   "note": "Gesetz und Regierungsseite gelesen. Bei Veröffentlichung im Dezember gilt für Benzin noch rund 51 Cent, ab Januar 2027 nach heutigem Stand wieder der volle Satz. Ein Auto mit 11.400 km im Jahr und 7,4 Litern Verbrauch (Umweltbundesamt) kommt auf rund 46 Euro Energiesteuer im Monat. Auf die Energiesteuer fällt noch Mehrwertsteuer an.",
+   "reason": "§ 2 Energiesteuergesetz nennt 654,50 und 470,40 Euro je 1.000 Liter. Die Bundesregierung bestätigt die Senkung um 14 Cent vom 01.10. bis 31.12.2026. Bei Veröffentlichung noch 2026 gilt für Benzin rund 51 Cent, für Diesel rund 33 Cent, ab 01.01.2027 nach heutigem Stand wieder der volle Satz. Dann im Video nur den vollen Satz nennen."
+  },
+  {
+   "id": "vorbilder:F32",
+   "claim": "Sozialabgaben sind keine Steuern. Vom Durchschnittslohn gehen dafür weiter rund 1.055 Euro im Monat ab, also mehr als für die Lohnsteuer.",
+   "number": "rund 1.055 Euro im Monat",
+   "as_of": "Beitragssätze 2026",
+   "verdict": "bestätigt",
+   "note": "Rechenweg Arbeitnehmeranteil: Rente 9,3 % + Arbeitslosenversicherung 1,3 % + Krankenkasse 7,3 % + halber Zusatzbeitrag 1,45 % + Pflege 1,8 % + Kinderlosenzuschlag 0,6 % = 21,75 % von 4.851 Euro. Überraschender Punkt fürs Video: Der größere Abzug sind bei diesem Gehalt die Sozialabgaben, nicht die Lohnsteuer. Aus 4.851 brutto bleiben heute etwa 3.054 Euro netto, ohne Steuern etwa 3.796 Euro.",
+   "reason": "Beitragssätze bei der AOK geprüft, Rechnung stimmt: 21,75 % von 4.851 Euro sind 1.055,09 Euro. Netto heute rund 3.054 Euro, ohne Lohnsteuer rund 3.796 Euro. Gilt für Kinderlose ab 23 beim durchschnittlichen Zusatzbeitrag von 2,9 %. Vorsicht bei „würden bleiben“: Die Rentenversicherung bekommt 2026 laut Haushaltsentwurf rund 128 Milliarden Euro vom Bund. Ohne Steuern fehlt auch dieses Geld, die Beiträge müssten steigen oder die Renten sinken."
+  },
+  {
+   "id": "vorbilder:F33",
+   "claim": "Ein Platz an einer öffentlichen allgemeinbildenden Schule kostet den Staat im Schnitt 11.300 Euro im Jahr, rund 940 Euro im Monat.",
+   "number": "11.300 Euro im Jahr",
+   "as_of": "2024",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen, vorläufiges Ergebnis. Mit Berufsschulen sind es 10.500 Euro. Diese Summe wäre ohne Steuern etwa der ehrliche Preis pro Kind. Schulgeld an heutigen Privatschulen (Schnitt 2.042 Euro im Jahr, Steuerdaten 2021) ist kein Vergleich, weil der Staat diese Schulen mitfinanziert.",
+   "reason": "Destatis vom 12.03.2026 im Original bestätigt, Jahr 2024, vorläufig. Die Überschrift der Mitteilung nennt 10.500 Euro, das ist der Schnitt mit Berufsschulen. Grundschule 9.000, Gymnasium 11.700 Euro. 11.300 geteilt durch 12 sind 942 Euro."
+  },
+  {
+   "id": "vorbilder:F34",
+   "claim": "Ein Kitaplatz bei freien Trägern kostete 2022 im Schnitt rund 12.300 Euro im Jahr, gut 1.000 Euro im Monat. Knapp 80 Prozent davon zahlte die öffentliche Hand.",
+   "number": "12.300 Euro im Jahr; knapp 80 % öffentlich finanziert",
+   "as_of": "2022",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Neuere Zahlen gibt es in dieser Erhebung nicht, heute dürfte der Platz teurer sein. Gilt für Kitas in freier Trägerschaft.",
+   "reason": "Destatis bestätigt beides (21,8 Milliarden Euro öffentliche Mittel, 27,7 Milliarden Einnahmen). In derselben Meldung stehen zwei verschiedene „knapp 80 %“: Personalanteil und öffentlicher Anteil, hier ist der richtige gemeint. Die Spanne ist groß: unter Dreijährige 18.600 Euro, Kindergartenkinder 10.900 Euro. Jahr 2022 nennen."
+  },
+  {
+   "id": "vorbilder:F35",
+   "claim": "Ein Schulkind und ein Kitakind kosten den Staat zusammen fast 2.000 Euro im Monat. Bei einem Durchschnittslohn frisst das die gesparten Steuern komplett auf.",
+   "number": "rund 1.970 Euro im Monat gegen rund 900 Euro",
+   "as_of": "Kosten 2022/2024, Steuer 2026",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: 11.300 : 12 = 942 Euro plus 12.300 : 12 = 1.025 Euro = 1.967 Euro. Einschränkungen: Die 900 Euro gelten für einen kinderlosen Single, Eltern zahlen weniger Lohnsteuer und oft schon Kitagebühren, in vielen Familien verdienen zwei. Wer keine Kinder hat, stünde bei diesem Vergleich zunächst besser da. Für Neutralität kurz erwähnen.",
+   "reason": "942 plus 1.025 sind 1.967 Euro, das stimmt. Der Vergleich „mehr als doppelt so viel“ setzt aber die Ersparnis eines kinderlosen Singles gegen die Kosten einer Familie. Eigene Gegenrechnung: Ein Alleinverdiener mit Kindern (Steuerklasse III) spart nur rund 379 Euro Lohnsteuer, mit Verbrauchsteuern grob 850 Euro, und verliert dazu 518 Euro Kindergeld für zwei Kinder. Ein Paar mit zwei Durchschnittslöhnen (Klasse IV) spart dagegen rund 1.500 Euro Lohnsteuer und mit Verbrauchsteuern grob 2.000 Euro, dort wären Kosten und Ersparnis etwa gleich. Das „doppelt“ also streichen oder „bei einem Verdienst“ dazusagen."
+  },
+  {
+   "id": "vorbilder:F36",
+   "claim": "Eine internationale Privatschule in München verlangt für ein Grundschulkind rund 19.000 Euro Schulgeld im Jahr, im ersten Jahr mit Gebühren rund 32.000 Euro.",
+   "number": "19.002 Euro im Jahr; im ersten Jahr 31.946 Euro",
+   "as_of": "Schuljahr 2026/27",
+   "verdict": "bestätigt",
+   "note": "Im Original gelesen. Oberes Ende, nicht typisch. Ob die Schule zusätzlich staatliche Zuschüsse bekommt, war nicht zu klären. Im Video den Schulnamen besser weglassen.",
+   "reason": "Gebührenliste 2026/27 gelesen: Klassen 1 bis 4 kosten 19.002 Euro, dazu 9.788 Aufnahme, 2.100 Anmeldung und 1.056 Technik, zusammen 31.946 Euro. Mit 343 Euro Bewerbungsgebühr sind es 32.289 Euro. Es ist ein Spitzenpreis und kein Maßstab für einen Schulplatz ohne Steuern. F33 ist das bessere Argument."
+  },
+  {
+   "id": "vorbilder:F37",
+   "claim": "Ein einziger privater Wachmann rund um die Uhr kostet schon beim niedrigsten Tariflohn in Berlin mindestens rund 133.000 Euro Grundlohn im Jahr. Auf 100 Haushalte verteilt sind das mindestens 110 Euro im Monat für jeden.",
+   "number": "15,15 Euro Stundenlohn; ca. 133.000 Euro im Jahr",
+   "as_of": "ab 01.01.2026",
+   "verdict": "korrigiert",
+   "note": "Rechenweg: 8.760 Stunden mal 15,15 Euro = 132.714 Euro. Nur Bruttolohn, ohne Arbeitgeberbeiträge, Nacht- und Feiertagszuschläge, Urlaub und Gewinn der Firma, real also deutlich mehr. Ein Wachmann hat zudem keine Polizeibefugnisse.",
+   "reason": "8.760 Stunden mal 15,15 Euro sind 132.714 Euro, je Haushalt 110,60 Euro, die Rechnung stimmt. „Würde kosten“ ist aber falsch, weil Zuschläge (laut Tabelle 15 bis 50 %), Arbeitgeberbeiträge, Urlaub und Marge fehlen. Deshalb „mindestens“ und „Grundlohn“. In derselben Tabelle steigt der Satz am 01.01.2027 auf 15,70 Euro: Dann sind es rund 138.000 Euro und 115 Euro je Haushalt."
+  },
+  {
+   "id": "vorbilder:F38",
+   "claim": "(Nur intern) Englische Langvideos zum Thema erreichen sechsstellige Aufrufe: rund 844.000, 340.000, 328.000 und 136.000.",
+   "number": "844.000 / 340.000 / 328.000 / 136.000 Aufrufe",
+   "as_of": "24.12.2026",
+   "verdict": "bestätigt",
+   "note": "Alle fünf bis acht Jahre alt, das 844.000er-Video ist ein Sammelvideo für Kinder. Laut Videobeschreibung steigt die Infographics Show über den Geldbeutel in Du-Form ein: Zahltag, und es fehlen Hunderte Dollar. Untertitel waren nicht abrufbar, der gesprochene Wortlaut ist also nicht geprüft.",
+   "reason": "Selbst abgefragt am 24.12.2026: 844.461 (AumSum, 5 Jahre alt), 339.831 und 328.043 (Infographics Show, 8 und 6 Jahre), 135.538 (PBS, „What If There Were No Taxes?“, 8 Jahre). Der angegebene Link führt nur zum Video mit 339.831 Aufrufen. Neue englische Shorts zum Thema bleiben dagegen meist unter 1.700 Aufrufen. Gehört nicht ins Video."
+  },
+  {
+   "id": "vorbilder:F39",
+   "claim": "(Nur intern) Deutsche Videos nach dem Muster „Was wäre, wenn keiner mehr Steuern zahlt?“ bleiben auf YouTube fast immer unter 2.000 Aufrufen.",
+   "number": "höchstens rund 1.540 Aufrufe",
+   "as_of": "24.12.2026",
+   "verdict": "korrigiert",
+   "note": "Vor allem in den letzten Wochen sind viele gleichförmige Videos dazu erschienen. Auch „Ab morgen zahlt KEINER mehr Steuern“ gibt es schon mit nur 1.538 Aufrufen. Der Satz allein trägt also nicht, das Bild der zerfallenden Stadt muss in den ersten zwei Sekunden den Unterschied machen. TikTok selbst war so nicht messbar.",
+   "reason": "Die Obergrenze 1.540 stimmt nicht: „Was wäre, wenn wir KEINE Steuern zahlen müssten?“ (6 Jahre alt) hat 2.631 Aufrufe, die Variante „Was wäre, wenn Deutschland die STEUERN halbiert?“ 3.079. Die Grundaussage hält, die meisten Treffer liegen zwischen 1 und rund 1.540. Die Suche ist eine Stichprobe und sagt nichts über TikTok. Der Titel des Beispiels lautet richtig „Was wäre, wenn ab morgen KEINER mehr Steuern zahlt?“ (1.538)."
+  },
+  {
+   "id": "vorbilder:F40",
+   "claim": "(Nur intern) Zwei verwandte deutsche Videos liefen deutlich besser: „Multimillionär und keine Steuern zahlen?“ mit rund 2,2 Millionen und „Was, wenn es keinen Staat gäbe?“ mit rund 352.000 Aufrufen.",
+   "number": "2,2 Mio. und 352.000 Aufrufe",
+   "as_of": "24.12.2026",
+   "verdict": "korrigiert",
+   "note": "Deutung aus wenigen Beispielen, kein Beweis. Ableitung für den Einstieg: Du-Form plus Geldbeutel („du hast rund 900 Euro mehr im Monat“), dann sofort der sichtbare Preis dafür. Passende Zuspitzung wäre die Feuerwehr-Geschichte aus F07.",
+   "reason": "Beide Zahlen bestätigt (2.222.906 und 351.557). Nicht belegt ist die Begründung „wenn sie eine Person, einen Konflikt oder eine zugespitzte Frage zeigen“. Zwei Beispiele ohne Vergleich von Kanalgröße und Länge beweisen das nicht. Als Bauchgefühl für den Einstieg brauchbar, als Befund nicht."
+  }
+ ],
+ "refuted": [],
+ "sources": [
+  {
+   "id": "geld:G1",
+   "name": "Destatis, Steuereinnahmen 2025 (17.04.2026)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Steuern/Steuereinnahmen/steuereinnahmen.html"
+  },
+  {
+   "id": "geld:G2",
+   "name": "BMF-Monatsbericht November 2026, Steuerschätzung Oktober 2026",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/11/Inhalte/Kapitel-2-Analysen/2-1-Steuerschaetzung.html"
+  },
+  {
+   "id": "geld:G3",
+   "name": "EIGENE RECHNUNG aus der Steuerschätzung Oktober 2026 (BMF)",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/11/Inhalte/Kapitel-2-Analysen/2-1-Steuerschaetzung.html"
+  },
+  {
+   "id": "geld:G4",
+   "name": "EIGENE RECHNUNG; Bevölkerung: Destatis (21.12.2026)",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/aktuell-quartale.html"
+  },
+  {
+   "id": "geld:G5",
+   "name": "Destatis, Steuereinnahmen 2025; Anteil eigene Rechnung",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Steuern/Steuereinnahmen/steuereinnahmen.html"
+  },
+  {
+   "id": "geld:G6",
+   "name": "BMF-Monatsbericht Januar 2026, Steuereinnahmen im Dezember 2025; Gewerbesteuer: Destatis",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/01/Inhalte/Kapitel-3-Wirtschafts-und-Finanzlage/3-2-steuereinnahmen-dezember-2025.html"
+  },
+  {
+   "id": "geld:G7",
+   "name": "Destatis, Pressemitteilung Nr. 117 vom 07.04.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_117_711.html"
+  },
+  {
+   "id": "geld:G8",
+   "name": "EIGENE RECHNUNG aus Destatis, Statistischer Bericht Kassenergebnisse des Öffentlichen Gesamthaushalts 1.-4. Vj. 2025 (Tabelle 71511-03)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Ausgaben-Einnahmen/Publikationen/Downloads-Ausgaben-und-Einnahmen/statistischer-bericht-kassenergebnis-gesamthaushalt-2140200253245.xlsx?__blob=publicationFile&v=2"
+  },
+  {
+   "id": "geld:G9",
+   "name": "Deutsche Bundesbank, Monatsbericht Oktober 2026, Statistischer Teil, Tabelle X.2 (Daten von Destatis); Anteile eigene Rechnung",
+   "url": "https://publikationen.bundesbank.de/caas/v1/media/1010740/data/0338224692a0e4e6ea26addbb551eddd"
+  },
+  {
+   "id": "geld:G10",
+   "name": "Destatis, Kassenergebnisse 1.-4. Vj. 2025 (Tabellen 71511-02 und 71511-03)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Ausgaben-Einnahmen/Publikationen/Downloads-Ausgaben-und-Einnahmen/statistischer-bericht-kassenergebnis-gesamthaushalt-2140200253245.xlsx?__blob=publicationFile&v=2"
+  },
+  {
+   "id": "geld:G11",
+   "name": "Destatis, Statistischer Bericht Finanzvermögen des Öffentlichen Gesamthaushalts 2025 (Tabelle 71411-02, Bargeld und Einlagen); Summe eigene Rechnung",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Schulden-Finanzvermoegen/Publikationen/Downloads-Finanzvermoegen/statistischer-bericht-finanzvermoegen-2140510257005.xlsx?__blob=publicationFile&v=3"
+  },
+  {
+   "id": "geld:G12",
+   "name": "EIGENE RECHNUNG aus Destatis (Kassenergebnisse 2025 und 1. Halbjahr 2026, Finanzvermögen 2025) und Finanzagentur (Tilgungen 2027)",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_117_711.html"
+  },
+  {
+   "id": "geld:G13",
+   "name": "EIGENE RECHNUNG aus Destatis (Finanzvermögen, Kassenergebnisse 2025) und BMF-Monatsbericht Dezember 2026",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/12/Inhalte/Kapitel-3-Wirtschafts-und-Finanzlage/3-3-entwicklung-bundeshaushalt-november-2026.html"
+  },
+  {
+   "id": "geld:G14",
+   "name": "EIGENE RECHNUNG aus Destatis (Kassenergebnisse 2025, Finanzvermögen 2025)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Ausgaben-Einnahmen/Publikationen/Downloads-Ausgaben-und-Einnahmen/statistischer-bericht-kassenergebnis-gesamthaushalt-2140200253245.xlsx?__blob=publicationFile&v=2"
+  },
+  {
+   "id": "geld:G15",
+   "name": "EIGENE RECHNUNG aus Destatis (Kassenergebnisse 2025, Finanzvermögen 2025)",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_114_71137.html"
+  },
+  {
+   "id": "geld:G16",
+   "name": "KfW-Kommunalpanel 2026 (Kassenkredite, nach Destatis); Defizit: Destatis PM Nr. 114",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Kommunalpanel/KfW-Kommunalpanel-2026-KF.pdf"
+  },
+  {
+   "id": "geld:G17",
+   "name": "Deutsche Bundesbank, Jahresabschluss 2025, Posten 4.1",
+   "url": "https://publikationen.bundesbank.de/content/988046"
+  },
+  {
+   "id": "geld:G18",
+   "name": "Finanzagentur des Bundes, Emissionsplanung 2027, Pressemitteilung Nr. 10, Anlage 3 (Kopie bei der Bundesbank)",
+   "url": "https://www.bundesbank.de/resource/blob/608770/3e04e8411a4d83ce108731a116e1a845/472B63F073F071307366337C94F8C870/emissionskalender-jahresvorausschau-data.pdf"
+  },
+  {
+   "id": "geld:G19",
+   "name": "BMF-Monatsbericht Dezember 2026; Destatis PM Nr. 351 vom 02.10.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_351_711.html"
+  },
+  {
+   "id": "geld:G20",
+   "name": "Destatis, Pressemitteilung Nr. 341 vom 29.09.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_341_713.html"
+  },
+  {
+   "id": "geld:G21",
+   "name": "Art. 123 AEUV (dejure.org)",
+   "url": "https://dejure.org/gesetze/AEUV/123.html"
+  },
+  {
+   "id": "geld:G22",
+   "name": "Art. 115 Abs. 2 Grundgesetz",
+   "url": "https://www.gesetze-im-internet.de/gg/art_115.html"
+  },
+  {
+   "id": "geld:G23",
+   "name": "Haushaltsgesetz 2026, § 2 Abs. 10; Umrechnung eigene Rechnung",
+   "url": "https://www.gesetze-im-internet.de/hg_2026/__2.html"
+  },
+  {
+   "id": "geld:G24",
+   "name": "§ 18 Abs. 1 UStG, § 41a EStG, § 108 Abs. 3 AO",
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__18.html"
+  },
+  {
+   "id": "geld:G25",
+   "name": "BMF-Monatsberichte Januar 2026 und Dezember 2026; Anteil eigene Rechnung",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/01/Inhalte/Kapitel-3-Wirtschafts-und-Finanzlage/3-2-steuereinnahmen-dezember-2025.html"
+  },
+  {
+   "id": "geld:G26",
+   "name": "Destatis, Beschäftigte des öffentlichen Dienstes; 12 Prozent: PM Nr. 215 vom 22.06.2026",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentlicher-Dienst/Tabellen/beschaeftigungsbereiche.html"
+  },
+  {
+   "id": "geld:G27",
+   "name": "EIGENE RECHNUNG aus Destatis, Kassenergebnisse des Öffentlichen Gesamthaushalts (Tabelle 71511-02)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Ausgaben-Einnahmen/Publikationen/Downloads-Ausgaben-und-Einnahmen/statistischer-bericht-kassenergebnis-gesamthaushalt-2140200263225.xlsx?__blob=publicationFile&v=2"
+  },
+  {
+   "id": "geld:G28",
+   "name": "Destatis, Pressemitteilung Nr. 439 vom 16.12.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_439_742.html"
+  },
+  {
+   "id": "geld:G29",
+   "name": "EIGENE RECHNUNG aus Destatis, Finanzvermögen 2025 (Tabelle 71411-02)",
+   "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Schulden-Finanzvermoegen/Publikationen/Downloads-Finanzvermoegen/statistischer-bericht-finanzvermoegen-2140510257005.xlsx?__blob=publicationFile&v=3"
+  },
+  {
+   "id": "gebaeude:B00",
+   "name": "Eigene Zusammenfassung; stützt sich unter anderem auf das KfW-Kommunalpanel 2026, Grafik 5.2",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Kommunalpanel/KfW-Kommunalpanel-2026.pdf"
+  },
+  {
+   "id": "gebaeude:B01",
+   "name": "§ 3 Abs. 1 Abgabenordnung",
+   "url": "https://www.gesetze-im-internet.de/ao_1977/__3.html"
+  },
+  {
+   "id": "gebaeude:B02",
+   "name": "§ 6 Kommunalabgabengesetz NRW; Kommunaler Finanzreport 2025 (Bertelsmann Stiftung), Kapitel 4.2.4",
+   "url": "https://recht.nrw.de/lrgv/gesetz/01012024-kommunalabgabengesetz-fuer-das-land-nordrhein-westfalen-kag/"
+  },
+  {
+   "id": "gebaeude:B03",
+   "name": "KfW-Kommunalpanel 2026, Grafik 5.2",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Kommunalpanel/KfW-Kommunalpanel-2026.pdf"
+  },
+  {
+   "id": "gebaeude:B04",
+   "name": "Destatis, Entgelt für die Trinkwasserversorgung nach Tariftypen 2023 bis 2025",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Umwelt/Wasserwirtschaft/Tabellen/tw-09-entgelt-trinkwasserversorgung-tarifgeb-nach-tariftypen-2023-2025-land-bund.html"
+  },
+  {
+   "id": "gebaeude:B05",
+   "name": "Bundesverfassungsgericht, Pressemitteilung 59/2018; Beitragsservice, Jahresbericht 2025 (Betrag über epd/Sonntagsblatt)",
+   "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2018/bvg18-059.html"
+  },
+  {
+   "id": "gebaeude:B06",
+   "name": "Bundesgesundheitsministerium, Krankenhausfinanzierung und Finanzentwicklung der GKV 2025; § 4 KHG",
+   "url": "https://www.bundesgesundheitsministerium.de/krankenhausfinanzierung"
+  },
+  {
+   "id": "gebaeude:B07",
+   "name": "Bundesgesundheitsministerium, Anlage Finanzentwicklung der GKV 1. bis 4. Quartal 2025",
+   "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/G/GKV/Anlage_Finanzentwicklung_der_GKV_im_1.-4._Qu_2025.pdf"
+  },
+  {
+   "id": "gebaeude:B08",
+   "name": "Deutscher Bundestag, hib 585/2026 (Drucksache 21/7027); Wissenschaftliche Dienste WD 8 - 039/25",
+   "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1195018"
+  },
+  {
+   "id": "gebaeude:B09",
+   "name": "DIW Wochenbericht 49/2026",
+   "url": "https://www.diw.de/documents/publikationen/73/diw_01.c.1027306.de/26-49-3.pdf"
+  },
+  {
+   "id": "gebaeude:B10",
+   "name": "Rentenversicherungsbericht 2026, Bundestags-Drucksache 21/9300, Abschnitt 6.1",
+   "url": "https://dserver.bundestag.de/btd/21/093/2109300.pdf"
+  },
+  {
+   "id": "gebaeude:B11",
+   "name": "Rentenversicherungsbericht 2026, Bundestags-Drucksache 21/9300, Übersicht B 1.1",
+   "url": "https://dserver.bundestag.de/btd/21/093/2109300.pdf"
+  },
+  {
+   "id": "gebaeude:B12",
+   "name": "Destatis, Pressemitteilung Nr. 082 vom 12.03.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_082_217.html"
+  },
+  {
+   "id": "gebaeude:B13",
+   "name": "Destatis, Ausgaben für Kinder- und Jugendhilfe 2024",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Kinderhilfe-Jugendhilfe/aktuell-kinder-jugendhilfe-ausgaben.html"
+  },
+  {
+   "id": "gebaeude:B14",
+   "name": "Destatis, Pressemitteilung Nr. 248 vom 27.06.2024",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/06/PD24_248_22.html"
+  },
+  {
+   "id": "gebaeude:B15",
+   "name": "Eurostat, Ausgaben des Staates nach Aufgaben (gov_10a_exp, GF0301), Bevölkerung demo_gind",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=de"
+  },
+  {
+   "id": "gebaeude:B16",
+   "name": "Deutscher Feuerwehrverband, Statistik (Stand 11/2025)",
+   "url": "https://www.feuerwehrverband.de/app/uploads/2025/11/251103_Statistik-Webseite.pdf"
+  },
+  {
+   "id": "gebaeude:B17",
+   "name": "Eurostat, gov_10a_exp, GF0302",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=de"
+  },
+  {
+   "id": "gebaeude:B18",
+   "name": "Justiz NRW, Kosten des Vollzuges, Stand 23.09.2026",
+   "url": "https://www.justiz.nrw/sites/default/files/2026-09/2026%20Kosten%20des%20Vollzuges-%20Kosten%20pro%20Haftplatz.pdf"
+  },
+  {
+   "id": "gebaeude:B19",
+   "name": "Bayerische Haushaltsrechnung 2024, Einzelplan 04, Kapitel 04 04",
+   "url": "https://stmfh.bayern.de/haushalt/haushaltsrechnungen/2024/Epl_04.pdf"
+  },
+  {
+   "id": "gebaeude:B20",
+   "name": "ZfK, Berichte über VDV-Gutachten zu NRW und Rheinland-Pfalz",
+   "url": "https://www.zfk.de/mobilitaet/oepnv/nahverkehr-nrw-finanzierung-vdv-gutachten"
+  },
+  {
+   "id": "gebaeude:B21",
+   "name": "Allianz pro Schiene und SCI Verkehr, über VerkehrsRundschau",
+   "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/allianz-pro-schiene-222-euro-pro-kopf-fuer-das-bundesschienennetz-3827897"
+  },
+  {
+   "id": "gebaeude:B22",
+   "name": "Deutscher Bundestag, hib 651/2026; Fernstraßen-Bundesamt, Längenstatistik 2026",
+   "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1205386"
+  },
+  {
+   "id": "gebaeude:B23",
+   "name": "KfW-Kommunalpanel 2026; Difu, Investitionsbedarfe Verkehrsinfrastruktur 2023",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Kommunalpanel/KfW-Kommunalpanel-2026.pdf"
+  },
+  {
+   "id": "gebaeude:B24",
+   "name": "Eurostat, gov_10a_exp, GF0604",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=de"
+  },
+  {
+   "id": "gebaeude:B25",
+   "name": "KfW Research, Volkswirtschaft Kompakt Nr. 138; Berliner Bäder-Betriebe, Geschäftsbericht 2024",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Volkswirtschaft-Kompakt/One-Pager-2017/VK-Nr.-138-Juli-2017-Schwimmbäder.pdf"
+  },
+  {
+   "id": "gebaeude:B26",
+   "name": "Deutsches Musikinformationszentrum nach Theaterstatistik des Deutschen Bühnenvereins",
+   "url": "https://miz.org/de/statistiken/verhaeltniszahlen-theater"
+  },
+  {
+   "id": "gebaeude:B27",
+   "name": "Deutsche Bibliotheksstatistik, Gesamtstatistik Öffentliche Bibliotheken 2023 (hbz)",
+   "url": "https://hbz.opus.hbz-nrw.de/files/540/PDFA_OeB_Bund_2023.pdf"
+  },
+  {
+   "id": "gebaeude:B28",
+   "name": "Destatis, Pressemitteilung Nr. 119 vom 27.03.2025",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/03/PD25_119_213.html"
+  },
+  {
+   "id": "gebaeude:B29",
+   "name": "Deutscher Bundestag, Verteidigungsetat 2027",
+   "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-verteidigung-1232490"
+  },
+  {
+   "id": "gebaeude:B30",
+   "name": "Deutscher Bundestag, hib 653/2026; Bundesagentur für Arbeit zur Umbenennung",
+   "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1205416"
+  },
+  {
+   "id": "gebaeude:B31",
+   "name": "Antwort der Bundesregierung, Bundestags-Drucksache 21/2452",
+   "url": "https://dserver.bundestag.de/btd/21/024/2102452.pdf"
+  },
+  {
+   "id": "gebaeude:B32",
+   "name": "Bertelsmann Stiftung, Kommunaler Finanzreport 2025, Abbildung 10",
+   "url": "https://www.bundestag.de/resource/blob/1157308/Kommunaler-Finanzreport-2025.pdf"
+  },
+  {
+   "id": "gebaeude:B33",
+   "name": "Deutsches Krankenhausinstitut, Krankenhaus-Konjunkturbarometer Q1 2026",
+   "url": "https://www.dki.de/fileadmin/Forschung/Q1_2026_Krankenhaus_Konjunkturbarometer.pdf"
+  },
+  {
+   "id": "gebaeude:B34",
+   "name": "Bundesgesundheitsministerium, Finanzentwicklung der GKV 2025",
+   "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/finanzentwicklung-gkv-2025"
+  },
+  {
+   "id": "gebaeude:B35",
+   "name": "Destatis, Pressemitteilung Nr. 215 vom 22.06.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_215_741.html"
+  },
+  {
+   "id": "gebaeude:B36",
+   "name": "§ 10 BSI-Kritisverordnung; VKU, Branchenstandard Siedlungsabfallentsorgung",
+   "url": "https://www.gesetze-im-internet.de/bsi-kritisv/__10.html"
+  },
+  {
+   "id": "vorbilder:F01",
+   "name": "Insolvenzgericht Eastern District of Michigan, Fall 13-53846, Exhibit A (Proposal for Creditors, 14.06.2013), S. 12",
+   "url": "https://www.mieb.uscourts.gov/sites/mieb/files/city-detroit-13-53846/Exhibit_A.pdf"
+  },
+  {
+   "id": "vorbilder:F02",
+   "name": "Insolvenzgericht Eastern District of Michigan, Exhibit A (Proposal for Creditors)",
+   "url": "https://www.mieb.uscourts.gov/sites/mieb/files/city-detroit-13-53846/Exhibit_A.pdf"
+  },
+  {
+   "id": "vorbilder:F03",
+   "name": "Insolvenzgericht Eastern District of Michigan, Exhibit A (Proposal for Creditors), Abschnitt Fire Department",
+   "url": "https://www.mieb.uscourts.gov/sites/mieb/files/city-detroit-13-53846/Exhibit_A.pdf"
+  },
+  {
+   "id": "vorbilder:F04",
+   "name": "Insolvenzgericht Eastern District of Michigan, Exhibit A (Proposal for Creditors)",
+   "url": "https://www.mieb.uscourts.gov/sites/mieb/files/city-detroit-13-53846/Exhibit_A.pdf"
+  },
+  {
+   "id": "vorbilder:F05",
+   "name": "Bridge Michigan (Auswertung interner Polizeiakten); Ursprungszahl in Exhibit A, S. 13",
+   "url": "https://bridgemi.com/?p=10292"
+  },
+  {
+   "id": "vorbilder:F06",
+   "name": "CBS News",
+   "url": "https://www.cbsnews.com/news/colorado-springs-sheds-city-services"
+  },
+  {
+   "id": "vorbilder:F07",
+   "name": "NBC News",
+   "url": "https://www.nbcnews.com/news/amp/wbna39516346"
+  },
+  {
+   "id": "vorbilder:F08",
+   "name": "New Hampshire Public Radio / NPR",
+   "url": "https://www.nhpr.org/national/2012-07-07/scrantons-public-workers-pay-cut-to-minimum-wage"
+  },
+  {
+   "id": "vorbilder:F09",
+   "name": "NPR (über KUNM)",
+   "url": "https://www.kunm.org/2013-05-21/loss-of-timber-payments-cuts-deep-in-oregon"
+  },
+  {
+   "id": "vorbilder:F10",
+   "name": "ABC News (Zahlen vom Bipartisan Policy Center)",
+   "url": "https://abcnews.com/Business/government-shutdown-impact-numbers/story?id=127484037"
+  },
+  {
+   "id": "vorbilder:F11",
+   "name": "NPR",
+   "url": "https://www.npr.org/2026/05/01/nx-s1-5806060/congress-ends-record-shutdown-at-the-department-of-homeland-security"
+  },
+  {
+   "id": "vorbilder:F12",
+   "name": "Federal Aviation Administration, Aufhebung der Notverordnung vom 16.11.2025",
+   "url": "https://www.faa.gov/newsroom/Cancellation-of-Emergency-Order.pdf"
+  },
+  {
+   "id": "vorbilder:F13",
+   "name": "Congressional Budget Office, zitiert nach ABC News",
+   "url": "https://abcnews.com/Business/government-shutdown-impact-numbers/story?id=127484037"
+  },
+  {
+   "id": "vorbilder:F14",
+   "name": "Education Week",
+   "url": "https://www.edweek.org/policy-politics/amid-kan-budget-changes-schools-to-end-year-early/2015/05"
+  },
+  {
+   "id": "vorbilder:F15",
+   "name": "NPR",
+   "url": "https://www.npr.org/2017/06/07/531886684/the-kansas-tax-cut-experiment-comes-to-an-end-as-lawmakers-vote-to-raise-taxes"
+  },
+  {
+   "id": "vorbilder:F16",
+   "name": "Yale Journal of Financial Crises (Daten); 60-Euro-Grenze laut dpa/Euronews",
+   "url": "https://elischolar.library.yale.edu/journal-of-financial-crises/vol7/iss2/6/"
+  },
+  {
+   "id": "vorbilder:F17",
+   "name": "stol.it / dpa, European Sources Online",
+   "url": "https://www.stol.it/artikel/panorama/griechisches-parlament-billigt-finanzreserven-dekret"
+  },
+  {
+   "id": "vorbilder:F18",
+   "name": "Statistisches Bundesamt, Pressemitteilung Nr. 114 vom 01.04.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_114_71137.html"
+  },
+  {
+   "id": "vorbilder:F19",
+   "name": "KfW-Kommunalpanel 2026",
+   "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Kommunalpanel/KfW-Kommunalpanel-2026.pdf"
+  },
+  {
+   "id": "vorbilder:F20",
+   "name": "Stadt Nürnberg; Stadt Dortmund",
+   "url": "https://www.nuernberg.de/internet/stadtportal/haushaltssperre.html"
+  },
+  {
+   "id": "vorbilder:F21",
+   "name": "Landeshauptstadt Dresden",
+   "url": "https://www.dresden.de/de/stadtraum/zentrale-projekte/carolabruecke/einsturz.php"
+  },
+  {
+   "id": "vorbilder:F22",
+   "name": "PwC Worldwide Tax Summaries",
+   "url": "https://taxsummaries.pwc.com/united-arab-emirates/individual/taxes-on-personal-income"
+  },
+  {
+   "id": "vorbilder:F23",
+   "name": "Qatar News Agency (Finanzminister), PwC für die Einkommensteuer",
+   "url": "https://qna.org.qa/en/News-Area/News/2025-12/10/minister-of-finance-unveils-key-figures-of-the-states-budget-for-2026-main-economic-indicators-for-2025"
+  },
+  {
+   "id": "vorbilder:F24",
+   "name": "Reuters über Zawya, Defizit bestätigt durch Qatar News Agency",
+   "url": "https://www.zawya.com/en/economy/middle-east/qatars-q2-deficit-widens-to-5.82bln-as-oil-gas-revenues-sink-481916"
+  },
+  {
+   "id": "vorbilder:F25",
+   "name": "IMSEE Monaco (Focus Finances publiques 2024), berichtet von Monaco Life",
+   "url": "https://monacolife.net/monacos-2024-finances-soar-with-e193-million-surplus-and-record-revenues"
+  },
+  {
+   "id": "vorbilder:F26",
+   "name": "PwC Worldwide Tax Summaries",
+   "url": "https://taxsummaries.pwc.com/the-bahamas/individual/taxes-on-personal-income"
+  },
+  {
+   "id": "vorbilder:F27",
+   "name": "Statistisches Bundesamt, Durchschnittliche Bruttomonatsverdienste, Zeitreihe",
+   "url": "https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Verdienste-Branche-Berufe/Tabellen/liste-bruttomonatsverdienste.html"
+  },
+  {
+   "id": "vorbilder:F28",
+   "name": "Bundesfinanzministerium, Lohnsteuerrechner (Schnittstelle, Programmablaufplan 2026)",
+   "url": "https://www.bmf-steuerrechner.de/interface/2026Version1.xhtml?code=LSt2026ext&LZZ=2&RE4=485100&STKL=1&PKPV=0&KVZ=2.9&PVZ=1&LZZFREIB=0&KRV=0&PVS=0&ZKF=0&R=0"
+  },
+  {
+   "id": "vorbilder:F29",
+   "name": "Eigene Rechnung aus BMF-Lohnsteuerrechner und Destatis, Laufende Wirtschaftsrechnungen 2025",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Konsumausgaben-Lebenshaltungskosten/Publikationen/Downloads-Konsumausgaben/statistischer-bericht-laufende-wirtschaftsrechnungen-2150100257005.html"
+  },
+  {
+   "id": "vorbilder:F30",
+   "name": "Eigene Rechnung aus Destatis, Konsumausgaben privater Haushalte 2025 (3.318 Euro im Monat)",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Konsumausgaben-Lebenshaltungskosten/Tabellen/privater-konsum-d-lwr.html"
+  },
+  {
+   "id": "vorbilder:F31",
+   "name": "Energiesteuergesetz § 2; Bundesregierung",
+   "url": "https://www.gesetze-im-internet.de/energiestg/__2.html"
+  },
+  {
+   "id": "vorbilder:F32",
+   "name": "AOK, Beitragssätze 2026; eigene Rechnung",
+   "url": "https://www.aok.de/fk/tools/weitere-inhalte/beitraege-und-rechengroessen-der-sozialversicherung/beitragssaetze/beitragssaetze-2026/"
+  },
+  {
+   "id": "vorbilder:F33",
+   "name": "Statistisches Bundesamt, Pressemitteilung Nr. 082 vom 12.03.2026",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_082_217.html"
+  },
+  {
+   "id": "vorbilder:F34",
+   "name": "Statistisches Bundesamt, Pressemitteilung Nr. 248 vom Juni 2024",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/06/PD24_248_22.html"
+  },
+  {
+   "id": "vorbilder:F35",
+   "name": "Eigene Rechnung aus Destatis-Zahlen (F29, F33, F34)",
+   "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_082_217.html"
+  },
+  {
+   "id": "vorbilder:F36",
+   "name": "Munich International School, Fee Schedule 2026/27",
+   "url": "https://www.mis-munich.de/hubfs/Documents/Admissions%20Documents/MIS%20School%20Fees%20Overview%202026-27.pdf"
+  },
+  {
+   "id": "vorbilder:F37",
+   "name": "Senatsverwaltung für Arbeit Berlin, Tariftreue Wach- und Sicherheitsdienstleistungen; eigene Rechnung",
+   "url": "https://www.berlin.de/sen/arbeit/beschaeftigung/tarifregister/oeffentliche-auftragsvergabe/wirtschaftsbereiche/branche-w/wach_und_sicherheitsdienstleistungen_berechnungshilfe_stand_01_2026.pdf"
+  },
+  {
+   "id": "vorbilder:F38",
+   "name": "YouTube, eigene Abfrage der Suchergebnisse",
+   "url": "https://www.youtube.com/watch?v=s0SFNNu6RNw"
+  },
+  {
+   "id": "vorbilder:F39",
+   "name": "YouTube, eigene Abfrage der Suchergebnisse",
+   "url": "https://www.youtube.com/watch?v=Mij84MlDWIc"
+  },
+  {
+   "id": "vorbilder:F40",
+   "name": "YouTube, eigene Abfrage",
+   "url": "https://www.youtube.com/watch?v=MzeD1kFhdj8"
+  }
+ ],
+ "missing": [
+  "Kindergeld fehlt im Themenblock: Es wird aus der Lohnsteuer ausgezahlt (55,32 Mrd. Euro im Jahr 2025, Familienkasse, https://www.arbeitsagentur.de/presse/2026-04-familien-im-blick-die-bilanz-der-familienkasse-2025). Fällt die Lohnsteuer weg, fehlt auch dieses Geld. In den Destatis-Ausgaben taucht es nicht auf, weil es vorher von der Steuer abgezogen wird. Das ist zugleich ein starker Punkt für das Video, weil ihn kaum jemand kennt.",
+  "Nur rund 73,5 der 201 Mrd. Euro waren Ende 2025 sofort verfügbar (Bargeld und Sichteinlagen). Allein damit wären es 24 Tage. Wer im Video von Geld „auf dem Konto“ spricht, sollte das wissen.",
+  "Die Kernzahl ist eine eigene Modellrechnung. Im Bild muss „eigene Rechnung, Daten: Destatis, BMF“ stehen, und gesprochen sollte es „rein rechnerisch“ heißen. Die Annahmen gehören in die Beschreibung: Alle Ausgaben laufen voll weiter, es gibt keine neuen Schulden, Beiträge und Gebühren fließen weiter, alle Ebenen teilen sich einen Topf.",
+  "Es fehlt der Hinweis, dass der Staat nicht an einem festen Tag umfällt. Er würde Zahlungen strecken, Investitionen stoppen und Vorrang für das Nötigste setzen. Die einstürzenden Gebäude sollten deshalb als Sinnbild erkennbar sein, zum Beispiel mit „Gedankenspiel“ und „Modell vereinfacht“.",
+  "Für die politische Neutralität fehlt die Gegenseite: Ohne Steuern hätten Haushalte und Firmen rechnerisch fast eine Billion Euro mehr und könnten manches privat bezahlen. Ein kurzer Satz dazu nimmt den Vorwurf, das Video sei Werbung für hohe Steuern.",
+  "Die Ebenen hängen aneinander: Die Gemeinden bekommen rund 159 Mrd. Euro im Jahr von Bund, Ländern und anderen öffentlichen Stellen. Fallen die Länder aus, trifft es die Städte mit. Eine feste Reihenfolge „erst Länder, dann Bund, dann Gemeinden“ ist nicht belegt und hängt vom Stichtag ab.",
+  "Nicht alles in der Stadt darf kaputtgehen: Gebührenfinanzierte Leistungen (Staat insgesamt 134,3 Mrd. Euro Gebühren und Entgelte 2025) und beitragsfinanzierte Leistungen laufen zunächst weiter. Das muss mit dem Themenblock der einzelnen Gebäude abgeglichen werden.",
+  "Rente: Der Bundeszuschuss läuft über Steuern, und die Rücklage der Rentenversicherung wird Ende 2026 nur noch auf rund 31 Mrd. Euro geschätzt, knapp eine Monatsausgabe (https://www.bundesregierung.de/breg-de/aktuelles/rentenversicherungsbericht-2026-2461526). „Die Rente ist sicher, weil sie aus Beiträgen kommt“ wäre deshalb angreifbar.",
+  "Der Einstieg „keinen einzigen Cent Steuern mehr“ lädt zu der Verwechslung ein, dass vom Brutto nichts mehr abgeht. Ein kurzer Hinweis, dass die Sozialabgaben bleiben, verhindert viele Korrekturen in den Kommentaren.",
+  "45,6 Mrd. Euro der Steuern 2026 gehen an die EU. Wer sagt, Bund, Länder und Gemeinden „nehmen knapp eine Billion ein“, sollte das zumindest in der Beschreibung erwähnen.",
+  "Grundannahme offenlegen: Der Staat könnte zunächst Rücklagen nutzen und Kredite aufnehmen. 2026 sind allein im Bundeshaushalt 98 Milliarden Euro neue Kredite geplant, die Sondervermögen kommen hinzu. Das Video braucht deshalb früh einen Hinweis wie 'Modell: keine Steuern, keine neuen Schulden, kein Ersatz', sonst ist jeder Einsturz am ersten Tag angreifbar.",
+  "Zeitangaben: Rechnerisch belegbar sind in diesem Block nur drei Fristen, nämlich Rentenrücklage rund drei Monate, Reserven der Krankenkassen rund acht Tage und Liquidität der Krankenhäuser im Median sechs Wochen (jeweils nur unter der Annahme, dass Geld wegfällt). Für Schule, Polizei, Feuerwehr, Straßen und Müll gibt es keine Quelle für Tage oder Wochen. Solche Angaben müssen als Annahme erkennbar sein.",
+  "Gebäude stürzen nicht ein, weil das Geld fehlt, sie schließen zuerst. Der Einsturz ist ein Sinnbild und sollte so gekennzeichnet werden, zum Beispiel in der Quellenzeile mit 'Modell vereinfacht, Zerstörung symbolisch'.",
+  "Beamtenpensionen und Beihilfe fehlen: Rentner bekämen rund drei Viertel weiter aus Beiträgen, Pensionen und Beihilfe werden dagegen im Wesentlichen aus öffentlichen Haushalten bezahlt. Das ist eine häufige Nachfrage in den Kommentaren. Zahlen dazu habe ich hier nicht geprüft.",
+  "Die Grundsicherung im Alter und bei Erwerbsminderung fehlt. Sie kommt aus Steuern, nicht aus der Rentenversicherung (2026 rund 12,45 Milliarden Euro vom Bund laut hib 653/2026).",
+  "Der Staat ist selbst Beitragszahler, für seine Beschäftigten und für Menschen in Grundsicherung. Auch 'reine' Beitragssysteme verlieren deshalb ohne Steuern Einnahmen. Die Aussage 'Krankenkasse bleibt stehen' nur mit 'zunächst' verwenden.",
+  "Kirchensteuer: Auch sie ist eine Steuer. Entfällt wirklich jede Steuer, fehlt auch kirchlichen Kitas und Einrichtungen Geld. Im Video klären oder bewusst ausklammern.",
+  "Feuerschutzsteuer: Es gibt eine eigene Steuer, die den Feuerwehren zugutekommt. Das wäre ein starkes Detail für die Szene mit der Feuerwehr. Einen aktuellen bundesweiten Betrag habe ich nicht gefunden (Steuerzahlerbund: 536,6 Millionen Euro für 2021, nur im Suchauszug gelesen).",
+  "Rundfunk ist gerade politisch aufgeladen: Der Landtag von Sachsen-Anhalt hat am 16.12.2026 mit 43 zu 39 Stimmen beschlossen, dass die Landesregierung die Rundfunkverträge zum 31.12.2029 kündigen soll. Den Rundfunk ganz neutral mit einem Satz zeigen oder weglassen und den Betrag von 18,36 Euro direkt vor dem Hochladen erneut prüfen.",
+  "Schulden statt Steuern: Bundeswehr und Schiene werden 2026 zu großen Teilen über Kredite und Sondervermögen finanziert. Wer sie als Beispiel für 'fällt ohne Steuern' zeigt, macht einen Fehler, der in den Kommentaren sofort auffällt.",
+  "Regionale Zahlen immer benennen: Gefängnis (NRW), Gericht (Bayern), Nahverkehr (NRW und Rheinland-Pfalz) und Schwimmbad (Berlin) sind keine Deutschlandwerte. Beim Nahverkehr stammt das Gutachten vom Branchenverband VDV.",
+  "Plan und Ist trennen: Verteidigung, Grundsicherung, Lkw-Maut und Autobahn GmbH sind Haushaltsansätze (Soll 2026). Eurostat 2024, Krankenkassen 2025, Schulausgaben 2024 und öffentlicher Dienst 2025 sind vorläufig, der Rentenversicherungsbericht ist eine Vorabfassung.",
+  "Für das Video am sichersten und zugleich am anschaulichsten sind: Schule 10.500 Euro je Kind, Polizei gut ein Euro pro Kopf und Tag, Theater 191 Euro Zuschuss je Besuch, Rente 23 Prozent aus Bundeszuschüssen und Kommunen mit 35 Prozent Steuern plus 41 Prozent Zuweisungen.",
+  "Kindergeld fehlt komplett. Es kommt aus Steuern und fiele ohne Steuern ebenfalls weg: 259 Euro je Kind und Monat (Stand 2026, Bundesregierung). Das ist ein stärkeres und einfacheres Argument als der Vergleich in F35.",
+  "Sozialversicherungen hängen auch an Steuern. Laut Haushaltsentwurf 2026 zahlt der Bund rund 128 Milliarden Euro an die Rentenversicherung (Suchtreffer ihre-vorsorge.de, vor Verwendung im Original prüfen). Der Satz „Rente und Krankenkasse laufen weiter, weil sie aus Beiträgen kommen“ wäre angreifbar.",
+  "Alle starken Bilder (Detroit, Colorado Springs, Scranton, South Fulton, Josephine County) stammen von US-Kommunen, die sich anders finanzieren. In Deutschland ist ein Insolvenzverfahren über Bund und Länder gesetzlich ausgeschlossen, bei Kommunen kann das Landesrecht es ausschließen (§ 12 InsO). Das Video muss sagen, dass die Beispiele aus den USA kommen und keine Vorhersage für Deutschland sind.",
+  "In keinem der Fälle fielen Steuern vollständig weg. Es waren Einbrüche, langsamer Verfall, abgelehnte Erhöhungen oder Haushaltsblockaden. Die Kennzeichnung „Gedankenspiel“ sollte sichtbar sein, sonst wirkt der plötzliche Einsturz wie eine Prognose.",
+  "Trennung von Steuern, Gebühren und Beiträgen in der Stadt: Müllabfuhr und Abwasser werden in Deutschland überwiegend über Gebühren bezahlt, der laufende Klinikbetrieb vor allem über Krankenkassen, Strom über Rechnungen. Diese Gebäude dürfen nicht als Erste wegen fehlender Steuern zusammenbrechen. Das ist der wahrscheinlichste Angriffspunkt in den Kommentaren und muss mit dem Themenblock Finanzierung abgeglichen werden.",
+  "Der Staat könnte zunächst Kredite aufnehmen und Rücklagen nutzen. Ohne diesen Hinweis wirkt „ab morgen“ zu einfach. Die Dauer ist in diesem Block nicht belegt.",
+  "Werte ändern sich zum 1. Januar 2027: Der volle Energiesteuersatz gilt wieder (65,45 Cent Benzin), der niedrigste Tariflohn für Wachleute in Berlin steigt auf 15,70 Euro, und die Einkommensteuerreform 2027 war nach dem zuletzt gefundenen Stand noch nicht verabschiedet. Bei Veröffentlichung im neuen Jahr „Stand 2026“ einblenden oder die Zahlen anpassen.",
+  "Gegenbeispiel für die Neutralität: Kinderlose Gutverdiener und Doppelverdiener stünden bei der reinen Monatsrechnung zunächst nicht schlechter da. Ein Satz dazu nimmt den Vorwurf, das Video sei einseitig für hohe Steuern.",
+  "Ein belegter deutscher Fall für „Licht aus“ oder „Bad zu“ ausdrücklich wegen Geldmangel fehlt weiter. Auch ich habe nur Hinweise in Suchtreffern gefunden, etwa ein bedrohtes Hallenbad in Aichtal bei erwartetem Haushaltsdefizit und Gemeinden, die Laternen nachts abschalten (dort meist wegen Stromkosten). Ohne weitere Prüfung nicht verwenden.",
+  "Für den Einstieg ist F07 (Feuerwehr, 75 Dollar) belegt, aber heute nicht mehr aktuell und betraf Menschen außerhalb des Stadtgebiets. „2010 in den USA“ muss im Satz oder in der Einblendung stehen."
+ ],
+ "concepts": [
+  {
+   "name": "Die 90-Tage-Stadt",
+   "logline": "Eine runde Miniaturstadt ist selbst die Uhr. Um ihren Rand läuft ein Ring mit 90 Tagesstrichen, unter ihr steht ein Glaszylinder voller Münzen, der die Reserven des Staates zeigt. Ein roter Zeiger wandert einmal um die Stadt, die Kamera fährt mit, und jedes Gebäude steht an der Stelle des Rings, an der es im Modell an die Reihe kommt. Nach genau einer Runde läuft die Zeit rückwärts, und die Stadt setzt sich wieder zusammen.",
+   "hook": "Gesprochen: „Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?“ Bild: Im allerersten Bild schwebt die ganze Stadt in Trümmern in der Luft. Hunderte Mauerstücke, Dachziegel, Säulen und Münzen rasen aufeinander zu und rasten in gut einer Sekunde zu einer heilen, morgendlich beleuchteten Stadt zusammen, während der Tageszähler von 90 rückwärts auf 1 rattert. Dann schnappt der rote Zeiger mit einem harten Metallschlag auf „TAG 1“, und bei Sekunde zwei ist es kurz ganz still. Geräusch: rückwärts laufendes Krachen als starker Sog, darin einzelne Steinklacker und am Ende ein tiefer Schlag. Der Zuschauer sieht so sofort, dass hier alles kaputtgehen wird. Das Bild kostet fast nichts extra, weil es nur die vorab berechneten Einstürze rückwärts abspielt.",
+   "beats": [
+    {
+     "time": "0:00–0:05,5",
+     "station": "Ganze Stadt, Zähler von TAG 90 auf TAG 1 (Ring 0 Grad). Kleine Zeile: „Gedankenspiel · Modell vereinfacht“",
+     "financing": "gemischt",
+     "spoken": "Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?",
+     "destruction": "Umgekehrte Zerstörung: Alle Trümmer fliegen auf ihren eigenen Einsturzbahnen zurück und fügen sich lückenlos zusammen. Als Letztes setzt sich das Zifferblatt in den Rathausturm ein. Ab Sekunde zwei ist alles heil, Müllwagen und Figuren setzen sich in Bewegung, der rote Zeiger tickt los.",
+     "camera": "Beginnt nah und tief zwischen den fliegenden Teilen und zieht in einer Bewegung zurück in die Schrägansicht, bis Stadt, Ring und Münzzylinder zu sehen sind. Keine Pause, geht direkt in die Kreisfahrt über.",
+     "fact_ids": [
+      "gebaeude:B00"
+     ]
+    },
+    {
+     "time": "0:05,5–0:13",
+     "station": "TAG 1: das Geld-Aquädukt, eine lange Bogenbrücke, auf der Münzen in den Zylinder unter der Stadt rollen",
+     "financing": "Steuern",
+     "spoken": "Tag eins: Im Schnitt fehlen 2,7 Milliarden Euro pro Tag, und neue Schulden sind in diesem Gedankenspiel tabu.",
+     "destruction": "Domino über Bögen: Bei einer Bogenreihe stützt jeder Bogen den nächsten. Der erste verliert seinen Schlussstein, sein Pfeiler wird vom Schub des Nachbarn umgedrückt, und so fällt Bogen für Bogen im Takt der Tagesstriche. Die letzten Münzen schießen über die Bruchkante, danach kommt nichts mehr nach. Im Zylinder beginnt der Pegel zu sinken.",
+     "camera": "Fährt neben der fallenden Bogenreihe her, immer einen Bogen voraus, und senkt sich am Ende auf den Glaszylinder. Große Zahl: 2,7 Mrd. Euro pro Tag.",
+     "fact_ids": [
+      "geld:G3",
+      "geld:G2",
+      "geld:G22"
+     ]
+    },
+    {
+     "time": "0:13–0:20,5",
+     "station": "TAG 24: Wohnstraße und Marktplatz mit Straßenlaternen (Ring 96 Grad)",
+     "financing": "Steuern",
+     "spoken": "Nach gut drei Wochen ist das sofort verfügbare Geld rechnerisch weg. Es wird dunkel, denn Laternen haben keine Kunden.",
+     "destruction": "Kein Einsturz, sondern Dunkelheit: Auf der Ringfahrt ist es Abend geworden. Die Laternen erlöschen als Welle vom Rand zur Mitte, jede mit kurzem Nachglimmen. Wohnhäuser und Krankenhaus behalten ihr Licht, weil Strom über Rechnungen bezahlt wird. So sieht man die Finanzierung allein am Licht.",
+     "camera": "Tief durch die Straße, die Dunkelheit überholt die Kamera von hinten. Bei der letzten Laterne kurze Nahaufnahme des Glühfadens mit geringer Tiefenschärfe, dahinter glänzt schon der fast leere Zylinder.",
+     "fact_ids": [
+      "geld:G11",
+      "geld:G12",
+      "gebaeude:B24"
+     ]
+    },
+    {
+     "time": "0:20,5–0:28",
+     "station": "MONAT 2: Münzzylinder unter der Stadt, darüber leeren sich die Gebäude (Ring ab 132 Grad)",
+     "financing": "Steuern",
+     "spoken": "Nach ein bis zwei Monaten sind auch die letzten Reserven aufgebraucht, und der Staat kann keine Gehälter mehr zahlen.",
+     "destruction": "Erst ruhig: Gesichtslose Figuren verlassen Schule, Polizei, Feuerwache, Theater und Rathaus, die Türen gehen zu, die Fenster werden dunkel. Damit sind alle Gebäude leer, bevor etwas fällt. Dann rutscht die letzte Münze durch, und die Stadtplatte sackt ein kleines Stück auf den leeren Glasrand. Ein einziger Ruck geht als Ring durch die Stadt, Staub springt aus allen Fugen, Risse laufen durch die Gemeindestraße.",
+     "camera": "Seitlich am Zylinder, folgt der letzten Münze nach unten, dann beim Ruck mit der Stoßwelle wieder hoch auf die Platte. Es dämmert hell. Einblendung: „Eigene Rechnung · Daten: Destatis, BMF“.",
+     "fact_ids": [
+      "geld:G12",
+      "geld:G11",
+      "geld:G26",
+      "geld:G27"
+     ]
+    },
+    {
+     "time": "0:28–0:33,5",
+     "station": "MONAT 2: Schule",
+     "financing": "Steuern",
+     "spoken": "Ein Schulplatz kostet im Schnitt 10.500 Euro im Jahr, und die zahlt jetzt niemand.",
+     "destruction": "Aufklappen: Die Schule ist ein Plattenbau. Die Verbindungen an den Ecken reißen, und die vier Außenwände klappen wie die Seiten einer Schachtel nach außen auf den Schulhof. Einen Augenblick stehen die leeren Klassenräume mit Tischen und Tafel offen da, dann rutschen die Decken gestaffelt wie Schubladen heraus.",
+     "camera": "Kreist auf Höhe der Klassenfenster und schaut genau dann hinein, wenn die Wand wegklappt. Der Zeiger läuft vorn unscharf durchs Bild.",
+     "fact_ids": [
+      "gebaeude:B12"
+     ]
+    },
+    {
+     "time": "0:33,5–0:38,5",
+     "station": "MONAT 2: Polizeiwache",
+     "financing": "Steuern",
+     "spoken": "Für die Polizei fehlt gut ein Euro pro Kopf und Tag.",
+     "destruction": "Vom Boden verschluckt: Unter der Wache bricht die Platte als Erdfall ein. Das Haus sinkt fast senkrecht und unversehrt weg, das Pflaster rutscht vom Rand nach. Der Funkmast bleibt quer über dem Loch hängen, biegt sich, knickt und fällt hinterher. Danach ist es still, und eine einzelne Münze rollt an den Rand und kippt hinein.",
+     "camera": "Schwenkt von schräg oben in den Blick senkrecht hinunter, umrundet das Loch und nimmt den Schwung der rollenden Münze mit.",
+     "fact_ids": [
+      "gebaeude:B15"
+     ]
+    },
+    {
+     "time": "0:38,5–0:46,5",
+     "station": "MONAT 2: Feuerwache mit Schlauchturm, nebenan die Rettungswache",
+     "financing": "gemischt",
+     "spoken": "Die Feuerwehr hat viele Freiwillige, aber kein Geld für Fahrzeuge. Der Rettungswagen fährt noch, den bezahlen die Krankenkassen.",
+     "destruction": "Umkippen wie ein gefällter Baum: Der hohe Schlauchturm knickt am Fuß ein, dreht sich um diese Kante und schlägt der Länge nach auf die eigene leere Fahrzeughalle. Er bricht dabei in drei Teile, die Rolltore springen nacheinander heraus. Aus der heilen Nachbarhalle fährt gleichzeitig der Rettungswagen los und verlässt mit deutlichem Abstand die Staubwolke.",
+     "camera": "Blick von vorn und tief: Der Rettungswagen kommt auf die Kamera zu, hinter ihm fällt der Turm zur Seite. Die Kamera fährt rückwärts mit und lässt ihn dann vorbei. Hier kommt rechts die kleine Blase „Folgen“, stumm.",
+     "fact_ids": [
+      "gebaeude:B16",
+      "gebaeude:B08"
+     ]
+    },
+    {
+     "time": "0:46,5–0:51,5",
+     "station": "MONAT 2: Theater, davor eine Litfaßsäule",
+     "financing": "Steuern",
+     "spoken": "Im Theater steckten im Schnitt 191 Euro Zuschuss in jedem Besuch.",
+     "destruction": "Die Kulisse: Hinter der Fassade sackt der Zuschauerraum in sich zusammen, sodass nur noch die Vorderwand wie ein Bühnenbild steht. Sie kippt in einem Stück nach vorn auf die Litfaßsäule, die genau durch das offene Mittelfenster passt und unversehrt stehen bleibt. Das ist die stumme Pointe des Videos, es gibt eine halbe Sekunde Pause.",
+     "camera": "Frontal und symmetrisch vor dem Theater, sehr langsam vorwärts. Wenn der Staub sich legt, gleitet die Kamera seitlich an der Säule vorbei auf die Straße.",
+     "fact_ids": [
+      "gebaeude:B26"
+     ]
+    },
+    {
+     "time": "0:51,5–0:57",
+     "station": "Gemeindestraße mit Müllwagen, dahinter das heile Wasserwerk",
+     "financing": "Gebühren",
+     "spoken": "Die Müllabfuhr hätte noch Geld aus deinen Gebühren, aber keine Straße mehr.",
+     "destruction": "Reißverschluss: Von den Rissen des Plattenrucks aus öffnet sich die Asphaltdecke der Länge nach, Scholle für Scholle sinkt ein. Der orangefreie, weiß-graue Müllwagen fährt fröhlich um die Ecke, bremst und bleibt eine Handbreit vor der Kante stehen. Eine Tonne kippt um, der Deckel klappt auf. Der Wagen selbst bleibt heil.",
+     "camera": "Fährt neben dem Müllwagen her, stoppt mit ihm und steigt dann über den Spalt, sodass man die unterbrochene Straße von oben sieht. Der Tageszähler läuft hier ohne eigene Zeitangabe für den Müll weiter.",
+     "fact_ids": [
+      "gebaeude:B02",
+      "gebaeude:B36",
+      "gebaeude:B23",
+      "gebaeude:B32"
+     ]
+    },
+    {
+     "time": "0:57–1:05,5",
+     "station": "MONAT 3: Rentenhaus, ein kleiner Tempel auf vier Säulen (Ring kurz vor 360 Grad)",
+     "financing": "gemischt",
+     "spoken": "Nach rund drei Monaten ist auch die Rentenrücklage weg. Die Rente fällt nicht um, aber ihr fehlt rund ein Viertel.",
+     "destruction": "Eine von vier Säulen: Genau eine Säule bekommt einen Längsriss, bricht und rollt in Trommeln davon. Das Dach sackt an dieser Ecke ab, verkantet sich hörbar und hält auf den drei übrigen Säulen. Das Gebäude ist damit selbst das Diagramm: drei Viertel Beiträge, ein Viertel Bundesmittel.",
+     "camera": "Langsame halbe Umrundung in Nahaufnahme, die Säulen zählen sich im Vorbeifahren selbst. Beschriftung klein an den Säulen: dreimal „Beiträge“, einmal „Steuern“ in Rot.",
+     "fact_ids": [
+      "gebaeude:B10",
+      "gebaeude:B11",
+      "geld:G10"
+     ]
+    },
+    {
+     "time": "1:05,5–1:10,5",
+     "station": "Wohnhaus und Rathaus in der Stadtmitte, TAG 90",
+     "financing": "Steuern",
+     "spoken": "Dafür hätte ein Single mit Durchschnittslohn rund 740 Euro mehr im Monat.",
+     "destruction": "Vorn steht das Wohnhaus heil da, eine Figur stellt einen kleinen Münzstapel auf die Fensterbank. Dahinter schiebt sich der leere Rathausturm wie ein Teleskop Stockwerk für Stockwerk in sich zusammen. Das große Zifferblatt löst sich, rollt wie eine Münze über den Platz und taumelt immer schneller und flacher, bis es liegt.",
+     "camera": "Aus der Tempelfahrt zur Mitte: zuerst Münzstapel scharf, dann Schärfe auf den Turm, dann dem rollenden Zifferblatt hinterher. Kleine Zeile: „kinderlos, Vollzeit, Lohnsteuer 2026; Sozialabgaben bleiben“.",
+     "fact_ids": [
+      "vorbilder:F27",
+      "vorbilder:F28",
+      "vorbilder:F32",
+      "gebaeude:B32"
+     ]
+    },
+    {
+     "time": "1:10,5–1:17",
+     "station": "Ganze Stadt, der Zähler läuft rückwärts",
+     "financing": "gemischt",
+     "spoken": "Welches Gebäude würdest du damit zuerst wieder aufbauen? Die Uhr springt zurück, und es heißt wieder:",
+     "destruction": "Das liegende Zifferblatt zuckt, richtet sich auf und rollt rückwärts. Bei „aufbauen“ heben sich alle Trümmer zugleich vom Boden, die Theaterwand steht wieder auf, der Schlauchturm schwingt hoch, die Wache steigt aus dem Loch. Mitten in diesem Flug endet das Video.",
+     "camera": "Steigt vom Zifferblatt spiralförmig hoch und taucht dann zwischen die fliegenden Teile, bis genau die Kameralage von Bild eins erreicht ist, mit gleicher Geschwindigkeit und Richtung.",
+     "fact_ids": []
+    }
+   ],
+   "twist": "Nicht alles fällt, und das sieht man am Verhalten der Gebäude. Der Rettungswagen fährt weiter, weil ihn die Krankenkassen bezahlen, und die Rente verliert genau eine von vier Säulen. Die Müllabfuhr hat noch eigenes Geld aus Gebühren und scheitert trotzdem, weil ihr die Straße fehlt. Die zweite Überraschung liegt im Schluss: Die Trümmer vom Anfang waren die Zukunft, und der Zuschauer versteht das erste Bild erst beim zweiten Ansehen.",
+   "question": "Welches Gebäude würdest du damit zuerst wieder aufbauen?",
+   "loop": "Die Nahtstelle liegt mitten in der Rückwärtsbewegung. Im letzten Bild schweben die Trümmer in derselben Lage wie im ersten, mit gleicher Kamera, gleicher Geschwindigkeit, gleichem Licht und gleichem Zählerstand. Die Bewegung läuft über den Schnitt weiter, bis die Stadt nach gut einer Sekunde heil ist. Der Sog und die Musik laufen ohne Ausblenden durch. Der Satz „Die Uhr springt zurück, und es heißt wieder:“ führt direkt in „Ab morgen zahlst du keinen einzigen Cent Steuern mehr.“ Weil Kamera und Zeiger genau eine volle Runde machen, stimmen auch Ring und Blickrichtung wieder überein.",
+   "extra_ideas": [
+    "Der Ring macht den Zeitplan nachprüfbar: 90 Tage sind 360 Grad, also vier Grad pro Tag. Tag 24 liegt bei 96 Grad, das Feld „Reserven leer“ reicht als rote Fläche von Tag 33 bis Tag 66 (132 bis 264 Grad). So sieht man die Unsicherheit der Rechnung, statt einen falschen genauen Tag zu behaupten.",
+    "Das Licht läuft auf der Ringfahrt einmal durch: Morgen, Nacht bei den Laternen, kühler Tag bei den Einstürzen, Abend bei der Rente. So wirkt jede Station anders, ohne dass Tag und Nacht flackern.",
+    "Alternative für den zweiten Teil des Videos: Das Gefängnis verliert seine Mauern, sie fallen sternförmig nach außen, und nur das Tor bleibt abgeschlossen in der Mitte stehen. Beleg: 215,17 Euro pro Gefangenem und Tag in Nordrhein-Westfalen (gebaeude:B18).",
+    "Alternative für die Kita: Das Haus ist aus Bauklötzen und zerfällt in saubere, kullernde Einzelteile statt in Schutt. Beleg: Nur etwa fünf Prozent der öffentlichen Ausgaben sind durch Einnahmen gedeckt (gebaeude:B13).",
+    "Echter Fall für den angepinnten Kommentar: Colorado Springs in den USA schaltete 2010 rund ein Drittel seiner Straßenlaternen ab, als das Geld knapp wurde (vorbilder:F06).",
+    "Ein kleiner Hund aus dem Wohnhaus läuft in jeder Szene heil durchs Bild und trägt am Ende die umgekippte Mülltonnenklappe davon. Das ist ein Suchspiel für die Kommentare und ein Grund zum zweiten Ansehen.",
+    "Ton: Jede Zerstörung hat ein eigenes Material, also Steinbögen, Relaisklacken, Glas und Münzen, Betonplatten, dumpfes Erdreich, splitterndes Holz, Asphalt, Säulentrommeln und zuletzt die immer schneller taumelnde Metallscheibe. Das Ticken des Zeigers liegt sehr leise darunter und setzt nur beim Theater kurz aus.",
+    "Technik: Schule, Schlauchturm, Theater, Aquädukt und Rathaus einzeln als Starrkörper simulieren und als feste Bewegungsdaten speichern. Erdfall, Säule, Straße und Müllwagen lassen sich von Hand animieren. Der Rückwärtsflug nutzt dieselben Daten noch einmal. Die Münzen im Zylinder brauchen nur eine sichtbare Außenschicht, die nach unten durchrutscht.",
+    "Thumbnail-Motiv: die runde Stadt auf dem fast leeren Münzzylinder mit rotem Zeiger, Titel „Deutschland ohne Steuern“."
+   ],
+   "risks": [
+    "Die Zeitangaben Tag 24, ein bis zwei Monate und drei Monate sind Modellrechnungen, keine amtlichen Zahlen. „Eigene Rechnung, Daten: Destatis, BMF“ muss im Bild stehen. In die Beschreibung gehören die Annahmen: alle Ausgaben laufen voll weiter, keine neuen Schulden, alle Ebenen teilen sich einen Topf, Beiträge und Gebühren fließen weiter, Stand der Guthaben Ende 2025.",
+    "Tag 24 ist nur in den Prüfernotizen zu geld:G11 und geld:G12 hergeleitet (73,5 Milliarden Euro sofort verfügbar, geteilt durch 3,06 Milliarden Euro am Tag). Die Zahl vor der Aufnahme noch einmal nachrechnen und „rechnerisch“ im Satz lassen.",
+    "Für Laternen, Schule, Polizei, Feuerwehr und Theater gibt es keine Quelle mit einem Datum. Ihre Reihenfolge ist Dramaturgie. Deshalb steht dort nur „Monat 2“ und kein einzelner Tag.",
+    "Gebäude stürzen nicht ein, weil Geld fehlt, sie schließen. In die Quellenzeile gehört „Zerstörung symbolisch“. Das gilt besonders für die Straße, die nicht in zwei Monaten zerfallen würde.",
+    "In Wirklichkeit würde der Staat strecken, sparen und Kredite aufnehmen. Der Satz mit den neuen Schulden bei Tag eins fängt den wichtigsten Einwand ab und darf nicht gekürzt werden.",
+    "Dass Gemeinden Fahrzeuge und Gerätehäuser der Feuerwehr bezahlen, ist laut Notiz zu gebaeude:B16 nicht eigens belegt. Vor der Aufnahme eine Quelle ergänzen, zum Beispiel ein Landesgesetz zum Brandschutz.",
+    "Die 740 Euro gelten nur für kinderlose Alleinstehende in Steuerklasse I mit 4.851 Euro brutto und nur für die Lohnsteuer, Stand 2026. Die Sozialabgaben bleiben. Beides muss klein im Bild stehen. Der Satz ist zugleich wichtig für die Neutralität.",
+    "Das Rentenviertel ist gerundet: 23 Prozent Bundeszuschüsse, mit Kindererziehungszeiten rund 28 Prozent. „Nach rund drei Monaten“ setzt voraus, dass alle Bundesmittel sofort ausfallen.",
+    "Rettungswagen und Müllabfuhr laufen nur zunächst weiter. Bei Nachfragen in den Kommentaren darauf hinweisen, dass auch Krankenkassen einen Teil Steuergeld bekommen.",
+    "Der erste Augenblick mit fliegenden Trümmern könnte ohne Zusammenhang verwirren. Der rückwärts laufende Tageszähler muss groß genug sein, und die heile Stadt muss spätestens bei Sekunde 1,3 stehen. Das zuerst als kurzer Bewegungstest prüfen.",
+    "Zehn Stationen und fünf größere Simulationen sind die Obergrenze. Wird es zu viel, entfällt zuerst der Rathaus-Teleskopsturz, und nur das Zifferblatt löst sich.",
+    "Der Sprechertext liegt mit rund 184 Wörtern am oberen Rand, dazu kommen lange Zahlwörter. Wenn Tom über 80 Sekunden braucht, entfällt zuerst der Theatersatz und die Szene läuft kürzer stumm mit eingeblendeter Zahl."
+   ]
+  },
+  {
+   "name": "Der Schlauch",
+   "logline": "In der Mitte einer Miniaturstadt steht die Staatskasse als alter Gasometer. Pralle rote Feuerwehrschläuche verbinden sie mit den Gebäuden, das Steuergeld wandert als sichtbare Beulen hindurch. Als der Zufluss abreißt, sinkt der Gasometer, ein Schlauch nach dem anderen wird platt, und jedes Gebäude geht auf seine eigene Art kaputt. Die Überraschung: Zwischen den Trümmern fährt der Rettungswagen einfach los, denn manche Gebäude hängen an ganz anderen Leitungen.",
+   "hook": "Gesprochen: „Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?“\n\nBild 0,0 s: Die Kamera schwebt knapp über den Dächern. Ein roter Schlauch, so dick wie ein Reihenhaus, liegt prall quer durch die Hauptstraße, und Beulen aus Münzen rasen durch ihn zum Gasometer. An der Messingkupplung zischt bereits feiner Druckstaub. Bild 0,3 s: Die Kupplung springt mit einem metallischen Schlag ab. Das Schlauchende peitscht wie ein losgerissener Feuerwehrschlauch über die Dächer, fegt Ziegel und Schornsteine weg und schießt eine Fontäne aus Münzen direkt an der Linse vorbei. Bild 1,2 s: Ein Druckstoß läuft unter dem Asphalt durch die Stadt, die Straße wölbt sich wie über einem Maulwurf, und parkende Miniaturautos hüpfen der Reihe nach hoch. Bild 2,0 s: Der Schlauch klatscht leer und platt auf die Straße, und für einen Augenblick ist es still.\n\nGeräusche: Zischen, Kupplungsknall, peitschender Schlauch, prasselnde Münzen, scheppernde Autos, dumpfer Aufschlag. Titel oben links: „Deutschland ohne Steuern“, darunter klein „Gedankenspiel“.",
+   "beats": [
+    {
+     "time": "0–6 s",
+     "station": "Hauptkupplung vor der Staatskasse",
+     "financing": "Steuern (Zufluss aller Haushalte und Firmen)",
+     "spoken": "Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?",
+     "destruction": "Die Kupplung des Hauptzuflusses platzt ab, das Schlauchende peitscht durch den Rückstoß über die Dächer, reißt Ziegel und Schornsteine mit und verschießt Münzen. Der Druckstoß wölbt die Straße und lässt leere, parkende Autos der Reihe nach hüpfen. Danach fällt der Schlauch drucklos flach zusammen. Straße und Dächer sind menschenleer.",
+     "camera": "Start auf Dachhöhe, langsame Vorwärtsfahrt. Das Schlauchende schwingt dicht an der Linse vorbei, die Kamera weicht leicht nach oben aus und folgt dem Druckstoß bis zum Gasometer.",
+     "fact_ids": []
+    },
+    {
+     "time": "6–19 s",
+     "station": "Staatskasse als Teleskop-Gasometer",
+     "financing": "Steuern",
+     "spoken": "In diesem Gedankenspiel fallen im Schnitt 2,7 Milliarden Euro am Tag weg. Ohne neue Schulden reichen die Guthaben des Staates rein rechnerisch nur ein bis zwei Monate.",
+     "destruction": "Kein Einsturz, sondern Absinken: Ein echter Gasometer steht nur, solange er gefüllt ist. Die Stahlringe schieben sich ruckweise ineinander, die Führungsrollen kreischen, und durch ein senkrechtes Sichtfenster sieht man den Münzstand fallen. Am Ende sitzt der Deckel mit einem dumpfen Schlag auf, und Staub drückt aus den Fugen. Von hier laufen die roten Schläuche sternförmig zu den Gebäuden, noch sind sie prall.",
+     "camera": "Halbe Umrundung des Gasometers, gleichzeitig sinkt die Kamera mit dem Deckel nach unten. Große Zahl „2,7 Mrd. € pro Tag“, danach „1–2 Monate“ mit der Zeile „eigene Rechnung, Daten: Destatis, BMF“. Unten verlässt die Kamera den Platz entlang des ersten Schlauchs.",
+     "fact_ids": [
+      "geld:G2",
+      "geld:G3",
+      "geld:G11",
+      "geld:G12"
+     ]
+    },
+    {
+     "time": "19–27 s",
+     "station": "Stadttheater",
+     "financing": "überwiegend Steuern",
+     "spoken": "Dann wird ein Schlauch nach dem anderen flach. Öffentliche Theater bekamen zuletzt im Schnitt 191 Euro Zuschuss pro Besuch.",
+     "destruction": "Die Fassade kippt in einem Stück nach vorn wie eine Bühnenkulisse, weil der Schlauch, der sie von hinten abstützt, erschlafft. Das offene Portal fällt genau über das kleine Kassenhäuschen, das unversehrt stehen bleibt, wie im alten Stummfilmgag. Dahinter steht die leere Bühne mit grauem Vorhang im Freien, ein einzelner Scheinwerfer erlischt.",
+     "camera": "Die Kamera fährt neben der wandernden Knickstelle im Schlauch her und kommt frontal vor dem Theater an. Die Fassade fällt auf die Kamera zu, das Portal rahmt für einen Moment das Bild, und die Fahrt geht durch die offene Bühne nach hinten hinaus.",
+     "fact_ids": [
+      "gebaeude:B26"
+     ]
+    },
+    {
+     "time": "27–35 s",
+     "station": "Schule",
+     "financing": "Steuern (Länder und Gemeinden)",
+     "spoken": "An öffentlichen Schulen kostet jedes Kind im Schnitt 10.500 Euro im Jahr, und drei Viertel davon sind Personal.",
+     "destruction": "Die leere Schule steht auf vier gleichen Stützenreihen, und die Zerstörung ist zugleich das Diagramm: Drei Reihen tragen die Aufschrift „Personal“ und sind pralle rote Schlauchsäulen, die nacheinander zusammensacken. Der Bau knickt über der letzten Stütze in der Mitte durch wie ein Lineal über der Tischkante, Tische und Stühle rutschen durch die offenen Klassenzimmer. Die Schulglocke schlägt noch einmal von allein.",
+     "camera": "Seitliche Fahrt auf Höhe der Stützen, bei jeder nachgebenden Reihe ein kleiner Ruck. Danach gleitet die Kamera unter dem Knick hindurch auf den Schulhof. Große Zahl „10.500 €“ mit der Zeile „je Kind und Jahr, 2024“.",
+     "fact_ids": [
+      "gebaeude:B12"
+     ]
+    },
+    {
+     "time": "35–42 s",
+     "station": "Polizeiwache mit Funkmast",
+     "financing": "Steuern (Länder und Bund)",
+     "spoken": "Die Polizei kostet rechnerisch gut einen Euro pro Kopf und Tag, und auch der fehlt jetzt.",
+     "destruction": "Eine einzelne Euromünze rollt aus dem Schlauch, kippt um und bleibt liegen. Erst gehen Fenster und Leuchtschild dunkel aus. Dann rutscht eines der drei Abspannseile aus der Verankerung, der hohe Funkmast schwingt durch, knickt in der Mitte und schneidet das Dach der leeren Wache auf wie einen Reißverschluss. Die Garagentore fallen nacheinander herunter.",
+     "camera": "Nahaufnahme der rollenden Münze mit geringer Schärfentiefe, dann ein Schwenk am Abspannseil hinauf zur Mastspitze. Mit dem fallenden Mast geht es wieder nach unten, seine Spitze zeigt zur Feuerwache.",
+     "fact_ids": [
+      "gebaeude:B15"
+     ]
+    },
+    {
+     "time": "42–52 s",
+     "station": "Feuerwache und Rettungswache nebeneinander",
+     "financing": "Feuerwehr überwiegend Steuern, Rettungswagen Krankenkassen",
+     "spoken": "Doch an der Feuerwache passiert etwas Seltsames: Das Löschauto hat kein Geld mehr, der Rettungswagen daneben fährt einfach los. Den bezahlen nämlich vor allem die Krankenkassen.",
+     "destruction": "Der gemauerte Schlauchturm fällt Stockwerk für Stockwerk senkrecht in sich zusammen, wie bei einer sauberen Sprengung. Eine Staubwolke rollt über den Hof. Das Löschauto sackt auf platte Reifen, die Drehleiter sinkt kraftlos auf den Boden. Kurz sieht man nur Staub, dann gehen darin zwei Scheinwerfer an, und der Rettungswagen rollt unbeschädigt heraus. An seinem Tor hängt eine helle Leitung statt einer roten.",
+     "camera": "Totale der Doppelwache, dann verschluckt der Staub fast das ganze Bild. Die Kamera bleibt stehen, bis die Scheinwerfer auftauchen, dreht mit dem Rettungswagen mit und folgt ihm. Das ist der Wendepunkt des Videos, die kleine Blase „Folgen“ erscheint kurz danach rechts.",
+     "fact_ids": [
+      "gebaeude:B08",
+      "gebaeude:B16",
+      "gebaeude:B00"
+     ]
+    },
+    {
+     "time": "52–60 s",
+     "station": "Krankenhaus, Kläranlage und Müllabfuhr",
+     "financing": "Gebühren und Beiträge",
+     "spoken": "Müllabfuhr und Abwasser leben von Gebühren, das Krankenhaus vor allem von Kassenbeiträgen. Sie bleiben zunächst stehen.",
+     "destruction": "Hier geht bewusst nichts kaputt. Der Staub legt sich, und man sieht zum ersten Mal ein zweites Netz: dünne cremeweiße Schläuche, die nicht aus der Staatskasse kommen, sondern direkt aus den Haustüren der Wohnhäuser. Sie sind prall gefüllt. Das Krankenhaus leuchtet warm, die Becken der Kläranlage drehen sich, der Müllwagen kippt mitten in den Trümmern pünktlich eine Tonne.",
+     "camera": "Die Kamera steigt hinter dem Rettungswagen auf und zeigt beide Netze von schräg oben: rot und platt, weiß und prall. Kleine Beschriftungen „Gebühren“ und „Beiträge“. Dann senkt sie sich hinter den Müllwagen.",
+     "fact_ids": [
+      "gebaeude:B01",
+      "gebaeude:B02",
+      "gebaeude:B06",
+      "gebaeude:B07",
+      "geld:G10"
+     ]
+    },
+    {
+     "time": "60–66 s",
+     "station": "Gemeindestraße mit Laternen",
+     "financing": "überwiegend Steuern",
+     "spoken": "Nur hängt die Straße, auf der der Müllwagen fährt, samt Laternen an der Steuerkasse.",
+     "destruction": "Unter der Fahrbahn liegt der letzte pralle rote Schlauch. Als er platt wird, bleibt ein Hohlraum zurück, und der Asphalt bricht Platte für Platte von hinten nach vorn ein, dem Müllwagen hinterher. Die Laternen erlöschen eine nach der anderen und kippen wie Dominosteine in den Graben. Der Müllwagen bremst, seine Vorderräder stehen genau an der Bruchkante. Eine leere Tonne rollt an ihm vorbei und verschwindet im Loch.",
+     "camera": "Rückwärtsfahrt vor dem Müllwagen, die einbrechende Straße läuft auf ihn zu. Halt an der Bruchkante mit Blick nach unten auf den platten roten Schlauch.",
+     "fact_ids": [
+      "gebaeude:B24",
+      "gebaeude:B36",
+      "gebaeude:B32",
+      "gebaeude:B00"
+     ]
+    },
+    {
+     "time": "66–72 s",
+     "station": "Wohnhäuser und Betriebe, dein Haus",
+     "financing": "Steuern, jetzt privat verfügbar",
+     "spoken": "Dafür hätten Bürger und Firmen zusammen knapp eine Billion Euro mehr im Jahr.",
+     "destruction": "Gegenbild zum Zerfall: Vor jeder Haustür und jedem Werkstor endet ein roter Schlauchstutzen mit geschlossenem Hahn, dahinter stapeln sich die Münzen. Die Vorgärten füllen sich, ein Gartenzaun gibt unter dem Druck nach, und Münzen kullern bis an die Bruchkante der Straße.",
+     "camera": "Die Kamera folgt dem platten roten Schlauch rückwärts von der Bruchkante bis zu einer Haustür. Dort steht eine gesichtslose Figur mit dem losen Schlauchende in der Hand und blickt auf die Stadt.",
+     "fact_ids": [
+      "geld:G2",
+      "geld:G1"
+     ]
+    },
+    {
+     "time": "72–79 s",
+     "station": "Ganze Stadt, zurück zur Hauptkupplung",
+     "financing": "gemischt",
+     "spoken": "Welche Leitung würdest du als Erstes wieder anschließen? Entscheide dich noch heute, denn",
+     "destruction": "Zerstörung rückwärts: Die Figur steckt den Schlauch an und tritt hinter die Hauswand. Der Druck läuft sichtbar durch alle roten Leitungen, die Laternen stellen sich auf, die Asphaltplatten springen zurück, der Schlauchturm wächst Stockwerk für Stockwerk, die Theaterfassade klappt hoch, und der Gasometer fährt aus. Zuletzt zischt an der Hauptkupplung wieder feiner Druckstaub.",
+     "camera": "Bei der Frage ein kurzer Halt über der Schulter der Figur, dann ein schneller, weicher Aufstieg mit Blick auf die ganze Stadt. Die Kamera schließt ihren Kreis um den Gasometer und sinkt in genau dieselbe Position und Geschwindigkeit wie im ersten Bild.",
+     "fact_ids": []
+    }
+   ],
+   "twist": "Der Umschlag kommt bei etwa 47 Sekunden aus der Staubwolke: Nach vier zerstörten Gebäuden erwartet jeder den nächsten Einsturz, stattdessen fährt der Rettungswagen los. Erst jetzt sieht man das zweite, helle Leitungsnetz, das direkt von den Haustüren kommt. Darauf folgt sofort die zweite Wendung: Der Müllwagen hat sein eigenes Geld aus Gebühren, aber die Straße unter ihm hängt an der Steuerkasse. Auch was stehen bleibt, braucht also das, was fällt. Zum Schluss führt der rote Schlauch rückwärts bis zur Haustür, und man versteht, dass der ganze Strom dort begonnen hat.",
+   "question": "Welche Leitung würdest du als Erstes wieder anschließen?",
+   "loop": "Der letzte Satz lautet „Entscheide dich noch heute, denn“ und läuft ohne Pause in den ersten Satz: „Ab morgen zahlst du keinen einzigen Cent Steuern mehr.“ Auch das Bild hat einen Grund für den Neustart: Die Figur schließt den Schlauch wieder an, der Druck baut die Stadt rückwärts auf, und genau dieser Druck lässt die Kupplung im ersten Bild wieder platzen. Die Kamera umrundet im Lauf des Videos einmal den Gasometer, deshalb kommt sie von selbst am Startpunkt an. Für die Nahtstelle müssen Kameraposition und Kamerageschwindigkeit, die Lage der Münzbeulen im Schlauch, der Druckstaub und alle Gebäude in Ruhelage übereinstimmen. Der Zischton und die Musik laufen über die Naht weiter.",
+   "extra_ideas": [
+    "Der platte Schlauch ist der Countdown: Die Knickstelle wandert sichtbar auf das nächste Gebäude zu, sodass die Zuschauer den Einsturz eine Sekunde vorher kommen sehen. Das hält die Spannung zwischen den Stationen.",
+    "Vor jedem Einsturz verlassen die Figuren das Gebäude in einer ruhigen Reihe und das Licht geht aus. So ist klar, dass niemand mehr darin ist, und das Ausgehen des Lichts wird zum wiederkehrenden Zeichen.",
+    "Rot gehört nur dem Steuergeld: Schläuche, Kupplungen und eine kleine rote Lampe an jedem angeschlossenen Gebäude. Löschauto, Theatervorhang und Dächer bleiben in hellen, gedeckten Farben. Wird ein Schlauch platt, verliert er seine Farbe und wird graurosa.",
+    "Ein schiefes Haus im Hintergrund als Fund für aufmerksame Zuschauer: Das Haus „Rente“ steht auf vier Stützen, davon ist eine rot und wird platt. Es neigt sich, fällt aber nicht, weil 2025 nur rund 23 Prozent der Einnahmen aus Bundeszuschüssen kamen (gebaeude:B10). Es wird nicht gesprochen und passt gut in den angepinnten Kommentar.",
+    "Ein dünner, prall gefüllter weißer Schlauch läuft von einer Wohnung zu einem kleinen Sendemast (Rundfunkbeitrag, gebaeude:B05). Er bleibt unkommentiert und sollte entfallen, falls das Thema zu politisch wirkt.",
+    "Alternative Zeile für die Laternen mit einem echten Fall: „Colorado Springs in den USA schaltete 2010 rund ein Drittel seiner Laternen ab“ (vorbilder:F06). Das passt auch in die Beschreibung oder in einen zweiten Teil.",
+    "Alternativer Du-Moment statt der Billion: „Ein kinderloser Single mit Durchschnittslohn in Vollzeit hätte rund 740 Euro mehr im Monat“ (vorbilder:F28), mit Münzen, die aus dem Briefkasten quellen.",
+    "Der Rückwärtsaufbau nutzt dieselben gespeicherten Physikdaten in umgekehrter Richtung und mit höherem Tempo. Er sieht spektakulär aus und braucht keine neue Simulation.",
+    "Nur fünf Stationen brauchen eine echte Bruchsimulation, nämlich Theater, Schule, Polizei, Feuerwehrturm und Straße. Gasometer, Laternen, Reifen und Schläuche lassen sich sauber von Hand animieren. Ein Schlauch aus Gewebe mit wandernden Beulen rechnet außerdem deutlich schneller als eine Glasröhre voller Münzen.",
+    "Klangidee: Unter der Musik pulsiert ein leiser Pumpenton. Bei jedem gekappten Schlauch fällt eine Stimme davon weg, bis beim Rettungswagen nur noch der Motor zu hören ist. Beim Wiederaufbau kehren alle Stimmen zurück.",
+    "Thumbnail-Motiv: der geplatzte rote Schlauch vor dem halb eingesunkenen Gasometer, freigestellt aus dem Modell."
+   ],
+   "risks": [
+    "Die ein bis zwei Monate sind eine eigene Modellrechnung und keine amtliche Zahl. „Rein rechnerisch“ muss gesprochen und „eigene Rechnung, Daten: Destatis, BMF“ eingeblendet werden. In die Beschreibung gehören die Annahmen: ein gemeinsamer Topf, volle Ausgaben, keine neuen Schulden, Guthaben von Ende 2025. Davon waren nur gut 70 Milliarden Euro jederzeit verfügbar.",
+    "Die Reihenfolge der Einstürze ist nicht belegt. Deshalb nennt der Text keine Gebäude „zuerst“ und keine Frist je Gebäude. Die Quellenzeile sollte dauerhaft „Gedankenspiel, Modell vereinfacht, Zerstörung symbolisch“ enthalten.",
+    "Beim Löschauto fehlt laut Faktenprüfung eine eigene Quelle für die Kostenverteilung in der Gemeinde. Vor der Aufnahme sollte sie nachgetragen werden, etwa aus einem Landesgesetz zum Brandschutz. Sonst den Satz vorsichtiger fassen: „Dem Löschauto fehlt das Geld der Gemeinde.“",
+    "Rettungswagen, Krankenhaus und Müllabfuhr laufen nur zunächst weiter. Der Staat zahlt selbst Beiträge, und Krankenhäuser bekommen Investitionen von den Ländern. Das Wort „zunächst“ darf nicht gekürzt werden.",
+    "Die knappe Billion ist die Steuerschätzung für 2026 und umfasst 45,6 Milliarden Euro für die EU. Das Wort „zusammen“ und der Hinweis „Schätzung 2026“ verhindern, dass jemand die Summe allein den Bürgern zurechnet.",
+    "191 Euro gelten nur für öffentlich getragene Theater in der Spielzeit 2023/24. Die 10.500 Euro je Kind sind vorläufig für 2024 und schließen berufliche Schulen ein. Bei der Polizei ist gut ein Euro pro Kopf und Tag ein rechnerischer Wert für 2024.",
+    "Der Einstieg kann so verstanden werden, dass vom Lohn gar nichts mehr abgeht. Die Sozialabgaben blieben aber. Das gehört in den angepinnten Kommentar oder als kleine Einblendung bei den hellen Leitungen.",
+    "Das Gegenbild mit der Billion ist kurz und könnte neben den Einstürzen untergehen. Der Ton muss dort hell und freundlich sein, damit das Video nicht wie Werbung für hohe Steuern wirkt.",
+    "Der peitschende Schlauch und das zweite Leitungsnetz sind die technisch heikelsten Teile. Schläuche dürfen nicht durch Häuser oder Straßen hindurchgehen, deshalb braucht jedes Netz feste Trassen und die Kollisionsprüfung. Der Peitschenschlag wird am besten von Hand entlang einer Kurve animiert.",
+    "Zehn Stationen in 79 Sekunden sind die Obergrenze. Wird die Aufnahme länger als 80 Sekunden, fällt am ehesten das Theater weg. Die Straßenszene muss bleiben, weil sie die zweite Wendung trägt.",
+    "Einstürzende Straße und Gebäude dürfen keinem echten Unglück ähneln, vor allem nicht der Dresdner Carolabrücke, deren Einsturz laut Gutachten nichts mit fehlendem Geld zu tun hatte (vorbilder:F21)."
+   ]
+  },
+  {
+   "name": "Die rote Naht: Deine Stadt im Geldbeutel",
+   "logline": "Eine komplette Miniaturstadt steht auf einem riesigen aufgeklappten Geldbeutel und ist mit einer einzigen roten Naht darauf festgenäht: den Steuern. In der ersten Sekunde reißt die Naht heraus. Du bekommst rund 900 Euro mehr im Monat, sichtbar als Turm aus 90 Münzen, und an jeder zerstörten Station rollen Münzen davon, bis am Ende eine ehrliche Rechnung auf dem Kassenbon steht.",
+   "hook": "Gesprochen: „Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?“\n\nBild der ersten zwei Sekunden: Schon im ersten Bild ist Bewegung. Die Kamera liegt extrem tief auf einer Straße aus genarbtem Leder, in deren Mitte statt des Mittelstreifens eine daumendicke rote Naht verläuft. Sie ist zum Zerreißen gespannt, dann schießen die Stiche nacheinander aus dem Leder, von vorn nach hinten durch die ganze Stadt. Jedes Haus, an dem die Naht vorbeiläuft, springt mit einem Ruck ein Stück hoch und landet schief. Gleichzeitig steigt die Kamera auf, und man erkennt: Diese Stadt steht auf einem aufgeklappten Geldbeutel.\n\nTon: straffes Knarren von Leder, dann ein schnelles, lauter werdendes Reißen der Stiche, ein peitschender Knall am Ende des Fadens und das dumpfe Aufsetzen der Häuser.\n\nEinblendung: „0 € Steuern“, klein darunter „Gedankenspiel: keine Steuern, keine neuen Schulden“.",
+   "beats": [
+    {
+     "time": "0–6 s",
+     "station": "Die rote Naht quer durch die ganze Stadt",
+     "financing": "Steuern (die Naht steht für alle Steuern)",
+     "spoken": "Ab morgen zahlst du keinen einzigen Cent Steuern mehr. Wie lange würde Deutschland funktionieren?",
+     "destruction": "Noch kein Einsturz, sondern der Verlust des Halts: Die Stiche springen einer nach dem anderen aus dem Leder, der Faden peitscht aus dem Bild. Die Häuser rucken hoch, setzen schief auf, Dachziegel und Staub rieseln. Aus den Türen gehen gesichtslose Figuren ruhig nach draußen auf den Platz, sodass jedes Gebäude später leer ist. Nur wenige Häuser haben zusätzlich eine graue Naht (Beiträge und Gebühren), die hält.",
+     "camera": "Start als Makro knapp über dem Leder, direkt hinter dem ersten Stich. Die Fahrt folgt der aufreißenden Naht und steigt dann in einem Zug bis zur Totalen, in der man den Geldbeutel erkennt.",
+     "fact_ids": [
+      "geld:G1",
+      "gebaeude:B01"
+     ]
+    },
+    {
+     "time": "6–14,5 s",
+     "station": "Münzfach des Geldbeutels als Marktplatz, mit Lohnzettel als Anzeigetafel",
+     "financing": "Steuern",
+     "spoken": "Als Single mit durchschnittlichem Vollzeitlohn hättest du jeden Monat rund 900 Euro mehr. Dafür zahlst du ab jetzt alles selbst.",
+     "destruction": "Auf dem Lohnzettel bricht die Zeile „Lohnsteuer“ heraus und zerspringt in Münzen. Mit dem Rest aus wegfallender Mehrwert- und Energiesteuer stapeln sie sich zu einem Turm aus genau 90 Münzen zu je 10 Euro. Die Zeile „Sozialabgaben“ bleibt stehen. Aus dem Schlitz daneben beginnt ein Kassenbon zu laufen, der sich wie eine Straße durch die Stadt legt. Einblendung: „+ rund 900 €, davon rund 740 € Lohnsteuer. Eigene Schätzung, kinderlos, Stand 2026“.",
+     "camera": "Aus der Totalen im Bogen hinunter zum Marktplatz, halbe Umrundung des wachsenden Münzturms, danach hängt sich die Kamera an die Vorderkante des Kassenbons.",
+     "fact_ids": [
+      "vorbilder:F27",
+      "vorbilder:F28",
+      "vorbilder:F29"
+     ]
+    },
+    {
+     "time": "14,5–19 s",
+     "station": "Hauptstraße mit Laternen",
+     "financing": "Steuern (öffentliche Kassen)",
+     "spoken": "Die Straßenlaternen gehen aus, denn sie haben keinen zahlenden Kunden.",
+     "destruction": "Dominosteine: Das Licht erlischt Laterne für Laterne mit hörbarem Schaltklacken. Weil die Naht unter dem Gehweg fehlt, löst sich das erste Fundament, die Laterne kippt gegen die nächste, und die ganze Reihe fällt der Straße entlang um. Dabei wird die Stadt zur Blauen Stunde, nur Münzturm und Wohnfenster leuchten warm. Bon-Zeile: „Laternen: ? €“.",
+     "camera": "Tiefe Fahrt im Tempo der fallenden Laternen, immer eine Laterne voraus. Die letzte fällt links aus dem Bild und gibt den Blick auf die Wache frei.",
+     "fact_ids": [
+      "gebaeude:B24"
+     ]
+    },
+    {
+     "time": "19–31 s",
+     "station": "Polizeiwache",
+     "financing": "Steuern",
+     "spoken": "Die Polizei kostet heute gut einen Euro pro Kopf und Tag. Ein privater Wachmann rund um die Uhr kostet selbst bei hundert Haushalten jeden mindestens 110 Euro im Monat.",
+     "destruction": "Kartenhaus nach außen: Die Ecken der leeren Wache platzen auf, die vier Wände klappen nacheinander flach nach außen auf den Platz, das leichte Dach rutscht nach hinten ab. Auf dem Vorplatz steht ein leeres Wachhäuschen. Die Vorderfront fällt genau darüber, und das offene Fenster passt mit wenigen Zentimetern Luft um das Häuschen herum. Erst als der Staub sich gelegt hat, tritt der Wachmann von der Seite ins Bild und stellt sich hinein. Dann rollen 11 Münzen vom Turm zu ihm. Bon-Zeile: „Wachmann, mindestens 110 €“, klein „nur Grundlohn, Tarif Berlin 2026“.",
+     "camera": "Langsame Vierteldrehung vor der Wache, kurz verharren, bis die Wand fällt, dann dicht über die liegende Wand hinweg durch die Fensteröffnung.",
+     "fact_ids": [
+      "gebaeude:B15",
+      "vorbilder:F37"
+     ]
+    },
+    {
+     "time": "31–38,5 s",
+     "station": "Feuerwache mit Schlauchturm",
+     "financing": "Steuern (Gemeinde)",
+     "spoken": "Und die Feuerwehr? In den USA ließ sie 2010 ein Haus abbrennen, weil 75 Dollar Jahresgebühr fehlten.",
+     "destruction": "Abbrennen wie ein Streichholz: Ausgerechnet der hölzerne Schlauchturm der leeren Feuerwache glüht an der Spitze auf. Eine schmale Glutkante wandert nach unten, darüber wird das Holz schwarz, krümmt sich und zerfällt zu Asche. Das Löschfahrzeug steht unbewegt davor. An seiner Windschutzscheibe klemmt eine Mahnung über 75 Dollar. Einblendung: „South Fulton, Tennessee, 2010“.",
+     "camera": "Senkrechte Abwärtsfahrt auf Höhe der Glutkante vom Turm bis zur Mahnung an der Scheibe, geringe Tiefenschärfe.",
+     "fact_ids": [
+      "vorbilder:F07"
+     ]
+    },
+    {
+     "time": "38,5–47,5 s",
+     "station": "Rettungswache und Krankenhaus nebenan",
+     "financing": "Beiträge",
+     "spoken": "Der Rettungswagen fährt zunächst weiter, denn ihn bezahlen die Krankenkassen. Dafür gehen deine Sozialabgaben weiter ab, gut tausend Euro im Monat.",
+     "destruction": "Bewusst keine Zerstörung, das ist die Überraschung: Durch die Aschewolke schießt der Rettungswagen mit Licht aus dem Tor. An der Rettungswache und am Krankenhaus sieht man unten die graue Naht, die hält. Der Wagen umkurvt die liegenden Laternen, ein Müllwagen folgt ihm. Einblendung: „Sozialabgaben: weiter rund 1.055 € im Monat, mehr als die Lohnsteuer“.",
+     "camera": "Die Kamera wird vom Rettungswagen mitgezogen und fährt seitlich neben ihm durch die beschädigte Stadt, das schnellste Stück der Fahrt.",
+     "fact_ids": [
+      "gebaeude:B06",
+      "gebaeude:B08",
+      "gebaeude:B02",
+      "vorbilder:F32"
+     ]
+    },
+    {
+     "time": "47,5–53,5 s",
+     "station": "Stadttheater",
+     "financing": "gemischt, überwiegend Steuern (rund 16 Prozent eigene Einnahmen)",
+     "spoken": "Jeder Theaterbesuch würde im Schnitt 191 Euro teurer, denn so hoch war der Zuschuss.",
+     "destruction": "Bühnenversenkung: Zwei Klappen im Lederboden öffnen sich, und das ganze leere Theater fährt senkrecht nach unten wie auf einer Hebebühne. Es klemmt kurz, bekommt einen Riss im Giebel und fällt den letzten Meter. Oben schließt sich ein schwerer Vorhang über dem Loch. Ein Lichtkegel bleibt auf dem leeren Platz stehen, 19 Münzen rollen hinein. Bon-Zeile: „1 × Theater 191 €“, klein „Spielzeit 2023/24“.",
+     "camera": "Der Rettungswagen biegt ab, die Kamera bleibt vor dem Theater und sinkt mit dem Gebäude mit, bis der Vorhang das Bild streift und wieder freigibt.",
+     "fact_ids": [
+      "gebaeude:B26"
+     ]
+    },
+    {
+     "time": "53,5–61 s",
+     "station": "Schule",
+     "financing": "Steuern (Länder und Kommunen)",
+     "spoken": "Und ein einziger Schulplatz kostet rund 940 Euro im Monat. Damit ist dein Plus komplett weg.",
+     "destruction": "Kippen über die letzte Stütze: Die leere Schule ruht auf vier roten Eckpfeilern. Drei tragen die Aufschrift „Personal“, denn drei Viertel der Kosten sind Personalkosten. Diese drei springen heraus, das Gebäude dreht sich langsam über den vierten Pfeiler, kippt auf die Seite und bricht in Klassenzimmer-Würfel auseinander. Leere Stühle und Bücher rutschen heraus. Zugleich fließt der restliche Münzturm in den Schulhof und bildet dort einen neuen Stapel. Er reicht nicht bis zur Markierung „940 €“, der fehlende Teil erscheint als roter gestrichelter Umriss.",
+     "camera": "Gegenbewegung: Die Kamera neigt sich leicht gegen die Kipprichtung, weicht vor den Würfeln zurück und zeigt Münzturm und Preismarke nebeneinander wie ein Balkendiagramm.",
+     "fact_ids": [
+      "vorbilder:F33",
+      "gebaeude:B12",
+      "vorbilder:F29"
+     ]
+    },
+    {
+     "time": "61–67 s",
+     "station": "Rathaus mit Uhrturm",
+     "financing": "gemischt (Steuern, Zuweisungen, Gebühren)",
+     "spoken": "Rein rechnerisch wären die Kassen des Staates nach ein bis zwei Monaten leer.",
+     "destruction": "Zusammenschieben wie ein Fernrohr: Die Kalenderblätter der Turmuhr rasen durch, bei „1 bis 2 Monate“ bleibt die Uhr stehen. Die Glocke löst sich, schlägt durch die oberste Decke, dann durch die nächste, und bei jedem Durchschlag sackt der leere Turm ein Stockwerk tiefer in sich hinein. Am Ende steht die Uhr unversehrt auf einem niedrigen Schutthaufen. Einblendung: „Eigene Rechnung, Daten: Destatis, BMF“.",
+     "camera": "Die Kamera fährt am Turm hinauf und wird vom Einsacken wieder nach unten mitgenommen, bis das Zifferblatt groß im Bild steht.",
+     "fact_ids": [
+      "geld:G12",
+      "geld:G11",
+      "gebaeude:B32"
+     ]
+    },
+    {
+     "time": "67–76 s",
+     "station": "Die ganze Stadt mit der ehrlichen Rechnung, dann Rückkehr zur Naht",
+     "financing": "gemischt",
+     "spoken": "Ohne Kinder bleibt dir vielleicht etwas übrig, mit Kindern wird es schnell knapp. Würdest du tauschen? Überleg nicht zu lange, denn",
+     "destruction": "Zuerst liegt der Kassenbon lesbar quer durch die Trümmerstadt: „Plus rund 900 €, Wachmann ab 110 €, Theater 191 €, Schulplatz 940 €, offen: Feuerwehr, Licht, Straßen, Gericht“. Bei „Würdest du tauschen?“ zieht sich der rote Faden zurück durch das Leder, und mit jedem Stich läuft eine Zerstörung rückwärts: Turm hoch, Schule zurück, Theater aus dem Boden, Wände hoch, Laternen auf und an.",
+     "camera": "Totale von schräg oben für die Rechnung. Dann stürzt die Kamera dem Faden entgegen zurück auf die Straße und endet exakt in der Makro-Einstellung des ersten Bildes.",
+     "fact_ids": [
+      "vorbilder:F29",
+      "vorbilder:F33",
+      "vorbilder:F35",
+      "vorbilder:F37",
+      "gebaeude:B26"
+     ]
+    }
+   ],
+   "twist": "Der größere Abzug auf dem Lohnzettel bleibt. Beim Durchschnittslohn sind die Sozialabgaben mit rund 1.055 Euro höher als die Lohnsteuer mit rund 740 Euro, deshalb fährt der Rettungswagen mitten durch die Trümmer weiter, während das Löschfahrzeug daneben steht. Der zweite Dreh ist der Münzturm: Ein einziger Schulplatz kostet mehr als das gesamte Plus. Die Rechnung bleibt trotzdem fair, denn wer keine Kinder hat, behält womöglich etwas übrig.",
+   "question": "Würdest du tauschen?",
+   "loop": "Der letzte Satz „Überleg nicht zu lange, denn“ führt grammatisch direkt in den ersten: „Ab morgen zahlst du keinen einzigen Cent Steuern mehr.“ Im Bild näht der rote Faden die Stadt wieder fest, die gespeicherten Simulationen laufen rückwärts, und alle Gebäude stehen auf ihrer Anfangsposition. Die Kamera landet in derselben Makro-Einstellung vor demselben ersten Stich, der Faden ist gespannt und zittert. Mit dem ersten Bild springt genau dieser Stich heraus. Das Knarren des Leders beginnt schon in der letzten Sekunde und läuft über die Nahtstelle, die Musik wird ebenfalls ohne Ausblenden durchgezogen.",
+   "extra_ideas": [
+    "Der Münzturm ist die ganze Zeit ein echtes Diagramm: Eine Münze sind 10 Euro. Nach dem Wachmann stehen noch 79 Münzen, nach dem Theater noch 60, für den Schulplatz bräuchte man 94.",
+    "Farblogik ohne Erklärung: Rote Nähte sind Steuern, graue Nähte sind Beiträge und Gebühren. Wer genau hinsieht, kann schon im ersten Bild erkennen, welche Gebäude überleben. Das lädt zum zweiten Ansehen und zu Kommentaren ein.",
+    "Die Müllabfuhr fährt im Hintergrund durch das ganze Video weiter und muss immer größere Umwege um die Trümmer nehmen, weil sie zwar Gebühren bekommt, aber befahrbare Straßen braucht (gebaeude:B36).",
+    "Vor jeder Zerstörung hängt eine gesichtslose Figur ein kleines Schild „Geschlossen“ an die Tür und geht weg. So ist klar, dass das Haus leer ist und in Wirklichkeit zuerst geschlossen und nicht eingestürzt würde.",
+    "Die Folgen-Blase über dem Profilbild erscheint still bei etwa 40 Sekunden während der Fahrt mit dem Rettungswagen, weil dort rechts oben ruhiger Himmel ist.",
+    "Reservestation, falls das Theater zu brav wirkt: ein Schwimmbad, bei dem jemand den Stöpsel zieht. Das Wasser dreht sich als Strudel weg, das Becken reißt. Dazu passen 14 Euro Zuschuss je Besuch in Berlin (gebaeude:B25).",
+    "Reservestation Rente: ein Haus auf vier Säulen, von denen nur eine wegbricht, weil rund 23 Prozent aus Bundeszuschüssen kommen (gebaeude:B10). Es steht danach schief, fällt aber nicht.",
+    "Angepinnter Kommentar: „Rechnerisch nimmt der Staat pro Kopf rund 1.000 Euro Steuern im Monat ein, darin stecken aber auch die Steuern der Unternehmen“ (geld:G4). Das erklärt, warum die eigene Rechnung nicht aufgeht.",
+    "Thumbnail-Motiv: der aufgeklappte Geldbeutel mit der Stadt darauf, aus dem ein roter Faden heraushängt.",
+    "Technik: Die Gebäude werden einzeln mit Starrkörper-Physik simuliert und als Bewegungsdaten gespeichert. Der Rückweg am Ende nutzt dieselben Daten rückwärts, kostet also keine neue Simulation. Theater, Laternen und Schlauchturm brauchen kaum Bruchstücke, aufwendig sind nur Schule und Rathaus."
+   ],
+   "risks": [
+    "Die 900 Euro sind eine eigene Schätzung für einen kinderlosen Single mit Durchschnittslohn und setzen voraus, dass Händler sinkende Steuern voll weitergeben. Gesichert sind nur rund 740 Euro Lohnsteuer. Das muss eingeblendet sein.",
+    "Der Schulplatz wird mit dem Plus eines kinderlosen Singles verglichen. Eltern zahlen oft weniger Lohnsteuer, zwei Verdiener sparen dafür mehr. Auf dem Bon braucht es den Hinweis „Familien: andere Rechnung“, und eine genaue Endsumme mit Kind sollte nicht als allgemeingültig erscheinen.",
+    "Alle Posten auf dem Bon haben verschiedene Bezugsgrößen: der Wachmann je Haushalt, das Theater je Besuch, die Schule je Kind und Monat. Der Bon sollte die Einheit hinter jeden Betrag schreiben.",
+    "„Ein bis zwei Monate“ ist eine eigene Modellrechnung ohne neue Schulden, mit einem gemeinsamen Topf aller Ebenen. „Rein rechnerisch“ und die Quellenzeile dürfen nicht gekürzt werden.",
+    "Die Reihenfolge der Zerstörungen ist frei gewählt und keine Prognose. Während der ganzen Fahrt sollte klein „Gedankenspiel, Modell vereinfacht, Zerstörung symbolisch“ stehen.",
+    "Der Feuerwehrfall betraf ein Haus außerhalb der Stadtgrenze und ist nicht mehr der heutige Stand. Jahr und Ort müssen eingeblendet sein. Tiere kamen damals um, deshalb nur den Schlauchturm und kein Wohnhaus brennen lassen.",
+    "Die Krankenkassen haben ebenfalls Steuerzuschüsse und nur kleine Reserven. Das Wort „zunächst“ beim Rettungswagen ist deshalb Pflicht. Die gut tausend Euro sind alle Sozialabgaben zusammen, nicht nur der Krankenkassenbeitrag.",
+    "Der niedrigste Tariflohn für Wachleute in Berlin steigt am 1. Januar 2027 auf 15,70 Euro, daraus werden rund 115 Euro je Haushalt. „Mindestens 110 Euro“ bleibt richtig, die Einblendung braucht aber den Stand 2026.",
+    "Politische Wirkung: Der Wiederaufbau am Ende könnte als Werbung für Steuern gelesen werden. Der Satz über Menschen ohne Kinder, denen etwas übrig bleibt, und die offene Frage gleichen das aus und dürfen nicht gestrichen werden.",
+    "Render-Aufwand: Leder in Makro-Nähe, Staub und Glut sind auf der GTX 1060 teuer. Staub als vorgerenderte Ebenen und Glut als Material mit wandernder Kante statt echter Feuersimulation lösen das.",
+    "Die wandernde Kamera und der lange Kassenbon dürfen nirgends durch Trümmer laufen. Der Weg des Bons muss vor dem Bau der Stadt festgelegt werden, und die Kollisionsprüfung muss auch beim Rückwärtslauf am Ende sauber sein."
+   ]
+  }
+ ]
+}

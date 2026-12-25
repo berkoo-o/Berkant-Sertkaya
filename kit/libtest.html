@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bibliotheken-Test</title><style>html,body{margin:0;background:#222}canvas{display:block}</style></head><body>
+<!-- Test und Vorlage für die Zusatz-Bibliotheken (19.12.2026): node kit/still.mjs kit/libtest.html out.jpg  → Ergebnis in window.LIBTEST
+     Diese Importmap in eine Videoseite übernehmen (dort mit ./node_modules/…), wenn eine der Bibliotheken gebraucht wird. -->
+<script type="importmap">{"imports":{
+ "three":"../node_modules/three/build/three.module.js",
+ "three/addons/":"../node_modules/three/examples/jsm/",
+ "three/examples/jsm/":"../node_modules/three/examples/jsm/",
+ "n8ao":"../node_modules/n8ao/dist/N8AO.js",
+ "postprocessing":"../node_modules/postprocessing/build/index.js",
+ "three-mesh-bvh":"../node_modules/three-mesh-bvh/build/index.module.js",
+ "three-gpu-pathtracer":"../node_modules/three-gpu-pathtracer/build/index.module.js",
+ "@dimforge/rapier3d-compat":"../node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs",
+ "d3-geo":"../node_modules/d3-geo/dist/d3-geo.mjs",
+ "d3-array":"../node_modules/d3-array/dist/d3-array.mjs",
+ "internmap":"../node_modules/internmap/src/index.js",
+ "topojson-client":"../node_modules/topojson-client/src/index.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {N8AOPass} from 'n8ao';
+import {MeshBVH} from 'three-mesh-bvh';
+import RAPIER from '@dimforge/rapier3d-compat';
+import {geoMercator, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import {WebGLPathTracer} from 'three-gpu-pathtracer';
+const R = window.LIBTEST = {}; const W = 1080, H = 1920;
+try {
+  const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e6df);
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(6, 7, 11); cam.lookAt(0, 0.8, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb0a898, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(4, 8, 3); scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(12, 0.4, 12), new THREE.MeshStandardMaterial({color: 0xf3f0ea})); floor.position.y = -0.2; scene.add(floor);
+  // 3. Rapier: 40 Münzen fallen und bleiben liegen
+  await RAPIER.init(); const world = new RAPIER.World({x: 0, y: -9.81, z: 0});
+  world.createCollider(RAPIER.ColliderDesc.cuboid(6, 0.2, 6).setTranslation(0, -0.2, 0));
+  const coinG = new THREE.CylinderGeometry(0.4, 0.4, 0.1, 32), coinM = new THREE.MeshStandardMaterial({color: 0xd9a93a, metalness: 0.6, roughness: 0.35}); const coins = [];
+  for (let i = 0; i < 40; i++) { const b = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(Math.sin(i * 2.4) * 0.8, 1 + i * 0.35, Math.cos(i * 1.7) * 0.8).setRotation({x: Math.sin(i) * 0.2, y: 0, z: Math.cos(i) * 0.2, w: 1}));
+    world.createCollider(RAPIER.ColliderDesc.cylinder(0.05, 0.4), b); const m = new THREE.Mesh(coinG, coinM); scene.add(m); coins.push([b, m]); }
+  for (let s = 0; s < 600; s++) world.step();
+  for (const [b, m] of coins) { m.position.copy(b.translation()); m.quaternion.copy(b.rotation()); }
+  R.rapier = `${coins.length} Münzen, tiefste y=${Math.min(...coins.map(c => c[1].position.y)).toFixed(3)}`;
+  // 2. three-mesh-bvh: echte Formprüfung (zwei Kugeln, einmal getrennt, einmal ineinander)
+  const g1 = new THREE.SphereGeometry(1, 24, 16), g2 = new THREE.SphereGeometry(1, 24, 16); const bvh = new MeshBVH(g1); g2.boundsTree = new MeshBVH(g2);
+  R.bvh = `getrennt=${bvh.intersectsGeometry(g2, new THREE.Matrix4().makeTranslation(2.5, 0, 0))} steckt=${bvh.intersectsGeometry(g2, new THREE.Matrix4().makeTranslation(1.5, 0, 0))}`;
+  // 4. d3-geo: Projektion Berlin
+  const proj = geoMercator().center([10.4, 51.2]).scale(2400).translate([0, 0]); R.d3geo = 'Berlin → ' + proj([13.405, 52.52]).map(v => v.toFixed(1)).join(' / ') + ', feature=' + typeof feature + ', path=' + typeof geoPath;
+  // 1. n8ao: Umgebungsverdeckung
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), new THREE.MeshStandardMaterial({color: 0x6f8fc9})); box.position.set(-2.6, 0.8, 1.5); scene.add(box);
+  const composer = new EffectComposer(renderer); const ao = new N8AOPass(scene, cam, W, H); ao.configuration.aoRadius = 1.2; ao.configuration.intensity = 3; composer.addPass(ao); composer.addPass(new OutputPass());
+  composer.render(); R.n8ao = 'gerendert';
+  // 5. Pfadverfolgung: ein paar Durchläufe in ein zweites Bild (nur Funktionstest)
+  // 5. Pfadverfolgung nur mit ?pt (übersetzt seine Shader asynchron, deshalb in einer Schleife; beim ersten Mal dauert das Übersetzen auf der GTX 1060 über eine Minute)
+  if (new URLSearchParams(location.search).has('pt')) { const pt = new WebGLPathTracer(renderer); pt.setScene(scene, cam); const t0 = performance.now();
+    while (pt.samples < 150 && performance.now() - t0 < 300000) { pt.renderSample(); await new Promise(r => setTimeout(r, 0)); }
+    window.PT_IMAGE = renderer.domElement.toDataURL('image/jpeg', 0.9);   // page.screenshot() hängt nach dem Pfadverfolger, das Bild deshalb so abholen
+    R.pathtracer = Math.floor(pt.samples) + ' Durchläufe in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'; }
+} catch (e) { R.error = e.stack || String(e); }
+console.log('LIBTEST ' + JSON.stringify(R)); window.ready = true;
+</script></body></html>

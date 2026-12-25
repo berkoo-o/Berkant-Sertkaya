@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Baustein ansehen</title><style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+html,body{margin:0;background:#222}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Ein Haus allein ansehen: stueck.html?h=theater&tau=0&cam=x,y,z,az,ho,breite,abstand[,blende]&n=32      (z. B. &cam=0,3,4,-26,22,25,110)
+import * as THREE from 'three'; import {Buehne, Belichter, Kamera, ladeLagen, W, H} from './src/szene.js'; import {Haus} from './src/haus.js';
+const Q = new URLSearchParams(location.search), name = Q.get('h') || 'theater'; await Promise.all(['800 60px "Inter Tight"', '600 60px "Inter Tight"', '600 40px Poppins'].map(f => document.fonts.load(f)));
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true}); r.setSize(W, H, false);
+const B = new Buehne(), X = new Belichter(r, B.scene, {n: +(Q.get('n') || 32), zeiten: 1}); B.scene.background = new THREE.Color('#7f9fb2');
+const u = new Haus('umfeld'); u.stein('box', [36, 44, 1.2], [0, 6, -1.2], {farbe: '#e8dfce', fest: true, mat: 'stein'}); u.stein('box', [36, 6.5, 0.1], [0, -9.25, -0.08], {farbe: '#6d7580', fest: true, mat: 'matt'}); for (let i = 0; i < 9; i++) u.stein('box', [2, 0.18, 0.03], [-16 + i * 4, -9.25, 0.01], {farbe: '#f4f1ea', fest: true}); B.haus(u);
+const {bauen} = await import(`./src/g_${name}.js`), o = B.haus(bauen(), [0, 0, 0], {lagen: await ladeLagen(name)}); const K = new Kamera(), c = (Q.get('cam') || '0,3,4,-26,22,25,110').split(',').map(Number);
+window.bild = tau => {const t0 = performance.now(); X.bild(tau, x => {o.stelle(x); K.stelle([[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? 0.6]);}, K); r.getContext().finish(); const px = new Uint8Array(4); r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().UNSIGNED_BYTE, px); return performance.now() - t0;};
+window.renderFrame = f => window.bild(f / 30); window.TOTAL = 300; window.INFO = r.info; bild(+(Q.get('tau') || 0)); window.ready = true;
+</script></body></html>

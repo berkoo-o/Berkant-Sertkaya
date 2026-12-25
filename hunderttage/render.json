@@ -1,0 +1,19 @@
+{
+  "page": "plan.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Siegmunds_100_Tage_Plan",
+      "query": "?fps=45",
+      "frames": 4212,
+      "audio": [
+        {"file": "mix_hunderttage_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_hunderttage_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Siegmunds 100-Tage-Plan (weißes Architekturmodell, 45 fps, 93,6 s)",
+  "upload": ["_mit_Musik"]
+}

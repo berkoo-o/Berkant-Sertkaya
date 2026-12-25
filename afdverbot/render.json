@@ -1,0 +1,30 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Kann_die_AfD_verboten_werden_Stil2_Weisses_Studio",
+      "query": "?s=2&fps=60",
+      "frames": 4988,
+      "audio": [
+        {"file": "mix_afd_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_afd_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    },
+    {
+      "name": "Kann_die_AfD_verboten_werden_Stil3_Miniatur",
+      "query": "?s=3&fps=60",
+      "frames": 4988,
+      "audio": [
+        {"file": "mix_afd_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_afd_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Kann die AfD verboten werden? Bundesrat lässt prüfen (Stil 2 Weißes Studio und Stil 3 Miniatur, Zielring, Hook 4, Take 2, Musik Displaced, 60 fps, 83,1 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

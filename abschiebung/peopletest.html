@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#eee}#info{position:absolute;left:20px;top:20px;font:22px monospace;color:#333;white-space:pre}</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><div id="info"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Prüfseite für die Figuren aus human.js: ?m=lineup|garments|police|walk|sit|hair|tri (&az, &el, &d, &ty, &tx Kamera; &live=1 ohne bake)
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {makeHuman, bake, bakedMat} from './abschiebung/src/human.js';
+const Q = new URLSearchParams(location.search), M = Q.get('m') || 'lineup', num = (k, d) => Q.has(k) ? +Q.get(k) : d;
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true}); r.setSize(1080, 1920, false); r.shadowMap.enabled = Q.get('nosh') !== '1'; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const s = new THREE.Scene(); s.background = new THREE.Color('#e9e6e0'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.6;
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({color: '#e2ddd4', roughness: 0.6})); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
+s.add(new THREE.HemisphereLight('#fff', '#cbbfae', 0.8)); const sun = new THREE.DirectionalLight('#fff4e4', 3.6); sun.position.set(-2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.004;
+Object.assign(sun.shadow.camera, {left: -1.6, right: 1.6, top: 1.6, bottom: -1.6}); s.add(sun); const fill = new THREE.DirectionalLight('#eef3ff', 1.2); fill.position.set(2.5, 3.5, 8); s.add(fill);
+const BM = bakedMat(), live = Q.get('live') === '1', info = [], placed = [];
+const place = (o, x, z, ry) => {const h = makeHuman(o); let obj; if (live) obj = h.g; else {const geo = bake(h); obj = new THREE.Mesh(geo, BM); info.push(`${o.label || o.seed}: ${h.garment} ${(geo.index.count / 3) | 0} tri`);}
+  obj.position.set(x, 0, z); obj.rotation.y = ry; obj.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = true;}}); if (obj.isMesh) {obj.castShadow = true; obj.receiveShadow = true;} s.add(obj); placed.push(obj); return h;};
+const CASUAL = ['#33445e', '#8a6a4a', '#5c6b4f', '#a24f3d', '#d2c3a6', '#4f6f8f', '#7a4f6a', '#c79a3e', '#e5e0d6', '#6d8fa8', '#b46a4a', '#9aa58a'];
+const POLICE = {top: '#1f2b44', pants: '#1c2536', hairStyle: 'short', uniform: true};
+let tgt = [0, 0.19, 0], dist = 2.2, az = 0, el = 6, fov = 22;
+if (M === 'lineup') {const sp = [{seed: 100, bag: 'roller', pose: 'hold'}, {seed: 107, bag: 'backpack', pose: 'stand'}, {seed: 114, pose: 'look'}, {seed: 121, pose: 'stand'}, {seed: 128, bag: 'roller', pose: 'hold'}, {seed: 135, pose: 'stand'}];
+  sp.forEach((o, i) => place({...o, top: CASUAL[(i * 5) % 12]}, -0.5 + i * 0.2, 0, 0)); tgt = [0, 0.19, 0]; dist = 2.6;}
+if (M === 'garments') {['jacket', 'sweater', 'hoodie', 'blazer', 'shirt', 'blouse', 'puffer', 'coat'].forEach((gm, i) => place({seed: 40 + i * 3, garment: gm, top: CASUAL[(i * 5 + 1) % 12], pose: 'stand', hairStyle: ['short', 'curly', 'short', 'short', 'beanie', 'long', 'bun', 'short'][i], label: gm}, -0.56 + (i % 4) * 0.37, i < 4 ? -0.35 : 0.35, 0));
+  tgt = [0.0, 0.19, 0]; dist = 3.6; el = 10;}
+if (M === 'police') {[0, Math.PI / 2, Math.PI, -0.6].forEach((ry, i) => place({seed: 821, ...POLICE, pose: Q.get('pose') || 'stand', lod: num('lod', 1), label: 'pol' + i}, -0.42 + i * 0.28, 0, ry)); tgt = [0, 0.2, 0]; dist = 2.4;}
+if (M === 'police2') {[{seed: 821, ...POLICE}, {seed: 822, ...POLICE, hairStyle: 'bun'}, {seed: 823, ...POLICE, hair: '#a8a29a'}].forEach((o, i) => place({...o, pose: 'stand', label: 'pv' + i}, -0.25 + i * 0.25, 0, -0.5)); tgt = [0, 0.2, 0]; dist = 2.2;}
+if (M === 'walk') {for (let i = 0; i < 6; i++) place({seed: 900 + i * 13, top: CASUAL[(i * 7 + 3) % 12], bag: i % 3 === 0 ? 'roller' : i % 3 === 1 ? 'backpack' : null, lod: 0.8, pose: 'walk', phase: i * Math.PI / 3, label: 'w' + i}, -0.6 + i * 0.24, 0, Math.PI / 2);
+  tgt = [0, 0.19, 0]; dist = 3.0; az = 0;}
+if (M === 'sit') {const SEATX = [-0.275, -0.185, -0.095, 0.095, 0.185, 0.275], RP = 0.152, seatM = new THREE.MeshStandardMaterial({color: '#8593ab', roughness: 0.8}), CFL = 0;
+  const dep = [{seed: 801, top: '#d2c3a6', pants: '#5a5f66'}, {seed: 804, top: '#b46a4a', pants: '#24364f', hairStyle: 'long'}, {seed: 806, top: '#6d8fa8', pants: '#2a2f3a', hairStyle: 'bun'}, {seed: 802, top: '#8a6a4a', pants: '#2a2f3a'}];
+  const pol = [{seed: 821, ...POLICE}, {seed: 822, ...POLICE, hairStyle: 'bun'}, {seed: 823, ...POLICE, hair: '#a8a29a'}];
+  for (let rr = 0; rr < 3; rr++) SEATX.forEach((x, k) => {const z = -rr * RP; const c = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.02, 0.08), seatM); c.position.set(x, CFL + 0.085, z); s.add(c);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.13, 0.02), seatM); b.rotation.x = -0.16; b.position.set(x, CFL + 0.15, z - 0.05); s.add(b); [c, b].forEach(m => {m.castShadow = m.receiveShadow = true;});
+    const o = (k % 3 === 1) ? dep[(rr * 2 + k) % 4] : pol[(rr + k) % 3]; place({...o, lod: num('lod', 0.55), pose: 'sit', label: `s${rr}${k}`}, x, z - 0.012, 0);});
+  tgt = [0, 0.1, -0.15]; dist = num('d', 1.6); el = num('el', 88); az = num('az', 0); fov = 30;}
+if (M === 'chair') {// wie desk.js: Sachbearbeiterin im Sakko
+const o = {seed: 611, top: '#5b7895', pants: '#2a2f3a', hairStyle: 'bun', garment: 'blazer', fem: true, pose: 'sit'}; const h = place({...o, label: 'clerk'}, 0, 0, 0);
+  const cm = new THREE.MeshStandardMaterial({color: '#2b2d33'}); const seat = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, 0.09), cm); seat.position.set(0, 0.092, 0); s.add(seat);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.1, 0.012), cm); back.position.set(0, 0.15, -0.05); s.add(back); tgt = [0, 0.13, 0]; dist = 1.3; az = -30; el = 20;
+  const h2 = makeHuman({...o, pose: 'sit'}); for (const k of ['shL', 'shR']) h2.J[k].rotation.x = -0.72; for (const k of ['elL', 'elR']) h2.J[k].rotation.x = -0.68; const m2 = new THREE.Mesh(bake(h2), BM); m2.position.set(0.3, 0, 0); s.add(m2);}
+if (M === 'hair') {['short', 'long', 'bun', 'curly', 'beanie', 'none'].forEach((hs, i) => place({seed: 60 + i, hairStyle: hs, pose: 'stand', top: CASUAL[i * 2], label: hs}, -0.5 + i * 0.2, 0, num('ry', 0)));
+  place({seed: 821, ...POLICE, pose: 'stand', label: 'polhead'}, 0.7, 0, 0); tgt = [0.1, 0.33, 0]; dist = 1.9; fov = 18;}
+if (M === 'one') {const rys = (Q.get('rys') || '0').split(',').map(Number), sp = Q.get('sp') ? +Q.get('sp') : 0.3;
+  rys.forEach((ry, i) => place({seed: num('seed', 821), ...(Q.get('pol') === '1' ? POLICE : {}), ...(Q.get('hs') ? {hairStyle: Q.get('hs')} : {}), ...(Q.get('gar') ? {garment: Q.get('gar')} : {}), ...(Q.get('bag') ? {bag: Q.get('bag')} : {}),
+    ...(Q.get('top') ? {top: '#' + Q.get('top')} : {}), pose: Q.get('pose') || 'stand', phase: num('ph', 0), lod: num('lod', 1), label: 'one' + i}, (i - (rys.length - 1) / 2) * sp, 0, ry));}
+if (M === 'tri') {for (const lod of [1, 0.8, 0.55]) for (const o of [{seed: 3}, {seed: 5, bag: 'roller'}, {seed: 821, ...POLICE}, {seed: 822, ...POLICE, hairStyle: 'bun'}, {seed: 40, garment: 'puffer'}, {seed: 50, hairStyle: 'long', bag: 'backpack'}]) {
+  const h = makeHuman({...o, lod, pose: lod < 0.6 ? 'sit' : 'stand'}), geo = bake(h); let meshes = 0; h.g.traverse(m => {if (m.isMesh) meshes++;}); info.push(`lod ${lod} seed ${o.seed} ${h.garment}${o.bag ? ' ' + o.bag : ''}: ${(geo.index.count / 3) | 0} tri, ${meshes} meshes`);}}
+if (placed.length && !Q.has('d') && !['sit', 'chair'].includes(M)) {const bb = new THREE.Box3(); placed.forEach(o => bb.expandByObject(o)); if (Q.get('head')) bb.min.y = bb.max.y - 0.1; const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  tgt = [c.x, c.y, c.z]; const vf = fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * 1080 / 1920); dist = Math.max(sz.y / 2 / Math.tan(vf), Math.hypot(sz.x, sz.z) / 2 / Math.tan(hf)) * 1.12 + Math.max(sz.x, sz.z) / 2;}
+tgt = [num('tx', tgt[0]), num('ty', tgt[1]), num('tz', tgt[2])]; dist = num('d', dist); az = num('az', az); el = num('el', el); fov = num('fov', fov);
+const cam = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.01, 50), A = az * Math.PI / 180, Eh = el * Math.PI / 180;
+cam.position.set(tgt[0] + dist * Math.cos(Eh) * Math.sin(A), tgt[1] + dist * Math.sin(Eh), tgt[2] + dist * Math.cos(Eh) * Math.cos(A)); cam.lookAt(...tgt);
+const t0 = performance.now(); r.render(s, cam); info.push(`render ${(performance.now() - t0) | 0} ms`); document.getElementById('info').textContent = Q.get('noinfo') ? '' : info.join('\n'); window.ready = true;
+</script></body></html>

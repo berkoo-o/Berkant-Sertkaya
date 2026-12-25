@@ -1,0 +1,13 @@
+// Umriss Deutschlands und Ländergrenzen (Natural Earth, gemeinfrei) winkeltreu projiziert, auf Höhe 1 normiert → zugewandert_4_karte_umriss.json. Aufruf: node stiltests/zugewandert_4_karte_umriss.mjs
+import fs from 'node:fs'; import {geoConicConformal} from 'd3-geo';
+const d = JSON.parse(fs.readFileSync('gruene/data/ne_bundeslaender.geo.json', 'utf8')), P = geoConicConformal().parallels([48.67, 53.67]).rotate([-10.4, 0]).scale(1000).translate([0, 0]);
+const E = new Map(), key = q => q.map(v => v.toFixed(5)).join(), pt = new Map();
+for (const f of d.features) for (const p of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) for (const r of p) for (let i = 0; i < r.length - 1; i++) {const a = key(r[i]), b = key(r[i + 1]); if (a === b) continue; pt.set(a, r[i]); pt.set(b, r[i + 1]); const k = [a, b].sort().join('|'); E.set(k, (E.get(k) || 0) + 1);}
+const kette = n => {const N = new Map(); for (const [k, v] of E) if ((v === 1) === (n === 1)) {const [a, b] = k.split('|'); (N.get(a) || N.set(a, []).get(a)).push(b); (N.get(b) || N.set(b, []).get(b)).push(a);}
+  const out = [], go = s => {const l = [s]; let c = s; while (N.get(c)?.length) {const x = N.get(c).pop(), z = N.get(x); z.splice(z.indexOf(c), 1); l.push(x); c = x; if (n !== 1 && N.get(c).length !== 1) break;} return l;};
+  for (const s of [...N.keys()].sort((a, b) => (N.get(a).length === 2) - (N.get(b).length === 2))) while (N.get(s).length) out.push(go(s)); return out.map(l => l.map(k => P(pt.get(k))));};
+const fl = r => Math.abs(r.reduce((s, p, i) => {const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1];}, 0) / 2); let R = kette(1).filter(r => r.length > 8).sort((a, b) => fl(b) - fl(a)); const G = R[0]; R = R.filter(r => fl(r) > fl(G) * 0.0006);
+const xs = G.map(p => p[0]), ys = G.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), h = y1 - y0, nm = p => [+((p[0] - (x0 + x1) / 2) / h).toFixed(4), +((y1 - p[1]) / h).toFixed(4)];
+const duenn = (r, e) => {const o = [r[0]]; for (const p of r) if (Math.hypot(p[0] - o.at(-1)[0], p[1] - o.at(-1)[1]) > e) o.push(p); return o;};
+const I = kette(2).filter(l => l.length > 3).map(l => duenn(l.map(nm), 0.004)).filter(l => l.length > 2);
+fs.writeFileSync('stiltests/zugewandert_4_karte_umriss.json', JSON.stringify({quelle: 'Natural Earth (gemeinfrei)', breite: (x1 - x0) / h, rand: R.map(r => duenn(r.map(nm), 0.0025)), innen: I})); console.log('Ringe', R.map(r => r.length + ':' + (fl(r) / fl(G)).toFixed(4)).join(' '), 'innen', I.length, 'Breite', ((x1 - x0) / h).toFixed(3));

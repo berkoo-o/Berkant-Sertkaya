@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Müllwagen und Loch ansehen</title><style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;background:#222}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Müllwagen, Kreuzung und die letzten Dominosteine in Stadtkoordinaten: test_strasse.html?t=<Videozeit>&n=32&cam=x,y,z,az,ho,breite,abstand[,blende]   (ohne cam: Kamera des Films)
+import * as THREE from 'three'; import {Buehne, Belichter, Kamera, ladeLagen, W, H} from './src/szene.js'; import {Haus} from './src/haus.js'; import {ROT} from './src/plan.js'; import * as D from './src/domino.js'; import {KARTE} from './src/zeit.js'; import * as M from './src/muellwagen.js'; import {bauen} from './src/g_strasse.js';
+const Q = new URLSearchParams(location.search), film = Q.get('cam') ? null : await import('./src/kamera.js').catch(e => (console.log('ohne Filmkamera: ' + e.message), null)); await document.fonts.load('800 60px "Inter Tight"');
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true}); r.setSize(W, H, false);
+const B = new Buehne(), X = new Belichter(r, B.scene, {n: +(Q.get('n') || 32), zeiten: +(Q.get('z') || 1)}); B.scene.background = new THREE.Color('#7f9fb2');
+// Fahrbahn ringsum: Querstraße x 14,7 … 21,3, Längsstraße y 51,5 … 58, dazwischen helle Flächen; das Loch bleibt frei
+const u = new Haus('umfeld'), f = (x0, x1, y0, y1, ok, farbe) => u.stein('box', [x1 - x0, y1 - y0, 1.2], [(x0 + x1) / 2, (y0 + y1) / 2, ok - 1.2], {farbe, fest: true, mat: farbe === AS ? 'matt' : 'stein', rund: 0.02}), AS = '#6d7580', HELL = '#e8dfce';
+f(-19.5, 14.7, 51.5, 58, -0.06, AS); f(21.3, 40, 51.5, 58, -0.06, AS); f(14.7, 21.3, 30, 51.5, -0.06, AS); f(14.7, 21.3, 58, 84, -0.06, AS); f(-19.5, 14.7, 30, 51.5, 0, HELL); f(-19.5, 14.7, 58, 84, 0, HELL); f(21.3, 40, 30, 51.5, 0, HELL); f(21.3, 40, 58, 84, 0, HELL);
+for (let x = -18; x < 38; x += 4) if (x < 13 || x > 22) u.stein('box', [2, 0.18, 0.03], [x, 54.75, -0.07], {farbe: '#f4f1ea', fest: true, rund: 0.01}); for (let y = 32; y < 82; y += 4) if (y < 50.4 || y > 59) u.stein('box', [0.18, 2, 0.03], [18, y, -0.07], {farbe: '#f4f1ea', fest: true, rund: 0.01}); B.haus(u);
+const s = B.haus(bauen(), [18, 54.75, 0], {lagen: await ladeLagen('strasse')}), w = B.haus(M.bauen(), [0, 0, 0], {beweglich: true}), C = D.STRECKEN.C, dh = new Haus('domino'); C.st.forEach(() => dh.stein('box', [D.DI, D.BR, D.HO], [0, 0, 0], {farbe: ROT, rund: 0.06})); const d = B.haus(dh, [0, 0, 0], {beweglich: true}), K = new Kamera();
+const stelle = t => {s.stelle(KARTE.strasse(t)); M.pose(w, t); const A = D.winkel('C', D.front('C', t)); C.st.forEach((x, i) => {const l = D.lage(x, A[i]); d.setze(i, l.p.toArray(), l.q);}); d.auf(); const c = window.CAM; K.stelle(c ? [[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? 0.6] : film.werte(t));};
+window.CAM = Q.get('cam') ? Q.get('cam').split(',').map(Number) : film ? null : [16.4, 55, 0.6, -31, 30, 15.6, 110, 0.8]; window.bild = t => {const t0 = performance.now(); X.bild(t, stelle, K); const px = new Uint8Array(4), g = r.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); return performance.now() - t0;};
+window.TOTAL = 3382; window.renderFrame = f => window.bild(f / 50); window.INFO = r.info; bild(+(Q.get('t') || 0)); window.ready = true;
+</script></body></html>
