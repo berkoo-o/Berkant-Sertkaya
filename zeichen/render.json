@@ -3,7 +3,7 @@
  "width": 1080,
  "height": 1920,
  "fps": 50,
- "crf": 16,
+ "crf": 14,
  "tabs": 2,
  "upload": [
   "_mit_Musik"
@@ -12,7 +12,7 @@
  "jobs": [
   {
    "name": "Geheime_Zeichen_auf_der_Strasse",
-   "query": "?fps=50&n=96",
+   "query": "?fps=50&n=96&z=12",
    "frames": 3164,
    "audio": [
     {

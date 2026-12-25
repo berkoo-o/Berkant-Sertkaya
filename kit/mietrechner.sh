@@ -109,6 +109,7 @@ umgebung() {   # Einstellungen für render-pc.mjs und run.py
   sagt "Karte: ${FUNCTION_GPU:-Prozessor} · $k Kerne"
 }
 
+[ -z "${NUR_FUNKTIONEN:-}" ] || return 0   # kit/mietrechner_three.sh übernimmt nur die Funktionen oben
 case "$SCHRITT" in
 einrichten)
   [ -n "$ORDNER" ] || stirb 'Ordner fehlt'; echo einrichten > "$BASIS/zustand"; sagt "Richte ein: $ORDNER"

@@ -1,6 +1,6 @@
 // Station 5, Umgebung: Kreuzung mit vier Gehwegecken, abgesenkte Bordsteine, Boden für Blinde, Buchladen an der Ecke, Bushaltestelle, Räder, Laternen, Häuser. Örtliche Maße, y = 0 am Ampelmast.
 import * as THREE from 'three'; import {PI, V, L, mit, gruppe, kiste, zyl, kugel, dreh, rohr, glied, zug, quer, vorn, add, zw, rnd, saat, ton, bildTafel, fenster, laubbaum, stoffe, mat, RX, ziel, WARM, WARM2} from './bau.js'; import {hoehe} from './werk.js';
-export const Y0 = .6, Y1 = 6.0, XK = 3.95, R = 1.2, FX = [4.95, 7.95], MAST = [5.2, 0], FERN = [8.25, 6.62], LEIT = 6.81;     // Bordkanten der Seitenstraße, Bordkante der Hauptstraße, Eckradius, Furt, Masten, Laufweg der Figur
+export const Y0 = .6, Y1 = 6.0, XK = 3.95, R = 1.2, FX = [4.95, 7.95], MAST = [5.2, 0], FERN = [8.25, 6.62], LEIT = 6.21, LAUF = 5.86;     // Bordkanten der Seitenstraße, Bordkante der Hauptstraße, Eckradius, Furt, Masten, Mitte der Bodenplatten für Blinde, Laufweg der Figur (dicht am Mast, damit sie den Knopf erreicht)
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x);};
 // Gehweghöhe: 12 cm, vor der Furt auf 3 cm abgesenkt; auf der Fahrbahn 0
 export const senk = (x, y) => .12 - .090 * ss(4.25, 5.0, x) * (1 - ss(7.95, 8.75, x)) * ss(-1.15, .30, y > 3.3 ? Y0 + Y1 - y : y);

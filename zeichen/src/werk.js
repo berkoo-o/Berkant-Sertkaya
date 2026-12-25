@@ -6,7 +6,8 @@ const halton = (i, b) => {let f = 1, r = 0; while (i > 0) {f /= b; r += f * (i %
 // Gelände: flach bis |x| = 12, dann Hügel (in y mit P geschlossen)
 export const hoehe = (x, y) => {const s = sm(12, 46, Math.abs(x)), w = 2 * PI * y / P, k = Math.sign(x); return s * (6.2 + 2.6 * Math.sin(w * 3 + k * 1.3) + 1.6 * Math.sin(w * 7 + 2 + k));};
 const G_HOEHE = `uniform float uP; float hoehe(vec2 p){ float s = smoothstep(12., 46., abs(p.x)), w = 6.2831853 * p.y / uP, k = sign(p.x); return s * (6.2 + 2.6 * sin(w * 3. + k * 1.3) + 1.6 * sin(w * 7. + 2. + k)); }\n`;
-const G_N = `float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+const G_N = `float hj(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float h1(vec2 p){ p = floor(p + .5); p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
   float n2(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1,0)), f.x), mix(h1(i + vec2(0,1)), h1(i + vec2(1,1)), f.x), f.y); }\n`;
 
 export class Werk {
@@ -32,7 +33,7 @@ export class Werk {
             vec3 gras = mix(vec3(.030, .072, .040), vec3(.062, .125, .052), fb(q * 1.9)) * (.65 + .7 * mix(.5, n2(q * 23.), nah)), kies = vec3(.13, .125, .13) * (.6 + .8 * n2(q * 30.)); diffuseColor.rgb = mix(mix(gras, kies, smoothstep(.3, .7, k.b)), asp, gStr); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .75, .80), gelb);
             gN = vec2(n2(q * 42.) - .5, n2(q * 42. + 31.) - .5) * mix(.085, .010, pf) * nah + vec2(n2(q * 3.) - .5, n2(q * 3. + 9.) - .5) * .022; gN += (ringe(q, .34) + ringe(q + 13.7, .21) * .7) * mix(.05, .17, pf) * nah * nass; gN *= gStr; gRau = mix(.93, mix(.46, .10, pf), gStr); }`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRau;').replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )', 'vec3 vorSonne = reflectedLight.directSpecular;\n#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )') + '\n reflectedLight.directSpecular = vorSonne + (reflectedLight.directSpecular - vorSonne) * mix(.20, .10, smoothstep(6., 28., distance(vW, uC)));').replace('#include <normal_fragment_maps>', 'normal = normalize(normal + (viewMatrix * vec4(gN, 0., 0.)).xyz);')
-        .replace('#include <emissivemap_fragment>', `{ vec4 p = tm * vec4(vW.x, vW.y, 0., 1.); vec2 u = p.xy / p.w; vec2 fc = gl_FragCoord.xy; float a = h1(fc * .137 + saat * 1.71), b = h1(fc * .091 + saat * 2.93 + 5.); vec2 j = vec2(cos(6.2832 * a), sin(6.2832 * a)) * sqrt(-2. * log(max(b, 1e-3))) * .5; float ra = mix(1., .16, smoothstep(0., .8, gPf)); u += gN * vec2(.20, .42) + j * ra * vec2(.0085, .050);
+        .replace('#include <emissivemap_fragment>', `{ vec4 p = tm * vec4(vW.x, vW.y, 0., 1.); vec2 u = p.xy / p.w; vec2 fc = gl_FragCoord.xy; float a = hj(fc * .137 + saat * 1.71), b = hj(fc * .091 + saat * 2.93 + 5.); vec2 j = vec2(cos(6.2832 * a), sin(6.2832 * a)) * sqrt(-2. * log(max(b, 1e-3))) * .5; float ra = mix(1., .16, smoothstep(0., .8, gPf)); u += gN * vec2(.20, .42) + j * ra * vec2(.0085, .050);
             float ct = clamp(dot(normalize(vViewPosition), normal), 0., 1.), F = .36 + .64 * pow(1. - ct, 4.); vec3 r = min(texture2D(tR, clamp(u, .002, .998)).rgb, vec3(9.)) * mix(vec3(1.), vec3(.62, .76, .98), smoothstep(8., 30., distance(vW, uC))); totalEmissiveRadiance += r * F * mix(.80, 1.15, gPf) * mix(1., .82, gFern) * gStr * an * mix(.45, 1., nass); }`);};
     this.boden = new THREE.Mesh(geo, m); this.boden.receiveShadow = true; this.boden.frustumCulled = false; this.S.add(this.boden);}
   strasseFertig() {this.maske.needsUpdate = true;}
@@ -50,7 +51,9 @@ export class Werk {
   wald(frei) {
     const {rnd} = this, zw = (a, b) => a + (b - a) * rnd(), arten = [0, 1, 2].map(i => baumNadel(i)), T = arten.map(() => []);
     for (let i = 0; i < 1250; i++) {const k = rnd() < .5 ? -1 : 1, x = k * (9.5 + Math.pow(rnd(), 1.25) * 50), y = zw(0, P), s = zw(.95, 1.75); if (frei(x, y)) continue; T[Math.floor(rnd() * 3)].push(new THREE.Matrix4().compose(V(x, y, hoehe(x, y) - .1), new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), rnd() * 6.28), V(s, s, s * zw(.95, 1.35))));}
-    this.waelder = [0, 1].map(() => {const g = new THREE.Group(); T.forEach((l, i) => {const m = new THREE.InstancedMesh(arten[i].geo, arten[i].mat, l.length); l.forEach((a, j) => m.setMatrixAt(j, a)); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; g.add(m);}); this.S.add(g); return g;});}
+    // in Stücke teilen (30 m lang, je Straßenseite nah und fern), damit nur gezeichnet wird, was Kamera, Spiegelbild oder Schatten wirklich sehen
+    const ST = T.flatMap((l, i) => {const m = new Map(); l.forEach(a => {const [x, y] = [a.elements[12], a.elements[13]], k = `${Math.floor(y / 30)}|${Math.sign(x)}|${Math.abs(x) < 27}`; m.has(k) || m.set(k, []); m.get(k).push(a);}); return [...m.values()].map(l => [i, l]);});
+    this.waelder = [0, 1].map(() => {const g = new THREE.Group(); ST.forEach(([i, l]) => {const m = new THREE.InstancedMesh(arten[i].geo, arten[i].mat, l.length); l.forEach((a, j) => m.setMatrixAt(j, a)); m.computeBoundingSphere(); m.castShadow = true; m.receiveShadow = true; g.add(m);}); this.S.add(g); return g;});}
 
   // ---------- Regen: Kasten um die Kamera, fällt ohne Sprung über die Naht ----------
   _regen() {

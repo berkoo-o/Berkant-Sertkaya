@@ -4,7 +4,8 @@ export const TITEL = [
   ["t", -1, 3.98, "Kennst du alle<br>6 Zeichen?<small>Das letzte kann dein Leben retten</small>"],
   ["n", 4.3, 8.1, "X<small>Wasser nur mit Zustimmung von Sachverständigen</small>"],
   ["t", 8.61, 12.25, "Noch 5 Zeichen"],
-  ["t", 12.81, 15.9, "Oberleitung<br>unter Spannung"],
+  ["t", 12.81, 14.5, "Zeichen 2:<br>Weißt du es?"],
+  ["t", 14.67, 16.2, "Oberleitung<br>unter Spannung"],
   ["n", 16.4, 18.85, "15.000<i class=\"r\">Volt</i><small>üblich bei der Bahn</small>"],
   ["t", 19.05, 21.6, "Auch ohne<br>Berührung"],
   ["t", 22.3, 28.5, "Zeichen 3:<br>Weißt du es?<small>Antwort in die Kommentare</small>"],
@@ -12,7 +13,8 @@ export const TITEL = [
   ["t", 32.15, 34.9, "Erst zur Seite,<br>dann nach vorn"],
   ["t", 35.5, 39.4, "Kein Trick für<br>schnelleres Grün"],
   ["t", 39.81, 44.3, "Pfeil = Richtung<small>Vibration = Grün</small>"],
-  ["t", 44.95, 48.45, "Weg zur<br>Notrufsäule"],
+  ["t", 45.45, 46.95, "Das letzte<br>Zeichen"],
+  ["t", 47.1, 48.6, "Weg zur<br>Notrufsäule"],
   ["n", 48.75, 50.45, "unter 1<i class=\"r\">km</i><small>meist bis zur nächsten Säule</small>"],
   ["t", 50.65, 52.55, "Auch ohne<br>Handynetz"],
   ["n", 53.0, 55.55, "<span id=\"zahl\">167.000</span><small id=\"zahlj\">Meldungen im Jahr 2009, gerundet</small>"],
@@ -26,7 +28,8 @@ export const SUB = [
   [5.8, 8.13, "Die Ladung reagiert gefährlich mit Wasser."],
   [8.61, 9.94, "Fünf Zeichen kommen noch,"],
   [9.99, 12.18, "und das letzte kann dir das Leben retten."],
-  [12.71, 15.8, "Am Bahnübergang warnt dieser Blitz|vor der Oberleitung."],
+  [12.71, 14.62, "Am Bahnübergang warnt|dieser Blitz"],
+  [14.67, 15.8, "vor der Oberleitung."],
   [16.12, 18.62, "Bei der Bahn führt sie|meist 15.000 Volt,"],
   [18.67, 21.51, "und der Strom kann überspringen,|bevor du sie berührst."],
   [22.12, 24.55, "Und was bedeutet|dieser rot-weiße Ring?"],
@@ -46,5 +49,5 @@ export const SUB = [
   [55.48, 57.88, "und gerade wird geprüft,|ob man sie abschaltet."],
   [58.46, 60.34, "Und, weißt du,|was der Ring bedeutet?"],
   [61.59, 99, "Und falls es hier brennt:"]];
-export const QUELLEN = [[-1, "Modell vereinfacht · Quelle: BAM, ADR"], [12.41, "Modell vereinfacht · Quelle: StVO, Deutsche Bahn"], [21.82, "Modell vereinfacht"], [28.88, "Modell vereinfacht · Quelle: Hamburg Wasser"], [35.08, "Modell vereinfacht · Quelle: Land Berlin, Stadt Köln"], [44.53, "Modell vereinfacht · Quelle: ADAC, ACE"], [52.68, "Modell vereinfacht · 1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"], [58.26, "Modell vereinfacht"], [61.29, "Modell vereinfacht · Quelle: BAM, ADR"]];
+export const QUELLEN = [[-1, "Modell vereinfacht · Quelle: BAM, ADR"], [12.41, "Modell vereinfacht · Quelle: StVO, Deutsche Bahn"], [21.82, "Modell vereinfacht"], [28.88, "Modell vereinfacht · Quelle: Hamburg Wasser"], [35.08, "Modell vereinfacht · Quelle: Land Berlin, Stadt Köln"], [44.53, "Modell vereinfacht · Quelle: ADAC, ACE"], [52.68, "Modell · 1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"], [58.26, "Modell vereinfacht"], [61.29, "Modell vereinfacht · Quelle: BAM, ADR"]];
 export const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN, WORTE});

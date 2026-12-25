@@ -2,7 +2,7 @@
 //   const T = tank({rx, rz, y0, l, z0});  innerhalb von gruppe(), Maße des Lasters · T.fenster(k)  0 = zu … 1 = offen · T.tropfen(s)  s = Sekunden seit dem Aufprall (vorher negativ, hängt ab −1,2 am Stutzen, fällt ab −FALL)
 import * as THREE from 'three'; import {V, PI, matrix, ziel} from './bau.js'; import {WIR} from './bau.js'; import {Wolke} from './s1_teilchen.js';
 export const FENSTER = [5.95, 2.41, .97, .67, .25], FALL = .58, TROPFEN = [.46, 5.95];      // Mitte y, z, halbe Breite, halbe Höhe, Eckradius · Fallzeit · Ort des Tropfens
-const RAUSCH = `float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); } vec2 h2(vec2 p){ return vec2(h1(p), h1(p + 17.3)); }
+const RAUSCH = `float h1(vec2 p){ p = floor(p + .5); p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); } vec2 h2(vec2 p){ return vec2(h1(p), h1(p + 17.3)); }
   float n2(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1,0)), f.x), mix(h1(i + vec2(0,1)), h1(i + vec2(1,1)), f.x), f.y); }
   vec4 korn(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9., b = 9.; vec2 id = vec2(0.); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), o = h2(i + g), r = g + o - f; float d = dot(r, r); if (d < a) { b = a; a = d; id = i + g; } else if (d < b) b = d; } return vec4(h2(id + 3.1), sqrt(a), sqrt(b) - sqrt(a)); }\n`;
 const SDF = 'uniform vec4 uF; uniform float uR; float sdfF(vec2 p){ vec2 q = abs(p - uF.xy) - uF.zw + uR; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uR; }\n';

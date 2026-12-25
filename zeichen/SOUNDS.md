@@ -90,11 +90,15 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 0,00 | Schwerer Diesel rollt heran und bremst, über die Naht hinweg | `laster3` `laster2` `laster6` | -3.5 |
 | 0,06 | Druckluftbremse zischt: Der Laster bremst | `luft1` `luftbremse2` `schlag2` | -8.0 |
 | 0,10 | Lichthupe: zweimal Relais | `schalt5` `licht1` | -13.2 |
-| 1,32 | Feuerwehrfigur hebt das Strahlrohr | `klappe2` `stock1` `klappe1` | -11.0 |
+| 0,16 | Schild leuchtet auf („leuchtet im Scheinwerfer auf“) | `licht1` `fahrt3` | -23.0 |
+| 0,98 | Feuerwehrfigur hebt das Strahlrohr | `klappe2` `stock1` `klappe1` | -11.0 |
 | 1,35 | … Bremsen reiben, bis er steht | `luftbremse2` | -11.0 |
 | 1,90 | … Leerlauf, solange der Laster im Bild steht | `laster4` | -22.0 |
-| 2,36 | Das X springt vor: Klacken und tiefer Schlag | `gatter` `schlag1` `schalt3` `licht1` `whoosh` | +0.0 |
+| 2,40 | Wasser rauscht im Rohr | `wasserdruck` | -19.2 |
 | 2,41 | … steht: Bremse lüftet ab | `luft2` `luft1` `schlag2` | -9.5 |
+| 2,46 | Das X springt vor: Klacken und tiefer Schlag | `gatter` `schlag1` `schalt3` `licht1` `whoosh` | +0.0 |
+| 2,75 | Feuerwehrfigur hebt das Strahlrohr | `klappe2` `stock1` `klappe1` | -13.2 |
+| 3,12 | Schritte | `schlag2` | -30.0 |
 | 5,87 | Tankwand öffnet sich | `deckel2` `tor1` | -15.5 |
 | 7,56 | Tropfen zischt auf dem Metall | `zisch7` `zisch5` `taste2` | -12.5 |
 | 8,31 | Kamera gleitet: Hauch Luft („Kamera steigt“) | `fahrt3` `whoosh` | -22.0 |
@@ -103,11 +107,12 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 9,44 | Lichtklick, Zeichen der Leiste | `schalt2` `glas1` | -21.0 |
 | 9,63 | Lichtklick, Zeichen der Leiste | `schalt1` `glas1` | -21.0 |
 | 10,31 | Lichtklick, Zeichen der Leiste | `schalt1` `glas1` | -16.5 |
-| 11,58 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (48 m/s) | `vorbei5` `fahrt3` `whoosh` | -9.2 |
+| 11,78 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (42 m/s) | `vorbei5` `fahrt3` `whoosh` | -9.8 |
 | 12,40 | Läutewerk | `laeut5` | -18.0 |
 | 12,82 | Schranke senkt sich und liegt auf | `motor1` `tor1` `schlag2` | -15.0 |
 | 14,31 | Schild leuchtet auf („aufleuchten“) | `licht1` `fahrt3` | -20.0 |
-| 17,31 | Oberleitung summt | `summ2` `bogen5` | -21.0 |
+| 14,95 | Oberleitung summt | `summ2` `bogen5` | -22.6 |
+| 17,31 | Oberleitung summt | `summ2` `bogen5` | -19.5 |
 | 19,50 | Lichtbogen springt über: Knall | `knall2` `kristall` `schlag1` `bogen4` `knall4` | -1.5 |
 | 20,06 | Funken knistern nach | `bogen5` | -23.0 |
 | 20,20 | Zug fährt durch | `zug1` `zug3` | -7.0 |
@@ -115,15 +120,17 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 21,76 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (86 m/s) | `vorbei7` `fahrt3` `whoosh` | -8.5 |
 | 24,01 | Scheinwerfer trifft den Ring (Klang bleibt offen) | `licht1` `fahrt3` `glas3` | -18.0 |
 | 25,05 | Fragezeichen: Glasklingen | `glas1` `glas2` | -18.0 |
-| 27,45 | Tipp-Klick „Kommentare“ | `clicks` | -19.5 |
-| 28,97 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (19 m/s) | `vorbei5` `fahrt3` `whoosh` | -13.3 |
+| 26,33 | Tipp-Klick „Kommentare“ | `clicks` | -19.5 |
+| 26,89 | Tipp-Klick „Kommentare“ | `clicks` | -22.6 |
+| 27,45 | Tipp-Klick „Kommentare“ | `clicks` | -20.6 |
+| 29,08 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (15 m/s) | `vorbei5` `fahrt3` `whoosh` | -14.3 |
 | 30,22 | Schild leuchtet auf („Schild strahlt auf“) | `licht1` `fahrt3` | -21.0 |
 | 31,06 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -20.0 |
-| 32,62 | Schild leuchtet auf („T leuchtet“) | `licht1` `fahrt3` | -24.0 |
-| 33,30 | Maßband rattert | `mass1` `mass5` `mass6` | -12.5 |
+| 32,20 | Schild leuchtet auf („T und Zahlen leuchten nacheinander auf“) | `licht1` `fahrt3` | -24.0 |
+| 33,36 | Maßband rattert | `mass1` `mass5` `mass6` | -12.5 |
 | 34,24 | Wasser rauscht im Rohr | `wasserdruck` | -24.0 |
 | 34,49 | Schwerer Eisendeckel | `deckel3` `deckel2` `schlag1` `deckel4` | -6.0 |
-| 34,93 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (75 m/s) | `vorbei7` `fahrt3` `whoosh` | -8.5 |
+| 35,09 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (48 m/s) | `vorbei7` `fahrt3` `whoosh` | -9.2 |
 | 35,88 | Ampel tickt langsam (Rot) | `ampel1` | -24.0 |
 | 37,64 | Tastendruck | `taste1` `schlag2` | -12.0 |
 | 37,84 | … Taste springt zurück | `taste1` | -23.0 |
@@ -134,8 +141,8 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 42,41 | Licht läuft entlang („lichtstreifen“) | `licht1` `fahrt3` `whoosh` | -18.5 |
 | 43,17 | Ampel tickt schnell (Grün) | `ampel1` | -20.0 |
 | 43,17 | Pfeil vibriert | `vib2` `vib3` | -13.0 |
-| 43,42 | Langstock („schritte_langstock“) | `stock1` `schlag2` | -23.5 |
-| 44,54 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (85 m/s) | `vorbei5` `fahrt3` `whoosh` | -8.5 |
+| 43,50 | Langstock („schritte_langstock“) | `stock1` `schlag2` | -23.5 |
+| 44,47 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (57 m/s) | `vorbei5` `fahrt3` `whoosh` | -8.5 |
 | 46,53 | Schild leuchtet auf („aufleuchten“) | `licht1` `fahrt3` | -21.0 |
 | 46,95 | Licht läuft entlang („lichtimpuls“) | `licht1` `fahrt3` `whoosh` | -18.0 |
 | 47,52 | Klick („tick“) | `schalt6` | -24.6 |
@@ -146,19 +153,14 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 50,88 | Auto fährt vorbei („auto vorbei“) | `vorbei7` | -26.0 |
 | 51,73 | Tastendruck | `taste1` `schlag2` | -12.5 |
 | 51,91 | Freizeichen (425 Hz wie in Deutschland) | `frei1` | -21.0 |
-| 52,56 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (55 m/s) | `vorbei7` `fahrt3` `whoosh` | -8.6 |
-| 54,09 | Säulenlicht geht aus: Relais | `schalt5` `schalt4` | -24.0 |
-| 54,28 | Säulenlicht geht aus: Relais | `schalt5` | -25.6 |
-| 54,47 | Säulenlicht geht aus: Relais | `schalt5` | -24.6 |
-| 54,80 | Säulenlicht geht aus: Relais | `schalt5` `schalt4` | -21.0 |
-| 56,23 | Lichter flackern | `flack1` | -25.0 |
-| 56,42 | Lichter flackern | `flack1` | -25.0 |
-| 56,73 | Lichter flackern | `flack1` | -25.0 |
-| 56,95 | Lichter flackern | `flack1` | -25.0 |
-| 57,19 | Lichter flackern | `flack1` | -25.0 |
-| 57,42 | Lichter flackern | `flack1` | -25.0 |
-| 57,50 | Kamera gleitet: Hauch Luft („fahrt“) | `fahrt3` `whoosh` | -23.0 |
+| 52,51 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (53 m/s) | `vorbei7` `fahrt3` `whoosh` | -8.8 |
+| 54,48 | Säulenlicht geht aus: Relais | `schalt5` `schalt4` | -24.0 |
+| 54,64 | Säulenlicht geht aus: Relais | `schalt5` | -25.3 |
+| 54,95 | Säulenlicht geht aus: Relais | `schalt5` `schalt4` | -21.0 |
+| 56,34 | Lichter flackern | `flack1` | -22.0 |
+| 57,16 | Lichter flackern | `flack1` | -21.0 |
+| 57,72 | Kamera gleitet: Hauch Luft („fahrt“) | `fahrt3` `whoosh` | -23.0 |
 | 59,48 | Scheinwerfer trifft den Ring (Klang bleibt offen) | `licht1` `fahrt3` `glas3` | -17.0 |
 | 59,53 | Fragezeichen: Glasklingen | `glas1` `glas2` | -18.0 |
-| 60,71 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (14 m/s) | `vorbei5` `fahrt3` `whoosh` | -14.5 |
+| 61,01 | Schnelles Stück zur nächsten Station: Reifen rauschen vorbei (12 m/s) | `vorbei5` `fahrt3` `whoosh` | -15.4 |
 <!-- Plan Ende -->
