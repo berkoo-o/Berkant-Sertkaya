@@ -1,6 +1,6 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
-**Aktueller Stand (siebte Auswahl, 25.12.2026):** Zur sechsten Auswahl schrieb der Nutzer, die Ideen und das Konzept seien „sehr gut“, auch das Auge. Es solle aber kein komplettes Haus sein, und das Zeichen müsse später auch auf einer **Klamottenmarke** gut aussehen. Deshalb gibt es sechs einzelne, einfarbige Zeichen mit Auge (58 bis 63) in `auswahl7/`: `Uebersicht.png`, `Logo_<Nr>.png` (auf T-Shirt, als Stickerei und auf dem Einnäher), `Logo_58_bewegt.mp4`, `Logo_58_Muster_und_Rot.png`, `Profilbild_<Nr>.png` und die Zeichen selbst als SVG und durchsichtiges PNG in `zeichen/`.
+**Aktueller Stand (siebte Auswahl, 25.12.2026):** Zur sechsten Auswahl schrieb der Nutzer, die Ideen und das Konzept seien „sehr gut“, auch das Auge. Es solle aber kein komplettes Haus sein, und das Zeichen müsse später auch auf einer **Klamottenmarke** gut aussehen. Deshalb gibt es sechs einzelne, einfarbige Zeichen mit Auge (58 bis 63) in `auswahl7/`: `Uebersicht.png`, `Logo_<Nr>.jpg` (auf T-Shirt, als Stickerei und auf dem Einnäher), `Logo_58_bewegt.mp4`, `Logo_58_Muster_und_Rot.jpg`, `Profilbild_<Nr>.png` und die Zeichen selbst als SVG und durchsichtiges PNG in `zeichen/`.
 
 | Nr. | Zeichen | Idee | Noten der drei KI-Betrachter (von 10) | bekannte Schwäche |
 |---|---|---|---|---|

@@ -14,7 +14,7 @@ def zeichen(n,w,c):
     a=Image.open(f'{T}{n[0]}/{n[1]}_maske.png').convert('RGBA').split()[3].resize((w,w),Image.LANCZOS); return Image.new('RGB',(w,w),c),a
 def profil(n,w): return Image.open(f'{T}{n[0]}/{n[1]}_profil.png').convert('RGB').resize((w,w),Image.LANCZOS)
 def tafel(nr,n,name,satz):
-    B=Image.new('RGB',(1200,1880),BG); d=ImageDraw.Draw(B)
+    B=Image.new('RGB',(1200,1884),BG); d=ImageDraw.Draw(B)
     d.text((44,28),str(nr),font=F(122),fill=RT); x=44+d.textlength(str(nr),font=F(122))+28
     d.text((x,44),name,font=F(56),fill=TX); d.text((x,113),satz,font=F(31,600),fill=GR)
     B.paste(profil(n,140),(1016,24),kreis(140))
