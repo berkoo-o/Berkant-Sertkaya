@@ -11,6 +11,8 @@
 | 62 | Zwei Lider (g1) | außen und innen tauschen die Plätze | 5, 7, 6 | an einen Wirbelsturm |
 | 63 | Halbes Lid (e1) | unter dem Lid steigt eine Wendeltreppe auf | 5, 5, 5 | an Pilz oder Muschel, wirkt schief |
 
+**Abgelehnt am 25.12.2026:** Auf die Frage, ob 63 sein Logo wird, schrieb der Nutzer „Nein mache mir weitere 10 Logos, die passend für mich sind nicht zu viel nicht zu wenig“. Damit sind auch 58 bis 63 raus. Die achte Auswahl hat einen mittleren Detailgrad (eine Idee, rund 5 bis 14 Formen) und liegt in `auswahl8/`.
+
 **Nummer 63 bewegt (25.12.2026, Wunsch des Nutzers „Animiere mir 63“):** `Logo_63_bewegt.mp4` ist die flache Fassung (5,5 s, Schleife: Lidstrich, Lid hebt sich, Pupille, neun Stufen klappen nacheinander auf, Blick, Blinzeln, Zuklappen). Die räumliche Fassung `Logo_63_raeumlich.mp4` lässt eine echte Wendeltreppe hochwachsen, die Kamera steigt darüber, das Lid schwebt herein, und von oben ist es genau das flache Logo (6,9 s, Schleife). Baupläne in `quellen/63_bewegung/` (`flach.mjs`, `raum.py` für Blender als Python-Modul, `film.sh` setzt beides zusammen).
 
 Weggelassen: Winkel im Kreis (d1, h1: nie in Schwarz-Gelb, sonst Nähe zum Zeichen der Identitären; h1 schwarz auf weißem Kreis in Rot geht gar nicht), Horus-Auge (c2, a2), Kopf in Streifen (f1), Ladekreis (e2). Eine Markenprüfung (DPMA, EUIPO, Klasse 25 Bekleidung) hat für kein Zeichen stattgefunden; vor dem Verkauf von Kleidung ist sie nötig, auch für das Wort „function“ (in Klasse 25 gibt es bereits Marken mit diesem Wortbestandteil, zum Beispiel „FUNCTION 65“ von Jack Wolfskin). Stoffbilder neu rendern: `quellen/mock/mock.py` (Blender als Python-Modul), Schautafeln `quellen/mock/tafel.py`.
