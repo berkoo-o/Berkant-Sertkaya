@@ -2,14 +2,23 @@
  {
   "station": "anzeige",
   "t": 0.02,
-  "bis": 1.3,
+  "bis": 1.02,
   "art": "lichtwelle",
   "x": 0,
+  "staerke": 1
+ },
+ {
+  "station": "anzeige",
+  "t": 1.12,
+  "bis": 2.16,
+  "art": "lichtwelle",
+  "x": 0.3,
   "staerke": 0.6
  },
  {
   "station": "anzeige",
-  "t": 1.62,
+  "t": 1.22,
+  "bis": 2.05,
   "art": "ziffern_hoch",
   "x": 0,
   "staerke": 0.5
@@ -24,6 +33,14 @@
  },
  {
   "station": "anzeige",
+  "t": 2.22,
+  "bis": 2.9,
+  "art": "ziffern_hoch",
+  "x": 0.4,
+  "staerke": 0.5
+ },
+ {
+  "station": "anzeige",
   "t": 2.645,
   "bis": 4.095,
   "art": "sitze_sinken",
@@ -31,25 +48,41 @@
   "staerke": 0.7
  },
  {
+  "station": "anzeige",
+  "t": 4.8,
+  "bis": 5.42,
+  "art": "ziffern_ab",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
   "station": "st2_umfragen",
-  "t": 4.95,
-  "bis": 5.7,
+  "t": 5.03,
+  "bis": 6.27,
   "art": "glas_auf",
   "x": 0,
   "staerke": 0.5
  },
  {
   "station": "st2_umfragen",
-  "t": 9.084,
-  "bis": 9.722,
+  "t": 6.35,
+  "bis": 7.59,
+  "art": "glas_auf",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": "st2_umfragen",
+  "t": 8.534,
+  "bis": 9.104,
   "art": "glas_zusammen",
   "x": 0,
   "staerke": 1
  },
  {
   "station": "st2_umfragen",
-  "t": 10.42,
-  "bis": 10.92,
+  "t": 10.03,
+  "bis": 10.45,
   "art": "glas_ab",
   "x": 0,
   "staerke": 0.4
@@ -64,10 +97,27 @@
  },
  {
   "station": "anzeige",
-  "t": 13.42,
+  "t": 13.38,
+  "bis": 14.21,
   "art": "ziffern_hoch",
   "x": 0,
   "staerke": 0.5
+ },
+ {
+  "station": "anzeige",
+  "t": 13.56,
+  "bis": 14.24,
+  "art": "ziffern_hoch",
+  "x": 0.4,
+  "staerke": 0.5
+ },
+ {
+  "station": "anzeige",
+  "t": 17.4,
+  "bis": 18.02,
+  "art": "ziffern_ab",
+  "x": 0,
+  "staerke": 0.4
  },
  {
   "station": "anzeige",
@@ -84,6 +134,14 @@
   "art": "sitze_steigen",
   "x": -0.4,
   "staerke": 0.6
+ },
+ {
+  "station": "st4_huerde",
+  "t": 19.75,
+  "bis": 20.5,
+  "art": "huerde",
+  "x": 0,
+  "staerke": 0.7
  },
  {
   "station": "st4_huerde",
@@ -110,6 +168,14 @@
  },
  {
   "station": "st4_huerde",
+  "t": 24.45,
+  "bis": 26.65,
+  "art": "sessel",
+  "x": 0,
+  "staerke": 0.6
+ },
+ {
+  "station": "st4_huerde",
   "t": 25.42,
   "art": "strahler_an",
   "x": 0,
@@ -118,6 +184,7 @@
  {
   "station": "anzeige",
   "t": 27.405,
+  "bis": 28.235,
   "art": "ziffern_hoch",
   "x": 0,
   "staerke": 0.5
@@ -187,6 +254,14 @@
   "staerke": 0.6
  },
  {
+  "station": "anzeige",
+  "t": 34.38,
+  "bis": 35,
+  "art": "ziffern_ab",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
   "station": "st6_waende",
   "t": 36.394,
   "bis": 37.094,
@@ -195,15 +270,23 @@
   "staerke": 0.9
  },
  {
+  "station": "st6_waende",
+  "t": 38.12,
+  "bis": 38.67,
+  "art": "glaswand_ab",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
   "station": "st5_mehrheit",
-  "t": 38.774,
+  "t": 38.48,
   "art": "block_an",
   "x": 0,
   "staerke": 0.6
  },
  {
   "station": "st5_mehrheit",
-  "t": 40.654,
+  "t": 39.974,
   "art": "block_an",
   "x": 0,
   "staerke": 0.6
@@ -217,8 +300,38 @@
   "staerke": 0.9
  },
  {
+  "station": "st6_waende",
+  "t": 41.85,
+  "bis": 42.4,
+  "art": "glaswand_ab",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.32,
+  "art": "block_an",
+  "x": -0.2,
+  "staerke": 0.35
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.62,
+  "art": "block_an",
+  "x": -0.2,
+  "staerke": 0.35
+ },
+ {
+  "station": "st5_mehrheit",
+  "t": 42.92,
+  "art": "block_an",
+  "x": -0.2,
+  "staerke": 0.35
+ },
+ {
   "station": "anzeige",
   "t": 43.867,
+  "bis": 44.697,
   "art": "ziffern_hoch",
   "x": 0,
   "staerke": 0.5
@@ -245,122 +358,95 @@
   "staerke": 0.6
  },
  {
+  "station": "anzeige",
+  "t": 46.88,
+  "bis": 47.5,
+  "art": "ziffern_ab",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
   "station": "st7_termin",
-  "t": 49.77,
-  "bis": 51.34,
+  "t": 49.3,
+  "bis": 50.99,
   "art": "ring_laeuft",
   "x": 0,
   "staerke": 1
  },
  {
   "station": "st7_termin",
-  "t": 50.555,
+  "t": 50.25,
   "art": "jahr_klack",
   "x": 0,
   "staerke": 0.7
  },
  {
   "station": "st7_termin",
-  "t": 51.27,
+  "t": 50.919,
   "art": "jahr_klack",
   "x": 0,
   "staerke": 0.8
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.7,
+  "t": 53.359,
   "art": "karte",
   "x": -0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 53.865,
+  "t": 53.597,
   "art": "karte",
   "x": 0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.03,
+  "t": 53.836,
   "art": "karte",
   "x": -0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.195,
+  "t": 54.074,
   "art": "karte",
   "x": 0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.36,
+  "t": 54.313,
   "art": "karte",
   "x": -0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.525,
+  "t": 54.551,
   "art": "karte",
   "x": 0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.69,
+  "t": 54.79,
   "art": "karte",
   "x": -0.3,
   "staerke": 0.4
  },
  {
   "station": "st8_abstimmung",
-  "t": 54.855,
-  "art": "karte",
-  "x": 0.3,
-  "staerke": 0.4
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.02,
-  "art": "karte",
-  "x": -0.3,
-  "staerke": 0.4
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.166,
+  "t": 55.146,
   "art": "waage_kippt",
   "x": 0.2,
   "staerke": 1
  },
  {
   "station": "st8_abstimmung",
-  "t": 55.185,
-  "art": "karte",
-  "x": 0.3,
-  "staerke": 0.4
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.35,
-  "art": "karte",
-  "x": -0.3,
-  "staerke": 0.4
- },
- {
-  "station": "st8_abstimmung",
-  "t": 55.515,
-  "art": "karte",
-  "x": 0.3,
-  "staerke": 0.4
- },
- {
-  "station": "st8_abstimmung",
-  "t": 56.18,
-  "bis": 57.24,
+  "t": 56.08,
+  "bis": 57.02,
   "art": "fueller",
   "x": 0.2,
   "staerke": 0.6
@@ -375,10 +461,34 @@
  },
  {
   "station": "anzeige",
+  "t": 58.98,
+  "bis": 59.81,
+  "art": "ziffern_hoch",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": "anzeige",
   "t": 59.311,
   "bis": 61.711,
   "art": "alle_steigen",
   "x": 0,
   "staerke": 0.9
+ },
+ {
+  "station": "anzeige",
+  "t": 61,
+  "bis": 61.62,
+  "art": "ziffern_ab",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
+  "station": "anzeige",
+  "t": 61.623,
+  "bis": 62.533,
+  "art": "lichtwelle",
+  "x": 0,
+  "staerke": 0.8
  }
 ]

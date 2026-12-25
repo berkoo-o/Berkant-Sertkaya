@@ -4,7 +4,7 @@ export const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, 
 // Licht der Parteien (linear, nach Augenschein gleich hell) und Metallton; Union hell stahlgrau, weil Schwarz im schwarzen Raum verschwindet
 export const LICHTF = {linke: [1.00, .13, .50], spd: [1.18, .085, .085], gruene: [.13, .66, .17], ssw: [.10, .22, .92], union: [.62, .70, .80], afd: [.07, .50, .95], fdp: [1.0, .78, .05], bsw: [.52, .16, .86]};
 export const METALLF = {linke: '#8d2c60', spd: '#9c2028', gruene: '#2f7a3a', ssw: '#2f4a86', union: '#59636f', afd: '#1f78a6'}, HEXF = {linke: '#d6418f', spd: '#e8444c', gruene: '#4fb65a', ssw: '#4a6fe0', union: '#c9d2dc', afd: '#3fa9e0', fdp: '#f3cf2c', bsw: '#a45be0'};
-export const GLSL = `float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+export const GLSL = `float h1(vec2 p){ p = floor(p + .5); p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
   float n2(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1,0)), f.x), mix(h1(i + vec2(0,1)), h1(i + vec2(1,1)), f.x), f.y); }\n`;
 
 // ---------- Körper ----------

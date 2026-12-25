@@ -188,31 +188,35 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 <!-- Plan Studio Anfang -->
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
-| 0,02 | Lichtwelle läuft durch die Reihen: Lichtbänke schalten nacheinander | `raste3` `licht1` `tief3` `rohre1` `whoosh` `raste2` `raste5` `raste4` | -4.3 |
-| 1,62 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` `tief3` | -9.8 |
+| 0,02 | Lichtwelle läuft durch die Reihen: Lichtbänke schalten nacheinander | `raste3` `licht1` `tief3` `rohre1` `whoosh` `raste2` `raste5` `raste4` | -3.0 |
+| 1,12 | Lichtwelle läuft durch die Reihen: Lichtbänke schalten nacheinander | `raste3` `licht1` `tief3` `rohre1` `whoosh` `raste2` `raste5` `raste4` | -4.3 |
+| 1,22 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` `tief3` | -9.8 |
 | 2,21 | Plätze versinken (60): Verriegelung löst sich mit sattem Schlag | `raste3` `gatter` `schlag2` `tief2` | -1.0 |
 | 2,21 | … und sinken als Welle in den Boden | `raste2` `raste3` `raste4` `raste5` `servo2` `hub3` `schiene2` `zaehl3` | -6.5 |
+| 2,22 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` `tief3` | -9.8 |
 | 2,65 | Plätze versinken (29): Verriegelung löst sich mit sattem Schlag | `raste3` `gatter` `schlag2` `tief2` | -5.9 |
 | 2,65 | … und sinken als Welle in den Boden | `raste3` `raste2` `raste5` `raste4` `servo2` `hub3` `schiene2` | -11.4 |
-| 4,55 | Ziffern fahren zurück | `servo2` `schlag2` | -23.0 |
-| 4,95 | Glasplatten der Umfragen fahren hoch | `servo2` `scheibe2` `klirr1` `raste2` `klirr2` | -14.8 |
-| 5,47 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.6 |
-| 9,08 | Glasplatten schieben sich zum „Durchschnitt“ zusammen | `scheibe1` `klirr1` `raste2` `klirr2` `scheibe4` `schlag2` | -10.0 |
-| 10,42 | Glasplatte fährt zurück | `servo2` `schlag2` | -22.4 |
-| 11,10 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -19.8 |
+| 4,80 | Ziffern fahren zurück | `servo2` `schlag2` | -25.4 |
+| 5,03 | Glasplatten der Umfragen fahren hoch | `servo2` `scheibe2` `klirr1` `raste2` `klirr2` | -14.8 |
+| 5,50 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.4 |
+| 6,35 | Glasplatten der Umfragen fahren hoch | `servo2` `scheibe2` `klirr1` `raste2` `klirr2` | -14.8 |
+| 8,53 | Glasplatten schieben sich zum „Durchschnitt“ zusammen | `scheibe1` `klirr1` `raste2` `klirr2` `scheibe4` `schlag2` | -10.0 |
+| 10,03 | Glasplatte fährt zurück | `servo2` `schlag2` | -22.4 |
+| 11,05 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -19.7 |
 | 12,06 | Plätze steigen auf und rasten ein (60) | `raste3` `raste2` `raste5` `raste4` `servo2` `hub3` `schiene2` | -10.5 |
-| 13,42 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
-| 17,25 | Ziffern fahren zurück | `servo2` `schlag2` | -23.0 |
+| 13,38 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
+| 13,56 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
+| 17,40 | Ziffern fahren zurück | `servo2` `schlag2` | -25.4 |
 | 18,28 | Plätze steigen auf und rasten ein (29) | `raste3` `raste2` `raste5` `raste4` `servo2` `hub3` `schiene2` | -11.4 |
 | 18,76 | Plätze steigen auf und rasten ein (22) | `raste3` `raste2` `raste5` `raste4` `servo2` `hub3` `schiene2` | -11.8 |
 | 19,75 | Hürde „5 %“ fährt hoch, Linie leuchtet auf | `servo2` `raste3` `metallauf1` `rohre1` | -15.9 |
-| 20,35 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.6 |
+| 20,40 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.2 |
 | 20,54 | Säule wächst aus dem Boden | `servo2` `hub3` `raste3` `schlag2` | -11.6 |
 | 21,42 | Säule wächst aus dem Boden | `servo2` `hub3` `raste3` `schlag2` | -11.6 |
 | 23,82 | „hängen“: Säulen bleiben unter der Linie stehen | `metallauf1` `raste3` `tief4` `rohre1` | -12.9 |
 | 24,45 | Kanzlersessel dreht sich | `servo2` `raste3` `ringlauf2` | -17.3 |
+| 24,77 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.6 |
 | 25,42 | Strahler auf den Kanzlersessel | `licht1` `schalt4` `raste3` `rohre1` | -11.3 |
-| 27,38 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.7 |
 | 27,41 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
 | 27,86 | Zählen bis 316 | `zaehl3` `rohre1` | -19.1 |
 | 29,75 | … 316 erreicht | `raste3` `licht1` `tief3` | -10.0 |
@@ -220,40 +224,45 @@ Pegel in dB gegen das laute Zehntel der Stimme (lautestes 50-ms-Stück, vor dem 
 | 31,45 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -17.9 |
 | 31,89 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -18.5 |
 | 32,73 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -19.1 |
-| 33,50 | Ziffern fahren zurück | `servo2` `schlag2` | -23.0 |
 | 33,53 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -19.7 |
+| 34,38 | Ziffern fahren zurück | `servo2` `schlag2` | -25.4 |
 | 36,26 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -20.0 |
 | 36,39 | Glaswand gleitet hoch | `servo2` `scheibe2` `raste3` `klirr1` `schlag2` | -11.3 |
 | 38,12 | Glaswand fährt zurück | `servo2` `raste3` | -19.8 |
-| 38,77 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
-| 40,65 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
+| 38,48 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
+| 39,97 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
 | 40,87 | Glaswand gleitet hoch | `servo2` `scheibe2` `raste3` `klirr1` `schlag2` | -11.3 |
 | 41,85 | Glaswand fährt zurück | `servo2` `raste3` | -19.8 |
+| 42,32 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -21.7 |
+| 42,62 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -21.7 |
+| 42,92 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -21.7 |
 | 43,87 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
 | 44,39 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
 | 44,87 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
 | 45,67 | Bündnis leuchtet auf | `raste2` `licht1` `rohre1` | -20.3 |
-| 46,85 | Ziffern fahren zurück | `servo2` `schlag2` | -23.0 |
+| 46,88 | Ziffern fahren zurück | `servo2` `schlag2` | -25.4 |
 | 48,22 | Grenzen schwanken | `rohre1` `fahrt3` | -20.8 |
-| 49,77 | Lichtring läuft durch zwei Jahre | `ringlauf2` `servo2` `whoosh` `raste2` | -13.0 |
-| 50,55 | Jahreszahl rastet um | `raste3` `schlag2` `tief4` | -11.9 |
-| 51,27 | Jahreszahl rastet um | `raste3` `schlag2` `tief4` | -11.6 |
+| 49,30 | Lichtring läuft durch zwei Jahre | `ringlauf2` `servo2` `whoosh` `raste2` | -13.0 |
+| 49,67 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.3 |
+| 50,25 | Jahreszahl rastet um | `raste3` `schlag2` `tief4` | -11.9 |
+| 50,92 | Jahreszahl rastet um | `raste3` `schlag2` `tief4` | -11.6 |
 | 52,10 | Urne und Waage fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -19.0 |
 | 52,50 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.8 |
-| 54,00 | Stimmkarte fällt in die Urne | `klirr1` `brief1` | -17.4 |
-| 54,33 | Stimmkarte fällt in die Urne | `klirr2` `brief1` | -17.4 |
+| 53,66 | Stimmkarte fällt in die Urne | `klirr1` `brief1` | -17.4 |
+| 54,14 | Stimmkarte fällt in die Urne | `klirr2` `brief1` | -17.4 |
 | 54,60 | Pult fährt hoch | `servo2` `hub3` `raste3` `schlag2` | -21.0 |
-| 54,66 | Stimmkarte fällt in die Urne | `klirr1` `brief1` | -17.4 |
-| 54,99 | Stimmkarte fällt in die Urne | `klirr2` `brief1` | -17.4 |
-| 55,17 | „verliert“: NEIN überwiegt | `raste3` `ringlauf2` `metallauf1` `tief4` | -12.0 |
-| 55,32 | Stimmkarte fällt in die Urne | `klirr1` `brief1` | -17.4 |
-| 55,65 | Stimmkarte fällt in die Urne | `klirr2` `brief1` | -17.4 |
-| 55,95 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -19.0 |
-| 56,18 | Füller unterschreibt | `feder1` `feder2` `stapel2` | -14.3 |
+| 54,61 | Stimmkarte fällt in die Urne | `klirr1` `brief1` | -17.4 |
+| 55,09 | Stimmkarte fällt in die Urne | `klirr2` `brief1` | -17.4 |
+| 55,15 | „verliert“: NEIN überwiegt | `raste3` `ringlauf2` `metallauf1` `tief4` | -12.0 |
+| 55,98 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -19.2 |
+| 56,08 | Füller unterschreibt | `feder1` `feder2` `stapel2` | -14.3 |
+| 57,35 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -18.9 |
 | 57,57 | „auflöst“: alle Plätze versinken | `raste3` `gatter` `schlag1` `tief1` | -3.5 |
 | 57,57 | … als eine große Welle von vorn nach hinten | `raste5` `raste2` `raste3` `raste4` `servo2` `hub3` `schiene2` | -8.5 |
-| 57,90 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -18.8 |
+| 57,85 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -19.1 |
+| 58,98 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
 | 59,31 | Der Saal füllt sich: alle Plätze steigen | `raste2` `raste3` `raste4` `raste5` `servo2` `hub3` `schiene2` `rohre1` | -9.3 |
-| 59,75 | Große Ziffern fahren hoch | `servo2` `hub3` `raste3` `schlag2` | -14.8 |
-| 61,80 | Ziffern fahren zurück | `servo2` `schlag2` | -23.0 |
+| 61,00 | Ziffern fahren zurück | `servo2` `schlag2` | -25.4 |
+| 61,62 | Lichtwelle läuft durch die Reihen: Lichtbänke schalten nacheinander | `raste3` `licht1` `tief3` `rohre1` `whoosh` `raste2` `raste5` `raste4` | -3.6 |
+| 61,92 | Schnelle Kamerafahrt: Hauch Luft | `whoosh` `fahrt3` | -20.7 |
 <!-- Plan Studio Ende -->
