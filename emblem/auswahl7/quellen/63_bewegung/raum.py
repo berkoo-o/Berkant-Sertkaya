@@ -31,7 +31,7 @@ w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; bg=w.node_tree.nodes['B
 kd=bpy.data.cameras.new('k'); kd.type='ORTHO'; kd.clip_end=200; ka=K.link(bpy.data.objects.new('k',kd)); s.camera=ka
 def stell(f):
     t=f/FPS
-    fl=mix(1,.02,weich((t-2.55)/.62))   # am Ende sinkt alles auf Papierhoehe, von oben sieht man nur die Schatten verschwinden
+    fl=mix(1,.02,weich((t-2.12)/1.02))   # am Ende sinkt alles auf Papierhoehe, von oben sieht man nur die Schatten verschwinden
     # Stufen wachsen nacheinander aus dem Boden, jede hoeher als die vorige
     for i,o in enumerate(ST):
         a=.10+i*.12; p=feder((t-a)/.62,1.0)*fl; h=.38+i*.34; o.scale.z=max(.03,h*p); o.location.z=-.02; o.hide_render=t<=a
