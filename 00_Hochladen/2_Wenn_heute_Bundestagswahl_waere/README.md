@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Wenn heute Bundestagswahl wäre (Plenarsaal)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Wenn_heute_Bundestagswahl_waere/Wenn_heute_Bundestagswahl_waere_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Wenn_heute_Bundestagswahl_waere/Wenn_heute_Bundestagswahl_waere_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/1_Wenn_heute_Bundestagswahl_waere/Thumbnail_neuwahl.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/2_Wenn_heute_Bundestagswahl_waere/Thumbnail_neuwahl.png)
 
 <img src="Thumbnail_neuwahl.png" width="240">
 

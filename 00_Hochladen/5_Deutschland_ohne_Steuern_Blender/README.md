@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Was wäre, wenn Deutschland keine Steuern mehr hätte? (Miniaturstadt)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Deutschland_ohne_Steuern_Blender/Deutschland_ohne_Steuern_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/5_Deutschland_ohne_Steuern_Blender/Deutschland_ohne_Steuern_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Deutschland_ohne_Steuern_Blender/Thumbnail_ohnesteuern.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/5_Deutschland_ohne_Steuern_Blender/Thumbnail_ohnesteuern.png)
 
 <img src="Thumbnail_ohnesteuern.png" width="240">
 

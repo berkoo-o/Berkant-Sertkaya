@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Was wäre, wenn Deutschland keine Steuern mehr hätte? (Pop-up-Buch)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Deutschland_ohne_Steuern_Pop-up-Buch/Deutschland_ohne_Steuern_Pop-up-Buch_mit_Musik.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Deutschland_ohne_Steuern_Pop-up-Buch/Deutschland_ohne_Steuern_Pop-up-Buch_mit_Musik.mp4)
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/3_Deutschland_ohne_Steuern_Pop-up-Buch/Thumbnail_steuern_popup.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/4_Deutschland_ohne_Steuern_Pop-up-Buch/Thumbnail_steuern_popup.png)
 
 <img src="Thumbnail_steuern_popup.png" width="240">
 
