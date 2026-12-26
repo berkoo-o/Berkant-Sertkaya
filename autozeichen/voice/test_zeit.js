@@ -1,0 +1,3 @@
+// Vorläufige Wortzeiten (Sekunden) für die drei Stiltests, werden nach der Sprachaufnahme durch die echten ersetzt.
+// Satz 1: „Fährst du damit bei Schnee, kostet dich das sechzig Euro und einen Punkt.“ · Satz 2: „Denn M plus S allein reicht seit Oktober 2024 nicht mehr.“ · Satz 3: „Auf deinem Winterreifen muss dieser Berg mit Schneeflocke stehen.“
+export const T = {faehrst: 0.05, damit: 0.38, schnee: 0.92, kostet: 1.42, sechzig: 1.92, punkt: 2.95, ende1: 3.30, msStart: 3.62, allein: 4.35, reicht: 4.72, oktober: 5.25, nicht: 6.55, ende2: 7.10, reifen: 7.45, berg: 8.45, flocke: 8.95, ende3: 9.75, dauer: 10};
