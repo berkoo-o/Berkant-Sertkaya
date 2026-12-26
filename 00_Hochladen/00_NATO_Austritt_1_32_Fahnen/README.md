@@ -1,13 +1,13 @@
 <!-- von kit/hochladen.mjs -->
-# Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 1: 32 Fahnen)
+# Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 1: 32 Fahnen mit Militär)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00_NATO_Austritt_1_32_Fahnen/NATO_Austritt_Fahnen.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00_NATO_Austritt_1_32_Fahnen/NATO_Austritt_Fahnen_Militaer.mp4)
 
-Das Video ist **63 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
+Das Video ist **63 Sekunden** lang (41 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
-[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00_NATO_Austritt_1_32_Fahnen/Thumbnail_nato_fahnen.png)
+[Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00_NATO_Austritt_1_32_Fahnen/Thumbnail_nato_fahnen2.png)
 
-<img src="Thumbnail_nato_fahnen.png" width="240">
+<img src="Thumbnail_nato_fahnen2.png" width="240">
 
 ## TikTok
 
