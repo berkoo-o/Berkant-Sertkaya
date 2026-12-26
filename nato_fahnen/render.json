@@ -12,7 +12,7 @@
  "jobs": [
   {
    "name": "NATO_Austritt_Fahnen",
-   "query": "?fps=50&n=64",
+   "query": "?fps=50&n=96",
    "frames": 3164,
    "audio": [
     {

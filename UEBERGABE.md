@@ -255,6 +255,7 @@ Welche davon du schon hochgeladen hast, ist nur zum Teil bekannt (Merz, Strom un
 ## 9. Ideenspeicher
 
 - **„Nur Männer ab 45“ (nur YouTube, `maenner45/`):** fertig am 26.12.2026 in Stil 3 (Wahlabend als 2D-Motion), 61 s, liegt in `00_Hochladen/00_Nur_Maenner_ab_45_nur_YouTube`. Einträge nur für YouTube bekommen in `kit/hochladen.json` `"nur": "YouTube"`.
+- **„Was wäre, wenn Deutschland aus der NATO austritt?“ (alle Kanäle):** fertig am 26.12.2026 in zwei Fassungen mit gleicher Stimme, je 63 s: `nato_fahnen/` (32 Fahnen im Morgenlicht) und `nato_orbit/` (Aus dem Orbit). Gemeinsames liegt in `nato/` (Drehbuch, Fakten, Stimme, Texte, Musik). `stoff.bin` der Fahnen liegt nicht im Repository, neu rechnen mit `node nato_fahnen/stoff.mjs 5.7`.
 - **Geprüfte Ideen für alle Kanäle:** `ideen/Alle_Kanaele.md`.
 **Neueste geprüfte Liste (25.12.2026):** `ideen/Shorts_Maenner_ab_45.md`, 14 Ideen für das YouTube-Publikum mit Hooks, Fristen und Quellen (Klasse 3, D-Mark, Männer ab 45 und die Wahl, Reserve der Bundeswehr, Rente und Pension und weitere).
 

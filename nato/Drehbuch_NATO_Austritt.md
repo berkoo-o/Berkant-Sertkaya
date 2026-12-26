@@ -1,6 +1,6 @@
 # Drehbuch „Was wäre, wenn Deutschland aus der NATO austritt?“ (alle Kanäle)
 
-Stand 26.12.2026. Rund 59 Sekunden, nahtloser Loop, reines Gedankenspiel. Fakten mit Quellen: `fakten.md`. Stimme aufgenommen (`voice/take1.mp3`, `voice/take2.mp3`). Drei Stiltests: `stiltests/nato_1_fahnen`, `nato_2_orbit`, `nato_3_karte`. Der Stil ist noch offen.
+Stand 26.12.2026. Rund 59 Sekunden, nahtloser Loop, reines Gedankenspiel. Fakten mit Quellen: `fakten.md`. Stimme aufgenommen (`voice/take1.mp3`, `voice/take2.mp3`). Drei Stiltests: `stiltests/nato_1_fahnen`, `nato_2_orbit`, `nato_3_karte`. Gewählt am 26.12.2026: Stil 1 (`nato_fahnen/`, Musik „Giza“) und Stil 2 (`nato_orbit/`, Musik „Soaring“), je 63 s. Kamera, Zeiten und Geräusche je Film stehen in `BAUEN.md` und `SOUNDS.md`, die Musikauswahl in `nato/musik.md`, die Social-Texte in `nato/social/Texte.md`.
 
 ## A Drei Hooks
 
@@ -59,11 +59,12 @@ Befürworter sagen: Deutschland könnte freier entscheiden. Kritiker halten dage
 
 ## G und H Animation, Kamera, Ton
 
-- folgen nach der Stilwahl; Standardmusik oder neue Auswahl, erste zwei Sekunden kräftig
+- je Film in `nato_fahnen/BAUEN.md`, `nato_orbit/BAUEN.md` und den beiden `SOUNDS.md`
+- Musik: „Giza“ (Fahnen), „Soaring“ (Orbit), beide ruhig und leiser als sonst; Geräusche im Einstieg rund 9 bis 10 dB unter Tom, danach mindestens 15 dB
 
 ## I Texte
 
-- folgen mit dem fertigen Video (`social/Texte.md`)
+- `social/Texte.md`, gilt für beide Fassungen
 
 ## Vor dem Hochladen prüfen
 

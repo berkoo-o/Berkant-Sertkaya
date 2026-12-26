@@ -1,6 +1,6 @@
-// Fahnenstoff vorab rechnen (XPBD, Winddruck je Stoffstück, mitwandernde Böen): node stiltests/nato_1_fahnen_stoff.mjs → nato_1_fahnen_stoff.bin (Int16, 1/8000 m, bezogen auf die obere Ecke am Mast)
+// Fahnenstoff vorab rechnen (XPBD, Winddruck je Stoffstück, mitwandernde Böen): node nato_fahnen/stoff.mjs → stoff.bin (Int16, 1/8000 m, bezogen auf die obere Ecke am Mast)
 import fs from 'node:fs';
-import {L, HF, NX, NY, FPS, hoch, OBEN} from './nato_1_fahnen_zeit.js';
+import {L, HF, NX, NY, FPS, hoch, OBEN, VOR} from './src/tuch.js';
 const n = (NX + 1) * (NY + 1), dx = L / NX, dz = HF / NY, SUB = 14, dt = 1 / FPS / SUB, RHO = 1.2;
 const h3 = (x, y, z) => {let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647 ^ 1274126177); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 * 2 - 1;};
 const s = t => t * t * t * (t * (t * 6 - 15) + 10), mi = (a, b, t) => a + (b - a) * t;
@@ -13,7 +13,7 @@ function rechne(seed, dauer, wind, dreh, fahrt) {
   // Einfärben der Reihenfolge: vorwärts und rückwärts im Wechsel, damit nichts zur Seite zieht
   const CA = Int32Array.from(C.map(c => c[0] * 3)), CB = Int32Array.from(C.map(c => c[1] * 3)), CR = Float64Array.from(C.map(c => c[2])), CC = Float64Array.from(C.map(c => c[3])), nc = C.length;
   const fl = 0.19, tr = 0.34, area = dx * dz, m = tr * area, im = 1 / m, g = 9.81 * fl / tr, OUT = [], ein = 5, alle = Math.round((ein + dauer) * FPS), Ws = 0.62;
-  const W3 = new Float64Array(n * 3); let zAlt = fahrt ? hoch(-9) : 0;
+  const W3 = new Float64Array(n * 3); let zAlt = fahrt ? hoch(-9) : 0, vorlauf = fahrt ? VOR : 15;
   for (let f = 0; f <= alle; f++) {
     for (let q = 0; q < SUB; q++) {const t = (f + q / SUB) / FPS - ein, zt = fahrt ? hoch(t) : 0, vz = (zt - zAlt) / dt; zAlt = zt;      // gerechnet wird im mitfahrenden Bezug: Fahrt nach unten = Luft von unten, Beschleunigung als Trägheit
       const G = 1 + 0.16 * ns(t * 0.55, seed * 7.1, 3.3), Wx = wind * G;
@@ -32,7 +32,9 @@ function rechne(seed, dauer, wind, dreh, fahrt) {
       for (let c = 0; c < nc; c++) {const e = vor ? c : nc - 1 - c, a = CA[e], b = CB[e], wa = a % ((NX + 1) * 3) === 0 ? 0 : im, wb = b % ((NX + 1) * 3) === 0 ? 0 : im, sw = wa + wb; if (!sw) continue; const X = P[b] - P[a], Y = P[b + 1] - P[a + 1], Z = P[b + 2] - P[a + 2], d = Math.hypot(X, Y, Z), lang = d >= CR[e], k = (CC[e] > 1e-3 ? CC[e] : lang ? CC[e] : 3e-4) / it; if (CC[e] > 1e-3 && lang) continue; const la = (d - CR[e]) / d / (sw + k); P[a] += X * la * wa; P[a + 1] += Y * la * wa; P[a + 2] += Z * la * wa; P[b] -= X * la * wb; P[b + 1] -= Y * la * wb; P[b + 2] -= Z * la * wb;}
       if (fahrt) for (let v = 0; v < n; v++) if (v % (NX + 1) && P[v * 3 + 2] + zt < 0.5) P[v * 3 + 2] = 0.5 - zt;
       for (let k = 0; k < n * 3; k++) U[k] = (P[k] - Q[k]) / dt;}
-    if (f >= ein * FPS - 15) {const G = P.slice(); for (let d = 0; d < 2; d++) {const E = G.slice(); for (let j = 0; j <= NY; j++) for (let i = 1; i <= NX; i++) {const k = I(i, j) * 3, l = I(i - 1, j) * 3, r = I(Math.min(NX, i + 1), j) * 3, o = I(i, Math.max(0, j - 1)) * 3, u = I(i, Math.min(NY, j + 1)) * 3; for (let c = 0; c < 3; c++) {const x = i < NX ? (E[l + c] + E[r + c]) / 2 : E[k + c], z = j && j < NY ? (E[o + c] + E[u + c]) / 2 : E[k + c]; G[k + c] = E[k + c] * 0.4 + x * 0.3 + z * 0.3;}}} OUT.push(Int16Array.from(G, v => Math.max(-32767, Math.min(32767, Math.round(v * 8000)))));}}
+    if (f >= ein * FPS - vorlauf) {const G = P.slice(); for (let d = 0; d < 2; d++) {const E = G.slice(); for (let j = 0; j <= NY; j++) for (let i = 1; i <= NX; i++) {const k = I(i, j) * 3, l = I(i - 1, j) * 3, r = I(Math.min(NX, i + 1), j) * 3, o = I(i, Math.max(0, j - 1)) * 3, u = I(i, Math.min(NY, j + 1)) * 3; for (let c = 0; c < 3; c++) {const x = i < NX ? (E[l + c] + E[r + c]) / 2 : E[k + c], z = j && j < NY ? (E[o + c] + E[u + c]) / 2 : E[k + c]; G[k + c] = E[k + c] * 0.4 + x * 0.3 + z * 0.3;}}} OUT.push(Int16Array.from(G, v => Math.max(-32767, Math.min(32767, Math.round(v * 8000)))));}}
   let xm = 0, zm = 0, ym = 0; for (const o of OUT) {xm = Math.max(xm, o[(NX) * 3] / 8000); for (let k = 0; k < n * 3; k += 3) {zm = Math.min(zm, o[k + 2] / 8000); ym = Math.max(ym, Math.abs(o[k + 1]) / 8000);}} console.log('Fassung', seed, 'Bilder', OUT.length, 'weiteste Ecke x', xm.toFixed(2), 'tiefster Punkt', zm.toFixed(2), 'Ausschlag', ym.toFixed(2)); return OUT;}
-const t0 = Date.now(), W = +(process.argv[2] || 5.7), F = [rechne(1, 9.5, W, 0.16, true), ...[2, 3, 4].map(k => rechne(k, 12, W * (0.95 + 0.05 * (k % 3)), 0.16, false))];
-fs.writeFileSync(new URL('./nato_1_fahnen_stoff.bin', import.meta.url), Buffer.concat(F.flat().map(a => Buffer.from(a.buffer)))); console.log('Längen', F.map(f => f.length), (Date.now() - t0) / 1000, 's');
+// Stück 0: deutsche Flagge über die Nahtstelle hinweg (steigt, oben, gleitet hinab), Stücke 1 bis 3: wehende Flaggen, aus denen die Seite nahtlose Runden macht. „nur0“ rechnet nur Stück 0 neu und übernimmt den Rest
+const t0 = Date.now(), W = +(process.argv[2] || 5.7), nur0 = process.argv.includes('nur0'), ZIEL = new URL('./stoff.bin', import.meta.url), eins = rechne(1, 5.8, W, 0.16, true), alt = nur0 ? fs.readFileSync(ZIEL) : null;
+const rest = nur0 ? [alt.subarray(alt.length - 3 * 376 * n * 6)] : [2, 3, 4].map(k => rechne(k, 12, W * (0.95 + 0.05 * (k % 3)), 0.16, false)).flat().map(a => Buffer.from(a.buffer));
+fs.writeFileSync(ZIEL, Buffer.concat([...eins.map(a => Buffer.from(a.buffer)), ...rest])); console.log('Länge Stück 0:', eins.length, (Date.now() - t0) / 1000, 's');
