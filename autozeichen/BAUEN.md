@@ -1,6 +1,6 @@
 # Bauanleitung „Kennst du alle 6 Zeichen an deinem Auto?“ (Nachtfahrt, Teil 2)
 
-1080 × 1920, 50 Bilder/s, nahtloser Loop, Three.js. Teil 1 (`zeichen/`) ging viral, der Nutzer hat denselben Stil gewählt, aber **eine andere Umgebung**: eine kleine, warm beleuchtete Tankstelle an einer verschneiten Bergstraße bei Nacht, leichter Schneefall. Text, Fakten und Grenzen: `Drehbuch_Zeichen_am_Auto.md`. Die Stimme fehlt noch, `src/zeit.js` enthält **geschätzte** Wortzeiten und wird später ersetzt: **jede Bewegung hängt an `im('satz', 'Wort')`, `B()` oder `E()`, nie an einer festen Sekunde.** Auch wenn Sätze 20 % länger oder kürzer werden, muss alles stimmen.
+1080 × 1920, 50 Bilder/s, nahtloser Loop, Three.js. Teil 1 (`zeichen/`) ging viral, der Nutzer hat denselben Stil gewählt, aber **eine andere Umgebung**: eine kleine, warm beleuchtete Tankstelle an einer verschneiten Bergstraße bei Nacht, leichter Schneefall. Text, Fakten und Grenzen: `Drehbuch_Zeichen_am_Auto.md`. Toms Aufnahme ist da (Take 2, `voice/stimme.flac`, 28 Takte = 61,09 s), `src/zeit.js` enthält die echten Wortzeiten. **Jede Bewegung hängt an `im('satz', 'Wort')`, `B()` oder `E()`, nie an einer festen Sekunde.**
 
 ## Wünsche des Nutzers
 - Hochwertig, realistische Materialien, viele liebevolle Details, nichts Kindisches, kein Spielzeug. Nicht düster: Hauptmotiv immer gut beleuchtet, auf dem Handy in einer halben Sekunde erkennbar.

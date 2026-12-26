@@ -1,6 +1,6 @@
 # Kennst du alle 6 Zeichen an deinem Auto? (Teil 2 des Zeichen-Quiz)
 
-Stand: 26.12.2026 · rund 62 Sekunden (geschätzt, bis die Stimme vorliegt) · 1080 × 1920 · Stil „Nachtfahrt“ aus Teil 1, neue Umgebung · nahtloser Loop ohne Outro
+Stand: 26.12.2026 · 61,1 Sekunden (28 Takte bei 110 BPM) · 1080 × 1920 · Stil „Nachtfahrt“ aus Teil 1, neue Umgebung · nahtloser Loop ohne Outro
 
 > **Wunsch des Nutzers (26.12.2026):** Nachtfahrt wie in Teil 1, aber **nicht dieselbe Straße**. Vorschlag: kleine Tankstelle an einer verschneiten Bergstraße bei Nacht. Zeichen und Reihenfolge zuerst schicken und freigeben lassen, erst danach bauen.
 
@@ -66,7 +66,7 @@ Und dieses gelbe Hufeisen heißt: Prüf sofort den Reifendruck. [curious] In ein
 [warm] Weißt du es? Schreib es in die Kommentare. [short pause] Und wenn du gleich am Auto nachschaust, denk dran: [curious] Unter dem Siegel auf deinem Kennzeichen steckt ein Geheimcode.
 ```
 
-Zwei Takes, natürliches Tempo. Satzliste für den Schnitt: `voice/saetze_text.json`. **Noch nicht aufgenommen:** ElevenLabs hat am 26.12.2026 kein Guthaben mehr, es füllt sich am 01.01.2027 abends wieder auf.
+Zwei Takes, natürliches Tempo. Satzliste für den Schnitt: `voice/saetze_text.json`. Aufgenommen am 26.12.2026, verwendet wird Take 2 (`voice/stimme.flac`); maßgeblich für alle Zeiten ist `src/zeit.js`.
 
 ## E. Szenenplan
 
