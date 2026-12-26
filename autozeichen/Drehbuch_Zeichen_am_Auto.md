@@ -1,6 +1,8 @@
 # Kennst du alle 6 Zeichen an deinem Auto? (Teil 2 des Zeichen-Quiz)
 
-Stand: 26.12.2026 · rund 62 Sekunden (geschätzt, bis die Stimme vorliegt) · 1080 × 1920 · Stil noch offen, drei Stiltests in `stiltests/autozeichen_*` · nahtloser Loop ohne Outro
+Stand: 26.12.2026 · rund 62 Sekunden (geschätzt, bis die Stimme vorliegt) · 1080 × 1920 · Stil „Nachtfahrt“ aus Teil 1, neue Umgebung · nahtloser Loop ohne Outro
+
+> **Wunsch des Nutzers (26.12.2026):** Nachtfahrt wie in Teil 1, aber **nicht dieselbe Straße**. Vorschlag: kleine Tankstelle an einer verschneiten Bergstraße bei Nacht. Zeichen und Reihenfolge zuerst schicken und freigeben lassen, erst danach bauen.
 
 **Die Idee in einem Satz:** Ein Rundgang um das eigene Auto, vom Kennzeichen über die Reifen bis ins Cockpit: Jedes Zeichen sieht man ständig, kaum jemand kennt die Bedeutung, und das letzte bleibt offen.
 
