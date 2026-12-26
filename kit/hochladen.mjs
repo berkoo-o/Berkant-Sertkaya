@@ -31,7 +31,7 @@ for (const e of L) {
   if (!e.wartet) { kopie(handy(p(e.video)), path.join(O, v)); }
   kopie(p(e.thumbnail), path.join(O, t));
   const s = fs.readFileSync(p(e.texte), 'utf8').replace(/\r/g, ''), T = [...s.matchAll(/^## (.+)\n+```(?:text)?\n([\s\S]*?)\n```/gm)].map(m => [m[1].trim(), m[2].trim()]);
-  for (const k of ['TikTok', 'Instagram', 'Facebook', 'YouTube-Titel', 'YouTube-Beschreibung', 'Angepinnter Kommentar']) if (!T.some(x => x[0] === k)) throw new Error(`${e.texte}: „${k}“ fehlt`);
+  for (const k of [...(e.nur === 'YouTube' ? [] : ['TikTok', 'Instagram', 'Facebook']), 'YouTube-Titel', 'YouTube-Beschreibung', 'Angepinnter Kommentar']) if (!T.some(x => x[0] === k)) throw new Error(`${e.texte}: „${k}“ fehlt`);
   const video = e.wartet ? `**${e.wartet}**` : `[Video herunterladen](${URL}/${e.ordner}/${v})`;
   const lang = e.wartet ? '' : `Das Video ist **${Math.round(+ff('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(O, v)).trim())} Sekunden** lang (${(fs.statSync(path.join(O, v)).size / 1e6).toFixed(0)} MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.\n\n`;
   fs.writeFileSync(path.join(O, 'README.md'), `${MARKE}\n# ${e.titel}\n\n${video}\n\n${lang}[Thumbnail herunterladen](${URL}/${e.ordner}/${t})\n\n<img src="${t}" width="240">\n\n${T.map(([a, b]) => `## ${a}\n\n\`\`\`text\n${b}\n\`\`\``).join('\n\n')}\n`);

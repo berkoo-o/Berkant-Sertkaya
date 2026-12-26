@@ -5,7 +5,7 @@ Quelle: Die Bundeswahlleiterin, repräsentative Wahlstatistik zur Bundestagswahl
 | Gruppe | Union | AfD | SPD | Grüne | Linke | FDP | BSW | Anteil an allen Wählern |
 |---|---|---|---|---|---|---|---|---|
 | **Männer ab 45** | **34,1** | 23,4 | 17,5 (genau 17,49) | 9,2 | 4,7 | 4,3 | 4,0 | 31,5 % |
-| Männer unter 45 | 19,4 | **28,3** | 10,2 | 13,3 | 11,9 | 5,8 | 4,9 | 17,3 % |
+| Männer unter 45 | 19,4 | **28,3** | 10,2 | 13,3 | 11,9 | 5,8 | 4,8 | 17,3 % |
 | Frauen ab 45 | **33,6** | 16,0 | 20,7 | 11,0 | 5,6 | 3,9 | 5,1 | 34,2 % |
 | Frauen unter 45 | 17,4 | 18,1 | 12,1 | 15,6 | **19,3** | 3,8 | 6,5 | 17,0 % |
 | Echtes Ergebnis | 28,5 | 20,8 | 16,4 | 11,6 | 8,8 | 4,3 | 5,0 (4,98) | 100 % |

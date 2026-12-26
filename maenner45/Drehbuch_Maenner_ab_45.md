@@ -1,6 +1,6 @@
 # Drehbuch „Was wäre, wenn nur Männer ab 45 gewählt hätten?“ (nur YouTube Shorts)
 
-Stand 26.12.2026. Länge rund 58 Sekunden, nahtloser Loop, keine Folgen-Blase (die zeigt nur bei TikTok auf das Profilbild). Alle Zahlen: `zahlen.md`. Stimme aufgenommen (`voice/take1.mp3`, `voice/take2.mp3`, Wortzeiten zu Take 2), der Stil ist noch offen.
+Stand 26.12.2026. Fertig in Stil 3 (Wahlabend als 2D-Motion), 61,1 Sekunden (28 Takte), 50 Bilder/s, nahtloser Loop, keine Folgen-Blase (die zeigt nur bei TikTok auf das Profilbild). Alle Zahlen: `zahlen.md`, Bauanleitung: `BAUEN.md`, Ton: `SOUNDS.md`.
 
 ## A Drei Hooks
 
@@ -18,7 +18,7 @@ Stand 26.12.2026. Länge rund 58 Sekunden, nahtloser Loop, keine Folgen-Blase (d
 
 | Nr. | Ton | Bild |
 |---|---|---|
-| 1 | Was wäre, wenn nur Männer ab 45 gewählt hätten? | alle Wähler, dann bleiben nur die Männer ab 45 |
+| 1 | Was wäre, wenn nur Männer ab 45 gewählt hätten? | 100 Wähler in Parteifarben, erst verschwinden die Frauen, dann die Jüngeren |
 | 2 | Das ist keine Umfrage. Die Antwort steckt in echten Stimmzetteln der Bundestagswahl 2025. | Stimmzettel nah, Einblendung „Bundestagswahl 2025 · Rückblick, keine Umfrage“ |
 | 3 | Die Union käme auf 34 Prozent, die AfD auf 23 und die SPD auf 17. | drei Balken je auf das gesprochene Wort, Marke für das echte Ergebnis, Grüne 9 |
 | 4 | Linke, FDP und BSW blieben unter fünf Prozent. | alle drei gleich groß unter der 5-Prozent-Linie |

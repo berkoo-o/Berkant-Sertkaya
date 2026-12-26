@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="00_Nur_Maenner_ab_45_nur_YouTube/Thumbnail_maenner45.png" width="90"> | [**Was wäre, wenn nur Männer ab 45 gewählt hätten? (nur YouTube)**](00_Nur_Maenner_ab_45_nur_YouTube) | bereit |
 | <img src="0_Urlaub_2027/Thumbnail_urlaub2027.png" width="90"> | [**2027 klaut dir vier Feiertage (Urlaub 2027)**](0_Urlaub_2027) | bereit |
 | <img src="1_Deutschland_ohne_Zugewanderte/Thumbnail_zugewandert.png" width="90"> | [**Was wäre, wenn morgen alle Zugewanderten fehlen würden?**](1_Deutschland_ohne_Zugewanderte) | bereit |
 | <img src="2_Bundestagswahl_heute_Schwarzes_Studio/Thumbnail_neuwahl_studio.png" width="90"> | [**Bundestagswahl heute: Wer könnte regieren? (Schwarzes Studio)**](2_Bundestagswahl_heute_Schwarzes_Studio) | bereit |

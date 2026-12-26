@@ -1,4 +1,5 @@
 [
+  {"ordner": "00_Nur_Maenner_ab_45_nur_YouTube", "nur": "YouTube", "titel": "Was wäre, wenn nur Männer ab 45 gewählt hätten? (nur YouTube)", "video": "maenner45/renders/Nur_Maenner_ab_45_mit_Musik.mp4", "thumbnail": "maenner45/social/Thumbnail_maenner45.png", "texte": "maenner45/social/Texte.md"},
   {"ordner": "0_Urlaub_2027", "titel": "2027 klaut dir vier Feiertage (Urlaub 2027)", "video": "urlaub2027/renders/Urlaub_2027_mit_Musik.mp4", "thumbnail": "urlaub2027/social/Thumbnail_urlaub2027.png", "texte": "urlaub2027/social/Texte.md"},
   {"ordner": "1_Deutschland_ohne_Zugewanderte", "titel": "Was wäre, wenn morgen alle Zugewanderten fehlen würden?", "video": "zugewandert/renders/Deutschland_ohne_Zugewanderte_mit_Musik.mp4", "thumbnail": "zugewandert/social/Thumbnail_zugewandert.png", "texte": "zugewandert/social/Texte.md"},
   {"ordner": "2_Bundestagswahl_heute_Schwarzes_Studio", "titel": "Bundestagswahl heute: Wer könnte regieren? (Schwarzes Studio)", "video": "neuwahl_studio/renders/Wenn_heute_Bundestagswahl_waere_Studio_mit_Musik.mp4", "thumbnail": "neuwahl_studio/social/Thumbnail_neuwahl_studio.png", "texte": "neuwahl_studio/social/Texte.md"},
