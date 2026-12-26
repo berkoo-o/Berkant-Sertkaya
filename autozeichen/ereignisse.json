@@ -1,0 +1,111 @@
+[
+ {
+  "station": "eis",
+  "t": 40.917,
+  "bis": 41.627,
+  "art": "eis_knistern",
+  "staerke": 0.55
+ },
+ {
+  "station": "eis",
+  "t": 41.577,
+  "bis": 42.38,
+  "art": "eis_taut",
+  "staerke": 0.7
+ },
+ {
+  "station": "eis",
+  "t": 41.827,
+  "bis": 42.48,
+  "art": "tropfen",
+  "staerke": 0.35
+ },
+ {
+  "station": "cockpit",
+  "t": 41.877,
+  "bis": 43.13,
+  "art": "gleiten_durch_scheibe",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 42.6,
+  "art": "warnton",
+  "staerke": 0.8
+ },
+ {
+  "station": "cockpit",
+  "t": 44.6,
+  "bis": 45.32,
+  "art": "leuchte_waechst",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 45.378,
+  "bis": 46.038,
+  "art": "reifen_sackt",
+  "staerke": 0.7
+ },
+ {
+  "station": "cockpit",
+  "t": 46.184,
+  "bis": 46.864,
+  "art": "leuchte_kehrt_zurueck",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
+  "t": 46.891,
+  "bis": 48.291,
+  "art": "zeiger_laeuft",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 48.291,
+  "art": "zeiger_steht",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 49.491,
+  "bis": 50.864,
+  "art": "gleiten_zur_tankanzeige",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
+  "t": 51.084,
+  "art": "pfeil_pulst",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 54.044,
+  "bis": 54.694,
+  "art": "fragezeichen",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 58.738,
+  "bis": 59.668,
+  "art": "schwenk_zum_spiegel",
+  "staerke": 0.4
+ },
+ {
+  "station": "eis",
+  "t": 58.738,
+  "bis": 59.668,
+  "art": "licht_schwillt",
+  "staerke": 0.7
+ },
+ {
+  "station": "eis",
+  "t": 59.668,
+  "bis": 60.528,
+  "art": "licht_klingt_ab",
+  "staerke": 0.4
+ }
+]
