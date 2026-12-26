@@ -72,7 +72,7 @@ Hilfen, alle geben `t ⇒ …` oder eine Lage zurück:
 
 ## Gerüst: was fertig da ist
 
-**Flaggen (`fahnen.js`, Zeiten in `G` in `zeit.js`)** laufen von selbst: deutsche Flagge am Ringmast oben bis 17,55, in 6 Zügen eingeholt bis 19,30, danach liegt der Stoff als Bündel im Arm, ab 19,75 fort, 60,6 bis 62,7 als Rücklauf wieder hoch. Europaplatz: Bündel ab 21,9, gehisst 23,1 bis 24,6, ab 29,2 fort (dann muss die Kamera weg sein). Beitritte 10,4 bis 12,8, umgeschaltet auf 1949 bei 8,6 s; dann darf der Ring nicht im Bild sein. Dasselbe gilt für das Bündel, das bei 60,35 s wieder am Ringmast liegt.
+**Flaggen (`fahnen.js`, Zeiten in `G` in `zeit.js`)** laufen von selbst: deutsche Flagge am Ringmast oben bis 17,55, in 6 Zügen eingeholt bis 19,30, danach liegt der Stoff als Bündel im Arm, ab 19,75 fort, 61,05 bis 62,55 als Rücklauf wieder hoch. Europaplatz: Bündel ab 21,9, gehisst 23,1 bis 24,6, ab 29,2 fort (dann muss die Kamera weg sein). Beitritte 10,4 bis 12,8, umgeschaltet auf 1949 bei 8,6 s; dann darf der Ring nicht im Bild sein. Dasselbe gilt für das Bündel, das ab 60,8 s wieder am Ringmast liegt.
 - `ARM` in `tuch.js` = Mitte des Bündels vom Mast aus: 0,66 m rechts, 0,05 m davor, 1,20 m hoch, Bündel rund 0,5 m breit. Dort gehören die Arme des zweiten Soldaten hin (er steht rechts neben dem Sockel, Sockel 1,02 × 1,02 × 0,24 m).
 - `griff(u)` in `tuch.js` → `{nr, r}`: welcher der 6 Züge läuft und wie weit, u = Anteil von `flaggeEin` oder `euroHoch`; `hoeheDE(t)` = Höhe der oberen Ecke. Die Leine läuft bei x + 0,1 am Mast.
 - `windstoss(t0, stärke, richtung, {front: [x, y, m/s], dauer, nur: f => …})` einmal oben im Teil aufrufen: Alle Flaggen schlagen um und schwingen nach. Richtung in Grad, in die geweht wird (0 = +x, −90 = zur Kamera). `front` lässt die Böe als Welle von einem Punkt aus über den Ring laufen.
@@ -92,7 +92,7 @@ Hilfen, alle geben `t ⇒ …` oder eine Lage zurück:
 
 **Münzen (`muenzen.js`)**: `muenzsatz(n, {fein, mass})` → `{gruppe, setze(i, ort, q), setzeM(i, matrix), weg(i), fertig()}`. `fein` für die zehn in Nahaufnahme, sonst 208 Dreiecke je Münze für den Haufen. Mit `leih()` anmelden. Ein Euro = 23,25 × 2,33 mm mal `mass`; beide Sätze mit demselben `mass`.
 
-**Zehnerstapel und Münzberg (`haufen.js`)**: `zeige(haufen, …)` in `ereignisse`, `haufenSetzen(tt)` in `bewegt`; beides gilt für jede Zeit ab 34,5 s, ab 44,6 s liegt alles still. `STAPEL`, `BERG` = Orte. Neu rechnen mit `node nato_fahnen2/muenzphysik.mjs 7` (1 min, schreibt `modelle/muenzfall.bin`; Ort von Stapel, Berg und Panzer steht oben im Skript).
+**Zehnerstapel und Münzberg (`haufen.js`)**: `zeige(haufen, …)` in `ereignisse`, `haufenSetzen(tt)` in `bewegt`; beides gilt für jede Zeit ab 34,5 s, ab 44,0 s liegt alles still. `STAPEL`, `BERG` = Orte. Neu rechnen mit `node nato_fahnen2/muenzphysik.mjs 7` (1,5 min, schreibt `modelle/muenzfall.bin`; Ort von Stapel, Berg und Panzer, Zeitfaktor und Form des Bergs stehen oben im Skript). Das Ergebnis reagiert empfindlich auf jede Änderung, danach also immer ein Bild bei 43,0 s ansehen. Große Landesflaggen auf Hubschrauber und Transportflugzeug legt `aufkleben()` in `teil_b.js` an.
 
 **Himmel, Wolken (`kern.js`, `wolken.js`)**: Der Himmel wird je Bild einmal aus Raumwolken gemalt, zieht langsam auf einer geschlossenen Runde und im Zeitraffer (10,2 bis 13,6) schneller. Das Wolkenmeer (z 88 bis 130) kommt ab 40 m Kamerahöhe von selbst; `meer(u)` legt es fest, `bank(nr 0 … 3, [x, y, z], [rx, ry, rz], dichte)` setzt einzelne Bänke zum Durchfliegen (Halbachsen etwa 70, 45, 15 m), `drift(x, y)` verschiebt die Form. Aufruf in `ereignisse` oder `bewegt`.
 
@@ -109,6 +109,10 @@ schweb(1);                                                               // in e
 ## Modelle der anderen
 
 Kopf der Dateien `jet.js`, `panzer.js`, `flieger.js`, `soldat.js` lesen. Schon geprüft: `jet()` hat die Nase nach −y, rechts ist −x, `fluglage(kurve, t)` liefert `{p, q}` für `stelle()` und für `folge()` (hinter dem Jet ist also +y). `panzer()` zeigt bei Drehung 0 nach +y. Der Flugplatz steht mit der Bahn entlang y bei x = 150.
+
+## Einstieg (Teil A, 0 bis 3,8 s)
+
+`hook.js` spielt am Platz (0 bis `schnittHimmel` und ab `wischJet`), `hook_himmel.js` dazwischen über den Wolken. Beides gibt es nur mit dem Schalter `himmel = true` in `hookZeigen` / `hookSetzen`; Teil C ruft ohne ihn auf und bleibt am Platz. Der deutsche Jet hat Schwarz-Rot-Gold auf den Außenflügeln und am ganzen Seitenleitwerk (`jet.js`, `jFl`), direktes Sonnenlicht wird auf dem Lack gestaucht, damit Farben nicht ausbleichen. Nach dem Wischer fliegt er kameragebunden weiter (`deLage`) und wirft keinen Schatten.
 
 ## Stolperfallen
 
