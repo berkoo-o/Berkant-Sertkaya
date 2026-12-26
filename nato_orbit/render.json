@@ -1,0 +1,25 @@
+{
+ "page": "video.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 50,
+ "crf": 16,
+ "tabs": 2,
+ "upload": [
+  "_mit_Musik"
+ ],
+ "title": "NATO-Austritt · Aus dem Orbit",
+ "jobs": [
+  {
+   "name": "NATO_Austritt_Orbit",
+   "query": "?fps=50&n=64",
+   "frames": 3164,
+   "audio": [
+    {
+     "file": "mix_nato_orbit_music.flac",
+     "suffix": "_mit_Musik"
+    }
+   ]
+  }
+ ]
+}

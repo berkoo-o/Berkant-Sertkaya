@@ -1,0 +1,767 @@
+[
+{
+"text": "Was",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "wäre,",
+"start": 0.4,
+"end": 0.96
+},
+{
+"text": "wenn",
+"start": 1.0,
+"end": 1.12
+},
+{
+"text": "Deutschland",
+"start": 1.28,
+"end": 1.68
+},
+{
+"text": "aus",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "der",
+"start": 1.92,
+"end": 2.0
+},
+{
+"text": "NATO",
+"start": 2.08,
+"end": 2.4
+},
+{
+"text": "austritt?",
+"start": 2.48,
+"end": 3.04
+},
+{
+"text": "Rechtlich",
+"start": 3.52,
+"end": 3.92
+},
+{
+"text": "würde",
+"start": 4.0,
+"end": 4.16
+},
+{
+"text": "ein",
+"start": 4.24,
+"end": 4.32
+},
+{
+"text": "einziges",
+"start": 4.4,
+"end": 4.88
+},
+{
+"text": "Schreiben",
+"start": 4.96,
+"end": 5.2
+},
+{
+"text": "nach",
+"start": 5.28,
+"end": 5.44
+},
+{
+"text": "Washington",
+"start": 5.68,
+"end": 5.92
+},
+{
+"text": "genügen.",
+"start": 6.0,
+"end": 6.4
+},
+{
+"text": "Der",
+"start": 6.8,
+"end": 6.88
+},
+{
+"text": "Bundestag",
+"start": 6.96,
+"end": 7.44
+},
+{
+"text": "müsste",
+"start": 7.493,
+"end": 7.68
+},
+{
+"text": "wohl",
+"start": 7.72,
+"end": 7.84
+},
+{
+"text": "nicht",
+"start": 7.893,
+"end": 8.0
+},
+{
+"text": "einmal",
+"start": 8.08,
+"end": 8.24
+},
+{
+"text": "darüber",
+"start": 8.32,
+"end": 8.56
+},
+{
+"text": "abstimmen.",
+"start": 8.64,
+"end": 9.32
+},
+{
+"text": "Trotzdem",
+"start": 9.6,
+"end": 10.08
+},
+{
+"text": "ist",
+"start": 10.16,
+"end": 10.32
+},
+{
+"text": "in",
+"start": 10.4,
+"end": 10.48
+},
+{
+"text": "über",
+"start": 10.6,
+"end": 10.72
+},
+{
+"text": "fünfundsiebzig",
+"start": 10.8,
+"end": 11.44
+},
+{
+"text": "Jahren",
+"start": 11.52,
+"end": 11.84
+},
+{
+"text": "noch",
+"start": 11.96,
+"end": 12.08
+},
+{
+"text": "nie",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "ein",
+"start": 12.4,
+"end": 12.56
+},
+{
+"text": "Land",
+"start": 12.68,
+"end": 12.8
+},
+{
+"text": "ausgetreten.",
+"start": 12.92,
+"end": 13.8
+},
+{
+"text": "Ein",
+"start": 14.08,
+"end": 14.24
+},
+{
+"text": "Jahr",
+"start": 14.32,
+"end": 14.48
+},
+{
+"text": "lang",
+"start": 14.56,
+"end": 14.64
+},
+{
+"text": "bliebe",
+"start": 14.72,
+"end": 14.88
+},
+{
+"text": "Deutschland",
+"start": 14.96,
+"end": 15.36
+},
+{
+"text": "noch",
+"start": 15.44,
+"end": 15.52
+},
+{
+"text": "Mitglied.",
+"start": 15.6,
+"end": 16.28
+},
+{
+"text": "Dann",
+"start": 16.48,
+"end": 16.64
+},
+{
+"text": "fiele",
+"start": 16.72,
+"end": 16.96
+},
+{
+"text": "Artikel",
+"start": 17.04,
+"end": 17.28
+},
+{
+"text": "fünf",
+"start": 17.44,
+"end": 17.6
+},
+{
+"text": "weg:",
+"start": 17.68,
+"end": 18.08
+},
+{
+"text": "Ein",
+"start": 18.24,
+"end": 18.4
+},
+{
+"text": "Angriff",
+"start": 18.48,
+"end": 18.72
+},
+{
+"text": "auf",
+"start": 18.8,
+"end": 18.96
+},
+{
+"text": "einen",
+"start": 19.04,
+"end": 19.28
+},
+{
+"text": "gilt",
+"start": 19.44,
+"end": 19.6
+},
+{
+"text": "als",
+"start": 19.68,
+"end": 19.76
+},
+{
+"text": "Angriff",
+"start": 19.84,
+"end": 20.16
+},
+{
+"text": "auf",
+"start": 20.24,
+"end": 20.4
+},
+{
+"text": "alle.",
+"start": 20.48,
+"end": 20.92
+},
+{
+"text": "Bleiben",
+"start": 21.12,
+"end": 21.52
+},
+{
+"text": "würde",
+"start": 21.6,
+"end": 21.76
+},
+{
+"text": "das",
+"start": 21.84,
+"end": 21.92
+},
+{
+"text": "Beistandsversprechen",
+"start": 22.0,
+"end": 22.88
+},
+{
+"text": "der",
+"start": 22.96,
+"end": 23.04
+},
+{
+"text": "EU,",
+"start": 23.12,
+"end": 23.76
+},
+{
+"text": "aber",
+"start": 23.92,
+"end": 24.08
+},
+{
+"text": "ohne",
+"start": 24.24,
+"end": 24.48
+},
+{
+"text": "die",
+"start": 24.52,
+"end": 24.56
+},
+{
+"text": "USA.",
+"start": 24.64,
+"end": 25.36
+},
+{
+"text": "Und",
+"start": 25.792,
+"end": 25.84
+},
+{
+"text": "die",
+"start": 25.92,
+"end": 26.0
+},
+{
+"text": "US-Stützpunkte?",
+"start": 26.08,
+"end": 27.12
+},
+{
+"text": "Die",
+"start": 27.573,
+"end": 27.6
+},
+{
+"text": "wären",
+"start": 27.64,
+"end": 27.92
+},
+{
+"text": "nicht",
+"start": 27.96,
+"end": 28.16
+},
+{
+"text": "automatisch",
+"start": 28.32,
+"end": 28.72
+},
+{
+"text": "weg.",
+"start": 28.8,
+"end": 29.04
+},
+{
+"text": "Für",
+"start": 29.36,
+"end": 29.44
+},
+{
+"text": "sie",
+"start": 29.52,
+"end": 29.68
+},
+{
+"text": "gilt",
+"start": 29.76,
+"end": 29.92
+},
+{
+"text": "ein",
+"start": 30.0,
+"end": 30.08
+},
+{
+"text": "eigener",
+"start": 30.16,
+"end": 30.48
+},
+{
+"text": "Vertrag",
+"start": 30.56,
+"end": 30.96
+},
+{
+"text": "mit",
+"start": 31.04,
+"end": 31.2
+},
+{
+"text": "zwei",
+"start": 31.28,
+"end": 31.44
+},
+{
+"text": "Jahren",
+"start": 31.52,
+"end": 31.84
+},
+{
+"text": "Kündigungsfrist.",
+"start": 31.88,
+"end": 32.92
+},
+{
+"text": "In",
+"start": 33.12,
+"end": 33.2
+},
+{
+"text": "die",
+"start": 33.24,
+"end": 33.28
+},
+{
+"text": "gemeinsamen",
+"start": 33.36,
+"end": 33.84
+},
+{
+"text": "Kassen",
+"start": 33.92,
+"end": 34.16
+},
+{
+"text": "der",
+"start": 34.24,
+"end": 34.32
+},
+{
+"text": "NATO",
+"start": 34.36,
+"end": 34.72
+},
+{
+"text": "zahlt",
+"start": 34.8,
+"end": 35.04
+},
+{
+"text": "Deutschland",
+"start": 35.08,
+"end": 35.52
+},
+{
+"text": "knapp",
+"start": 35.6,
+"end": 35.84
+},
+{
+"text": "zehn",
+"start": 35.92,
+"end": 36.16
+},
+{
+"text": "Euro",
+"start": 36.24,
+"end": 36.48
+},
+{
+"text": "pro",
+"start": 36.56,
+"end": 36.72
+},
+{
+"text": "Kopf",
+"start": 36.8,
+"end": 37.04
+},
+{
+"text": "und",
+"start": 37.12,
+"end": 37.2
+},
+{
+"text": "Jahr.",
+"start": 37.28,
+"end": 37.72
+},
+{
+"text": "Die",
+"start": 37.92,
+"end": 38.0
+},
+{
+"text": "Bundeswehr",
+"start": 38.04,
+"end": 38.48
+},
+{
+"text": "kostet",
+"start": 38.56,
+"end": 38.88
+},
+{
+"text": "rund",
+"start": 38.96,
+"end": 39.12
+},
+{
+"text": "eintausendsiebenhundert.",
+"start": 39.2,
+"end": 40.4
+},
+{
+"text": "Hinaus",
+"start": 40.8,
+"end": 41.2
+},
+{
+"text": "genügt",
+"start": 41.36,
+"end": 41.68
+},
+{
+"text": "also",
+"start": 41.8,
+"end": 41.92
+},
+{
+"text": "ein",
+"start": 42.08,
+"end": 42.24
+},
+{
+"text": "Schreiben.",
+"start": 42.32,
+"end": 42.92
+},
+{
+"text": "Zurück",
+"start": 43.12,
+"end": 43.44
+},
+{
+"text": "ginge",
+"start": 43.52,
+"end": 43.68
+},
+{
+"text": "es",
+"start": 43.76,
+"end": 43.84
+},
+{
+"text": "nur,",
+"start": 43.92,
+"end": 44.16
+},
+{
+"text": "wenn",
+"start": 44.2,
+"end": 44.32
+},
+{
+"text": "alle",
+"start": 44.48,
+"end": 44.72
+},
+{
+"text": "einunddreißig",
+"start": 44.8,
+"end": 45.36
+},
+{
+"text": "Mitglieder",
+"start": 45.44,
+"end": 45.92
+},
+{
+"text": "Ja",
+"start": 46.0,
+"end": 46.16
+},
+{
+"text": "sagen.",
+"start": 46.24,
+"end": 46.76
+},
+{
+"text": "Befürworter",
+"start": 46.96,
+"end": 47.6
+},
+{
+"text": "sagen:",
+"start": 47.64,
+"end": 48.0
+},
+{
+"text": "Deutschland",
+"start": 48.24,
+"end": 48.64
+},
+{
+"text": "könnte",
+"start": 48.72,
+"end": 48.96
+},
+{
+"text": "freier",
+"start": 49.04,
+"end": 49.36
+},
+{
+"text": "entscheiden.",
+"start": 49.48,
+"end": 50.12
+},
+{
+"text": "Kritiker",
+"start": 50.32,
+"end": 50.8
+},
+{
+"text": "halten",
+"start": 50.92,
+"end": 51.04
+},
+{
+"text": "dagegen:",
+"start": 51.08,
+"end": 51.52
+},
+{
+"text": "Deutschland",
+"start": 51.76,
+"end": 52.16
+},
+{
+"text": "würde",
+"start": 52.24,
+"end": 52.4
+},
+{
+"text": "Schutz",
+"start": 52.48,
+"end": 52.72
+},
+{
+"text": "verlieren.",
+"start": 52.8,
+"end": 53.2
+},
+{
+"text": "Drinbleiben",
+"start": 53.808,
+"end": 54.32
+},
+{
+"text": "oder",
+"start": 54.4,
+"end": 54.56
+},
+{
+"text": "rausgehen,",
+"start": 54.64,
+"end": 55.44
+},
+{
+"text": "was",
+"start": 55.52,
+"end": 55.6
+},
+{
+"text": "wäre",
+"start": 55.68,
+"end": 55.84
+},
+{
+"text": "dir",
+"start": 55.92,
+"end": 56.08
+},
+{
+"text": "lieber?",
+"start": 56.16,
+"end": 56.72
+},
+{
+"text": "Und",
+"start": 57.258,
+"end": 57.28
+},
+{
+"text": "bevor",
+"start": 57.36,
+"end": 57.6
+},
+{
+"text": "du",
+"start": 57.68,
+"end": 57.76
+},
+{
+"text": "antwortest,",
+"start": 57.96,
+"end": 58.4
+},
+{
+"text": "überleg",
+"start": 58.52,
+"end": 58.8
+},
+{
+"text": "dir:",
+"start": 58.92,
+"end": 59.28
+},
+{
+"text": "Was",
+"start": 59.52,
+"end": 59.76
+},
+{
+"text": "wäre,",
+"start": 59.8,
+"end": 60.32
+},
+{
+"text": "wenn",
+"start": 60.36,
+"end": 60.56
+},
+{
+"text": "Deutschland",
+"start": 60.6,
+"end": 61.04
+},
+{
+"text": "aus",
+"start": 61.12,
+"end": 61.2
+},
+{
+"text": "der",
+"start": 61.24,
+"end": 61.28
+},
+{
+"text": "NATO",
+"start": 61.36,
+"end": 61.68
+},
+{
+"text": "austritt?",
+"start": 61.76,
+"end": 62.56
+}
+]
