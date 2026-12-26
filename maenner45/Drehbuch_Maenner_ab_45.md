@@ -70,7 +70,7 @@ Und fast zwei von drei Stimmen kamen von Menschen ab fünfundvierzig.
 ## H Übergänge und Sounddesign
 
 - ein Aufbau, keine Schnitte; Wechsel über Alter und Geschlecht
-- Rasten, Lampen und Relais aus der Epidemic-Sammlung (`neuwahl/sfx`, `zeichen/sfx`), Musik „Displaced“
+- Rasten, Lampen und Relais aus der Epidemic-Sammlung (`neuwahl/sfx`, `zeichen/sfx`), Musik „Star Voyage“ (Out To The World)
 - erste zwei Sekunden kräftig, danach leiser; Testmischung `ton_test.py`
 
 ## I YouTube

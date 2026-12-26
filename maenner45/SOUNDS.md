@@ -2,7 +2,7 @@
 
 Stand: 26.12.2026. Mischung mit `python maenner45/audio_maenner45.py` (mit `-v` samt Prüfwerten und Ablaufplan, rund 30 Sekunden Rechenzeit). Ausgabe `mix_maenner45_music.flac` (mit Musik) und `mix_maenner45_nomusic.flac` (nur Stimme und Geräusche): Stereo, 48 kHz, 24 Bit, 2.932.364 Samples (61,091 s = 28 Takte bei 110 BPM), −14 LUFS, echter Spitzenpegel höchstens −1,5 dBTP. Alles liegt auf einem Ringpuffer für die nahtlose Schleife. Die Stiltests mischt weiter `ton_test.py`.
 
-**Zeiten:** Das Skript liest beim Start alle Zeitpunkte aus `src/zeit.js` (`T`, `L`). Wird dort etwas verschoben, genügt ein neuer Lauf; nur die Taktfolge der Musik (`FOLGE`) steht fest. Schläge sitzen auf dem Bild selbst: Die Schalter im Hook liegen genau dort, wo die laufende Lichtkante eine Reihe der Frauen oder eine Spalte der Jüngeren verlässt, der Regler rastet 0,03 s vor dem Ende seiner Fahrt (dort blitzt er auf), ein Balken landet, wenn er 95 Prozent seines Weges geschafft hat, und ein Luftzug ist dort am lautesten, wo die Bewegung am schnellsten ist.
+**Zeiten:** Das Skript liest beim Start alle Zeitpunkte aus `src/zeit.js` (`T`, `L`). Wird dort etwas verschoben, genügt ein neuer Lauf; nur die Taktfolgen der Musik (Tabelle `MUSIK`) stehen fest. Schläge sitzen auf dem Bild selbst: Die Schalter im Hook liegen genau dort, wo die laufende Lichtkante eine Reihe der Frauen oder eine Spalte der Jüngeren verlässt, der Regler rastet 0,03 s vor dem Ende seiner Fahrt (dort blitzt er auf), ein Balken landet, wenn er 95 Prozent seines Weges geschafft hat, und ein Luftzug ist dort am lautesten, wo die Bewegung am schnellsten ist.
 
 **Alle Parteien klingen gleich:** dieselben Aufnahmen und dieselbe Lage der Klänge, nur die Höhe des Balkens stimmt den Landeton etwas tiefer oder höher. Die Punkte bei 45 bis 59 haben denselben Ton, weil sie fast gleich hoch liegen, und die 41 und die 14 landen mit demselben Schlag. Die vier Lichttöne der Felder (G, B, D, G) steigen nur in der Reihenfolge des Aufleuchtens.
 
@@ -10,7 +10,20 @@ Stand: 26.12.2026. Mischung mit `python maenner45/audio_maenner45.py` (mit `-v` 
 
 **Stimme:** Tom Magic (ElevenLabs, eleven_v4), `voice/stimme.flac` ab t = 0 unverändert, nur Pegel und Mischkette.
 
-**Musik:** „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9, Datei `ohnesteuern/sfx/musik.48k.wav`), taktgenau gesetzt (Takte ab 0 gezählt): 19 bis 23 ohne Bassschlag unter Hook und Stimmzettel, 24 bis 27 mit Schlag ab 10,91 s („Die Union käme auf vierunddreißig Prozent“), 22 und 23 als Atempause ab 19,64 s („Und wer lag bei Männern unter 45 vorn?“), 28 bis 34 mit Schlag ab 24,00 s, 39 als Atempause ab 39,27 s („die Männer ab 45 selbst“), 40 bis 46 mit Schlag ab 41,45 s durch die Schere, 17 und 18 ohne Schlag ab 56,73 s. Weil 18 in der Aufnahme direkt in 19 führt, ist die Naht des Videos kein Schnitt. Über 250 Hz liegt die Musik 21,5 dB unter der Stimme, der Sub-Bass ist um 8 dB abgesenkt, dazu sanftes Ausweichen um bis zu 5 dB.
+**Musik (seit 26.12.2026):** „Star Voyage“ (Out To The World, Epidemic Sound, 126 BPM, 32 Takte je Schleife, ID 5d07b7a6-273f-48ea-b370-c32ad6edcb22, Datei `sfx/ES_Star Voyage - Out To The World.wav`, laden mit `node kit/epidemic.mjs music <ID> maenner45/sfx`). Ein ruhiger, gezupft klingender Synthesizer-Puls ohne Gesang, ohne Aufbau und ohne scharfe Höhen. Das Tempo ist um 0,23 Prozent auf 125,71 BPM gezogen, damit 32 Takte genau in die Schleife passen. Dazu liegt das Stück einen Halbton höher (`rubberband`, Tempo und Tonhöhe unabhängig): In B-Dur sind die Lichttöne G, B, D und der Saitenton von G nach C leitereigen, in der Originallage lägen sie im Halbton neben der Musik.
+
+Ausschnitt (Takte ab 0 gezählt, ein Takt dauert 1,909 s, verwendet werden die Takte 4 bis 33, also 0:07 bis 1:05 der Aufnahme): 6 bis 11 ohne Schlag unter Hook und Stimmzettel, 20 bis 23 mit weichem Schlag ab 11,45 s (der Balken der Union landet), 8 und 9 ohne Schlag ab 19,09 s („Und wer lag bei Männern unter 45 vorn?“), 26 bis 33 ab 22,91 s, 10 und 11 ohne Schlag ab 38,18 s (drei Felder gehen aus), 20 bis 27 ab 42,00 s („45 bis 59“ rastet ein) durch die Schere, 4 und 5 ohne Schlag ab 57,27 s. Die Aufnahme ist in Phrasen von acht Takten gebaut, und jeder Schnitt springt auf dieselbe Stelle der Phrase; Takt 5 führt in der Aufnahme direkt in Takt 6, die Naht des Videos ist also kein Schnitt. Über 250 Hz liegt die Musik 22 dB unter der Stimme, der Sub-Bass ist um 8 dB abgesenkt, dazu sanftes Ausweichen um bis zu 5 dB.
+
+**Andere Musik als Hörprobe:** `python maenner45/audio_maenner45.py --musik=<name>` schreibt `mix_maenner45_music_<name>.flac`, die fertige Mischung bleibt dabei unberührt.
+
+| Name | Stück | ID | Im Film |
+|---|---|---|---|
+| `star` (Vorgabe) | Star Voyage, Out To The World, 126 BPM | 5d07b7a6-273f-48ea-b370-c32ad6edcb22 | 32 Takte, −0,23 %, einen Halbton höher |
+| `hyper` (zweite Wahl) | Hyperthymesia, Frank Jonsson, 95 BPM | a93646f6-149c-3e70-bfe5-ca7341f3c6b7 | Takte 20 bis 43 am Stück (ab 0:51), −0,75 %, einen Halbton tiefer |
+| `signal` | Signal Containment, Out To The World, 126 BPM | 31aa51c4-5fcd-4560-9ea6-39145cdc0e13 | Takte 8 bis 31 und 40 bis 47, −0,23 %, zwei Halbtöne höher |
+| `displaced` (bis 26.12.2026) | Displaced, Robert Ruth, 110 BPM, Datei `ohnesteuern/sfx/musik.48k.wav` | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | 28 Takte: 19 bis 27, 22, 23, 28 bis 34, 39 bis 46, 17, 18 |
+
+Geladen und nach der Messung verworfen: „Computer Wiz“ (Marten Moses, ID 838ded4c-3187-3285-ba74-da2a36329eee, zu dunkel) und „Singularity“ (Lagua Vesa, ID 5c6c8e7f-5f91-32e2-b7a1-6c0092b393d8, baut sich ständig auf).
 
 **Lautstärken:** Im Einstieg (bis 2,46 s) liegen die Geräusche höchstens 7 dB unter Tom, danach je Wort mindestens 11 dB. Im Sprachband (500 bis 4000 Hz) weichen sie Wort für Wort aus und kommen in jeder Pause sofort zurück; Tiefe und Glanz weichen weniger, deshalb bleibt der Einstieg kräftig. Fast alle schweren Schläge liegen in Wortpausen oder auf dem gesprochenen Wort, zu dem sie gehören.
 
