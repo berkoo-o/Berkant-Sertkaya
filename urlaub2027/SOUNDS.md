@@ -6,14 +6,14 @@ Stand: 25.12.2026. Mischung mit `python urlaub2027/audio_urlaub.py` (mit `-v` sa
 
 **Stimme:** Tom Magic (ElevenLabs, eleven_v4), `voice/stimme.flac` ab t = 0 unverändert, nur Pegel und Mischkette.
 
-**Musik (seit 26.12.2026):** „Lucid“ (Ballpoint, Epidemic Sound, Tropical und Soft House, 105 BPM, Es-Dur/c-Moll, ID 9ec8511a-42e2-43ae-a1ef-a28c872157bd, Datei `sfx/ES_Lucid - Ballpoint.wav`, laden mit `node kit/epidemic.mjs music <ID> urlaub2027/sfx`). „Displaced“ passte dem Nutzer hier nicht („Das passt nicht rein“): zu dunkel und kühl für Urlaub. 28 Takte je Schleife, das Tempo ist um 1,15 Prozent auf 106,2 BPM gezogen. Taktfolge und Pegel stehen in der Tabelle `MUSIK` in `audio_urlaub.py`.
+**Musik (vom Nutzer gewählt am 26.12.2026, „Nimm B“):** „Midnight Specials“ (Ash Niño, Epidemic Sound, Nu-Disco-Funk, 105 BPM, ID 550f7568-7b1a-31f5-aa52-59526abe9c9b, Datei `sfx/ES_Midnight Specials - Ash Nino.wav`, laden mit `node kit/epidemic.mjs music <ID> urlaub2027/sfx`). „Displaced“ passte ihm hier nicht („Das passt nicht rein“): zu dunkel und kühl für Urlaub. 28 Takte je Schleife, das Tempo ist um 1,15 Prozent auf 106,2 BPM gezogen, zwei Halbtöne tiefer (g-Moll, passt zu Glastönen und Marimba). Taktfolge und Pegel stehen in der Tabelle `MUSIK` in `audio_urlaub.py`.
 
 **Andere Musik:** `python urlaub2027/audio_urlaub.py --musik=<name>` schreibt `mix_urlaub_music_<name>.flac`, das Bild wird dafür nicht neu gerendert.
 
 | Name | Stück | ID | Im Film |
 |---|---|---|---|
-| `lucid` (Vorgabe) | Lucid, Ballpoint, 105 BPM | 9ec8511a-42e2-43ae-a1ef-a28c872157bd | 28 Takte, sonnig und warm |
-| `midnight` | Midnight Specials, Ash Niño, 105 BPM | 550f7568-7b1a-31f5-aa52-59526abe9c9b | 28 Takte, zwei Halbtöne tiefer, Nu-Disco-Funk |
+| `lucid` | Lucid, Ballpoint, 105 BPM | 9ec8511a-42e2-43ae-a1ef-a28c872157bd | 28 Takte, sonnig und warm |
+| `midnight` (Vorgabe) | Midnight Specials, Ash Niño, 105 BPM | 550f7568-7b1a-31f5-aa52-59526abe9c9b | 28 Takte, zwei Halbtöne tiefer, Nu-Disco-Funk |
 | `solidago` | Solidago, Dye O, 120 BPM | b4e644c2-0cdd-4329-8117-bce1dd5064bd | 32 Takte, sonnig mit mehr Schwung |
 | `displaced` (bis 26.12.2026) | Displaced, Robert Ruth, 110 BPM | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | 29 Takte |
 
