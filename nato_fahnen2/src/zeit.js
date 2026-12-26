@@ -5,7 +5,7 @@ import {T as a} from './zeit_a.js'; import {T as b} from './zeit_b.js'; import {
 export const GRENZEN = [22.4, 43.2], UEBERGABE = 0.9;      // Teil A | B | C, dazwischen (und an der Naht) mischt kamera.js in diesem Fenster
 export const G = {
   flaggeEin: [17.55, 19.30], zuege: 6, flaggeWeg: 19.75,     // deutsche Flagge im Ring: Hand über Hand eingeholt, danach liegt der Stoff im Arm, ab flaggeWeg fehlt er
-  euroHoch: [23.10, 24.60], euroDa: 21.9, euroWeg: 29.2,     // Europaplatz: zwei Bündel im Arm ab euroDa, gehisst, ab euroWeg wieder leer (außer Sicht)
+  euroHoch: [23.34, 24.74], euroDa: 21.9, euroWeg: 29.2,     // Europaplatz: zwei Bündel im Arm ab euroDa, gehisst, ab euroWeg wieder leer (außer Sicht)
   flaggeHoch: [60.60, 62.70],                                // Rücklauf derselben Bewegung am alten Mast
   rueck: [60.40, 62.60],                                     // in diesem Fenster wehen alle Flaggen rückwärts
   umschalten: 8.60,                                          // während der Reichstagsszene: Flaggen auf den Stand vor den Beitritten

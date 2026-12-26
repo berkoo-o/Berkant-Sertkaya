@@ -92,6 +92,8 @@ Hilfen, alle geben `t ⇒ …` oder eine Lage zurück:
 
 **Münzen (`muenzen.js`)**: `muenzsatz(n, {fein, mass})` → `{gruppe, setze(i, ort, q), setzeM(i, matrix), weg(i), fertig()}`. `fein` für die zehn in Nahaufnahme, sonst 208 Dreiecke je Münze für den Haufen. Mit `leih()` anmelden. Ein Euro = 23,25 × 2,33 mm mal `mass`; beide Sätze mit demselben `mass`.
 
+**Zehnerstapel und Münzberg (`haufen.js`)**: `zeige(haufen, …)` in `ereignisse`, `haufenSetzen(tt)` in `bewegt`; beides gilt für jede Zeit ab 34,5 s, ab 44,6 s liegt alles still. `STAPEL`, `BERG` = Orte. Neu rechnen mit `node nato_fahnen2/muenzphysik.mjs 7` (1 min, schreibt `modelle/muenzfall.bin`; Ort von Stapel, Berg und Panzer steht oben im Skript).
+
 **Himmel, Wolken (`kern.js`, `wolken.js`)**: Der Himmel wird je Bild einmal aus Raumwolken gemalt, zieht langsam auf einer geschlossenen Runde und im Zeitraffer (10,2 bis 13,6) schneller. Das Wolkenmeer (z 88 bis 130) kommt ab 40 m Kamerahöhe von selbst; `meer(u)` legt es fest, `bank(nr 0 … 3, [x, y, z], [rx, ry, rz], dichte)` setzt einzelne Bänke zum Durchfliegen (Halbachsen etwa 70, 45, 15 m), `drift(x, y)` verschiebt die Form. Aufruf in `ereignisse` oder `bewegt`.
 
 **Gischt, Staub, Lampen (`gischt.js`)**: 
