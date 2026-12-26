@@ -4,6 +4,8 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="00_NATO_Austritt_1_32_Fahnen/Thumbnail_nato_fahnen.png" width="90"> | [**Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 1: 32 Fahnen)**](00_NATO_Austritt_1_32_Fahnen) | bereit |
+| <img src="00_NATO_Austritt_2_Aus_dem_Orbit/Thumbnail_nato_orbit.png" width="90"> | [**Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 2: Aus dem Orbit)**](00_NATO_Austritt_2_Aus_dem_Orbit) | bereit |
 | <img src="00_Nur_Maenner_ab_45_nur_YouTube/Thumbnail_maenner45.png" width="90"> | [**Was wäre, wenn nur Männer ab 45 gewählt hätten? (nur YouTube)**](00_Nur_Maenner_ab_45_nur_YouTube) | bereit |
 | <img src="0_Urlaub_2027/Thumbnail_urlaub2027.png" width="90"> | [**2027 klaut dir vier Feiertage (Urlaub 2027)**](0_Urlaub_2027) | bereit |
 | <img src="1_Deutschland_ohne_Zugewanderte/Thumbnail_zugewandert.png" width="90"> | [**Was wäre, wenn morgen alle Zugewanderten fehlen würden?**](1_Deutschland_ohne_Zugewanderte) | bereit |
