@@ -1,5 +1,6 @@
 # Ton „Urlaub 2027: 2027 klaut dir vier Feiertage“ (Kalender-App): nahtlose Schleife in Stereo (29 Takte bei 110 BPM = 63,273 s)
 #   python audio_urlaub.py [-v]   → mix_urlaub_music.flac (mit Musik) und mix_urlaub_nomusic.flac (nur Stimme und Geräusche)
+#   --musik=<name> mischt ein anderes Stück aus der Tabelle MUSIK als Hörprobe nach mix_urlaub_music_<name>.flac (Vorgabe ist das erste Stück der Tabelle)
 #   -v druckt Prüfwerte und Ablaufplan und schreibt den Ablaufplan in SOUNDS.md (zwischen die beiden Plan-Marken)
 # Alle Zeiten kommen beim Start aus src/zeit.js (T, L), src/lagen.js (LOS) und src/ov.js (FOLGEN). Verschiebt sich dort etwas, wandert der Ton mit.
 # Alles liegt auf einem Ringpuffer: Was am Ende ausklingt, klingt am Anfang weiter. Aufbau wie in ../zugewandert/audio_zugewandert.py. Quellen: SOUNDS.md.
@@ -161,14 +162,36 @@ with Klang(T.jahr, -21., 'Das Jahr füllt sich Monat für Monat', 0., None, 0.) 
 # ein Hauch Raum um alle Geräusche (Faltung im Ring, bleibt damit nahtlos): rund 0,5 s, 19 dB leiser
 R = np.random.default_rng(7); n = int(.7 * SR); h = R.standard_normal((n, 2)) * np.exp(-np.arange(n) / SR / .085)[:, None]; h[:int(.012 * SR)] = 0; h = band(h, 250, 6000); h /= np.sqrt((h ** 2).sum(0)); fx = fx + 10 ** (-19 / 20) * np.fft.irfft(np.fft.rfft(fx, axis=0) * np.fft.rfft(h, N, axis=0), N, axis=0)
 
-# ==== Musik „Displaced“, taktgenau aus der Aufnahme gesetzt (Takte ab 0; die Aufnahme ist in Vierergruppen gebaut) ====
-# 20–23 ohne Bassschlag unter Einstieg und Wochenende · 12–14 fast nur Fläche unter den elf leeren Monaten, 23 als Anlauf · 24–36 mit Schlag ab 17,45 s („klaust du dir jetzt zurück“) · 17–19 ohne Schlag für Großbritannien · 40–43 mit Schlag ab „Bei uns …“ · 19 führt ohne Schnitt in 20, die Naht ist also gar kein Schnitt
-mu = s('musik'); FOLGE = [20, 21, 22, 23, 12, 13, 14, 23, *range(24, 37), 17, 18, 19, 40, 41, 42, 43, 19]; assert len(FOLGE) == TAKTE; X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * TAKT * SR); mus = np.zeros((N, 2))
+# ==== Musik, taktgenau aus der Aufnahme gesetzt ====
+# datei · bpm = gemessenes Tempo · null = Zeitpunkt der ersten Eins in der Aufnahme (s) · takte = Takte je Schleife (das Tempo wird dafür leicht gezogen) · halb = Halbtöne nach oben · laut = Anteil über 250 Hz gegen die Stimme (dB) · folge = Takte der Aufnahme (ab 0) in der Reihenfolge des Films · zug = [(von, bis, dB)] Pegel einzelner Filmtakte
+MUSIK = {
+    # Tropical und Soft House, warm und sonnig. 44–47 mit Schlag ab dem ersten Bild · 20–23 ohne Bassschlag ab 9,04 s unter den elf leeren Monaten, 23 ist die Atempause · 24–31 voller Schlag ab 18,08 s genau auf „zurück“ · 12–15 ab 36,15 s ohne Oberstimme · 36–39 ohne Bassschlag ab 45,19 s für Großbritannien · 40–43 wieder voll ab 54,23 s vor der Schlussfrage; 43 führt ohne Schnitt in 44
+    'lucid': dict(datei='ES_Lucid - Ballpoint', bpm=105., null=0., takte=28, halb=0, laut=-21., zug=[(4, 7, -2.), (8, 16, -1.2)], folge=[*range(44, 48), *range(20, 32), *range(12, 16), *range(36, 44)]),
+    # Nu-Disco-Funk mit federndem Bass, zwei Halbtöne tiefer in g-Moll. 28–31 Riff · 76–79 ohne Bass ab 9,04 s · 8–15 Akkordteil ab 18,08 s · 32–35 Riff ab 36,15 s · 36–39 Flächen ab 45,19 s · 24–27 Riff ab 54,23 s
+    'midnight': dict(datei='ES_Midnight Specials - Ash Nino', bpm=105., null=0., takte=28, halb=-2, laut=-22., zug=[(8, 16, -2.)], folge=[*range(28, 32), *range(76, 80), *range(8, 16), *range(32, 40), *range(24, 28)]),
+    # Tropical House mit mehr Schwung. 44–47 voll · 20–23 leichter ab 7,91 s · 24–39 am Stück ab 15,82 s · 48, 49, 54, 55 leichter ab 47,45 s · 40–43 voll ab 55,36 s auf „Sollten wir“
+    'solidago': dict(datei='ES_Solidago - Dye O', bpm=120., null=0., takte=32, halb=0, laut=-22.5, folge=[*range(44, 48), *range(20, 40), 48, 49, 54, 55, *range(40, 44)]),
+    # 20–23 ohne Bassschlag unter Einstieg und Wochenende · 12–14 fast nur Fläche unter den elf leeren Monaten, 23 als Anlauf · 24–36 mit Schlag ab 17,45 s („klaust du dir jetzt zurück“) · 17–19 ohne Schlag für Großbritannien · 40–43 mit Schlag ab „Bei uns …“ · 19 führt ohne Schnitt in 20
+    'displaced': dict(datei='musik', bpm=110, null=0., takte=29, halb=0, laut=-21.5, folge=[20, 21, 22, 23, 12, 13, 14, 23, *range(24, 37), 17, 18, 19, 40, 41, 42, 43, 19]),
+}
+VORGABE = next(iter(MUSIK)); STUECK = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--musik=')), VORGABE); MU = MUSIK.get(STUECK) or sys.exit(f'unbekanntes Stück {STUECK}, möglich: ' + ', '.join(MUSIK)); NACH = '' if STUECK == VORGABE else '_' + STUECK
+FOLGE, MT = MU['folge'], MU['takte']; MTAKT = L / MT; ZUG = 240 / MU['bpm'] / MTAKT; assert len(FOLGE) == MT and abs(ZUG - 1) < .02, 'Taktfolge zu kurz oder mehr als 2 % Tempoänderung'          # MTAKT = ein Takt im Film (s), ZUG = Tempo im Film gegen die Aufnahme
+def aufnahme(m):
+    """Musikstück im Tempo des Films und um „halb“ Halbtöne verschoben (rubberband, Tempo und Tonhöhe unabhängig voneinander); ohne Änderung die Aufnahme selbst"""
+    if abs(ZUG - 1) < 1e-6 and not m['halb']: return s(m['datei'])
+    f = f"{D}/sfx/{m['datei']}.wav"; os.path.exists(f) or sys.exit(f'Musik fehlt: {f} (Nummer in SOUNDS.md, laden mit node kit/epidemic.mjs music <ID> urlaub2027/sfx)')
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-t', f"{(max(FOLGE) + 3) * 240 / m['bpm'] + m['null']:.3f}", '-i', f, '-af', f"aresample={SR},rubberband=tempo={ZUG:.8f}:pitch={2 ** (m['halb'] / 12):.8f}:pitchq=quality:channels=together", '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
+mu = aufnahme(MU); X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * MTAKT * SR); qk = lambda m: round((m * MTAKT + MU['null'] / ZUG) * SR); mus = np.zeros((N, 2)); q = 0
 for i, m in enumerate(FOLGE):
-    a, b = tk(i), tk(i + 1) if i < TAKTE - 1 else N; mus[a:b] = mu[tk(m):tk(m) + b - a]; nx = FOLGE[(i + 1) % TAKTE]
-    if nx != m + 1: mus[b - X:b] = mus[b - X:b] * np.cos(ko) + mu[tk(nx) - X:tk(nx)] * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
+    a, b = tk(i), tk(i + 1) if i < MT - 1 else N; q = q if i and FOLGE[i - 1] == m - 1 else qk(m); mus[a:b] = mu[q:q + b - a]; q += b - a; nx = FOLGE[(i + 1) % MT]          # q = Stelle in der Aufnahme; folgen Takte aufeinander, läuft sie einfach weiter
+    if nx != m + 1:
+        z = mu[max(0, qk(nx) - X):qk(nx)]; z = np.concatenate([np.zeros((X - len(z), 2)), z]); mus[b - X:b] = mus[b - X:b] * np.cos(ko) + z * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
+zg = np.zeros(N)
+for v, b, d in MU.get('zug', []): zg[tk(v):tk(b)] = d
+mus = mus * 10 ** (rund(lambda q: lp(q, 5), zg[:, None]) / 20)
+print(f"Musik „{STUECK}“: {MT} Takte, {240 / MTAKT:.3f} BPM im Film ({100 * (ZUG - 1):+.2f} %), {MU['halb']:+d} Halbtöne")
 CA.clear(); ve = rund(lambda q: lp(np.abs(q).mean(1), 4), vo); ve = np.clip(ve / ve.max() * 6, 0, 1); duck = rund(lambda q: lp(q, 3), 1 - .42 * ve)[:, None]          # weicht der Stimme sanft um bis zu 5 dB
-msh = mus - .6 * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * duck; mus = mus * v_hi / np.sqrt(np.mean(hoch(mus) ** 2)) * 10 ** (-21.5 / 20)
+msh = mus - .6 * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * duck; mus = mus * v_hi / np.sqrt(np.mean(hoch(mus) ** 2)) * 10 ** (MU['laut'] / 20)
 
 # ==== Mischung auf dem Ring ====
 # Ausweichen: Im Sprachband weichen die Geräusche der Stimme Wort für Wort so weit aus, dass der Abstand stimmt, und kommen in jeder Pause sofort zurück; Tiefe und Glanz weichen weniger, im Einstieg fast gar nicht
@@ -191,7 +214,7 @@ for _ in range(14):
 fxn = u * ku + m * km + o * ko_; del u, m, o, z, zq, ku, km, ko_, SU, SM, SO
 G = 8.; VL = 5 * SR          # Vor- und Nachlauf, bis Verdichter und Begrenzer eingeschwungen sind
 for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
-    tmp = f'{TMP}/urlaub_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{D}/mix_urlaub_{kind}.flac'
+    tmp = f'{TMP}/urlaub_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{D}/mix_urlaub_{kind}{NACH if kind == "music" else ""}.flac'
     pre = 'asplit[a][b];[b]highpass=f=200:p=2[c];[a][c]sidechaincompress=threshold=-20dB:ratio=2.2:attack=8:release=150:makeup=1'          # der Verdichter hört nur über 200 Hz zu, damit tiefe Schläge die Stimme nicht wegdrücken
     kette = lambda: f'{pre},volume={G:.2f}dB,aresample=192000,alimiter=limit=0.80:level=false:attack=3:release=60:latency=1,aresample={SR},atrim=start_sample={VL}:end_sample={VL + N},asetpts=PTS-STARTPTS'
     for _ in range(8):                                      # Lautheit −14 LUFS einmessen (nur der Umlauf selbst)
@@ -203,7 +226,7 @@ for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
 # ==== Prüfung ====
 if SCH:
     KL = lambda t: f'{t:.2f}'.replace('.', ','); sp = lambda x: rund(lambda q: rms(band(q, *SP), .05)[:, None], x)[::480, 0]; a = sp(vo); ref = np.percentile(a, 90); breit = rund(lambda q: rms(band(q, 200, 8000), .05)[:, None], fxn)[::480, 0] / VREF
-    fertig = {k: s(f'{D}/mix_urlaub_{k}.flac') for k in ('music', 'nomusic')}; print('Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N, '=', round(L, 4), 's')
+    fertig = {k: s(f'{D}/mix_urlaub_{k}{NACH if k == "music" else ""}.flac') for k in ('music', 'nomusic')}; print('Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N, '=', round(L, 4), 's')
     # 1. Sitz der Schläge: steilster Anstieg der Geräuschspur im Umkreis von 90 ms, dazu die Laufzeit der Mischkette
     q = lp(vo + fxn, 6000).mean(1); c = lp(fertig['nomusic'], 6000).mean(1); i = np.arange(int(41 * SR), int(43 * SR)); vers = max(range(-480, 481, 4), key=lambda k: float(q[i] @ c[i + k])); print('Mischkette verschiebt um', round(vers / SR * 1000, 2), 'ms')
     e = np.log(rms(T3(hp(fx, 90)), .004)[N - SR:2 * N + SR] + 1e-4); FEHL = []; print('Sitz der Schläge (ms neben dem Bild, Sprung in dB je 10 ms):')
@@ -215,9 +238,9 @@ if SCH:
     print('je Wort im Einstieg:', ', '.join(f'{w} {d:.1f}' for w, d, t in WL if t < EIN), '\n  sonst knappste:', ', '.join(f'{w} {d:.1f}' for w, d, t in sorted((q for q in WL if q[2] >= EIN), key=lambda q: q[1])[:10]), '| unter 10 dB:', sum(d < 10 for _, d, t in WL), 'von', len(WL), '| stärkstes Ausweichen', round(float(g.min()), 1), 'dB')
     # 3. Verlauf
     print('Musik über 250 Hz gegen Stimme:', round(20 * np.log10(np.sqrt(np.mean(hoch(mus) ** 2)) / v_hi), 1), 'dB; je Takt:', ' '.join(f'{m}:{20 * np.log10(np.sqrt(np.mean(hoch(mus)[tk(i):tk(i + 1)] ** 2)) / v_hi):.0f}' for i, m in enumerate(FOLGE)))
-    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % TAKTE]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % TAKTE] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
+    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % MT]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % MT] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
     print('Geräusche je Sekunde (lautestes 50-ms-Stück, dB gegen das laute Zehntel der Stimme):', ' '.join(f'{j}:{dB(breit[j * 100:(j + 1) * 100].max()):.0f}' for j in range(int(L)))); v = lambda x: rms(band(x, 200, 8000), .05)[::480]; q = dB(v(fertig['music']) / v(vo + mus + fxn)); on = a > ref * .3; print(f'Mischkette senkt laute Stellen höchstens um {np.percentile(q[on], 50) - q[on].min():.1f} dB ab, bei {KL(np.where(on)[0][np.argmin(q[on])] / 100)} s')
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f'{D}/mix_urlaub_music.flac', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr; mo = {round(float(t)): float(m_) for t, m_ in re.findall(r't: *([\d.]+) .*?M: *(-?[\d.]+)', r) if abs(float(t) - round(float(t))) < .03}; print('fertige Datei:', ' '.join(r[r.rindex('Summary:'):].split())); print('Lautheitsverlauf je Sekunde (LUFS, 400 ms):', ' '.join(f'{k}:{v:.0f}' for k, v in mo.items()))
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f'{D}/mix_urlaub_music{NACH}.flac', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr; mo = {round(float(t)): float(m_) for t, m_ in re.findall(r't: *([\d.]+) .*?M: *(-?[\d.]+)', r) if abs(float(t) - round(float(t))) < .03}; print('fertige Datei:', ' '.join(r[r.rindex('Summary:'):].split())); print('Lautheitsverlauf je Sekunde (LUFS, 400 ms):', ' '.join(f'{k}:{v:.0f}' for k, v in mo.items()))
     # 4. Naht: Sprung zwischen letztem und erstem Wert gegen die üblichen Schritte, Glanz an der Naht, Pegel der letzten und ersten halben Sekunde je Spur
     for k, x in fertig.items(): st = np.abs(np.diff(np.concatenate([x[-4800:], x[:4800]]), axis=0)).max(1); y = rms(hp(np.concatenate([x[-9600:], x[:9600]]), 9000), .002); print(f'Naht {k}: Sprung {st[4799]:.5f}, üblich im Umkreis von 0,1 s Mittel {st.mean():.5f}, Höchstwert {st.max():.5f}; Glanz über 9 kHz an der Naht {dB(y[9500:9700].max()):.1f} dB, sonst höchstens {dB(np.r_[y[480:9400], y[9800:-480]].max()):.1f} dB')
     P = lambda x: ' '.join(f'{dB(np.sqrt((x[i:i + 4800] ** 2).mean()) / VREF):.0f}' for i in range(0, 24000, 4800))

@@ -6,7 +6,18 @@ Stand: 25.12.2026. Mischung mit `python urlaub2027/audio_urlaub.py` (mit `-v` sa
 
 **Stimme:** Tom Magic (ElevenLabs, eleven_v4), `voice/stimme.flac` ab t = 0 unverändert, nur Pegel und Mischkette.
 
-**Musik:** „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM, ID 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9, Datei `ohnesteuern/sfx/musik.48k.wav`), taktgenau gesetzt (Takte ab 0): 20 bis 23 ohne Bassschlag unter Einstieg und Wochenende, 12 bis 14 fast nur Fläche unter den elf leeren Monaten, 23 als Anlauf, 24 bis 36 mit Schlag ab 17,45 s („klaust du dir jetzt zurück“), 17 bis 19 ohne Schlag für Großbritannien, 40 bis 43 mit Schlag ab „Bei uns gibt es darauf keinen gesetzlichen Anspruch“, zuletzt 19. Weil 19 in der Aufnahme direkt in 20 führt, ist die Naht des Videos kein Schnitt. Über 250 Hz liegt die Musik 21,5 dB unter der Stimme, der Sub-Bass ist um 8 dB abgesenkt, dazu sanftes Ausweichen um bis zu 5 dB.
+**Musik (seit 26.12.2026):** „Lucid“ (Ballpoint, Epidemic Sound, Tropical und Soft House, 105 BPM, Es-Dur/c-Moll, ID 9ec8511a-42e2-43ae-a1ef-a28c872157bd, Datei `sfx/ES_Lucid - Ballpoint.wav`, laden mit `node kit/epidemic.mjs music <ID> urlaub2027/sfx`). „Displaced“ passte dem Nutzer hier nicht („Das passt nicht rein“): zu dunkel und kühl für Urlaub. 28 Takte je Schleife, das Tempo ist um 1,15 Prozent auf 106,2 BPM gezogen. Taktfolge und Pegel stehen in der Tabelle `MUSIK` in `audio_urlaub.py`.
+
+**Andere Musik:** `python urlaub2027/audio_urlaub.py --musik=<name>` schreibt `mix_urlaub_music_<name>.flac`, das Bild wird dafür nicht neu gerendert.
+
+| Name | Stück | ID | Im Film |
+|---|---|---|---|
+| `lucid` (Vorgabe) | Lucid, Ballpoint, 105 BPM | 9ec8511a-42e2-43ae-a1ef-a28c872157bd | 28 Takte, sonnig und warm |
+| `midnight` | Midnight Specials, Ash Niño, 105 BPM | 550f7568-7b1a-31f5-aa52-59526abe9c9b | 28 Takte, zwei Halbtöne tiefer, Nu-Disco-Funk |
+| `solidago` | Solidago, Dye O, 120 BPM | b4e644c2-0cdd-4329-8117-bce1dd5064bd | 32 Takte, sonnig mit mehr Schwung |
+| `displaced` (bis 26.12.2026) | Displaced, Robert Ruth, 110 BPM | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | 29 Takte |
+
+Geprüft und nicht genommen: „näckros“ und „påallasättochvis“ (bomull), „Gatwick Parking“ (Aiolos Rue).
 
 **Weniger ist mehr:** Nur Schlüsselstellen haben einen Schlag, Ansichtswechsel einen weichen Wisch. Im Sprachband (500 bis 4000 Hz) weichen die Geräusche Wort für Wort so weit aus, dass sie mindestens 10 dB unter Tom liegen, und kommen in jeder Pause sofort zurück. Tiefe und Glanz weichen weniger, deshalb bleibt der Einstieg kräftig.
 
@@ -78,12 +89,12 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, bevor die Ger
 | 3,40 | Tipp auf „Rückgängig“ | `tippen1` `taste1` `zupf2` | -2.0 |
 | 3,46 | Abgelehnt: die Meldung schüttelt sich | `abgelehnt` `karton2` | -1.5 |
 | 4,28 | Der Kalender klappt zu drei Wochen auf | `wisch1` `swisch1` | -7.0 |
-| 4,54 | Feiertag 1 gleitet in seine Woche | `swisch3` | -15.0 |
+| 4,56 | Feiertag 1 gleitet in seine Woche | `swisch3` | -15.0 |
+| 5,08 | Feiertag 2 gleitet in seine Woche | `swisch3` | -15.0 |
 | 5,20 | Feiertag 1 rastet am Wochenende ein | `raste1` `platte2` `zupf2` `tief2` | -6.0 |
-| 5,28 | Feiertag 2 gleitet in seine Woche | `swisch3` | -15.0 |
 | 5,94 | Feiertag 2 rastet am Wochenende ein | `raste1` `platte2` `zupf2` `tief2` | -6.0 |
-| 6,46 | Feiertag 3 gleitet in seine Woche | `swisch3` | -15.0 |
-| 6,82 | Feiertag 4 gleitet in seine Woche | `swisch3` | -15.0 |
+| 6,26 | Feiertag 3 gleitet in seine Woche | `swisch3` | -15.0 |
+| 6,62 | Feiertag 4 gleitet in seine Woche | `swisch3` | -15.0 |
 | 7,12 | Feiertag 3 rastet am Wochenende ein | `raste1` `platte2` `zupf2` `tief2` | -7.0 |
 | 7,48 | Feiertag 4 rastet am Wochenende ein | `raste1` `platte2` `zupf2` `tief2` | -6.0 |
 | 8,38 | SA und SO leuchten, alle vier Tage pulsen | `tief3` `klirr1` | -9.0 |

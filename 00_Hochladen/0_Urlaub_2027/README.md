@@ -1,7 +1,7 @@
 <!-- von kit/hochladen.mjs -->
 # 2027 klaut dir vier Feiertage (Urlaub 2027)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/0_Urlaub_2027/Urlaub_2027.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/0_Urlaub_2027/Urlaub_2027_neue_Musik.mp4)
 
 Das Video ist **63 Sekunden** lang (28 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
