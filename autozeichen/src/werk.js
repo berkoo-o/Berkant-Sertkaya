@@ -1,6 +1,6 @@
 // Bühne der Nachtfahrt, Teil 2: verschneite Tankstelle bei Nacht. Boden (Schnee, Reifenspuren, nasser Asphalt mit Spiegelung), Himmel, Bergkamm, Tannenwald, Schneefall, Lampen, unser Scheinwerfer, Belichtung (Mittel aus n Teilbildern) und Lichthof.
 //   w.g = Bodenmaske in Metern (x −18 … 18, y −18 … 34): '#f00' nasser Asphalt, '#ff0' weiße Farbe darauf, '#00f' festgefahrener Schnee, '#000' frischer Schnee; danach w.bodenFertig()
-//   w.kamera([x, y, z, az, ho, breite, abstand, blende, E, kegel, dx, dy, dz, blau, dach, schnee]) · w.lichtort = [x, y, z] setzt unseren Scheinwerfer fest (sonst läuft er mit der Kamera)
+//   w.kamera([x, y, z, az, ho, breite, abstand, blende, E, kegel, dx, dy, dz, blau, dach, schnee]) · w.lichtort = [x, y, z, k] setzt unseren Scheinwerfer fest (sonst läuft er mit der Kamera; k = 0 … 1 blendet zwischen beiden). Gilt nur für das laufende Bild: w.zeit(t) löscht ihn, das Modul setzt ihn in stelle(t) neu. Ebenso w.spiegeln = false: spart die Spiegelung, wenn kein nasser Asphalt im Bild ist
 //   w.dach = {x0, x1, y0, y1, z, I, c, nx, ny} = Lichtfelder unter dem Vordach (eine Flächenleuchte mit weichem Schatten, darunter schneit es nicht) · Schneefall und alles andere sind über L geschlossen
 import * as THREE from 'three'; import {WIR, baumNadel} from './bau.js'; import {L as LEN} from './zeit.js';
 export const W = 1080, H = 1920, P = 240, PI = Math.PI;
@@ -24,19 +24,19 @@ export class Werk {
   _boden() {
     const k = 56, c = document.createElement('canvas'); c.width = 36 * k; c.height = 52 * k; const g = this.g = c.getContext('2d'); g.setTransform(k, 0, 0, -k, 18 * k, 34 * k); g.fillStyle = '#000'; g.fillRect(-18, -18, 36, 52);
     const t = this.maske = new THREE.CanvasTexture(c); t.anisotropy = 16; this.RT = new THREE.WebGLRenderTarget(W * .75, H * .75, {type: THREE.HalfFloatType});
-    const U = this.U = {tM: {value: t}, tR: {value: this.RT.texture}, tm: {value: new THREE.Matrix4()}, saat: {value: 0}, an: {value: 1}, uC: {value: V()}, ...WIR};
+    const U = this.U = {tM: {value: t}, tR: {value: this.RT.texture}, tm: {value: new THREE.Matrix4()}, saat: {value: 0}, an: {value: 1}, spurY: {value: 1.29}, uC: {value: V()}, ...WIR};
     const geo = new THREE.PlaneGeometry(260, 260, 130, 130), m = new THREE.MeshStandardMaterial({color: '#fff', roughness: 1, metalness: 0, envMapIntensity: .5});
     m.onBeforeCompile = s => {Object.assign(s.uniforms, U);
       s.vertexShader = 'varying vec3 vW;\n' + G_HOEHE + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 wo = (modelMatrix * vec4(position, 1.)).xyz; vec3 objectNormal = normalize(vec3(hoehe(wo.xy - vec2(.6, 0.)) - hoehe(wo.xy + vec2(.6, 0.)), hoehe(wo.xy - vec2(0., .6)) - hoehe(wo.xy + vec2(0., .6)), 1.2));').replace('#include <begin_vertex>', 'vec3 transformed = vec3(position.xy, hoehe(wo.xy)); vW = vec3(wo.xy, transformed.z);');
-      s.fragmentShader = `varying vec3 vW; uniform sampler2D tM, tR; uniform mat4 tm; uniform float saat, an, wI, wA; uniform vec3 uC, wP, wD; uniform vec2 wC; float gStr, gPf, gRau, gFern, gFest, gGlitz; vec2 gN;\n` + G_N + `float fb(vec2 p){ return n2(p) * .5 + n2(p * 2.03 + 7.) * .27 + n2(p * 4.1 + 3.) * .15 + n2(p * 8.3) * .08; }
+      s.fragmentShader = `varying vec3 vW; uniform sampler2D tM, tR; uniform mat4 tm; uniform float saat, an, wI, wA, spurY; uniform vec3 uC, wP, wD; uniform vec2 wC; float gStr, gPf, gRau, gFern, gFest, gGlitz; vec2 gN;\n` + G_N + `float fb(vec2 p){ return n2(p) * .5 + n2(p * 2.03 + 7.) * .27 + n2(p * 4.1 + 3.) * .15 + n2(p * 8.3) * .08; }
         float bahn(vec2 p, float x0, float y1){ float u = p.x - x0 - .035 * sin(p.y * .8 + x0); return smoothstep(.122, .100, abs(u)) * smoothstep(y1 + .02, y1 - .10, p.y); }
         float stollen(vec2 p, float x0){ float u = p.x - x0 - .035 * sin(p.y * .8 + x0), a = abs(u); float q = fract((p.y + a * .75) / .040); float b = smoothstep(.10, .22, q) * smoothstep(.98, .86, q); b *= smoothstep(.006, .012, abs(a - .030)) * smoothstep(.006, .012, abs(a - .066)); return b; }
         vec3 maske(vec2 q){ vec2 u = vec2((q.x + 18.) / 36., (q.y + 18.) / 52.); float drin = step(abs(u.x - .5), .499) * step(abs(u.y - .5), .499); return texture2D(tM, u).rgb * drin; }
-        float relief(vec2 q, float fest, float fein){ float l = max(bahn(q, -.765, 1.29), bahn(q, .765, 1.29)), st = stollen(q, q.x < 0. ? -.765 : .765); float h = mix(fb(q * .9) * .16 + fb(q * 4.3 + 5.) * .030, fb(q * 2.1) * .028 + fb(q * 9. + 2.) * .012, fest); h += n2(q * 46.) * .0030 * fein; h -= l * (.030 - .0085 * st * fein); return h; }\n` + s.fragmentShader
+        float relief(vec2 q, float fest, float fein){ float l = max(bahn(q, -.765, spurY), bahn(q, .765, spurY)), st = stollen(q, q.x < 0. ? -.765 : .765); float h = mix(fb(q * .9) * .16 + fb(q * 4.3 + 5.) * .030, fb(q * 2.1) * .028 + fb(q * 9. + 2.) * .012, fest); h += n2(q * 46.) * .0030 * fein; h -= l * (.030 - .0085 * st * fein); return h; }\n` + s.fragmentShader
         .replace('#include <map_fragment>', `{ vec2 q = vW.xy; vec3 k = maske(q); float ent = distance(vW, uC), nah = 1. - smoothstep(9., 26., ent), fern = smoothstep(9., 36., ent); gFern = fern;
             float ab = fb(q * 3.1), gr = fb(q * 1.3 + 4.); gStr = smoothstep(.46, .56, k.r + (fb(q * 1.7 + 21.) - .5) * .42 * step(.02, k.r) * step(k.r, .985)); float gelb = smoothstep(.35, .65, k.g) * smoothstep(.22, .42, ab + .14) * gStr; float pf = mix(smoothstep(.36, .62, fb(q * vec2(.62, .44) + 11.)), .45, fern); gPf = pf * gStr;
             float korn = mix(.5, n2(q * 62.) * .6 + n2(q * 130.) * .4, nah); vec3 asp = mix(vec3(.036, .044, .062), vec3(.062, .071, .092), gr) * (.72 + .56 * korn); asp = mix(asp, asp * .55, pf);
-            float l = max(bahn(q, -.765, 1.29), bahn(q, .765, 1.29)), st = stollen(q, q.x < 0. ? -.765 : .765); gFest = max(smoothstep(.15, .85, k.b), l); float dreck = smoothstep(.45, .75, fb(q * 2.4 + 9.));
+            float l = max(bahn(q, -.765, spurY), bahn(q, .765, spurY)), st = stollen(q, q.x < 0. ? -.765 : .765); gFest = max(smoothstep(.15, .85, k.b), l); float dreck = smoothstep(.45, .75, fb(q * 2.4 + 9.));
             vec3 frisch = vec3(.80, .845, .92) * (.94 + .10 * ab), pack = mix(vec3(.66, .71, .80), vec3(.48, .52, .60), dreck * .65) * (.90 + .16 * korn); vec3 sn = mix(frisch, pack, gFest); sn *= 1. - l * mix(.30, .10, st) * nah;
             float rand = smoothstep(.0, .5, gStr) * (1. - smoothstep(.5, 1., gStr)); sn = mix(sn, vec3(.42, .46, .54), rand); diffuseColor.rgb = mix(sn, asp, gStr); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .75, .80), gelb);
             float e = .0035 + .0016 * ent; float h0 = relief(q, gFest, nah), hx = relief(q + vec2(e, 0.), gFest, nah), hy = relief(q + vec2(0., e), gFest, nah); vec2 nS = -vec2(hx - h0, hy - h0) / e * mix(.9, .35, fern);
@@ -46,7 +46,7 @@ export class Werk {
         .replace('#include <emissivemap_fragment>', `{ vec4 p = tm * vec4(vW.x, vW.y, 0., 1.); vec2 u = p.xy / p.w; vec2 fc = gl_FragCoord.xy; float a = hj(fc * .137 + saat * 1.71), b = hj(fc * .091 + saat * 2.93 + 5.); vec2 j = vec2(cos(6.2832 * a), sin(6.2832 * a)) * sqrt(-2. * log(max(b, 1e-3))) * .5; float ra = mix(1., .16, smoothstep(0., .8, gPf)); u += gN * vec2(.20, .42) + j * ra * vec2(.0085, .050);
             float ct = clamp(dot(normalize(vViewPosition), normal), 0., 1.), F = .36 + .64 * pow(1. - ct, 4.); vec3 r = min(texture2D(tR, clamp(u, .002, .998)).rgb, vec3(9.)); totalEmissiveRadiance += r * F * mix(.62, 1.05, gPf) * mix(1., .82, gFern) * gStr * an;
             vec3 dd = vW - wP; float ld = length(dd), ke = smoothstep(wC.x, wC.y, dot(dd / ld, wD)) * wI * clamp(wA * wA / (ld * ld), 0., 1.25); totalEmissiveRadiance += vec3(1., .97, .9) * gGlitz * (ke * 2.2 + .10); }`);};
-    this.boden = new THREE.Mesh(geo, m); this.boden.receiveShadow = true; this.boden.frustumCulled = false; this.boden.position.set(0, 25, 0); this.S.add(this.boden);}
+    this.boden = new THREE.Mesh(geo, m); this.boden.receiveShadow = true; this.boden.frustumCulled = false; this.boden.position.set(0, 25, 0); this.boden.renderOrder = 1; /* nach allem Undurchsichtigen zeichnen: verdeckter Boden kostet dann nichts */ this.S.add(this.boden);}
   bodenFertig() {this.maske.needsUpdate = true;}
 
   // ---------- Himmel, Bergkamm, Wald ----------
@@ -101,13 +101,13 @@ export class Werk {
   kamera(k) {
     const [x, y, z, az, ho, w, d, bl, E = 3.3, ke = .34, dx = 0, dy = 0, dz = 0, blau = 1, dach = 1, regen = 1] = k, a = az * PI / 180, e = ho * PI / 180, c = this.cam; this.k = {w, d, bl};
     c.position.set(Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)).multiplyScalar(d).add(V(x, y, z)); c.lookAt(x, y, z); c.fov = 2 * Math.atan(w * H / W / 2 / d) * 180 / PI; c.near = Math.max(.02, Math.min(.3, d * .08)); c.far = 520; c.updateProjectionMatrix(); c.updateMatrixWorld();
-    const re = V().setFromMatrixColumn(c.matrixWorld, 0), zi = V(x + dx, y + dy, z + dz), vo = c.position.clone().addScaledVector(re, .10 * d).add(V(0, 0, -.12 * d)); vo.addScaledVector(V().subVectors(vo, zi).normalize(), .12 * d); vo.z = Math.max(.65, vo.z); if (this.lichtort) vo.set(...this.lichtort);
+    const re = V().setFromMatrixColumn(c.matrixWorld, 0), zi = V(x + dx, y + dy, z + dz), vo = c.position.clone().addScaledVector(re, .10 * d).add(V(0, 0, -.12 * d)); vo.addScaledVector(V().subVectors(vo, zi).normalize(), .12 * d); vo.z = Math.max(.65, vo.z); if (this.lichtort) {const [a, b, c_, k = 1] = this.lichtort; vo.lerp(V(a, b, c_), k);}
     this.wv = vo; this.wir.angle = ke; this.wir.penumbra = .75; this.wir.intensity = E * vo.distanceToSquared(zi); this.wir.target.position.copy(zi);
     WIR.wP.value.copy(vo); WIR.wD.value.subVectors(zi, vo).normalize(); WIR.wC.value.set(Math.cos(ke), Math.cos(ke * .45)); WIR.wI.value = E / 3.3; WIR.wA.value = vo.distanceTo(zi);
     this.blau.intensity = .80 * blau; this.hemi.intensity = .36 * blau; this.dachK = dach; const hh = .30 + .55 * blau; this.UH.hell.value = hh; this.UR.hell.value = hh; this.S.fog.color.set('#3a5080').multiplyScalar(.80 * hh); this.matH.forEach(m => m.material.color.setScalar(hh)); this.S.environmentIntensity = hh; this.UR.menge.value = regen; const D = this.dach; this.UR.da.value.set(D.x0, D.y0, D.x1, D.y1); this.UR.daZ.value = D.z; this.dachL.color.set(D.c);
     const f = V(); c.getWorldDirection(f); this.mitte = V(x, y, 0).lerp(V(c.position.x, c.position.y, 0), .25).addScaledVector(f.setZ(0).normalize(), Math.min(6, d * .4));
     this.UR.kp.value.copy(c.position); this.UR.ko.value.copy(c.position).add(V().subVectors(V(x, y, z), c.position).normalize().multiplyScalar(8)); this.UR.re.value.copy(re); this.UR.ho.value.setFromMatrixColumn(c.matrixWorld, 1); this.U.uC.value.copy(c.position); this._lampen();}
-  zeit(t) {this.UR.zeit.value = ((t / LEN) % 1 + 1) % 1;}
+  zeit(t) {this.lichtort = null; this.spiegeln = true; this.UR.zeit.value = ((t / LEN) % 1 + 1) % 1;}
 
   // ---------- Belichtung und Lichthof ----------
   _belichter() {
@@ -134,7 +134,7 @@ export class Werk {
       this.blau.target.position.copy(this.mitte); this.blau.position.copy(this.mitte).add(V(Math.cos(sa) * sr, Math.sin(sa) * sr, sz).multiplyScalar(60));
       {const D = this.dach, m = D.nx * D.ny, q = (i * 7) % m, a = (q % D.nx + .5 + (h2 - .5) * .5) / D.nx, b = (Math.floor(q / D.nx) + .5 + (h3 - .5) * .5) / D.ny, l = this.dachL; l.position.set(D.x0 + a * (D.x1 - D.x0), D.y0 + b * (D.y1 - D.y0), D.z - .06); l.target.position.set(l.position.x, l.position.y, 0); l.intensity = D.I * this.dachK;}
       const q = Math.min(1, D / 9); this.wir.position.copy(wp).addScaledVector(right, ((i % 2 ? .6 : -.6) + (h5 - .5) * .22) * q).add(V(0, 0, (h7 - .5) * .2 * q)); r.shadowMap.needsUpdate = true; this.U.saat.value = i * 1.37 + .5;
-      cam.position.copy(pos); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); if (i % 2 === 0) this._spiegel();
+      cam.position.copy(pos); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); if (i % 2 === 0 && this.spiegeln !== false) this._spiegel();
       const la = 2 * PI * (i * .61803399 % 1), lr = Math.sqrt((i + .5) / n) * this.k.bl, lx = Math.cos(la) * lr, ly = Math.sin(la) * lr; cam.position.copy(pos).addScaledVector(right, lx).addScaledVector(up, ly); cam.updateMatrixWorld(); mat.elements[8] += -lx / (D * hw) + (h5 - .5) * 2 / W; mat.elements[9] += -ly / (D * hh) + (h7 - .5) * 2 / H; cam.projectionMatrixInverse.copy(mat).invert();
       r.setRenderTarget(this.a); r.setClearColor(0, 1); r.clear(); r.render(this.S, cam); r.autoClear = false; r.setRenderTarget(this.sum); r.render(this.plus.s, this.oc); r.autoClear = true;}
     cam.position.copy(pos); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); r.setRenderTarget(this.q0); r.render(this.hell.s, this.oc); let q = this.q0;

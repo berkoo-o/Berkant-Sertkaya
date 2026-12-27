@@ -81,40 +81,42 @@ Geladen, aber nicht verwendet: `eis3` (17904e61-18b7-4bc0-b987-23ef9210a136), `f
 <!-- Plan Anfang -->
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
-| 0,25 | Deckschicht löst sich: Folie knistert, das letzte Stück reißt los | `folie7` `folie3` `folie4` `folie8` `folie2` | -4.0 |
+| 1,15 | Deckschicht löst sich: Folie knistert, das letzte Stück reißt los | `folie7` `folie3` `folie4` `folie8` `folie2` | -4.0 |
 | 2,59 | Geheimcode leuchtet auf: weicher Lichtschlag | `licht1` `glas3` `glas1` | -9.0 |
-| 4,72 | Handy tastet den Code ab, kurzer Lesepiep | `fahrt3` `scan2` | -17.0 |
+| 5,18 | Handy tastet den Code ab, kurzer Lesepiep | `fahrt3` `scan2` | -17.0 |
 | 6,88 | Münze kratzt den Code frei | `kratz1` `kratz2` `muenzhand1` | -12.5 |
 | 8,72 | Wappen erlischt (ungestempelt) | `schalt5` `spotaus` `schalt4` | -15.0 |
-| 9,78 | Kamera gleitet: Hauch Wind (3.0 m/s) | `wind2` `whoosh` | -22.2 |
 | 10,12 | Lichtklick, Punkt am Auto | `schalt6` `glas1` | -18.0 |
-| 10,41 | Lichtklick, Punkt am Auto | `schalt6` `glas1` | -18.0 |
-| 10,71 | Lichtklick, Punkt am Auto | `schalt2` `glas1` | -18.0 |
-| 11,00 | Lichtklick, Punkt am Auto | `schalt1` `glas1` | -18.0 |
-| 11,30 | Lichtklick, Punkt am Auto | `schalt1` `glas1` | -16.5 |
-| 13,83 | Kamera gleitet: Hauch Wind (3.0 m/s) | `wind2` `whoosh` | -22.2 |
-| 17,11 | Zifferblatt legt sich darüber: feines Uhrwerk | `uhr3` `licht1` | -20.0 |
+| 10,50 | Lichtklick, Punkt am Auto | `schalt6` `glas1` | -18.0 |
+| 10,56 | Kamera gleitet: Hauch Wind (7.3 m/s) | `wind2` `whoosh` | -19.0 |
+| 10,84 | Lichtklick, Punkt am Auto | `schalt2` `glas1` | -18.0 |
+| 11,20 | Lichtklick, Punkt am Auto | `schalt1` `glas1` | -18.0 |
+| 11,50 | Lichtklick, Punkt am Auto | `schalt1` `glas1` | -16.5 |
+| 13,38 | Kamera gleitet: Hauch Wind (9.8 m/s) | `wind2` `whoosh` | -19.0 |
+| 17,05 | Zifferblatt legt sich darüber: feines Uhrwerk | `uhr3` `licht1` | -20.0 |
 | 18,71 | Balken rastet auf neun Uhr ein | `rast1` `uhr1` `schlag2` `glas1` | -11.0 |
 | 20,15 | Die 9 leuchtet auf | `glas1` `licht1` | -21.0 |
-| 21,44 | Kamera gleitet: Hauch Wind (2.5 m/s) | `wind2` `whoosh` | -23.0 |
+| 22,10 | Kamera gleitet: Hauch Wind (5.9 m/s) | `wind2` `whoosh` | -19.3 |
+| 23,13 | Licht geht an („lichtakzent“) | `licht1` `fahrt3` | -22.9 |
 | 25,45 | Pulverschnee fällt auf den Reifen, knirscht | `schnee2` `schnee3` `knirsch1` | -13.0 |
 | 30,55 | M+S verliert sein Licht | `schalt5` `spotaus` `schalt4` | -12.0 |
-| 31,10 | Reifen rollt langsam im Schnee | `rollt3` `rollt2` | -17.0 |
+| 31,13 | Reifen rollt langsam im Schnee | `rollt3` `rollt2` | -17.0 |
 | 33,02 | Berg mit Schneeflocke: warme Klangschale | `schale1` `glas1` `licht1` | -15.0 |
 | 33,28 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -22.0 |
-| 34,26 | Reifen rollt langsam im Schnee | `rollt3` `rollt2` | -18.3 |
+| 34,46 | Reifen rollt langsam im Schnee | `rollt3` `rollt2` | -18.6 |
+| 36,48 | Reifen rollt langsam im Schnee | `rollt3` `rollt2` | -19.3 |
 | 37,57 | Zahl klickt ein | `uhr1` `taste1` `glas1` | -13.0 |
 | 37,85 | Zahl klickt ein | `uhr1` `taste1` `glas1` | -13.0 |
+| 39,53 | Zahl klickt ein | `uhr1` `taste1` `glas1` | -13.9 |
 | 41,47 | Eisblumen wachsen über das Bild und tauen auf | `eis4` `eis1` `eis2` `tau1` `tau2` | -8.4 |
 | 42,60 | Warnton des Autos, einmal | `warn1` | -16.6 |
-| 44,60 | Licht geht an („leuchte_waechst“) | `licht1` `fahrt3` | -23.3 |
-| 45,38 | Reifen im Schnitt sackt zusammen: Luft entweicht leise | `luft2` | -19.9 |
+| 44,58 | Licht geht an („leuchte_waechst“) | `licht1` `fahrt3` | -24.3 |
+| 45,22 | Reifen im Schnitt sackt zusammen: Luft entweicht leise | `luft2` | -19.9 |
 | 46,89 | Zeiger läuft hoch: feine Rasten | `uhr3` `uhr1` | -23.3 |
 | 51,49 | Pfeil pulsiert (immer genau in der Mitte) | `puls1` `licht1` | -21.3 |
 | 52,64 | Pfeil pulsiert (immer genau in der Mitte) | `puls1` `licht1` | -22.8 |
 | 53,79 | Pfeil pulsiert (immer genau in der Mitte) | `puls1` `licht1` | -24.3 |
 | 54,04 | Fragezeichen: Glasklingen | `glas1` `glas2` | -19.8 |
 | 54,94 | Pfeil pulsiert (immer genau in der Mitte) | `puls1` `licht1` | -25.8 |
-| 57,02 | Tipp-Klick „Kommentare“ | `clicks` | -18.0 |
 | 59,67 | Scheinwerfer im Spiegel schwellen an, klingt über die Naht aus | `schale1` `licht1` `fahrt3` `glas3` | -10.9 |
 <!-- Plan Ende -->

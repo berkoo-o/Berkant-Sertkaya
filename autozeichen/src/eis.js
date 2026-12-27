@@ -96,5 +96,5 @@ export async function bauen(D) {
       const u = cl((t - EIS.um - .045) / (EIS.frei - EIS.um - .045)); s.U.tau.value = innen ? 2.72 * Math.pow(u, 1.28) + 1.3 * ss(EIS.frei - .12, EIS.frei + .14, t) : 0; s.U.rest.value = 1 - ss(EIS.frei - .10, EIS.frei + .14, t); s.U.uhr.value = t - EIS.um;}); if (innen && tauZeit) gedacht(t);
     const an = t > LICHT.an && t < LICHT.aus; lp.visible = an; if (an) {const a = t < LICHT.um, x = a ? (t - LICHT.an) / (LICHT.um - LICHT.an) : (LICHT.aus - t) / (LICHT.aus - LICHT.um), c = 5.2; UL.k.value = 42 * (Math.exp(c * x) - 1) / (Math.exp(c) - 1) * s5(0, .45, x); UL.voll.value = a ? ss(LICHT.um - .20, LICHT.um - .05, t) : 1 - ss(LICHT.um + .05, LICHT.um + .20, t); UL.uhr.value = t - LICHT.um; UL.farbe.value.set(...licht.farbe);}};
   const ereignisse = [{t: EIS.voll - .55, bis: EIS.um + .1, art: 'eis_knistern', staerke: .55}, {t: EIS.um + .05, bis: EIS.frei, art: 'eis_taut', staerke: .7}, {t: EIS.um + .3, bis: EIS.frei + .1, art: 'tropfen', staerke: .35}, {t: LICHT.an, bis: LICHT.um, art: 'licht_schwillt', staerke: .7}, {t: LICHT.um, bis: LICHT.aus, art: 'licht_klingt_ab', staerke: .4}];
-  return {g, stelle, kamera, ereignisse, innen: 'beide', licht};
+  return {g, stelle, kamera, ereignisse, innen: 'beide', amAuto: true, licht};
 }

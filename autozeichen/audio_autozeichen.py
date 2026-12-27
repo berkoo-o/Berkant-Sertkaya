@@ -11,7 +11,7 @@ from scipy.signal import butter, sosfiltfilt, sosfilt, resample
 from scipy.ndimage import minimum_filter1d
 D = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(D); TMP = tempfile.gettempdir(); SCH = '-v' in sys.argv; EDAT = sys.argv[sys.argv.index('--ereignisse') + 1] if '--ereignisse' in sys.argv else f'{D}/ereignisse.json'
 Q = {os.path.basename(f)[:-8]: f for o in (f'{W}/ohnesteuern', f'{W}/zeichen', D) for f in glob.glob(f'{o}/sfx/*.48k.wav')}          # eigene Aufnahmen gehen vor
-AUS = set()          # z. B. {'puls', 'folgen'}: diese Klangarten bleiben stumm
+AUS = {'tipp'}          # z. B. {'puls', 'folgen'}: diese Klangarten bleiben stumm
 
 # ==== Zeiten ====
 _z = open(f'{D}/src/zeit.js', encoding='utf-8').read(); SATZ = json.loads(re.search(r'SATZ = (\{.*?\});', _z, re.S)[1]); WORTE = json.loads(re.search(r'WORTE = (\[\[.*?\]\]);', _z, re.S)[1])
