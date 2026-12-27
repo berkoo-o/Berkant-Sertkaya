@@ -1,8 +1,14 @@
 [
  {
   "station": "s_heck",
-  "t": 1.147,
-  "bis": 2.687,
+  "t": 0.547,
+  "art": "lichtakzent",
+  "staerke": 0.6
+ },
+ {
+  "station": "s_heck",
+  "t": 1.247,
+  "bis": 2.267,
   "art": "folie",
   "staerke": 1
  },
@@ -96,6 +102,19 @@
  },
  {
   "station": "rad",
+  "t": 28.514,
+  "bis": 28.854,
+  "art": "ms_flackert",
+  "staerke": 0.5
+ },
+ {
+  "station": "rad",
+  "t": 29.034,
+  "art": "ms_halb",
+  "staerke": 0.5
+ },
+ {
+  "station": "rad",
   "t": 30.554,
   "art": "ms_aus",
   "staerke": 1
@@ -141,41 +160,41 @@
  },
  {
   "station": "rad",
-  "t": 39.528,
+  "t": 39.168,
   "art": "ziffer",
   "staerke": 0.7
  },
  {
   "station": "eis",
-  "t": 40.917,
-  "bis": 41.627,
+  "t": 41.157,
+  "bis": 41.867,
   "art": "eis_knistern",
   "staerke": 0.55
  },
  {
   "station": "eis",
-  "t": 41.577,
-  "bis": 42.38,
+  "t": 41.817,
+  "bis": 42.48,
   "art": "eis_taut",
   "staerke": 0.7
  },
  {
   "station": "eis",
-  "t": 41.827,
-  "bis": 42.48,
+  "t": 42.067,
+  "bis": 42.58,
   "art": "tropfen",
   "staerke": 0.35
  },
  {
   "station": "cockpit",
-  "t": 41.877,
-  "bis": 43.13,
+  "t": 42.117,
+  "bis": 43.23,
   "art": "gleiten_durch_scheibe",
   "staerke": 0.5
  },
  {
   "station": "cockpit",
-  "t": 42.6,
+  "t": 42.28,
   "art": "warnton",
   "staerke": 0.8
  },
@@ -222,6 +241,13 @@
  },
  {
   "station": "cockpit",
+  "t": 49.691,
+  "bis": 50.308,
+  "art": "anzeige_erwacht",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
   "t": 51.084,
   "art": "pfeil_pulst",
   "staerke": 0.6
@@ -232,6 +258,18 @@
   "bis": 54.694,
   "art": "fragezeichen",
   "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 55.522,
+  "art": "pfeil_pulst",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 57.015,
+  "art": "kommentar_tipp",
+  "staerke": 0.6
  },
  {
   "station": "cockpit",

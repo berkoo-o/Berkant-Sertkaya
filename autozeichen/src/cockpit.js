@@ -110,6 +110,13 @@ export async function bauen({w}) {
   const frost = new THREE.Mesh(scheibe, new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec2 u; float h(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); } float n(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
     void main(){ vec2 q = u * vec2(1.35, .62); float r = min(min(q.x, 1.35 - q.x), min(q.y, (.62 - q.y) * 1.6)); float s = n(q * 14.) * .5 + n(q * 33.) * .3 + n(q * 90.) * .2, a = smoothstep(.060, -.012, r - .070 * (s - .42)); gl_FragColor = vec4(vec3(.42, .52, .72) * (.65 + .7 * n(q * 160.)), a * (.45 + .4 * s)); }`})); frost.renderOrder = 4; frost.frustumCulled = false; g.add(frost);
 
+  // Leben hinter der Scheibe: große unscharfe Flocken (die Linse macht daraus weiche Scheiben) und zwei Lichtscheine, die langsam gegeneinander über den Schnee wandern. Beides sehr leise, keine Richtung überwiegt
+  const UD = {k: {value: 0}, licht: {value: 0}, t: {value: 0}, u: {value: 0}}, draussen = new THREE.Mesh(new THREE.PlaneGeometry(2.0, .62), new THREE.ShaderMaterial({uniforms: UD, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, vertexShader: 'varying vec2 q; void main(){ q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec2 q; uniform float k, licht, t, u; float h(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+      void main(){ vec3 c = vec3(0.); for (int i = 0; i < 3; i++) { float g = float(i), z = .068 + .022 * g; vec2 v = q / z + vec2(g * 5.3 + .30 * sin(t * (.55 + .13 * g) + g * 2.1), t * (.95 + .22 * g) + g * 2.7), ce = floor(v), o = (vec2(h(ce + 3.1 + g), h(ce + 7.7 + g)) - .5) * .7; float s = h(ce + 11. * g); c += vec3(.66, .78, 1.) * smoothstep(.070, .045, length(fract(v) - .5 - o)) * step(.56, s) * (.40 + .9 * h(ce + 31.)) * .62; }
+        vec2 a = (q - vec2(mix(.30, -.12, u), -.115 + .012 * sin(t * .5))) / vec2(.17, .075), b = (q - vec2(mix(-.26, .20, u), -.075)) / vec2(.20, .070); c += (vec3(1., .66, .34) * exp(-dot(a, a)) * (.050 + .010 * sin(t * .9)) + vec3(.46, .62, 1.) * exp(-dot(b, b)) * .045) * licht;
+        vec2 e = smoothstep(vec2(1., .31), vec2(.8, .24), abs(q)); gl_FragColor = vec4(c * k * e.x * e.y, 1.); }`})); draussen.rotation.x = PI / 2; draussen.position.set(ZT.x, 1.56, 1.09); draussen.renderOrder = 3; draussen.frustumCulled = false; g.add(draussen);
+
   // ---------- Innenspiegel ----------
   const KSP = V(-.112, -.352, 1.222), SN = KSP.clone().sub(SP).normalize().add(WIRL.clone().sub(SP).normalize()).normalize(), SX = V(0, 0, 1).cross(SN).normalize(), SY = SN.clone().cross(SX), SM = new THREE.Matrix4().makeBasis(SX, SY, SN).setPosition(SP);
   const sr = (k, e = 0) => ring(.1215, .0335, .0235, 10, 12).map(([x, y]) => [(x + e * Math.sign(x)) * (1 + .055 * y / .0335) * k, (y + e * Math.sign(y)) * k]), sz = (k, z, e) => sr(k, e).map(p => [...p, z]); N.mit(SM, () => {N.add(M.schwarz, flaeche([sz(1, -.0012, 0), sz(1, .0022, .0003), sz(1, .0034, .0014), sz(1, .0034, .0030), sz(1, .0020, .0044), sz(1, -.006, .0052), sz(1, -.014, .0036), sz(.93, -.021, 0), sz(.72, -.027, 0), sz(.3, -.030, 0), sz(.01, -.030, 0)], true)); N.kiste(M.matt, [.060, .034, .024], [0, .002, -.034], .010);});
@@ -136,12 +143,17 @@ export async function bauen({w}) {
   w.ohneSpiegel.push(g);   // das Straßen-Spiegelbild braucht den Innenraum nicht
 
   // ---------- Ablauf ----------
-  const H = im('hufeisen', 'Hufeisen'), HP = im('hufeisen', 'Prüf'), RD = im('hufeisen', 'Reifendruck'), U0 = B('umfrage'), K0 = im('umfrage', 'kannte'), K1 = im('umfrage', 'dritte') + .24, P0 = im('pfeil', 'Pfeil'), FR = im('pfeil', 'verrate');
+  const H = im('hufeisen', 'gelbe'), HP = im('hufeisen', 'Prüf'), RD = im('hufeisen', 'Reifendruck'), U0 = B('umfrage'), K0 = im('umfrage', 'kannte'), K1 = im('umfrage', 'dritte') + .24, P0 = im('pfeil', 'Pfeil'), FR = im('pfeil', 'verrate'), WAS = im('pfeil', 'Was'), WE = im('frage', 'Weißt'), KO = im('frage', 'Kommentare');
+  const AN = [E('umfrage') + .35, B('pfeil') + .15];   // Die Tankanzeige schläft bis zu ihrer eigenen Station, sonst nimmt sie das letzte Zeichen vorweg: Säule und Skala gehen in der Fahrt dorthin an, der Pfeil erst auf „Pfeil“
   const SCHWENK = [E('frage') + .12, E('frage') + 1.20];   // Fahrt von der Tankanzeige zum Innenspiegel: in der Sprechpause, damit der Spiegel ruhig steht, bevor LICHT.an das Bild füllt
-  const pu = 1.15, kehr = U0 + .06, S0 = RD + .46;
+  const schlag = (t0, t, rauf = .16, halten = .12, ab = .62) => s5(t0 - .03, t0 + rauf, t) * (1 - s5(t0 + rauf + halten, t0 + rauf + halten + ab, t)), pu = 1.15, kehr = U0 + .06, S0 = RD + .46;
   function stelle(t) {const an = ss(H - .02, H + .13, t), blitz = Math.exp(-(((t - H - .16) / .16) ** 2)) * .45 + .30 * Math.exp(-(((t - HP - .24) / .20) ** 2)), gross = s5(RD - .18, RD + .50, t) * (1 - s5(kehr, kehr + .66, t)), weg = ss(RD - .22, RD + .08, t) * (1 - ss(kehr + .44, kehr + .78, t));
     inst.leuchte(an * (1 + blitz), gross, s5(S0, S0 + .58, t) * (1 - ss(kehr, kehr + .42, t))); inst.schnitt(ss(RD + .08, RD + .46, t) * (1 - ss(kehr - .02, kehr + .26, t))); lGelb.intensity = .0032 * an * (1 + blitz + .7 * gross);
-    inst.zeiger(32 * s5(K0, K1, t), 1 - weg); const huelle = ss(P0 - .05, P0 + .4, t) * (1 - ss(SCHWENK[0], SCHWENK[0] + .5, t)), p = (.5 - .5 * Math.cos(2 * PI * (t - P0) / pu)) * huelle; inst.pfeil(1 + 1.05 * p, 1 + .13 * p); inst.frage(ss(FR, FR + .65, t) * (.90 + .10 * Math.cos(2 * PI * (t - FR) / 2.3)));
+    inst.zeiger(32 * s5(K0, K1, t), 1 - weg); inst.tank(s5(AN[0], AN[1] - .12, t) * (1 + .35 * schlag(AN[0] + .30, t, .20, 0, .5)), s5(AN[0] + .16, AN[1], t));
+    // Pfeil: geht auf „Pfeil“ an, pulst erst deutlich, dann ruhiger; auf „Weißt“ leuchten Pfeil und Fragezeichen zusammen auf, auf „Kommentare“ das Fragezeichen allein
+    const da = s5(P0 - .05, P0 + .13, t), we = schlag(WE, t), ko = schlag(KO, t, .17, .14, .70), stark = (1 - .45 * ss(WAS - .1, WAS + .4, t) - .30 * ss(WE - .5, WE, t)) * (1 - ss(SCHWENK[0], SCHWENK[0] + .5, t)), p = Math.max((.5 - .5 * Math.cos(2 * PI * (t - P0) / pu)) * stark, 1.20 * we);
+    inst.pfeil(da * (1 + 1.05 * p + .55 * Math.exp(-(((t - P0 - .14) / .15) ** 2))), 1 + .13 * p); inst.frage(ss(FR, FR + .65, t) * (.90 + .10 * Math.cos(2 * PI * (t - FR) / 2.3)), 1 + .85 * we + 1.45 * ko);
+    const ruhig = ss(P0 - .9, P0 + .3, t) * (1 - ss(SCHWENK[0] - .1, SCHWENK[0] + .55, t)); inst.glanz(t - U0, ruhig); UD.k.value = ss(EIS.frei + .2, EIS.frei + 1.2, t) * (1 - ss(SCHWENK[0] + .1, SCHWENK[0] + .75, t)); UD.licht.value = ruhig; UD.t.value = t - U0; UD.u.value = cl((t - P0) / (SCHWENK[0] - P0), -.3, 1.3); draussen.visible = UD.k.value > .001;
     US.t.value = t - B('naht'); US.k.value = 1 + .45 * ss(LICHT.an, LICHT.um, t); lInst.intensity = .010 + .004 * gross;}
 
   // ---------- Kamera: draußen vor der Fahrerscheibe → Rundinstrument → Tankanzeige → Innenspiegel ----------
@@ -150,12 +162,14 @@ export async function bauen({w}) {
     [EIS.um, -.405, .455, .955, -50, 17, .46, .70, .010, f()],
     [EIS.frei + .03, -.420, .552, .974, -27, 18, .318, .640, .009, f()],
     [im('hufeisen', 'heißt'), R0.x + .012, R0.y, R0.z - .002, -8, 19, .238, .610, .007, f()],
-    [RD - .1, R0.x + .010, R0.y, R0.z + .006, -4, 19, .204, .600, .006, f()],
-    [E('umfrage') + .15, R0.x + .010, R0.y, R0.z + .006, -1, 19, .196, .600, .006, f()],
-    [P0 - .22, T0.x + .0100, T0.y, T0.z + .0088, 2, 19, .178, .600, .006, f()],
-    [SCHWENK[0], T0.x + .0098, T0.y, T0.z + .0088, 3, 19, .172, .600, .006, f()],
+    [RD - .1, R0.x + .010, R0.y, R0.z + .006, -5.2, 19, .204, .600, .006, f()],
+    [E('umfrage') + .15, R0.x + .010, R0.y, R0.z + .006, -4.8, 19.6, .196, .600, .006, f()],
+    // Tankanzeige: stetiges, ruhiges Näherkommen in leichtem Bogen um das Glas; die ganze Anzeige bleibt zwischen y 640 und 1375 im Bild
+    [P0 - .22, T0.x + .0050, T0.y, T0.z + .0088, -4.0, 20.5, .200, .625, .006, f()],
+    [WE, T0.x + .0050, T0.y, T0.z + .0088, 1.6, 18.2, .181, .600, .006, f()],
+    [SCHWENK[0], T0.x + .0050, T0.y, T0.z + .0088, 4.4, 17.2, .170, .580, .006, f()],
     [SCHWENK[1], SP.x + .006, SP.y, SP.z - .004, -13.5, -3, .316, .474, .003, f()],
     [LICHT.um, SP.x + .006, SP.y, SP.z - .003, -13.7, -3.1, .306, .466, .003, f()]];
-  const ereignisse = [{t: EIS.um + .35, bis: EIS.frei + .75, art: 'gleiten_durch_scheibe', staerke: .5}, {t: H, art: 'warnton', staerke: .8}, {t: RD - .18, bis: RD + .50, art: 'leuchte_waechst', staerke: .6}, {t: S0, bis: S0 + .58, art: 'reifen_sackt', staerke: .7}, {t: kehr, bis: kehr + .66, art: 'leuchte_kehrt_zurueck', staerke: .3}, {t: K0, bis: K1, art: 'zeiger_laeuft', staerke: .6}, {t: K1, art: 'zeiger_steht', staerke: .5}, {t: E('umfrage') + .15, bis: P0 - .22, art: 'gleiten_zur_tankanzeige', staerke: .3}, {t: P0, art: 'pfeil_pulst', staerke: .6}, {t: FR, bis: FR + .65, art: 'fragezeichen', staerke: .5}, {t: SCHWENK[0], bis: SCHWENK[1], art: 'schwenk_zum_spiegel', staerke: .4}];
+  const ereignisse = [{t: EIS.um + .35, bis: EIS.frei + .75, art: 'gleiten_durch_scheibe', staerke: .5}, {t: H, art: 'warnton', staerke: .8}, {t: RD - .18, bis: RD + .50, art: 'leuchte_waechst', staerke: .6}, {t: S0, bis: S0 + .58, art: 'reifen_sackt', staerke: .7}, {t: kehr, bis: kehr + .66, art: 'leuchte_kehrt_zurueck', staerke: .3}, {t: K0, bis: K1, art: 'zeiger_laeuft', staerke: .6}, {t: K1, art: 'zeiger_steht', staerke: .5}, {t: E('umfrage') + .15, bis: P0 - .22, art: 'gleiten_zur_tankanzeige', staerke: .3}, {t: AN[0], bis: AN[1], art: 'anzeige_erwacht', staerke: .3}, {t: P0, art: 'pfeil_pulst', staerke: .6}, {t: FR, bis: FR + .65, art: 'fragezeichen', staerke: .5}, {t: WE, art: 'pfeil_pulst', staerke: .5}, {t: KO, art: 'kommentar_tipp', staerke: .6}, {t: SCHWENK[0], bis: SCHWENK[1], art: 'schwenk_zum_spiegel', staerke: .4}];
   stelle(0); return {g, stelle, kamera, ereignisse, innen: true, spiegel: {mitte: SP.toArray(), normale: SN.toArray(), scheinwerfer: [[-SPUR, WIRL.y, WIRL.z], [SPUR, WIRL.y, WIRL.z]]}, orte: {rund: ZR.toArray(), tank: ZT.toArray()}};
 }

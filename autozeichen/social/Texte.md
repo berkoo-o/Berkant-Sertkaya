@@ -1,4 +1,4 @@
-# Kennst du alle 6 Zeichen an deinem Auto? (Entwurf, 26.12.2026)
+# Kennst du alle 6 Zeichen an deinem Auto? (27.12.2026, Länge 61 Sekunden)
 
 Zeichen 6, der Pfeil neben der Zapfsäule, bleibt im Video absichtlich offen. Die Lösung steht in keinem der Texte.
 
@@ -9,7 +9,7 @@ Unter dem Siegel auf deinem Kennzeichen steckt ein Geheimcode. Fünf Zeichen an 
 
 Was bedeutet der kleine Pfeil neben der Zapfsäule?
 
-Quellen: FZV, StVZO, Bußgeldkatalog, ADAC, AutoScout24 · Stand: 26.12.2026
+Quellen: FZV, StVZO, Bußgeldkatalog, ADAC, AutoScout24 · Stand: 27.12.2026
 
 #function #Auto #Führerschein #Quiz #Wissen
 ```
@@ -21,7 +21,7 @@ Steht auf deinem Reifen nur M+S, kostet dich eine Fahrt auf Schnee 60 Euro und e
 
 Was bedeutet der kleine Pfeil neben der Zapfsäule?
 
-Quellen: FZV, StVZO, Bußgeldkatalog, ADAC, AutoScout24 · Stand: 26.12.2026
+Quellen: FZV, StVZO, Bußgeldkatalog, ADAC, AutoScout24 · Stand: 27.12.2026
 
 #function #Auto #Winterreifen #Quiz #Wissen
 ```
@@ -33,7 +33,7 @@ Der schwarze Balken auf der Prüfplakette funktioniert wie ein Stundenzeiger: St
 
 Weißt du, was der kleine Pfeil neben der Zapfsäule bedeutet?
 
-Quellen: StVZO, ADAC · Stand: 26.12.2026
+Quellen: StVZO, ADAC · Stand: 27.12.2026
 
 #function #Auto #Führerschein #Quiz #Wissen
 ```
@@ -51,7 +51,7 @@ Ein Geheimcode unter dem Siegel, ein Balken, der wie ein Uhrzeiger funktioniert,
 
 Was bedeutet der kleine Pfeil neben der Zapfsäule?
 
-Quellen: FZV, StVZO, StVO, Bußgeldkatalog, ADAC, AutoScout24/Innofact 2018 · Stand: 26.12.2026
+Quellen: FZV, StVZO, StVO, Bußgeldkatalog, ADAC, AutoScout24/Innofact 2018 · Stand: 27.12.2026
 
 #function #Auto #Führerschein #Winterreifen #Kennzeichen #Hauptuntersuchung #Quiz #Wissen
 ```

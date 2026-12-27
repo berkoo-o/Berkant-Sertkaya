@@ -7,5 +7,5 @@
  "tabs": 2,
  "upload": ["_mit_Musik"],
  "title": "Kennst du alle 6 Zeichen an deinem Auto?",
- "jobs": [{"name": "Zeichen_am_Auto", "query": "?fps=50&n=96&z=12", "frames": 3055, "audio": [{"file": "mix_autozeichen_music.flac", "suffix": "_mit_Musik"}]}]
+ "jobs": [{"name": "Zeichen_am_Auto", "query": "?fps=50&n=96&z=32", "frames": 3055, "audio": [{"file": "mix_autozeichen_music.flac", "suffix": "_mit_Musik"}]}]
 }

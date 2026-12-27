@@ -1,7 +1,7 @@
 // Kamerafahrt aus zwei Stücken: außen (vom hellen Rückspiegel-Licht bis zur vereisten Scheibe) und innen (Cockpit). Umgeschaltet wird nur, solange Eis (TAUEN) bzw. Licht (BLENDE) das ganze Bild deckt.
 // Stützen: [t, x, y, z, az, ho, breite, abstand, blende, {E, kegel, dx, dy, dz, blau, abend, regen}] in Weltmaß. Ziel (x, y, z); az = 0 schaut nach +y, az < 0 steht links; breite = Bildbreite am Ziel in m. Zeiten 0 … L, das äußere Stück läuft über die Naht.
 import {B, E, L, im} from './zeit.js';
-export const EIS = {voll: E('dot') + .28, um: E('dot') + .34, frei: im('hufeisen', 'gelbe') + .1};       // Scheibe füllt das Bild · Außen → Innen · aufgetaut
+export const EIS = {voll: E('dot') + .52, um: E('dot') + .58, frei: im('hufeisen', 'gelbe') + .2};       // Scheibe füllt das Bild · Außen → Innen · aufgetaut
 export const LICHT = {an: im('naht', 'gleich') - .1, um: im('naht', 'nachschaust') + .15, aus: im('naht', 'denk') + .25};   // Spiegel blendet auf · Innen → Außen · abgeklungen
 const STD = {E: 3.3, kegel: .34, dx: 0, dy: 0, dz: 0, blau: 1, abend: 1, regen: 1}, LOG = [6, 7, 8];
 const zeile = k => {const o = {...STD, ...(k[9] || {})}; return [k[0], ...k.slice(1, 6), Math.log(k[6]), Math.log(k[7]), Math.log(Math.max(1e-4, k[8] ?? .012)), o.E, o.kegel, o.dx, o.dy, o.dz, o.blau, o.abend, o.regen];};
