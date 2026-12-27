@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="0000_Sechs_Zeichen_Teil_2/Thumbnail_zeichen3.png" width="90"> | [**Kennst du alle 6 Zeichen? Teil 2 (Panzer, Reh, Hubschrauber)**](0000_Sechs_Zeichen_Teil_2) | bereit |
 | <img src="000_Zeichen_am_Auto/Thumbnail_autozeichen.png" width="90"> | [**Kennst du alle 6 Zeichen an deinem Auto?**](000_Zeichen_am_Auto) | bereit |
 | <img src="00_NATO_Austritt_1_32_Fahnen/Thumbnail_nato_fahnen2.png" width="90"> | [**Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 1: 32 Fahnen mit Militär)**](00_NATO_Austritt_1_32_Fahnen) | bereit |
 | <img src="00_NATO_Austritt_2_Aus_dem_Orbit/Thumbnail_nato_orbit.png" width="90"> | [**Was wäre, wenn Deutschland aus der NATO austritt? (Fassung 2: Aus dem Orbit)**](00_NATO_Austritt_2_Aus_dem_Orbit) | bereit |
