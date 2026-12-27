@@ -1,0 +1,6 @@
+// Bilder und Clip über kit/bilddienst.mjs. Bildbogen: node stiltests/feuerwerk_2_riesen.mjs <aus.jpg|png> "0.3,0.9,1.5" [n 24] [breite 360] [spalten 8] [zusatz "&ohne"]
+// Clip: node stiltests/feuerwerk_2_riesen.mjs clip <aus.mp4> <von> <bis> [n 24] [fps 25] [breite 720] [zusatz]
+import http from 'node:http'; import path from 'node:path';
+const A = process.argv.slice(2), clip = A[0] === 'clip'; if (clip) A.shift(); const out = path.resolve(A[0]), url = (n, zu) => `http://localhost:8780/stiltests/feuerwerk_2_riesen.html?n=${n}${zu}`;
+const q = clip ? (() => {const [, v, b, n = '24', fps = '25', br = '720', zu = ''] = A, z = []; for (let i = 0; i < Math.round((b - v) * fps); i++) z.push(+v + i / fps); return {url: url(n, zu), zeiten: z, fps: +fps, breite: +br, clip: true, out};})() : (() => {const [, t = '0.9', n = '24', br = '360', sp = '8', zu = ''] = A; return {url: url(n, zu), zeiten: t.split(',').map(Number), breite: +br, spalten: +sp, out};})();
+const a = await new Promise((ja, nein) => {const r = http.request({host: '127.0.0.1', port: 8781, method: 'POST', timeout: 1800000}, a => {let s = ''; a.on('data', d => s += d); a.on('end', () => ja(JSON.parse(s)));}); r.on('error', nein); r.end(JSON.stringify(q));}); console.log(a.log.join('\n')); process.exit(a.ok ? 0 : 1);
