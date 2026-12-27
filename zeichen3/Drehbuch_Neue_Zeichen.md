@@ -16,7 +16,7 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 
 1. „Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.“
 2. „Dieses kleine Dach am Straßenrand ist für Hubschrauber gedacht.“
-3. „Diese blauen Reflektoren sollen Rehe aufhalten. Große Studien fanden keine Wirkung.“
+3. „Diese blauen Reflektoren sollen Wild aufhalten. Große Studien fanden keine nachweisbare Wirkung.“
 
 ## B. Beste Hook mit Begründung
 
@@ -31,10 +31,10 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 |---|---|---|---|
 | 1 | Gelbes Panzer-Schild (50 / 90) | Dieses gelbe Schild gilt nicht für dich, sondern für Panzer. Es zeigt, bis zu welcher Lastenklasse sie über die Brücke dürfen. | Panzer rollt aus dem Nebel über die Stahlbrücke, dicht an uns vorbei, der Boden zittert; rechte Zahl mit einem Pfeil leuchtet auf |
 | – | Überblick | Fünf Zeichen kommen noch, und eins musst du selbst lösen. | Kamera steigt über die Brücke, fünf Lichter gehen entlang der Strecke an |
-| 2 | Leitpfosten: Rechteck und zwei Punkte | Im Nebel helfen die Leitpfosten: Rechteck heißt rechter Fahrbahnrand, zwei Punkte heißen linker. | Auto taucht in eine Nebelbank, die Straße verschwindet, links und rechts springen die Reflektoren an und zeichnen die Kurve |
+| 2 | Leitpfosten: Rechteck und zwei Punkte | Im Nebel helfen die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker. | Auto taucht in eine Nebelbank, die Straße verschwindet, links und rechts springen die Reflektoren an und zeichnen die Kurve |
 | 3 | Weißes Schild mit A am Laster (**bleibt offen**) | Und was heißt das A auf diesem Laster? Das verrate ich dir nicht. Schreib es in die Kommentare. | Laster mit Gischt vor uns, wir ziehen daneben, das A blitzt vorn noch einmal auf; Plane bleibt zu |
-| 4 | Blaue Reflektoren im Wald | Diese blauen Reflektoren sollen Rehe von der Straße fernhalten. Doch mehrere große Studien fanden keine Wirkung. | Blaue Punkte glimmen nacheinander, Reh hebt den Kopf und läuft trotzdem los, Bremslichter, viel Abstand |
-| 5 | Streifen an der Baustellenbake | An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links ab, fährst du links vorbei. | Baken mit gelben Leuchten kommen schnell näher, Streifen „fließen“ nach links unten, das Auto zieht hinüber |
+| 4 | Blaue Reflektoren im Wald | Diese blauen Reflektoren sollen Wild von der Straße fernhalten. Mehrere große Studien fanden aber keine nachweisbare Wirkung. | Blaue Punkte glimmen nacheinander, Reh hebt den Kopf und läuft trotzdem los, Bremslichter, viel Abstand |
+| 5 | Streifen an der Baustellenbake | An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei. | Baken mit gelben Leuchten kommen schnell näher, Streifen „fließen“ nach links unten, das Auto zieht hinüber |
 | 6 | Gelber Pfahl mit kleinem Dach | Und dieses kleine Dach ist für Hubschrauber gedacht: Hier verläuft eine Gasleitung. | Hubschrauber zieht tief über das Auto, Suchlicht springt von Dach zu Dach, unter der Erde leuchtet die Leitung auf |
 | – | Schluss | Und, weißt du, was das A bedeutet? | Laster kommt noch einmal ins Bild, Fragezeichen neben dem A |
 | – | Loop | Und falls dir gleich etwas Schweres entgegenkommt: | Kurve zur Stahlbrücke, Lichter im Nebel, weiter bei 0,0 |
@@ -50,13 +50,13 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 
 [explaining] Es zeigt, bis zu welcher Lastenklasse sie über die Brücke dürfen. [curious] Fünf Zeichen kommen noch, und eins musst du selbst lösen.
 
-[explaining] Im Nebel helfen die Leitpfosten: Rechteck heißt rechter Fahrbahnrand, zwei Punkte heißen linker.
+[explaining] Im Nebel helfen die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker.
 
 [curious] Und was heißt das A auf diesem Laster? Das verrate ich dir nicht. [warm] Schreib es in die Kommentare.
 
-[explaining] Diese blauen Reflektoren sollen Rehe von der Straße fernhalten. Doch mehrere große Studien fanden keine Wirkung.
+[explaining] Diese blauen Reflektoren sollen Wild von der Straße fernhalten. Mehrere große Studien fanden aber keine nachweisbare Wirkung.
 
-An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links ab, fährst du links vorbei.
+An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei.
 
 [curious] Und dieses kleine Dach ist für Hubschrauber gedacht: Hier verläuft eine Gasleitung.
 
@@ -128,8 +128,13 @@ Auflösung als spätere Antwort auf den angepinnten Kommentar: Das A steht für 
 | Panzer-Schild zeigt Lastenklassen für Militärfahrzeuge | MIZ-Richtlinien und FAQ der BASt, dpa/t-online 2013 | „Die Zahl sind Tonnen“, „Die Schilder kommen zurück“; Restbestand, nur im Westen |
 | Rechteck rechts, zwei Punkte links | StVO Anlage 4 (Zeichen 620), HLB | „Geisterfahrer erkennt man daran“; gilt für Landstraßen, auf der Autobahn stehen Pfosten nur rechts |
 | A heißt Abfall | § 55 KrWG, § 10 AbfVerbrG | „giftig“, „jeder Müllwagen“ |
-| Blaue Reflektoren ohne messbare Wirkung | UDV, FVA Baden-Württemberg, BASt 2019 | „bewiesen wirkungslos“; ADAC und Jagdverband meldeten auf Teststrecken weniger Unfälle |
+| Blaue Reflektoren ohne nachweisbare Wirkung | UDV (Göttingen, Zürich), FVA Baden-Württemberg, BASt, DVR-Beschluss 2020 | „bewiesen wirkungslos“; ADAC und Jagdverband meldeten auf Teststrecken weniger Unfälle |
 | Streifen fallen zur Seite, auf der man vorbeifährt | VwV-StVO zu § 43, RSA 21 Teil A 3.4.3 | „Die Streifen stehen immer richtig“ |
 | Dach auf dem gelben Pfahl ist für die Kontrolle aus der Luft | §§ 3 und 4 GasHDrLtgV, Herstellerangabe „Flugmarkierungshaube“ | „Die Leitung liegt genau unter dem Pfahl“ |
 
-Gegenprüfung durch einen zweiten Agenten läuft (27.12.2026), Ergebnis wird hier nachgetragen.
+Gegenprüfung durch zweite Agenten (27.12.2026):
+
+- **Bestätigt:** Bake, Leitpfosten
+- **Genauer gefasst:** blaue Reflektoren. „Wild“ statt „Rehe“ und „keine nachweisbare Wirkung“, weil der Jagdverband 2016 auf Teststrecken in Schleswig-Holstein einen Rückgang meldete
+- **Aussehen:** blauer Halbkreisreflektor sitzt auf Höhe des schwarzen Feldes an der straßenabgewandten Kante; Leitpfosten 12 cm breit, 100 cm hoch, schwarzes Feld 25 cm, auf der Rückseite jeweils die andere Form; die Nebelszene spielt auf einer Landstraße mit Gegenverkehr
+- **Offen:** Panzer-Schild, A am Laster, Pfahl mit Dach (Prüfung läuft)
