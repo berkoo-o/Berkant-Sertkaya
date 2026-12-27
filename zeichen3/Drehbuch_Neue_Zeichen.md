@@ -15,7 +15,7 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 ## A. Drei Hook-Varianten
 
 1. „Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.“
-2. „Dieses kleine Dach am Straßenrand ist für Hubschrauber gedacht.“
+2. „Dieses kleine Dach am Straßenrand sollst nicht du sehen, sondern ein Hubschrauber.“
 3. „Diese blauen Reflektoren sollen Wild aufhalten. Große Studien fanden keine nachweisbare Wirkung.“
 
 ## B. Beste Hook mit Begründung
@@ -35,7 +35,7 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 | 3 | Weißes Schild mit A am Laster (**bleibt offen**) | Und was heißt das A auf diesem Laster? Das verrate ich dir nicht. Schreib es in die Kommentare. | Laster mit Gischt vor uns, wir ziehen daneben, das A blitzt vorn noch einmal auf; Plane bleibt zu |
 | 4 | Blaue Reflektoren im Wald | Diese blauen Reflektoren sollen Wild von der Straße fernhalten. Mehrere große Studien fanden aber keine nachweisbare Wirkung. | Blaue Punkte glimmen nacheinander, Reh hebt den Kopf und läuft trotzdem los, Bremslichter, viel Abstand |
 | 5 | Streifen an der Baustellenbake | An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei. | Baken mit gelben Leuchten kommen schnell näher, Streifen „fließen“ nach links unten, das Auto zieht hinüber |
-| 6 | Gelber Pfahl mit kleinem Dach | Und dieses kleine Dach ist für Hubschrauber gedacht: Hier verläuft eine Gasleitung. | Hubschrauber zieht tief über das Auto, Suchlicht springt von Dach zu Dach, unter der Erde leuchtet die Leitung auf |
+| 6 | Gelber Pfahl mit kleinem Dach | Und dieses kleine Dach ist für die Kontrolle aus der Luft gedacht: Hier verläuft eine Gasleitung. | Hubschrauber zieht tief über das Auto, Suchlicht springt von Dach zu Dach, unter der Erde leuchtet die Leitung auf |
 | – | Schluss | Und, weißt du, was das A bedeutet? | Laster kommt noch einmal ins Bild, Fragezeichen neben dem A |
 | – | Loop | Und falls dir gleich etwas Schweres entgegenkommt: | Kurve zur Stahlbrücke, Lichter im Nebel, weiter bei 0,0 |
 
@@ -58,7 +58,7 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 
 An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei.
 
-[curious] Und dieses kleine Dach ist für Hubschrauber gedacht: Hier verläuft eine Gasleitung.
+[curious] Und dieses kleine Dach ist für die Kontrolle aus der Luft gedacht: Hier verläuft eine Gasleitung.
 
 [warm] Und, weißt du, was das A bedeutet? [short pause] Und falls dir gleich etwas Schweres entgegenkommt: [curious] Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.
 ```
@@ -137,4 +137,6 @@ Gegenprüfung durch zweite Agenten (27.12.2026):
 - **Bestätigt:** Bake, Leitpfosten
 - **Genauer gefasst:** blaue Reflektoren. „Wild“ statt „Rehe“ und „keine nachweisbare Wirkung“, weil der Jagdverband 2016 auf Teststrecken in Schleswig-Holstein einen Rückgang meldete
 - **Aussehen:** blauer Halbkreisreflektor sitzt auf Höhe des schwarzen Feldes an der straßenabgewandten Kante; Leitpfosten 12 cm breit, 100 cm hoch, schwarzes Feld 25 cm, auf der Rückseite jeweils die andere Form; die Nebelszene spielt auf einer Landstraße mit Gegenverkehr
-- **Offen:** Panzer-Schild, A am Laster, Pfahl mit Dach (Prüfung läuft)
+- **Bestätigt:** Panzer-Schild. Kein schwarzer Außenrand, Ziffern links und rechts gleich groß, Rohr zeigt nach links; Landstraße oder Gemeindebrücke zeigen, keine Autobahnbrücke (dort seit 2009 keine Schilder mehr)
+- **Bestätigt:** A am Laster. Schlanker Buchstabe, 20 cm hoch, Striche nur 2 cm dick, Tafel 40 × 30 cm, vorn und hinten, kein Rand
+- **Genauer gefasst:** Pfahl mit Dach. „Kontrolle aus der Luft“ statt „für Hubschrauber“, weil auch Flugzeuge fliegen (Beleg: ONTRAS, Ferngasleitung 32, S. 28). Dach orange auf gelbem Pfahl, lange Seite in Leitungsrichtung, bei einer Straßenquerung also quer zur Straße. Hubschrauber in der Dämmerung und nicht zu tief; ein nächtlicher Kontrollflug mit Suchlicht ist nicht belegt und bleibt reine Bildidee
