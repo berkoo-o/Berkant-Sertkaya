@@ -8,6 +8,8 @@ Stand: 27.12.2026 · geplant 56,73 Sekunden (26 Takte zu 110 BPM, endgültig nac
 
 **Regel für dieses Video:** Niemand hält Feuerwerk in der Hand, es ist überhaupt keine Person im Bild. Keine Verletzten, keine Anleitung, keine echten Marken.
 
+> **Gewählt am 27.12.2026: Nachtflug**, ergänzt um Hochhäuser und einen Skyline Tower („viel Action bitte, aber trotzdem erklärbar“). Aufnahme liegt vor: 27 Takte = 58,91 s. Gültig sind der gesprochene Text in `voice/saetze_text.json`, die Zeiten in `src/zeit.js`, die Titel in `src/ov.js` und der Ablauf in `BAUEN.md`; frühere Zeitangaben und die Vergleiche der drei Welten unten sind der Stand davor.
+
 ## Strecke
 
 Raketen im Getränkekasten → Himmel → Reihe der Batterien → freie Fläche mit dem Bodenkreisel → Lenkrad auf dem Bock → Versandkarton → Vulkan → acht Meter zurück zu den Raketen.

@@ -1,0 +1,6 @@
+// Bilder aus dem Film (über kit/bilddienst.mjs): node feuerwerk/film.mjs <ausgabe.jpg> "0,1.5,3" oder "von:bis:schritt" [n] [breite je Bild] [spalten] [zusatz, z. B. "&nur=2&ohne"] [seite video.html]
+import http from 'node:http'; import path from 'node:path';
+const [, , out, taus = '0', n = '24', b = '360', sp = '8', zu = '', seite = 'video.html'] = process.argv;
+const zeiten = taus.includes(':') ? (() => {const [a, e, s] = taus.split(':').map(Number), l = []; for (let t = a; t < e - 1e-6; t += s) l.push(+t.toFixed(3)); return l;})() : taus.split(',').map(Number);
+export const frage = q => new Promise((ja, nein) => {const r = http.request({host: '127.0.0.1', port: 8781, method: 'POST', timeout: 900000}, a => {let s = ''; a.on('data', d => s += d); a.on('end', () => ja(JSON.parse(s)));}); r.on('error', e => nein(new Error(e.code === 'ECONNREFUSED' ? 'Der Bilddienst läuft nicht (node kit/bilddienst.mjs).' : e.message))); r.end(JSON.stringify(q));});
+if (process.argv[1].endsWith('film.mjs')) {const a = await frage({url: `http://localhost:8780/feuerwerk/${seite}?n=${n}${zu}`, zeiten, breite: +b, spalten: +sp, out: path.resolve(out)}); console.log(a.log.join('\n')); process.exit(a.ok ? 0 : 1);}

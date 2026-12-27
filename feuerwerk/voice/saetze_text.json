@@ -1,0 +1,13 @@
+[["rakete", "Diese Rakete darfst du nicht zünden, denn auf ihr steht F drei statt F zwei.", 0.2],
+ ["erlaubnis", "Dafür brauchst du in Deutschland eine Erlaubnis.", 0.2],
+ ["fuenf", "Fünf Zeichen kommen noch, und eins musst du selbst lösen.", 1.0],
+ ["ziffern", "Die ersten vier Ziffern hier verraten, wer das Feuerwerk geprüft hat: Null, fünf, acht, neun ist die Bundesanstalt B-A-M.", 0.3],
+ ["andere", "Andere Prüfnummern aus der EU gelten aber auch.", 0.1],
+ ["fehlt", "Fehlt die Registriernummer oder das C-E-Zeichen, lass die Finger davon.", 1.0],
+ ["nem", "Und was bedeutet N-E-M?", 0.3],
+ ["komm", "Das verrate ich dir nicht, schreib es in die Kommentare.", 1.2],
+ ["p1", "Mit P eins darfst du nicht böllern, denn das ist Pyrotechnik für technische Zwecke, zum Beispiel für Airbags.", 1.5],
+ ["karton", "Die eins Punkt vier am Versandkarton heißt: Die Explosionsgefahr ist gering, und geht etwas hoch, bleibt die Wirkung weitgehend auf das Paket beschränkt.", 1.0],
+ ["abstand", "Und beim Zünden gilt für F zwei: mindestens acht Meter Abstand.", 1.4],
+ ["frage", "Also, weißt du, was N-E-M bedeutet?", 0.7],
+ ["naht", "Und egal, wie harmlos sie aussieht:", 0]]
