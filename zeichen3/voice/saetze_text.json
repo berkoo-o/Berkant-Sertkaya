@@ -1,0 +1,14 @@
+[
+ ["panzer", "Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.", 0.15],
+ ["klasse", "Es zeigt, bis zu welcher Lastenklasse sie über die Brücke dürfen.", 0.45],
+ ["fuenf", "Fünf Zeichen kommen noch, und eins musst du selbst lösen.", 1.0],
+ ["pfosten", "Im Nebel helfen dir die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker.", 1.15],
+ ["laster", "Und was heißt das A auf diesem Laster? Das verrate ich dir nicht.", 0.25],
+ ["komm", "Schreib es in die Kommentare.", 1.1],
+ ["blau", "Diese blauen Reflektoren sollen Wild von der Straße fernhalten.", 0.5],
+ ["studien", "Mehrere große Studien fanden aber keine nachweisbare Wirkung.", 1.1],
+ ["bake", "An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei.", 0.9],
+ ["dach", "Und dieses kleine Dach ist für die Kontrolle aus der Luft gedacht: Hier verläuft eine Gasleitung.", 1.0],
+ ["frage", "Also, weißt du, was das A bedeutet?", 0.6],
+ ["naht", "Und falls dir gleich etwas Schweres entgegenkommt:", 0]
+]

@@ -1,6 +1,6 @@
 # Kennst du alle 6 Zeichen? (Teil 2 der Nachtfahrt, neue Straßenzeichen)
 
-Stand: 27.12.2026 · rund 62 Sekunden · 1080 × 1920 · Stil „Nachtfahrt“ aus Teil 1, neue Strecke · nahtloser Loop ohne Outro
+Stand: 27.12.2026 · 56,7 Sekunden · 1080 × 1920 · Stil „Nachtfahrt“ aus Teil 1, neue Strecke · nahtloser Loop ohne Outro
 
 > **Wunsch des Nutzers (27.12.2026):** „Da hat mir das erste Video mit den Zeichen viel mehr gefallen, da war etwas Action (aber nicht zu viel) und Bewegung drinnen, bitte paar neue Zeichen nehmen.“ Gemeint ist `zeichen/` im Vergleich zum Auto-Quiz `autozeichen/`. Zeichen und Reihenfolge zuerst schicken und freigeben lassen, erst danach alles bauen.
 
@@ -31,12 +31,12 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 |---|---|---|---|
 | 1 | Gelbes Panzer-Schild (50 / 90) | Dieses gelbe Schild gilt nicht für dich, sondern für Panzer. Es zeigt, bis zu welcher Lastenklasse sie über die Brücke dürfen. | Panzer rollt aus dem Nebel über die Stahlbrücke, dicht an uns vorbei, der Boden zittert; rechte Zahl mit einem Pfeil leuchtet auf |
 | – | Überblick | Fünf Zeichen kommen noch, und eins musst du selbst lösen. | Kamera steigt über die Brücke, fünf Lichter gehen entlang der Strecke an |
-| 2 | Leitpfosten: Rechteck und zwei Punkte | Im Nebel helfen die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker. | Auto taucht in eine Nebelbank, die Straße verschwindet, links und rechts springen die Reflektoren an und zeichnen die Kurve |
+| 2 | Leitpfosten: Rechteck und zwei Punkte | Im Nebel helfen dir die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker. | Auto taucht in eine Nebelbank, die Straße verschwindet, links und rechts springen die Reflektoren an und zeichnen die Kurve |
 | 3 | Weißes Schild mit A am Laster (**bleibt offen**) | Und was heißt das A auf diesem Laster? Das verrate ich dir nicht. Schreib es in die Kommentare. | Laster mit Gischt vor uns, wir ziehen daneben, das A blitzt vorn noch einmal auf; Plane bleibt zu |
 | 4 | Blaue Reflektoren im Wald | Diese blauen Reflektoren sollen Wild von der Straße fernhalten. Mehrere große Studien fanden aber keine nachweisbare Wirkung. | Blaue Punkte glimmen nacheinander, Reh hebt den Kopf und läuft trotzdem los, Bremslichter, viel Abstand |
 | 5 | Streifen an der Baustellenbake | An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, fährst du links vorbei. | Baken mit gelben Leuchten kommen schnell näher, Streifen „fließen“ nach links unten, das Auto zieht hinüber |
 | 6 | Gelber Pfahl mit kleinem Dach | Und dieses kleine Dach ist für die Kontrolle aus der Luft gedacht: Hier verläuft eine Gasleitung. | Hubschrauber zieht tief über das Auto, Suchlicht springt von Dach zu Dach, unter der Erde leuchtet die Leitung auf |
-| – | Schluss | Und, weißt du, was das A bedeutet? | Laster kommt noch einmal ins Bild, Fragezeichen neben dem A |
+| – | Schluss | Also, weißt du, was das A bedeutet? | Laster kommt noch einmal ins Bild, Fragezeichen neben dem A |
 | – | Loop | Und falls dir gleich etwas Schweres entgegenkommt: | Kurve zur Stahlbrücke, Lichter im Nebel, weiter bei 0,0 |
 
 **Offene Frage:** Das A am Laster wird nicht aufgelöst. Im Bild darf nichts die Lösung verraten: Plane geschlossen, kein Container mit sichtbarer Ladung.
@@ -50,7 +50,7 @@ Stahlbrücke über den Fluss → Nebelbank im Tal → Landstraße hinter dem Las
 
 [explaining] Es zeigt, bis zu welcher Lastenklasse sie über die Brücke dürfen. [curious] Fünf Zeichen kommen noch, und eins musst du selbst lösen.
 
-[explaining] Im Nebel helfen die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker.
+[explaining] Im Nebel helfen dir die Leitpfosten: Ein Rechteck heißt rechter Fahrbahnrand, zwei Punkte übereinander heißen linker.
 
 [curious] Und was heißt das A auf diesem Laster? Das verrate ich dir nicht. [warm] Schreib es in die Kommentare.
 
@@ -60,10 +60,10 @@ An der Baustelle zeigen die Streifen den Weg: Fallen sie nach links unten ab, f�
 
 [curious] Und dieses kleine Dach ist für die Kontrolle aus der Luft gedacht: Hier verläuft eine Gasleitung.
 
-[warm] Und, weißt du, was das A bedeutet? [short pause] Und falls dir gleich etwas Schweres entgegenkommt: [curious] Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.
+[warm] Also, weißt du, was das A bedeutet? [short pause] Und falls dir gleich etwas Schweres entgegenkommt: [curious] Dieses gelbe Schild gilt nicht für dich, sondern für Panzer.
 ```
 
-Noch nicht aufgenommen. Zwei Takes, natürliches Tempo, erst nach der Freigabe der Zeichen.
+Aufgenommen am 27.12.2026 (eleven_v4, zwei Takes). Verwendet wird **Take 2**, auf 26 Takte zu 110 BPM gelegt (56,73 s, Pausen nur verlängert, nichts beschleunigt). Wortzeiten in `voice/worte.json` und `src/zeit.js`.
 
 ## E. Szenenplan
 
@@ -77,7 +77,7 @@ Noch nicht aufgenommen. Zwei Takes, natürliches Tempo, erst nach der Freigabe d
 - **45–53 s Feld:** gelbe Pfähle mit Dach, Hubschrauber, Leitung unter der Erde als Lichtlinie
 - **53–62 s Schluss:** Laster mit A, Frage, Kurve zur Brücke, Lichter im Nebel, Loop
 
-Zeiten geschätzt, endgültig nach Toms Aufnahme.
+Endgültige Zeiten nach Toms Aufnahme: Tabelle in `BAUEN.md`.
 
 ## F. Higgsfield
 
