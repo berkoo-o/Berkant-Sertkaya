@@ -19,11 +19,11 @@ export const KAMERA = [
   blick(44.00, [3.90, -8.4, 1.95], -1, 5, 7.3, 32, .014, {zi: DACH, E: 3.6}),
   blick(44.55, [6.20, -6.2, 1.22], 15.5, 11.5, 5.0, 22.5, .011, {zi: DACH, E: 3.8}),
   blick(45.20, [7.25, -4.95, 1.10], 33.5, 15.5, 4.1, 27, .010, {zi: DACH, E: 3.0}),
-  blick(46.05, [7.50, -4.70, 1.10], 40, 23.5, 4.05, 43.5, .006, {zi: DACH, E: 1.9}),
-  blick(46.90, [6.95, -4.48, 1.26], 42.3, 21.5, 4.3, 45, .005, {zi: DACH, E: 1.8}),
+  blick(46.05, [7.50, -4.70, 1.10], 45, 23.5, 4.05, 43.5, .006, {zi: DACH, E: 1.9}),
+  blick(46.90, [6.95, -4.48, 1.26], 43.5, 21.5, 4.3, 45, .005, {zi: DACH, E: 1.8}),
   blick(47.42, [4.55, -4.15, 1.95], 40.5, 12, 5.3, 47, .004, {zi: LINKS, E: 1.5, kegel: .24}),
-  blick(48.08, [1.10, -3.0, 2.60], 36, 6.5, 6.6, 47, .004, {zi: LINKS, E: 1.7, kegel: .26}),
-  blick(48.64, [1.55, -.55, 2.90], 14, -2, 8.8, 42, .009, {E: 2.4})];
+  blick(48.32, [1.10, -3.0, 2.60], 36, 6.5, 6.6, 47, .004, {zi: LINKS, E: 1.7, kegel: .26}),
+  blick(48.95, [1.55, -.55, 2.90], 14, -2, 8.8, 42, .009, {E: 2.4})];
 export async function bauen(D) {saat(61); const root = new THREE.Group(), lade = n => new GLTFLoader().loadAsync(new URL(`../modelle/${n}.glb`, import.meta.url).href);
   // Höhe des gezeichneten Bodennetzes (2-m-Raster aus werk.js, Ecken bei ungeradem x und geradem y), sonst schwebt oder versinkt etwas an den Hängen
   const boden = (x, y) => {const Y = y + D.y0, x0 = Math.floor((x - 1) / 2) * 2 + 1, y0 = Math.floor(Y / 2) * 2, u = (x - x0) / 2, v = (Y - y0) / 2, a = hoehe(x0, y0 + 2), b = hoehe(x0, y0), c = hoehe(x0 + 2, y0), d = hoehe(x0 + 2, y0 + 2); return v > u ? b + u * (d - a) + v * (a - b) : b + u * (c - b) + v * (d - c);};
@@ -48,7 +48,7 @@ export async function bauen(D) {saat(61); const root = new THREE.Group(), lade =
   // ---------- Lichtlinie im Gras: zeichnet die Leitung nach ----------
   const LANG = ABST * 4.4, linie = (() => {const n = Math.round(LANG / .3), P = [], Q = [], I = []; for (let i = 0; i <= n; i++) for (const k of [-1, 1]) {const s = i * LANG / n, [x, y] = KREUZ(s, k * .34); P.push(x, y, boden(x, y) + (Math.abs(x) < 3.9 ? .012 : .045)); Q.push(s, k);} for (let i = 0; i < n; i++) {const a = i * 2; I.push(a, a + 1, a + 3, a, a + 3, a + 2);} const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('sv', new THREE.Float32BufferAttribute(Q, 2)); g.setIndex(I);
     const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: {vor: {value: 0}, k: {value: 1}}, vertexShader: 'attribute vec2 sv; varying vec2 q; varying float e; void main(){ q = sv; vec4 p = modelViewMatrix * vec4(position, 1.); e = length(p.xyz); gl_Position = projectionMatrix * p; }',
-      fragmentShader: `varying vec2 q; varying float e; uniform float vor, k; void main(){ float u = fract(q.x / 1.5) * 1.5, d = max(abs(u - .55) - .42, 0.), v = q.y * .34, kern = exp(-(v * v + d * d) / .0015), hof = exp(-(v * v + d * d * .5) / .012); float an = smoothstep(vor, vor - 1.4, q.x) * smoothstep(.25, .6, q.x), kopf = exp(-pow((q.x - vor + .5) / .9, 2.)) * step(.01, vor); float a = (kern * .52 + hof * .16) * (an + kopf * .9) * k * (1. - smoothstep(24., 80., e) * .6); gl_FragColor = vec4(vec3(1., .60, .24) * a, 1.); }`}); const o = new THREE.Mesh(g, m); o.renderOrder = 1; o.frustumCulled = false; root.add(o); return o;})();
+      fragmentShader: `varying vec2 q; varying float e; uniform float vor, k; void main(){ float u = fract(q.x / 1.5) * 1.5, d = max(abs(u - .55) - .96, 0.), v = q.y * .34, kern = exp(-(v * v + d * d) / .0015), hof = exp(-(v * v + d * d * .5) / .012); float an = smoothstep(vor, vor - 1.4, q.x) * smoothstep(.25, .6, q.x), kopf = exp(-pow((q.x - vor + .5) / .9, 2.)) * step(.01, vor); float a = (kern * .52 + hof * .16) * (an + kopf * .9) * k * (1. - smoothstep(24., 80., e) * .6); gl_FragColor = vec4(vec3(1., .60, .24) * a, 1.); }`}); const o = new THREE.Mesh(g, m); o.renderOrder = 1; o.frustumCulled = false; root.add(o); return o;})();
   // ---------- Hubschrauber, seine Lampe, Widerschein, Schatten des Dachs im Lichtfleck ----------
   const HE = await heli(); root.add(HE.g); const strahl = D.lampe({p: [0, 0, 20], z: [0, 0, 0], c: '#fff4dc', I: 0, w: .1, pen: .75, an: 0}), wider = D.lampe({p: [0, 0, 18], c: '#ffe6c2', I: 120, d: 17, an: 0});
   const fleck = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {k: {value: 0}}, vertexShader: 'varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float k; void main(){ vec2 d = max(abs(u * vec2(.75, .55)) - vec2(.27, .13), 0.); float a = 1. - smoothstep(0., .13, length(d)); gl_FragColor = vec4(0., 0., 0., a * k); }'})); fleck.rotation.z = DR; fleck.renderOrder = 1; root.add(fleck);

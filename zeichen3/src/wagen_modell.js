@@ -1,6 +1,6 @@
 // Das hochwertige rote Auto: Karosserie aus modelle/wagen.glb (gebaut von blender/wagen.py), hier Lack, Glas, Leuchten, Räder. Frei erfunden, ohne Marke. Schnittstelle wie auto() in auto.js:
 //   const A = await wagenModell({ohneRad: [0]});  A.g, A.raeder[i], A.achse[i], A.R, A.lenk(w), A.blinker(k, seite), A.park(k, seite), A.licht(k), A.bremse(k), A.hier
-//   Nullpunkt Mitte am Boden, Front +y, rechts +x. Ohne hinteres Kennzeichen (heck.js sitzt in der Mulde), ohne Tankklappe. Der Knotenname in der GLB ist der Werkstoff (STOFF).
+//   Nullpunkt Mitte am Boden, Front +y, rechts +x. Ohne Tankklappe. Der Knotenname in der GLB ist der Werkstoff (STOFF).
 import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {PI, V, L, gruppe, mit, kiste, bildTafel} from './bau.js'; import {rad} from './rad.js';
 const R = .318, YV = 1.29, YH = -1.27, SPUR = .765;
 const G_N = `float hw(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); } float nw(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(hw(i), hw(i + vec3(1,0,0)), f.x), mix(hw(i + vec3(0,1,0)), hw(i + vec3(1,1,0)), f.x), f.y), mix(mix(hw(i + vec3(0,0,1)), hw(i + vec3(1,0,1)), f.x), mix(hw(i + vec3(0,1,1)), hw(i + vec3(1,1,1)), f.x), f.y), f.z); }
@@ -46,6 +46,7 @@ export async function wagenModell({ohneRad = []} = {}) {
   const netze = []; gl.scene.traverse(o => {if (o.isMesh) netze.push(o);}); for (const o of netze) {const n = o.name; if (n === 'schnee') continue; o.material = n.startsWith('led_') ? lampe(n.slice(4)) : (St[n] ||= (STOFF[n] || STOFF.schwarz)()); o.position.set(0, 0, 0); o.castShadow = WIRFT.has(n); o.receiveShadow = !n.startsWith('led_') && !OHNE.has(n); if (o.material.transparent) o.renderOrder = n.startsWith('glas') ? 1 : 2; nT += o.geometry.index.count / 3; g.add(o);}
   // Kennzeichen vorn (Muster, frei erfunden)
   const kz = (g, w, h) => {const e = w / 520; g.scale(e, e); g.fillStyle = '#101216'; g.beginPath(); g.roundRect(0, 0, 520, 110, 12); g.fill(); g.fillStyle = '#eef0ec'; g.beginPath(); g.roundRect(6, 6, 508, 98, 8); g.fill(); g.fillStyle = '#1d4aa8'; g.beginPath(); g.roundRect(6, 6, 44, 98, 8); g.fill(); g.fillStyle = '#15171b'; g.font = '800 82px "Inter Tight"'; g.textAlign = 'center'; g.fillText('XX FN 27', 284, 85);};
+  g.add(gruppe(() => mit(L([0, -2.066, .752], [-.10, 0, 0]), () => {kiste('matt', '#101115', [.76, .020, .225], [0, .006, 0], .02); bildTafel(.62, .131, kz, false, L([0, -.0075, 0]), .32, 800);})));
   g.add(gruppe(() => mit(L([0, 2.094, .560], [0, 0, PI]), () => {kiste('matt', '#14171c', [.54, .022, .125], [0, .006, 0], .01); bildTafel(.52, .11, kz, false, L([0, -.0075, 0]), .32, 700);})));
   // Räder
   const raeder = [], achse = []; let vorlage = null; const fuer = () => {if (!vorlage) vorlage = {fe: rad({links: true}).fe, re: reifen()}; const q = new THREE.Group(); q.add(vorlage.fe.clone(), vorlage.re.clone()); return q;};

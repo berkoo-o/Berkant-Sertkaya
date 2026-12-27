@@ -1,22 +1,22 @@
 // Station 2: Nebelbank mit Leitpfosten. Ein Wagen kommt mit gelblichem Schein entgegen und zieht links vorbei, dann rechts das Rechteck, quer über die Straße links die zwei Punkte; am Ende rote Rückleuchten im Nebel (Laster gehört Station 3).
-import * as THREE from 'three'; import {PI, V, saat, rnd, zw, gruppe, kiste, zyl, rohr} from './bau.js'; import {im, ss, s5, L} from './zeit.js'; import {LASTER} from './strecke.js'; import {pfostenReihe, UHR} from './s2_pfosten.js'; import {Nebelfeld} from './s2_nebelfeld.js'; import {gras} from './s2_gras.js'; import {wagenModell} from './wagen_modell.js';
+import * as THREE from 'three'; import {PI, V, saat, rnd, zw, gruppe, kiste, zyl, rohr} from './bau.js'; import {im, ss, s5, L} from './zeit.js'; import {LASTER} from './strecke.js'; import {pfostenReihe, UHR} from './s2_pfosten.js'; import {Nebelfeld} from './s2_nebelfeld.js'; import {gras} from './s2_gras.js'; import {wagenModell} from './wagen_modell.js'; import {Schein} from './s1_licht.js';
 const G = PI / 180, YP = [-9, 3, 15, 27, 39, 51], XP = 4.45, HELD = 1, T1 = im('pfosten', 'Rechteck'), T2 = im('pfosten', 'zwei');
 // ---------- Kamera: eigene weiche Bahn durch wenige Punkte, daraus dichte Stützen ----------
 // [t, Ort x, y, z, Blick nach rechts, nach oben (Grad), Bildbreite je Meter Abstand, Schärfeabstand, Blende, E, kegel, regen]
 const BAHN = [
   [12.10, .797, -20.41, 3.11, 3, -6, .630, 13.5, .020, 3.3, .34, 1],
-  [13.05, 1.45, -12.5, 1.85, -4.0, -4.2, .66, 11, .018, 3.2, .38, .4],
-  [13.80, 2.35, -5.7, 1.30, -8.2, -2.8, .62, 7.5, .012, 3.0, .40, .10],
-  [14.45, 3.35, -1.15, 1.03, .5, -2.3, .53, 3.6, .008, 2.4, .42, 0],
-  [15.00, 3.95, 1.02, .92, 7.6, -1.8, .475, 1.80, .0050, 2.0, .42, .04],
+  [13.00, 1.45, -12.5, 1.85, -3.0, -4.2, .66, 11, .018, 3.2, .38, .4],
+  [13.66, 2.35, -5.7, 1.30, 0, -2.8, .62, 7.5, .012, 3.0, .40, .10],
+  [14.25, 3.35, -1.15, 1.03, 4.4, -2.3, .53, 3.6, .008, 2.4, .42, 0],
+  [14.86, 3.95, 1.02, .92, 7.6, -1.8, .475, 1.80, .0050, 2.0, .42, .04],
   [15.42, 4.13, 1.58, .89, 9.2, -1.8, .458, 1.36, .0042, 2.0, .42, .04],
   [15.86, 4.18, 1.72, .88, 9.7, -2.0, .455, 1.24, .0042, 2.0, .42, .04],
   [16.30, 2.95, .55, 1.06, 11.2, -3.2, .52, 2.9, .008, 2.7, .44, .06],
   [16.74, .10, -.20, 1.20, 0, -3.6, .57, 9, .010, 3.0, .44, .06],
   [17.12, -2.60, .70, 1.05, -11.2, -3.2, .52, 2.9, .008, 2.7, .44, .06],
-  [17.42, -3.84, 1.32, .92, -9.4, -2.1, .470, 1.64, .0048, 2.0, .42, .04],
-  [17.74, -4.12, 1.60, .89, -9.2, -2.0, .458, 1.34, .0042, 2.0, .42, .04],
-  [18.54, -4.18, 1.75, .88, -9.8, -2.2, .455, 1.21, .0042, 2.0, .42, .04],
+  [17.42, -3.84, 1.32, .92, -9.4, -2.4, .495, 1.64, .0048, 2.0, .42, .04],
+  [17.74, -4.12, 1.60, .89, -9.2, -2.4, .500, 1.34, .0042, 2.0, .42, .04],
+  [18.54, -4.18, 1.75, .88, -9.8, -2.45, .505, 1.21, .0042, 2.0, .42, .04],
   [18.97, -3.35, 1.95, 1.12, -8.6, -2.8, .49, 3.0, .009, 2.6, .42, .1],
   [19.42, -1.55, 4.05, 2.00, 1.0, -4.6, .565, 10, .015, 3.2, .36, .5],
   [19.95, .693, 7.10, 3.16, 4, -6, .6154, 13, .020, 3.3, .34, 1]];
@@ -42,6 +42,7 @@ export async function bauen(D) {saat(57); const g = new THREE.Group();
   const A = await wagenModell(), wg = new THREE.Group(); wg.add(A.g); wg.rotation.z = PI; g.add(wg); A.stoff.lack.color.set('#24364f'); A.g.traverse(o => {if (/^(sitz|heizdraht|lens_rot|led_brems|led_rueck|chrom)/.test(o.name)) o.visible = false; if (o.name === 'innen') o.castShadow = false; const m = o.material && o.material.map; if (m && m.image && m.image.width > 300) {const c = m.image.getContext('2d'); c.fillStyle = '#eef0ec'; c.fillRect(52, 10, 300, 54); c.fillStyle = '#15171b'; c.font = '800 58px "Inter Tight"'; c.textAlign = 'center'; c.fillText('XX NB 41', 199, 60); m.needsUpdate = true;}});
   A.raeder.forEach((q, i) => q.traverse(o => {if (!o.isMesh) return; if ((o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) > 60000) {o.castShadow = false; if (i % 2) o.visible = false;}}));      // Felgen der abgewandten Seite sieht man nie
   const VW = 8.2, wy = t => -2.2 - VW * (t - 14.45), wx = -1.88, lp = [-1, 1].map(() => D.lampe({p: [0, 0, 0], z: [0, 0, 0], c: '#ffd9a0', I: 46, w: .52, pen: .95}));
+  const hof = new Schein(4, 9); g.add(hof.o);
   const F = new Nebelfeld(D, {huelle: 'smoothstep(-17., -6., p.y) * (1. - smoothstep(hu.x, hu.y, p.y))'}); g.add(F.o);
   const schein = lichthof(YP.length * 2); g.add(schein.o); D.w.ohneSpiegel.push(schein.o);
   // Der Nebel verschluckt die Lichter im fernen Tal (kleine Punkte zerfallen sonst in der Unschärfe zu Mustern). Hängt nur an der Uhr der Bühne, nicht am vorigen Bild
@@ -55,7 +56,7 @@ export async function bauen(D) {saat(57); const g = new THREE.Group();
     schein.fertig();
     // Wagen
     const y = wy(t), da = t > 7 && t < 16.4 ? ss(7.4, 9.6, t) : 0; wg.visible = da > 0; const vor = y - 2.10; if (da) {wg.position.set(wx, y, 0); const dreh = -y / A.R; A.raeder.forEach(r => {r.rotation.x = -dreh;}); A.licht(da);}
-    const lamp = [-1, 1].map(k => [wx + k * .66, vor, .69, k * .02, -1, -.030, da * .9, 0]); lp.forEach((l, i) => {l.p = [lamp[i][0], vor - .05, .69]; l.z = [lamp[i][0], vor - 11, .0]; l.an = da;});
+    const lamp = [-1, 1].map(k => [wx + k * .66, vor, .69, k * .02, -1, -.030, da * .9, 0]); lp.forEach((l, i) => {l.p = [lamp[i][0], vor - .05, .69]; l.z = [lamp[i][0], vor - 11, .0]; l.an = da * .42; hof.setze(i, lamp[i][0], vor - .06, .69, .62, 3.0 * da, 2.5 * da, 1.75 * da, 1); hof.setze(i + 2, lamp[i][0], vor - .06, .69, 2.0, .42 * da, .36 * da, .26 * da, 0);}); hof.fertig(); hof.o.visible = da > 0;
     // Rückleuchten des Lasters färben den Nebel
     const e = LASTER.eins, r = t > e.von && t < e.bis ? ss(e.von + .2, e.von + 1.4, t) : 0, ly = e.y(t) - D.y0 - .06, rot = [-1, 1].map(k => [e.x(t) + k * 1.05, ly, .92, r * 2.4]);
     // eigene Scheinwerfer als sichtbare Kegel im Nebel: auf der Anfahrt kräftig, in den Nahaufnahmen zurückgenommen

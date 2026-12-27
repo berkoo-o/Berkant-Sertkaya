@@ -88,9 +88,9 @@ export async function bauen(D) {saat(505); const {w} = D, Mb = BAKEN.map(([x, y]
   // Blinkschein an der linken Rückleuchte des roten Autos (der Leuchtstreifen im Modell ist zu klein fürs Handy); Takt und Weg aus strecke.js
   const bs = new Wolke(2, {farbe: [2.6, 1.05, .10], plus: true, ro: 5}); g.add(bs.o); const HL = [-.64, -2.20, .88];
   const F = new THREE.Color();
-  function stelle(t) {
-    let best = [0, 0], idx = [0, 1]; BAKEN.forEach((_, i) => {const k = lauf(i, t); const h = i ? 1 : .72; sch.setColorAt(i, F.setRGB(6.6 * k * h, 2.9 * k * h, .22 * k * h)); const s = i & 1; if (k > best[s]) {best[s] = k; idx[s] = i;}}); sch.instanceColor.needsUpdate = true;
-    lp.forEach((l, s) => {const [x, y] = BAKEN[idx[s]]; l.p = [x, y - .46, 1.36]; l.an = best[s] * (idx[s] ? 1 : .55);});
+  function stelle(t) {U.mast.an = .12 + .88 * ss(35.1, 36.9, t);
+    let best = [0, 0], idx = [0, 1]; BAKEN.forEach((_, i) => {const k = lauf(i, t); const h = i ? 1 : .24; sch.setColorAt(i, F.setRGB(6.6 * k * h, 2.9 * k * h, .22 * k * h)); const s = i & 1; if (k > best[s]) {best[s] = k; idx[s] = i;}}); sch.instanceColor.needsUpdate = true;
+    lp.forEach((l, s) => {const [x, y] = BAKEN[idx[s]]; l.p = [x, y - .46, 1.36]; l.an = best[s] * (idx[s] ? 1 : .35);});
     B.stelle({haus: BW, ausl: 24 - 11 * s5(37.6, 41.4, t), stiel: 12 - 14 * s5(38.2, 42.2, t), loef: 18 - 40 * s5(39.2, 42.6, t), kreis: KREIS * t, blitz: 0});
     {const a = KREIS * t + B.g.rotation.z + BW * PI / 180, o = ort(B.RL); rl.p = [o.x, o.y, o.z + .06]; rl.z = [o.x + 7 * Math.cos(a), o.y + 7 * Math.sin(a), .4];}
     {const o = ort(AUSPUFF), n = 26, T = 2.1; for (let i = 0; i < n; i++) {const q = t / T + i / n, k = Math.floor(q), u = q - k, z = Math.sin(k * 91.7 + i * 37.3) * 43758.5, r = z - Math.floor(z); U.dampf.setze(i, o.x + (.55 * u + .20 * (r - .5) * u) , o.y - .25 * u, o.z + 1.35 * Math.pow(u, .75), .05 + .34 * u, .20 * ss(0, .08, u) * (1 - u) ** 1.6);} U.dampf.fertig();}
