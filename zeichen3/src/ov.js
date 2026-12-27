@@ -16,8 +16,7 @@ export const TITEL = [
   ['t', B('bake') + .05, im('bake', 'Fallen') - .1, 'Zeichen 5:<br>Weißt du es?'],
   ['t', im('bake', 'Fallen') + .05, E('bake') + .5, 'Links unten =<br>links vorbei'],
   ['t', B('dach') + .05, im('dach', 'Kontrolle') - .1, 'Zeichen 6:<br>Weißt du es?'],
-  ['t', im('dach', 'Kontrolle'), im('dach', 'Hier') - .1, 'Aus der Luft<br>zu sehen'],
-  ['t', im('dach', 'Hier') + .05, E('dach') + .6, 'Hier verläuft<br>eine Gasleitung'],
+  ['t', im('dach', 'Hier') + .05, E('dach') + .1, 'Hier verläuft<br>eine Gasleitung'],
   ['t', B('frage'), B('naht') - .15, 'Was heißt<br>das A?<small>Antwort in die Kommentare</small>'],
   ['t', im('naht', 'gleich'), 99, START]];
 // Untertitel: [Satz, erstes Wort des Teils, Text]; das Ende ergibt sich aus dem nächsten Teil oder dem Satzende

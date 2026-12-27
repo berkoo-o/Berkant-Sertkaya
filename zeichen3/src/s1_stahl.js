@@ -1,5 +1,5 @@
 // Station 1: Stahlfachwerkbrücke in genieteter Bauweise (Gurte, vergitterte Pfosten, Knotenbleche, Portalrahmen), Kappen, Geländer, Fahrbahnübergänge, Widerlager, Brückenlampen. Örtliche Maße, Brücke von y = 5 bis 29.
-import * as THREE from 'three'; import {PI, V, L, mit, matrix, kiste, zyl, kugel, zug, vorn, quer, rohr, add, saat, rnd, zw, ziel, mat} from './bau.js';
+import * as THREE from 'three'; import {PI, V, L, mit, teil, matrix, kiste, zyl, kugel, zug, vorn, quer, rohr, add, saat, rnd, zw, ziel, mat} from './bau.js';
 export const Y = [5, 29], XF = 4.86, HB = 5.7, FELD = 6, YS = [5, 11, 17, 23, 29], LAMPEN = [-1, 1].flatMap(k => [11, 17, 23].map(y => [k * 2.35, y, 4.70]));
 const S = 's1stahl', ST = '#5a6b60', ST2 = '#4f5f56', ZI = '#a9b2ba', BE = '#8b9096'; let NI = [];
 const flach = (col, s, p, rot = [0, 0, 0], art = S) => add(art, new THREE.BoxGeometry(...s), col, L(p, rot)), niet = (p, n, r = .019) => NI.push([V(...p).applyMatrix4(matrix()), V(...n).transformDirection(matrix()), r]);
@@ -32,8 +32,8 @@ export function stahl() {saat(31); NI = [];
   // Querriegel, Verband, Portalrahmen mit Dreiecksstreben
   for (const y of [11, 17, 23]) {traeger([-XF, y, HB + .03], [XF, y, HB + .03], .26, .32); traeger([-XF + .1, y, 4.96], [XF - .1, y, 4.96], .17, .15, {col: ST2, takt: .30}); for (let k = -4; k < 4; k++) {const h = (k + 4) % 2; gitterstab([k * 1.18, y, h ? 5.02 : HB - .13], [(k + 1) * 1.18, y, h ? HB - .13 : 5.02]);} for (const s of [-1, 1]) {gitterstab([s * 4.72, y, 3.9], [s * 3.55, y, 4.93], .075); blech2(s * 3.55, y, 4.93);}}
   for (const y of [11, 17]) for (const s of [-1, 1]) traeger([-XF * s, y + .1, HB + .07 + s * .056], [XF * s, y + 5.9, HB + .07 + s * .056], .11, .10, {col: ST2, takt: .34, seiten: [1]});
-  // Unterseite: Querträger und Längsträger
-  for (const y of YS) kiste(S, ST2, [9.2, .24, .50], [0, y, -.70], .01, [0, 0, 0], 1); for (const x of [-3, -1, 1, 3]) kiste(S, ST2, [.2, 24, .34], [x, 17, -.62], .01, [0, 0, 0], 1);
+  // Unterseite: Querträger, Längsträger, Widerlager unter der Fahrbahn. Eigene Gruppe, weil die Spiegelkamera unter der Straße liegt: Sie sähe sonst die Träger statt des Himmels, und auf der nassen Fahrbahn stünden schwarze Flächen
+  const unten = teil(() => {for (const y of YS) kiste(S, ST2, [9.2, .24, .50], [0, y, -.70], .01, [0, 0, 0], 1); for (const x of [-3, -1, 1, 3]) kiste(S, ST2, [.2, 24, .34], [x, 17, -.62], .01, [0, 0, 0], 1); for (const y of [4.70, 29.30]) kiste('s1beton', '#6f757b', [9.6, .5, 1.5], [0, y, -.98], .02);});
   // Fahrbahnübergänge mit Fingern, Straßenabläufe
   for (const y of Y) {for (const k of [-1, 1]) kiste('s1zink', '#6f787f', [7.76, .20, .020], [0, y + k * .17, .004], .004, [0, 0, 0], 1); flach('#0b0d10', [7.76, .16, .010], [0, y, 0], [0, 0, 0], 'gummi'); for (let i = 0; i < 64; i++) flach('#7d868d', [.055, .135, .012], [-3.82 + i * .1213, y + (i % 2 ? .030 : -.030), .008], [0, 0, 0], 's1zink'); for (let i = 0; i < 26; i++) for (const k of [-1, 1]) niet([-3.72 + i * .2976, y + k * .20, .014], [0, 0, 1], .014);}
   for (const s of [-1, 1]) for (const y of [8, 14, 20, 26]) {flach('#0c0f12', [.30, .50, .006], [s * 3.70, y, .002], [0, 0, 0], 'gummi'); for (let i = 0; i < 7; i++) flach('#59626a', [.30, .022, .012], [s * 3.70, y - .21 + i * .07, .005], [0, 0, 0], 's1zink'); for (const k of [-1, 1]) flach('#59626a', [.022, .50, .012], [s * 3.70 + k * .14, y, .005], [0, 0, 0], 's1zink');}
@@ -45,15 +45,15 @@ export function stahl() {saat(31); NI = [];
     mit(L([s * 8.2, 4.77, -2.55], [0, s * Math.atan2(4.0, 4.4), 0]), () => kiste('s1beton', '#999ea4', [6.0, .54, .11], [0, 0, .03], .025));
     // rot-weiße Schraffe am Pfeiler, auf eigenem Blech
     kiste('s1zink', '#8d969e', [.27, .012, 1.02], [s * 4.72, 3.055, .66], .004, [0, 0, 0], 1); mit(L([s * 4.72, 3.045, .16]), () => {const H = 1.0, B = .125; for (let i = -1; i < 6; i++) {const a = i * .25, poly = schneide(s < 0 ? [[-B, a + .25], [B, a], [B, a + .125], [-B, a + .375]] : [[-B, a], [B, a + .25], [B, a + .375], [-B, a + .125]], 0, H); if (poly.length > 2) zug('leucht3', '#c2141f', poly, .003, vorn([0, -.003, 0]), 0);} kiste('leucht3', '#eef0f3', [2 * B, .004, H], [0, -.001, H / 2], .001, [0, 0, 0], 1);});}
-    kiste('s1beton', '#6f757b', [9.6, .5, 1.5], [0, 4.70, -.98], .02);});
+    });
   // Lampen unter den Rahmen: Ausleger, Gehäuse, Glas
   for (const [x, y, z] of LAMPEN) {zyl('s1zink', '#59636c', .018, .018, .18, [x, y, z + .15], [0, 0, 0], 12); kiste('s1zink', '#59636c', [.10, .10, .02], [x, y, z + .235], .004, [0, 0, 0], 1); kiste('lack', '#2b333b', [.26, .50, .085], [x, y, z + .035], .035, [0, 0, 0], 4); kiste('glut', [5.6, 3.5, 1.55], [.17, .36, .030], [x, y, z - .012], .012, [0, 0, 0], 2);}
   // Kabelrohr am Rahmen entlang
   for (const k of [-1, 1]) rohr('s1zink', '#6a747c', [[k * 2.35, 10.8, 5.08], [k * 2.35, 14, 5.045], [k * 2.35, 17, 5.08], [k * 2.35, 20, 5.045], [k * 2.35, 23.2, 5.08]], .014, 60, 6);
-  nieten();}
+  nieten(); return {unten};}
 const gitterstab = (a, b, br = .06) => achse(a, b, l => {flach(ST2, [br, l, .010], [0, 0, 0]); flach(ST2, [.010, l, br], [0, 0, br / 2]);}), blech2 = (x, y, z) => {flach(ST, [.34, .012, .26], [x, y - .09, z]); for (const a of [-.12, 0, .12]) for (const b of [-.07, .07]) niet([x + a, y - .097, z + b], [0, -1, 0], .014);};
 // Vieleck auf den Streifen z0 … z1 zuschneiden
 function schneide(P, z0, z1) {for (const [g, s] of [[z0, 1], [z1, -1]]) {const Q = []; P.forEach((a, i) => {const b = P[(i + 1) % P.length], da = s * (a[1] - g), db = s * (b[1] - g); if (da >= 0) Q.push(a); if (da * db < 0) {const u = da / (da - db); Q.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);}}); P = Q;} return P;}
 // vorn rechts runde Köpfe, sonst einfachere
 function nieten() {const nah = ([p]) => p.x > 0 && p.y < 11; nietfeld(NI.filter(nah), 2); nietfeld(NI.filter(n => !nah(n)), 1);}
-function nietfeld(NI, stufen) {const g = stufen > 1 ? new THREE.SphereGeometry(1, 6, 2, 0, 2 * PI, 0, PI / 2) : new THREE.ConeGeometry(1.06, 1, 6, 1, true).translate(0, .5, 0), n = g.attributes.position.count; g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); const o = new THREE.InstancedMesh(g, mat(S), NI.length), q = new THREE.Quaternion(), m = new THREE.Matrix4(), c = new THREE.Color(ST), up = V(0, 1, 0); NI.forEach(([p, d, r], i) => {q.setFromUnitVectors(up, d); o.setMatrixAt(i, m.compose(p, q, V(r, r * .62, r))); o.setColorAt(i, c);}); o.computeBoundingSphere(); o.receiveShadow = true; o.name = 'nieten'; o.userData.n = NI.length; ziel().add(o);}
+function nietfeld(NI, stufen) {const g = stufen > 1 ? new THREE.SphereGeometry(1, 6, 2, 0, 2 * PI, 0, PI / 2) : new THREE.ConeGeometry(1.12, 1, 4, 1, true).translate(0, .5, 0), n = g.attributes.position.count; g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); const o = new THREE.InstancedMesh(g, mat(S), NI.length), q = new THREE.Quaternion(), m = new THREE.Matrix4(), c = new THREE.Color(ST), up = V(0, 1, 0); NI.forEach(([p, d, r], i) => {q.setFromUnitVectors(up, d); o.setMatrixAt(i, m.compose(p, q, V(r, r * .62, r))); o.setColorAt(i, c);}); o.computeBoundingSphere(); o.receiveShadow = true; o.name = 'nieten'; o.userData.n = NI.length; ziel().add(o);}

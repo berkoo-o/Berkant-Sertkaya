@@ -2,6 +2,14 @@
 
 1080 × 1920, 50 Bilder/s, L = 56,727 s, nahtlose Schleife, Three.js 0.170. Drehbuch, Bedeutungen und Faktencheck: `Drehbuch_Neue_Zeichen.md`. Diese Datei gilt für alle, die eine Station bauen.
 
+## Umbau vom 27.12.2026 (gilt vor allem, was unten steht)
+Der Nutzer fand die erste Vorschau „ok aber auch nicht so geil die Kameraführung und wenig Action“. Kamera, Fahrzeugwege und Action je Station stehen seitdem in `UMBAU.md`.
+- Die Kamera kommt nicht mehr aus den Stationen, sondern aus den Tabellen `src/fahrt/f1.js` bis `f7.js` (`F` = Ort, Blick, Bildwinkel, Schärfe, Neigung; `LICHT` = Scheinwerfer und Himmel), zusammengesetzt in `src/strecke.js`. `UEBERGABE` und `m.kamera` gibt es nicht mehr.
+- Zeitlupe beim Rehsprung: `weltzeit(t)` in `strecke.js`. Wassertropfen auf der Linse: `LINSE` in `video.js`, nie auf einem Zeichen.
+- Nach jeder Änderung an `src/fahrt/` oder an Ereigniszeiten zuerst `ereignisse.json` und `fahrt.json` neu schreiben (`werkzeug/kamera.mjs`, dann `werkzeug/kamera.py`), dann erst den Ton mischen.
+- Teile in `ohneSpiegel` dürfen seitdem wieder über `visible` ausgeblendet werden (`werk.js` merkt sich den Zustand).
+- `thumb.mjs` rechnet noch mit dem alten Panzerweg; das fertige Thumbnail bleibt, vor einem neuen Bild die Kamera dort nachziehen.
+
 ## Wünsche des Nutzers (wörtlich)
 - „Da hat mir das erste Video mit den Zeichen viel mehr gefallen, da war etwas Action (aber nicht zu viel) und Bewegung drinnen“ → an jeder Station ein bewegtes Ereignis, die Kamera reist immer weiter, Nahaufnahme eines Zeichens höchstens rund 2 s und auch dann mit leiser Bewegung.
 - „bitte in high end Qualität“ → Modelle mit Fasen, Schrauben, Nähten, Dichtungen, Schmutz, Nässe; echte Maße; glaubwürdige Materialien; nichts Kindisches, keine Klotzformen, keine leeren Flächen in der Nähe der Kamera. Vergleichsbilder: `../stiltests/bilder/zeichen_3_nacht.png` und `vorschau/Bewegungstest_Panzer.mp4`. Das neue Video soll sichtbar feiner sein als beides.

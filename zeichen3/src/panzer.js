@@ -1,7 +1,7 @@
 // Kettenfahrzeuge, Startfahrzeug und Schranke. Modelle aus blender/panzer.py (modelle/panzer*.glb, start*.glb, schranke.glb), geladen beim Import (0,4 bis 1,5 s).
 // GEMEINSAM: Meter, z oben. VORN = +y bei gier 0; gier in Grad gegen den Uhrzeigersinn von oben (180 = schaut zum Betrachter, −y). Ursprung am Boden in der Fahrzeugmitte. Alles hängt sofort in der Szene (Option ziel = andere Gruppe),
 //   ist aber unsichtbar, bis stelle(x, y, gier = 0, z = 0) gerufen wird; ausblenden mit .g.visible = false. Alle Setzer geben das Objekt zurück und merken sich nur den letzten Wert, nichts hängt an der Reihenfolge der Bilder.
-// panzer({land = 'Deutschland', tarn = 'dreifarb', saat = 0}): 7,7 m Wanne, 3,8 m über die Schürzen, Turmdach 2,57 m, mit Rohr 10,95 m, Antennen bis 4,6 m. Drehkranz (0; 0,35; 1,72), Rohrlager im Turm (0; 0,95; 0,42), Mündung 5,75 m vor dem Lager.
+// panzer({land = 'Deutschland', tarn = 'dreifarb', saat = 0, wie}): wie = anderer Panzer, dessen Lack mitbenutzt wird (die Form teilen sich ohnehin alle); 7,7 m Wanne, 3,8 m über die Schürzen, Turmdach 2,57 m, mit Rohr 10,95 m, Antennen bis 4,6 m. Drehkranz (0; 0,35; 1,72), Rohrlager im Turm (0; 0,95; 0,42), Mündung 5,75 m vor dem Lager.
 //   fahre(links, rechts = links): Weg der Ketten in m, vorwärts positiv, schlupffrei, wenn das Fahrzeug gleich weit nach vorn rückt; beim Wenden links und rechts verschieden (Spur 2,84 m: Unterschied = 2,84 × Drehwinkel im Bogenmaß)
 //   turm(grad): gegen den Uhrzeigersinn, frei 360 (als Uhrzeiger negativ drehen); rohr(grad): −6 … 20, positiv hoch (zeigt das Rohr nach hinten über das Heck, nicht unter −3); nicken(grad): positiv = Bug hoch, sinnvoll ±3,4; wanken(grad); federn(m): Wanne heben, sinnvoll ±0,04. Räder bleiben am Boden, die Kette folgt der Wanne
 //   lage(L): nimmt das Ergebnis von fahrlage auf einmal; licht(vorn, hinten = vorn, boden = vorn): 0 … 1, boden = Lichtteppich auf dem Stein bis 15 m vor dem Bug; tarnung(name, saat); .turmGruppe, .rohrGruppe, .wanne, .muendung (im Rohr) zum Anhängen
@@ -41,7 +41,11 @@ const LACK = {vk: `attribute vec4 _farbe, _extra; varying vec4 vFa, vEx; varying
     float ka = smoothstep(.30, .85, am.g * (.30 + 1.15 * n2.a)); c = mix(c, c * 1.75 + .035, ka * ta * .55); gRau = mix(gRau, .5, ka * ta * .6);
     float fl = vEx.b * 1.55 + (n2.b - .5) * .75 + (n1.b - .5) * .6 + (la - .5) * .5 - .18, sl = smoothstep(.12, .85, fl) * step(.004, vEx.b); vec3 sc = mix(vec3(.105, .083, .060), vec3(.175, .148, .115), smoothstep(.35, .72, n2.a * .6 + n2.b * .4)); c = mix(c, sc, sl * .80); gRau = mix(gRau, .90, sl * .85); gMet *= 1. - sl * .9;
     float st = vEx.a * (.07 + .30 * smoothstep(.40, .70, n1.b * .5 + n2.b * .5)); c = mix(c, vec3(.27, .235, .19), st * (.35 + .65 * ta)); gRau = mix(gRau, .88, st);
-    c *= mix(.50, 1., smoothstep(.15, .95, am.b)); c *= .90 + .20 * n2.a * nah + .10 * (1. - nah); gAO *= am.r; gH = (n2.a - .5) * nah; gRau = clamp(gRau + (n2.b - .5) * .20, .05, 1.); diffuseColor.rgb = c; }`,
+    c *= mix(.50, 1., smoothstep(.15, .95, am.b)); c *= .90 + .20 * n2.a * nah + .10 * (1. - nah); gAO *= am.r;
+#ifndef TRUPPE
+ c *= 1. - .50 * uW.w; gAO *= 1. - .45 * uW.w; gRau = mix(gRau, gRau * .7, uW.w); gMet = mix(gMet, .55, uW.w * (1. - sl * .8));
+#endif
+ gH = (n2.a - .5) * nah; gRau = clamp(gRau + (n2.b - .5) * .20, .05, 1.); diffuseColor.rgb = c; }`,
   // feine Körnung des Lacks als Unebenheit
   fn: `{ vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); float hx = dFdx(gH) * .0011, hy = dFdy(gH) * .0011; vec3 r1 = cross(py, normal), r2 = cross(normal, px); float de = dot(px, r1); normal = normalize(abs(de) * normal + sign(de) * (hx * r1 + hy * r2)); }`};
 const setzeLack = (u, tarn, saat = 0) => {const p = TARN[tarn]; if (!p) throw new Error('Tarnung unbekannt: ' + tarn); u.uT1.value.copy(p[0]); u.uT2.value.copy(p[1]); u.uT3.value.copy(p[2]); u.uW.value.set(p[3], p[4], saat * 0.371, 0);};
@@ -74,8 +78,8 @@ function legeKette(im, ab, x, weg, n) {const L = WS[n - 1], T = L / N_GLIED, A =
   im.instanceMatrix.needsUpdate = true;}
 
 // ---------- Kampfpanzer ----------
-export function panzer({land = 'Deutschland', tarn = 'dreifarb', saat = 0, ziel = scene} = {}) {const g = new THREE.Group(), W = new THREE.Group(), TU = new THREE.Group(), RO = new THREE.Group(), FW = new THREE.Group(), lm = lackM(MP), li = lackM(MP, {licht: true}); [lm, li].forEach(m => setzeLack(m.userData.u, tarn, saat)); const T = MP.teil, mitte = V(0, -0.1, 0.6);
-  const wa = netz(T.wanne, lm), tu = netz(T.turm, lm), ro = netz(T.rohr, lm), la = netz(T.lampen, li), rol = viele(T.rolle, lm, 14, mitte, 4.4), tri = viele(T.trieb, lm, 2, mitte, 4.4), lei = viele(T.leit, lm, 2, mitte, 4.4), ket = viele(T.glied, lm, N_GLIED * 2, mitte, 4.6), tp = teppich(1.38); tp.position.y = 3.2;
+export function panzer({land = 'Deutschland', tarn = 'dreifarb', saat = 0, ziel = scene, wie = null} = {}) {const g = new THREE.Group(), W = new THREE.Group(), TU = new THREE.Group(), RO = new THREE.Group(), FW = new THREE.Group(), lm = wie ? wie.lack : lackM(MP), lk = wie ? wie.stahl : lackM(MP), li = lackM(MP, {licht: true}); (wie ? [li] : [lm, lk, li]).forEach(m => setzeLack(m.userData.u, tarn, saat)); lk.userData.u.uW.value.w = 1; /* lk: Kette, dunkler nasser Stahl */ const T = MP.teil, mitte = V(0, -0.1, 0.6);
+  const wa = netz(T.wanne, lm), tu = netz(T.turm, lm), ro = netz(T.rohr, lm), la = netz(T.lampen, li), rol = viele(T.rolle, lm, 14, mitte, 4.4), tri = viele(T.trieb, lm, 2, mitte, 4.4), lei = viele(T.leit, lm, 2, mitte, 4.4), ket = viele(T.glied, lk, N_GLIED * 2, mitte, 4.6), tp = teppich(1.38); tp.position.y = 3.2;
   TU.position.set(...RING); RO.position.set(...ROHR); RO.add(ro); TU.add(tu, RO);  W.add(wa, la, TU); FW.add(rol, tri, lei, ket); g.add(W, FW, tp); g.visible = false; ziel.add(g);
   const st = {wl: 0, wr: 0, nick: 0, feder: 0, roll: 0}, M = new THREE.Matrix4(), Q = V(); let alt = '';
   function lage() {W.position.set(0, 0, st.feder); W.rotation.set(st.nick * GR, st.roll * GR, 0); const h = 0.9; W.position.y += h * Math.sin(st.nick * GR); W.position.z += h * (1 - Math.cos(st.nick * GR)); W.updateMatrix(); // gedreht um einen Punkt 0,9 m über dem Boden
@@ -83,9 +87,9 @@ export function panzer({land = 'Deutschland', tarn = 'dreifarb', saat = 0, ziel 
     [[1, st.wr, 0], [-1, st.wl, 1]].forEach(([s, w, i]) => {legeKette(ket, i * N_GLIED, s * KX, w, n); const rad = (im, k, y, z, r) => {M.makeRotationX(-w / r); if (s < 0) {const e = M.elements; e[0] = -1; e[5] = -e[5]; e[6] = -e[6]; /* links gedreht statt gespiegelt */ } M.setPosition(s * KX, y, z); im.setMatrixAt(k, M);};
       ROLLEN.forEach((y, k) => rad(rol, k + 7 * i, y, ZR, RR)); rad(lei, i, ly, lz, LEIT[2]); rad(tri, i, ty, tz, TRIEB[2]);}); for (const im of [rol, lei, tri]) im.instanceMatrix.needsUpdate = true;}
   const neu = () => {const k = [st.wl, st.wr, st.nick, st.feder, st.roll].join(); if (k !== alt) {alt = k; lage();}}; neu();
-  const o = {g, wanne: W, turmGruppe: TU, rohrGruppe: RO, muendung: V(0, 5.75, 0),
+  const o = {g, lack: lm, stahl: lk, glas: li, wanne: W, turmGruppe: TU, rohrGruppe: RO, muendung: V(0, 5.75, 0),
     stelle: (x, y, gier = 0, z = 0) => {g.position.set(x, y, z); g.rotation.z = gier * GR; g.visible = true; return o;}, fahre: (links, rechts = links) => {st.wl = links; st.wr = rechts; neu(); return o;}, turm: a => {TU.rotation.z = a * GR; return o;}, rohr: a => {RO.rotation.x = a * GR; return o;}, nicken: a => {st.nick = a; neu(); return o;}, wanken: a => {st.roll = a; neu(); return o;}, federn: h => {st.feder = h; neu(); return o;},
-    lage: L => {st.wl = st.wr = L.weg; st.nick = L.nick; st.feder = L.feder; neu(); return o;}, licht: (vorn, hinten = vorn, boden = vorn) => {li.userData.u.uL.value.set(vorn, hinten); tp.material.uniforms.k.value = boden; tp.visible = boden > 0.002; return o;}, tarnung: (t, s = saat) => {[lm, li].forEach(m => setzeLack(m.userData.u, t, s)); return o;}}; return o;}
+    lage: L => {st.wl = st.wr = L.weg; st.nick = L.nick; st.feder = L.feder; neu(); return o;}, licht: (vorn, hinten = vorn, boden = vorn) => {li.userData.u.uL.value.set(vorn, hinten); tp.material.uniforms.k.value = boden; tp.visible = boden > 0.002; return o;}, tarnung: (t, s = saat) => {[lm, lk, li].forEach(m => setzeLack(m.userData.u, t, s)); lk.userData.u.uW.value.w = 1; return o;}}; return o;}
 
 // Fahrt mit Gewicht: kurve(t) = Weg in m; das Nicken antwortet wie eine gedämpfte Feder auf die Beschleunigung der letzten 1,8 s (kein Speicher, nur aus kurve berechnet)
 export function fahrlage(kurve, t, {nick = 0.6, takt = 0.95, dampf = 0.30, rauh = 1} = {}) {const d = 0.02, n = 92, w = []; for (let k = -1; k <= n; k++) w.push(kurve(t - k * d)); const o = 2 * PI * takt, od = o * Math.sqrt(1 - dampf * dampf); let x = 0; for (let k = 0; k < n; k++) {const a = (w[k] - 2 * w[k + 1] + w[k + 2]) / (d * d), tau = (k + 0.5) * d; x += a * o * o / od * Math.exp(-dampf * o * tau) * Math.sin(od * tau) * d;}
