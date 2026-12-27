@@ -1,0 +1,5 @@
+{"neigung":22,"achse":23.5,"schnitt_laenge":-38,"laengen":12,"breiten":[-60,-30,0,30,60],"dicke":0.07,"fuge":0.028,"ecke":0.017,"fase":0.007,
+ "buegel_innen":1.09,"buegel_aussen":1.20,"buegel_tiefe":0.17,"buegel_ueber":8,"buegel_rund":0.9,"stift":0.045,
+ "bild_x":0.518,"bild_y":0.472,"bild_r":0.345,"grund":["#165C5D","#0B3C3F"],"wand":2.2,"umgebung":0.42,
+ "farbe_huelle":"#F4F2EE","farbe_schnitt":["#C4182A","#D81C2A","#EC2F3B"],"farbe_buegel":"#F4F2EE","farbe_fuge":"#D9D4CA",
+ "licht":[["Haupt",[-1.6,-5.6,6.2],2.0,360],["Fuell",[5,-4.5,0.2],4,64],["Kante",[3.4,1.4,4.0],1.6,100]]}
