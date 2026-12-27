@@ -57,7 +57,7 @@ Der Text hat 130 Wörter und 808 Zeichen. Nach Toms Tempo im Urlaubs-Video ergib
 
 ### hook
 - Sprecher: Silvester will dir deinen Resturlaub klauen.
-- Bild: Tagesansicht der Kalender-App, groß „31. Dezember“, ohne Wochentag und Jahr, damit die Schleife aufgeht. In der Mitte eine einzige Zeile „Resturlaub“ mit fünf cremefarbenen Tageskacheln. Hauptbewegung ab Bild 0: Die Zeile wird wie eine Mail beim Löschen von selbst zur Seite gezogen und rastet auf „klauen“ hörbar vor einem roten Feld „Löschen“ ein. Dort bleibt sie halb offen hängen und ist der rote Faden des Videos. Auf Ziehen und Einrasten gehört je ein kräftiges, echtes Geräusch. Quellenzeile: „Beispiel: 20 Tage Anspruch, 15 genommen · Stand 27.12.2026“.
+- Bild: Tagesansicht der Kalender-App, groß „31. Dezember“, ohne Wochentag und Jahr, damit die Schleife aufgeht. In der Mitte eine einzige Zeile „Resturlaub“ mit fünf cremefarbenen Tageskacheln. Hauptbewegung ab Bild 0: Die Zeile wird wie eine Mail beim Löschen von selbst zur Seite gezogen und rastet auf „klauen“ hörbar vor einem roten Feld „Löschen“ ein. Dort bleibt sie halb offen hängen und ist der rote Faden des Videos. In Toms Pause danach zieht sie noch einmal kurz an und federt zurück, die Sekundenuhr springt hörbar auf 58 und 59. Auf Ziehen und Einrasten gehört je ein kräftiges, echtes Geräusch. Quellenzeile: „Beispiel: 20 Tage Anspruch, 15 genommen · Stand 27.12.2026“.
 - Einblendung: Resturlaub weg? / Nicht so schnell
 
 ### warnung_fehlt
@@ -68,11 +68,11 @@ Der Text hat 130 Wörter und 808 Zeichen. Nach Toms Tempo im Urlaubs-Video ergib
 ### drei_punkte
 - Sprecher: Klar ist die Warnung, wenn er deine Urlaubstage nennt, dich auffordert, sie zu nehmen, und sagt, dass sie sonst verfallen.
 - Bild: Eine Mustermail liegt offen im Bild: „Dir stehen 2026 noch 20 Urlaubstage zu. Bitte beantrage sie rechtzeitig. Sonst verfallen sie am 31. Dezember.“ Hauptbewegung: Ein Markerstrich wandert langsam von oben nach unten und hält auf „nennt“, „auffordert“ und „verfallen“ an je einer Zeile, die letzte wird rot. Die Mail bleibt danach lesbar stehen. Quellenzeile: „Muster, keine feste Form · BAG 9 AZR 423/16, Rn. 39 bis 42“. Beim Bauen „noch“ in der Mustermail weglassen, falls sie den Januar zeigt.
-- Einblendung: Merkblatt reicht / meist nicht
+- Einblendung: So klingt eine / klare Warnung (solange die Mail als Beispiel dient), danach auf „und sagt“: Merkblatt reicht / meist nicht
 
 ### suche
 - Sprecher: Durchsuch also heute noch deine Mails bis zurück zum Januar, denn auch eine Warnung von damals kann reichen.
-- Bild: Die Mustermail wird zu einer Zeile im Postfach, oben steht im Suchfeld „Urlaub“. Hauptbewegung: Die Liste rollt gleichmäßig von Dezember 2026 zurück und kommt genau auf „Januar“ weich zum Stehen, eine Zeile wird dort hell. Am Rand steht nur der jeweils aktuelle Monat. Kleine Reiter „Mails, Briefe, Portal“ zeigen ohne Bewegung, wo man noch sucht. Quellenzeile: „BAG 9 AZR 423/16, Rn. 41 und 42“.
+- Bild: Die Mustermail wird zu einer Zeile im Postfach, oben steht im Suchfeld „Urlaub“. Alle Betreffzeilen sind echte Treffer mit „Urlaub“, die Mail vom Arbeitgeber trägt auch hier das Schildchen „Muster“. Hauptbewegung: Die Liste rollt gleichmäßig von Dezember 2026 zurück und kommt genau auf „Januar“ weich zum Stehen, eine Zeile wird dort hell. Am Rand steht nur der jeweils aktuelle Monat. Kleine Reiter „Mails, Briefe, Portal“ zeigen ohne Bewegung, wo man noch sucht. Quellenzeile: „BAG 9 AZR 423/16, Rn. 41 und 42“.
 - Einblendung: Suchwort: Urlaub / Auch Post prüfen
 
 ### beweis
@@ -82,22 +82,22 @@ Der Text hat 130 Wörter und 808 Zeichen. Nach Toms Tempo im Urlaubs-Video ergib
 
 ### zaehlen
 - Sprecher: Zähl danach deine genommenen Tage: Bei einer Fünftagewoche sind die ersten zwanzig gesetzlich, über alles Weitere entscheidet dein Vertrag.
-- Bild: Das Urlaubskonto als Leiste mit zwanzig Kacheln „Gesetz“, fünfzehn abgehakt, fünf cremefarben offen (dieselben fünf wie am Anfang). Hauptbewegung auf „Weitere“: Hinter der zwanzigsten Kachel schieben sich zehn blasse Kacheln „Extra: Vertrag oder Tarif“ heraus, die ersten zwanzig bleiben unberührt. Unter der Leiste steht klein und ruhig „4 Tage pro Woche: 16 · 3: 12 · 2: 8 · 1: 4“. Quellenzeile: „§ 3 BUrlG · BAG 9 AZR 353/21 · wenn nichts anderes festgelegt ist“.
-- Einblendung: Teilzeit: Tage / pro Woche mal 4
+- Bild: Das Urlaubskonto als Leiste mit zwanzig Kacheln „Gesetz“, fünfzehn abgehakt, fünf cremefarben offen (dieselben fünf wie am Anfang). Hauptbewegung auf „Weitere“: Hinter der zwanzigsten Kachel schieben sich zehn blasse Kacheln „Extra: Vertrag oder Tarif“ heraus, die ersten zwanzig bleiben unberührt. Unter der Leiste steht klein und ruhig „4 Tage: 16 · 3 Tage: 12 · 2 Tage: 8 · 1 Tag: 4“. Quellenzeile: „§ 3 BUrlG · BAG 9 AZR 353/21 · wenn nichts anderes festgelegt ist“.
+- Einblendung: 5 Tage pro Woche: / 20 gesetzlich, danach: Teilzeit: Tage / pro Woche mal 4
 
 ### sichern
 - Sprecher: Und fotografier deinen Urlaubsstand, damit du die offenen Tage belegen kannst.
-- Bild: Das Urlaubskonto zeigt „genommen 15, offen 5“ und das heutige Datum. Hauptbewegung auf „fotografier“: Ein heller Kamerarahmen zieht sich um das Konto zusammen und löst einmal weich mit echtem Kamerageräusch aus. Das Bild bleibt danach stehen. Quellenzeile: „Praktischer Rat · Allgemeine Information, keine Rechtsberatung“.
+- Bild: Das Urlaubskonto zeigt „genommen 15, offen 5“ und das heutige Datum. Hauptbewegung auf „fotografier“: Ein heller Kamerarahmen zieht sich um das Konto zusammen und löst einmal weich mit echtem Kamerageräusch aus. Das Bild bleibt danach stehen, auf „offenen Tage“ heben sich die fünf offenen Kacheln nacheinander leicht an. Quellenzeile: „Praktischer Rat · Allgemeine Information, keine Rechtsberatung“.
 - Einblendung: Reststand mit / Datum sichern
 
 ### frage
 - Sprecher: Hat dein Chef dich dieses Jahr gewarnt, ja oder nein?
 - Bild: Hauptbewegung auf „Chef“: Eine Karte „Urlaubs-Check“ fährt von unten in die Bildmitte und steht dann mindestens 2 s still, zum Abfotografieren: „1. Mails ab Januar durchsuchen. 2. Genommene Tage zählen. 3. Urlaubsstand fotografieren.“ Darunter eine leere Zeile „Gewarnt: __“, in der nur der Cursor blinkt. Keine Antwort wird vorgegeben. Quellenzeile: „Allgemeine Information, keine Rechtsberatung · Stand 27.12.2026“.
-- Einblendung: Und wie viele / Tage sind offen?
+- Einblendung (erst auf „ja oder nein“, die erste Frage steht vollständig im Untertitel): Und wie viele / Tage sind offen?
 
 ### loop
 - Sprecher: Und holt er die Warnung im neuen Jahr rechtzeitig nach, heißt es wieder:
-- Bild: Hinter der Karte läuft auf „neuen Jahr“ das Kalenderblatt ruhig durch die Monate 2027 und hält auf „wieder“ bei der Tagesansicht „31. Dezember“. Die Zeile „Resturlaub“ liegt mit ihren fünf Kacheln genau wie in Bild 0 und beginnt sich in derselben Geschwindigkeit zu bewegen. Der Titel wechselt rechtzeitig zurück auf „Resturlaub weg? / Nicht so schnell“, Musik und Ziehgeräusch laufen über die Nahtstelle. Quellenzeile: „Im Regelfall, wenn du sie trotzdem nicht nimmst · Rn. 44“, am Ende wieder die erste Quellenzeile.
+- Bild: Hinter der Karte läuft auf „neuen Jahr“ das Kalenderblatt ruhig in vier Schritten durch 2027 (1. Januar, 31. März, 30. Juni, 30. September, 31. Dezember) und hält auf „wieder“ bei der Tagesansicht „31. Dezember“. Die Zeile „Resturlaub“ liegt mit ihren fünf Kacheln genau wie in Bild 0 und beginnt sich in derselben Geschwindigkeit zu bewegen. Der Titel wechselt rechtzeitig zurück auf „Resturlaub weg? / Nicht so schnell“, Musik und Ziehgeräusch laufen über die Nahtstelle. Quellenzeile: „Im Regelfall, wenn du sie nicht nimmst · BAG 9 AZR 423/16, Rn. 44“, am Ende wieder die erste Quellenzeile.
 - Einblendung: Neue Frist dann: / 31.12.2027
 
 ## D. Sprechertext für Tom

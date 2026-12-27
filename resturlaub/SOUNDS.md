@@ -21,7 +21,7 @@ Stand: 27.12.2026. Mischung mit `python resturlaub/audio_resturlaub.py` (mit `-v
 | `lade1` | Drawers, Wood, File Cabinet, Slide Open | d334917b-daa1-47de-aa8b-581d10eaa8ac | `resturlaub` | leiser Körper unter dem Ziehen |
 | `gurt1` | Vehicles, Mechanism, Car, Seat Belt, Click Into Lock | 983026da-f5de-4ff9-98e2-8f968a9662c4 | `resturlaub` | „klauen“: Einrasten |
 | `falle1` | Doors, Hardware, Lock, Latch, Click | 96f1a283-0047-4997-b7eb-37f101695509 | `resturlaub` | „klauen“: Einrasten |
-| `gummi1` | Rubber, Friction, Pull, Stretch, Release | 0599592e-f821-455e-b59a-dbd8662c69f9 | `resturlaub` | „klauen“: Zurückschnellen |
+| `gummi1` | Rubber, Friction, Pull, Stretch, Release | 0599592e-f821-455e-b59a-dbd8662c69f9 | `resturlaub` | „klauen“ und der zweite Versuch bei 2,80 s: Zurückschnellen |
 | `domino1` | Games, Misc, Dominoes, Domino Piece, Plastic, Play On Felt 03 | b95c5f09-d169-4307-9326-2edbff27f3b8 | `resturlaub` | Die Kacheln federn nach |
 | `schiebe1` | Doors, Sliding, Wood, Slide, Thin | 77f3adf0-31c7-4def-9684-eecd0a958015 | `resturlaub` | Die Zeile gleitet zurück |
 | `kuvert1` | Paper, Friction, Envelope, Slide | a5da9fbb-5b96-4968-8ac5-f7c76c9dfc0a | `resturlaub` | Zurückgleiten, Mail schrumpft |
@@ -38,7 +38,7 @@ Stand: 27.12.2026. Mischung mit `python resturlaub/audio_resturlaub.py` (mit `-v
 | `blende1` | Communications, Camera, Lens, Aperture, Settings, Rotate | 3482457a-f468-4b65-ba6a-9d514c4a3fe0 | `resturlaub` | Der Kamerarahmen zieht sich zu |
 | `kamera1` | Communications, Camera, Nikon D7200, Digital Camera, Shutter, Without Flash | a34c1033-3997-4d96-a5db-e3c36e4f8c3c | `resturlaub` | Auslöser |
 | `kamera3` | Communications, Camera, KMZ Zenit 12XP Camera, Shutter 01 | 075b129e-49ec-4155-b840-1f167fefa6c8 | `resturlaub` | mechanischer Körper unter dem Auslöser |
-| `seiten1` | Objects, Book, Transition, Book, Flip, Pages | eccaa056-5aa1-4958-81b1-54115aeaf8fa | `resturlaub` | Das Datumsrad läuft |
+| `uhrwerk1` | Clocks, Mechanics, Old Wooden Clock, Wall Hanging, Inside Mechanism, Clicks, Ticks 11 | b6e42650-96a9-431c-887c-bc7ec27c1789 | `nato` | Die Sekundenuhr springt auf 58 und 59 |
 | `raste1` | Mechanical, Click, Click, Metal, Tiny, High | d06f47c7-7d7c-42cf-9336-0ba36b14a076 | `neuwahl` | feiner Klick beim Einrasten und Halten |
 | `zupf2` | Stretched, Tight, Long, Pull, Release, Twang 02 | 3286266d-0c20-443a-a04a-915f05af30b2 | `neuwahl` | kurzer tiefer Körper der Schläge |
 | `tief2` | Designed, Boom, Big, Deep Impact, Sub 02 | 1bf0eb02-aba3-413c-8442-3b6e306db0cb | `neuwahl` | Tiefe unter „klauen“ und dem Chip |
@@ -64,6 +64,9 @@ Diese Tabelle schreibt `audio_resturlaub.py -v` bei jedem Lauf neu. Pegel = laut
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
 | 1,72 | „klauen“: Die Zeile rastet vor dem roten Feld ein | `gurt1` `falle1` `karton1` `zupf2` `raste1` `gummi1` `tief2` `domino1` | +4,5 |
+| 2,04 | Die Uhr springt auf 23:59:58 | `uhrwerk1` `zupf2` | -5,0 |
+| 2,36 | Die Zeile spannt sich noch einmal und federt zurück | `klebe3` `lade1` `gummi1` `falle1` | -4,0 |
+| 3,04 | Die Uhr springt auf 23:59:59 | `uhrwerk1` `zupf2` | -5,0 |
 | 4,82 | Die Zeile gleitet zurück | `schiebe1` `kuvert1` | -9,0 |
 | 5,68 | und deckt das rote Feld zu | `dose1` `zupf2` `karton2` | -9,5 |
 | 8,32 | Die Mustermail klappt auf | `seite2` `wisch1` | -11,0 |
@@ -75,7 +78,7 @@ Diese Tabelle schreibt `audio_resturlaub.py -v` bei jedem Lauf neu. Pegel = laut
 | 14,62 | Markerstrich 3, Zeile 2 (rot) | `marker1` `marker3` | -12,5 |
 | 15,72 | Die Mail schrumpft zu einer Zeile im Postfach | `kuvert1` `wisch1` `swisch1` | -10,5 |
 | 16,85 | Die Liste rollt von Dezember zurück | `rad1` `flip1` `flip3` `flip2` `flip4` | -13,0 |
-| 19,02 | „Januar“: Die Liste steht | `raste1` `dose2` `zupf2` `platte2` | -8,0 |
+| 19,00 | „Januar“: Die Liste steht | `raste1` `dose2` `zupf2` `platte2` | -8,0 |
 | 22,80 | „0 Treffer“ steht da | `karton2` `taste1` | -13,0 |
 | 24,56 | Der Namenschip gleitet zu „Arbeitgeber“ | `karteschub1` `wisch1` | -12,5 |
 | 25,16 | Der Namenschip rastet ein | `magnet2` `zupf2` `platte2` `tief2` | -5,5 |
@@ -84,10 +87,9 @@ Diese Tabelle schreibt `audio_resturlaub.py -v` bei jedem Lauf neu. Pegel = laut
 | 33,87 | und liegen an | `kloetze1` `zupf2` | -12,0 |
 | 35,70 | Der Kamerarahmen zieht sich zusammen | `blende1` `wisch1` | -15,0 |
 | 36,48 | Die Kamera löst aus | `kamera1` `kamera3` `karton2` | -3,0 |
-| 40,42 | Die Karte „Urlaubs-Check“ fährt herein | `blatt6` `wisch1` | -10,0 |
-| 41,22 | und liegt still | `dose1` `karton2` | -12,0 |
-| 45,24 | Das Datumsrad läuft durch die Monate 2027 | `flip1` `flip3` `flip2` `flip4` | -12,5 |
-| 45,24 | dazu blättern leise Buchseiten | `seiten1` | -17,0 |
-| 47,16 | „wieder“: Das Rad steht auf dem 31. Dezember | `raste1` `dose2` `zupf2` `platte2` | -8,0 |
+| 40,38 | Die Karte „Urlaubs-Check“ fährt herein | `blatt6` `wisch1` | -10,0 |
+| 41,27 | und liegt still | `dose1` `karton2` | -12,0 |
+| 45,46 | Das Datumsrad klappt viermal weiter bis Ende 2027 | `flip1` `flip3` | -10,5 |
+| 47,00 | „wieder“: Das Rad steht auf dem 31. Dezember | `raste1` `dose2` `zupf2` `platte2` | -8,0 |
 | 47,34 | Die Zeile wird zur Seite gezogen, zäh und immer straffer | `klebe3` `klebe2` `lade1` `swisch1` | +2,5 |
 <!-- Plan Ende -->

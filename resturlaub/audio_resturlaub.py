@@ -10,7 +10,7 @@ from scipy.signal import butter, sosfiltfilt, sosfilt, resample, welch, firwin2,
 from scipy.ndimage import minimum_filter1d, map_coordinates
 D = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(D); TMP = tempfile.gettempdir(); SCH = '-v' in sys.argv; SR = 48000; N = 48 * SR; L = N / SR
 Q = {}
-for o in ('ohnesteuern', 'neuwahl', 'steuern_popup', 'zeichen', 'urlaub2027', 'resturlaub'): Q.update({os.path.basename(f)[:-8]: f for f in glob.glob(f'{W}/{o}/sfx/*.48k.wav')})          # eigene Aufnahmen gehen vor
+for o in ('nato', 'ohnesteuern', 'neuwahl', 'steuern_popup', 'zeichen', 'urlaub2027', 'resturlaub'): Q.update({os.path.basename(f)[:-8]: f for f in glob.glob(f'{W}/{o}/sfx/*.48k.wav')})          # eigene Aufnahmen gehen vor
 
 # ==== Zeiten ====
 E = {e['was']: e for e in json.load(open(f'{D}/ereignisse.json', encoding='utf-8'))}; BENUTZT = set()
@@ -28,7 +28,7 @@ def fahrt(x, d, a, b):
     """wie fahrt() in teile.js: weiches Anfahren in a, Auslaufen in b Sekunden, dazwischen gleichmäßig; 0 → 1 in d Sekunden"""
     F = lambda u: u ** 3 - u ** 4 / 2; S = d - a / 2 - b / 2; x = np.clip(np.asarray(x, float), 0, d); return np.where(x < a, a * F(np.minimum(x / a, 1)), np.where(x < d - b, x - a / 2, S - b * F(np.minimum((d - x) / b, 1)))) / S
 def raster(d, a, b, wo): u = np.linspace(0, d, 4001); return np.interp(wo, fahrt(u, d, a, b), u)          # Zeitpunkte, an denen eine Fahrt die Stellen „wo“ (0 … 1) erreicht
-MONATE = [(p - 2) / 15 for p in (2.5, 4.5, 5.5, 7.5, 8.5, 9.5, 11.5, 12.5, 13.5, 15.5, 16.5)]; RAD = [(i + .5) / 11 for i in range(11)]          # Monatswechsel in der Mailliste (post.js: Zeile 2 bis 17) und auf dem Datumsrad (tag.js: elf Felder)
+MONATE = [(i + .5) / 11 for i in range(11)]; RAD = [(i + .5) / 4 for i in range(4)]          # Monatswechsel in der Mailliste (post.js: Zeile 2 bis 13, je Monat eine Mail) und auf dem Datumsrad (tag.js: fünf Stationen)
 
 # ==== Werkzeuge ====
 CA = {}
@@ -104,6 +104,15 @@ if R_:
         k.lage('karton1', 0., -2., .0, .45, .002, .25, 1.05, h=45, auf=True, vor=.004, satt=.8, tief=True); k.lage('zupf2', 0., -3., .05, .40, .001, .24, .92, h=50, auf=True, vor=.004, satt=.7); k.lage('raste1', .0, -8., 1.09, .1, .001, .05, 1.0, h=3500, auf=True, vor=.002)
         k.lage('gummi1', 0., -4., .38, .16, .002, .06, .95, h=60, auf=True, vor=.006, satt=.5); k.lage('tief2', 0., 1., .15, .6, .01, .4, 1.15, tief=True, satt=.3); [k.lage('domino1', .13 + .24 * i, -15. - 5 * i, .0, .075, .001, .03, .85, h=500, f=8000, auf=True, vor=.003) for i in range(2)]          # Die fünf Kacheln federn zweimal nach
 
+if q := er('zeile_spannt'):          # Toms Pause: Silvester zieht noch einmal an, die Zeile schnellt zurück
+    t, d, x = q
+    with Klang(t, -4., 'Die Zeile spannt sich noch einmal und federt zurück', x, d, 4.) as k:
+        k.lage('klebe3', 0., -5., 6.60, d, .08, .02, h=170, f=11000, eben=4., zu=[(0, .15), (d * .5, .55), (d, 1.)], lauf=[(0, .80), (d, 1.12)], zug=(.2, x), satt=.5); k.lage('lade1', 0., -9., .90, d, .12, .03, h=70, f=2500, zu=[(0, .2), (d, 1.)], lauf=[(0, .45), (d, .55)], satt=.7)
+        k.lage('gummi1', d, 0., .38, .16, .002, .06, .90, h=60, auf=True, vor=.006, satt=.5); k.lage('falle1', d, -5., .150, .30, .002, .16, .80, h=70, f=7000, auf=True, vor=.004, satt=.6)
+for i in (1, 2):          # die Sekundenuhr springt auf 58 und 59: zwei trockene Schläge einer alten Wanduhr
+    if q := er(f'uhr_tickt_{i}'):
+        with Klang(q[0], -5., f'Die Uhr springt auf 23:59:5{7 + i}', q[2], 0., 4.) as k: k.lage('uhrwerk1', 0., 0., (11.33, 11.82)[i - 1], .20, .001, .10, .92, h=140, f=9000, auf=True, vor=.004, satt=.4, dicht=4.); k.lage('zupf2', 0., -7., .05, .24, .001, .16, 1.25, h=50, auf=True, vor=.004, satt=.5)
+
 # ==== 2 „behältst“: Die Zeile gleitet zurück und legt sich hin; danach öffnet sich die Mustermail ====
 if q := er('zeile_zurueck'):
     t, d, x = q
@@ -127,7 +136,7 @@ if q := er('mail_schrumpft'):
     t, d, x = q
     with Klang(t, -10.5, 'Die Mail schrumpft zu einer Zeile im Postfach', x, None, 5.) as k: k.lage('kuvert1', 0., 0., .06, .80, .06, .12, .80 / d, h=120, f=9000, zug=(.1, -.2), satt=.3); luft(k, 'wisch', EIO * d, -2., (.1, -.2), .9, f=6500); luft(k, 'zug', EIO * d, -7., (.1, -.1), .85, 70, 5000, satt=.4)
 def rollen(q, wo, pg, was, ab, an, tick, rad=True):
-    """Fahrt mit elf Monatswechseln: ein frei laufendes Mausrad, dessen Drehzahl der Bewegung folgt, dazu je Wechsel eine leise Karteikarte"""
+    """Fahrt mit mehreren Wechseln: ein frei laufendes Mausrad, dessen Drehzahl der Bewegung folgt, dazu je Wechsel eine leise Karteikarte"""
     t, d, x = q; u = np.linspace(0, d, 60); v = np.gradient(fahrt(u, d, ab, an), u); v = v / v.max()
     with Klang(t, pg, was, x, None, 2.) as k:
         if rad: k.lage('rad1', 0., 0., .25, d, .10, .18, h=180, f=6500, eben=1., zu=[(a, .12 + .88 * b ** .7) for a, b in zip(u, v)], lauf=[(a, .75 + .40 * b) for a, b in zip(u, v)])
@@ -171,8 +180,7 @@ if q := er('karte_faehrt'):
 
 # ==== 9 Das Datumsrad läuft durch 2027 und hält auf dem 31. Dezember; dann beginnt der Zug von vorn (siehe 1) ====
 if q := er('blatt_laeuft_start'):
-    rollen(q, RAD, -12.5, 'Das Datumsrad läuft durch die Monate 2027', .5, .85, 0., False); t, d, x = q
-    with Klang(t, -17., 'dazu blättern leise Buchseiten', x, None, 2.) as k: k.lage('seiten1', 0., 0., .02, d + .10, .15, .15, h=300, f=8000, r=1., zug=(-.4, .1))
+    rollen(q, RAD, -10.5, 'Das Datumsrad klappt viermal weiter bis Ende 2027', .4, .6, 0., False)
 if q := er('blatt_haelt'): halt(q[0], q[2], -8., '„wieder“: Das Rad steht auf dem 31. Dezember', 1.06)
 for w in sorted(set(E) - BENUTZT): print(f'Hinweis: Für das Ereignis „{w}“ ({E[w]["t"]} s) ist kein Geräusch vorgesehen')
 # ein Hauch Raum um alle Geräusche (Faltung im Ring, bleibt damit nahtlos): rund 0,5 s, 19 dB leiser

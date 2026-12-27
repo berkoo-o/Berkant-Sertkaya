@@ -3,25 +3,27 @@ import * as B from './basis.js'; import * as E from './teile.js'; import {T, L} 
 const {g, BG, SLATE, WARM, RED, rgb, mixc, cl, mix, ss, u01, eIO, stoss, txt, rolle, rr, glut} = B, {R, FL, FL2, GRAU, karte, flaeche, rand, mit, linie} = E;
 export const ZEILE = R(84, 690, 912, 240, 46), HUB = 318, KACHEL = i => R(442 + i * 104, 810, 92, 92, 26), HINWEIS = R(84, 962, 800, 166, 42);
 
+const spannung = t => {const [a, b] = T.spannt; return t < a || t > b + 1.2 ? 0 : .042 * ss(a, b - .02, t) * (1 - B.feder(t - b, 2.3, 8));}; // noch ein Versuch: 13 px weiter, dann schnellt sie zurück
 // ---------- Wie weit ist die Zeile aufgezogen? 0 = zu, 1 = eingerastet. t läuft vor der Naht ins Negative ----------
 export function zug(t) {
   if (t < T.zieht || t > T.zurueck[1] + .4) return 0; const e = T.rastet, d = e - .12 - T.zieht;
-  let p = .80 * E.fahrt(t - T.zieht, d, .40, .55) + .20 * ss(e - .11, e + .015, t) + .030 * stoss(t - e, 4.6, 8); p += .005 * Math.sin((t - e) * 5.2) * ss(e + .5, e + 1, t);
+  let p = .80 * E.fahrt(t - T.zieht, d, .40, .55) + .20 * ss(e - .11, e + .015, t) + .030 * stoss(t - e, 4.6, 8); p += .005 * Math.sin((t - e) * 5.2) * ss(e + .5, e + 1, t) + spannung(t);
   return p * (1 - eIO(u01(...T.zurueck, t)));}
 const naht = t => t > L / 2 ? t - L : t;
 // ---------- Datumsrad ----------
-const JAHR = ['1. Januar', '28. Februar', '31. März', '30. April', '31. Mai', '30. Juni', '31. Juli', '31. August', '30. September', '31. Oktober', '30. November', '31. Dezember'];
-export const lauf = t => E.fahrt(t - T.blatt[0], T.blatt[1] - T.blatt[0], .5, .85);
+const JAHR = ['1. Januar', '31. März', '30. Juni', '30. September', '31. Dezember'], RASTE = JAHR.length - 1; // fünf Stationen, damit man jede lesen kann
+export const lauf = t => E.fahrt(t - T.blatt[0], T.blatt[1] - T.blatt[0], .4, .6);
+const raste = q => {const i = Math.floor(q); return mix(q, i + ss(.14, .86, q - i), .85);}; // das Rad hält an jeder Station kurz inne
 function rad(t) {
-  const vorn = t < L / 2, S = vorn ? ['31. Dezember', '1. Januar'] : JAHR, p = vorn ? eIO(u01(...T.neujahr, t)) : lauf(t) * 11;
+  const vorn = t < L / 2, S = vorn ? ['31. Dezember', '1. Januar'] : JAHR, p = vorn ? eIO(u01(...T.neujahr, t)) : raste(lauf(t) * RASTE);
   for (let i = Math.max(0, Math.floor(p) - 1); i <= Math.min(S.length - 1, Math.ceil(p) + 1); i++) {const d = i - p, w = d * .92; if (Math.abs(d) > 1.2) continue; const a = Math.max(0, Math.cos(cl(w * 1.95, -1.57, 1.57))) ** 1.2; g.save(); g.translate(84, 611 + 84 * Math.sin(w)); g.scale(1, Math.cos(w)); txt(S[i], -3, 31, 86, 800, WARM, a, 'left', -.012); g.restore();}
   const dr = vorn ? ss(T.neujahr[0] - .16, T.neujahr[0], t) * (1 - ss(T.neujahr[0] + .1, T.neujahr[0] + .5, t)) : ss(T.blatt[0] - .12, T.blatt[0] + .05, t) * (1 - ss(T.blatt[1] - .5, T.blatt[1] - .1, t)); // „weiter“ ist gedrückt
   for (const [x, r] of [[884, -1], [962, 1]]) {const k = r > 0 ? dr : 0, q = R(x - 34, 577, 68, 68, 34), m = 1 - .06 * k; g.save(); g.translate(x, 611); g.scale(m, m); g.translate(-x, -611); flaeche(q, mixc(FL, WARM, .9 * k), .75 + .25 * k); rand(q, SLATE, .26 * (1 - k)); E.winkel(x + r * 2, 611, 24, r, mixc(GRAU, BG, k), 1, 5); g.restore();}}
 // ---------- Stunden bis Mitternacht ----------
 const MITTE = 1232, ABST = 110;
 function stunden(t) {
-  const vorn = t < L / 2, o = vorn ? 0 : -(1 - lauf(t)) * 15, jetzt = vorn ? 1 : ss(T.blatt[1] - .35, T.blatt[1] + .02, t); g.save(); rr(84, 968, 800, 386, 0); g.clip();
-  for (let k = Math.floor(o) - 3; k <= Math.ceil(o) + 2; k++) {const y = MITTE + (k - o) * ABST, a = (vorn && k < 0 ? 1 - ss(T.hinweis - .05, T.hinweis + .2, t) : 1) * ss(972, 1010, y) * (1 - ss(1262, 1325, y)); if (a <= 0) continue; const h = ((24 + k) % 24 + 24) % 24, m = h === 0; txt(`${h} Uhr`, 84, y + 10, 29, 600, SLATE, a * .85 * (m ? 1 - jetzt : 1)); linie(196, y, 884, y, SLATE, a * (m ? .30 : .22) * (m ? 1 - jetzt : 1), 2); linie(196, y + ABST / 2, 884, y + ABST / 2, SLATE, a * .09 * (m ? 1 - jetzt : 1), 2);}
+  const vorn = t < L / 2, jetzt = vorn ? 1 : ss(T.blatt[1] - .50, T.blatt[1] - .13, t); g.save(); rr(84, 968, 800, 386, 0); g.clip();
+  for (let k = -3; k <= 2; k++) {const y = MITTE + k * ABST, a = (vorn && k < 0 ? 1 - ss(T.hinweis - .05, T.hinweis + .2, t) : 1) * ss(972, 1010, y) * (1 - ss(1262, 1325, y)); if (a <= 0) continue; const h = ((24 + k) % 24 + 24) % 24; if (h === 0) continue; txt(`${h} Uhr`, 84, y + 10, 29, 600, SLATE, a * .85); linie(196, y, 884, y, SLATE, a * .22, 2); linie(196, y + ABST / 2, 884, y + ABST / 2, SLATE, a * .09, 2);} // auf Mitternacht liegt nur die Uhr
   if (jetzt > 0) {const y = MITTE, nj = vorn ? u01(T.neujahr[0] + .10, T.neujahr[1] - .08, t) : 0; // die letzten Sekunden des Jahres: ab dem Hinweis steht die Uhr, zu Neujahr springt sie um
     txt('1. Januar', 884, y + 50, 31, 600, SLATE, jetzt * (1 - ss(0, .5, nj)), 'right'); linie(258, y, 884, y, WARM, .8 * jetzt, 3); g.fillStyle = rgb(WARM, jetzt); g.beginPath(); g.arc(258, y, 8, 0, 7); g.fill(); flaeche(R(84, y - 27, 164, 54, 27), WARM, jetzt); g.save(); g.globalAlpha *= jetzt; uhr(naht(t), y + 12, nj); g.restore();}
   g.restore();}
