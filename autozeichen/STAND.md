@@ -1,3 +1,5 @@
+**27.12.2026, 3:30 Uhr: Fertig gerendert, geprüft und geliefert** (`renders/Zeichen_am_Auto_mit_Musik.mp4`, 61,1 s).
+
 **27.12.2026, 2:30 Uhr:** Prüfrunde eingearbeitet, Go des Nutzers liegt vor, Endrender läuft (`?fps=50&n=96&z=32`, 3055 Bilder). Das entwertete Siegel behält K7R bis zum Ende von Zeichen 2 (ältere Hinweise auf ein leeres graues Siegel gelten nicht mehr). Eisübergang: `EIS.voll = E('dot') + .52`. Parksensoren und Diffusor sind im Lack-Shader matt geschaltet (`matt` in `src/wagen_modell.js`).
 
 - `src/werk.js`, `src/bau.js`, `src/auto.js` stabil: Bühne mit Schneefall (schließt sich über L), Boden, Wald, Bergen; rotes Auto im Nullpunkt. `w.lichtort = [x, y, z, k]` setzt unseren Scheinwerfer fest, sonst folgt er der Kamera (k blendet zwischen beiden); gilt nur für das laufende Bild, `w.zeit(t)` löscht ihn, also in `stelle(t)` setzen. `w.spiegeln = false` spart die Bodenspiegelung in Nahaufnahmen ohne Asphalt. Höchstens 5 Spots und 6 Punktlichter zugleich, die Tankstelle belegt 3 Spots und 1 Punktlicht.
