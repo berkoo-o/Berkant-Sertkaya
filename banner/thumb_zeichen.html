@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>function. – Thumbnail mit allen sechs Zeichen</title>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+html,body{margin:0;background:#eee}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Zweite Fassung fürs Zeichen-Quiz (zeichen3/): sechs Bilder aus dem Video als Kacheln, das offene Zeichen 3 hat einen roten Rahmen.
+// Aufbau, Farben und Schrift wie thumbs/galerie.html („Galerie A“), alles Wichtige zwischen y 285 und 1635.
+await Promise.all(['500 40px Poppins', '600 40px "Inter Tight"'].map(f => document.fonts.load(f)));
+const g = document.getElementById('c').getContext('2d'), RED = '#E01E2B', INK = '#3d3a36', MUTE = '#8d867c';
+{const r = g.createRadialGradient(540, 960, 0, 540, 960, 1300); r.addColorStop(0, '#F4F2EE'); r.addColorStop(1, '#DEDAD3'); g.fillStyle = r; g.fillRect(0, 0, 1080, 1920);}
+const T = (t, x, y, f, col, o = {}) => {g.save(); g.font = f; g.fillStyle = col; g.textAlign = o.align || 'left'; g.letterSpacing = o.ls || '0px'; g.fillText(t, x, y); g.restore();};
+T('STRASSE', 90, 392, '600 28px "Inter Tight"', MUTE, {ls: '4px'}); T('Kennst du auch', 90, 462, '600 48px "Inter Tight"', INK); T('diese sechs Zeichen?', 90, 518, '600 48px "Inter Tight"', INK);
+// [Datei, linke Kante, obere Kante, Breite] des Ausschnitts im 1080 × 1920 großen Filmbild
+const K = [['1_panzer', 235, 430, 760], ['2_punkte', 152, 700, 560], ['3_a', 167, 463, 640], ['4_wild', 237, 540, 620], ['5_bake', 424, 500, 656], ['6_dach', 347, 560, 640]];
+const X0 = 90, Y0 = 584, B = 284, HH = 436, L = 24, RR = 30;
+for (let k = 0; k < 6; k++) {const [n, sx, sy, sb] = K[k], x = X0 + (k % 3) * (B + L), y = Y0 + (k / 3 | 0) * (HH + L), i = await new Promise(r => {const e = new Image(); e.onload = () => r(e); e.src = `zeichen/${n}.png`;});
+  g.save(); g.shadowColor = 'rgba(40,35,30,.30)'; g.shadowBlur = 30; g.shadowOffsetY = 14; g.fillStyle = '#222'; g.beginPath(); g.roundRect(x, y, B, HH, RR); g.fill(); g.restore();
+  g.save(); g.beginPath(); g.roundRect(x, y, B, HH, RR); g.clip(); g.imageSmoothingQuality = 'high'; g.filter = 'brightness(1.16) saturate(1.06)'; g.drawImage(i, sx, sy, sb, sb * HH / B, x, y, B, HH); g.restore();
+  if (k === 2) {g.save(); g.strokeStyle = RED; g.lineWidth = 9; g.beginPath(); g.roundRect(x - 1, y - 1, B + 2, HH + 2, RR + 1); g.stroke(); g.restore();}
+  g.save(); g.fillStyle = k === 2 ? RED : '#F4F2EE'; g.beginPath(); g.arc(x + 42, y + 42, 25, 0, 7); g.fill(); g.restore(); T(k === 2 ? '?' : String(k + 1), x + 42, y + 53, '600 31px "Inter Tight"', k === 2 ? '#fff' : INK, {align: 'center'});}
+T('function.', 540, 1588, '500 40px Poppins', RED, {align: 'center', ls: '-0.8px'});
+{const n = document.createElement('canvas'); n.width = n.height = 256; const x = n.getContext('2d'), d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) d.data[i + 3] = 255 * .035 * Math.random(); x.putImageData(d, 0, 0); g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, 1080, 1920);}
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>function. – Banner</title>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+html,body{margin:0;background:#eee}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Kanal-Banner im Look der Thumbnails „Galerie A“: warmes Hellgrau, freigestellte 3D-Motive aus den Videos, „function.“ in Rot.
+// Aufruf: banner.html?b=2700&h=900 (Verhältnis 3:1). Schrift und Logo stehen in der Mitte, weil TikTok am Rand abschneiden kann.
+const Q = new URLSearchParams(location.search), W = +(Q.get('b') || 2700), H = +(Q.get('h') || 900), c = document.getElementById('c'); c.width = W; c.height = H; const g = c.getContext('2d');
+await Promise.all(['500 40px Poppins', '600 40px "Inter Tight"'].map(f => document.fonts.load(f)));
+const RED = '#E01E2B', INK = '#3d3a36', S = H / 900;
+{const r = g.createRadialGradient(W / 2, H * .46, 0, W / 2, H * .46, W * .62); r.addColorStop(0, '#F6F4F0'); r.addColorStop(1, '#DAD6CE'); g.fillStyle = r; g.fillRect(0, 0, W, H);}
+const lade = n => new Promise((ja, nein) => {const i = new Image(); i.onload = () => ja(i); i.onerror = () => nein(new Error(n)); i.src = `../thumbs/motive_modell/${n}.png`;});
+const rand = i => {const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; const x = k.getContext('2d'); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, k.width, k.height).data; let a = 1e9, b = 1e9, e = -1, f = -1;
+  for (let y = 0; y < k.height; y += 2) for (let z = 0; z < k.width; z += 2) if (d[(y * k.width + z) * 4 + 3] > 60) {a = Math.min(a, z); e = Math.max(e, z); b = Math.min(b, y); f = Math.max(f, y);} return [a, b, Math.min(k.width - a, e - a + 2), Math.min(k.height - b, f - b + 2)];};
+// [Motiv, Mitte x von der Bildmitte, Standlinie y, Höhe, schwebt] in 900er-Maß, hintere zuerst
+const M = [
+  ['ordnungsruf', -965, 450, 400], ['konto', 800, 490, 430], ['nato_orbit', 1160, 400, 300, 1],
+  ['autozeichen', -1152, 835, 185], ['zeichen', 1085, 850, 335], ['zeichen3', -725, 850, 400], ['symbole', 700, 850, 270]];
+for (const [n, dx, by, h, frei] of M) {if (!h) continue; const i = await lade(n), [x, y, w, hh] = rand(i), s = h * S / hh, b = w * s, cx = W / 2 + dx * S, yy = by * S;
+  if (!frei) {g.save(); g.filter = `blur(${20 * S}px)`; g.fillStyle = 'rgba(40,35,30,.26)'; g.beginPath(); g.ellipse(cx, yy - 6 * S, b * .45, 22 * S, 0, 0, Math.PI * 2); g.fill(); g.restore();}
+  g.imageSmoothingQuality = 'high'; g.drawImage(i, x, y, w, hh, cx - b / 2, yy - h * S, b, h * S);}
+const T = (t, y, font, col, ls = '0px') => {g.save(); g.font = font; g.fillStyle = col; g.textAlign = 'center'; g.letterSpacing = ls; g.fillText(t, W / 2, y); g.restore();};
+T('function.', 455 * S, `500 ${190 * S}px Poppins`, RED, `${-6 * S}px`); T('Wissen visuell erklärt', 545 * S, `600 ${58 * S}px "Inter Tight"`, INK);
+{const n = document.createElement('canvas'); n.width = n.height = 256; const x = n.getContext('2d'), d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) d.data[i + 3] = 255 * .03 * Math.random(); x.putImageData(d, 0, 0); g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, W, H);}
+window.ready = true;
+</script></body></html>
