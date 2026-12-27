@@ -6,6 +6,7 @@ const Q = new URLSearchParams(location.search), FPSQ = +(Q.get('fps') || 30), $ 
 await Promise.all(['800 60px "Inter Tight"', '600 60px "Inter Tight"'].map(f => document.fonts.load(f, 'Kennst X423öA5090')));
 const w = new Werk($('gl')), nur = Q.has('nur') ? Q.get('nur').split(',').map(Number) : null, M = [], fehlt = [];
 for (const [i, [name, y0]] of STATIONEN.entries()) {let m = null; const root = new THREE.Group(); root.position.y = y0; w.S.add(root); if (!nur || nur.includes(i + 1)) try {const q = await import(`./${name}.js`); m = await q.bauen({y0, P, w, M, lampe: o => w.lampe(o, root)}); root.add(m.g); if (m.strasse) {w.g.save(); w.g.translate(0, y0); m.strasse(w.g); w.g.restore();}} catch (e) {if (!/fetch dynamically/.test(e.message)) console.error(`[Station] ${name}: ${e.stack}`); fehlt.push(name); m = null;} M.push(m ? {...m, root, y0, von: m.von ?? -14, bis: m.bis ?? 26, frei: !!m.frei} : null);}
+if (!nur || nur.some(i => i === 3 || i === 6 || i === 7)) console.warn('[Leitung] Weg LASTER.zwei, y0 von Station 6 (203) und Übergabe 49,20 sind geändert: BAUEN.md, Abschnitt „Änderungen der Leitung“');
 if (fehlt.length) console.warn('[Station] noch ohne Modul: ' + fehlt.join(', ')); w.strasseFertig();
 w.wald((x, y) => M.some(m => m && (m.baumfrei || [[-12, 12, -8, 18]]).some(([a, b, c, d]) => {const q = ((y - m.y0 - c) % P + P) % P; return x > a && x < b && q < d - c;}))); w.umgebung();
 const kam = kamerafahrt(M); window.CAM = Q.has('cam') ? Q.get('cam').split(',').map(Number) : null;

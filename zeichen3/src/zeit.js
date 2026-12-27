@@ -8,4 +8,4 @@ export const WORTE = [["Dieses", 0.119, 0.306], ["gelbe", 0.386, 0.626], ["Schil
 const rein = s => s.replace(/[.,:?!]/g, '');
 export const wort = (s, nr = 0) => {const l = WORTE.filter(w => rein(w[0]) === s); if (!l[nr]) throw new Error('Wort fehlt: ' + s); return l[nr][1];};
 export const im = (satz, s, nr = 0) => {const l = WORTE.filter(w => rein(w[0]) === s && w[1] >= B(satz) - .02 && w[1] <= E(satz) + .02); if (!l[nr]) throw new Error(`Wort fehlt in ${satz}: ${s}`); return l[nr][1];};
-export const FOLGEN = [B('blau') + .4, B('blau') + 3.9];      // Folgen-Blase, etwa in der Mitte
+export const FOLGEN = [B('komm') - .4, B('blau') - .1];      // Folgen-Blase, etwa in der Mitte

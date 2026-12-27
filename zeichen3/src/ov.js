@@ -11,7 +11,7 @@ export const TITEL = [
   ['t', B('laster') + .05, B('komm') - .1, 'Zeichen 3:<br>Was heißt das A?'],
   ['t', B('komm') + .05, E('komm') + .5, 'Schreib es in<br>die Kommentare'],
   ['t', B('blau') + .05, im('blau', 'Wild') - .1, 'Zeichen 4:<br>Weißt du es?'],
-  ['t', im('blau', 'Wild'), im('studien', 'keine') - .15, 'Gegen<br>Wildunfälle'],
+  ['t', im('blau', 'Wild'), im('studien', 'fanden') - .1, 'Gegen<br>Wildunfälle'],
   ['t', im('studien', 'keine'), E('studien') + .6, 'Wirkung nicht<br>nachweisbar'],
   ['t', B('bake') + .05, im('bake', 'Fallen') - .1, 'Zeichen 5:<br>Weißt du es?'],
   ['t', im('bake', 'links'), E('bake') + .5, 'Links unten =<br>links vorbei'],

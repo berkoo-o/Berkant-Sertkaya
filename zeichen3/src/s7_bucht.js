@@ -1,0 +1,40 @@
+// Station 7: Derselbe Laster rollt mit Blinker in die Haltebucht rechts, bremst, nickt, die Druckluft zischt. Wir fahren auf das A zu und dann links am Laster vorbei zur Brücke. Das A bleibt offen.
+import * as THREE from 'three'; import {PI, V, L, gruppe, mit, saat, kiste, zyl, kugel, rohr, dreh, RX, zw, rnd} from './bau.js'; import {lasterModell} from './laster_modell.js'; import {LASTER} from './strecke.js'; import {cl, ss, s5} from './zeit.js'; import {hoehe} from './werk.js'; import {Gischt, fahnen, tropfen, graeser, zaehle, zuf} from './s3_laster.js';
+const rand = y => 3.85 + 3.15 * ss(-22, -12, y) - 3.15 * ss(1.4, 6.2, y);      // Asphaltkante der Bucht (örtlich)
+export async function bauen(D) {const A = await lasterModell(), W = LASTER.zwei, Y0 = D.y0, von = -24, bis = 8, yL = t => W.y(t) - Y0; saat(707);
+  const g = gruppe(() => {
+    // Bordsteine aus Granit an der geraden Kante, dahinter Kies, Holzzaun
+    for (let y = -11.6; y < 1.2; y += 1.0) kiste('stein', ['#7f868e', '#8b9299', '#747b84'][Math.floor(rnd() * 3)], [.15, .985, .22], [7.09 + zw(-.006, .006), y + .5, .03 + zw(-.004, .004)], .018, [zw(-.006, .006), zw(-.01, .01), 0], 2);
+    const Z = [-13, -10.6, -8.2, -5.8, -3.4, -1.0, 1.4, 3.8]; for (const y of Z) {zyl('putz', '#5c4a3b', .062, .058, 1.12, [8.75, y, .52], [zw(-.02, .02), zw(-.02, .02), 0], 14); kugel('putz', '#6a5747', .058, [8.75, y, 1.08], [1, 1, .4], 14);} for (let i = 0; i < Z.length - 1; i++) for (const z of [.50, .90]) zyl('putz', i % 2 ? '#665343' : '#5b4a3c', .040, .036, 2.5, [8.70, Z[i] + 1.2, z + zw(-.02, .02)], [PI / 2 + zw(-.012, .012), 0, zw(-.01, .01)], 12);
+    // Mastleuchte: konischer Stahlmast mit Ausleger, flacher Leuchtenkopf
+    mit(L([7.85, -9.4, 0]), () => {zyl('matt', '#39434c', .16, .16, .04, [0, 0, .02], [0, 0, 0], 24); for (let i = 0; i < 4; i++) zyl('metall', '#9aa3ab', .014, .014, .05, [.12 * Math.cos(i * PI / 2 + .78), .12 * Math.sin(i * PI / 2 + .78), .06], [0, 0, 0], 6); zyl('matt', '#4a5660', .082, .048, 6.1, [0, 0, 3.05], [0, 0, 0], 26); kiste('matt', '#3d4851', [.02, .10, .36], [-.076, 0, .95], .006); rohr('matt', '#4a5660', [[0, 0, 5.9], [-.02, 0, 6.18], [-.30, 0, 6.36], [-1.05, 0, 6.42]], .034, 26, 12);
+      kiste('matt', '#39444d', [.66, .24, .075], [-1.28, 0, 6.43], .032, [0, .05, 0], 4); kiste('metall', '#aab3bb', [.50, .19, .012], [-1.30, 0, 6.392], .004, [0, .05, 0]); kiste('glut', [5.4, 3.7, 1.9], [.44, .15, .010], [-1.30, 0, 6.384], .003, [0, .05, 0]);});
+    for (let i = 0; i < 260; i++) {const y = zw(-20, 5), k = rand(y); kugel('stein', ['#6c737b', '#5a6169', '#7f868d', '#4c5259'][i % 4], zw(.010, .030), [k + zw(.18, .66), y, .006], [1, zw(.7, 1.3), .6], 7);}
+  });
+  const O = []; for (let i = 0; i < 260; i++) {const s = rnd() < .72 ? 1 : -1, y = zw(-22, 6.5), k = s > 0 ? rand(y) + .55 : 4.0, x = s * (k + Math.pow(rnd(), 1.6) * 4.2); if (s > 0 && Math.hypot(x - 7.85, y + 9.4) < .2) continue; O.push([x, y, hoehe(x, y + Y0), zw(.10, .30) * (Math.abs(x) > k + 1 ? 1.35 : .75)]);} g.add(graeser(O)); g.add(A.g);
+  const N = 260, dunst = new Gischt(N, 4), spritz = new Gischt(160, 5), NL = 150, luft = new Gischt(NL, 4), NA = 26, abgas = new Gischt(NA, 4); g.add(dunst.o, spritz.o, luft.o, abgas.o);
+  const laterne = D.lampe({p: [6.55, -9.4, 6.35], z: [5.6, -9.6, 0], c: '#ffc684', I: 105, w: .95, pen: .85}), schein = D.lampe({p: [0, 0, 0], z: [0, 1, 0], c: '#fff0d6', I: 80, w: .46, pen: .9}), rot = D.lampe({p: [0, 0, 0], c: '#ff2a18', I: 1.4, d: 6}), gelb = D.lampe({p: [0, 0, 0], c: '#ff9a2a', I: 1.5, d: 5});
+  const HALT = 51.28, STOSS = [[51.42, .55, 1.0], [52.02, .40, .7]];      // Druckluft: Beginn, Dauer, Stärke
+  function stelle(t) {const da = t > W.von; for (const o of [A.g, dunst.o, spritz.o, luft.o, abgas.o]) o.visible = da; const ein = ss(W.von, W.von + .4, t); laterne.an = ss(47.0, 48.4, t) * (1 - ss(54.6, 56.2, t)); schein.an = rot.an = gelb.an = 0; if (!da) return;
+    const y = yL(t), x = W.x(t), gi = W.gier(t), c = Math.cos(gi), s = Math.sin(gi), hin = (u, v) => [x + u * c + v * s, y - u * s + v * c], a = W.a(t - .07), tau = Math.max(0, t - HALT), br = ss(48.55, 48.63, t), an = 1 - ss(52.25, 52.45, t), bl = t < 51.95 && ((t - 48.02) / .68 % 1) < .52 ? 1 : 0;
+    A.g.position.set(x, y, 0); A.g.rotation.z = -gi; A.rolle(y + 1.5 * gi); A.zeit(t); A.licht(1); A.innen(1); A.scheinwerfer(.12 + .88 * an); A.bremse(br * (1 - .0 * tau)); A.blinker(bl, 1); A.nick(.0027 * a + .0075 * Math.exp(-tau * 2.6) * Math.sin(tau * 8.5) * (tau > 0 ? 1 : 0), -.35 * (W.gier(t + .1) - W.gier(t - .1)), .0 - .016 * ss(51.4, 52.6, t));
+    const [sx, sy] = hin(0, 9.75), [zx, zy] = hin(0, 21), [rx, ry] = hin(0, -1.2), [gx, gy] = hin(1.35, -.45); schein.p = [sx, sy, .8]; schein.z = [zx, zy, 0]; schein.an = ein * an * (1 - ss(51.6, 52.3, t)); rot.p = [rx, ry, .55]; rot.an = (.35 + .65 * br) * ein; gelb.p = [gx, gy, .95]; gelb.an = bl;
+    fahnen(dunst, t, {n: N, x: W.x, y: yL, v: W.v, stark: .8}); dunst.fertig(); tropfen(spritz, t, {n: 160, x: W.x, y: yL, v: W.v, stark: .8}); spritz.fertig();
+    let n = 0; for (const [t0, dauer, k] of STOSS) for (let i = 0; i < NL / 2; i++, n++) {const q = zuf(i + 40 + t0), u = zuf(i + 90 + t0), r = zuf(i + 140 + t0), al = t - t0 - q * dauer; if (al < 0 || al > 1.9) {luft.weg(n); continue;} const f = 1 - Math.exp(-al * 3.4), w = (u - .5) * 1.5, [px, py] = hin(-1.02 - (.50 + .40 * r) * f * k * Math.cos(w), 3.75 - .2 + f * (Math.sin(w) * .9 - .35)); luft.setze(n, px, py, .42 - .20 * f + .34 * al * r, .06 + .34 * f * (.6 + .6 * r), .032 * k * cl(al * 10) * Math.pow(1 - al / 1.9, 1.7), [.66, .70, .78], 1.2, (r - .5) * 2);} luft.fertig();
+    for (let i = 0; i < NA; i++) {const p = 1.5, al = ((t / p + zuf(i + 9)) % 1) * p, r = zuf(i + 60), [px, py] = hin(1.25 + .55 * al, 6.62 - .3 * al); abgas.setze(i, px, py, .42 + .45 * al * (.6 + r), .06 + .26 * al, .13 * cl(al * 8) * (1 - al / p), [.55, .57, .62], 1.1, r * 3);} abgas.fertig();}
+  // von([Kamera], [Ziel], breite, blende, Zusatz)
+  const von_ = (t, c, z, breite, blende, o) => {const d = z.map((q, i) => q - c[i]), r = Math.hypot(...d); return [t, ...z, -Math.atan2(d[0], d[1]) * 180 / PI, -Math.asin(d[2] / r) * 180 / PI, breite, r, blende, o];};
+  const kamera = [
+    von_(50.15, [3.88, -13.90, 2.22], [4.72, -8.95, 1.88], 3.30, .012, {E: 2.6}),
+    von_(51.15, [4.19, -10.75, 2.10], [4.66, -7.96, 2.01], .98, .006, {E: 2.8}),
+    von_(51.75, [4.03, -10.00, 2.07], [4.65, -7.96, 2.01], .64, .004, {E: 2.8}),
+    von_(52.18, [3.74, -9.70, 2.07], [4.64, -7.96, 2.00], .68, .004, {E: 2.8}),
+    von_(52.62, [2.86, -7.90, 2.07], [4.05, -4.60, 1.93], 2.80, .006, {E: 2.8}),
+    von_(53.25, [2.10, -3.85, 2.05], [3.30, 3.20, 1.80], 5.10, .010, {E: 2.9}),
+    von_(53.95, [2.28, .95, 2.12], [2.70, 10.6, 2.00], 5.90, .013, {E: 3.2, abend: .8, regen: .7}),
+    von_(54.65, [3.42, 5.05, 2.04], [2.95, 14.6, 2.10], 5.75, .013, {E: 3.4, kegel: .42, dx: -.4, dy: 1.4, dz: -.1, abend: .62, regen: .45})];
+  const ereignisse = [{t: 48.2, bis: 51.3, art: 'laster_rollt_aus', x: .4, staerke: .7}, ...[0, 1, 2, 3, 4, 5].map(i => ({t: +(48.02 + i * .68).toFixed(2), bis: +(48.07 + i * .68).toFixed(2), art: 'blinker_klick', x: .4, staerke: .15})).filter(e => e.t > 48.15), {t: 50.3, bis: 51.3, art: 'bremse_quietscht_leise', x: .4, staerke: .3}, {t: 51.42, bis: 52.0, art: 'druckluft', x: .3, staerke: .8}, {t: 52.02, bis: 52.45, art: 'druckluft', x: .3, staerke: .5}, {t: 52.4, bis: 54.1, art: 'vorbeifahrt', x: .5, staerke: .5}];
+  function strasse(c) {const zug = (k0, a, b) => {c.beginPath(); c.moveTo(3.4, a); for (let y = a; y <= b + .01; y += .2) c.lineTo(rand(y) + k0 * ss(0, .4, rand(y) - 3.85) + (k0 ? .04 * Math.sin(y * 3.1) + .03 * Math.sin(y * 7.7) : 0), y); c.lineTo(3.4, b); c.closePath(); c.fill();};
+    c.fillStyle = '#00f'; zug(.62, -22, 6.2); c.fillStyle = '#f00'; zug(0, -22, 6.2); c.fillRect(3.40, -21, .30, 26.4); c.fillStyle = '#ff0'; for (let y = -20.6; y < 5; y += 2) c.fillRect(3.485, y, .13, 1.0);}
+  console.warn('[s7] ' + zaehle(g) + ' Dreiecke, davon Laster ' + A.dreiecke);
+  return {g, stelle, kamera, ereignisse, von, bis, baumfrei: [[-10, 11.5, von, bis]], strasse, A};}

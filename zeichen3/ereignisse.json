@@ -1,0 +1,559 @@
+[
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 4.4,
+  "art": "Motor",
+  "x": -0.35,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 4.2,
+  "art": "Ketten",
+  "x": -0.4,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 12,
+  "art": "Regen auf Stahl",
+  "x": 0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 1.828,
+  "bis": 2.278,
+  "art": "Rumpeln",
+  "x": -0.3,
+  "staerke": 0.9
+ },
+ {
+  "station": 1,
+  "t": 2.665,
+  "bis": 3.065,
+  "art": "Rumpeln",
+  "x": -0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": 1,
+  "t": 3.184,
+  "bis": 4.394,
+  "art": "Vorbeirollen",
+  "x": -0.7,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 4.3,
+  "bis": 7.2,
+  "art": "Tropfen",
+  "x": 0.2,
+  "staerke": 0.35
+ },
+ {
+  "station": 1,
+  "t": 5.069,
+  "bis": 5.369,
+  "art": "Lichtfleck",
+  "x": -0.1,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 5.809,
+  "bis": 6.129,
+  "art": "Lichtfleck",
+  "x": 0.2,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 6.7,
+  "bis": 8.6,
+  "art": "Aufsteigen",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 8.11,
+  "bis": 8.46,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.55
+ },
+ {
+  "station": 1,
+  "t": 8.43,
+  "bis": 8.78,
+  "art": "Licht an",
+  "x": -0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 8.83,
+  "bis": 9.18,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.45
+ },
+ {
+  "station": 1,
+  "t": 9.19,
+  "bis": 9.54,
+  "art": "Licht an",
+  "x": -0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 9.47,
+  "bis": 9.82,
+  "art": "Licht an",
+  "x": 0.2,
+  "staerke": 0.35
+ },
+ {
+  "station": 1,
+  "t": 9.85,
+  "bis": 10.25,
+  "art": "Licht pulst",
+  "x": -0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 10.9,
+  "bis": 12,
+  "art": "Sinken in Nebel",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
+  "station": 2,
+  "t": 11.8,
+  "bis": 15,
+  "art": "Wagen kommt entgegen, zieht links vorbei (dicht bei 14,35)",
+  "x": -0.7,
+  "staerke": 0.6
+ },
+ {
+  "station": 2,
+  "t": 15.044,
+  "bis": 15.344,
+  "art": "Reflektor leuchtet auf",
+  "x": 0.3,
+  "staerke": 0.35
+ },
+ {
+  "station": 2,
+  "t": 15.95,
+  "bis": 17.45,
+  "art": "Schwenk quer über die Straße",
+  "x": 0,
+  "staerke": 0.3
+ },
+ {
+  "station": 2,
+  "t": 17.284,
+  "bis": 17.584,
+  "art": "Reflektor leuchtet auf",
+  "x": -0.3,
+  "staerke": 0.35
+ },
+ {
+  "station": 2,
+  "t": 19.1,
+  "bis": 19.95,
+  "art": "Laster voraus",
+  "x": 0.3,
+  "staerke": 0.4
+ },
+ {
+  "station": 3,
+  "t": 20,
+  "bis": 24.6,
+  "art": "laster_fahrt",
+  "x": 0.1,
+  "staerke": 0.6
+ },
+ {
+  "station": 3,
+  "t": 20,
+  "bis": 27,
+  "art": "gischt",
+  "x": 0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": 3,
+  "t": 24.3,
+  "bis": 27.2,
+  "art": "laster_vorbei",
+  "x": 0.7,
+  "staerke": 0.9
+ },
+ {
+  "station": 4,
+  "t": 28.05,
+  "bis": 29.4,
+  "art": "Reflektoren glimmen",
+  "x": 0.3,
+  "staerke": 0.25
+ },
+ {
+  "station": 4,
+  "t": 29.83,
+  "bis": 30.23,
+  "art": "Laub raschelt, Reh hebt Kopf",
+  "x": 0.4,
+  "staerke": 0.3
+ },
+ {
+  "station": 4,
+  "t": 30.6,
+  "bis": 32.6,
+  "art": "Auto zieht vorbei, nasse Reifen",
+  "x": -0.4,
+  "staerke": 0.7
+ },
+ {
+  "station": 4,
+  "t": 32.72,
+  "bis": 33,
+  "art": "Absprung im Laub",
+  "x": 0.6,
+  "staerke": 0.45
+ },
+ {
+  "station": 4,
+  "t": 32.75,
+  "bis": 34.15,
+  "art": "Bremsen auf nasser Straße",
+  "x": -0.1,
+  "staerke": 0.6
+ },
+ {
+  "station": 4,
+  "t": 33.3,
+  "art": "Huf auf Asphalt",
+  "x": 0.6,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 33.35,
+  "art": "Huf auf Asphalt",
+  "x": 0.56,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 33.42,
+  "art": "Huf auf Asphalt",
+  "x": 0.55,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 33.47,
+  "art": "Huf auf Asphalt",
+  "x": 0.51,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 33.85,
+  "art": "Huf auf Asphalt",
+  "x": 0.11,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 33.905,
+  "art": "Huf auf Asphalt",
+  "x": 0.06,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 34.02,
+  "art": "Huf auf Asphalt",
+  "x": 0,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 34.07,
+  "art": "Huf auf Asphalt",
+  "x": -0.04,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 34.45,
+  "art": "Huf auf Asphalt",
+  "x": -0.45,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 34.505,
+  "art": "Huf auf Asphalt",
+  "x": -0.5,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 34.62,
+  "art": "Huf auf Asphalt",
+  "x": -0.56,
+  "staerke": 0.35
+ },
+ {
+  "station": 4,
+  "t": 35,
+  "bis": 35.6,
+  "art": "Reh bricht ins Unterholz",
+  "x": -0.8,
+  "staerke": 0.4
+ },
+ {
+  "station": 5,
+  "t": 36.9,
+  "bis": 39.3,
+  "art": "rotes Auto zieht vorbei, nasse Reifen",
+  "x": 0,
+  "staerke": 0.55
+ },
+ {
+  "station": 5,
+  "t": 37,
+  "bis": 42.8,
+  "art": "Dieselmotor Bagger im Leerlauf",
+  "x": 0.4,
+  "staerke": 0.3
+ },
+ {
+  "station": 5,
+  "t": 37.6,
+  "bis": 42.4,
+  "art": "Hydraulik, Baggerarm senkt sich",
+  "x": 0.45,
+  "staerke": 0.3
+ },
+ {
+  "station": 5,
+  "t": 37.9,
+  "bis": 42.3,
+  "art": "Blinker klickt (alle 0,68 s)",
+  "x": -0.4,
+  "staerke": 0.2
+ },
+ {
+  "station": 5,
+  "t": 38.6,
+  "bis": 39.5,
+  "art": "Kamera fährt an die Bake heran",
+  "x": 0.3,
+  "staerke": 0.45
+ },
+ {
+  "station": 5,
+  "t": 39.8,
+  "bis": 40.9,
+  "art": "Lichtglanz die Streifen hinab",
+  "x": 0.35,
+  "staerke": 0.5
+ },
+ {
+  "station": 5,
+  "t": 40.75,
+  "bis": 42.6,
+  "art": "Fahrt an den Baken vorbei, Luftzug je Bake",
+  "x": 0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 6,
+  "t": 43.6,
+  "bis": 45,
+  "art": "Kamera durchs Gras",
+  "x": 0.4,
+  "staerke": 0.25
+ },
+ {
+  "station": 6,
+  "t": 44.6,
+  "bis": 49.6,
+  "art": "Hubschrauber kommt von hinten, Rotor",
+  "x": 0,
+  "staerke": 0.9
+ },
+ {
+  "station": 6,
+  "t": 45.38,
+  "bis": 45.6,
+  "art": "Suchlicht trifft das Dach",
+  "x": 0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 6,
+  "t": 45.4,
+  "bis": 47,
+  "art": "Abwind, Gras und Regen",
+  "x": 0.2,
+  "staerke": 0.5
+ },
+ {
+  "station": 6,
+  "t": 47.092,
+  "bis": 47.372,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.2,
+  "staerke": 0.35
+ },
+ {
+  "station": 6,
+  "t": 47.602,
+  "bis": 47.832,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.35,
+  "staerke": 0.3
+ },
+ {
+  "station": 6,
+  "t": 47.972,
+  "bis": 48.192,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.5,
+  "staerke": 0.25
+ },
+ {
+  "station": 7,
+  "t": 48.2,
+  "bis": 51.3,
+  "art": "laster_rollt_aus",
+  "x": 0.4,
+  "staerke": 0.7
+ },
+ {
+  "station": 6,
+  "t": 48.432,
+  "bis": 48.672,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.65,
+  "staerke": 0.2
+ },
+ {
+  "station": 7,
+  "t": 48.7,
+  "bis": 48.75,
+  "art": "blinker_klick",
+  "x": 0.4,
+  "staerke": 0.15
+ },
+ {
+  "station": 7,
+  "t": 49.38,
+  "bis": 49.43,
+  "art": "blinker_klick",
+  "x": 0.4,
+  "staerke": 0.15
+ },
+ {
+  "station": 7,
+  "t": 50.06,
+  "bis": 50.11,
+  "art": "blinker_klick",
+  "x": 0.4,
+  "staerke": 0.15
+ },
+ {
+  "station": 7,
+  "t": 50.3,
+  "bis": 51.3,
+  "art": "bremse_quietscht_leise",
+  "x": 0.4,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 50.527,
+  "bis": 56.727,
+  "art": "Motor",
+  "x": 0.1,
+  "staerke": 0.45
+ },
+ {
+  "station": 7,
+  "t": 50.74,
+  "bis": 50.79,
+  "art": "blinker_klick",
+  "x": 0.4,
+  "staerke": 0.15
+ },
+ {
+  "station": 7,
+  "t": 51.42,
+  "bis": 51.47,
+  "art": "blinker_klick",
+  "x": 0.4,
+  "staerke": 0.15
+ },
+ {
+  "station": 7,
+  "t": 51.42,
+  "bis": 52,
+  "art": "druckluft",
+  "x": 0.3,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 52.02,
+  "bis": 52.45,
+  "art": "druckluft",
+  "x": 0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 7,
+  "t": 52.4,
+  "bis": 54.1,
+  "art": "vorbeifahrt",
+  "x": 0.5,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 53.227,
+  "bis": 56.727,
+  "art": "Ketten",
+  "x": 0.1,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 53.827,
+  "bis": 56.727,
+  "art": "Regen auf Stahl",
+  "x": 0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 54.867,
+  "bis": 55.367,
+  "art": "Rumpeln",
+  "x": 0.1,
+  "staerke": 0.4
+ }
+]

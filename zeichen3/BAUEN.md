@@ -17,11 +17,19 @@
 | s3_laster (80) | 20,0 … 27,5 | laster 21.14–24.78 · komm 25.39–26.50 | Laster in Gischt vor uns, weiße Tafel mit A hinten (Wort „A“ bei 22.0). Kamera schwenkt am Heck, zieht links raus und auf „Schreib es in die Kommentare“ an drehenden Rädern, Plane und Fahrerhaus vorbei. **Das A bleibt offen: Plane zu, keine Ladung, kein Hinweis** |
 | s4_wald (142) | 27,6 … 36,5 | blau 28.27–31.20 · studien 32.36–35.65 | Rechts Leitpfosten mit blauem Halbzylinder nah, weitere Pfosten entlang der Straße, auf „Wild“ (29.83) hebt hinten am Waldrand ein Reh den Kopf. Das rote Auto zieht bei 31.6 an uns vorbei. Reh springt trotzdem über die Straße (rund 32.9–35.4, Straßenmitte etwa 34.1 bei y ≈ 163 Weltmaß), Auto bremst (Bremslichter 32.75) und steht bei y = 156,9 mit Abstand. Kein Zusammenstoß. Von 28,67 bis 32,17 s liegt die Folgen-Blase im Bild (x 798 bis 1004, y 855 bis 942) |
 | s5_baustelle (178) | 36,6 … 43,0 | bake 37.35–42.28 | Reihe rot-weißer Baken mit gelben Leuchten (Lauflicht) verschwenkt unsere Spur nach links. Nahaufnahme einer Bake, die Streifen „fließen“ einmal nach links unten (39.8–40.9). Rotes Auto blinkt links und zieht hinüber (Mitte bei 40.5), auf „links vorbei“ fahren wir hinterher |
-| s6_dach (206) | 43,1 … 49,1 | dach 43.77–48.55 | Gelber Pfahl mit orangem Dach rechts, groß von schräg unten. Auf „Kontrolle aus der Luft“ (45.4) kommt der Hubschrauber über uns, Suchlicht streift das Dach und springt auf „Hier verläuft“ (47.1) von Pfahl zu Pfahl quer über die Straße |
+| s6_dach (203) | 43,1 … 49,1 | dach 43.77–48.55 | Gelber Pfahl mit orangem Dach rechts, groß von schräg unten. Auf „Kontrolle aus der Luft“ (45.4) kommt der Hubschrauber über uns, Suchlicht streift das Dach und springt auf „Hier verläuft“ (47.1) von Pfahl zu Pfahl quer über die Straße |
 | s7_bucht (224) | 49,3 … 53,7 | frage 50.13–52.27 | Derselbe Laster rollt vor uns in die Haltebucht rechts, bremst, Druckluft zischt; wir fahren aufs A zu (Wort „A“ 51.65), dann am Laster vorbei zur Brücke, wo im Nebel schon die Panzerlichter stehen |
 | s_auto (Weltmaß) | – | – | rotes Auto, Weg `AUTO` in `strecke.js`, fertig |
 
 **Übergaben:** `UEBERGABE` in `strecke.js` enthält feste Kamerastützen bei 12,10 · 19,95 · 27,55 · 36,55 · 43,05 · 49,20 · 53,80 (Weltmaß). Eure eigenen Stützen liegen streng dazwischen (Abstand zur Übergabe mindestens 0,3 s) und laufen sauber hinein. `strecke.js`, `video.js`, `ov.js`, `leiste.js`, `zeit.js`, `bau.js`, `s_auto.js`, `wagen_modell.js` ändert nur die Leitung; wer dort etwas braucht, schreibt es in seinen Bericht. Fehlt im Baukasten etwas, baut es im eigenen Modul.
+
+## Änderungen der Leitung (nach Baubeginn)
+**Laster in der Haltebucht (betrifft Station 6 und 7).** Der erste Weg führte durch den gelben Pfahl, und bei 49,20 stand die Kamera neben statt hinter dem Laster. In `strecke.js` gilt jetzt:
+- Station 6 hat y0 = 203 (vorher 206), die örtlichen Maße bleiben gleich.
+- `LASTER.zwei`: sichtbar erst ab 48,15 s (Heck dann bei Weltmaß y 204,1), schert zwischen 48,2 und 50,3 s ein, Stillstand ab 51,2 s mit Heck y 216, Bug y 225,6, Mitte x 5,20, linke Seite x 3,93.
+- Übergabe 49,20: Kamera auf y 205,1 / x 2,4, Heck auf y 210,9.
+- Station 6: Beim Einblenden um 48,15 s darf der Laster nicht im Bild sein, er kommt erst durch den Schwenk zurück auf die Straße ins Bild.
+- Station 7: Bucht örtlich etwa x 3,85 bis 7,0, y −22 bis 4 mit langer Einfahrt; ab Weltmaß y 231 beginnt die Brücke. Kamera nach 52,3 s links am Laster vorbei mit x höchstens 3,1, bis der Bug hinter ihr ist, erst danach nach rechts zur Übergabe 53,80 (Kamera dort x 4,2 / y 228). Ab 53,8 s ist der Laster nicht mehr im Bild.
 
 ## Modul
 `export async function bauen(D) {… return {g, stelle(t), kamera, ereignisse, von, bis, baumfrei, strasse(g), zittern?(t)};}` mit D = {y0, P, w, M, lampe}
