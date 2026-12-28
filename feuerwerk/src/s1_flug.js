@@ -12,8 +12,8 @@ const richt = t => {const u = t - T_START, d = mitte(Math.min(t + .03, T_PLATZ))
 export const lageF2 = t => t <= T_START || t > 20 ? {...ruheF2, d: OBEN.clone()} : fluglage(mitte(t), richt(t), t);
 export const tempoF2 = t => t <= T_START ? V() : mitte(Math.min(t + .01, T_PLATZ)).sub(mitte(Math.min(t, T_PLATZ - .01) - .01)).multiplyScalar(50);
 export const PLATZT = mitte(T_PLATZ);
-// ---------- f2a: u = Zeit seit dem Zünden (Bild 0), davor negativ. Steigt aus der Flasche, dreht nach Norden ab und zerlegt sich am oberen Bildrand ----------
-export const UA = t => t > L / 2 ? t - L : t, TA = 1.40; const KA = kurve([[0, 0], [.05, .004], [.12, .036], [.20, .13], [.28, .33], [.38, .74], [.52, 1.75], [.75, 4.6], [1.05, 13], [TA, 27]]), FA = V(-11.6, 52, 27);
+// ---------- f2a: u = Zeit seit dem Zünden (Bild 0), davor negativ. Steigt aus der Flasche, dreht nach Norden ab und zerlegt sich nach dem Funken auf der Schutzkappe oben rechts im Bild ----------
+export const UA = t => t > L / 2 ? t - L : t, TA = 1.66; const KA = kurve([[0, 0], [.05, .004], [.12, .036], [.20, .13], [.28, .33], [.38, .74], [.52, 1.75], [.75, 4.6], [1.05, 12], [TA, 22.5]]), FA = V(-9.6, 52);
 export const lageA = u => {if (u <= 0) return {...ruheF2a, d: OBEN.clone()}; const o = x => {const z = KA(x)[0], w = (cl(x, 0, TA) / TA) ** 2.9; return V(ruheF2a.p.x + FA.x * w, ruheF2a.p.y + FA.y * w, ruheF2a.p.z + z);}, d = OBEN.clone().lerp(o(u + .02).sub(o(u - .02)).normalize(), sm(.08, .4, u)).normalize(), q = new THREE.Quaternion().setFromUnitVectors(OBEN, d).multiply(ruheF2a.q); return {p: o(u), q, d};};
 export const PLATZA = inWelt(lageA(TA), 0, ACHSE, .5);
 // ---------- fünf Funken: [Name, Ziel, Landung]. Der erste führt die Kamera zur Batterie und landet zuletzt ----------

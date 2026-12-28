@@ -1,16 +1,16 @@
 // Stoffe und Netzbau der Skyline: Glasfassade mit Relief, Innenräumen (Innenraum-Abbildung) und gebrochenem Spiegelbild des Feuerwerks; Baustoff für alles Undurchsichtige; Glashaut des Glasturms Ost.
 import * as THREE from 'three'; import {G_N, U} from './buehne.js'; import {V} from './orte.js';
 export const NB = 8, NS = 7;      // Bomben im Spiegelbild, Stützpunkte des Raketenschweifs
-// Gemeinsame Werte (Zeit, Bildpunktgröße, Rakete, Bomben, Ruhe hinter dem Titel)
+// Gemeinsame Werte (Zeit, Bildpunktgröße, Rakete, Bomben, Ruhe hinter dem Titel, uDT = Dunst vor dem Skyline Tower)
 export const Q = {uZ: {value: 0}, uPix: {value: .001}, uRu: {value: 0}, uBi: {value: new THREE.Vector2(1080, 1920)}, uRp: {value: V(0, 0, -99)}, uRi: {value: 0}, uRs: {value: Array.from({length: NS}, () => V(0, 0, -99))}, uRk: {value: 0},
-  uBo: {value: Array.from({length: NB}, () => new THREE.Vector4())}, uBf: {value: Array.from({length: NB}, () => new THREE.Vector4())}, uTs: {value: 0}, uTp: {value: V(60, 345, 120)}, ...U};
+  uBo: {value: Array.from({length: NB}, () => new THREE.Vector4())}, uBf: {value: Array.from({length: NB}, () => new THREE.Vector4())}, uTs: {value: 0}, uTp: {value: V(60, 345, 120)}, uDT: {value: .62}, ...U};
 export const GEM = `${G_N}
 #ifndef DK
 #define DK 1.
 #endif
 #define NB ${NB}
 #define NS ${NS}
-uniform vec3 uGl, uGp, uRp, uRs[NS], uTp; uniform float uZ, uPix, uRu, uRi, uRk, uTs; uniform vec2 uBi; uniform vec4 uBo[NB], uBf[NB];
+uniform float uDT; uniform vec3 uGl, uGp, uRp, uRs[NS], uTp; uniform float uZ, uPix, uRu, uRi, uRk, uTs; uniform vec2 uBi; uniform vec4 uBo[NB], uBf[NB];
 vec3 himmelF(vec3 v){ float e = v.z, az = atan(v.x, v.y); vec3 c = mix(vec3(.100, .175, .42), vec3(.026, .058, .185), smoothstep(.10, .70, e)); c = mix(vec3(.30, .28, .50), c, smoothstep(.0, .24, e)); float gl = .55 + .45 * exp(-pow((az + .12) / .8, 2.)); return mix(c, vec3(.92, .46, .34), exp(-max(e, 0.) * 8.) * .46 * gl); }
 // Dunst: nach hinten und unten dichter, Farbe des Himmels am Horizont, vom Feuerwerk erhellt
 vec3 dunst(vec3 c, vec3 p){ vec3 d = p - cameraPosition; float a = length(d); vec3 v = d / a; float k = 1. - exp(-pow(a / 540., 1.45)); k *= (.60 + .62 * exp(-max(p.z, 0.) / 46.)) * DK; vec3 h = himmelF(normalize(vec3(v.xy, max(v.z, 0.) * .5 + .035))) * .66; float g = max(dot(v, normalize(uGp - cameraPosition)), 0.); h += uGl * (.018 + .055 * pow(g, 6.)); h += vec3(1., .60, .24) * uTs * .035 * exp(-length(cross(uTp - cameraPosition, v)) / 60.); return mix(c, h, clamp(k, 0., .90)); }
@@ -30,14 +30,14 @@ const VS = `attribute vec3 farbe, raum; attribute vec4 eig; varying vec3 vW, vN,
  vF *= instanceColor;
 #endif
  p = modelMatrix * p; vW = p.xyz; vN = mat3(modelMatrix) * n; vE = eig; vR = raum; gl_Position = projectionMatrix * viewMatrix * p; }`;
-export const bauStoff = ({dk = 1} = {}) => new THREE.ShaderMaterial({uniforms: Q, defines: {DK: dk.toFixed(2)}, vertexShader: VS, fragmentShader: `${GEM} varying vec3 vW, vN, vF, vR; varying vec4 vE; void main(){ vec3 n = normalize(vN), v = vW - cameraPosition; float ab = length(v); v /= ab; if (dot(n, v) > 0.) n = -n; float inn = vE.w, nah = smoothstep(90., 25., ab); float k1 = n3(vW * 1.7), k2 = nah > 0. ? n3(vW * 23.) : .5; vec3 al = vF * (1. + .22 * (k1 - .5) + .20 * nah * (k2 - .5));
+export const bauStoff = ({dk = '1.'} = {}) => new THREE.ShaderMaterial({uniforms: Q, defines: {DK: dk}, vertexShader: VS, fragmentShader: `${GEM} varying vec3 vW, vN, vF, vR; varying vec4 vE; void main(){ vec3 n = normalize(vN), v = vW - cameraPosition; float ab = length(v); v /= ab; if (dot(n, v) > 0.) n = -n; float inn = vE.w, nah = smoothstep(90., 25., ab); float k1 = n3(vW * 1.7), k2 = nah > 0. ? n3(vW * 23.) : .5; vec3 al = vF * (1. + .22 * (k1 - .5) + .20 * nah * (k2 - .5));
   float s = vE.y * smoothstep(.42, .74, n.z + (n3(vW * 2.9) - .5) * .5); al = mix(al, vec3(.72, .78, .90) * (.92 + .16 * k1), s); float hoch = n.z * .5 + .5;
   vec3 li = mix(vec3(.030, .036, .075), vec3(.105, .180, .400), hoch) * (.55 + .45 * hoch); li += vec3(1., .56, .26) * .26 * exp(-max(vW.z, 0.) / 9.) * (1.15 - .6 * hoch); vec3 g = normalize(uGp - vW); li += uGl * (.09 + .42 * max(dot(n, g), 0.)); { vec3 L = uTp - vW; float d = length(L); li += vec3(1., .60, .24) * uTs * (.3 + max(dot(n, L / d), 0.)) * 900. / (d * d + 900.); } li *= 1. - inn;
   li += vR; vec3 L = uRp - vW; float d2 = dot(L, L); vec3 rl = vec3(1., .58, .25) * uRi / (d2 + 5.); li += rl * (.18 + max(dot(n, L) / sqrt(d2), 0.)); vec3 c = al * li; vec3 r = reflect(v, n); float gz = vE.x * (1. - s), F = gz * (.16 + .84 * pow(1. - abs(dot(v, n)), 4.)); c += (himmelF(vec3(r.xy, abs(r.z))) * (1. - inn) * .8 + uGl * pow(max(dot(r, g), 0.), 14.) * 1.6 * (1. - inn)) * F; c += rl * gz * 7. * pow(max(dot(r, normalize(L)), 0.), 28.);
   c += vF * vE.z * 8.; if (inn > .5) c *= ruhe(); gl_FragColor = vec4(dunst(c, vW), 1.); }`});
 // ---------- Fassade: Attribute uvw (m entlang der Wand, m über dem Boden), a = (Saat, Achse m, Geschoss m, Anteil heller Geschosse), b = (Farbe, Anteil warm), c = (Pfostenbreite, Tiefe, Brüstung m, Läden im Erdgeschoss 0/1) ----------
 const VF = 'attribute vec2 uvw; attribute vec4 a, b, c; varying vec2 vU; flat varying vec4 vA, vB, vC; varying vec3 vW, vN; void main(){ vec4 p = modelMatrix * vec4(position, 1.); vW = p.xyz; vN = mat3(modelMatrix) * normal; vU = uvw; vA = a; vB = b; vC = c; gl_Position = projectionMatrix * viewMatrix * p; }';
-export const fassadenStoff = ({turm = false, dk = 1} = {}) => new THREE.ShaderMaterial({uniforms: turm ? {...Q, ...turm} : Q, defines: {DK: dk.toFixed(2)}, vertexShader: VF, fragmentShader: `${GEM} varying vec2 vU; flat varying vec4 vA, vB, vC; varying vec3 vW, vN; ${turm ? 'uniform vec4 uWe[4]; uniform float uGr;' : ''}
+export const fassadenStoff = ({turm = false, dk = '1.'} = {}) => new THREE.ShaderMaterial({uniforms: turm ? {...Q, ...turm} : Q, defines: {DK: dk}, vertexShader: VF, fragmentShader: `${GEM} varying vec2 vU; flat varying vec4 vA, vB, vC; varying vec3 vW, vN; ${turm ? 'uniform vec4 uWe[4]; uniform float uGr;' : ''}
   // Blick in ein Zimmer: g = Punkt auf der Scheibe, d = Strahl (rechts, hoch, hinein)
   vec3 zimmer(vec2 g, vec3 d, float k, float sa, float bw, float sh, float ant, float warm){ float hs = hj(vec2(k * 1.31 + .7, sa * 3.17 + .3)), he = hj(vec2(k * .77 + 5., sa * 1.9 + 2.)), gross = step(.86, he), rb = mix(floor(2. + 3.2 * hj(vec2(k + 9., sa))), 13., gross), rw = rb * bw, off = floor(he * 7.) * bw, ri = floor((g.x + off) / rw), x = g.x + off - ri * rw, H = sh - .42, D = mix(5.2, 10., gross), y = min(g.y - k * sh, H - .01);
     float pr = hs < ant ? .93 : hs < ant * 2.2 ? .42 : ant * .45, hr = hj(vec2(ri * 1.7 + .5, k * .93 + sa)), an = step(hr, pr), st = .34 + .72 * hj(vec2(ri + 3., k + sa * 2.)); vec3 lf = mix(vec3(.80, .90, 1.02), vec3(1.16, .76, .40), step(hj(vec2(k * .37 + (warm > .6 ? ri * 1.3 : 0.), sa + 1.)), warm));
