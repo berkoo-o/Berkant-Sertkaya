@@ -3,28 +3,36 @@
 #   --ziel <ordner> legt die Mischungen woanders ab (Probelauf, SOUNDS.md bleibt dann unberührt)
 #   --liste zeigt nur, welche Bewegung welchen Klang bekommt (wenige Sekunden, mischt nichts)
 #   --streng bricht ab, sobald eine Ersatzzeit gebraucht würde (für die Fassung zum Rendern)
+#   --musik=<name> nimmt statt „Displaced“ das Stück aus der Tabelle musik/<name>.py und schreibt nur mix_feuerwerk_music_<name>.flac; mix_feuerwerk_music.flac, mix_feuerwerk_nomusic.flac und SOUNDS.md bleiben dabei unberührt. Ohne den Schalter kommt bitgleich die alte Mischung heraus.
 #   -v druckt Prüfwerte und Ablaufplan und schreibt den Ablaufplan in SOUNDS.md (zwischen die beiden Plan-Marken)
 # Zeiten: ereignisse.json = window.EREIGNISSE des Films ([{modul, t, bis, art, x, staerke}], erzeugt mit werkzeug/kamera.mjs --ereignisse). WOERTER ordnet jeder Meldung eine Klangart zu, „stumm“ = bewusst ohne eigenen Klang. Was der Film (noch) nicht meldet, kommt aus ERSATZ: Zeiten aus BAUEN.md, abgeleitet aus Toms Wörtern in src/zeit.js; das Skript nennt jede Ersatzzeit beim Namen.
 # Alles liegt auf einem Ringpuffer: Was am Ende ausklingt, klingt am Anfang weiter. Aufbau, Ausweichen und Lautheit wie in ../zeichen3/audio_zeichen3.py. Quellen: SOUNDS.md.
-import sys, os, re, json, glob, subprocess, tempfile, numpy as np
+import sys, os, re, json, runpy, glob, subprocess, tempfile, numpy as np
 from scipy.io import wavfile
 from scipy.interpolate import PchipInterpolator
 from scipy.signal import butter, sosfiltfilt, sosfilt, resample
 from scipy.ndimage import minimum_filter1d
 D = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(D); TMP = tempfile.gettempdir(); SCH = '-v' in sys.argv; EDAT = sys.argv[sys.argv.index('--ereignisse') + 1] if '--ereignisse' in sys.argv else f'{D}/ereignisse.json'; ZIEL = sys.argv[sys.argv.index('--ziel') + 1] if '--ziel' in sys.argv else D; STRENG = '--streng' in sys.argv
 Q = {os.path.basename(f)[:-8]: f for o in ('nato', 'ohnesteuern', 'autozeichen', 'zeichen', 'zeichen3', 'feuerwerk') for f in glob.glob(f'{W}/{o}/sfx/*.48k.wav')}          # eigene Aufnahmen gehen vor
+MUSIK = next((a[8:] for a in sys.argv if a.startswith('--musik=')), None); ANDERE = sorted(os.path.basename(f)[:-3] for f in glob.glob(f'{D}/musik/*.py'))          # anderes Stück, siehe andere_musik()
+if MUSIK is not None and MUSIK not in ANDERE or '--musik' in sys.argv: sys.exit(f'--musik=<name>: Tabelle musik/<name>.py fehlt, vorhanden sind {", ".join(ANDERE) or "keine"}')
+SPUR = {'music': f'music_{MUSIK}' if MUSIK else 'music', 'nomusic': 'nomusic'}          # Dateinamen der beiden Mischungen
 AUS = set()          # z. B. {'pruefton', 'folgen'}: diese Klangarten bleiben stumm
 
 # ==== Zeiten ====
 _z = open(f'{D}/src/zeit.js', encoding='utf-8').read(); SATZ = json.loads(re.search(r'SATZ = (\{.*?\});', _z, re.S)[1]); WORTE = json.loads(re.search(r'WORTE = (\[\[.*?\]\]);', _z, re.S)[1])
 B = lambda n: SATZ[n][0]; E = lambda n: SATZ[n][1]; TAKT = 240 / 110; SR = 48000; TAKTE = 27; N = round(TAKTE * TAKT * SR); L = N / SR
 def im(satz, w): return next(a for x, a, b in WORTE if re.sub(r'[.,:?!]', '', x) == w and B(satz) - .02 <= a <= E(satz) + .02)
-FOLGEN = E('komm') - .95; T_START, T_PLATZ, T_ACHT = im('rakete', 'zwei') + .14, B('fuenf') - .02, im('abstand', 'acht'); Z4 = [im('ziffern', w) for w in ('Null', 'fünf', 'acht', 'neun')]
+FOLGEN = eval(re.search(r'export const FOLGEN = (\[.*?\]);', _z)[1], {'__builtins__': {}}, {'E': E, 'B': B})[0]          # Beginn der Blase, dieselbe Zeile wie im Bild
+T_START, T_PLATZ, T_ACHT = im('rakete', 'zwei') + .14, B('fuenf') - .02, im('abstand', 'acht'); Z4 = [im('ziffern', w) for w in ('Null', 'fünf', 'acht', 'neun')]
 VON = [(55.9, 's1_rakete'), (47.7, 's6_vulkan'), (39.3, 's5_karton'), (32.2, 's4_airbag'), (26.3, 's3_kreisel'), (10.9, 's2_batterie'), (0, 's1_rakete')]          # wem die Kamera wann gehört (VORRANG in strecke.js)
+def SPITZE(a, b):
+    """Augenblick, in dem die Kamera zwischen a und b am schnellsten ist (Mitte des Stücks über 85 % des Höchstwerts, fahrt.json)"""
+    f = json.load(open(f'{D}/fahrt.json', encoding='utf-8')); v = np.array(f['v'], float); i = np.arange(int(a / f['dt']), int(b / f['dt'])); w = v[i % len(v)]; return float(i[w > .85 * w.max()].mean() * f['dt'])
 LUPE = im('karton', 'hoch') + .06, im('karton', 'Paket') - .30          # Zeitlupe im Karton: Bett und Ferne werden dumpf
 
 # ==== Ersatzzeiten nach BAUEN.md, nur solange der Film die Klangart nicht selbst meldet: (Modul, Klangart, Beginn, Ende, Seite −1 … 1, Stärke) ====
-_k, _p, _f = B('komm'), B('p1'), im('fehlt', 'Finger')
+_k, _p, _f = B('komm'), B('p1'), im('fehlt', 'lass')
 ERSATZ = [('s1_rakete', 'start0', 0., .9, .3, 1.2), ('s1_rakete', 'bombe1', 1.5, None, .4, .6), ('s1_rakete', 'schnur', im('rakete', 'drei') - .2, T_START - .05, .3, .5), ('s1_rakete', 'flug', T_START, 7.4, 0., 1.5), ('s1_rakete', 'gross', T_PLATZ, None, 0., 1.5), ('s1_rakete', 'glitzer', T_PLATZ + .7, 10.4, 0., .5), ('s1_rakete', 'sturz', 8.7, 11.3, 0., .9),
           *[('s1_rakete', 'funke', t, None, x, .5) for t, x in ((9.25, .7), (9.62, .9), (9.98, .1), (10.34, .1), (11.30, -.6))], ('s1_rakete', 'schnurnaht', L - 2.3, L, .3, .5),
           *[('s2_batterie', 'schuss', t, None, (i - 1.5) * .25, 1.1) for i, t in enumerate(Z4)], *[('s2_batterie', 'faecher', im('andere', 'EU') + .13 * i, None, (i - 1) * .4, .9) for i in range(3)], ('s2_batterie', 'aus', im('fehlt', 'Registriernummer'), None, 0., .35), ('s2_batterie', 'aus', im('fehlt', 'C-E-Zeichen'), None, .2, .35), ('s2_batterie', 'bandschwung', _f - .16, _f, -.4, .5), ('s2_batterie', 'bandklatsch', _f, None, 0., .8), ('s2_batterie', 'bandstraff', _f + .17, None, 0., .7),
@@ -33,19 +41,19 @@ ERSATZ = [('s1_rakete', 'start0', 0., .9, .3, 1.2), ('s1_rakete', 'bombe1', 1.5,
           ('s5_karton', 'rollbahn', 39.3, 40.42, -.1, .5), ('s5_karton', 'anschlag', im('karton', 'vier') + .24, None, 0., .7), ('s5_karton', 'schlaginnen', im('karton', 'hoch'), None, 0., 1.4), ('s5_karton', 'landung', im('karton', 'Paket') - .05, None, 0., 1.), ('s5_karton', 'kringel', im('karton', 'beschränkt') + .01, None, -.3, .3),
           ('s6_vulkan', 'schnur', im('abstand', 'Zünden'), T_ACHT - .06, .1, .6), ('s6_vulkan', 'ausbruch', T_ACHT, None, 0., 1.4), ('s6_vulkan', 'fontaene', T_ACHT, B('naht') - .52, .1, .9), ('s6_vulkan', 'zurueck', T_ACHT + .02, T_ACHT + 1., 0., 1.), ('s6_vulkan', 'schieben', B('frage') - .3, B('frage') + .4, 0., .4)]
 # Kommt immer dazu, weil es kein Modul meldet: Blase aus der Textebene, Kameraflug vom Karton in die Gasse, Kameraschwünge zum Kreisel und zum Lenkrad
-ZUSATZ = [('ov', 'folgen', FOLGEN + .06, None, .35, 1.), ('fahrt', 'rueckflug', 47.15, 48.65, 0., 1.), ('fahrt', 'schwung', E('fehlt') - .45, E('fehlt') + .75, 0., 1.), ('fahrt', 'schwung', im('komm', 'schreib') + .5, E('komm') + .75, 0., .7)]
+ZUSATZ = [('ov', 'folgen', FOLGEN + .06, None, .35, 1.), ('fahrt', 'rueckflug', E('karton') - .45, B('abstand') + .15, 0., 1.), ('fahrt', 'schwung', E('fehlt') - .3, E('fehlt') + .8, 0., 1.), ('fahrt', 'schwung', im('komm', 'schreib') + .2, E('komm') + .75, 0., .7)]
 
 # ==== Wörter der Module → Klangart (Umlaute aufgelöst, erste passende Zeile zählt; Modul None = alle) ====
 WOERTER = [('himmel_film', r'.', 'stumm'),          # die fernen Bomben liegen als Silvesternacht im Bett
            ('skyline', r'krone', 'krone'), ('skyline', r'.', 'turm'), ('platz', r'.', 'stumm'),
-           ('s1_rakete', r'raketenstart hinten|fauchen', 'start0'), ('s1_rakete', r'zerlegung ueber der gasse', 'bombe1'), ('s1_rakete', r'lichtwisch', 'wisch'), ('s1_rakete', r'raketenstart|heulen', 'flug'), ('s1_rakete', r'gross.*zerlegung', 'gross'), ('s1_rakete', r'glitzer|knister', 'glitzer'), ('s1_rakete', r'sturz', 'sturz'), ('s1_rakete', r'funke landet', 'funke'),
+           ('s1_rakete', r'raketenstart hinten|fauchen', 'start0'), ('s1_rakete', r'zerlegung ueber der gasse', 'bombe1'), ('s1_rakete', r'lichtwisch', 'wisch'), ('s1_rakete', r'raketenstart|heulen', 'flug'), ('s1_rakete', r'gross.*zerlegung', 'gross'), ('s1_rakete', r'glitzer|knister', 'glitzer'), ('s1_rakete', r'sturz', 'sturz'), ('s1_rakete', r'schutzkappe', 'kappe'), ('s1_rakete', r'funke landet', 'funke'),
            ('s2_batterie', r'faecherschuss', 'faecher'), ('s2_batterie', r'batterieschuss', 'schuss'), ('s2_batterie', r'zerlegung', 'zerlegung'), ('s2_batterie', r'platzhalter|erlischt', 'aus'), ('s2_batterie', r'band.*schwing', 'bandschwung'), ('s2_batterie', r'band.*klatsch', 'bandklatsch'), ('s2_batterie', r'band.*straff', 'bandstraff'),
            ('s3_kreisel', r'huepft', 'stumm'), ('s3_kreisel', r'springt', 'sprung'), ('s3_kreisel', r'schlaegt auf|landet', 'aufschlag'), ('s3_kreisel', r'verglueh', 'verglueht'), ('s3_kreisel', r'vorbei', 'kreiselnah'), ('s3_kreisel', r'zischt|kreisel', 'kreisel'),
            ('s4_airbag', r'boeller|knaller|kette', 'kette'), ('s4_airbag', r'gleitet|tuch|faellt|rutscht', 'tuch'), ('s4_airbag', r'entfalt|blaeht|fuellt|stoff', 'entfalten'), ('s4_airbag', r'staub|schein', 'stumm'), ('s4_airbag', r'drehteller surrt', 'drehteller'), ('s4_airbag', r'drehteller', 'stumm'), ('s4_airbag', r'kabel|stecker|rastet', 'stecker'), ('s4_airbag', r'lampe|pruef', 'pruefton'), ('s4_airbag', r'airbag|abdeckung|zuendung|knall', 'airbag'),
            ('s5_karton', r'rollt|rollenbahn', 'rollbahn'), ('s5_karton', r'anschlag', 'anschlag'), ('s5_karton', r'lichtwisch', 'wisch'), ('s5_karton', r'zischen und knistern', 'glimm'), ('s5_karton', r'gedaempfter schlag', 'gedaempft'), ('s5_karton', r'dumpfer schlag', 'schlaginnen'), ('s5_karton', r'zeitlupe', 'zeitlupe'), ('s5_karton', r'landet|setzt sich', 'landung'), ('s5_karton', r'kringel|pufft', 'kringel'),
            ('s6_vulkan', r'funke fliegt|prasseln', 'stumm'), ('s6_vulkan', r'geht aus', 'fontaeneaus'), ('s6_vulkan', r'ausbruch', 'ausbruch'), ('s6_vulkan', r'fontaene', 'fontaene'), ('s6_vulkan', r'rueckwaerts', 'zurueck'), ('s6_vulkan', r'marke 8', 'marke'), ('s6_vulkan', r'marke', 'stumm'), ('s6_vulkan', r'packung', 'schieben'),          # das Prasseln steckt in der Fontäne, nur die Marke an der Acht klingt
            (None, r'zuendschnur', 'schnur')]
-EINMAL = {'start0', 'bombe1', 'flug', 'gross', 'glitzer', 'sturz', 'schnurnaht', 'bandschwung', 'bandklatsch', 'bandstraff', 'kreisel', 'sprung', 'aufschlag', 'verglueht', 'kette', 'stecker', 'drehteller', 'airbag', 'entfalten', 'tuch', 'rollbahn', 'anschlag', 'glimm', 'schlaginnen', 'zeitlupe', 'landung', 'kringel', 'ausbruch', 'fontaene', 'fontaeneaus', 'zurueck', 'marke', 'schieben', 'folgen', 'rueckflug'}
+EINMAL = {'kappe', 'start0', 'bombe1', 'flug', 'gross', 'glitzer', 'sturz', 'schnurnaht', 'bandschwung', 'bandklatsch', 'bandstraff', 'kreisel', 'sprung', 'aufschlag', 'verglueht', 'kette', 'stecker', 'drehteller', 'airbag', 'entfalten', 'tuch', 'rollbahn', 'anschlag', 'glimm', 'schlaginnen', 'zeitlupe', 'landung', 'kringel', 'ausbruch', 'fontaene', 'fontaeneaus', 'zurueck', 'marke', 'schieben', 'folgen', 'rueckflug'}
 glattwort = lambda s: re.sub(r'\s+', ' ', s.lower().replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ß', 'ss').replace('_', ' ')).strip()
 def lesen():
     if not os.path.exists(EDAT): print(f'{os.path.basename(EDAT)} fehlt: alle Zeiten kommen aus der Ersatzliste (BAUEN.md)'); return []
@@ -91,6 +99,10 @@ T3 = lambda x: np.concatenate([x, x, x]); RAND = 3 * SR; rund = lambda f, x: f(n
 vo = s(f'{D}/voice/stimme.flac').copy(); assert abs(len(vo) - N) < 5, 'stimme.flac hat nicht 27 Takte'; vo = np.pad(vo, ((0, max(0, N - len(vo))), (0, 0)))[:N]; vo = rund(lambda q: hp(q, 65), vo); vo = vo - .16 * rund(lambda q: band(q, 180, 380), vo) + .13 * rund(lambda q: band(q, 2600, 5200), vo); vo *= .9 / np.abs(vo).max()
 _p = np.abs(vo).max(1); _m = _p[:N // 480 * 480].reshape(-1, 480).max(1); _t = np.percentile(_m[_m > .02], 98.5); _g = np.minimum(1, (_t / np.maximum(_p, 1e-9)) ** .7); _g = glatt(minimum_filter1d(np.r_[_g[-SR:], _g, _g[:SR]], 960), .012)[SR:SR + N]; TEIL = np.abs(vo).max(1) > .02; ZAHM = float(dB(_g.min())), float((_g[TEIL] < .891).mean()); vo *= _g[:, None]; vo *= .9 / np.abs(vo).max()          # nur die lautesten 1,5 % der Spitzen sind sanft zurückgenommen, damit der Begrenzer dort nicht pumpt; -v zeigt, wie stark
 VREF = np.percentile(rms(band(vo, 200, 8000), .05)[::480], 90)          # lautes Zehntel der Stimme: alle Pegel unten sind dB gegen diesen Wert
+HEBEN = [('fuenf', 'Fünf', 1.5), ('p1', 'Airbags', 1.5), ('abstand', 'acht', 1.), ('abstand', 'Meter', 4.)]          # (Satz, Wort, dB): Hier fällt das Wort genau auf den großen Knall („Meter“ spricht Tom dazu rund 8 dB leiser als „acht“). Die Stimme kommt weich ein wenig näher, den Rest des Abstands macht das Ausweichen (AKTION)
+_x = np.arange(N) / SR; _h = np.zeros(N)
+for _s, _w, _d in HEBEN: _a = im(_s, _w); _b = next(b for x, a, b in WORTE if a == _a); _h = np.maximum(_h, _d * ss(_a - .10, _a - .02, _x) * (1 - ss(_b, _b + .12, _x)))
+vo *= lin(_h)[:, None]
 
 # ==== Ein Klang = mehrere Lagen, die zusammen auf einen Höchstpegel gebracht werden ====
 fx = np.zeros((N, 2)); PLAN = []; SITZ = []; EINZELN = []          # EINZELN: jeder Klang für sich, zum Messen
@@ -141,9 +153,9 @@ def nimm(k): IDX[k] = IDX.get(k, -1) + 1; return V[k][IDX[k] % len(V[k])]
 glocke_ = lambda n: [(u * n, max(.0, 16 * u * u * (1 - u) ** 2) ** .45) for u in np.linspace(0, 1, 25)]          # Tempo einer weichen Bewegung: in der Mitte am schnellsten, dort am lautesten
 def bogen(vor, nach, hoch=1.6): return [(-vor + vor * u, np.sin(np.pi / 2 * u) ** hoch) for u in np.linspace(0, 1, 9)] + [(nach * u, np.cos(np.pi / 2 * u) ** hoch) for u in np.linspace(0, 1, 9)[1:]]          # weicher Bogen mit dem Höchstpunkt bei 0
 # ==== Klangarten ====
-PEGEL = dict(start0=.5, bombe1=-4.5, wisch=-17., schnur=-14.5, schnurnaht=-9.5, flug=-4., gross=1., glitzer=-10.5, sturz=-8., funke=-12., schuss=-1., faecher=-2.5, zerlegung=-10.5, aus=-14., bandschwung=-12., bandklatsch=-7., bandstraff=-8., kreisel=-10., kreiselnah=-6., sprung=-4., aufschlag=-9., verglueht=-15.,
+PEGEL = dict(start0=.5, bombe1=-4.5, wisch=-17., schnur=-14.5, schnurnaht=-9.5, flug=-4., gross=1., glitzer=-10.5, sturz=-7., kappe=-9., funke=-12., schuss=-1., faecher=-2.5, zerlegung=-10.5, aus=-14., bandschwung=-12., bandklatsch=-7., bandstraff=-8., kreisel=-10., kreiselnah=-6., sprung=-4., aufschlag=-9., verglueht=-15.,
              kette=-8., stecker=-8., drehteller=-15., pruefton=-16., airbag=1., entfalten=-5., tuch=-9., rollbahn=-10.5, anschlag=-6., glimm=-14., schlaginnen=0., gedaempft=-8., zeitlupe=-13., landung=-5., kringel=-12., rueckflug=-10., schwung=-13., ausbruch=1., fontaene=-4.5, zurueck=-6., marke=-13., schieben=-15., fontaeneaus=-14., turm=-14., krone=-10., folgen=-18.)
-NAME = dict(start0='F2-Rakete zündet hinten und faucht aus dem Bild', bombe1='… zerlegt sich über der Gasse', wisch='Lichtwisch über das Zeichen', schnur='Zündschnur sprüht', schnurnaht='Zündschnur der hinteren Rakete glimmt bis zur Naht', flug='Rakete zündet und reißt die Kamera mit: Treibsatz, Heulen, Fahrtwind', gross='Große goldene Zerlegung', glitzer='… Glitzern und Knistern', sturz='Sturz zum Platz: Fahrtwind', funke='Funke setzt auf, Lichtkreis',
+NAME = dict(start0='F2-Rakete zündet hinten und faucht aus dem Bild', bombe1='… zerlegt sich über der Gasse', wisch='Lichtwisch über das Zeichen', schnur='Zündschnur sprüht', schnurnaht='Zündschnur der hinteren Rakete glimmt bis zur Naht', flug='Rakete zündet und reißt die Kamera mit: Treibsatz, Heulen, Fahrtwind', gross='Große goldene Zerlegung', glitzer='… Glitzern und Knistern', sturz='Sturz zum Platz: Fahrtwind', kappe='Glühendes Flöckchen trifft die Schutzkappe und zerstiebt', funke='Funke setzt auf, Lichtkreis',
             schuss='Batterieschuss auf die Ziffer', faecher='Fächerschuss auf „EU“', zerlegung='… Bombette zerlegt sich über dem Platz', aus='Platzhalter erlischt', bandschwung='Absperrband schwingt heran', bandklatsch='Absperrband klatscht an', bandstraff='Absperrband strafft sich', kreisel='Bodenkreisel zischt um die Packung', kreiselnah='Kreisel dicht vor der Linse', sprung='Kreisel springt über die Kamera', aufschlag='Kreisel schlägt auf', verglueht='Kreisel verglüht',
             kette='Knallerkette hinten auf dem Platz', stecker='Zündkabel rastet ein', drehteller='Drehteller surrt und rastet ein', pruefton='Prüflampe mit leisem Ton', airbag='Airbag reißt die Abdeckung auf', entfalten='Airbag entfaltet sich auf uns zu', tuch='Stoff gleitet nach unten weg', rollbahn='Karton rollt auf der Rollenbahn', anschlag='Karton stößt an den Anschlag', glimm='… es glimmt im Karton', schlaginnen='Dumpfer Schlag im Karton, er springt hoch', gedaempft='… gedämpfter Schlag in Zeitlupe', zeitlupe='Zeitlupe: Pappe ächzt', landung='Karton landet auf den Rollen', kringel='Rauchkringel pufft aus dem Griffloch',
             rueckflug='Kamera fliegt zurück in die Gasse', schwung='Kamera schwingt zur nächsten Station (dezent)', ausbruch='Vulkan bricht aus', fontaene='Fontäne rauscht und knistert', zurueck='Druck wirft uns acht Meter zurück', marke='Marke 8 m leuchtet auf', schieben='Packung schiebt sich ins Bild', fontaeneaus='Fontäne geht aus', turm='Schau am Skyline Tower, fern', krone='Krone am Skyline Tower, fern', folgen='Blase „Folgen“ erscheint (sehr leise)')
@@ -186,8 +198,10 @@ def spiel(e):
         n = min(d or 2.6, 2.8)
         with S(None, 0., nach=n + 2) as k: k.lage('gross3', 0., 0., 2.35, n, .35, 1.1, 1., h=1300, f=7000); k.lage('fizz1', .15, -2., .86, 1.25, .1, .5, .92, h=1000, f=7000, p=-.3); k.lage('fizz1', .85, -5., .86, 1.25, .1, .5, 1.1, h=1000, f=7000, p=.35); k.lage('rstart4', .5, -7., 5.1, 1.7, .3, .8, .95, h=900, f=6500, p=.1)
     elif art in ('sturz', 'rueckflug', 'schwung'):          # reiner Wind, am schnellsten Punkt der Fahrt am lautesten, dann bremst er weich ab
-        n = d or 2.; m = t + (.62 if art == 'sturz' else .47) * n; zu = [(t - m - .15, 0), (.45 * (t - m), .4), (0, 1), (.5 * (t + n - m), .5), (t + n - m + .2, 0)]
+        n = d or 2.; m = SPITZE(t, t + n); zu = [(t - m - .15, 0), (.45 * (t - m), .4), (0, 1), (.5 * (t + n - m), .5), (t + n - m + .2, 0)]
         with S(None, 5., nach=4., vor=3.5, at=m) as k: k.flug('hoehenwind1', 0., 0., 60., zu, (.9, 1.05), .5, (.2, -.25) if art == 'sturz' else (-.25, .25), .6, h=140, f=4500, eben=.2); k.flug('fahrt3', 0., -4., 36., zu, (.9, 1.1), .4, (.2, -.25) if art == 'sturz' else (-.25, .25), .6, h=500, f=6500, eben=.15); k.lage('whoosh', -.28, -4., 0., .85, .06, .35, .8, h=42, f=3500, satt=.5)
+    elif art == 'kappe':          # winzig: Tick auf Kunststoff, dann ein kurzes Sprühen; kein Glaston, der gehört den fünf Funken
+        with S(0., 1., nach=2.) as k: k.lage('klick2', 0., -4., 0., .09, .001, .05, .8, auf=True, h=300, f=5000); k.lage('flackern1', 0., 0., .05, .7, .002, .5, 1.25, h=700, f=7000)
     elif art == 'funke':          # fünf Funken, fünf leise Glastöne aufwärts, jeder mit kurzem Fauchen
         with S(0., 3., nach=4.) as k: k.lage('licht1', 0., 0., (3.40, 6.42, 9.72)[nr % 3], 1.1, .002, .8, .95, auf=True, h=70, f=2200, satt=.3); k.lage('flackern1', 0., -4., .05, .7, .004, .5, 1.1, h=500, f=6500); k.lage('glas1', .0, -3., 1.19, 1.3, .002, 1., G5[nr % 5], auf=True, h=500, f=7500)
     elif art in ('schuss', 'faecher'):          # Abschuss aus dem Rohr: kurzer, tiefer Schlag im Bauch, dahinter steigt der Effekt; vier verschiedene echte Schüsse
@@ -310,10 +324,36 @@ ve = rund(lambda q: lp(np.abs(q).mean(1), 4), vo); ve = np.clip(ve / ve.max() * 
 # ==== Musik „Displaced“, taktgenau aus der Aufnahme gesetzt (Takte ab 0, Viertaktgruppen bleiben möglichst erhalten) ====
 # 24–28 mit Bassschlag ab dem ersten Bild · 20–21 ohne Schlag beim Sturz und beim Lesen der Nummer (10,91 s) · 40–43 setzt mit dem ersten Schuss auf „Null“ ein (15,27 s) · 20–23 ohne Schlag ab „Finger davon“ und beim NEM (24,0 s)
 # 47–49 mit Schlag ab „Mit P eins“ (32,73 s) · 21–22 ohne Schlag, während die Raute gelesen wird (39,27 s) · 50–54 ab 43,64 s, kurz bevor der Karton hochgeht, bis in die Fontäne · 22–23 ohne Schlag ab der Schlussfrage (54,55 s) · 23 → 24 läuft im Original genauso weiter: Der Schlag setzt an der Naht mit dem ersten Bild ein
-mu = s('musik'); FOLGE = [24, 25, 26, 27, 28, 20, 21, 40, 41, 42, 43, 20, 21, 22, 23, 47, 48, 49, 21, 22, 50, 51, 52, 53, 54, 22, 23]; assert len(FOLGE) == TAKTE; X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * TAKT * SR); mus = np.zeros((N, 2))
-for i, m in enumerate(FOLGE):
-    a, b = tk(i), tk(i + 1) if i < TAKTE - 1 else N; mus[a:b] = mu[tk(m):tk(m) + b - a]; nx = FOLGE[(i + 1) % TAKTE]
-    if nx != m + 1: mus[b - X:b] = mus[b - X:b] * np.cos(ko) + mu[tk(nx) - X:tk(nx)] * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
+def andere_musik():
+    """Setzt das Stück aus musik/<name>.py (STUECK) auf den Ring. Folge = Takte der Aufnahme ab 0, sie füllen die 58,909 s genau; dafür läuft die Aufnahme minimal schneller oder langsamer.
+    Aufeinanderfolgende Takte bleiben ungeschnitten, auch über die Naht. An jedem Schnitt wird kurz vor der Eins überblendet, damit der erste Schlag ganz bleibt."""
+    d = dict(titel='', stimme_db=-22., tief=.6, mitten_db=0., ausweichen=.42, blende=.045, vorlauf=.006, weich={}, verlauf=[], mitten_verlauf=[]); neu = runpy.run_path(f'{D}/musik/{MUSIK}.py')['STUECK']; d.update(neu); F = d['folge']; n = len(F); P = d['pegel']
+    fremd = set(neu) - set('titel kuenstler id datei bpm eins folge pegel stimme_db tief mitten_db ausweichen blende vorlauf weich verlauf mitten_verlauf'.split())
+    if fremd or len(P) != n: sys.exit(f'musik/{MUSIK}.py: unbekannt {sorted(fremd)}' if fremd else f'musik/{MUSIK}.py: {n} Takte, aber {len(P)} Pegel')
+    quelle = 240 / d['bpm']; film = L / n; R = round(SR * quelle / film); dehnung = (film / quelle - 1) * 100
+    if abs(dehnung) > 2: sys.exit(f'musik/{MUSIK}.py: {n} Takte bräuchten {dehnung:+.1f} % Dehnung, höchstens 2 % sind unauffällig')
+    p = f"{W}/{d['datei']}"
+    if not os.path.exists(p): sys.exit(f"Musik fehlt: {d['datei']} (laden mit node kit/epidemic.mjs music {d['id']} <ordner>)")
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-af', f'aresample={SR}:resampler=soxr:precision=28,asetrate={R},aresample={SR}:resampler=soxr:precision=28', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, 2)
+    ort = lambda m: int(round((d['eins'] + m * quelle) * SR * SR / R)); tf = lambda i: round(i * film * SR); V_ = int(d['vorlauf'] * SR); aus = np.zeros((N, 2)); neu_ = [i for i in range(n) if F[i] != F[i - 1] + 1]          # neu_: Filmtakte, vor denen geschnitten wird
+    if not neu_: sys.exit(f'musik/{MUSIK}.py: Die Folge braucht mindestens einen Schnitt')
+    blende = lambda i: int(d['weich'].get(i, d['blende']) * SR)
+    for j, i in enumerate(neu_):          # ein ungeschnittenes Stück je Durchlauf, es darf über die Naht reichen
+        e = neu_[(j + 1) % len(neu_)]; l_ = (tf(e) - tf(i)) % N or N; h, h2 = blende(i), blende(e); a = ort(F[i]) - V_ - h; g = np.arange(a, a + h + l_); q = np.zeros((len(g), 2)); da = (g >= 0) & (g < len(x)); q[da] = x[g[da]]
+        q[:h] *= np.sin(np.linspace(0, np.pi / 2, h))[:, None]; q[-h2:] *= np.cos(np.linspace(0, np.pi / 2, h2))[:, None]; ring(aus, q, (tf(i) - V_ - h) / SR)
+    zt, zp = np.array([v for i in range(n) for v in (i * film + .02, (i + 1) * film - .12)]), np.repeat(np.array(P, float), 2); kurve_ = np.interp(tt, zt, zp, period=L)          # Pegel je Filmtakt, Wechsel in den letzten 0,12 s vor der Eins
+    if d['verlauf']: a_, b_ = zip(*sorted(d['verlauf'])); kurve_ = kurve_ + np.interp(tt, a_, b_, period=L)          # zusätzlich freie Punkte (Sekunde im Film, dB)
+    aus *= lin(kurve_)[:, None]
+    if d['mitten_db']: aus += (lin(d['mitten_db']) - 1) * rund(lambda q: band(q, 700, 3200), aus)          # Platz für die Stimme
+    if d['mitten_verlauf']: a_, b_ = zip(*sorted(d['mitten_verlauf'])); aus += (lin(np.interp(tt, a_, b_, period=L)) - 1)[:, None] * rund(lambda q: band(q, 500, 4000), aus)          # freie Punkte nur im Sprachband: einzelne Wörter freihalten, Bass und Becken laufen durch, damit nichts pumpt
+    print(f"Musik „{d['titel']}“: {n} Takte zu {film:.4f} s, {dehnung:+.2f} % Dauer, Schnitte vor den Filmtakten {neu_}"); return aus, F, tf, d
+if MUSIK: mus, FOLGE, tk, STUECK = andere_musik(); X = int(STUECK['blende'] * SR); TIEF, MDB = STUECK['tief'], STUECK['stimme_db']; mduck = rund(lambda q: lp(q, 3), 1 - STUECK['ausweichen'] * ve)[:, None]
+else:
+    TIEF, MDB, mduck = .6, -22, duck
+    mu = s('musik'); FOLGE = [24, 25, 26, 27, 28, 20, 21, 40, 41, 42, 43, 20, 21, 22, 23, 47, 48, 49, 21, 22, 50, 51, 52, 53, 54, 22, 23]; assert len(FOLGE) == TAKTE; X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * TAKT * SR); mus = np.zeros((N, 2))
+    for i, m in enumerate(FOLGE):
+        a, b = tk(i), tk(i + 1) if i < TAKTE - 1 else N; mus[a:b] = mu[tk(m):tk(m) + b - a]; nx = FOLGE[(i + 1) % TAKTE]
+        if nx != m + 1: mus[b - X:b] = mus[b - X:b] * np.cos(ko) + mu[tk(nx) - X:tk(nx)] * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
 
 # ==== Mischung auf dem Ring ====
 SP = (500, 4000); fx = np.tanh(fx / .62) * .62          # sanft gesättigt, damit einzelne Spitzen den Begrenzer nicht auf die Stimme drücken
@@ -328,9 +368,10 @@ for k in range(len(WA)):          # Satzanfänge setzen hörbar bis 0,2 s frühe
 for w, n in zip(WORTE, WA[1:] + [WA[0] + L]): i = np.r_[-1, np.where(vq[int(w[2] * SR):int(n * SR)] > laut * 10 ** -2)[0]]; j = np.where(np.diff(np.r_[i, 10 ** 9]) > .07 * SR)[0][0]; WB.append(w[2] + max(0, i[j]) / SR)          # wirkliches Wortende: bis 70 ms Ruhe herrscht
 for k in range(len(WA)):          # Vor einer Pause zählt der letzte hörbare Laut: sonst bleibt der Knall danach zu lange weggedrückt
     if (WA[k + 1] if k + 1 < len(WA) else WA[0] + L) - WB[k] > .15: i = np.where(vq[int(WA[k] * SR):int(WB[k] * SR)] > laut * 10 ** -2)[0]; WB[k] = WA[k] + i[-1] / SR if len(i) else WB[k]
+for s_, w_, _ in HEBEN: k = next(k for k, w in enumerate(WORTE) if w[1] == im(s_, w_)); WB[k] = min(WB[k], WORTE[k][2])          # diese Wörter für sich messen: sonst zählt bei „Meter“ schon das laute A von „Abstand“ mit
 WA, WB = np.array(WA), np.array(WB); c, h = (WA + WB) / 2, np.maximum(.1, (WB - WA) / 2); WA, WB = c - h, c + h; IX = [np.arange(int(a * SR), int(b * SR)) % N for a, b in zip(WA, WB)]; VQ = np.array([vq[i].mean() for i in IX]); EIN = E('rakete') + .1; NAHE = E('erlaubnis') + .1; VQ = np.where(WA < NAHE, VQ ** .35 * ((np.roll(VQ, 1) + VQ + np.roll(VQ, -1)) / 3) ** .65, VQ)
-AKTION = [(7.7, 8.05, 5.), (8.05, 9.2, 8.), (15.2, 16.7, 7.), (20.5, 21.1, 7.5), (25.2, 26.1, 8.5), (30.7, 31.4, 8.), (34.2, 34.7, 9.), (38., 38.6, 5.), (44.6, 45.4, 6.), (45.4, 46.6, 8.5), (51.1, 51.7, 5.), (51.7, 52.4, 7.), (56.9, 58.95, 8.5)]          # (von, bis, dB): hier trägt das Geräusch das Bild und darf näher an die Stimme
-SOLL = np.where(WA < EIN, 7., np.where(WA < NAHE, 8.5, 11.)); SOLL = np.array([min([s_] + [d for p, q, d in AKTION if p < (a + b) / 2 < q]) for s_, a, b in zip(SOLL, WA, WB)]); GW = np.zeros(len(WA)); VORL = np.where(WA < NAHE, .02, .045); tm = np.arange(0, N, 48) / SR; an = np.interp(tm, (0, NAHE - .4, NAHE + .2, L - .3, L), (1, 1, 0, 0, 1)); an = np.maximum(an, np.max([.6 * np.interp(tm, (p - .15, p, q, q + .2), (0, 1, 1, 0)) for p, q, _ in AKTION], axis=0))[:, None]          # gewünschter Abstand in dB (500–4000 Hz): im Einstieg 7, im Flug 8,5, in den Augenblicken aus AKTION 5 (Zerlegung, Airbag, Ausbruch) bis 9, sonst 11
+AKTION = [(7.7, 8.05, 8.8), (8.05, 9.2, 8.8), (15.2, 16.7, 7.), (20.5, 21.1, 7.5), (24.9, 25.7, 8.5), (30.7, 31.4, 8.), (34.2, 34.7, 9.), (38., 38.6, 8.8), (44.6, 45.4, 6.), (45.4, 46.6, 8.5), (51.1, 51.36, 7.), (51.36, 51.7, 8.8), (51.7, 52.4, 8.), (56.9, 58.95, 8.5)]          # (von, bis, dB): hier trägt das Geräusch das Bild und darf näher an die Stimme
+SOLL = np.where(WA < EIN, 7., np.where(WA < NAHE, 8.5, 11.)); SOLL = np.array([min([s_] + [d for p, q, d in AKTION if p < (a + b) / 2 < q]) for s_, a, b in zip(SOLL, WA, WB)]); GW = np.zeros(len(WA)); VORL = np.where(WA < NAHE, .02, .045); tm = np.arange(0, N, 48) / SR; an = np.interp(tm, (0, NAHE - .4, NAHE + .2, L - .3, L), (1, 1, 0, 0, 1)); an = np.maximum(an, np.max([.6 * np.interp(tm, (p - .15, p, q, q + .2), (0, 1, 1, 0)) for p, q, _ in AKTION], axis=0))[:, None]          # gewünschter Abstand in dB (500–4000 Hz): im Einstieg 7, im Flug 8,5, in den Augenblicken aus AKTION 6 bis 9 (Zerlegung, Airbag und „Meter“ 8,8, damit gemessen mindestens 8 bleiben), sonst 11
 def kurve():
     """Verlauf in dB, 1 ms Raster: je Wort sein Wert, in kurzen Lücken dazwischen ein gerader Übergang, in Pausen 0"""
     n = len(tm); g = np.zeros(n + 6000)
@@ -343,11 +384,12 @@ def kurve():
 for _ in range(12):
     g = kurve(); q = lambda e: np.interp(np.arange(N), np.arange(len(tm)) * 48, 10 ** (g * e / 20))[:, None]; ku, km, ko_ = q(.45 * (1 - an[:, 0])), q(1.), q(.60 - .3 * an[:, 0]); z = SU * ku + SM * km + SO * ko_ + SBT; zq = (z ** 2).mean(1); ab = 10 * np.log10(VQ / np.array([zq[i].mean() + 1e-15 for i in IX])); fehlt = SOLL - ab; GW = np.clip(GW - np.where(fehlt > -.3, (fehlt + .4) * 1.15, np.where(fehlt < -1.5, .6 * (fehlt + 1.), 0.)), -26, 0)
 fxn = u * ku + m * km + o * ko_ + bett
-msh = mus - .6 * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0)          # Sub-Bass 8 dB abgesenkt
-m_hi = np.sqrt(np.mean((hoch(msh) * duck) ** 2)); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * duck * v_hi / m_hi * 10 ** (-22 / 20)          # Anteil über 250 Hz 22 dB unter der Stimme
+msh = mus - TIEF * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0)          # Sub-Bass 8 dB abgesenkt
+m_hi = np.sqrt(np.mean((hoch(msh) * mduck) ** 2)); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * mduck * v_hi / m_hi * 10 ** (MDB / 20)          # Anteil über 250 Hz 22 dB unter der Stimme
 G = 8.7; VL = 5 * SR          # Vor- und Nachlauf, bis Verdichter und Begrenzer eingeschwungen sind
-for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
-    tmp = f'{TMP}/feuerwerk_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{ZIEL}/mix_feuerwerk_{kind}.flac'
+NOM = next((f for f in (f'{ZIEL}/mix_feuerwerk_nomusic.flac', f'{D}/mix_feuerwerk_nomusic.flac') if os.path.exists(f)), None)          # mit --musik bleibt die Fassung ohne Musik, wie sie ist
+for kind, y in (('music', vo + mus + fxn), *(() if MUSIK else (('nomusic', vo + fxn),))):
+    tmp = f'{TMP}/feuerwerk_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{ZIEL}/mix_feuerwerk_{SPUR[kind]}.flac'
     pre = 'asplit[a][b];[b]highpass=f=200:p=2[c];[a][c]sidechaincompress=threshold=-20dB:ratio=2.2:attack=8:release=150:makeup=1'          # der Verdichter hört nur über 200 Hz zu, damit tiefe Schläge die Stimme nicht wegdrücken
     kette = lambda: f'{pre},volume={G:.2f}dB,aresample=192000,alimiter=limit=0.80:level=false:attack=3:release=60:latency=1,aresample={SR},atrim=start_sample={VL}:end_sample={VL + N},asetpts=PTS-STARTPTS'
     for _ in range(6):                                      # Lautheit −14 LUFS einmessen (nur der Umlauf selbst)
@@ -359,7 +401,7 @@ for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
 # ==== Prüfung ====
 if SCH:
     KL = lambda t: f'{t:.2f}'.replace('.', ','); sp = lambda x: rund(lambda q: rms(band(q, *SP), .05)[:, None], x)[::480, 0]; a, f_, u = sp(vo), sp(fxn), sp(mus); ref = np.percentile(a, 90); breit = rund(lambda q: rms(band(q, 200, 8000), .05)[:, None], fxn)[::480, 0] / VREF
-    fertig = {k: s(f'{ZIEL}/mix_feuerwerk_{k}.flac') for k in ('music', 'nomusic')}; print(sum(not e['zusatz'] and not e['ersatz'] for e in EV), 'Ereignisse aus dem Film,', sum(e['ersatz'] for e in EV), 'Ersatzzeiten,', sum(e['zusatz'] for e in EV), 'Zusatz,', len(GUT), 'gespielt; Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N)
+    fertig = {'music': s(f"{ZIEL}/mix_feuerwerk_{SPUR['music']}.flac"), 'nomusic': s(NOM if MUSIK and NOM else f'{ZIEL}/mix_feuerwerk_nomusic.flac')}; print(sum(not e['zusatz'] and not e['ersatz'] for e in EV), 'Ereignisse aus dem Film,', sum(e['ersatz'] for e in EV), 'Ersatzzeiten,', sum(e['zusatz'] for e in EV), 'Zusatz,', len(GUT), 'gespielt; Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N)
     # 1. Sitz der Schläge: steilster Anstieg der Geräuschspur im Umkreis von 90 ms, dazu die Laufzeit der Mischkette
     q = lp(vo + fxn, 6000).mean(1); c = lp(fertig['nomusic'], 6000).mean(1); i = np.arange(int(18 * SR), int(20 * SR)); vers = max(range(-480, 481, 4), key=lambda k: float(q[i] @ c[i + k])); print('Mischkette verschiebt um', round(vers / SR * 1000, 2), 'ms')
     e = np.log(rms(T3(hp(fx, 90)), .004)[N - SR:2 * N + SR] + 1e-4); FEHL = []; print('Sitz der Schläge (ms neben dem Bild, Sprung in dB je 10 ms):')
@@ -376,19 +418,19 @@ if SCH:
     fq = (sb(fxn) ** 2).mean(1); rq = (sb(fxn + mus) ** 2).mean(1); b8 = lambda x: (rund(lambda q: band(q, 200, 8000), x) ** 2).mean(1); V8, F8, R8 = b8(vo), b8(fxn), b8(fxn + mus); print('Abstand Stimme zu Geräuschen | zu Geräuschen und Musik je Satz (500–4000 Hz) | Geräusche und Musik über 200–8000 Hz | knappstes Wort')
     for n_ in SATZ:
         w = [k for k, q in enumerate(WORTE) if B(n_) - .05 <= q[1] <= E(n_)]; i = np.concatenate([IX[k] for k in w]); i = i[vq[i] > laut * .01]; q = lambda x, y: 10 * np.log10(x[i].mean() / y[i].mean()); mi = min(w, key=lambda k: VQ[k] / rq[IX[k]].mean()); print(f'  {n_:8s} {q(vq[:N], fq):5.1f} | {q(vq[:N], rq):5.1f} | {q(V8, R8):5.1f} | {WORTE[mi][0]} {10 * np.log10(VQ[mi] / rq[IX[mi]].mean()):.1f}')
-    WL = [(f'{w[0]} {KL(w[1])}', 10 * np.log10(v / fq[i].mean()), w[1]) for w, v, i in zip(WORTE, VQ, IX)]; print('Wörter unter 10 dB nach dem Einstieg:', sum(d < 10 for _, d, t in WL if t >= NAHE), '| unter 6 dB im Einstieg:', sum(d < 6 for _, d, t in WL if t < NAHE))
+    WL = [(f'{w[0]} {KL(w[1])}', 10 * np.log10(v / fq[i].mean()), w[1]) for w, v, i in zip(WORTE, VQ, IX)]; print('Wörter auf dem Knall (500–4000 Hz, Soll mindestens 8 dB):', ', '.join(f'{w} {d:.1f}' for w, d, t in WL if any(abs(t - im(a, b)) < .001 for a, b, _ in HEBEN))); print('Wörter unter 10 dB nach dem Einstieg:', sum(d < 10 for _, d, t in WL if t >= NAHE), '| unter 6 dB im Einstieg:', sum(d < 6 for _, d, t in WL if t < NAHE))
     # 3. Verlauf
     top = []; b2 = breit.copy()
     for _ in range(10): j = int(np.argmax(b2)); top.append((j / 100, dB(breit[j]))); b2[max(0, j - 60):j + 60] = 0
     print('Lauteste Stellen der Geräusche (dB gegen das laute Zehntel der Stimme):', ', '.join(f'{KL(t)} s {v:+.1f}' for t, v in top)); print('Geräusche je Sekunde (lautestes 50-ms-Stück):', ' '.join(f'{j}:{dB(breit[j * 100:(j + 1) * 100].max()):.0f}' for j in range(int(L)))); print('Stärkste Ausweichbewegung im Sprachband:', round(float(g.min()), 1), 'dB; Bett allein (Median, 200–8000 Hz):', round(float(np.median(dB(rms(band(bett, 200, 8000), .05)[::480] / VREF))), 1), 'dB')
     q = np.where(breit > lin(-14))[0]; print('Erstes deutliches Geräusch (über −14 dB) bei', KL(q[0] / 100), 's; Geräusche in den ersten zwei Sekunden im Mittel', round(float(dB(np.sqrt((breit[:200] ** 2).mean()))), 1), 'dB')
     print('Fahrt der Kamera (m/s je 4 s):', ' '.join(f'{ve_[int(i * 4 * SR)]:.1f}' for i in range(15))); print('Musik über 250 Hz gegen Stimme:', round(20 * np.log10(np.sqrt(np.mean(hoch(mus) ** 2)) / v_hi), 1), 'dB'); v = lambda x: rms(band(x, 200, 8000), .05)[::480]; q = dB(v(fertig['music']) / v(vo + mus + fxn)); on = a > ref * .3; print(f'Mischkette senkt laute Stellen höchstens um {np.percentile(q[on], 50) - q[on].min():.1f} dB ab, bei {KL(np.where(on)[0][np.argmin(q[on])] / 100)} s')
-    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % TAKTE]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % TAKTE] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
+    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % len(FOLGE)]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % len(FOLGE)] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
     # 4. Naht: Sprung zwischen letztem und erstem Wert gegen die üblichen Schritte, Glanz an der Naht, Pegel der letzten und ersten halben Sekunde je Spur
     for k, x in fertig.items(): st = np.abs(np.diff(np.concatenate([x[-4800:], x[:4800]]), axis=0)).max(1); y = rms(hp(np.concatenate([x[-9600:], x[:9600]]), 9000), .002); print(f'Naht {k}: Sprung {st[4799]:.5f}, üblich im Umkreis von 0,1 s Mittel {st.mean():.5f}, Höchstwert {st.max():.5f}; Glanz über 9 kHz an der Naht {dB(y[9500:9700].max()):.1f} dB, sonst höchstens {dB(np.r_[y[480:9400], y[9800:-480]].max()):.1f} dB')
     P = lambda x: ' '.join(f'{dB(np.sqrt((x[i:i + 4800] ** 2).mean()) / VREF):.0f}' for i in range(0, 24000, 4800))
     for n, x in (('Stimme', vo), ('Musik', mus), ('Geräusche', fxn), ('Bett', bett), ('fertig', fertig['music'])): print(f'  {n:10s} letzte 0,5 s: {P(x[-24000:])}  |  erste 0,5 s: {P(x[:24000])}  (dB je 0,1 s)')
     zeilen = [f'| {KL(z[0])} | {z[3]} | {z[1]} | {z[2]:+.1f} |' for z in sorted(PLAN, key=lambda z: z[0]) if z[3]]; f = f'{D}/SOUNDS.md'
-    if ZIEL == D and os.path.exists(f): q = open(f, encoding='utf-8').read(); m = re.search(r'(<!-- Plan Anfang -->\n).*?(<!-- Plan Ende -->)', q, re.S); m and open(f, 'w', encoding='utf-8', newline='\n').write(q[:m.end(1)] + '| Zeit (s) | Bild | Dateien | Pegel (dB) |\n|---|---|---|---|\n' + '\n'.join(zeilen) + '\n' + q[m.start(2):])
-    np.savez(f'{TMP}/feuerwerk_spuren.npz', vo=vo.astype(np.float32), mus=mus.astype(np.float32), fx=fxn.astype(np.float32), roh=fx.astype(np.float32), bett=bett.astype(np.float32))
+    if ZIEL == D and not MUSIK and os.path.exists(f): q = open(f, encoding='utf-8').read(); m = re.search(r'(<!-- Plan Anfang -->\n).*?(<!-- Plan Ende -->)', q, re.S); m and open(f, 'w', encoding='utf-8', newline='\n').write(q[:m.end(1)] + '| Zeit (s) | Bild | Dateien | Pegel (dB) |\n|---|---|---|---|\n' + '\n'.join(zeilen) + '\n' + q[m.start(2):])
+    np.savez(f"{TMP}/feuerwerk_spuren{'_' + MUSIK if MUSIK else ''}.npz", vo=vo.astype(np.float32), mus=mus.astype(np.float32), fx=fxn.astype(np.float32), roh=fx.astype(np.float32), bett=bett.astype(np.float32))
     json.dump([[z[0], z[3], z[2]] for z in sorted(PLAN, key=lambda z: z[0])], open(f'{TMP}/feuerwerk_plan.json', 'w', encoding='utf-8'), ensure_ascii=False)

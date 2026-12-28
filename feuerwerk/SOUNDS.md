@@ -1,6 +1,6 @@
 # Geräusche „Kennst du alle 6 Zeichen auf deinem Feuerwerk?“
 
-Stand: 27.12.2026, Probemischung vor dem fertigen Bild. Mischung mit `python feuerwerk/audio_feuerwerk.py -v` (rund anderthalb Minuten, mit Prüfwerten und Ablaufplan). Ausgabe `mix_feuerwerk_music.flac` (mit Musik) und `mix_feuerwerk_nomusic.flac` (nur Stimme und Geräusche): Stereo, 48 kHz, 24 Bit, 2.827.636 Samples (58,909 s = 27 Takte bei 110 BPM), −14 LUFS, echter Spitzenpegel höchstens −1 dBTP. Alles liegt auf einem Ringpuffer: Was am Ende ausklingt, klingt am Anfang weiter.
+Stand: 28.12.2026, Mischung zum fertig umgebauten Film. Mischung mit `python feuerwerk/audio_feuerwerk.py -v` (rund anderthalb Minuten, mit Prüfwerten und Ablaufplan). Ausgabe `mix_feuerwerk_music.flac` (mit Musik) und `mix_feuerwerk_nomusic.flac` (nur Stimme und Geräusche): Stereo, 48 kHz, 24 Bit, 2.827.636 Samples (58,909 s = 27 Takte bei 110 BPM), −14 LUFS, echter Spitzenpegel höchstens −1 dBTP. Alles liegt auf einem Ringpuffer: Was am Ende ausklingt, klingt am Anfang weiter.
 
 **Nur gemessen, noch nicht angehört:** Ausgewählt, eingepasst und geprüft wurden die Aufnahmen allein nach Titel, Spektrum, Pegel und Zeit. Vor dem Rendern muss jemand die Mischung mit dem Bild zusammen anhören, am besten auf dem Handy.
 
@@ -12,7 +12,7 @@ python feuerwerk/werkzeug/kamera.py <kam.json>
 python feuerwerk/audio_feuerwerk.py -v --streng
 ```
 
-`kamera.mjs --ereignisse` baut die Module in Node auf, ohne Browser und ohne Grafikkarte. `--bilddienst` holt dieselbe Liste zur Gegenprobe aus dem echten Film, läuft aber nur, wenn der Bilddienst frei ist. Meldet der Film eine Klangart nicht, springt `ERSATZ` mit den Zeiten aus `BAUEN.md` ein und nennt sie beim Namen; `--streng` bricht dann ab. `ZUSATZ` enthält, was kein Modul meldet: die Blase „Folgen“, den Rückflug in die Gasse und zwei Kameraschwünge. `WOERTER` ordnet jeder Meldung eine Klangart zu („stumm“ = bewusst ohne eigenen Klang), `--liste` zeigt die Zuordnung, `AUS` schaltet einzelne Klänge ab.
+`kamera.mjs --ereignisse` baut die Module in Node auf, ohne Browser und ohne Grafikkarte. `--bilddienst` holt dieselbe Liste zur Gegenprobe aus dem echten Film, läuft aber nur, wenn der Bilddienst frei ist. Meldet der Film eine Klangart nicht, springt `ERSATZ` mit den Zeiten aus `BAUEN.md` ein und nennt sie beim Namen; `--streng` bricht dann ab. `ZUSATZ` enthält, was kein Modul meldet: die Blase „Folgen“ (Beginn direkt aus `FOLGEN` in `src/zeit.js`), den Rückflug in die Gasse und zwei Kameraschwünge. Fahrtwind und Schwünge sind dort am lautesten, wo die Kamera laut `fahrt.json` am schnellsten ist (`SPITZE`). `WOERTER` ordnet jeder Meldung eine Klangart zu („stumm“ = bewusst ohne eigenen Klang), `--liste` zeigt die Zuordnung, `AUS` schaltet einzelne Klänge ab.
 
 **Klangwelt:** Unter allem liegt leise eine ferne Silvesternacht mit Winterwind, darüber folgt der Fahrtwind dem Tempo der Kamera. Der Einstieg ist sofort da: Die Zündschnur wächst unter dem letzten Satz an und mündet im ersten Bild in die Zündung, die Rakete faucht weg und zerlegt sich auf „zünden“, sodass ihr Nachhall Toms erste Pause füllt. Beim zweiten Start reißt der Treibsatz die Kamera mit und wird vor der großen Zerlegung kurz leise, damit der Knall Platz hat. Danach hat jede Station einen großen Klang, in den Lesefenstern bleibt es ruhig. Im Karton ist alles dumpf, in der Zeitlupe auch das Bett. Der Nachhall wechselt mit dem Ort: kurz in der Gasse, Echo vom Glasturm auf dem Platz, langes Rollen über der Stadt.
 
@@ -20,9 +20,19 @@ python feuerwerk/audio_feuerwerk.py -v --streng
 
 **Musik:** „Displaced“ (Robert Ruth, 110 BPM), Takte ab 0 gezählt: 24 bis 28 mit Bassschlag ab dem ersten Bild, 20 und 21 ohne Schlag beim Sturz und Lesen (10,91 s), 40 bis 43 ab dem ersten Schuss (15,27 s), 20 bis 23 ohne Schlag ab „Finger davon“ und beim NEM (24,0 s), 47 bis 49 ab „Mit P eins“ (32,73 s), 21 und 22 ohne Schlag bei der Raute (39,27 s), 50 bis 54 vom Knall im Karton bis in die Fontäne (43,64 s), 22 und 23 ohne Schlag ab der Schlussfrage (54,55 s). 23 auf 24 läuft im Original genauso weiter. Sub-Bass 8 dB abgesenkt, über 250 Hz 22 dB unter der Stimme.
 
-**Stimme und Mischung:** Tempo und Pausen der Stimme sind unverändert. Die Geräusche weichen ihr im Sprachband (500 bis 4000 Hz) Wort für Wort aus: im ersten Satz auf 7 dB Abstand, im Flug auf 8,5 dB, in den kurzen Augenblicken aus `AKTION` auf 5 bis 9 dB, sonst auf 11 dB. In Pausen kommen sie sofort zurück. Höhen der Starts und Zündschnüre sind ab etwa 5 bis 8 kHz gekappt, damit auf dem Handy nichts schrill wird.
+**Stimme und Mischung:** Tempo und Pausen der Stimme sind unverändert. Die Geräusche weichen ihr im Sprachband (500 bis 4000 Hz) Wort für Wort aus: im ersten Satz auf 7 dB Abstand, im Flug auf 8,5 dB, in den kurzen Augenblicken aus `AKTION` auf 6 bis 9 dB, sonst auf 11 dB. Wo ein Wort genau auf einen Knall fällt („Fünf“, „Airbags“, „acht“, „Meter“), rückt die Stimme etwas näher (`HEBEN`), sodass sie dort mindestens 8 dB über den Geräuschen liegt. In Pausen kommen sie sofort zurück. Höhen der Starts und Zündschnüre sind ab etwa 5 bis 8 kHz gekappt, damit auf dem Handy nichts schrill wird.
 
 **Alle Geräusche stammen aus der Bibliothek von Epidemic Sound (Abo des Nutzers), keines ist selbst synthetisiert.** Eine Angabe zu KI-Klängen liefert die Schnittstelle nicht. Gestaltete Klänge der Bibliothek sind `rflug2`, `rflug3`, `licht1`, `spotaus`, `pop`, `pruef1` und `whoosh`. Einen Airbag gibt es dort nicht als eigene Aufnahme, er ist aus Druckluft, Fallschirmstoff und dumpfem Knall gebaut; der Bodenkreisel aus einer nahen, lange brennenden Wunderkerze. Die Dateien liegen nur lokal in `<ordner>/sfx/<name>.48k.wav` und kommen nicht ins Repository. Neu laden: `bash feuerwerk/werkzeug/klaenge.sh` (Liste in `klaenge.txt`), die Aufnahmen anderer Ordner mit `node kit/epidemic.mjs get <ID> <ordner>`.
+
+## Musik mit mehr Action (28.12.2026)
+
+Wie das Zeichen-Quiz Teil 2 (`zeichen3/`), für das der Nutzer „mehr Action“ wollte und dieses Stück gewählt hat, gibt es auch dieses Video zusätzlich mit „Last Level Pt. 2“ von Epidemic Sound. Stimme und Geräusche sind gleich geblieben, die Takte zählen ab 0 der Aufnahme. Gebaut und geprüft wurde nur nach Messwerten, **gehört hat die Mischung noch niemand**. Die bisherige Fassung mit „Displaced“ bleibt in `mix_feuerwerk_music.flac`.
+
+| Name | Stück | ID | Takte im Film | Mischbefehl (aus dem Projektordner) |
+|---|---|---|---|---|
+| `lastlevel` | „Last Level Pt. 2“, Heyson, 115 BPM, schwerer Electro | c7e81fe9-d904-47e4-8433-cc55798a29ec | 28: 28–29, 98–102, 44–45, 48–52, 59, 72–74, 101–102, 59, 94–95, 74, 90–91, 26–27 | `python feuerwerk/audio_feuerwerk.py --musik=lastlevel` |
+
+Ausgabe ist `mix_feuerwerk_music_lastlevel.flac` (2.827.636 Samples, −14 LUFS, −1,9 dBTP), die Tabelle mit Abschnitten, Hebungen und den Wörtern, für die die Musik kurz Platz macht, steht in `musik/lastlevel.py`. Der Ablaufplan unten gilt für beide Fassungen und wird mit `--musik` nicht neu geschrieben. Die Aufnahme liegt nur lokal in `zeichen3/sfx/kandidaten/elektro/`; neu laden mit `node kit/epidemic.mjs music c7e81fe9-d904-47e4-8433-cc55798a29ec zeichen3/sfx/kandidaten/elektro`.
 
 ## Quellen
 
@@ -41,7 +51,7 @@ python feuerwerk/audio_feuerwerk.py -v --streng
 | `fernknall2` | Fireworks, Commercial, Explosion, Single, Distant 02 | 4ec36e91-40e7-479d-bffd-ba9dc15e69b2 | `feuerwerk` | erste Rakete zerlegt sich über der Gasse, ferne Zerlegungen |
 | `fernknall3` | Fireworks, Commercial, Explosion, Muffled, Low Sub Hit, Big, Very Distant 02 | b589082f-0f44-45d9-9e8a-645302cef15d | `feuerwerk` | Kronen am Skyline Tower |
 | `fizz1` | Fireworks, Commercial, Explosion, Fizz | 9acb27a7-a3a6-46e5-9721-69bbed1f6735 | `feuerwerk` | Knistern nach den Zerlegungen |
-| `flackern1` | Fire, Ignite, Flare, Burn | 172537a2-8cba-4253-96bb-eea5bb879150 | `feuerwerk` | Funken setzen auf, Anzünden |
+| `flackern1` | Fire, Ignite, Flare, Burn | 172537a2-8cba-4253-96bb-eea5bb879150 | `feuerwerk` | Funken setzen auf, Flöckchen zerstiebt an der Schutzkappe, Anzünden |
 | `flamme1` | Fire, Ignite, Gas, Large Flame 02 | 6575ea44-67a8-421b-a0c2-6a7d20906698 | `feuerwerk` | Aufflammen bei Start und Ausbruch |
 | `fontaene3` | Fireworks, Commercial, Fountain, Sparks Only 03 | 1f635ce1-0b94-436a-9d34-6a88250f6415 | `feuerwerk` | Knistern der Fontäne |
 | `fontaene4` | Fireworks, Recreational, Firecrackers, Silver Fountain, Long Burn, Close | 7118a20a-affb-4df1-a0fc-b1b76bc52a16 | `feuerwerk` | Vulkan, Treibsatz des Fluges, Körper des Kreisels |
@@ -83,7 +93,7 @@ python feuerwerk/audio_feuerwerk.py -v --streng
 | `fahrt3` | Vehicles, Interior, Car, SUV, Driving, Internal, Motorway, 100 Kmh, Windows Open, Wet | 3c6025e4-f357-42a8-9633-0d3688b9430e | `zeichen` | Luft bei Sturz und Kameraschwüngen |
 | `glas1` | Food & Drink, Glassware, Glass, Wine Glass, Soft Taps, Ring Out | 361425a0-6fe4-4939-ae74-a3bc26ba34a1 | `zeichen` | fünf leise Glastöne der Funken, Lichtwisch |
 | `hoehenwind1` | Wind, General, Paragliding, Flight, Wing POV, Wind Blowing, Constant, Soft 01 | 01549fb1-f3bb-425d-bd9a-28af7421666b | `nato` | Fahrtwind im Flug, Sturz, Schwünge, Bett nach dem Tempo der Kamera |
-| `klick2` | Mechanical, Click, LED Light, Plastic, Button Press, Single | ab33e364-877b-4add-bcef-7ae44f0b6aea | `nato` | kleiner Klick bei Platzhaltern, Stecker und Prüflampen |
+| `klick2` | Mechanical, Click, LED Light, Plastic, Button Press, Single | ab33e364-877b-4add-bcef-7ae44f0b6aea | `nato` | kleiner Klick bei Schutzkappe, Platzhaltern, Stecker und Prüflampen |
 | `kuvert1` | Paper, Friction, Envelope, Slide | a5da9fbb-5b96-4968-8ac5-f7c76c9dfc0a | `nato` | Packung schiebt sich ins Bild |
 | `licht1` | Mechanical, Switch, Designed, Spotlight, Dramatic, Switch On 01 | f882ab80-c5f3-4f1a-8c9c-8cae036f20d7 | `zeichen` | weicher Lichtschlag bei Funken, Lichtwisch und Marke 8 m |
 | `musik` | Displaced – Robert Ruth (Stereo-Fassung, dieselbe Aufnahme wie `wirecard/sfx/epidemic/music_displaced.48k.wav`) | 4eaa39c5-a9ed-3474-9d32-8a614fa5ecf9 | `ohnesteuern` | Musik |
@@ -122,7 +132,8 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, vor dem Auswe
 | Zeit (s) | Bild | Dateien | Pegel (dB) |
 |---|---|---|---|
 | 0,00 | F2-Rakete zündet hinten und faucht aus dem Bild | `batterie3` `flamme1` `rstart2` `rflug1` `fontaene4` `rflug3` | +0.5 |
-| 1,40 | … zerlegt sich über der Gasse | `fernknall2` `fizz1` | -4.5 |
+| 1,40 | Glühendes Flöckchen trifft die Schutzkappe und zerstiebt | `klick2` `flackern1` | -9.0 |
+| 1,66 | … zerlegt sich über der Gasse | `fernknall2` `fizz1` | -4.5 |
 | 3,04 | Lichtwisch über das Zeichen | `licht1` `glas1` | -19.6 |
 | 3,12 | Zündschnur sprüht | `schnur2` `flackern1` | -16.0 |
 | 4,12 | Lichtwisch über das Zeichen | `licht1` `glas1` | -19.6 |
@@ -136,8 +147,8 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, vor dem Auswe
 | 9,55 | Funke setzt auf, Lichtkreis | `licht1` `flackern1` `glas1` | -13.5 |
 | 9,86 | Funke setzt auf, Lichtkreis | `licht1` `flackern1` `glas1` | -13.5 |
 | 10,16 | Funke setzt auf, Lichtkreis | `licht1` `flackern1` `glas1` | -13.5 |
-| 10,31 | Sturz zum Platz: Fahrtwind | `hoehenwind1` `fahrt3` `whoosh` | -8.0 |
 | 10,46 | Funke setzt auf, Lichtkreis | `licht1` `flackern1` `glas1` | -13.5 |
+| 10,63 | Sturz zum Platz: Fahrtwind | `hoehenwind1` `fahrt3` `whoosh` | -7.0 |
 | 11,30 | Funke setzt auf, Lichtkreis | `licht1` `flackern1` `glas1` | -13.5 |
 | 11,32 | Zündschnur sprüht | `schnur2` `flackern1` | -16.5 |
 | 15,26 | Batterieschuss auf die Ziffer | `batterie3` `moerser1` `rstart2` | -0.8 |
@@ -155,17 +166,17 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, vor dem Auswe
 | 21,04 | … Bombette zerlegt sich über dem Platz | `gross2` `fizz1` | -12.0 |
 | 22,50 | Platzhalter erlischt | `klick2` `spotaus` | -16.3 |
 | 23,86 | Platzhalter erlischt | `klick2` `spotaus` | -16.3 |
-| 25,30 | Absperrband schwingt heran | `stoff1` `band1` | -12.0 |
-| 25,46 | Absperrband klatscht an | `karton3` `stoff2` | -7.0 |
-| 25,63 | Absperrband strafft sich | `stoff2` `band2` `karton4` | -8.0 |
-| 26,23 | Kamera schwingt zur nächsten Station (dezent) | `hoehenwind1` `fahrt3` `whoosh` | -13.0 |
+| 24,82 | Absperrband schwingt heran | `stoff1` `band1` | -12.0 |
+| 24,98 | Absperrband klatscht an | `karton3` `stoff2` | -7.0 |
+| 25,15 | Absperrband strafft sich | `stoff2` `band2` `karton4` | -8.0 |
 | 26,38 | Bodenkreisel zischt um die Packung | `kreisel1` `fontaene4` | -10.0 |
+| 26,39 | Kamera schwingt zur nächsten Station (dezent) | `hoehenwind1` `fahrt3` `whoosh` | -13.0 |
 | 27,26 | Kreisel dicht vor der Linse | `kreisel1` `rflug2` | -6.0 |
 | 29,80 | Kreisel dicht vor der Linse | `kreisel1` `rflug2` | -6.2 |
+| 30,71 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -18.0 |
 | 30,79 | Kreisel springt über die Kamera | `batterie2` `rstart2` `kreisel1` `rflug2` | -4.0 |
 | 31,63 | Kreisel schlägt auf | `karton3` `flackern1` | -9.0 |
-| 31,66 | Blase „Folgen“ erscheint (sehr leise) | `pop` | -18.0 |
-| 31,91 | Kamera schwingt zur nächsten Station (dezent) | `hoehenwind1` `fahrt3` `whoosh` | -13.8 |
+| 31,66 | Kamera schwingt zur nächsten Station (dezent) | `hoehenwind1` `fahrt3` `whoosh` | -13.8 |
 | 32,05 | Kreisel verglüht | `schnuraus1` | -15.0 |
 | 34,23 | Knallerkette hinten auf dem Platz | `kette1` `kette2` | -8.0 |
 | 35,39 | Zündkabel rastet ein | `stecker1` `klick2` `karton3` | -8.0 |
@@ -179,7 +190,7 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, vor dem Auswe
 | 39,48 | Stoff gleitet nach unten weg | `tuchgriff1` `decke1` | -9.0 |
 | 40,42 | Karton stößt an den Anschlag | `karton1` `schlag2` `aufbau1` | -6.0 |
 | 42,00 | Lichtwisch über das Zeichen | `licht1` `glas1` | -21.0 |
-| 44,18 | … es glimmt im Karton | `schnur2` `kette1` | -14.0 |
+| 43,22 | … es glimmt im Karton | `schnur2` `kette1` | -14.0 |
 | 44,70 | Dumpfer Schlag im Karton, er springt hoch | `batterie1` `bumm1` `karton1` `karton4` `gasstoss1` | +0.0 |
 | 44,70 | Zeitlupe: Pappe ächzt | `karton2` `band2` `rauch1` | -13.0 |
 | 45,10 | … gedämpfter Schlag in Zeitlupe | `batterie3` `karton3` | -10.3 |
@@ -187,18 +198,18 @@ Pegel = lautestes 50-ms-Stück gegen das laute Zehntel der Stimme, vor dem Auswe
 | 45,88 | … gedämpfter Schlag in Zeitlupe | `batterie3` `karton3` | -10.8 |
 | 46,61 | Karton landet auf den Rollen | `karton1` `aufbau1` `schlag1` `karton4` | -5.0 |
 | 46,74 | Rauchkringel pufft aus dem Griffloch | `gasstoss1` `rauch2` | -12.0 |
-| 47,85 | Kamera fliegt zurück in die Gasse | `hoehenwind1` `fahrt3` `whoosh` | -10.0 |
+| 47,92 | Kamera fliegt zurück in die Gasse | `hoehenwind1` `fahrt3` `whoosh` | -10.0 |
 | 48,75 | Zündschnur sprüht | `schnur2` `flackern1` | -15.6 |
 | 51,15 | Vulkan bricht aus | `batterie1` `gross1` `flamme1` `fontaene4` | +1.0 |
 | 51,15 | Fontäne rauscht und knistert | `fontaene4` `fontaene3` `rflug3` | -4.5 |
-| 51,44 | Schau am Skyline Tower, fern | `fernknall1` | -15.7 |
 | 51,53 | Druck wirft uns acht Meter zurück | `hoehenwind1` `whoosh` | -6.0 |
+| 51,55 | Schau am Skyline Tower, fern | `fernknall1` | -15.7 |
 | 52,06 | Marke 8 m leuchtet auf | `licht1` `glas1` | -13.0 |
-| 52,12 | Schau am Skyline Tower, fern | `fernknall2` | -15.7 |
-| 52,36 | Krone am Skyline Tower, fern | `fernknall3` | -10.0 |
-| 52,91 | Schau am Skyline Tower, fern | `gross1` | -15.7 |
+| 52,23 | Schau am Skyline Tower, fern | `fernknall2` | -15.7 |
+| 52,64 | Krone am Skyline Tower, fern | `fernknall3` | -10.0 |
+| 52,86 | Schau am Skyline Tower, fern | `gross1` | -15.3 |
 | 53,15 | Packung schiebt sich ins Bild | `kuvert1` `decke1` | -15.0 |
 | 54,00 | Schau am Skyline Tower, fern | `fernknall2` | -16.8 |
 | 55,97 | Fontäne geht aus | `schnuraus1` | -14.0 |
-| 56,61 | Zündschnur der hinteren Rakete glimmt bis zur Naht | `schnur2` `schnur1` | -9.5 |
+| 56,06 | Zündschnur der hinteren Rakete glimmt bis zur Naht | `schnur2` `schnur1` | -9.5 |
 <!-- Plan Ende -->
