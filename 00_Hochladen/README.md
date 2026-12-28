@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="000000_USA_bombardieren_Kuba/Thumbnail_kuba.png" width="90"> | [**Die USA haben Kuba bombardiert (Nachricht vom 28.12.2026)**](000000_USA_bombardieren_Kuba) | bereit |
 | <img src="00000_Resturlaub/Thumbnail_resturlaub.png" width="90"> | [**Silvester will dir deinen Resturlaub klauen**](00000_Resturlaub) | bereit |
 | <img src="0000_Sechs_Zeichen_Teil_2/Thumbnail_zeichen3.png" width="90"> | [**Kennst du alle 6 Zeichen? Teil 2 (Panzer, Reh, Hubschrauber)**](0000_Sechs_Zeichen_Teil_2) | bereit |
 | <img src="000_Zeichen_am_Auto/Thumbnail_autozeichen.png" width="90"> | [**Kennst du alle 6 Zeichen an deinem Auto?**](000_Zeichen_am_Auto) | bereit |
