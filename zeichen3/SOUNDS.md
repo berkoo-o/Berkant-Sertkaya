@@ -10,11 +10,23 @@ Stand: 27.12.2026, neu gemischt für die umgebaute Kamera und Action (`UMBAU.md`
 
 **Das A bleibt unbeantwortet:** Beim A erklingen weder ein Ton noch ein Lichtschlag, nur der Laster selbst ist zu hören. Nichts deutet auf die Ladung hin. Kein Aufprall und kein Reifenquietschen beim Reh.
 
-**Musik:** „Displaced“ (Robert Ruth, 110 BPM), benutzt wird die Stereo-Fassung `ohnesteuern/sfx/musik.48k.wav`, inhaltsgleich mit `gruene/sfx/music_displaced.48k.wav` (Mono). Takte ab 0 gezählt: 24 bis 29 mit Bassschlag ab dem ersten Bild, 20 bis 23 ohne Schlag im Nebel (13,09 s), 40 auf „das A“ (21,82 s), 21 als Atempause (24,0 s), 42 bis 44 ab 26,18 s, 21 und 22 ohne Schlag beim Reh (32,73 s), 47 bis 52 mit Schlag ab der Baustelle (37,09 s), 21 bis 23 ohne Schlag ab der Schlussfrage (50,18 s). 23 auf 24 läuft im Original genauso weiter. Sub-Bass 8 dB abgesenkt, über 250 Hz 22 dB unter der Stimme, Ausweichen bis 5 dB.
+**Musik seit dem 28.12.2026: „Last Level Pt. 2“ (Heyson)**, vom Nutzer gewählt (Wunsch „mehr Action“, Fassung A), Mischung `mix_zeichen3_music_lastlevel.flac`, Einzelheiten im Abschnitt mit den drei Stücken. **Vorher:** „Displaced“ (Robert Ruth, 110 BPM), benutzt wird die Stereo-Fassung `ohnesteuern/sfx/musik.48k.wav`, inhaltsgleich mit `gruene/sfx/music_displaced.48k.wav` (Mono). Takte ab 0 gezählt: 24 bis 29 mit Bassschlag ab dem ersten Bild, 20 bis 23 ohne Schlag im Nebel (13,09 s), 40 auf „das A“ (21,82 s), 21 als Atempause (24,0 s), 42 bis 44 ab 26,18 s, 21 und 22 ohne Schlag beim Reh (32,73 s), 47 bis 52 mit Schlag ab der Baustelle (37,09 s), 21 bis 23 ohne Schlag ab der Schlussfrage (50,18 s). 23 auf 24 läuft im Original genauso weiter. Sub-Bass 8 dB abgesenkt, über 250 Hz 22 dB unter der Stimme, Ausweichen bis 5 dB.
 
 **Stimme und Mischung:** Tempo und Pausen der Stimme sind unverändert. Bearbeitet ist nur der Klang: dieselbe leichte Entzerrung wie in Teil 1, und die lautesten 1,5 % der Spitzen (vor allem „An der Baustelle“) sind um bis zu 3,2 dB zurückgenommen, damit der Begrenzer dort nicht pumpt. Die Geräusche weichen der Stimme im Sprachband (500 bis 4000 Hz) Wort für Wort aus: im ersten Satz auf 7 dB Abstand, solange der Panzer nah ist auf 8,5 dB, in den kurzen Augenblicken aus `AKTION` auf 6 bis 9,5 dB (bei der Wasserwand auf 4,5 dB), sonst auf 11 dB. Vor einer Pause endet das Ausweichen mit dem letzten hörbaren Laut des Wortes, damit Wasserwand, Schotter und Schwall sofort voll da sind. Lässt das Ausweichen nach einem Wort nach, wird ein Klang erst dann voll hörbar; sein Höhepunkt kann dadurch in der Summe etwas nach dem Bild liegen, die Aufnahme selbst sitzt genau. Das misst `-v` unter „Klang für Klang“.
 
 **Alle Geräusche stammen aus der Bibliothek von Epidemic Sound (Abo des Nutzers), keines ist selbst synthetisiert.** Eine Angabe zu KI-Klängen liefert die Schnittstelle nicht. Gestaltete Klänge der Bibliothek sind `licht1`, `schein4`, `pop` und `whoosh`, vermutlich auch `wasser2`, `beben1` und `stahlbeben1`. Die Dateien liegen nur lokal in `<ordner>/sfx/<name>.48k.wav` und kommen nicht ins Repository. Neu laden: `node kit/epidemic.mjs get <ID> <ordner>`, dann mit ffmpeg nach 48 kHz Stereo wandeln.
+
+## Musik mit mehr Action (28.12.2026, drei Fassungen zur Auswahl)
+
+Auf den Wunsch „mehr Action“ gibt es das Video zusätzlich mit drei anderen Stücken von Epidemic Sound, alle dort als „NO_VOCALS“ geführt. Stimme und Geräusche sind gleich geblieben, die Takte zählen ab 0 der Aufnahme. Ausgewählt und geprüft wurde nur nach Messwerten, **gehört hat die Mischungen noch niemand**. Die bisherige Fassung mit „Displaced“ bleibt in `mix_zeichen3_music.flac`.
+
+| Name | Stück | ID | Takte im Film | Mischbefehl (aus dem Projektordner) |
+|---|---|---|---|---|
+| `lastlevel` | „Last Level Pt. 2“, Heyson, 115 BPM, schwerer Electro | c7e81fe9-d904-47e4-8433-cc55798a29ec | 27: 28–33, 52–53, 76–82, 56, 73–74, 44–49, 25–27 | `python zeichen3/audio_zeichen3.py --musik=lastlevel` |
+| `padlock` | „Padlock“, Taelimb, 175 BPM (laut Epidemic 176), Drum and Bass | 0f2b5a94-e729-4df4-aefb-3aff8333cf20 | 41: 48–55, 112–115, 142–143, 80–86, 124–127, 46–47, 96–99, 104–108, 43–47 | `python zeichen3/audio_zeichen3.py --musik=padlock` |
+| `taint` | „Taint“, Hampus Naeselius, 140 BPM, Action-Trailer | be59f33e-84cf-4dc9-a856-598c7db4dd6c | 33: 80–86, 64–67, 88–92, 40–42, 72–73, 47, 104–108, 110–113, 78–79 | `python zeichen3/audio_zeichen3.py --musik=taint` |
+
+Ausgabe ist jeweils `mix_zeichen3_music_<name>.flac` (2.722.909 Samples, −14 LUFS, −1,9 dBTP), die Tabellen stehen in `musik/<name>.py`. Die Aufnahmen liegen nur lokal in `sfx/kandidaten/elektro/` und `sfx/kandidaten/trailer/`; neu laden mit `node kit/epidemic.mjs music <ID> <ordner>`, für „Taint“ zusätzlich die Einzelspur mit `… music <ID> zeichen3/sfx/kandidaten/trailer/schlagzeug DRUMS`.
 
 ## Quellen
 

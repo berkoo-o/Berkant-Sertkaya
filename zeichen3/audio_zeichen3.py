@@ -1,17 +1,21 @@
 # Ton „Kennst du alle 6 Zeichen?“, zweite Nachtfahrt (Regen, Nebel, Wald, Baustelle, Hubschrauber): nahtlose Schleife in Stereo (26 Takte bei 110 BPM = 56,727 s)
 #   python audio_zeichen3.py [-v] [--ereignisse datei.json]   → mix_zeichen3_music.flac (mit Musik) und mix_zeichen3_nomusic.flac (nur Stimme und Geräusche)
+#   --musik=<name> nimmt statt „Displaced“ das Stück aus der Tabelle musik/<name>.py und schreibt nur mix_zeichen3_music_<name>.flac; mix_zeichen3_music.flac, mix_zeichen3_nomusic.flac und SOUNDS.md bleiben dabei unberührt. Ohne den Schalter kommt bitgleich die alte Mischung heraus.
 #   --ziel <ordner> legt die Mischungen woanders ab (Probelauf, SOUNDS.md bleibt dann unberührt)
 #   --liste zeigt nur, welche Bewegung welchen Klang bekommt (wenige Sekunden, mischt nichts)
 #   -v druckt Prüfwerte und Ablaufplan und schreibt den Ablaufplan in SOUNDS.md (zwischen die beiden Plan-Marken)
 # Alle Zeiten kommen aus dem Film: ereignisse.json = window.EREIGNISSE von video.html ([{station, t, bis, nah, art, x, staerke}], station = Nummer ab 1), nah = Augenblick größter Nähe. Fehlt die Datei, bricht das Skript ab, statt alte Zeiten zu spielen.
 # WOERTER ordnet jeder Meldung eine Klangart zu. „stumm“ = bewusst ohne eigenen Klang (liegt im Bett oder steckt schon in einem anderen Klang). Unbekanntes bleibt stumm und wird gemeldet. ZUSATZ = das Wenige, was der Film nicht meldet. AUS = {…} schaltet einzelne Klangarten ab.
 # Alles liegt auf einem Ringpuffer: Was am Ende ausklingt, klingt am Anfang weiter. Aufbau, Ausweichen und Lautheit wie in ../autozeichen/audio_autozeichen.py. Quellen: SOUNDS.md.
-import sys, os, re, json, glob, subprocess, tempfile, numpy as np
+import sys, os, re, json, runpy, glob, subprocess, tempfile, numpy as np
 from scipy.io import wavfile
 from scipy.interpolate import PchipInterpolator
 from scipy.signal import butter, sosfiltfilt, sosfilt, resample
 from scipy.ndimage import minimum_filter1d
 D = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(D); TMP = tempfile.gettempdir(); SCH = '-v' in sys.argv; EDAT = sys.argv[sys.argv.index('--ereignisse') + 1] if '--ereignisse' in sys.argv else f'{D}/ereignisse.json'; ZIEL = sys.argv[sys.argv.index('--ziel') + 1] if '--ziel' in sys.argv else D
+MUSIK = next((a[8:] for a in sys.argv if a.startswith('--musik=')), None); ANDERE = sorted(os.path.basename(f)[:-3] for f in glob.glob(f'{D}/musik/*.py'))          # anderes Stück, siehe andere_musik()
+if MUSIK is not None and MUSIK not in ANDERE or '--musik' in sys.argv: sys.exit(f'--musik=<name>: Tabelle musik/<name>.py fehlt, vorhanden sind {", ".join(ANDERE) or "keine"}')
+SPUR = {'music': f'music_{MUSIK}' if MUSIK else 'music', 'nomusic': 'nomusic'}          # Dateinamen der beiden Mischungen
 Q = {os.path.basename(f)[:-8]: f for o in ('nato', 'ohnesteuern', 'autozeichen', 'zeichen', 'zeichen3') for f in glob.glob(f'{W}/{o}/sfx/*.48k.wav')}          # eigene Aufnahmen gehen vor
 Q['beben1'] = f'{W}/nato/sfx/beben1.48k.wav'          # gibt es zweimal: gemeint ist das lange Grollen aus nato, nicht der kurze Riss aus ohnesteuern
 AUS = set()          # z. B. {'blinker', 'folgen'}: diese Klangarten bleiben stumm
@@ -325,10 +329,35 @@ ve = rund(lambda q: lp(np.abs(q).mean(1), 4), vo); ve = np.clip(ve / ve.max() * 
 # ==== Musik „Displaced“, taktgenau aus der Aufnahme gesetzt (Takte ab 0, Viertaktgruppen bleiben erhalten) ====
 # 24–29 mit Bassschlag ab dem ersten Bild · 20–23 ohne Schlag im Nebel (13,09 s) · 40 setzt genau auf „das A“ ein (21,82 s) · 21 ohne Schlag bei „Das verrate ich dir nicht“ (24,0 s) · 42–44 ab 26,18 s, sobald die Räder hinter uns sind · 21–22 ohne Schlag ab dem Bremsen vor dem Reh (32,73 s)
 # 47–52 wieder mit Schlag ab „An der Baustelle“ (37,09 s) · 21–23 ohne Schlag ab der Schlussfrage (50,18 s) · 23 → 24 läuft im Original genauso weiter: Der Schlag setzt an der Naht mit dem ersten Bild ein
-mu = s('musik'); FOLGE = [24, 25, 26, 27, 28, 29, 20, 21, 22, 23, 40, 21, 42, 43, 44, 21, 22, 47, 48, 49, 50, 51, 52, 21, 22, 23]; assert len(FOLGE) == TAKTE; X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * TAKT * SR); mus = np.zeros((N, 2))
-for i, m in enumerate(FOLGE):
-    a, b = tk(i), tk(i + 1) if i < TAKTE - 1 else N; mus[a:b] = mu[tk(m):tk(m) + b - a]; nx = FOLGE[(i + 1) % TAKTE]
-    if nx != m + 1: mus[b - X:b] = mus[b - X:b] * np.cos(ko) + mu[tk(nx) - X:tk(nx)] * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
+def andere_musik():
+    """Setzt das Stück aus musik/<name>.py (STUECK) auf den Ring. Folge = Takte der Aufnahme ab 0, sie füllen die 56,727 s genau; dafür läuft die Aufnahme minimal schneller oder langsamer.
+    Aufeinanderfolgende Takte bleiben ungeschnitten, auch über die Naht. An jedem Schnitt wird kurz vor der Eins überblendet, damit der erste Schlag ganz bleibt."""
+    d = dict(titel='', stimme_db=-22., tief=.6, mitten_db=0., ausweichen=.42, blende=.045, vorlauf=.006, weich={}, verlauf=[]); neu = runpy.run_path(f'{D}/musik/{MUSIK}.py')['STUECK']; d.update(neu); F = d['folge']; n = len(F); P = d['pegel']
+    fremd = set(neu) - set('titel kuenstler id datei bpm eins folge pegel stimme_db tief mitten_db ausweichen blende vorlauf weich verlauf'.split())
+    if fremd or len(P) != n: sys.exit(f'musik/{MUSIK}.py: unbekannt {sorted(fremd)}' if fremd else f'musik/{MUSIK}.py: {n} Takte, aber {len(P)} Pegel')
+    quelle = 240 / d['bpm']; film = L / n; R = round(SR * quelle / film); dehnung = (film / quelle - 1) * 100
+    if abs(dehnung) > 2: sys.exit(f'musik/{MUSIK}.py: {n} Takte bräuchten {dehnung:+.1f} % Dehnung, höchstens 2 % sind unauffällig')
+    p = f"{W}/{d['datei']}"
+    if not os.path.exists(p): sys.exit(f"Musik fehlt: {d['datei']} (laden mit node kit/epidemic.mjs music {d['id']} <ordner>)")
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-af', f'aresample={SR}:resampler=soxr:precision=28,asetrate={R},aresample={SR}:resampler=soxr:precision=28', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, 2)
+    ort = lambda m: int(round((d['eins'] + m * quelle) * SR * SR / R)); tf = lambda i: round(i * film * SR); V_ = int(d['vorlauf'] * SR); aus = np.zeros((N, 2)); neu_ = [i for i in range(n) if F[i] != F[i - 1] + 1]          # neu_: Filmtakte, vor denen geschnitten wird
+    if not neu_: sys.exit(f'musik/{MUSIK}.py: Die Folge braucht mindestens einen Schnitt')
+    blende = lambda i: int(d['weich'].get(i, d['blende']) * SR)
+    for j, i in enumerate(neu_):          # ein ungeschnittenes Stück je Durchlauf, es darf über die Naht reichen
+        e = neu_[(j + 1) % len(neu_)]; l_ = (tf(e) - tf(i)) % N or N; h, h2 = blende(i), blende(e); a = ort(F[i]) - V_ - h; g = np.arange(a, a + h + l_); q = np.zeros((len(g), 2)); da = (g >= 0) & (g < len(x)); q[da] = x[g[da]]
+        q[:h] *= np.sin(np.linspace(0, np.pi / 2, h))[:, None]; q[-h2:] *= np.cos(np.linspace(0, np.pi / 2, h2))[:, None]; ring(aus, q, (tf(i) - V_ - h) / SR)
+    zt, zp = np.array([v for i in range(n) for v in (i * film + .02, (i + 1) * film - .12)]), np.repeat(np.array(P, float), 2); kurve_ = np.interp(tt, zt, zp, period=L)          # Pegel je Filmtakt, Wechsel in den letzten 0,12 s vor der Eins
+    if d['verlauf']: a_, b_ = zip(*sorted(d['verlauf'])); kurve_ = kurve_ + np.interp(tt, a_, b_, period=L)          # zusätzlich freie Punkte (Sekunde im Film, dB)
+    aus *= lin(kurve_)[:, None]
+    if d['mitten_db']: aus += (lin(d['mitten_db']) - 1) * rund(lambda q: band(q, 700, 3200), aus)          # Platz für die Stimme
+    print(f"Musik „{d['titel']}“: {n} Takte zu {film:.4f} s, {dehnung:+.2f} % Dauer, Schnitte vor den Filmtakten {neu_}"); return aus, F, tf, d
+if MUSIK: mus, FOLGE, tk, STUECK = andere_musik(); X = int(STUECK['blende'] * SR); TIEF, MDB = STUECK['tief'], STUECK['stimme_db']; mduck = rund(lambda q: lp(q, 3), 1 - STUECK['ausweichen'] * ve)[:, None]
+else:
+    TIEF, MDB, mduck = .6, -22, duck
+    mu = s('musik'); FOLGE = [24, 25, 26, 27, 28, 29, 20, 21, 22, 23, 40, 21, 42, 43, 44, 21, 22, 47, 48, 49, 50, 51, 52, 21, 22, 23]; assert len(FOLGE) == TAKTE; X = int(.045 * SR); ko = np.linspace(0, np.pi / 2, X)[:, None]; tk = lambda i: round(i * TAKT * SR); mus = np.zeros((N, 2))
+    for i, m in enumerate(FOLGE):
+        a, b = tk(i), tk(i + 1) if i < TAKTE - 1 else N; mus[a:b] = mu[tk(m):tk(m) + b - a]; nx = FOLGE[(i + 1) % TAKTE]
+        if nx != m + 1: mus[b - X:b] = mus[b - X:b] * np.cos(ko) + mu[tk(nx) - X:tk(nx)] * np.sin(ko)          # Schnitt genau auf der Eins, 45 ms davor überblendet
 
 # ==== Mischung auf dem Ring ====
 SP = (500, 4000); fx = np.tanh(fx / .62) * .62          # sanft gesättigt, damit einzelne Spitzen den Begrenzer nicht auf die Stimme drücken
@@ -358,11 +387,12 @@ def kurve():
 for _ in range(12):
     g = kurve(); q = lambda e: np.interp(np.arange(N), np.arange(len(tm)) * 48, 10 ** (g * e / 20))[:, None]; ku, km, ko_ = q(.45 * (1 - an[:, 0])), q(1.), q(.60 - .3 * an[:, 0]); z = SU * ku + SM * km + SO * ko_ + SBT; zq = (z ** 2).mean(1); ab = 10 * np.log10(VQ / np.array([zq[i].mean() + 1e-15 for i in IX])); fehlt = SOLL - ab; GW = np.clip(GW - np.where(fehlt > -.3, (fehlt + .4) * 1.15, np.where(fehlt < -1.5, .6 * (fehlt + 1.), 0.)), -26, 0)
 fxn = u * ku + m * km + o * ko_ + bett
-msh = mus - .6 * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0)          # Sub-Bass 8 dB abgesenkt
-m_hi = np.sqrt(np.mean((hoch(msh) * duck) ** 2)); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * duck * v_hi / m_hi * 10 ** (-22 / 20)          # Anteil über 250 Hz 22 dB unter der Stimme
+msh = mus - TIEF * rund(lambda q: lp(q, 120), mus); h4 = butter(4, 250, 'high', fs=SR, output='sos'); hoch = lambda x: sosfilt(h4, x, axis=0)          # Sub-Bass 8 dB abgesenkt
+m_hi = np.sqrt(np.mean((hoch(msh) * mduck) ** 2)); v_hi = np.sqrt(np.mean(hoch(vo)[np.abs(vo).max(1) > .004] ** 2)); mus = msh * mduck * v_hi / m_hi * 10 ** (MDB / 20)          # Anteil über 250 Hz 22 dB unter der Stimme
 G = 8.7; VL = 5 * SR          # Vor- und Nachlauf, bis Verdichter und Begrenzer eingeschwungen sind
-for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
-    tmp = f'{TMP}/zeichen3_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{ZIEL}/mix_zeichen3_{kind}.flac'
+NOM = next((f for f in (f'{ZIEL}/mix_zeichen3_nomusic.flac', f'{D}/mix_zeichen3_nomusic.flac') if os.path.exists(f)), None)          # mit --musik bleibt die Fassung ohne Musik, wie sie ist
+for kind, y in (('music', vo + mus + fxn), *(() if MUSIK else (('nomusic', vo + fxn),))):
+    tmp = f'{TMP}/zeichen3_{os.getpid()}_{kind}.wav'; y = np.concatenate([y[-VL:], y, y[:VL]]); wavfile.write(tmp, SR, (y / max(1, np.abs(y).max() / .97)).astype(np.float32)); ziel = f'{ZIEL}/mix_zeichen3_{SPUR[kind]}.flac'
     pre = 'asplit[a][b];[b]highpass=f=200:p=2[c];[a][c]sidechaincompress=threshold=-20dB:ratio=2.2:attack=8:release=150:makeup=1'          # der Verdichter hört nur über 200 Hz zu, damit tiefe Schläge die Stimme nicht wegdrücken
     kette = lambda: f'{pre},volume={G:.2f}dB,aresample=192000,alimiter=limit=0.80:level=false:attack=3:release=60:latency=1,aresample={SR},atrim=start_sample={VL}:end_sample={VL + N},asetpts=PTS-STARTPTS'
     for _ in range(6):                                      # Lautheit −14 LUFS einmessen (nur der Umlauf selbst)
@@ -374,7 +404,7 @@ for kind, y in (('music', vo + mus + fxn), ('nomusic', vo + fxn)):
 # ==== Prüfung ====
 if SCH:
     KL = lambda t: f'{t:.2f}'.replace('.', ','); sp = lambda x: rund(lambda q: rms(band(q, *SP), .05)[:, None], x)[::480, 0]; a, f_, u = sp(vo), sp(fxn), sp(mus); ref = np.percentile(a, 90); breit = rund(lambda q: rms(band(q, 200, 8000), .05)[:, None], fxn)[::480, 0] / VREF
-    fertig = {k: s(f'{ZIEL}/mix_zeichen3_{k}.flac') for k in ('music', 'nomusic')}; print(sum(not e['zusatz'] for e in EV), 'Ereignisse aus dem Film,', sum(e['zusatz'] for e in EV), 'Zusatz,', len(GUT), 'gespielt; Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N)
+    fertig = {'music': s(f"{ZIEL}/mix_zeichen3_{SPUR['music']}.flac"), 'nomusic': s(NOM if MUSIK and NOM else f'{ZIEL}/mix_zeichen3_nomusic.flac')}; print(sum(not e['zusatz'] for e in EV), 'Ereignisse aus dem Film,', sum(e['zusatz'] for e in EV), 'Zusatz,', len(GUT), 'gespielt; Länge', {k: len(v) for k, v in fertig.items()}, 'Soll', N)
     # 1. Sitz der Schläge: steilster Anstieg der Geräuschspur im Umkreis von 90 ms, dazu die Laufzeit der Mischkette
     q = lp(vo + fxn, 6000).mean(1); c = lp(fertig['nomusic'], 6000).mean(1); i = np.arange(int(18 * SR), int(20 * SR)); vers = max(range(-480, 481, 4), key=lambda k: float(q[i] @ c[i + k])); print('Mischkette verschiebt um', round(vers / SR * 1000, 2), 'ms')
     e = np.log(rms(T3(hp(fx, 90)), .004)[N - SR:2 * N + SR] + 1e-4); FEHL = []; print('Sitz der Schläge (ms neben dem Bild, Sprung in dB je 10 ms):')
@@ -398,12 +428,12 @@ if SCH:
     print('Lauteste Stellen der Geräusche (dB gegen das laute Zehntel der Stimme):', ', '.join(f'{KL(t)} s {v:+.1f}' for t, v in top)); print('Geräusche je Sekunde (lautestes 50-ms-Stück):', ' '.join(f'{j}:{dB(breit[j * 100:(j + 1) * 100].max()):.0f}' for j in range(int(L)))); print('Stärkste Ausweichbewegung im Sprachband:', round(float(g.min()), 1), 'dB; Bett allein (Median, 200–8000 Hz):', round(float(np.median(dB(rms(band(bett, 200, 8000), .05)[::480] / VREF))), 1), 'dB')
     q = np.where(breit > lin(-14))[0]; print('Erstes deutliches Geräusch (über −14 dB) bei', KL(q[0] / 100), 's; Geräusche in den ersten zwei Sekunden im Mittel', round(float(dB(np.sqrt((breit[:200] ** 2).mean()))), 1), 'dB')
     print('Fahrt der Kamera (m/s je 4 s):', ' '.join(f'{ve_[int(i * 4 * SR)]:.1f}' for i in range(15))); print('Musik über 250 Hz gegen Stimme:', round(20 * np.log10(np.sqrt(np.mean(hoch(mus) ** 2)) / v_hi), 1), 'dB'); v = lambda x: rms(band(x, 200, 8000), .05)[::480]; q = dB(v(fertig['music']) / v(vo + mus + fxn)); on = a > ref * .3; print(f'Mischkette senkt laute Stellen höchstens um {np.percentile(q[on], 50) - q[on].min():.1f} dB ab, bei {KL(np.where(on)[0][np.argmin(q[on])] / 100)} s')
-    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % TAKTE]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % TAKTE] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
+    print('Musik an den Schnitten (Glanz über 5 kHz um den Schnitt gegen sonst, dB):', ' '.join(f'{m}>{FOLGE[(i + 1) % len(FOLGE)]}: {dB(y_[max(0, k - 480):k + 480].max() / np.percentile(y_, 99)):.0f}' for y_ in (rms(hp(T3(mus), 5000), .002),) for i, m in enumerate(FOLGE) if FOLGE[(i + 1) % len(FOLGE)] != m + 1 for k in (N + tk(i + 1) - X // 2,)))
     # 4. Naht: Sprung zwischen letztem und erstem Wert gegen die üblichen Schritte, Glanz an der Naht, Pegel der letzten und ersten halben Sekunde je Spur
     for k, x in fertig.items(): st = np.abs(np.diff(np.concatenate([x[-4800:], x[:4800]]), axis=0)).max(1); y = rms(hp(np.concatenate([x[-9600:], x[:9600]]), 9000), .002); print(f'Naht {k}: Sprung {st[4799]:.5f}, üblich im Umkreis von 0,1 s Mittel {st.mean():.5f}, Höchstwert {st.max():.5f}; Glanz über 9 kHz an der Naht {dB(y[9500:9700].max()):.1f} dB, sonst höchstens {dB(np.r_[y[480:9400], y[9800:-480]].max()):.1f} dB')
     P = lambda x: ' '.join(f'{dB(np.sqrt((x[i:i + 4800] ** 2).mean()) / VREF):.0f}' for i in range(0, 24000, 4800))
     for n, x in (('Stimme', vo), ('Musik', mus), ('Geräusche', fxn), ('Bett', bett), ('fertig', fertig['music'])): print(f'  {n:10s} letzte 0,5 s: {P(x[-24000:])}  |  erste 0,5 s: {P(x[:24000])}  (dB je 0,1 s)')
     zeilen = [f'| {KL(z[0])} | {z[3]} | {z[1]} | {z[2]:+.1f} |' for z in sorted(PLAN, key=lambda z: z[0]) if z[3]]; f = f'{D}/SOUNDS.md'
-    if ZIEL == D and os.path.exists(f): q = open(f, encoding='utf-8').read(); m = re.search(r'(<!-- Plan Anfang -->\n).*?(<!-- Plan Ende -->)', q, re.S); m and open(f, 'w', encoding='utf-8', newline='\n').write(q[:m.end(1)] + '| Zeit (s) | Bild | Dateien | Pegel (dB) |\n|---|---|---|---|\n' + '\n'.join(zeilen) + '\n' + q[m.start(2):])
-    np.savez(f'{TMP}/zeichen3_spuren.npz', vo=vo.astype(np.float32), mus=mus.astype(np.float32), fx=fxn.astype(np.float32), roh=fx.astype(np.float32), bett=bett.astype(np.float32))
+    if ZIEL == D and not MUSIK and os.path.exists(f): q = open(f, encoding='utf-8').read(); m = re.search(r'(<!-- Plan Anfang -->\n).*?(<!-- Plan Ende -->)', q, re.S); m and open(f, 'w', encoding='utf-8', newline='\n').write(q[:m.end(1)] + '| Zeit (s) | Bild | Dateien | Pegel (dB) |\n|---|---|---|---|\n' + '\n'.join(zeilen) + '\n' + q[m.start(2):])
+    np.savez(f"{TMP}/zeichen3_spuren{'_' + MUSIK if MUSIK else ''}.npz", vo=vo.astype(np.float32), mus=mus.astype(np.float32), fx=fxn.astype(np.float32), roh=fx.astype(np.float32), bett=bett.astype(np.float32))
     json.dump([[z[0], z[3], z[2]] for z in sorted(PLAN, key=lambda z: z[0])], open(f'{TMP}/zeichen3_plan.json', 'w', encoding='utf-8'), ensure_ascii=False)
