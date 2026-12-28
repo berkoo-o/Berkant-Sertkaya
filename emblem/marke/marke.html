@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>function. – Marke</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Alle Fassungen der Marke aus einer Quelle: Wortkugel (emblem/marke/kugel/*.svg) und Slogan „Die Welt klar erklärt.“
+// marke.html?art=quer|hoch|profil|profil_tiktok|banner|youtube|thumb &b= &h= &farbe=rot|weiss|dunkel &grund=transparent|hell|dunkel|rot &schrift=outfit|sora|syne|bricolage-grotesque &gewicht=600
+const Q = new URLSearchParams(location.search), q = (k, d) => Q.get(k) ?? d, W = +q('b', 1600), H = +q('h', 600), c = document.getElementById('c'); c.width = W; c.height = H; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+const SCH = q('schrift', 'outfit'), GEW = q('gewicht', '600'), ART = q('art', 'quer'), RED = '#E01E2B', HELL = '#F4F2EE', INK = '#17191E';
+const f = new FontFace('Slogan', `url(schrift/${SCH}-latin-${GEW}-normal.woff2)`); await f.load(); document.fonts.add(f); await document.fonts.load('800 100px "Inter Tight"');
+const svg = async (n, farbe) => {const t = (await (await fetch(`kugel/${n}.svg`)).text()).replace(/currentColor/g, farbe).replace('<svg', '<svg width="2400" height="2400"'), i = new Image(); i.src = URL.createObjectURL(new Blob([t], {type: 'image/svg+xml'})); await i.decode(); return i;};
+const bild = async s => {const i = new Image(); i.src = s; await i.decode(); return i;};
+const LS = {outfit: -.016, sora: -.035, syne: -.01, 'bricolage-grotesque': -.02}[SCH] ?? -.015;
+const setz = (t, x, y, gr, col, an = 'left') => {g.save(); g.font = `${gr}px Slogan`; g.letterSpacing = `${gr * LS}px`; g.fillStyle = col; g.textAlign = an; g.fillText(t, x, y); g.restore();};
+const breit = (t, gr) => {g.save(); g.font = `${gr}px Slogan`; g.letterSpacing = `${gr * LS}px`; const m = g.measureText(t).width - gr * LS; g.restore(); return m;};
+const Z = ['Die Welt', 'klar erklärt.'], GR = {transparent: null, hell: HELL, dunkel: '#121417', rot: RED}, grund = GR[q('grund', 'transparent')]; if (grund) {g.fillStyle = grund; g.fillRect(0, 0, W, H);}
+const FA = {rot: [RED, INK], weiss: [HELL, HELL], dunkel: [RED, HELL]}[q('farbe', 'rot')];
+// Kugel links, Slogan zweizeilig daneben; k = Durchmesser der Kugel. Die Zeilen stehen so, dass Versalhöhe und Grundlinie um die Kugelmitte ausgewogen sind.
+const MASS = k => {const gr = k * .385, lz = gr * 1.05, ab = k * .17; return {gr, lz, ab, b: k + ab + Math.max(...Z.map(z => breit(z, gr)))};};
+const quer = async (cx, cy, k, [fk, fs], klein) => {const m = MASS(k), x = cx - m.b / 2, i = await svg(klein ? 'klein' : 'einfarbig', fk); g.drawImage(i, x, cy - k / 2, k, k); const cap = m.gr * .7, y1 = cy - (m.lz + cap) / 2 + cap; Z.forEach((z, j) => setz(z, x + k + m.ab, y1 + j * m.lz, m.gr, fs)); return m;};
+const hoch = async (cx, oben, k, [fk, fs]) => {const i = await svg('einfarbig', fk); g.drawImage(i, cx - k / 2, oben, k, k); let gr = k * .2; const t = Z.join(' '); gr *= k * 1.36 / breit(t, gr); setz(t, cx - breit(t, gr) / 2, oben + k + gr * 1.42, gr, fs); return oben + k + gr * 1.7;};
+const korn = a => {const n = document.createElement('canvas'); n.width = n.height = 256; const x = n.getContext('2d'), d = x.createImageData(256, 256); let s = 7; for (let i = 0; i < d.data.length; i += 4) {s = (s * 16807) % 2147483647; d.data[i + 3] = 255 * a * s / 2147483647;} x.putImageData(d, 0, 0); g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, W, H);};
+if (ART === 'quer') {const k = Math.min(H * .74, W * .84 / (MASS(1000).b / 1000)); await quer(W / 2, H / 2, k, FA);}
+if (ART === 'hoch') {const k = Math.min(W * .62, H * .7); await hoch(W / 2, (H - k * 1.27) / 2, k, FA);}
+if (ART === 'profil' || ART === 'profil_tiktok') g.drawImage(await svg(ART, ''), 0, 0, W, H);
+if (ART === 'banner' || ART === 'youtube') {
+  // Kanal-Banner: warmes Hellgrau, freigestellte 3D-Motive aus den Videos, Marke in der Mitte. Bei YouTube liegt alles Wichtige im sicheren Mittelfeld (1546 × 423 von 2560 × 1440).
+  const yt = ART === 'youtube', S = yt ? W / 2560 * .47 : H / 900, my = H / 2, oy = y => my + (y - 450) * S;
+  const r = g.createRadialGradient(W / 2, H * .46, 0, W / 2, H * .46, W * .62); r.addColorStop(0, '#F6F4F0'); r.addColorStop(1, '#DAD6CE'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+  const rand = i => {const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; const x = k.getContext('2d'); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, k.width, k.height).data; let a = 1e9, b = 1e9, e = -1, f = -1; for (let y = 0; y < k.height; y += 2) for (let z = 0; z < k.width; z += 2) if (d[(y * k.width + z) * 4 + 3] > 60) {a = Math.min(a, z); e = Math.max(e, z); b = Math.min(b, y); f = Math.max(f, y);} return [a, b, Math.min(k.width - a, e - a + 2), Math.min(k.height - b, f - b + 2)];};
+  const M = yt ? [['ordnungsruf', -1370, 440, 370], ['zeichen3', -960, 850, 370], ['autozeichen', -1420, 830, 170], ['nato_orbit', 960, 400, 290, 1], ['konto', 1400, 490, 420], ['zeichen', 1330, 850, 300], ['symbole', 850, 840, 250],
+      ['steuern_popup', -2250, 700, 480], ['urlaub2027', 2250, 700, 480]]
+    : [['ordnungsruf', -985, 450, 390], ['konto', 800, 490, 430], ['nato_orbit', 1160, 400, 300, 1], ['autozeichen', -1172, 835, 170], ['zeichen', 1085, 850, 335], ['zeichen3', -800, 850, 350], ['symbole', 700, 850, 270]];
+  for (const [n, dx, by, h, frei] of M) {const i = await bild(`../../thumbs/motive_modell/${n}.png`).catch(() => null); if (!i) {console.log('fehlt', n); continue;} const [x, y, w, hh] = rand(i), b = w * h * S / hh, cx = W / 2 + dx * S, yy = oy(by);
+    if (!frei) {g.save(); g.filter = `blur(${20 * S}px)`; g.fillStyle = 'rgba(40,35,30,.26)'; g.beginPath(); g.ellipse(cx, yy - 6 * S, b * .45, 22 * S, 0, 0, Math.PI * 2); g.fill(); g.restore();} g.drawImage(i, x, y, w, hh, cx - b / 2, yy - h * S, b, h * S);}
+  await quer(W / 2, my, (yt ? 330 : 300) * S, [RED, INK]); korn(.03);
+}
+if (ART === 'thumb') {
+  // Thumbnail: Standbild aus dem Video, randlos; Titel groß und weiß im 4:5-Bereich (y 285 bis 1635), Marke unten mittig.
+  const t = q('titel', 'Kennst|du alle 6?').split('|'), gr = +q('gr', 150); g.drawImage(await bild(q('still', 'still_panzer.jpg')), 0, 0, W, H);
+  const v = g.createLinearGradient(0, 0, 0, H); for (const [s, a] of [[0, .74], [.2, .6], [.44, 0], [.62, 0], [.8, .74], [1, .92]]) v.addColorStop(s, `rgba(6,13,40,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  g.font = `800 ${gr}px "Inter Tight"`; g.letterSpacing = `${-gr * .024}px`; g.wordSpacing = `${gr * .06}px`; g.fillStyle = '#fff'; t.forEach((z, i) => g.fillText(z, 76, 318 + gr * .76 + i * gr * .985)); g.letterSpacing = '0px'; g.wordSpacing = '0px';
+  await quer(W / 2, 1520, +q('k', 196), [HELL, HELL]);
+}
+window.ready = true;
+</script></body></html>

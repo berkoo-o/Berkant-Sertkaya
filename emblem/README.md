@@ -1,5 +1,7 @@
 # Emblem ohne Buchstaben (24.12.2026)
 
+**Gewählt am 28.12.2026: die „Wortkugel“** (aus `auswahl9/`, Nr. 2). „function“ steht in zwei Zeilen als Kugel, daneben der Slogan „Die Welt klar erklärt.“ in Outfit 600. Fertige Dateien in `marke/final/`, Bauanleitung im Kopf von `marke/marke.html` und `marke/bau.mjs`, Vektoren in `marke/kugel/` (`einfarbig.svg` groß, `klein.svg` für kleine Größen, `profil.svg`, `profil_tiktok.svg` mit Platz für den Plus-Knopf), gezeichnet mit `auswahl9/wort2/bau.py`. Alles darunter ist Archiv.
+
 **Aktueller Stand (achte Auswahl, 25.12.2026):** Zehn neue Logos, Nummern 64 bis 73, in `auswahl8/`: `Uebersicht.png`, `Kleidung.jpg` (T-Shirts aus Blender), `Profilbild_<Nr>.png` (1080 × 1080), `zeichen/Logo_<Nr>.svg` und `_durchsichtig.png` (einfarbig), `zeichen/Profilbild_<Nr>.svg`, `quellen/` (alle 18 Entwürfe, Bauskripte). Vorgabe des Nutzers: „passend für mich, nicht zu viel, nicht zu wenig“, also eine Idee, die man in einer Sekunde erkennt, rund 5 bis 14 Formen, kräftige frische Farben. Noten von drei KI-Testzuschauern ohne Erklärung (bleibt hängen, gern getragen, passt zum Kanal; Schnitt von 10):
 
 | Nr. | Name | Idee | Schnitt | Bekannte Schwäche |
