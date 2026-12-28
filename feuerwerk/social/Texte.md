@@ -4,7 +4,7 @@ TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschri
 
 Zeichen 3, die Angabe „NEM: 2,4 g“, bleibt im Video absichtlich unbeantwortet, damit die Zuschauer die Lösung in die Kommentare schreiben. Deshalb steht die Lösung nur ganz unten unter „Auflösung“ und in keinem anderen Text.
 
-Vor dem Hochladen am 29.12. prüfen: Die Fakten sind vom 27.12.2026. Bitte die Silvester-Seite der BAM noch einmal kurz ansehen, damit „Stand: 29.12.2026“ stimmt.
+Die BAM-Silvesterseite wurde am 28.12.2026 noch einmal geprüft, alle Aussagen stimmen weiter.
 
 ## TikTok
 
