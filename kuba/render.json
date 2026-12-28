@@ -1,0 +1,11 @@
+{
+ "page": "video.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 50,
+ "crf": 15,
+ "tabs": 6,
+ "upload": ["_mit_Musik"],
+ "title": "Die USA haben Kuba bombardiert",
+ "jobs": [{"name": "USA_bombardieren_Kuba", "query": "?fps=50&n=8", "frames": 2291, "audio": [{"file": "mix_kuba_music.flac", "suffix": "_mit_Musik"}]}]
+}

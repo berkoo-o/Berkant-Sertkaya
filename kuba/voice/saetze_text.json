@@ -1,0 +1,11 @@
+[["kuba", "Die USA haben Kuba bombardiert, nur hundertvierzig Kilometer vor Florida.", 1.0],
+ ["hafen", "In der Nacht auf Montag trafen F-fünfunddreißig-Kampfjets den Hafen von Havanna, nach US-Angaben mit zweiunddreißig Bomben.", 1.0],
+ ["trump", "Trump sagt, dort wurden Drohnen und Raketen gebaut, die die USA bedrohen könnten.", 0.6],
+ ["falsch", "Kubas Präsident nennt das falsch.", 0.3],
+ ["verletzt", "Er meldet einen Verletzten, auch Wohnhäuser sind beschädigt.", 1.0],
+ ["recht", "Frankreich spricht von einem Bruch des Völkerrechts, und auch die Bundesregierung hat Zweifel.", 1.0],
+ ["weitere", "Weitere Angriffe plant Trump nach eigenen Worten gerade nicht.", 0.4],
+ ["zurueck", "Schlägt Kuba aber zurück, droht er mit einem viel stärkeren Angriff.", 0.4],
+ ["armee", "Kubas Armee meldet volle Kampfbereitschaft.", 1.0],
+ ["frage", "Was glaubst du: Bleibt es bei diesem einen Angriff?", 1.2],
+ ["naht", "Sicher ist bisher nur eins:", 0.3]]
