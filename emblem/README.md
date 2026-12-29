@@ -6,7 +6,7 @@
 
 | Nr. | Name | Idee | Schwäche laut KI-Betrachtern |
 |---|---|---|---|
-| 74 | Der fünfte Strich (Empfehlung) | vier Schraffurstriche, ein kräftiger Zug fasst sie zusammen | wird als Strichliste gelesen; das Motiv ist bekannt, in den USA gibt es Strichlisten-Zeichen als angemeldete Marken auch für Kleidung |
+| 74 | Der fünfte Strich (Empfehlung) | vier Schraffurstriche, ein kräftiger Zug fasst sie zusammen | wird als Strichliste gelesen; das Motiv ist bekannt, laut einer Websuche gibt es in den USA Markenanmeldungen für ähnliche Strichlisten-Zeichen auf Kleidung (Suchtreffer bei trademarks.justia.com, der genaue Eintrag ließ sich von hier nicht nachprüfen) |
 | 75 | Der Durchbruch | ein Strich dreht eine Runde und bricht gerade durch sich selbst | nah am Häkchen im Kreis und am Ø, dafür klein am klarsten |
 | 76 | Zwei Richtungen | Schraffur, die mittendrin die Richtung wechselt | erinnert an einen Volleyball |
 
