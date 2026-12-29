@@ -2,6 +2,16 @@
 
 **Gewählt am 28.12.2026: die „Wortkugel“** (aus `auswahl9/`, Nr. 2). „function“ steht in zwei Zeilen als Kugel, daneben der Slogan „Die Welt klar erklärt.“ in Outfit 600. Fertige Dateien in `marke/final/`, Bauanleitung im Kopf von `marke/marke.html` und `marke/bau.mjs`, Vektoren in `marke/kugel/` (`einfarbig.svg` groß, `klein.svg` für kleine Größen, `profil.svg`, `profil_tiktok.svg` mit Platz für den Plus-Knopf), gezeichnet mit `auswahl9/wort2/bau.py`. Alles darunter ist Archiv.
 
+**Offen seit dem 29.12.2026: zehnte Auswahl, drei gezeichnete Logos (Nummern 74 bis 76), in `auswahl10/`.** Wunsch des Nutzers: „es soll 2d und keine Gegenstände oder Objekte - eine Zeichnung eine schraffur oder sonstiges etwas einfaches aber wiedererkennbares und ein Unikat“. Dateien: `Uebersicht.png`, `Profilbild_<Nr>.png`, `Logo_74_bewegt.mp4` (zeichnet sich selbst, 3,4 s, ohne Ton), `zeichen/` (Vektoren und durchsichtige PNG), `quellen/` (Bauskripte, verworfene Entwürfe). Die Wortkugel bleibt das offizielle Logo, bis der Nutzer sich entscheidet.
+
+| Nr. | Name | Idee | Schwäche laut KI-Betrachtern |
+|---|---|---|---|
+| 74 | Der fünfte Strich (Empfehlung) | vier Schraffurstriche, ein kräftiger Zug fasst sie zusammen | wird als Strichliste gelesen; das Motiv ist bekannt, in den USA gibt es Strichlisten-Zeichen als angemeldete Marken auch für Kleidung |
+| 75 | Der Durchbruch | ein Strich dreht eine Runde und bricht gerade durch sich selbst | nah am Häkchen im Kreis und am Ø, dafür klein am klarsten |
+| 76 | Zwei Richtungen | Schraffur, die mittendrin die Richtung wechselt | erinnert an einen Volleyball |
+
+Wichtig für weitere Entwürfe: Das Logo von „schraffuren“ ist ein weißer Zickzack-Kritzelstrich mit runden Enden auf fast Schwarz, so etwas ist tabu. Der Entwurf „Spurwechsel“ (S-Schwung mit abgewinkelten Querstrichen, `quellen/verworfen/Spurwechsel.svg`) wurde aussortiert, weil alle drei Betrachter entfernt eine Rune, Hakenkreuz-Teile oder die Wolfsangel sahen. Eine rechtliche Markenprüfung fehlt für alle drei.
+
 **Aktueller Stand (achte Auswahl, 25.12.2026):** Zehn neue Logos, Nummern 64 bis 73, in `auswahl8/`: `Uebersicht.png`, `Kleidung.jpg` (T-Shirts aus Blender), `Profilbild_<Nr>.png` (1080 × 1080), `zeichen/Logo_<Nr>.svg` und `_durchsichtig.png` (einfarbig), `zeichen/Profilbild_<Nr>.svg`, `quellen/` (alle 18 Entwürfe, Bauskripte). Vorgabe des Nutzers: „passend für mich, nicht zu viel, nicht zu wenig“, also eine Idee, die man in einer Sekunde erkennt, rund 5 bis 14 Formen, kräftige frische Farben. Noten von drei KI-Testzuschauern ohne Erklärung (bleibt hängen, gern getragen, passt zum Kanal; Schnitt von 10):
 
 | Nr. | Name | Idee | Schnitt | Bekannte Schwäche |
