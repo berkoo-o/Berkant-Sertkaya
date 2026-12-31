@@ -5,6 +5,8 @@ import sys, os, re, subprocess, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt, lfilter, fftconvolve, resample
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/blender']; import filmplan as P, zeiten as Z
 SR = 48000; N = round(P.DUR * SR); AUS = [a for a in sys.argv[1:] if not a.startswith('--')][0]; NUR_FX = '--nur-effekte' in sys.argv
+TIMMY = next((a[8:] for a in sys.argv if a.startswith('--timmy=')), None)      # Aufnahme der gesungenen Zeile: fügt nach „Ostsee.“ eine Pause von einem Takt ein (109 Bilder)
+SCHNITT, PAUSE = 24.755, (2.18 if TIMMY else 0)
 QU = {'krieg_schalter': '../krieg/sfx/schalter.wav', 'klank': '../krieg/sfx/klank.wav', 'gate': '../konto/sfx/gate.48k.wav', 'musik': '../wirecard/sfx/epidemic/music_displaced.48k.wav', 'stimme': 'voice/take2.mp3'}
 
 # ==== Werkzeug ====
@@ -80,7 +82,7 @@ teppich('regen', 19.5, 22.2, -28, a=30, ein=.4, aus=.6)
 for j, a in enumerate(ZT): schlag('zaehler', a, -11 if j < TICKS - 1 else -9, a=[8.595, 32.55, 28.875][j % 3], d=.075, r=[1., .97, 1.03, .99][j % 4], hoch=300, tief=7500, aus=.03, s=.4)
 
 # ==== März: flaches Wasser, Möwen weit weg, Wasser aus dem Eimer (Miniaturzeit 1,0 bis 3,0) ====
-M3 = P.M['m03_maerz'][1]; teppich('strand', 22.3, 28.4, -20, a=6, ein=.8, aus=.9, tief=4200, verlauf=[(22.3, 0), (26.3, 0), (26.9, -5), (28.4, -7)])
+M3 = P.M['m03_maerz'][1]; wasser = lambda g=0: teppich('strand', 22.3, 28.4 + g, -20, a=6, ein=.8, aus=.9, tief=4200, verlauf=[(22.3, 0), (26.3 + g, 0), (26.9 + g, -5), (28.4 + g, -7)]); TIMMY or wasser()
 MOEWEN = [(22.75, -.4), (25.55, .35)]
 for i, (a, pan) in enumerate(MOEWEN): x = rand(hp(lade('moewen', [7.0, 16.9][i], 1.9), 1400, 4), .25, .5); setz(fern(x, 4500, 1.2, .4), a, -15, pan, .2, 'moewen')
 x = lade('giessen', .06, 1.75, .9); setz(rand(lp(x, 5000), .12, .7), M3 + 1.12, -16, .15, .2, 'giessen')
@@ -136,8 +138,21 @@ BAR = 240 / 110; i0 = round(16 * BAR * SR); M = round(39 * BAR * SR); X = int(.0
 k = np.linspace(0, np.pi / 2, X)[:, None]; vor = mu[o - X:o].copy(); mu = mu[o:o + N].copy(); mu[-X:] = mu[-X:] * np.cos(k) + vor * np.sin(k)
 mu = ring(lambda q: q - .6 * sosfiltfilt(butter(1, 120, fs=SR, output='sos'), q, axis=0), mu)
 g = ring(lambda q: lp(q, 3), 1 - .44 * np.clip(ve / ve.max() * 6, 0, 1)); mu *= g[:, None]                    # sanft ducken, rund 5 dB
-eff = lambda x, w=an: np.sqrt(np.mean(hp(x, 250, 4)[w] ** 2)); mu *= eff(vo) / eff(mu) * 10 ** (-19.5 / 20)
+eff = lambda x: np.sqrt(np.mean(hp(x, 250, 4)[an] ** 2)); mu *= eff(vo) / eff(mu) * 10 ** (-19.5 / 20)
 mu *= rampe(t, [(28.2, 0), (29.0, -2.5), (32.9, -2.5), (33.7, 0), (46.35, 0), (46.95, -5.5), (50.45, -5.5), (51.1, 0)])[:, None]                               # April etwas, CSD deutlich zurück
+
+# ==== Pause für die gesungene Zeile: Stimme, Geräusche und Musik rücken ab dem Schnitt um einen Takt nach hinten, die Musik schweigt so lange und kommt auf dem Schlag wieder ====
+if TIMMY:
+    A = round(SCHNITT * SR); GN = round(PAUSE * SR); u = np.linspace(0, 1, round(.03 * SR))[:, None]
+    def luecke(x, ein=.03, aus=.03):
+        a, b = x[:A].copy(), x[A:].copy(); n, m = round(aus * SR), round(ein * SR); a[-n:] *= np.cos(np.linspace(0, np.pi / 2, n))[:, None]; b[:m] *= np.sin(np.linspace(0, np.pi / 2, m))[:, None]; return np.concatenate([a, np.zeros((GN, 2)), b])
+    vo, mu = luecke(vo, .004, .02), luecke(mu, .05, .7); fx = luecke(fx); N += GN; an = np.concatenate([an[:A], np.zeros(GN, bool), an[A:]]); LISTE = [(a + PAUSE * (a >= SCHNITT), *q) for a, *q in LISTE]
+    vorher = fx.copy(); wasser(PAUSE); fx[:] = vorher + (fx - vorher) * (1 - .35 * np.interp(np.arange(N) / SR, [22, 22.6, 27.8, 30.6], [0, 1, 1, 0]))[:, None]
+    P.SAETZE = [(a + PAUSE * (a >= SCHNITT - .2), b + PAUSE * (b > SCHNITT + .3)) for a, b in P.SAETZE]
+    q = subprocess.run(['ffmpeg', '-v', 'error', '-i', TIMMY, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; lied = np.frombuffer(q, np.float32).reshape(-1, 2).astype(float)
+    L0, L1, EINSATZ, AT, LDB = 1.52, 5.3, 2.68, 24.66, 1.0           # Ausschnitt der Aufnahme, erste Silbe in der Aufnahme und im Film (letzte endet 2,20 s später, „Halb“ beginnt bei 26,98), Pegel zur Stimme
+    x = lied[int(L0 * SR):int(L1 * SR)]; t0 = AT - (EINSATZ - L0); x = x * rampe(t0 + np.arange(len(x)) / SR, [(t0, -26), (t0 + .5, -10), (AT - .1, 0), (AT, 3), (AT + .92, 3), (AT + 1.08, 0), (AT + 2.17, 0), (AT + 2.34, -13), (AT + 2.7, -30), (t0 + len(x) / SR, -40)])[:, None]
+    setz(rand(x, .3, .3), t0, LDB, name='Timmy-Zeile', fen=.4)
 
 # ==== Summe, Lautheit −14 LUFS, Spitze unter −1 dBTP; Begrenzer auf drei Umläufen, der mittlere zählt ====
 def ff(y, af):

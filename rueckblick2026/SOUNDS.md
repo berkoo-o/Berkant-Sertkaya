@@ -44,3 +44,8 @@ Musik: „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 39 Takte ab Takt 
 |---|---|---|
 | schalter_schwer.wav, klack.wav, flackern.wav | siehe oben | Einstieg und Oktober |
 | tief_ki.wav | [Deep Cinematic Whoosh 4](https://soundza.com/sound/deep-cinematic-whoosh-4), **mit KI erzeugt** | nur in den Stiltests (Flug ins Fach, Übergang Modell zu Original), im Film durch echten Wind ersetzt |
+
+## Fassung mit Timmy-Zeile (Wunsch vom 31.12.2026)
+
+- `python3 ton.py <ausgabe.flac> --timmy=<Aufnahme>`: nach „Ostsee.“ eine Pause von einem Takt (2,18 s, 109 Bilder), darin die gesungene Zeile „Er hat sich das nicht ausgesucht“ aus dem KI-Song von Valkyra-Solara (Bildschirmaufnahme des Nutzers von TikTok). Die Musik schweigt so lange und kommt auf dem Schlag wieder. Länge damit 87,28 s.
+- Die Rechte am Song liegen bei der Urheberin, eine Erlaubnis liegt nicht vor. Die Aufnahme liegt nicht im Repository. Ausweichfassung ohne Song: `renders/Rueckblick_2026_mit_Musik.mp4` (85,1 s).

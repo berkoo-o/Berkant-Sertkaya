@@ -1,9 +1,9 @@
 <!-- von kit/hochladen.mjs -->
 # Das ist 2026 alles passiert (Jahresrückblick, heute Abend hochladen)
 
-[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00000000_Das_ist_2026_alles_passiert/Rueckblick_2026.mp4)
+[Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00000000_Das_ist_2026_alles_passiert/Rueckblick_2026_mit_Timmy_Song.mp4)
 
-Das Video ist **85 Sekunden** lang (41 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
+Das Video ist **87 Sekunden** lang (40 MB). Zeigt das Handy weniger an, ist es nicht ganz geladen: dann löschen und neu laden.
 
 [Thumbnail herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00000000_Das_ist_2026_alles_passiert/Thumbnail_rueckblick2026.png)
 
@@ -16,7 +16,7 @@ Das ist 2026 alles passiert, und mindestens einen Monat hast du schon vergessen.
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -28,7 +28,7 @@ Zwölf Fenster, zwölf Monate: Das ist 2026 alles passiert. Welches Fenster hät
 
 Schreib den Monat, der dir im Kopf bleibt, in die Kommentare.
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -36,11 +36,11 @@ Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (C
 ## Facebook
 
 ```text
-Ein ganzes Jahr in 85 Sekunden: vom US-Einsatz in Venezuela über Wal Timmy und den Flug um den Mond bis zum Hitzerekord von 41,8 Grad in Sachsen-Anhalt.
+Ein ganzes Jahr in 87 Sekunden: vom US-Einsatz in Venezuela über Wal Timmy und den Flug um den Mond bis zum Hitzerekord von 41,8 Grad in Sachsen-Anhalt.
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -48,7 +48,7 @@ Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (C
 ## YouTube-Titel
 
 ```text
-Das ist 2026 alles passiert: das Jahr in 85 Sekunden
+Das ist 2026 alles passiert: das Jahr in 87 Sekunden
 ```
 
 ## YouTube-Beschreibung
@@ -58,7 +58,7 @@ Zwölf Fenster, zwölf Monate: der Jahresrückblick 2026 mit eigenen 3D-Modellen
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC, ORF, IFAW, Senat Berlin · Fotos: NASA, NASA/Bill Ingalls, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC, ORF, IFAW, Senat Berlin · Fotos: NASA, NASA/Bill Ingalls, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland #Politik #Artemis2 #WalTimmy
 ```
