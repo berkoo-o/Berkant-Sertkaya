@@ -1,13 +1,14 @@
-# Ton des ganzen Rückblicks 2026 als nahtlose Schleife in Stereo: python3 ton.py <ausgabe.flac> [--nur-effekte] [--liste] [--spuren]
-# Stimme Take 2 ungeschnitten ab 0 s, „Displaced“ 39 Takte ab dem Phrasenanfang (Takt 17 der Aufnahme), je Monat ein echtes Geräusch. Alle Zeiten kommen aus blender/filmplan.py.
+# Ton des ganzen Rückblicks 2026 als nahtlose Schleife in Stereo: python3 ton.py <ausgabe.flac> [--musik=aero|displaced] [--nur-effekte] [--liste] [--spuren]
+# Stimme Take 2 ungeschnitten ab 0 s, Musik „Aero“ in 38 Takten passend zur Fahrt (oder „Displaced“, 39 Takte am Stück), je Monat ein echtes Geräusch. Alle Zeiten kommen aus blender/filmplan.py.
 # Alles liegt auf einem Ring von 85,10 s: Was über das Ende hinausklingt, kommt am Anfang wieder heraus. Pegel der Geräusche in dB zur Stimme (K-bewertet wie bei LUFS).
 import sys, os, re, subprocess, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt, lfilter, fftconvolve, resample
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/blender']; import filmplan as P, zeiten as Z
 SR = 48000; N = round(P.DUR * SR); AUS = [a for a in sys.argv[1:] if not a.startswith('--')][0]; NUR_FX = '--nur-effekte' in sys.argv
 TIMMY = next((a[8:] for a in sys.argv if a.startswith('--timmy=')), None)      # Aufnahme der gesungenen Zeile: fügt nach „Ostsee.“ eine Pause von einem Takt ein (109 Bilder)
+MUSIK = next((a[8:] for a in sys.argv if a.startswith('--musik=')), 'aero')
 SCHNITT, PAUSE = 24.755, (2.18 if TIMMY else 0)
-QU = {'krieg_schalter': '../krieg/sfx/schalter.wav', 'klank': '../krieg/sfx/klank.wav', 'gate': '../konto/sfx/gate.48k.wav', 'musik': '../wirecard/sfx/epidemic/music_displaced.48k.wav', 'stimme': 'voice/take2.mp3'}
+QU = {'krieg_schalter': '../krieg/sfx/schalter.wav', 'klank': '../krieg/sfx/klank.wav', 'gate': '../konto/sfx/gate.48k.wav', 'displaced': '../wirecard/sfx/epidemic/music_displaced.48k.wav', 'aero': '../israel/sfx/epidemic/music_aero.48k.wav', 'stimme': 'voice/take2.mp3'}
 
 # ==== Werkzeug ====
 def lade(n, a=0., d=None, r=1., af=''):
@@ -133,20 +134,43 @@ for j, (nr, a) in enumerate(sorted(P.AUS.items(), key=lambda q: q[1])): schlag('
 # ==== Platz für die Stimme: solange gesprochen wird, treten alle Geräusche zwischen 1 und 4 kHz um rund 5 dB zurück (im Einstieg nur halb so viel) ====
 t = np.arange(N) / SR; ve = ring(lambda q: lp(q, 4), np.abs(vo[:, 0])); da = np.clip(ve / ve.max() * 6, 0, 1) * np.interp(t, [0, 1.15, 1.4, P.DUR], [.5, .5, 1, 1]); fx -= (.45 * da)[:, None] * ring(lambda q: sosfiltfilt(butter(1, [1000, 4000], 'band', fs=SR, output='sos'), q, axis=0), fx)
 
-# ==== Musik „Displaced“: 39 Takte ab Takt 17 der Aufnahme (Beginn einer Viertaktgruppe), 0,01 % gedehnt; letzte 50 ms auf den Anlauf vor Takt 17 übergeblendet ====
-BAR = 240 / 110; i0 = round(16 * BAR * SR); M = round(39 * BAR * SR); X = int(.05 * SR); roh = lade('musik')[i0 - SR:i0 + M + SR]; mu = resample(roh, round(len(roh) * N / M), axis=0); o = round(SR * N / M)
-k = np.linspace(0, np.pi / 2, X)[:, None]; vor = mu[o - X:o].copy(); mu = mu[o:o + N].copy(); mu[-X:] = mu[-X:] * np.cos(k) + vor * np.sin(k)
+# ==== Musik ====
+# Tempo, Beginn von Takt 0 in der Aufnahme (s), Taktfolge auf dem Ring, Ausgleich einzelner Takte (dB), Anteil über 250 Hz zur Stimme (dB), Verlauf (s im Film ohne Pause, dB)
+# „Aero“: Die Schnitte liegen auf der Eins. Der volle Einsatz (Takt 34) fällt auf den WM-Pokal, das Finale (ab 55) beginnt erst mit „Und der Oktober?“ und läuft über die Naht in den Einstieg.
+# Nie auf den AfD-Wahlsieg im September legen (Neutralität); Kerzen und der Angriff auf Kuba bekommen keinen Akzent, dort kommt die Musik erst mit der Kamerabewegung zurück.
+def hebung(*L):
+    """Punkte für rampe(): (von, bis, dB) mit 0,3 s An- und Abstieg"""
+    p = [(0, 0)] if L[0][0] > 0 else []
+    for a, b, d in L: p += [(a, 0), (a + .3, d), (b - .3, d), (b, 0)]
+    return p
+STUECK = {
+    'aero': (107.0, .186, [*range(64, 70), *range(41, 48), *range(28, 36), *range(47, 64)], {45: 4, 46: 3, 47: 3, 28: 1, 29: 1, 50: 2}, -20.3,
+             [hebung((-.6, .75, 3), (5.3, 6.75, 4), (15.75, 17.0, 4), (21.8, 22.9, 2.5), (33.3, 34.4, 3.5), (37.95, 38.9, 2.5)), [(41.3, 0), (41.6, 5), (43.2, 5), (43.8, 2.5), (46.3, 2.5), (46.9, 0)], hebung((57.3, 58.7, -4), (64.95, 66.5, 1.5), (74.3, 75.4, 4), (77.5, 78.6, 3.5), (81.2, 82.5, 3), (84.2, 86.0, 3)),
+              [(46.4, 0), (47.1, -2), (50.0, -2), (50.3, -8), (50.9, -8), (51.6, 0), (80.1, 0), (80.4, -5), (80.9, -5), (81.4, 0)]]),
+    'displaced': (110.0, 0., list(range(16, 55)), {}, -19.5, [[(28.2, 0), (29.0, -2.5), (32.9, -2.5), (33.7, 0), (46.35, 0), (46.95, -5.5), (50.45, -5.5), (51.1, 0)]])}
+BPM, EINS, TAKTE, AUSGLEICH, PEGEL, VERLAUF = STUECK[MUSIK]; BAR = 240 / BPM; roh = lade(MUSIK); TN = N / len(TAKTE); X = int(.06 * SR); mu = np.zeros((N + X, 2)); VERSATZ = lambda b: -.062 if MUSIK == 'aero' and b >= 45 else 0; f = N / (len(TAKTE) * BAR * SR)      # f = Dehnung, höchstens 0,2 %
+lauf = [(q, b) for q, b in enumerate(TAKTE) if q == 0 or b != TAKTE[q - 1] + 1 or VERSATZ(b) != VERSATZ(b - 1)] + [(len(TAKTE), None)]
+for (q, b), (q2, _) in zip(lauf, lauf[1:]):                              # jedes zusammenhängende Stück mit 60 ms Anlauf vor der Eins, gleich laut übergeblendet
+    n = round(q2 * TN) - round(q * TN); a = round((EINS + VERSATZ(b) + b * BAR) * SR); m = round(X / f); x = np.pad(roh, ((SR, SR), (0, 0)))[a + SR - m:a + SR + round(n / f)]; x = resample(x, n + X, axis=0)
+    w = [10 ** (AUSGLEICH.get(TAKTE[c], 0) / 20) for c in range(q, q2)]; x *= np.interp(np.arange(len(x)) - X, (np.arange(q2 - q) + .5) * TN, w)[:, None]
+    k = np.linspace(0, np.pi / 2, X)[:, None]; e = 2 if TAKTE[-1] + 1 == TAKTE[0] else 1      # läuft die Aufnahme über die Naht einfach weiter, addieren sich beide Blenden genau zu 1
+    x[:X] *= np.sin(k) ** (e if q == 0 else 1); x[-X:] *= np.cos(k) ** (e if q2 == len(TAKTE) else 1); s0 = round(q * TN); mu[s0:s0 + n + X] += x
+    if TAKTE[q2 - 1] == 69: h = round(1.4 * SR); e = a + round(n / f); mu[s0 + n + X:s0 + n + X + h] += roh[e:e + h] * (.7 * np.cos(np.linspace(0, np.pi / 2, h)) ** 2)[:, None]; mu[s0 + n:s0 + n + X] += roh[e - X:e] * .7 * np.sin(k) ** 2      # nach Takt 69 klingt der Schlussakkord der Aufnahme aus
+vor = mu[:X].copy(); mu = mu[X:].copy()        # Zeit 0 = die Eins des ersten Takts; der Anlauf davor gehört ans Ende des Rings
+mu[-X:] += vor; t = np.arange(N) / SR
 mu = ring(lambda q: q - .6 * sosfiltfilt(butter(1, 120, fs=SR, output='sos'), q, axis=0), mu)
 g = ring(lambda q: lp(q, 3), 1 - .44 * np.clip(ve / ve.max() * 6, 0, 1)); mu *= g[:, None]                    # sanft ducken, rund 5 dB
-eff = lambda x: np.sqrt(np.mean(hp(x, 250, 4)[an] ** 2)); mu *= eff(vo) / eff(mu) * 10 ** (-19.5 / 20)
-mu *= rampe(t, [(28.2, 0), (29.0, -2.5), (32.9, -2.5), (33.7, 0), (46.35, 0), (46.95, -5.5), (50.45, -5.5), (51.1, 0)])[:, None]                               # April etwas, CSD deutlich zurück
+if MUSIK != 'displaced': da = np.clip(ring(lambda q: lp(q, 3), ve) / ve.max() * 7, 0, 1); mu -= (.62 * da)[:, None] * ring(lambda q: sosfiltfilt(butter(1, [700, 4200], 'band', fs=SR, output='sos'), q, axis=0), mu)      # solange Tom spricht, treten die Mitten der Musik um bis zu 8 dB zurück
+eff = lambda x: np.sqrt(np.mean(hp(x, 250, 4)[an] ** 2)); mu *= eff(vo) / eff(mu) * 10 ** (PEGEL / 20)
+for p in VERLAUF: mu *= rampe(t, p)[:, None]
+if '--roh' in sys.argv: np.save(os.path.dirname(os.path.abspath(AUS)) + '/musik_roh.npy', mu)
 
 # ==== Pause für die gesungene Zeile: Stimme, Geräusche und Musik rücken ab dem Schnitt um einen Takt nach hinten, die Musik schweigt so lange und kommt auf dem Schlag wieder ====
 if TIMMY:
     A = round(SCHNITT * SR); GN = round(PAUSE * SR); u = np.linspace(0, 1, round(.03 * SR))[:, None]
-    def luecke(x, ein=.03, aus=.03):
+    def luecke(x, ein=.03, aus=.03, A=A):
         a, b = x[:A].copy(), x[A:].copy(); n, m = round(aus * SR), round(ein * SR); a[-n:] *= np.cos(np.linspace(0, np.pi / 2, n))[:, None]; b[:m] *= np.sin(np.linspace(0, np.pi / 2, m))[:, None]; return np.concatenate([a, np.zeros((GN, 2)), b])
-    vo, mu = luecke(vo, .004, .02), luecke(mu, .05, .7); fx = luecke(fx); N += GN; an = np.concatenate([an[:A], np.zeros(GN, bool), an[A:]]); LISTE = [(a + PAUSE * (a >= SCHNITT), *q) for a, *q in LISTE]
+    vo, mu = luecke(vo, .004, .02), luecke(mu, .05, .7, A if MUSIK == 'displaced' else round(11 * TN) - round(.02 * SR)); fx = luecke(fx); N += GN; an = np.concatenate([an[:A], np.zeros(GN, bool), an[A:]]); LISTE = [(a + PAUSE * (a >= SCHNITT), *q) for a, *q in LISTE]
     vorher = fx.copy(); wasser(PAUSE); fx[:] = vorher + (fx - vorher) * (1 - .35 * np.interp(np.arange(N) / SR, [22, 22.6, 27.8, 30.6], [0, 1, 1, 0]))[:, None]
     P.SAETZE = [(a + PAUSE * (a >= SCHNITT - .2), b + PAUSE * (b > SCHNITT + .3)) for a, b in P.SAETZE]
     q = subprocess.run(['ffmpeg', '-v', 'error', '-i', TIMMY, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; lied = np.frombuffer(q, np.float32).reshape(-1, 2).astype(float)

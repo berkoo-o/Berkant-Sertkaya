@@ -1,6 +1,6 @@
 # Geräusche im Jahresrückblick 2026 (Stand: 31.12.2026)
 
-Gemischt wird mit `python3 ton.py <ausgabe.flac> [--nur-effekte] [--liste] [--spuren]`; alle Zeiten liest das Skript aus `blender/filmplan.py` und `blender/zeiten.py`. `--liste` zeigt jedes Geräusch mit Sekunde und Pegel. Die Dateien liegen in `sfx/` und nicht im Repository, vier weitere kommen aus `krieg/sfx/`, `konto/sfx/` und `wirecard/sfx/`. Lizenz aller Geräusche von Soundza: frei für kommerzielle Nutzung, keine Nennung nötig (https://soundza.com/license). Im ganzen Film ist kein Geräusch laut Soundza mit KI erzeugt.
+Gemischt wird mit `python3 ton.py <ausgabe.flac> [--timmy=<Aufnahme>] [--musik=aero|displaced] [--nur-effekte] [--liste] [--spuren]`; alle Zeiten liest das Skript aus `blender/filmplan.py` und `blender/zeiten.py`. `--liste` zeigt jedes Geräusch mit Sekunde und Pegel. Die Dateien liegen in `sfx/` und nicht im Repository, vier weitere kommen aus `krieg/sfx/`, `konto/sfx/` und `wirecard/sfx/`. Lizenz aller Geräusche von Soundza: frei für kommerzielle Nutzung, keine Nennung nötig (https://soundza.com/license). Im ganzen Film ist kein Geräusch laut Soundza mit KI erzeugt.
 
 ## Ganzer Film (`ton.py`)
 
@@ -36,7 +36,20 @@ Gemischt wird mit `python3 ton.py <ausgabe.flac> [--nur-effekte] [--liste] [--sp
 | krieg/sfx/klank | [Industrial Clank Crash](https://soundza.com/sound/industrial-clank-crash) | Metall im selben Schlag 73,95 |
 | nebelhorn | [Ship Fog Horn](https://soundza.com/sound/ship-fog-horn) | Dezember, fern über dem Hafen 78,35 |
 
-Musik: „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 39 Takte ab Takt 17 der Aufnahme, 0,01 % gedehnt auf 85,10 s, in den letzten 50 ms auf den Anlauf vor Takt 17 übergeblendet. Der volle Beat setzt bei 17,45 s ein. Beim Satz zum CSD (46,9 bis 50,5 s) liegt die Musik 5,5 dB tiefer, im April 2,5 dB.
+**Musik seit dem 31.12.2026 abends (Wunsch „finde eine passende Hintergrundmusik und mach sie etwas lauter an ein paar Stellen“): „Aero“** (Trevor Kowalski, Epidemic Sound, zeitgenössisches Orchester, entschlossen, 107 BPM, ID 54b010cc-a4be-484d-888d-27d89315a296, Datei `israel/sfx/epidemic/music_aero.48k.wav`), 38 Takte der Aufnahme auf 85,10 s, um 0,15 % gekürzt:
+
+| Zeit im Film (ohne Pause) | Takte der Aufnahme | Klang | Inhalt |
+|---|---|---|---|
+| 0,00 bis 13,43 | 64 bis 69 | volles Orchester, der Schlussakkord klingt über den Schnitt aus | Einstieg, Januar |
+| 13,43 bis 29,11 | 41 bis 47 | voll mit Bass, ab 22,4 s fast nur noch leise Flächen | Stromausfall in Berlin, Februar, dann der Wal |
+| 29,11 bis 47,03 | 28 bis 35 | ruhiger Aufbau, voller Einsatz bei 42,55 s | April bis Juni, dann der WM-Pokal |
+| 47,03 bis 85,10 | 47 bis 63 | leise, dann langsam steigend, Finale ab 64,95 s | CSD, August, September; Finale mit „Und der Oktober?“; läuft über die Naht in Takt 64 |
+
+Die Schnitte liegen auf der Eins (60 ms übergeblendet). Ab Takt 45 schlägt die Aufnahme rund 62 ms früher, das gleicht `VERSATZ` aus. Lauter wird die Musik im Einstieg, auf den Flügen zwischen den Fenstern, beim WM-Pokal und am Schluss (1,5 bis 5 dB, Listen beim Stück in `ton.py`). Solange Tom spricht, treten zusätzlich ihre Mitten zwischen 700 und 4200 Hz zurück.
+
+**Regeln aus der Prüfrunde:** Das Finale lag zuerst auf dem AfD-Wahlsieg im September und war dort lauter als beim WM-Pokal; das hätte wie Jubel gewirkt und ist deshalb auf den Oktober gewandert. Nach „stirbt … eine Frau“ (Kerzen) und nach „bombardieren die USA Kuba“ steigt die Musik erst mit der Kamerabewegung wieder an, nicht schon in der Sprechpause. Gemessen, nicht angehört: Toms Stimme liegt zwischen 500 und 4000 Hz im Mittel 18 dB über der Musik.
+
+Frühere Musik (`--musik=displaced`): „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 39 Takte ab Takt 17 der Aufnahme, 0,01 % gedehnt auf 85,10 s, in den letzten 50 ms auf den Anlauf vor Takt 17 übergeblendet. Der volle Beat setzt bei 17,45 s ein. Beim Satz zum CSD (46,9 bis 50,5 s) liegt die Musik 5,5 dB tiefer, im April 2,5 dB.
 
 ## Stiltests (`ton_test.py`)
 
@@ -47,5 +60,5 @@ Musik: „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 39 Takte ab Takt 
 
 ## Fassung mit Timmy-Zeile (Wunsch vom 31.12.2026)
 
-- `python3 ton.py <ausgabe.flac> --timmy=<Aufnahme>`: nach „Ostsee.“ eine Pause von einem Takt (2,18 s, 109 Bilder), darin die gesungene Zeile „Er hat sich das nicht ausgesucht“ aus dem KI-Song von Valkyra-Solara (Bildschirmaufnahme des Nutzers von TikTok). Die Musik schweigt so lange und kommt auf dem Schlag wieder. Länge damit 87,28 s.
+- `python3 ton.py <ausgabe.flac> --timmy=<Aufnahme>`: nach „Ostsee.“ eine Pause von einem Takt (2,18 s, 109 Bilder), darin die gesungene Zeile „Er hat sich das nicht ausgesucht“ aus dem KI-Song von Valkyra-Solara (Bildschirmaufnahme des Nutzers von TikTok). Die Musik schweigt so lange und setzt auf der Eins wieder ein (bei „Aero“ liegt ihr Schnitt deshalb auf dem Taktanfang 24,61 s statt auf 24,755 s). Länge damit 87,28 s.
 - Die Rechte am Song liegen bei der Urheberin, eine Erlaubnis liegt nicht vor. Die Aufnahme liegt nicht im Repository. Ausweichfassung ohne Song: `renders/Rueckblick_2026_mit_Musik.mp4` (85,1 s).
