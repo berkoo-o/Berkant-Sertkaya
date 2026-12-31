@@ -225,14 +225,14 @@ def staub(pfad, n=150):
     return S
 
 # ---------- Kamera ----------
-P0, Z0, P1, Z1 = Vector((-2.7, -7.3, 4.55)), Vector((-.12, 0, 5.02)), Vector((.10, -13.55, 3.20)), Vector((0, 0, 3.29))
+P0, Z0, P1, Z1 = Vector((-2.7, -7.3, 4.55)), Vector((-.12, 0, 5.02)), Vector((.10, -12.75, 5.05)), Vector((0, 0, 3.36))
 FL, REIF = 43.5, 1.75
 def wand(t):
     """Wandansicht: zu Beginn aus der Nähe schräg von links, zieht in einem Bogen zurück (stark gebremst), danach ruhiges Gleiten nach links und leicht nach vorn"""
     q = 1 - (1 - min(1., t / REIF)) ** 3; g = Vector((.34 - .125 * t, .085 * t, .02 * t)); return P0.lerp(P1, q) + g + Vector((-.55 * math.sin(math.pi * cl(q)), 0, 0)), Z0.lerp(Z1, q) + Vector((.05 - .018 * t, 0, 0))
 def fahrt(t, april):
     """(Ort, Ziel, hoch, Linse, Fokusabstand, Blende)"""
-    p, z = wand(t); fo, bl = (p - Vector((p.x, .10, p.z))).length, .13; k = s5(*Z.FLUG, t); u = Vector((0, 0, 1)); l = FL
+    p, z = wand(t); fo, bl = (p - Vector((p.x, .10, p.z))).length, .36; k = s5(*Z.FLUG, t); u = Vector((0, 0, 1)); l = FL
     if k > 0:
         P, Q, u, l = kam_welt(april, 'nah', t - Z.APRIL0)
         if k >= 1: return P, Q, u, l, (Q - P).length, 3.2
@@ -281,7 +281,7 @@ def build(w, h, spp):
     nur_schrank(L + LA); nur_schrank(LB, ('s2_schild', 's2_schraube'))
     def pose(t):
         for m in G: m.licht(Z.hell(m.nr, t)); m.pose(t - Z.APRIL0 if m.nr == 4 else t - 4.5 - (m.nr * .73) % 3)
-        for nr, k, a, b in SCH: q = Z.hell(nr, t); k.default_value = .02 + 5. * q; a.energy = 4.6 * q; b.energy = 16. * q + .6
+        for nr, k, a, b in SCH: q = Z.hell(nr, t); k.default_value = .02 + 5. * q; a.energy = 4.6 * q; b.energy = 2.4 * q + .6
         gt.location.x = 2.6 + 2.2 * t
         for i, o in enumerate(st): o.location = (.10 * math.sin(t * .31 + i * 2.1), .08 * math.sin(t * .23 + i), .12 * math.sin(t * .17 + i * 1.3) - .012 * t)
         p, z, u, l, fo, bl = fahrt(t, april); blick(cam, p, z, u, l); cam.data.dof.focus_distance = fo; cam.data.dof.aperture_fstop = bl

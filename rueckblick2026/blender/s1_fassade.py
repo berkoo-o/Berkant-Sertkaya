@@ -298,8 +298,8 @@ def betak(u):
 def wandkamera(t):
     """(Ort, Ziel, Linse) der Wandansicht: Start tief und nah, zieht in 1,2 s auf, danach ruhiger Bogen"""
     k = (1 - cl(t / 1.45)) ** 3; a = t - 1.5
-    p = Vector((.66 - .26 * a, -9.62 + .06 * a, 1.72 + .060 * a)); z = Vector((.05 - .02 * a, 0, 3.215 + .008 * a))
-    return p + Vector((.80, 3.35, -1.45)) * k, z + Vector((.12, 0, .58)) * k, 33.5
+    p = Vector((.66 - .26 * a, -9.75 + .06 * a, 4.05 + .060 * a)); z = Vector((.05 - .02 * a, 0, 3.42 + .008 * a))   # hoch genug, dass man in alle Fenster auf den Boden sieht
+    return p + Vector((.80, 3.48, -3.78)) * k, z + Vector((.12, 0, .375)) * k, 33.5
 
 def _glanz(st=.32):
     """leichter Lichthof um helle Stellen (Kompositor auf dem Prozessor); gibt den Eingang für die Stärke zurück"""
