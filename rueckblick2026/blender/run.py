@@ -3,6 +3,8 @@ import sys, importlib, os, time; FPS = int(os.environ.get('FPS', 25)); sys.path.
 sc = importlib.import_module(sys.argv[1]); mode, w, spp, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; os.makedirs(out, exist_ok=True); P_ = platz(); t0 = time.time()
 pose = sc.build(w, round(w * 16 / 9), spp); S = bpy.context.scene; c = S.cycles; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'HIGH'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.adaptive_threshold = .02
 if not os.environ.get('FUNCTION_GPU'): c.denoising_prefilter = 'FAST'; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('KERNE', 2))
+if os.environ.get('FUNCTION_OIDN_GPU'): c.denoising_use_gpu = True                                    # auf dem Mietrechner rechnet auch der Rauschfilter auf der Karte, sonst bremst der Prozessor
+if os.environ.get('FUNCTION_GPU') and os.environ.get('FAEDEN'): S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ['FAEDEN'])
 print('Flächen', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'), 'Lampen', sum(o.type == 'LIGHT' for o in bpy.data.objects))
 print('Aufbau', round(time.time() - t0, 1), 's', len(bpy.data.objects), 'Objekte', flush=True)
 def bake(f0, f1):
