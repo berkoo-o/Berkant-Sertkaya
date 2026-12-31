@@ -93,6 +93,6 @@ RTX PRO 4500 Blackwell mit 8 zugeteilten Kernen und 62 GB Speicher, fünf Blende
 
 ### Erfahrungen vom 31.12.2026 (Blender, „Das ist 2026 alles passiert“, RTX 4090 im Rechenzentrum, 0,89 $/h)
 - 4255 Bilder in 1080 × 1920 mit 40 Abtastungen, vier Blender nebeneinander: nach der Umstellung des Rauschfilters auf die Grafikkarte rund 0,7 bis 1,0 s je Bild statt 6,5 s.
-- **Eine Stunde verloren, weil `schrift/` fehlte:** Der Mietrechner holt nur einzelne Ordner, die gemeinsame Textebene war nicht dabei. Die Textseite wurde dadurch nie fertig, und das Programm wartete ohne Meldung. Seitdem holt `kit/mietrechner.sh` den Ordner `schrift/` immer mit, und `kit/textebene.mjs` bricht nach 60 Sekunden ab und nennt die fehlenden Dateien.
+- **Fast zwei Stunden (rund 1,60 $) verloren, weil `schrift/` fehlte:** Der Mietrechner holt nur einzelne Ordner, die gemeinsame Textebene war nicht dabei. Die Textseite wurde dadurch nie fertig, und das Programm wartete ohne Meldung. Seitdem holt `kit/mietrechner.sh` den Ordner `schrift/` immer mit, und `kit/textebene.mjs` bricht nach 60 Sekunden ab und nennt die fehlenden Dateien.
 - Steht im Protokoll länger als fünf Minuten dieselbe Zeile, sofort mit `ps` und den Dateizeiten nachsehen. Eine Zeile wie „Schreibe die Textebene …“ heißt nicht, dass wirklich gearbeitet wird.
 - `kit/textebene.mjs` nimmt jetzt mit bis zu acht Browsern zugleich auf (rund 40 Bilder je Sekunde mit vier Browsern).

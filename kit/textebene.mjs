@@ -3,7 +3,7 @@
 // Die Seite braucht window.ready und setT(sekunden); „ids“ sind die Elemente, an denen man erkennt, ob sich etwas geändert hat.
 // Klappt eine Aufnahme nicht (auf dem Mietrechner kam „Unable to capture screenshot“), startet der Browser neu und nimmt dasselbe Bild noch einmal auf.
 // Lange Videos teilen sich mehrere Browser (TEXT_TEILE=<n> legt die Zahl fest). Wird die Seite nicht fertig, bricht es nach 60 s ab und nennt die fehlenden Dateien
-// (am 31.12.2026 fehlte auf dem Mietrechner schrift/, und die Textebene wartete über eine Stunde).
+// (am 31.12.2026 fehlte auf dem Mietrechner schrift/, und die Textebene wartete fast zwei Stunden).
 import { createRequire } from 'module'; import fs from 'fs'; import os from 'os'; const { chromium } = createRequire(import.meta.url)('playwright');
 export async function textebene(seite, ids, dir, n, fps = 50, f0 = 0) {
   fs.mkdirSync(dir, { recursive: true }); n = +n; f0 = +f0;
