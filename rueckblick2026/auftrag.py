@@ -7,7 +7,7 @@ for sz, a, b, z in P.teile():
     if sz == 'foto': C.append(['fotos.py', 'foto', 'anim', '810', '1', o, str(a), str(b)]); continue
     n = max(1, round((b - a) / 170)); r = [a + (b - a) * i // n for i in range(n + 1)]
     C += [['run.py', sz, 'anim', '810', '16', o, str(x), str(y)] for x, y in zip(r, r[1:])]
-C.sort(key=lambda c: (c[1] != 'wand', -(int(c[-1]) - int(c[-2]))))                                    # die langen Abschnitte zuerst, damit am Ende kein Blender allein rechnet
+C.sort(key=lambda c: (c[1] == 'wand', 'juli' in c[1], -(int(c[-1]) - int(c[-2]))))                   # erst die Innenansichten, Juli und Fassade zuletzt (dort wird am ehesten noch etwas geändert); sonst die langen Abschnitte zuerst
 kopf = {'width': 1080, 'height': 1920, 'fps': P.FPS, 'crf': 16, 'upload': ['_mit_Musik']}
 bl = {'cwd': 'rueckblick2026/blender', 'pattern': 'f%04d.png', 'procs': 2, 'stark': {'breite': 1080, 'spp': 40, 'procs': 3}, 'env': {'FPS': str(P.FPS)}}
 jobs = [{'name': 'Rueckblick_2026', 'frames': P.BILDER, 'audio': [{'file': 'mix_rueckblick_music.flac', 'suffix': '_mit_Musik'}, {'file': 'mix_rueckblick_nomusic.flac', 'suffix': '_nur_Effekte'}]}]
