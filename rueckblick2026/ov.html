@@ -1,0 +1,56 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Rückblick 2026 · Textebene</title>
+<style>html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}#ov{position:absolute;inset:0}#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:none}</style>
+<link rel="stylesheet" href="../schrift/schrift.css"></head><body class="bild-nacht" style="--ton:rgb(58 66 92);--oben:.30;--unten:.66">
+<img id="bg"><div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div></div>
+<script>let fertig; window.ready = new Promise(r => fertig = r);</script>
+<script type="module">
+// Textebene des ganzen Rückblicks (Zeiten nach voice/words_take2.json, Flüge nach blender/filmplan.py). ?t=<s>&bg=<bild> zum Beurteilen
+const Q = new URLSearchParams(location.search); if (!Q.get('bg')) document.body.classList.add('ebene');
+const {textebene} = await import('../schrift/schrift.js');
+const TITEL = [
+  ['t', 6.30, 10.40, 'Januar<small>US-Einsatz in Caracas</small>'],
+  ['t', 10.85, 13.25, 'Berlin<small>Anschlag auf das Stromnetz</small>'],
+  ['n', 13.45, 15.80, '45.000<small>Haushalte, manche tagelang ohne Strom</small>'],
+  ['t', 16.75, 19.40, 'Februar<small>Krieg am Persischen Golf</small>'],
+  ['t', 19.75, 21.80, 'Rekordpreis<small>Diesel, 7. April, laut ADAC</small>'],
+  ['t', 22.75, 27.85, 'März<small>Buckelwal in flachem Wasser</small>'],
+  ['t', 28.80, 33.30, 'April<small>Artemis 2, der Rekordflug</small>'],
+  ['t', 34.25, 37.90, 'Mai<small>Notfall auf der „MV Hondius“</small>'],
+  ['t', 38.70, 40.15, 'Juni<small>27. Juni, Sachsen-Anhalt</small>'],
+  ['n', 40.32, 42.05, '41,8<i class="r">Grad</i><small>so heiß war es hier noch nie</small>'],
+  ['t', 43.00, 46.35, 'Juli<small>1 : 0 im Finale gegen Argentinien</small>'],
+  ['t', 47.45, 50.40, '25. Juli<small>Berlin trauert</small>'],
+  ['t', 51.35, 54.15, 'August<small>Drohnenfund neben dem Rollfeld</small>'],
+  ['t', 54.75, 57.40, '12. August<small>Totale Finsternis über Spanien</small>'],
+  ['t', 58.35, 60.40, 'September<small>Landtagswahl am 6. September</small>'],
+  ['n', 60.56, 62.40, '43,8 %<small>stärkste Kraft im Landtag</small>'],
+  ['t', 62.60, 65.00, '8. Dezember<small>Ulrich Siegmund wird gewählt</small>'],
+  ['t', 66.60, 71.75, 'Oktober<small>Proteste in rund 30 Städten</small>'],
+  ['t', 72.00, 74.20, '31. Oktober<small>Der Abend kippt</small>'],
+  ['t', 75.15, 77.45, 'November<small>Midterms in den USA</small>'],
+  ['t', 78.40, 80.65, 'Dezember<small>Luftschlag auf Havanna</small>']];
+const SUB = [
+  [0.0, 3.04, 'Das ist 2026 alles passiert,'], [3.12, 5.72, 'und mindestens einen Monat hast du schon vergessen.'],
+  [6.05, 7.95, 'Am dritten Januar nehmen US-Soldaten'], [8.00, 10.45, 'Venezuelas Präsidenten Maduro gefangen.'],
+  [10.64, 13.24, 'Am selben Tag gehen in Berlin nach einem Brandanschlag'], [13.28, 15.98, 'für 45.000 Haushalte die Lichter aus.'],
+  [16.24, 19.62, 'Im Februar greifen die USA und Israel den Iran an,'], [19.68, 22.00, 'danach wird Tanken so teuer wie nie.'],
+  [22.29, 24.65, 'Im März strandet Wal Timmy in der Ostsee.'], [24.88, 28.12, 'Halb Deutschland fiebert mit, aber der Wal überlebt nicht.'],
+  [28.31, 30.74, 'Im April fliegen vier Menschen um den Mond,'], [30.80, 33.50, 'weiter weg von der Erde als je ein Mensch zuvor.'],
+  [33.74, 36.78, 'Im Mai bricht auf einem Kreuzfahrtschiff das Hantavirus aus,'], [36.84, 38.15, 'drei Menschen sterben.'],
+  [38.32, 41.60, 'Im Juni fällt der Hitzerekord: 41,8 Grad.'],
+  [42.48, 44.55, 'Im Juli wird Spanien Weltmeister,'], [44.60, 46.72, 'da ist Deutschland längst wieder zu Hause.'],
+  [46.93, 50.55, 'Und in Berlin stirbt bei einem Anschlag auf den CSD eine Frau.'],
+  [50.79, 54.30, 'Im August liegt am Flughafen Leipzig eine Drohne mit Sprengstoff.'], [54.48, 57.65, 'Und Millionen schauen zu, wie der Mond die Sonne verdeckt.'],
+  [57.92, 60.36, 'Im September gewinnt die AfD in Sachsen-Anhalt'], [60.40, 62.10, 'mit 43,8 Prozent,'], [62.60, 65.25, 'seit Dezember stellt sie dort den Ministerpräsidenten.'],
+  [65.58, 66.50, 'Und der Oktober?'], [66.64, 69.40, 'Da gehen Zehntausende junge Menschen auf die Straße,'], [69.44, 71.85, 'für bessere Schulen und gegen die Wehrpflicht.'],
+  [72.00, 74.55, 'Am Abend werden in Frankfurt Läden geplündert.'],
+  [74.71, 77.65, 'Im November verlieren Trumps Republikaner den Kongress.'], [77.84, 80.62, 'Und im Dezember bombardieren die USA Kuba.'],
+  [81.09, 82.85, 'Welcher Monat bleibt dir im Kopf?'], [82.92, 84.75, 'Überleg gut, denn:']];
+const MV = 'Modell vereinfacht';
+const QUELLEN = [[0, 'Quellen: bpb, ZDFheute, NASA · ' + MV], [6.2, 'Quelle: ZDFheute · ' + MV], [8.75, 'Originalaufnahme: US-Luftwaffe, 3. Januar 2026'], [10.8, 'Quelle: Senat Berlin · ' + MV], [16.6, 'Quelle: bpb · ' + MV], [19.65, 'Quelle: ADAC · ' + MV],
+  [22.6, 'Quelle: IFAW · ' + MV], [26.5, 'Bucht bei Poel, April 2026 · Foto: Roy Zuo, CC BY-SA 4.0'], [28.7, 'Quelle: NASA · ' + MV], [31.0, 'Originalaufnahme: NASA, Artemis 2, April 2026'], [34.1, 'Quelle: WHO · ' + MV], [38.6, 'Quelle: ZDFheute, Drewitz (Möckern) · ' + MV], [42.8, 'Quelle: ZDFheute · ' + MV],
+  [47.2, 'Quelle: deutschland.de · Szene nachgestellt'], [51.2, 'Quelle: ORF · ' + MV], [54.5, 'Originalaufnahme (Mehrfachbelichtung): NASA/Bill Ingalls'], [58.2, 'Quelle: Berliner Zeitung · ' + MV], [62.6, 'Quelle: ORF · ' + MV], [66.2, 'Quelle: ZDFheute · ' + MV], [72.1, 'Quelle: Handelsverband Hessen · ' + MV], [75.0, 'Quelle: ZDFheute · ' + MV], [78.2, 'Quelle: Tagesspiegel · ' + MV], [81.0, 'Quellen: bpb, ZDFheute, NASA · ' + MV]];
+const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN: [39.0, 42.0]}); window.setT = t => setOv(t);
+if (Q.get('bg')) { const b = document.getElementById('bg'); b.src = Q.get('bg'); b.style.display = 'block'; await b.decode() }
+await document.fonts.ready; setOv(+Q.get('t') || 0); fertig(1);
+</script></body></html>

@@ -41,8 +41,8 @@ def glas_bilder():
     ze = [u[1] * (1 - u[0]), u[2] * (1 - u[1]), u[3] * (1 - u[2]), 1 - u[3]]; F = [np.broadcast_to(ze[r] * sp[c], (ny, nx)) for r in range(4) for c in range(3)] + [np.broadcast_to(u[0], (ny, nx))]; ims = []
     for i in range(0, 15, 3): q = F[i:i + 3]; q += [np.zeros((ny, nx))] * (3 - len(q)); ims.append(img_to_blender(np.stack(q, -1), f's3_feld{i // 3}', 'Non-Color'))
     rng = np.random.default_rng(5); k = 190; nx, ny = int(2 * GX * k), int((GO - GU) * k); x = np.linspace(-GX, GX, nx)[None]; y = np.linspace(GO, GU, ny)[:, None]
-    rand = np.minimum(np.minimum(x + GX, GX - x), np.minimum(y - GU, GO - y)); a = 1 - .42 * np.exp(-rand / .16) - .20 * np.exp(-rand / .7); a = a * (1 + .035 * np.cos(TAU * y / .82)) * (1 - .22 * (x / GX) ** 2)
-    v = np.clip((y - GU) / 5.4, 0, 1); a = a * (.30 + .70 * v * v * (3 - 2 * v))                       # nach unten schwächer: dort stehen im Video die Untertitel
+    rand = np.minimum(np.minimum(x + GX, GX - x), np.minimum(y - GU, GO - y)); a = 1 - .40 * np.exp(-rand / .14) - .42 * np.exp(-rand / .9); a = a * (1 + .085 * np.cos(TAU * (y - .82) / .82)) * (1 - .25 * (x / GX) ** 2)
+    v = np.clip((y + 3.) / 4.6, 0, 1); a = a * (.17 + .83 * v * v * (3 - 2 * v))                       # nach unten schwächer: dort stehen im Video die Untertitel
     a = a * (1 + .012 * _feld(rng, ny, nx, 60, 60) + .010 * _feld(rng, ny, nx, 9, 40)); im = Image.new('L', (nx, ny), 0); d = ImageDraw.Draw(im); R_ = random.Random(8)
     for _ in range(420): q, p, r = R_.uniform(0, nx), R_.uniform(0, ny), R_.choice((.5, .7, .8, 1.1)); d.ellipse((q - r, p - r, q + r, p + r), fill=R_.randint(40, 170))
     for _ in range(46):
@@ -50,14 +50,14 @@ def glas_bilder():
         for _ in range(R_.randint(8, 22)): P.append((q, p)); w_ += R_.uniform(-.5, .5); q += 2.4 * math.cos(w_); p += 2.4 * math.sin(w_)
         d.line(P, fill=R_.randint(60, 150), width=1)
     a = a * (1 - gaussian_filter(np.asarray(im, np.float32) / 255, .55) * .8) + rng.uniform(-.5, .5, (ny, nx)) / 255; return ims, img_to_blender(np.clip(a, 0, 1), 's3_flaeche', 'Non-Color')
-def milchglas(E0=2.1):
+def milchglas(E0=1.55):
     """Glasplatte mit Aussparungen unter den Dias. Gibt (Material, [13 Regler]) zurück"""
     ims, ruhe = glas_bilder(); m = bpy.data.materials.new('s3_glas'); nt, b = nodes(m); L, N = nt.links, nt.nodes; uv = _uv(nt); K = []; s = None
     for i, im in enumerate(ims):
         c = _kanal(nt, _bild(nt, im, uv, art='Linear')[0])
         for j in range(3 if i < 4 else 1): q = N.new('ShaderNodeMath'); q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = 1.; q.inputs[2].default_value = 0.; L.new(c[j], q.inputs[0]); (L.new(s, q.inputs[2]) if s else None); s = q.outputs[0]; K.append(q.inputs[1])
     ge = N.new('ShaderNodeNewGeometry'); f = rech(nt, 'MULTIPLY', rech(nt, 'MULTIPLY', s, _bild(nt, ruhe, uv, art='Linear')[0]), rech(nt, 'MULTIPLY_ADD', ge.outputs['Backfacing'], -E0, E0)); L.new(f, b.inputs['Emission Strength'])
-    L.new(_misch(nt, _bereich(nt, s, .15, .9), '#ffe2cf', '#f1f6ff'), b.inputs['Emission Color']); b.inputs['Base Color'].default_value = srgb('#aeb2b4'); L.new(_rau(nt, _obj(nt), 2.2, 5, .3, .7, .16, .34), b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .5
+    L.new(_misch(nt, _bereich(nt, s, .15, .9), '#ffdcc4', '#eaf2ff'), b.inputs['Emission Color']); b.inputs['Base Color'].default_value = srgb('#34373a'); L.new(_rau(nt, _obj(nt), 2.2, 5, .3, .7, .16, .34), b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .5
     lu = .025; xs, ys, loch = {-GX, GX}, {GU, GO}, []
     for nr in range(1, 13): x, y = dia_ort(nr); q = (x - .5 - lu, x + .5 + lu, y - H / 2 - lu, y + H / 2 + lu); loch.append(q); xs |= {q[0], q[1]}; ys |= {q[2], q[3]}
     xs, ys = sorted(xs), sorted(ys); V = [(x, y, 0.) for y in ys for x in xs]; n = len(xs); F = []
@@ -74,10 +74,10 @@ def milchglas(E0=2.1):
 def stempel(nr):
     """Aufdruck eines Rahmens: R = Stempel mit dem Monatsnamen, G = feiner Vordruck, B = Schmutz und Abrieb"""
     k = 900 if nr == 4 else 520; nx, ny = round(MB * k), round(MH * k); rng = np.random.default_rng(40 + nr); R_ = random.Random(nr); im = Image.new('L', (nx * 2, ny * 2), 0); d = ImageDraw.Draw(im); K = 2 * k
-    f = ImageFont.truetype(f'{D}/{BC}', round(.158 * K)); tx = MONATE[nr - 1].upper(); sp = .020 * K; b = sum(d.textlength(c, font=f) for c in tx) + sp * (len(tx) - 1); x, y = nx - b / 2 + R_.uniform(-.012, .012) * K, (MH - RU * .5 + .0555) * K
+    f = ImageFont.truetype(f'{D}/{BC}', round(.166 * K)); tx = MONATE[nr - 1].upper(); sp = .020 * K; b = sum(d.textlength(c, font=f) for c in tx) + sp * (len(tx) - 1); x, y = nx - b / 2 + R_.uniform(-.012, .012) * K, (MH - RU * .5 + .0575) * K
     for c in tx: d.text((x, y), c, font=f, fill=255, anchor='ls'); x += d.textlength(c, font=f) + sp
     im = im.rotate(R_.uniform(-.8, .8), Image.BICUBIC, center=(nx, y)).resize((nx, ny), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; ko = k / 520; w_ = gaussian_filter(a, 1.1 * ko); innen = gaussian_filter(a, 4. * ko)
-    a = np.clip((w_ + .055 * _feld(rng, ny, nx, 1.2 * ko, 1.2 * ko) - .42) / .16, 0, 1) * np.clip(.98 - .22 * innen + .10 * _feld(rng, ny, nx, 5 * ko, 7 * ko) - .10 * np.clip(_feld(rng, ny, nx, 40 * ko, 60 * ko), 0, 3), 0, 1)        # satter Rand, magere Mitte wie bei einem Gummistempel
+    a = np.clip((w_ + .035 * _feld(rng, ny, nx, 1.6 * ko, 1.6 * ko) - .38) / .16, 0, 1) * np.clip(1.04 - .12 * innen + .06 * _feld(rng, ny, nx, 5 * ko, 7 * ko) - .07 * np.clip(_feld(rng, ny, nx, 40 * ko, 60 * ko), 0, 3), 0, 1)        # satter Rand, magere Mitte wie bei einem Gummistempel
     im = Image.new('L', (nx * 2, ny * 2), 0); d = ImageDraw.Draw(im); f = ImageFont.truetype(f'{D}/{BC}', round(.060 * K)); yo = .068 * K; d.text((.17 * K, yo), f'{nr:02d}', font=f, fill=255, anchor='ls'); d.text(((MB - .17) * K, yo), '2026', font=f, fill=255, anchor='rs')
     d.polygon([(.232 * K, yo), (.232 * K, yo - .040 * K), (.262 * K, yo - .020 * K)], fill=255); [d.line((q * K, (MH - .030) * K, q * K, (MH - .012) * K), fill=150, width=round(.003 * K)) for q in np.linspace(.17, MB - .17, 2)]
     g = np.asarray(im.resize((nx, ny), Image.LANCZOS), np.float32) / 255; y_, x_ = np.mgrid[0:ny, 0:nx] / k; ra = np.minimum(np.minimum(x_, MB - x_), np.minimum(y_, MH - y_)); s = .40 * np.exp(-ra / .012) * (.6 + .4 * _feld(rng, ny, nx, 12 * ko, 12 * ko).clip(-1, 1.5)) + .16 * np.clip(_feld(rng, ny, nx, 55 * ko, 55 * ko) - .5, 0, 2)
@@ -88,9 +88,9 @@ def stempel(nr):
 def karton(nr):
     """Karton des Rahmens; leuchtet von unten ganz leicht durch (Regler zurück)"""
     m = bpy.data.materials.new(f's3_karton{nr}'); nt, b = nodes(m); L = nt.links; R_ = random.Random(nr * 7); o = _obj(nt); co = _skal(nt, o, (1 / MB, 1 / MH, 1), (.5, .5, 0)); c = _kanal(nt, _bild(nt, stempel(nr), co)[0]); v = _skal(nt, o, (1, 1, 1), (nr * 3.1, nr * 1.7, 0))
-    p = _misch(nt, _rau(nt, v, 1.6, 4, .3, .7), ('#ece7dc', '#e9e6df', '#efe9da', '#e6e4de')[nr % 4], ('#ded6c6', '#dcd8cf', '#e2d8c4', '#d8d6d0')[nr % 4]); p = _misch(nt, rech(nt, 'MULTIPLY', c[2], .75), p, '#7d7363'); p = _misch(nt, rech(nt, 'MULTIPLY', c[1], .80), p, '#4c4a4c'); p = _misch(nt, rech(nt, 'MULTIPLY', c[0], .94), p, '#10131f'); L.new(p, b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = .74; b.inputs['Specular IOR Level'].default_value = .30; b.inputs['Sheen Weight'].default_value = .08; fa = _rau(nt, _skal(nt, v, (26, 60, 26)), 1., 4, .3, .7); L.new(_bump(nt, fa, .16, .0022, _bump(nt, _rau(nt, v, 9., 3, .3, .7), .10, .008)), b.inputs['Normal'])
-    L.new(_mal(nt, _misch(nt, rech(nt, 'MAXIMUM', c[0], rech(nt, 'MULTIPLY', c[1], .7)), '#ffe3c2', '#0a0908'), _rau(nt, v, 3.1, 4, .25, .75, .7, 1.25)), b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .05; m.cycles.emission_sampling = 'NONE'; return m, b.inputs['Emission Strength']
+    p = _misch(nt, _rau(nt, v, 1.6, 4, .3, .7), ('#f4f3f0', '#f1f1ef', '#f5f2eb', '#eeefee')[nr % 4], ('#e6e3dc', '#e4e3de', '#e8e2d6', '#e0e0de')[nr % 4]); p = _mal(nt, p, _rau(nt, _skal(nt, v, (80, 110, 80)), 1., 4, .3, .7, .96, 1.03)); p = _misch(nt, rech(nt, 'MULTIPLY', c[2], .80), p, '#77716a'); p = _misch(nt, rech(nt, 'MULTIPLY', c[1], .80), p, '#4c4a4c'); p = _misch(nt, rech(nt, 'MULTIPLY', c[0], .94), p, '#10131f'); L.new(p, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = .74; b.inputs['Specular IOR Level'].default_value = .30; b.inputs['Sheen Weight'].default_value = .08; fa = _rau(nt, _skal(nt, v, (95, 130, 95)), 1., 5, .25, .75); L.new(_bump(nt, rech(nt, 'MULTIPLY_ADD', c[2], -.7, fa), .26, .0022, _bump(nt, _rau(nt, v, 6., 4, .3, .7), .16, .010)), b.inputs['Normal'])
+    L.new(_mal(nt, _misch(nt, rech(nt, 'MAXIMUM', c[0], rech(nt, 'MULTIPLY', c[1], .7)), '#fff0de', '#0a0908'), _rau(nt, v, 3.1, 4, .25, .75, .7, 1.25)), b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .05; m.cycles.emission_sampling = 'NONE'; return m, b.inputs['Emission Strength']
 def rahmen_netz():
     """Rahmen mit runden Ecken, geprägter Linie um das Fenster, gefaster Fensterkante und dünner schwarzer Metallmaske. Ursprung = Mitte des Rahmens, zwei Materialplätze"""
     fy = (RU - RO) / 2; R1 = lambda e, r, z: [(x, y, z) for x, y in rrect_poly(MB - 2 * e, MH - 2 * e, r, 6)]; R2 = lambda e, r, z: [(x, y + fy, z) for x, y in rrect_poly(W + 2 * e, H + 2 * e, r, 6)]; z = Z1
@@ -112,20 +112,20 @@ def faecher():
     bpy.context.view_layer.update(); return G
 
 # ---------- Metall, Jahreszahl ----------
-def alu(name, farbe='#8b9096', rau=.30, achse=0, dunkel=1.):
+def alu(name, farbe='#a2a7ad', rau=.30, achse=0, dunkel=1.):
     """gebürstetes Aluminium mit Fingerspuren und einzelnen Kratzern"""
     def f(nt, b):
-        L = nt.links; o = _obj(nt); b.inputs['Metallic'].default_value = 1.; sc = (1.1, 95, 95) if achse == 0 else (95, 1.1, 95); s = _rau(nt, _skal(nt, o, sc), 1.5, 6, .25, .75); fl = _rau(nt, o, 1.7, 5, .35, .7); L.new(_misch(nt, fl, farbe, '#767b81'), b.inputs['Base Color'])
+        L = nt.links; o = _obj(nt); b.inputs['Metallic'].default_value = 1.; sc = (1.1, 95, 95) if achse == 0 else (95, 1.1, 95); s = _rau(nt, _skal(nt, o, sc), 1.5, 6, .25, .75); fl = _rau(nt, o, 1.7, 5, .35, .7); L.new(_misch(nt, fl, farbe, '#858a90'), b.inputs['Base Color'])
         kr = _rau(nt, _skal(nt, o, (3, 210, 3) if achse == 0 else (210, 3, 3), rot=(0, 0, .5)), 1., 2, .74, .80); L.new(rech(nt, 'ADD', rech(nt, 'MULTIPLY_ADD', s, .16, rau - .08), rech(nt, 'MULTIPLY', fl, .09)), b.inputs['Roughness']); L.new(_bump(nt, rech(nt, 'SUBTRACT', s, rech(nt, 'MULTIPLY', kr, .8)), .22, .0024), b.inputs['Normal'])
     return G_(name, f)
 def letternmetall():
     """schwarz brünierte Oberseite, blank geriebene Fasen"""
     def f(nt, b):
         L, N = nt.links, nt.nodes; o = _obj(nt); ge = N.new('ShaderNodeNewGeometry'); nz = rech(nt, 'ABSOLUTE', xyz(nt, ge.outputs['Normal'])[2]); fa = rech(nt, 'MULTIPLY', _bereich(nt, nz, .06, .22), _bereich(nt, nz, .985, .93)); s = _rau(nt, _skal(nt, o, (1.2, 60, 60)), 1.4, 6, .25, .75); fl = _rau(nt, o, 2.4, 5, .35, .7); kr = _rau(nt, _skal(nt, o, (150, 2.2, 2), rot=(0, 0, .7)), 1., 2, .75, .82); g = rech(nt, 'MULTIPLY', fa, _rau(nt, o, 5., 5, .22, .6, .35, 1.))
-        L.new(_misch(nt, rech(nt, 'MAXIMUM', g, rech(nt, 'MULTIPLY', kr, .35)), _misch(nt, fl, '#0a0b0d', '#15161a'), '#9ea4ab'), b.inputs['Base Color']); L.new(rech(nt, 'MULTIPLY_ADD', g, .15, .82), b.inputs['Metallic']); L.new(rech(nt, 'ADD', rech(nt, 'MULTIPLY_ADD', s, .12, .22), rech(nt, 'MULTIPLY', fl, .12)), b.inputs['Roughness']); L.new(_bump(nt, rech(nt, 'SUBTRACT', s, kr), .20, .003), b.inputs['Normal']); b.inputs['Coat Weight'].default_value = .30; b.inputs['Coat Roughness'].default_value = .16
+        L.new(_misch(nt, rech(nt, 'MAXIMUM', g, rech(nt, 'MULTIPLY', kr, .35)), _misch(nt, fl, '#1d1f23', '#2c2f35'), '#c9ced4'), b.inputs['Base Color']); L.new(rech(nt, 'MULTIPLY_ADD', g, .15, .82), b.inputs['Metallic']); L.new(rech(nt, 'ADD', rech(nt, 'MULTIPLY_ADD', s, .12, .22), rech(nt, 'MULTIPLY', fl, .12)), b.inputs['Roughness']); L.new(_bump(nt, rech(nt, 'SUBTRACT', s, kr), .20, .003), b.inputs['Normal']); b.inputs['Coat Weight'].default_value = .30; b.inputs['Coat Roughness'].default_value = .16
     return G_('s3_lettern', f)
 def jahreszahl():
-    o = text3d('2026', KAP / .728, letternmetall(), .080, .020, IT8, space=1.02); o.name = 's3_2026'; o.rotation_euler = (0, 0, 0); o.data.bevel_resolution = 4; o.data.resolution_u = 24; o.location = (0, YZ, .104); return o
+    o = text3d('2026', KAP / .728, letternmetall(), .125, .026, IT8, space=1.02); o.name = 's3_2026'; o.rotation_euler = (0, 0, 0); o.data.bevel_resolution = 4; o.data.resolution_u = 24; o.location = (0, YZ, .155); return o
 def tischrahmen():
     """Metallrahmen mit Gehrung, Gummifuge, Schrauben, eingeätzter Skala, Schalter und Kontrolllicht"""
     mw, ms = alu('s3_alu_w'), alu('s3_alu_s', achse=1); a, b, c, d = -GX, GX, GU, GO; P = [(a, c), (b, c), (b, d), (a, d)]; A = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; pr = [(0., -.02), (0., .030), (.007, .037), (ME - .016, .037), (ME, .021), (ME, TISCH + .02)]
@@ -175,9 +175,9 @@ def fadenzaehler(ort, dreh):
     for i in range(-7, 8): l = .034 if i % 5 == 0 else .020; n.box((.0045, l, .001), (i * .0235, -.18 - l / 2, d + .0005), sw); n.box((l, .0045, .001), (-.18 - l / 2, i * .0235, d + .0005), sw)
     o = n.fertig(); o.parent = e; g = Netz('s3_linse'); rl = r - .003; R_ = .62; s = R_ - math.sqrt(R_ * R_ - rl * rl); P = [(rl * i / 14, h + .012 + (math.sqrt(R_ * R_ - (rl * i / 14) ** 2) - R_ + s) * 1.) for i in range(15)]; Q_ = [(q, 2 * (h + .012) - z) for q, z in P][::-1]
     gl = glas_mat('s3_linse', '#f6fbff', .0, 1., 1.52); g.dreh(P[::1] + Q_[1:], (0, 0, 0), gl, 56); o = g.fertig(); o.parent = e; return e
-def fettstift(ort, dreh, farbe='#b3161c', L_=1.9):
+def fettstift(ort, dreh, farbe='#8c1518', L_=1.9):
     """roter Fettstift mit gewickelter Papierhülle, Faden und angeschnittener Mine; liegt auf dem Glas"""
-    n = Netz('s3_stift'); r = .083; pa = mat('s3_huelle', farbe, .42, coat=.25, noise=.08, nscale=8, bump=.05, bscale=30); mi = mat('s3_mine', '#c8161c', .38, coat=.3, bump=.2, bscale=26); ho = M('s3_papier', '#cdbb9a', .8); si = M('s3_faden', '#e8e2d2', .8); q = lambda x: (x, 0, 0)
+    n = Netz('s3_stift'); r = .083; pa = mat('s3_huelle', farbe, .42, coat=.25, noise=.08, nscale=8, bump=.05, bscale=30); mi = mat('s3_mine', '#a5161a', .45, coat=.15, bump=.2, bscale=26); ho = M('s3_papier', '#cdbb9a', .8); si = M('s3_faden', '#e8e2d2', .8); q = lambda x: (x, 0, 0)
     n.dreh([(0, -L_ / 2), (r * .97, -L_ / 2), (r, -L_ / 2 + .006), (r, L_ / 2 - .34)], (0, 0, r + .004), pa, 36, (1, 0, 0)); n.dreh([(r * 1.03, -L_ / 2 + .10), (r * 1.03, -L_ / 2 + .22)], (0, 0, r + .004), M('s3_banderole', '#d9b45a', .3, .8), 36, (1, 0, 0))
     for k in range(5): x = L_ / 2 - .34 + k * .022; n.dreh([(r * (1.00 - .07 * k), x), (r * (.985 - .07 * k), x + .024)], (0, 0, r + .004), ho if k % 2 else pa, 36, (1, 0, 0))
     n.dreh([(r * .66, L_ / 2 - .24), (r * .66, L_ / 2 - .10), (r * .56, L_ / 2 - .045), (r * .30, L_ / 2 - .008), (0, L_ / 2)], (0, 0, r + .004), mi, 32, (1, 0, 0))
@@ -185,18 +185,15 @@ def fettstift(ort, dreh, farbe='#b3161c', L_=1.9):
     for i in range(3): n.box((.36, .0016, .012 if i else .03), (-.1, -r * .985, r + .004 + .01 * (i - 1)), si)
     o = n.fertig(); o.location = (*ort, 0); o.rotation_euler = (0, 0, math.radians(dreh)); return o
 def pinzette(ort, dreh, L_=2.05):
-    """Pinzette mit breiten Spitzen (für Film), liegt flach auf dem Glas"""
-    ms = alu('s3_pinzette', '#b4b9be', .20); n = Netz('s3_pinzette')
+    """Pinzette auf der Seite liegend: hinten verschweißt, federnde Schenkel mit Griffrillen, schlanke Spitzen"""
+    ms = M('s3_pinzette', '#c2c6ca', .24, 1., noise=.06, nscale=4); n = Netz('s3_pinzette'); mitte = lambda t: .020 + .150 * ss(.10, .55, t) * (1 - .80 * ss(.55, 1.02, t)); dick = lambda t: lerp(.021, .024, ss(0, .3, t)) * (1 - .62 * ss(.72, 1., t)); hoch = lambda t: lerp(.115, .150, ss(.05, .4, t)) * (1 - .70 * ss(.60, 1., t))
     for s in (-1, 1):
-        P = []
-        for t in np.linspace(0, 1, 34): x = -L_ / 2 + L_ * t; y = .012 + .145 * math.sin(math.pi * min(1., t * 1.06)) ** .9 * (1 - .25 * t) if t < .94 else .012 + .02 * (1 - t) / .06; b = lerp(.040, .070, ss(0, .35, t)) * (1 - .55 * ss(.55, .90, t)) + .028 * ss(.90, .95, t); P.append((x, s * y, b))
-        V = []; F = []
-        for x, y, b in P: V += [(x, y - s * .011, .008), (x, y + s * .011, .008), (x, y + s * .011, .012 + 2 * b), (x, y - s * .011, .012 + 2 * b)]
-        for i in range(len(P) - 1):
-            for j in range(4): a, c = i * 4 + j, i * 4 + (j + 1) % 4; F.append((a, c, c + 4, a + 4))
-        F += [(0, 1, 2, 3), tuple(len(V) - 4 + j for j in range(4))]; n.add(V, F, ms, [True] * (len(F) - 2) + [False] * 2)
-    for i in range(12): [n.box((.012, .010, .10), (-.42 + i * .05, s * (.012 + .145 * math.sin(math.pi * min(1., ((-.42 + i * .05) / L_ + .5) * 1.06)) ** .9 * (1 - .25 * ((-.42 + i * .05) / L_ + .5)) + .012), .078), ms, .002) for s in (-1, 1)]
-    o = n.fertig(); o.location = (*ort, 0); o.rotation_euler = (0, 0, math.radians(dreh)); return o
+        V, F = [], []; N_ = 44
+        for i in range(N_ + 1):
+            t = i / N_; x = -L_ / 2 + L_ * t; y, d, h = s * mitte(t), dick(t), hoch(t); fa = .006 * (1 - .6 * t); V += [(x, y - d + fa, .008), (x, y + d - fa, .008), (x, y + d, .008 + fa), (x, y + d, .008 + h - fa), (x, y + d - fa, .008 + h), (x, y - d + fa, .008 + h), (x, y - d, .008 + h - fa), (x, y - d, .008 + fa)]
+        F = [(i * 8 + j, i * 8 + (j + 1) % 8, i * 8 + 8 + (j + 1) % 8, i * 8 + 8 + j) for i in range(N_) for j in range(8)] + [tuple(range(8)), tuple(N_ * 8 + j for j in range(8))]; n.add(V, F, ms)
+        for i in range(13): t = .47 + i * .020; n.box((.014, .012, hoch(t) * .8), (-L_ / 2 + L_ * t, s * (mitte(t) + dick(t) + .004), .008 + hoch(t) / 2), ms, .003)
+    n.box((.26, .070, .105), (-L_ / 2 + .10, 0, .060), ms, .010); o = n.fertig(); o.location = (*ort, 0); o.rotation_euler = (0, 0, math.radians(dreh)); return o
 
 # ---------- Schreibtisch ----------
 def kontaktbogen_bild():
@@ -236,11 +233,11 @@ def schreibtisch():
 
 # ---------- Kamera ----------
 FL, REIF, FT = 43.5, 1.80, 1.1
-P0, T0, R0 = Vector((-2.15, 4.15, 7.0)), Vector((-.42, 2.35, 0)), -9.
-P1, T1, R1 = Vector((-.46, 4.30, 13.75)), Vector((.0, .74, 0)), -.7
+P0, T0, R0 = Vector((-2.55, 4.75, 7.7)), Vector((.02, 2.55, 0)), -7.5
+P1, T1, R1 = Vector((-1.25, 4.40, 13.65)), Vector((.0, .74, 0)), -.7
 def wand(t):
     """Blick auf den Tisch: beginnt nah und verdreht über Jahreszahl und Januar, zieht in einem Bogen auf; danach ruhiges Kreisen mit leichter Annäherung. (Ort, Ziel, Drehung in Grad)"""
-    q = 1 - (1 - cl(t / REIF)) ** 3; b = math.sin(math.pi * q); return P0.lerp(P1, q) + Vector((-.30 * b + .150 * t, .30 * b - .02 * t, -.090 * t)), T0.lerp(T1, q) + Vector((.006 * t, -.006 * t, 0)), lerp(R0, R1, q) + .34 * t
+    q = 1 - (1 - cl(t / REIF)) ** 3; b = math.sin(math.pi * q); return P0.lerp(P1, q) + Vector((-.30 * b + .300 * t, .30 * b - .02 * t, -.090 * t)), T0.lerp(T1, q) + Vector((.006 * t, -.006 * t, 0)), lerp(R0, R1, q) + .30 * t
 def fahrt(t, april):
     """(Ort, Ziel, hoch, Linse, Fokusabstand, Blende)"""
     p, z, r = wand(t); q = 1 - (1 - cl(t / REIF)) ** 3; fo, bl = (z - p).length, lerp(.11, .30, q); u = Vector((math.sin(math.radians(r)), math.cos(math.radians(r)), 0)); k = s5(*Z.FLUG, t); l = FL
@@ -251,6 +248,10 @@ def fahrt(t, april):
         n = Vector((lerp(p.x, P.x, fs), lerp(p.y, P.y, fs), lerp(p.z, P.z, f))); z = z.lerp(Q_, fs); u = u.lerp(U, s5(0, 1, cl(fs))).normalized(); fo = lerp(n.z, (z - n).length, f); p = n; l = lerp(FL, l1, k); bl = math.exp(lerp(math.log(bl), math.log(3.2), k))
     return p, z, u, l, fo, bl
 
+def schein():
+    """leichtes Überstrahlen der hellen Glasfläche im Objektiv (Nachbearbeitung in Blender); gibt den Stärkeregler zurück"""
+    s = bpy.context.scene; s.render.compositor_device = 'CPU'; nt = bpy.data.node_groups.new('s3_schein', 'CompositorNodeTree'); s.compositing_node_group = nt; nt.interface.new_socket(name='Image', in_out='OUTPUT', socket_type='NodeSocketColor'); a = nt.nodes.new('CompositorNodeRLayers'); g = nt.nodes.new('CompositorNodeGlare'); o = nt.nodes.new('NodeGroupOutput'); I = {i.name: i for i in g.inputs}
+    I['Type'].default_value = 'Bloom'; I['Quality'].default_value = 'High'; I['Threshold'].default_value = .75; I['Smoothness'].default_value = .5; I['Maximum'].default_value = 4.; I['Strength'].default_value = .3; I['Size'].default_value = .6; nt.links.new(a.outputs['Image'], g.inputs['Image']); nt.links.new(g.outputs[0], o.inputs[0]); return I['Strength']
 def nur_s3(lampen, teile=('s3_',)):
     """Lichtverknüpfung: Das Raumlicht trifft nur Tisch und Gegenstände, nie das Innere der Dias"""
     k = bpy.data.collections.new('s3_empfaenger' + teile[0])
@@ -269,15 +270,18 @@ def build(w, h, spp):
     gm, K = milchglas(); DK = dias(); jahreszahl(); tischrahmen(); requisiten(); schreibtisch(); vals += [(k, 'default_value') for k in K + DK]
     L = []
     def li(name, *a, glanz=True, **k): o = area(name, *a, **k); o.visible_camera = False; o.visible_glossy = glanz; L.append(o); return o
-    li('s3_lampe', (6.4, 8.2, 6.2), (.2, 1.2, 0), 1.1, 210, srgb('#ffc58a')[:3], spread=math.radians(110)); li('s3_kuehl', (-8., 1.0, 5.2), (-.5, .5, 0), 2.6, 60, srgb('#8fb0ff')[:3], spread=math.radians(110)); li('s3_kegel', (3.6, 9.2, 4.6), (1.2, 6.8, TISCH), .7, 34, srgb('#ffb870')[:3], spread=math.radians(80))
+    li('s3_lampe', (5.4, 7.6, 5.4), (.2, 1.6, 0), 1.0, 235, srgb('#fff0e0')[:3], spread=math.radians(110)); li('s3_kuehl', (-7.4, 4.6, 5.2), (-.5, 1.2, 0), 2.4, 52, srgb('#b4cbff')[:3], spread=math.radians(110)); li('s3_kegel', (3.6, 9.2, 4.6), (1.2, 6.8, TISCH), .7, 60, srgb('#ffb870')[:3], spread=math.radians(80))
     # Spiegelbild für Lettern und Metall: Lichttafel über der Kamera, nur in Spiegelungen zu sehen; sie wandert und zieht einen Glanz über die Zahl
     m = bpy.data.materials.new('s3_glanz'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes; Q_ = nt.links; o = N.new('ShaderNodeOutputMaterial'); e = N.new('ShaderNodeEmission'); sp = xyz(nt, _obj(nt)); d = rech(nt, 'MULTIPLY_ADD', sp[1], .45, sp[0]); band = lambda x0, br, st: rech(nt, 'MULTIPLY', _bereich(nt, rech(nt, 'ABSOLUTE', rech(nt, 'SUBTRACT', d, x0)), br, br * .25), st)
     Q_.new(rech(nt, 'ADD', rech(nt, 'ADD', band(0., 1.5, 2.2), band(-7.5, .8, 1.3)), rech(nt, 'ADD', band(8., 2.4, .7), .035)), e.inputs[1]); e.inputs[0].default_value = srgb('#ffe9cf'); Q_.new(e.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; gt = flaeche('s3_glanz', -22, 22, -12, 14, 0, m); gt.location = (0, 4.4, 17.); gt.visible_camera = gt.visible_diffuse = gt.visible_shadow = gt.visible_transmission = False; mov.append(gt)
-    nur_s3(L)
+    # Lichtkanten am Horizont, nur in Spiegelungen: zeichnen die Fasen der Lettern, Lupe, Pinzette und den Metallrahmen nach
+    for nm, P_, fb, st in (('r', ((11, -9, 6.5), (11, 11, 6.5), (11, 11, .6), (11, -9, .6)), '#ffd2a0', 2.6), ('l', ((-11, 11, 6.), (-11, -9, 6.), (-11, -9, .8), (-11, 11, .8)), '#a8c4ff', 1.5), ('o', ((9, 14, 6.), (-9, 14, 6.), (-9, 14, .8), (9, 14, .8)), '#ffdcb4', 1.9)):
+        me = bpy.data.meshes.new('s3_kante_' + nm); me.from_pydata(P_, [], [(0, 1, 2, 3)]); me.materials.append(emis('s3_kante_' + nm, fb, st)[0]); me.materials[0].cycles.emission_sampling = 'NONE'; o = link(bpy.data.objects.new('s3_kante_' + nm, me)); o.visible_camera = o.visible_diffuse = o.visible_shadow = o.visible_transmission = False
+    nur_s3(L); gl = schein(); vals.append((gl, 'default_value'))
     def pose(t):
         for m in G: m.licht(Z.hell(m.nr, t)); m.pose(t - Z.APRIL0 if m.nr == 4 else t - 4.5 - (m.nr * .73) % 3)
         for i in range(12): q = Z.hell(i + 1, t); K[i].default_value = .02 + .98 * q * lerp(.86, 1., ss(0, 1.4, t - Z.AN[i + 1])); DK[i].default_value = .004 + .055 * q
-        K[12].default_value = roehre(t); gt.location.x = -3.4 + 1.5 * t
+        K[12].default_value = roehre(t); gl.default_value = .20 * (1 - s5(5.9, 6.6, t)); gt.location.x = -3.4 + 1.5 * t
         p, z, u, l, fo, bl = fahrt(t, april); blick(cam, p, z, u, l); cam.data.dof.focus_distance = fo; cam.data.dof.aperture_fstop = bl
     pose(0); return sammeln(pose, G, mov, vals)
 

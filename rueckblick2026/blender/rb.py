@@ -5,12 +5,12 @@ from netzbau import *
 from kzlib import *
 W, H, T = 1.0, 1.25, 1.2
 MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
-MODULE = ['m01_januar', 'm02_februar', 'm03_maerz', 'm04_april', 'm05_mai', 'm06_juni', 'm07_juli', 'm08_august', 'm09_september', 'm10_oktober', 'm11_november', 'm12_dezember']
+MODULE = ['m01_januar', 'm02_februar', 'm03_maerz', 'm04_april', 'm05_mai', 'm06_juni', 'm07_juli', 'm08_august', 'm09_september', 'm10_oktober', 'm11_november', 'm12_dezember', 'm01b_berlin', 'm02b_zapfsaeule', 'm07b_kerzen', 'm10b_laden']   # 13 bis 16: zweite Szenen für das ganze Video, stehen nicht in der Wand
 
 class Mini:
     """Eine Miniatur. Alles hängt an wurzel (nur wurzel wird vom Stil verschoben, gedreht, skaliert); nichts darf von Weltkoordinaten abhängen."""
     def __init__(s, nr):
-        s.nr = nr; s.name = MONATE[nr - 1]; s.wurzel = empty(f'm{nr:02d}'); s.mov = []; s.vals = []; s._lampen = []; s._glut = []; s.hell = 1.
+        s.nr = nr; s.name = (MONATE + ['Januar', 'Februar', 'Juli', 'Oktober'])[nr - 1]; s.wurzel = empty(f'm{nr:02d}'); s.mov = []; s.vals = []; s._lampen = []; s._glut = []; s.hell = 1.
         s.kam = {'nah': lambda t: ((0, -.30, .66), (0, .75, .54), 43.5), 'innen': lambda t: ((0, -.05, .62), (0, .9, .52), 43.5)}
         s.bewegung = lambda t: None
     def an(s, *obs, bewegt=False, eltern=None):
@@ -95,7 +95,7 @@ def wasser(mini, name, tief='#0b3440', flach='#1d6b73', rau=.08, welle=.35, mass
 
 # ---------- Laden, Platzhalter ----------
 def platzhalter(nr):
-    m = Mini(nr); f = ['#29405f', '#8a4a26', '#5b8c93', '#0d0f16', '#c98b45', '#d8883c', '#2f6b3d', '#1c2742', '#6f87a8', '#3b2c4c', '#34405e', '#122036'][nr - 1]
+    m = Mini(nr); f = ['#29405f', '#8a4a26', '#5b8c93', '#0d0f16', '#c98b45', '#d8883c', '#2f6b3d', '#1c2742', '#6f87a8', '#3b2c4c', '#34405e', '#122036', '#20304a', '#5a6470', '#3b2f3a', '#26304a'][nr - 1]
     huelle(m, verlauf_mat(f'ph{nr}', [(0, f), (1, '#101318')], .5), M(f'ph{nr}b', f, .8)); o = m.an(box('ph', (.34, .34, .34), (0, .6, .19), M(f'ph{nr}w', '#d9d4c8', .5), .02), bewegt=True); m.lampe((0, .3, 1.15), (0, .6, .2), .4, 45., '#ffe2b8')
     m.bewegung = lambda t: setattr(o, 'rotation_euler', (0, 0, t * .3 + nr)); return m
 def laden(nr, echt=None):
@@ -133,7 +133,7 @@ def passt(mini, name, t):
 def platz(n=2):
     """wartet auf einen freien Rechenplatz und hält ihn bis zum Prozessende"""
     os.makedirs('/tmp/claude-0/s/292135342584/scratchpad/rb/platz', exist_ok=True) if os.path.isdir('/tmp/claude-0/s/292135342584') else None
-    if os.environ.get('FUNCTION_GPU') or not os.path.isdir('/tmp/claude-0/s/292135342584/scratchpad/rb/platz'): return None
+    if os.environ.get('FUNCTION_GPU') or os.environ.get('OHNE_PLATZ') or not os.path.isdir('/tmp/claude-0/s/292135342584/scratchpad/rb/platz'): return None
     t0 = time.time()
     while True:
         for i in range(n):

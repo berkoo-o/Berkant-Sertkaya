@@ -25,9 +25,9 @@ def bake(f0, f1):
     for i, o in enumerate(M): put(o, 'location', A[i][0]); put(o, 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', A[i][1]); put(o, 'scale', A[i][2])
     for j, (d, p) in enumerate(pose.vals): put(d.id_data, d.path_from_id(p) if d.id_data != d else p, V[j], len(V[j][0]) == 1)
 if mode == 'still':
-    for t in sys.argv[6:]: pose(float(t)); bpy.context.view_layer.update(); print('T', t, round(render(os.path.join(os.path.abspath(out), f't{float(t):05.2f}.png')), 1), flush=True)
+    for t in sys.argv[6:]: pose(float(t)); getattr(pose, 'vor', lambda t: None)(float(t)); bpy.context.view_layer.update(); print('T', t, round(render(os.path.join(os.path.abspath(out), f't{float(t):05.2f}.png')), 1), flush=True)
 else:
     a, b = int(sys.argv[6]), int(sys.argv[7]); st = int(sys.argv[8]) if len(sys.argv) > 8 else 1; todo = [f for f in range(a, b, st) if not (os.path.exists(os.path.join(D, out, f'f{f:04d}.png')) and os.path.getsize(os.path.join(D, out, f'f{f:04d}.png')) > 5000)]
     if todo:
         bake(todo[0], todo[-1]); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
-        for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); print('F', f, round(render(os.path.join(D, out, f'f{f:04d}.png')), 1), flush=True)
+        for f in todo: S.cycles.seed = f % 97 + 1; getattr(pose, 'vor', lambda t: None)(f / FPS); S.frame_set(f); print('F', f, round(render(os.path.join(D, out, f'f{f:04d}.png')), 1), flush=True)
