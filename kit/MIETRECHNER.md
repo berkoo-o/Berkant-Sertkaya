@@ -96,3 +96,5 @@ RTX PRO 4500 Blackwell mit 8 zugeteilten Kernen und 62 GB Speicher, fünf Blende
 - **Fast zwei Stunden (rund 1,60 $) verloren, weil `schrift/` fehlte:** Der Mietrechner holt nur einzelne Ordner, die gemeinsame Textebene war nicht dabei. Die Textseite wurde dadurch nie fertig, und das Programm wartete ohne Meldung. Seitdem holt `kit/mietrechner.sh` den Ordner `schrift/` immer mit, und `kit/textebene.mjs` bricht nach 60 Sekunden ab und nennt die fehlenden Dateien.
 - Steht im Protokoll länger als fünf Minuten dieselbe Zeile, sofort mit `ps` und den Dateizeiten nachsehen. Eine Zeile wie „Schreibe die Textebene …“ heißt nicht, dass wirklich gearbeitet wird.
 - `kit/textebene.mjs` nimmt jetzt mit bis zu acht Browsern zugleich auf (rund 40 Bilder je Sekunde mit vier Browsern).
+- Der Rechner lief von 16:37 bis 20:08 Uhr (3,5 Stunden, rund 3,20 $ mit der abgebrochenen ersten Karte) und ist gelöscht. Ohne den Stillstand wären es rund 1,60 $ gewesen.
+- `kit/hochladen.mjs`: ffmpeg 8 sucht beim zweiten Durchgang sonst auch für den Ton eine Logdatei, deshalb `-pass:v` und `-passlogfile:v`.
