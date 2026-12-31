@@ -1,7 +1,7 @@
-# Ton des ganzen Rückblicks 2026 als nahtlose Schleife in Stereo: python3 ton.py <ausgabe.flac> [--nur-effekte]
+# Ton des ganzen Rückblicks 2026 als nahtlose Schleife in Stereo: python3 ton.py <ausgabe.flac> [--nur-effekte] [--liste] [--spuren]
 # Stimme Take 2 ungeschnitten ab 0 s, „Displaced“ 39 Takte ab dem Phrasenanfang (Takt 17 der Aufnahme), je Monat ein echtes Geräusch. Alle Zeiten kommen aus blender/filmplan.py.
 # Alles liegt auf einem Ring von 85,10 s: Was über das Ende hinausklingt, kommt am Anfang wieder heraus. Pegel der Geräusche in dB zur Stimme (K-bewertet wie bei LUFS).
-import sys, os, re, subprocess, tempfile, numpy as np
+import sys, os, re, subprocess, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt, lfilter, fftconvolve, resample
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/blender']; import filmplan as P, zeiten as Z
 SR = 48000; N = round(P.DUR * SR); AUS = [a for a in sys.argv[1:] if not a.startswith('--')][0]; NUR_FX = '--nur-effekte' in sys.argv
@@ -41,7 +41,7 @@ def setz(x, at, db, pan=0., fen=None, name=''):
 def schlag(n, at, db, a=0., d=.4, r=1., pan=0., tief=None, hoch=None, hall=0., nass=.35, s=.25, aus=None):
     x = anschlag(lade(n, a, d * r + .35, r), s)[:int(d * SR)]; x = hp(x, hoch) if hoch else x; x = rand(x, .001, aus or min(.12, len(x) / SR * .5)); x = fern(x, tief or 16000, hall, nass) if hall else lp(x, tief) if tief else x; setz(x, at - .003, db, pan, .03, n)
 def teppich(n, t0, t1, db, a=0., r=1., ein=.5, aus=.6, tief=None, hoch=90, hall=0., nass=.5, verlauf=None):
-    x = lade(n, a, (t1 - t0) * r + .05, r)[:int((t1 - t0) * SR)]; x = hp(x, hoch); x = fern(x, tief or 12000, hall, nass)[:len(x)] if hall else lp(x, tief) if tief else x
+    x = lade(n, a, (t1 - t0) * r + .05, r)[:int((t1 - t0) * SR)]; x = hp(x, hoch, 4); x = fern(x, tief or 12000, hall, nass)[:len(x)] if hall else lp(x, tief) if tief else x
     if verlauf: x = x * rampe(t0 + np.arange(len(x)) / SR, verlauf)[:, None]
     setz(rand(x, ein, aus), t0, db, name=n)
 def zug(mitte, db, d=1.5, a=7., r=.55, tief=420):
@@ -58,7 +58,7 @@ schlag('krieg_schalter', EIN[0][0], -3, a=.60, d=.26, r=.9, tief=5000, aus=.18)
 for i, (a, nr) in enumerate(EIN):
     letzt = nr == 10; schlag('krieg_schalter', a, -8, a=.60, d=.10, r=[.95, .84, 1.02, .90][i % 4], pan=SPALTE(nr), tief=2500, aus=.07) if 0 < i and not letzt else None; schlag('klack', a, 0 if letzt else -3, d=.11, r=[1., .93, 1.07, .97, 1.04][i % 5], pan=SPALTE(nr), aus=.09); schlag('schaltkasten', a, -4 if letzt else -7, a=KASTEN[i % 7], d=.09, r=[.92, 1.0, .88, .96][i % 4], pan=SPALTE(nr), tief=7000, aus=.07)
 schlag('krieg_schalter', Z.AN[10], -2, a=.60, d=.24, r=.8, tief=3500, aus=.18)
-f = lade('flackern', 0, 8); e = np.convolve(np.abs(f).max(1), np.ones(2400) / 2400, 'same'); k = max(0, int(np.argmax(e)) / SR - .15); setz(rand(hp(lade('flackern', k, .62), 140), .01, .12), Z.OKT_AUS - .02, -13, SPALTE(10), .1, 'flackern'); schlag('schalter_schwer', Z.OKT_AUS + .36, -9, d=1.2, r=.72, pan=SPALTE(10), aus=.6)
+f = lade('flackern', 0, 8); e = np.convolve(np.abs(f).max(1), np.ones(2400) / 2400, 'same'); k = max(0, int(np.argmax(e)) / SR - .15); setz(rand(lp(hp(lade('flackern', k, .62), 140), 8500), .01, .12), Z.OKT_AUS - .02, -13, SPALTE(10), .1, 'flackern'); schlag('schalter_schwer', Z.OKT_AUS + .36, -9, d=1.2, r=.72, pan=SPALTE(10), aus=.6)
 
 # ==== Flüge vor der Fassade: kalter Luftzug, höchstens jeder zweite betont; Übergänge vom Modell zum Original als sehr weicher tiefer Zug ====
 BETONT = {0: -13, 2: -15, 4: -15, 8: -15, 12: -14}
@@ -82,7 +82,7 @@ for j, a in enumerate(ZT): schlag('zaehler', a, -11 if j < TICKS - 1 else -9, a=
 # ==== März: flaches Wasser, Möwen weit weg, Wasser aus dem Eimer (Miniaturzeit 1,0 bis 3,0) ====
 M3 = P.M['m03_maerz'][1]; teppich('strand', 22.3, 28.4, -20, a=6, ein=.8, aus=.9, tief=4200, verlauf=[(22.3, 0), (26.3, 0), (26.9, -5), (28.4, -7)])
 MOEWEN = [(22.75, -.4), (25.55, .35)]
-for i, (a, pan) in enumerate(MOEWEN): x = rand(hp(lade('moewen', [7.0, 16.9][i], 1.9), 1400, 4), .25, .5); setz(fern(x, 4500, 1.2, .4), a, -17, pan, .2, 'moewen')
+for i, (a, pan) in enumerate(MOEWEN): x = rand(hp(lade('moewen', [7.0, 16.9][i], 1.9), 1400, 4), .25, .5); setz(fern(x, 4500, 1.2, .4), a, -15, pan, .2, 'moewen')
 x = lade('giessen', .06, 1.75, .9); setz(rand(lp(x, 5000), .12, .7), M3 + 1.12, -16, .15, .2, 'giessen')
 
 # ==== April: fast Stille, ein kurzes Funkrauschen ====
@@ -155,4 +155,4 @@ print(f'{len(aus) / SR:.3f} s  {I:.1f} LUFS  {TP:.1f} dBTP  Verstärkung {db:.1f
 for i, (a, b) in enumerate(P.SAETZE): s, e, m = pe(vo, a, b), pe(fx, a, b), pe(mu, a, b); Q.append(e - s); print(f'Satz {i + 1:2d} {a:6.2f}–{b:5.2f}  Stimme {s + db:6.1f}  Effekte {e - s:6.1f}  Musik {m - s:6.1f}  zusammen {10 * np.log10(10 ** (e / 10) + 10 ** (m / 10)) - s:6.1f}')
 print('Effekte im Mittel', round(10 * np.log10((k_(fx) ** 2).sum(1)[an].mean()) - V, 1), 'dB zur Stimme, ab 1,3 s', round(10 * np.log10((k_(fx) ** 2).sum(1)[int(1.3 * SR):][an[int(1.3 * SR):]].mean()) - V, 1), '; Musik über 250 Hz', round(20 * np.log10(eff(mu) / eff(vo)), 1), 'dB')
 if '--liste' in sys.argv: [print(f'{a % P.DUR:6.2f}  {d:5.2f} s  {q:6.1f} dB  {n}') for a, d, q, n in sorted(LISTE, key=lambda z: z[0] % P.DUR)]
-if '--spuren' in sys.argv: np.savez('/tmp/claude-0/s/292135342584/scratchpad/rb/spuren.npz', vo=vo * 10 ** (db / 20), fx=fx * 10 ** (db / 20), mu=mu * 10 ** (db / 20), aus=aus)
+if '--spuren' in sys.argv: np.savez(os.path.dirname(os.path.abspath(AUS)) + '/spuren.npz', vo=vo * 10 ** (db / 20), fx=fx * 10 ** (db / 20), mu=mu * 10 ** (db / 20), aus=aus)

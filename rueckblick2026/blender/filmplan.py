@@ -16,7 +16,7 @@ ERSTE = {n: k for k, (n, _) in M.items() if 'b_' not in k}; ZWEITE = {n: k for k
 AB = {1: 10.55, 2: 19.45, 7: 46.70, 10: 71.85}   # ab hier zeigt das Fach die zweite Szene, bis die Schlussansicht vorbereitet wird
 SCHLUSS = 79.50       # ab hier (Kamera steckt im Dezember) laufen Fassade und alle anderen Fächer auf der Zeit t − DUR: Anschluss an Bild 0
 # Originalaufnahmen: (Name, Blende hinein von, bis, Blende hinaus von, bis); hinaus = None: das Foto liegt danach im Fenster und die Kamera fliegt davon
-FOTOS = {'jan': (8.55, 8.95, 10.55, 11.05), 'mrz': (26.30, 26.75, None, None), 'apr': (30.76, 31.21, None, None), 'aug': (54.20, 54.75, None, None), 'sep': (62.45, 62.90, None, None)}
+FOTOS = {'jan': (8.55, 8.95, 10.55, 11.05), 'mrz': (26.30, 26.75, None, None), 'apr': (30.76, 31.21, None, None), 'aug': (54.20, 54.75, None, None)}
 # Überblendungen von der ersten auf die zweite Szene eines Monats (gleiche Bewegungsrichtung, Licht sinkt vorher ab)
 WECHSEL = [(19.45, 19.85, 2), (46.70, 47.20, 7), (71.85, 72.25, 10)]
 OKT_AN = 66.55        # „Da gehen Zehntausende …“: das dunkle Fach geht an
@@ -29,7 +29,7 @@ import math
 def bild(t): return math.ceil(t * FPS - 1e-6)
 def teile():
     """alle Renderaufträge: (Szene, erstes Bild, Endbild, Unterordner). 'wand' = Fassade, 'i_<Miniatur>' = Innenansicht, 'foto' = nur Foto, 'alt' = die ausgehende Szene während einer Überblendung"""
-    T = [('wand', 0, bild(FLUEGE[0][1]), '')]; FO = dict(zip(FOTOS, (1, 3, 4, 8, 9)))
+    T = [('wand', 0, bild(FLUEGE[0][1]), '')]; FO = {'jan': 1, 'mrz': 3, 'apr': 4, 'aug': 8, 'sep': 9}
     for (a0, b0, _, nr), (a1, b1, _, _) in zip(FLUEGE, FLUEGE[1:]):
         t0, t1 = b0, a1; fo = [(k, v) for k, v in FOTOS.items() if FO[k] == nr]; w = [x for x in WECHSEL if x[2] == nr]; e, z = 'i_' + ERSTE[nr], 'i_' + ZWEITE.get(nr, '')
         if nr == 1: h0, h1, r0, r1 = FOTOS['jan']; T += [(e, bild(t0), bild(h1), ''), ('foto', bild(h1), bild(r0), ''), (z, bild(r0), bild(t1), '')]

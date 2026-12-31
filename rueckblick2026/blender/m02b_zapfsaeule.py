@@ -144,7 +144,7 @@ def ziffernband(w, h):
 def rollenstoff(m, i):
     from scipy.ndimage import uniform_filter1d
     a = bpy.data.images.get('m02b_band') or img_to_blender(ziffernband(176, 320), 'm02b_band', 'Non-Color'); g = bpy.data.images.get('m02b_wisch')
-    if g is None: q = ziffernband(80, 146); g = img_to_blender(np.concatenate([uniform_filter1d(q, max(1, round(x * 146)), axis=0, mode='wrap') * k for x, k in zip(STUFEN, (.97, .90, .78, .60, .42, .32, .28))], 1), 'm02b_wisch', 'Non-Color')
+    if g is None: q = ziffernband(80, 146); g = img_to_blender(np.concatenate([uniform_filter1d(q, max(1, round(x * 146)), axis=0, mode='wrap') ** g_ * k for x, k, g_ in zip(STUFEN, (.97, .92, .82, .70, .62, .58, .56), (1., 1.05, 1.2, 1.4, 1.6, 1.8, 1.8))], 1), 'm02b_wisch', 'Non-Color')
     mat_ = bpy.data.materials.new(f'm02b_rolle{i}'); nt, b = nodes(mat_); L = nt.links; uv = nt.nodes.new('ShaderNodeUVMap'); uv.uv_map = 'UVMap'; q = sep(nt, uv.outputs[0]); s = nt.nodes.new('ShaderNodeMath'); s.operation = 'SUBTRACT'; L.new(q[1], s.inputs[1]); stell = s.inputs[0]; V = ma(nt, 'MULTIPLY_ADD', s.outputs[0], -.1, -.05)
     lv = nt.nodes.new('ShaderNodeMath'); lv.operation = 'MINIMUM'; lv.inputs[1].default_value = len(STUFEN) - .001; stufe = lv.inputs[0]; j = ma(nt, 'FLOOR', lv.outputs[0]); fr = ma(nt, 'FRACT', lv.outputs[0]); n = len(STUFEN)
     def bild(im, vec): t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; t.extension = 'REPEAT'; t.interpolation = 'Linear'; L.new(vec, t.inputs[0]); return t.outputs[0]
