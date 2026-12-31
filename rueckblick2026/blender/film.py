@@ -81,7 +81,7 @@ def innen(name):
         F.szene = lambda n, t: name
         def pose(t):
             m.licht(hell(nr, t) * innenlicht(name, t)); m.pose(t - P.M[name][1]); stelle(cam, F.innen(name, t))
-        pose(P.M[name][1]); return sammeln(pose, [m], [cam], [(cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')])
+        s.cycles.transparent_max_bounces = 16; pose(P.M[name][1]); return sammeln(pose, [m], [cam], [(cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')])
     return build
 
 def wand(w, h, spp, nur=None):
@@ -95,7 +95,7 @@ def wand(w, h, spp, nur=None):
     zs = []
     for (k, cx) in zahl:
         a = area('s1_schein', (cx, YZ - .30, ZZ + .75), (cx, YZ - .52, ZZ - .4), .9, 1., srgb('#ffc98a')[:3], .5); a.visible_camera = False; b_ = area('s1_voute', (cx * 1.12, -.56, ZG - .02), (cx * 1.12, YF - .02, ZG - 2.2), 1.1, 1., srgb('#ffc07a')[:3], .04); b_.visible_camera = False; zs.append((k, a.data, b_.data)); vals += [(a.data, 'energy'), (b_.data, 'energy')]
-    mond = area('s1_mond', (9.5, -8.5, 10.5), (0, -.3, 2.6), 2.4, 2400., srgb('#7ea2ff')[:3]); stra = area('s1_strasse', (-6.5, -5.5, -3.), (0, -.3, 1.6), 3.0, 160., srgb('#ff9a55')[:3]); f_ = area('s1_foyerlicht', (0, YF - .02, -.21), (0, YF - 1.1, ZT), 4.4, 14., srgb('#ffc07a')[:3], .10); f_.visible_camera = False; vals += [(mond.data, 'energy'), (stra.data, 'energy')]
+    mond = area('s1_mond', (9.5, -8.5, 10.5), (0, -.3, 2.6), 2.4, 2400., srgb('#7ea2ff')[:3]); stra = area('s1_strasse', (-6.5, -5.5, -3.), (0, -.3, 1.6), 3.0, 160., srgb('#ff9a55')[:3]); f_ = area('s1_foyerlicht', (0, YF - .02, -.21), (0, YF - 1.1, ZT), 4.4, 14., srgb('#ffc07a')[:3], .10); f_.visible_camera = False; vals += [(mond.data, 'energy'), (stra.data, 'energy'), (f_.data, 'energy')]
     hm = bpy.data.materials.new('s1_loch'); hm.use_nodes = True; nt = hm.node_tree; nt.nodes.clear(); nt.links.new(nt.nodes.new('ShaderNodeHoldout').outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs[0]); LO = {}   # Aussparung, in die die Montage das Foto setzt
     for nr in FOTO_IM_FENSTER:
         o = ort(nr); me = bpy.data.meshes.new('s1_loch'); me.from_pydata([(o.x + x, FY, o.z + z_) for x, z_ in ((-.5, 0), (.5, 0), (.5, H), (-.5, H))], [], [(0, 1, 2, 3)]); me.materials.append(hm); LO[nr] = link(bpy.data.objects.new('s1_loch', me))
@@ -114,8 +114,8 @@ def wand(w, h, spp, nur=None):
         for n, m in G.items(): m.licht(hell(P.M[n][0], t) * innenlicht(n, t)); m.pose(zeit(n, t, A, B))
         a, b = next(((a, b) for a, b, x, y in P.FLUEGE if a <= t < b), (0, 1)); hin = t > (a + b) / 2
         for nr, l, kr in FE: l.energy = kr * hell(nr, t) * (1 - ss(.45, .93, nah) if nr == (B if hin else A) else 1.)
-        for i, (q, a_, b_) in enumerate(zs): e = funke(i, t); q.default_value = 2.3 * e; a_.energy = 26. * e; b_.energy = 30. * e
-        mond.data.energy = 2400. * (1 - dr); stra.data.energy = 160. * (1 - dr); p = k[0]; stelle(cam, k)
+        for i, (q, a_, b_) in enumerate(zs): e = funke(i, t); q.default_value = 2.3 * e * (1 - ss(.70, 1., nah)); a_.energy = 26. * e * (1 - dr); b_.energy = 30. * e * (1 - dr)   # beim Eintauchen aus, sonst springt die Farbe an der Nahtstelle
+        mond.data.energy = 2400. * (1 - dr); stra.data.energy = 160. * (1 - dr); f_.data.energy = 14. * (1 - dr); p = k[0]; stelle(cam, k)
         for o, Y, y, mx, mz in KU: q = (y - p.y) / (Y - p.y); o.location = (p.x * (1 - q) + mx * q, y, p.z * (1 - q) + mz * q); o.scale = (q, 1, q)
         flock(tz, p); tstell(tz); wk.default_value = .6 + 16. * (.5 + .5 * math.sin(tz * TAU / 2.4)) ** 5; glanz.default_value = .32 * (1 - ss(.25, 1., nah)); himmel.inputs[1].default_value = .20 * (1 - dr)
-    pose(0); vor(0); sammeln(pose, G.values(), [cam] + FL + TM + [k[0] for k in KU], vals + TW + [(cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')]); pose.vor = vor; pose.film = F; return pose
+    s.cycles.transparent_max_bounces = 16; pose(0); vor(0); sammeln(pose, G.values(), [cam] + FL + TM + [k[0] for k in KU], vals + TW + [(cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')]); pose.vor = vor; pose.film = F; return pose

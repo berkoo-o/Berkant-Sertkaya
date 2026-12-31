@@ -7,7 +7,7 @@ from stoffe import _stein, rech, xyz
 TZ = .14                                             # Tischoberkante
 UX, UY, UB, UT, UH = -.178, .56, .33, .235, .335     # Urne: Mitte, Breite, Tiefe, Höhe bis Deckelunterkante
 DZ = TZ + .008 + UH; DO = DZ + .020                  # Deckel unten, oben
-SX, SY, SB, RH, TIEF, HUB = .250, .600, .240, .165, .030, .605   # Säule: Mitte, Breite, starrer Kopfteil, Höhe über dem Tisch am Anfang, Hub
+SX, SY, SB, RH, TIEF, HUB = .222, .600, .240, .165, .030, .605   # Säule: Mitte, Breite, starrer Kopfteil, Höhe über dem Tisch am Anfang, Hub
 ZB, ZH = .186, .122                                  # gefalteter Zettel
 TAKT = 1.6
 # Umrisse von „43,8 %“ in Inter Tight ExtraBold (aus font_IT800.ttf, Tausendstel Geviert, x und z abwechselnd): saubere geschlossene Züge, weil die „4“ der Schrift aus zwei überlappenden Teilen besteht

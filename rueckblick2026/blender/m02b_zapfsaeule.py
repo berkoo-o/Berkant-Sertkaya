@@ -44,7 +44,12 @@ def hinten_rendern(breite=900, spp=160):
     from bpy_extras.object_utils import world_to_camera_view as wc
     bpy.context.view_layer.update(); print('Probe (soll 0 0 | 1 1):', [round(q, 3) for q in wc(s, cam, Vector((C[0] + BX[0] * 5, C[1] + 5, C[2] + BZ[0] * 5)))[:2]], [round(q, 3) for q in wc(s, cam, Vector((C[0] + BX[1] * 5, C[1] + 5, C[2] + BZ[1] * 5)))[:2]])
     s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '16'; s.render.image_settings.exr_codec = 'DWAA'; s.render.image_settings.color_mode = 'RGB'; print('Hintergrund', round(render(HINTEN), 1), 's')
-    im = bpy.data.images.load(HINTEN); w, h = im.size; p = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(p); p = p.reshape(h, w, 4)[::-1, :, :3]; Image.fromarray((np.clip(p / (p + .6) * 1.25, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(sys.argv[2] if len(sys.argv) > 2 else '/tmp/m02b_hinten.png')
+    rot_daempfen(s, png=sys.argv[2] if len(sys.argv) > 2 else None)
+def rot_daempfen(s, png=None):
+    """kräftig rote Lichter im Bild dunkler rechnen, sonst werden sie im Film rosa; speichert die Datei neu"""
+    im = bpy.data.images.load(HINTEN, check_existing=False); w, h = im.size; p = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(p); q = p.reshape(h, w, 4); g = q[..., 1:3].max(-1); k = np.clip((q[..., 0] / np.maximum(g, 1e-5) - 2.2) / 2.5, 0, 1); hell = q[..., 0]; neu = np.where(hell > .5, .5 + .45 * (1 - np.exp(-(hell - .5) / .45)), hell); f = 1 - k + k * neu / np.maximum(hell, 1e-5); q[..., :3] *= f[..., None]
+    im.pixels.foreach_set(q.ravel()); im.update(); e = s.render.image_settings; e.file_format = 'OPEN_EXR'; e.color_depth = '16'; e.exr_codec = 'DWAA'; e.color_mode = 'RGB'; im.save_render(HINTEN, scene=s)
+    if png: c = q[::-1, :, :3]; Image.fromarray((np.clip(c / (c + .6) * 1.25, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(png)
 
 # ======================================================================= Stoffe (Maße der Muster in m)
 def ko(nt, sc=(1, 1, 1), loc=(0, 0, 0)): return _map(nt, tuple(c / S for c in ((sc,) * 3 if isinstance(sc, (int, float)) else sc)), loc)
@@ -308,7 +313,7 @@ def bau():
         fahrt(t); m.glut_setzen(gn, 2.6 + 1.6 * math.sin(t * 2.4))
     def nah(t):
         """ruhiger Bogen von links nach vorn und dabei leicht näher heran (von t = −1 bis 8 gleichmäßig, davor und danach steht die Kamera)"""
-        u = max(-.2, min(1.6, t / 5.)); b = 1.352 - .080 * u; d = b / .466; x = -.70 + .42 * u; return fa(x, -.03 - math.sqrt(max(.1, d * d - x * x)), 1.10), fa(.0, -.03, .885 + .015 * u), 43.5
+        u = max(-.2, min(1.6, t / 5.)); b = 1.325 - .057 * u; d = b / .466; x = -.70 + .42 * u; return fa(x, -.03 - math.sqrt(max(.1, d * d - x * x)), 1.10), fa(.0, -.03, .885 + .015 * u), 43.5
     m.bewegung = bewegung; m.kam['nah'] = nah; m.fokus = lambda t: fa(0., -.05, .95); m.blende = 22.; bewegung(0.); return m     # fokus: Schärfepunkt auf der Anzeige
 
 

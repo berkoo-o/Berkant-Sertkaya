@@ -49,7 +49,7 @@ def nassstein():
     def f(nt, b):
         L = nt.links; o = _map(nt, (1, 1, 1)); g = nt.nodes.new('ShaderNodeNewGeometry'); pf = _rau(nt, _map(nt, (.8, 1.25, 1)), .62, 5, .40, .60, 0, 1, .4)
         k = _misch(nt, g.outputs['Random Per Island'], '#6a6764', '#46464a'); k = _mal(nt, k, _rau(nt, o, 55, 3, .3, .7, .72, 1.22)); k = _mal(nt, k, _rau(nt, o, 1.1, 5, .3, .7, .8, 1.1)); L.new(_mal(nt, k, _bereich(nt, pf, 0, 1, 1., .50)), b.inputs['Base Color'])
-        L.new(ma(nt, 'ADD', _bereich(nt, pf, 0, 1, .21, .045), _rau(nt, o, 7, 4, .4, .7, 0., .08)), b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .75; b.inputs['Coat Weight'].default_value = .25; b.inputs['Coat Roughness'].default_value = .05
+        tn = nt.nodes.new('ShaderNodeTexCoord'); fl = _bereich(nt, sep(nt, tn.outputs['Normal'])[2], .80, .97, 0, 1); L.new(ma(nt, 'ADD', ma(nt, 'ADD', _bereich(nt, pf, 0, 1, .21, .045), _rau(nt, o, 7, 4, .4, .7, 0., .08)), ma(nt, 'MULTIPLY', ma(nt, 'SUBTRACT', 1., fl), .5)), b.inputs['Roughness']); L.new(ma(nt, 'MULTIPLY', fl, .75), b.inputs['Specular IOR Level']); L.new(ma(nt, 'MULTIPLY', fl, .25), b.inputs['Coat Weight']); b.inputs['Coat Roughness'].default_value = .05
         h = ma(nt, 'MULTIPLY', _rau(nt, o, 60, 4, .3, .7), _bereich(nt, pf, 0, 1, 1., .06)); L.new(rel(nt, h, .0010, rel(nt, _rau(nt, o, 5., 3, .3, .7), .0014)), b.inputs['Normal'])
     return G_('m10b_nassstein', f)
 def glas(name, tint=(.93, .96, .96), st=.95, grund=.035, rau=.008, welle=.0010, voll=0.):
@@ -73,7 +73,7 @@ def lamellenstoff(schlitz=False):
         L = nt.links; i = nt.nodes.new('ShaderNodeObjectInfo'); tc = nt.nodes.new('ShaderNodeTexCoord'); v = nt.nodes.new('ShaderNodeVectorMath'); v.operation = 'ADD'; L.new(tc.outputs['Object'], v.inputs[0]); L.new(kom(nt, ma(nt, 'MULTIPLY', i.outputs['Random'], 37.), 0., ma(nt, 'MULTIPLY', i.outputs['Random'], 19.)), v.inputs[1]); o = v.outputs[0]
         k = _misch(nt, _rau(nt, o, 1.2, 6, .35, .72), '#b9bfc4', '#9ca2a8'); k = _mal(nt, k, ma(nt, 'MULTIPLY_ADD', i.outputs['Random'], .08, .96)); L.new(k, b.inputs['Base Color']); b.inputs['Metallic'].default_value = .30; L.new(_rau(nt, o, 1.4, 4, .3, .7, .32, .42), b.inputs['Roughness']); L.new(rel(nt, _rau(nt, o, 2.2, 2, .3, .7), .0012), b.inputs['Normal'])
     def g(nt, b):
-        f(nt, b); q = sep(nt, _map(nt, (1, 1, 1))); u = ma(nt, 'FRACT', ma(nt, 'DIVIDE', ma(nt, 'ADD', q[0], 20.), .145)); k = ma(nt, 'MULTIPLY', ma(nt, 'MULTIPLY', ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', ma(nt, 'SUBTRACT', u, .5)), .30), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[2]), .0062)), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[0]), 1.34)); nt.links.new(ma(nt, 'SUBTRACT', 1., k), b.inputs['Alpha'])
+        f(nt, b); q = sep(nt, _map(nt, (1, 1, 1))); u = ma(nt, 'FRACT', ma(nt, 'DIVIDE', ma(nt, 'ADD', q[0], 20.), .168)); k = ma(nt, 'MULTIPLY', ma(nt, 'MULTIPLY', ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', ma(nt, 'SUBTRACT', u, .5)), .32), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[2]), .0092)), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[0]), 1.34)); nt.links.new(ma(nt, 'SUBTRACT', 1., k), b.inputs['Alpha'])
     return G_('m10b_lamelle' + ('_schlitz' if schlitz else ''), g if schlitz else f)
 def dielen(name, hell, dunkel, rau=.35):
     def f(nt, b):
@@ -252,7 +252,7 @@ def scheibe_riss(m, E, x0, x1, z0, z1, cx, cz, seed=5):
     m.an(N.fertig(), eltern=E)
 def splitter(m, E, cx, cy, n=190, seed=9):
     """Scherben und Krümel, die flach auf dem Gehweg liegen und sich nicht überdecken"""
-    r = random.Random(seed); N = Netz('m10b_splitter'); gl = glas('scherbe', (.86, .95, .94), .95, .16, .03, 0., .07); ka = ST_['kante']; B = []
+    r = random.Random(seed); N = Netz('m10b_splitter'); gl = glas('scherbe', (.84, .95, .94), .95, .30, .03, 0., .10); ka = ST_['kante']; B = []
     def frei(x, y, q):
         if any((x - a) ** 2 + (y - b) ** 2 < (q + c) ** 2 for a, b, c in B): return False
         B.append((x, y, q)); return True
@@ -260,7 +260,7 @@ def splitter(m, E, cx, cy, n=190, seed=9):
     while i < n:
         i += 1; q = (r.uniform(.045, .14) if i < 60 else r.uniform(.012, .04)); w = r.gauss(0, .62); d = abs(r.gauss(0, .62)) + .03; x, y = cx + w, cy - d
         if y < -2.1 or y > .10 or not frei(x, y, q): continue
-        k = r.choice((3, 3, 4, 4, 5)); a0 = r.uniform(0, TAU); P = [(q * r.uniform(.55, 1.) * math.cos(a0 + TAU * (j + r.uniform(-.25, .25)) / k), q * r.uniform(.55, 1.) * math.sin(a0 + TAU * (j + r.uniform(-.25, .25)) / k)) for j in range(k)]; d_ = .008 if q > .04 else .006; nx, ny = r.gauss(0, .055), r.gauss(0, .055); hz = lambda p: p[0] * nx + p[1] * ny; mi = min(hz(p) for p in P)
+        k = r.choice((3, 3, 4, 4, 5)); a0 = r.uniform(0, TAU); P = [(q * r.uniform(.55, 1.) * math.cos(a0 + TAU * (j + r.uniform(-.25, .25)) / k), q * r.uniform(.55, 1.) * math.sin(a0 + TAU * (j + r.uniform(-.25, .25)) / k)) for j in range(k)]; d_ = .008 if q > .04 else .006; nx, ny = r.gauss(0, .075), r.gauss(0, .075); hz = lambda p: p[0] * nx + p[1] * ny; mi = min(hz(p) for p in P)
         U = [(x + p[0], y + p[1], .0055 + hz(p) - mi) for p in P]; O = [(a, b, c + d_) for a, b, c in U]; N.add(O, [tuple(range(k))], gl); N.add(U + O, [(j, (j + 1) % k, k + (j + 1) % k, k + j) for j in range(k)], ka)
     for _ in range(520):
         x, y = cx + r.gauss(0, .62), cy - abs(r.gauss(0, .52)) + .10; q = r.uniform(.004, .008)
@@ -269,19 +269,21 @@ def splitter(m, E, cx, cy, n=190, seed=9):
 
 def boden(m, E):
     """Granitplatten einzeln verlegt (kleine Neigungen brechen die Spiegelung), Schlitzrinne, dunkles Bett"""
-    r = random.Random(21); N = Netz('m10b_pflaster'); st = nassstein(); bett = stoff('bett', '#141414', .5, 0, .2, 8, .002); y = .19; N.flach([(-3, -7.5, -.022), (24, -7.5, -.022), (24, .30, -.022), (-3, .30, -.022)], bett); reihe = 0
+    r = random.Random(21); N = Netz('m10b_pflaster'); st = nassstein(); bett = stoff('bett', '#141414', .5, 0, .2, 8, .002); y = .19; reihe = 0; B = Netz('m10b_bett'); B.flach([(-W / 2, 0, -.022 * S), (W / 2, 0, -.022 * S), (W / 2, T, -.022 * S), (-W / 2, T, -.022 * S)], bett); m.an(B.fertig())
+    drin = lambda xa, xb, ya, yb: all(abs(q[0]) <= W / 2 and 0 <= q[1] <= T for q in (fa(x, y) for x in (xa, xb) for y in (ya, yb)))          # Platten außerhalb des Fachs weglassen
     while y > -7.2:
         if reihe == 5:                                                                                                       # Schlitzrinne
-            for i in range(20): N.box((.985, .105, .02), (-.5 + i, y - .055, -.011), ST_['rinne'], .002); [N.box((.085, .016, .002), (-.5 + i - .43 + k * .123, y - .055, .0005), ST_['nacht']) for k in range(8)]
+            for i in range(20):
+                if not drin(-1. + i, i, y - .11, y): continue
+                N.box((.985, .105, .02), (-.5 + i, y - .055, -.011), ST_['rinne'], .002); [N.box((.085, .016, .002), (-.5 + i - .43 + k * .123, y - .055, .0005), ST_['nacht']) for k in range(8)]
             y -= .118
         b = (.40, .40, .30, .50)[reihe % 4] if reihe else .40; x = 1. - r.random() * .7; g = .006
         while x < 19.5:
-            l = r.choice((.6, .6, .8, .5)); xm, ym = x + l / 2, y - b / 2; dx = xm; sicht = -7.4 < ym and xm > 1.
-            if sicht: N.X = lage((xm, ym, -.030 + r.uniform(-.0010, .0006)), (r.gauss(0, .00045), r.gauss(0, .00045), 0)); N.box((l - g, b - g, .06), (0, 0, 0), st, .0035); N.X = Matrix()
+            l = r.choice((.6, .6, .8, .5)); xm, ym = x + l / 2, y - b / 2; 
+            if drin(x, x + l, y - b, y): N.X = lage((xm, ym, -.030 + r.uniform(-.0010, .0006)), (r.gauss(0, .00045), r.gauss(0, .00045), 0)); N.box((l - g, b - g, .06), (0, 0, 0), st, .0020); N.X = Matrix()
             x += l
         y -= b; reihe += 1
-    # die Platten außerhalb des Fachs werden weggelassen
-    o = N.fertig(); m.an(o, eltern=E); return o
+    m.an(N.fertig(), eltern=E)
 def laden_a(m, E):
     """Schuhladen: Regalwand mit Kartons, Podeste im Fenster, Spuren (leere Fächer, Kartons am Boden)"""
     x0, x1 = PF[1], PF[2]; r = random.Random(4); N = Netz('m10b_laden_a'); w = stoff('wand_a', '#b9bcbd', .8, 0, .06, 1.2, 0); raum(N, x0, x1, 2.72, w, stoff('estrich', '#6b6e70', .25, 0, .25, 1.5, 0, 60, .3), stoff('decke_a', '#5a5e61', .9, 0, .08, 2, 0), stoff('rueck_a', '#2b3236', .7, 0, .15, 2, 0))
@@ -340,13 +342,13 @@ def laden_c(m, E):
 def rollladen(m, E):
     """35 Lamellen aus demselben Netz plus Endleiste; oben laufen sie im Kasten auf eine Spirale. Gibt stell(t) zurück"""
     x0, x1 = PF[3] + .012, PF[4] - .012; L = x1 - x0; P = .077; n = 35; h = P / 2 - .0002; lm = lamellenstoff()
-    au = [(-.0050 - .0085 * (1 - (2 * k / 10 - 1) ** 2) ** .8, -.0345 + .069 * k / 10) for k in range(11)]; prof = [(.0085, -h), (.0050, -h), (.0050, -.0346)] + au + [(.0050, .0346), (.0050, h), (.0085, h)]     # (y, z): Außenwölbung zur Straße, Gelenknut oben und unten
+    au = [(-.0052 - .0073 * (1 - (2 * k / 10 - 1) ** 2) ** .8, -.0345 + .069 * k / 10) for k in range(11)]; prof = [(.0058, -h), (.0036, -h), (.0036, -.0346)] + au + [(.0036, .0346), (.0036, h), (.0058, h)]     # (y, z): Außenwölbung zur Straße, Gelenknut oben und unten
     N = Netz('m10b_lamelle'); N.prisma(prof, -L / 2, L / 2, lm, 'x'); N.S = [False] * len(N.S); k = len(prof)
     for i in range(3, 13): N.S[2 + i] = True
     me = N.netz(); me2 = me.copy(); me2.materials.clear(); me2.materials.append(lamellenstoff(True)); A = []
     for i in range(n): A.append(m.an(link(bpy.data.objects.new(f'm10b_lam{i:02d}', me2 if 14 <= i <= 27 else me)), bewegt=True, eltern=E))
     N = Netz('m10b_endleiste'); N.box((L, .026, .070), (0, 0, .047), ST_['alu'], .004); N.box((L - .01, .018, .013), (0, 0, .0065), ST_['gummi'], .004); N.box((L * .16, .008, .014), (0, -.017, .055), ST_['dunkel'], .003); leiste = m.an(N.fertig(), bewegt=True, eltern=E)
-    R1, st, zc, yc = .140, .020, 2.90, YR + .140; auf = STURZ - .055; W0 = zc
+    R1, st, zc, yc = .137, .0195, 2.895, YR + .137; auf = STURZ - .055; W0 = zc
     def hoehe(t):
         """Höhe der Unterkante über dem Boden"""
         u = (t - (ZU - .40)) / .40; a = .38
@@ -363,7 +365,7 @@ def rollladen(m, E):
 
 def strassenmoebel(m, E):
     """Bank, umgekippter Abfallbehälter mit Inhalt, Kartons und Papier; zwei Blätter zittern im Wind"""
-    N = Netz('m10b_bank'); hz = holz('bankholz', '#7a4f2e', '#4d2f1a', .30); an = stoff('anthrazit', '#25282b', .35, .6, .2, 6, .0004); X = lage((8.20, -2.70, .003), (0, 0, .03)); N.X = X                       # Bank, Lehne zur Straße
+    N = Netz('m10b_bank'); hz = holz('bankholz', '#7a4f2e', '#4d2f1a', .30); an = stoff('anthrazit', '#25282b', .35, .6, .2, 6, .0004); X = lage((7.90, -2.45, .003), (0, 0, .03)); N.X = X                       # Bank, Lehne zur Straße
     for x in (-.72, .72): N.box((.06, .46, .035), (x, 0, .0175), an, .006); N.box((.05, .045, .42), (x, -.16, .235), an, .006); N.box((.05, .045, .42), (x, .17, .235), an, .006); N.box((.05, .47, .035), (x, .0, .435), an, .006); N.box((.05, .035, .46), (x, -.235, .665), an, .006, (.20, 0, 0)); N.box((.045, .40, .03), (x, .02, .640), an, .008); N.box((.045, .03, .20), (x, .20, .54), an, .006)
     for i in range(5): N.box((1.80, .078, .035), (0, -.175 + i * .092, .471), hz, .008)
     for i in range(3): N.box((1.80, .028, .085), (0, -.205 - i * .021, .60 + i * .108), hz, .008, (.20, 0, 0))
@@ -375,7 +377,7 @@ def strassenmoebel(m, E):
     for i in range(24): w = TAU * (i + .5) / 24; N.box((.014, .003, .26), ((R - .004) * math.cos(w), (R - .004) * math.sin(w), .215), inn, 0, (0, 0, w + math.pi / 2)); N.box((.014, .003, .26), ((R - .004) * math.cos(w), (R - .004) * math.sin(w), .550), inn, 0, (0, 0, w + math.pi / 2))
     N.X = Matrix(); r = random.Random(6); pa, be, br = ST_['papier'], ST_['becher'], ST_['braun']
     def knaeuel(x, y, R_, mm, z=.004, fl=(1., 1.)):
-        n1, n2 = 20, 13; V = [(0, 0, -R_)]; F = []; kn = [(Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized(), r.uniform(.72, .93)) for _ in range(30)]
+        n1, n2 = 26, 17; V = [(0, 0, -R_)]; F = []; kn = [(Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized(), r.uniform(.80, .97)) for _ in range(85)]
         def rad(d): return R_ * min(1.04, min(a / max(1e-3, d @ k) if d @ k > 0 else 9. for k, a in kn)) * r.uniform(.965, 1.02)          # viele Schnittebenen ergeben Knicke
         for i in range(1, n2):
             for j in range(n1): d = Vector((math.sin(math.pi * i / n2) * math.cos(TAU * j / n1), math.sin(math.pi * i / n2) * math.sin(TAU * j / n1), -math.cos(math.pi * i / n2))); V.append(tuple(d * rad(d)))
@@ -386,11 +388,11 @@ def strassenmoebel(m, E):
     knaeuel(6.72, -.98, .045, pa); knaeuel(6.55, -1.42, .036, pa); knaeuel(6.92, -1.52, .050, br); becher(6.80, -1.25, 1.1); becher(8.30, -1.65, 2.6); m.an(N.fertig(), eltern=E)
     # Kartons vor dem Schuhladen
     N = Netz('m10b_kartons'); K = [ST_[f'k{i}'] for i in range(7)]; lab = ST_['etikett']; karton(N, lage((6.02, -.62, .006), (0, 0, .62)), K[4], lab, True); karton(N, lage((6.32, -1.02, .006), (0, 0, -.35)), K[1], lab, False, K[1]); karton(N, lage((8.12, -.42, .006), (0, 0, .95)), K[2], lab, False, K[2]); karton(N, lage((8.10, -.43, .131), (0, 0, .62)), K[5], lab, False, K[0]); N.X = lage((6.42, -.38, .006), (0, 0, 1.0)); [N.box(q, p, K[4]) for q, p in (((.34, .21, .003), (0, 0, .002)), ((.34, .003, .04), (0, .1035, .02)), ((.34, .003, .04), (0, -.1035, .02)), ((.003, .204, .04), (.1685, 0, .02)), ((.003, .204, .04), (-.1685, 0, .02)))]; N.X = Matrix()
-    [knaeuel(6.02 + a, -.62 + b, .072, pa, .012, (1.05, 1.05)) for a, b in ((-.055, -.038), (.058, .045))]; turnschuh(N, lage((7.02, -1.92, .006), (0, 0, 2.3)), ST_['s0'], ST_['sohle'], ST_['s2']); m.an(N.fertig(), eltern=E)
+    [knaeuel(6.02 + a, -.62 + b, .072, pa, .012, (1.05, 1.05)) for a, b in ((-.055, -.038), (.058, .045))]; turnschuh(N, lage((6.72, -1.98, .006), (0, 0, 2.3)), ST_['s0'], ST_['sohle'], ST_['s2']); m.an(N.fertig(), eltern=E)
     # Papier: gewellte Blätter, eine Kante liegt auf
     def blatt(name, w, h, welle, sd):
         q = random.Random(sd); n = 12; k1, k2 = q.uniform(2, 4), q.uniform(0, 6); V = [(w * (i / n - .5), h * j / n, .0035 + welle * (j / n) ** 1.5 * (.55 + .45 * math.sin(k1 * i / n * 2 + k2)) + .0015 * abs(math.sin(5 * i / n + j))) for j in range(n + 1) for i in range(n + 1)]; N = Netz('m10b_' + name); N.add(V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)], pa, True); return N.netz()
-    B = [blatt(f'blatt{i}', .21, .297, w, i) for i, w in enumerate((.022, .010, .035))]; ru = [(9.15, -1.05, .4, 1), (5.65, -1.6, 2.2, 0), (9.95, -.62, 1.3, 2), (7.30, -2.45, .9, 1), (11.3, -1.35, 2.8, 0), (10.65, -2.0, 5.0, 1)]; W_ = []
+    B = [blatt(f'blatt{i}', .21, .297, w, i) for i, w in enumerate((.022, .010, .035))]; ru = [(9.15, -1.05, .4, 1), (5.65, -1.6, 2.2, 0), (9.95, -.62, 1.3, 2), (6.10, -2.45, .9, 1), (11.3, -1.35, 2.8, 0), (10.65, -2.0, 5.0, 1)]; W_ = []
     for i, (x, y, a, k) in enumerate(ru): o = m.an(link(bpy.data.objects.new(f'm10b_papier{i}', B[k])), bewegt=i in (0, 2), eltern=E); o.location = (x, y, .004); o.rotation_euler = (0, 0, a); W_ += [(o, i)] if i in (0, 2) else []
     def wind(t):
         for o, i in W_: o.rotation_euler = (.055 + .030 * math.sin(t * 2.1 + i) + .022 * math.sin(t * 5.3 + 2 * i), 0, o.rotation_euler[2])
@@ -405,7 +407,7 @@ def stoffe_anlegen(m):
     for i, c in enumerate(('#a9763f', '#6e1f2a', '#2f4a3c', '#1f2c44', '#cfc4b0', '#4b4f55', '#7c6a4d', '#8d3b26')): t = stoff(f'tuch{i}', c, .9, 0, .14, 5, .0008, 220, 0, .2); ST_[f't{i}'] = t; next(n for n in t.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Sheen Weight'].default_value = .3
     gl('a_led', '#eaf3ff', 7.); gl('a_decke', '#eef4ff', 9.); ST_['a_band'] = m.glut(acryl('a_band', '#a9dbe0', .72, (0, 6.56), 3.34, 1.86, .135, 1.24)); gl('b_band', '#ffcf94', 9.); gl('b_licht', '#ffdcae', 14.); gl('c_led', '#e6f0ff', 8.); gl('c_band', '#ffe9cf', 1.0); ST_['nase'] = m.glut(acryl('nase', '#ffd6a4', 1.1, (1, -.46), 3.98, .28, .28, 9.)); gl('vorhang', '#d9924f', .28)
 
-EIN = ((.62, .055, .72), (2.62, .060, .80), (2.86, .045, .50))          # Einbrüche des Lichts im Schuhladen: Zeit, halbe Breite, Tiefe
+EIN = ((.62, .072, .72), (2.62, .075, .78), (2.90, .060, .50))          # Einbrüche des Lichts im Schuhladen: Zeit, halbe Breite, Tiefe
 def flacker(t):
     k = 1. + .035 * math.sin(t * 7.3) * math.sin(t * 1.9 + .4) - .02 * math.sin(t * 3.1 + 1.)
     for z, b, d in EIN: k *= 1 - d * math.exp(-((t - z) / b) ** 2)
@@ -419,9 +421,9 @@ def bau():
     laden_a(m, E); laden_b(m, E); laden_c(m, E); boden(m, E); splitter(m, E, 7.35, .02); rollen = rollladen(m, E); wind = strassenmoebel(m, E)
     bild_an(m, 'ferne', [(.02, 1.135, 0), (.32, 1.135, 0), (.32, 1.135, 1.18), (.02, 1.135, 1.18)], ferne(), 1.); bild_an(m, 'gegenueber', [(.486, .95, 0), (.486, .10, 0), (.486, .10, .70), (.486, .95, .70)], gegenueber(), 1.8)
     la = m.lampe(fa(6.9, 1.35, 2.86), fa(6.9, .55, .0), 2.6 * S, 1.9, '#e9f1ff', 1.3 * S); m.lampe(fa(10.2, 1.25, 2.86), fa(10.2, .35, .0), 2.4 * S, 2.4, '#ffd3a0', 1.3 * S)
-    m.lampe(fa(8.6, -4.6, 7.2), fa(9.9, -.2, 1.2), .35 * S, 8., '#ffc78f', art='SPOT', kegel=82, weich=.9)                     # Straßenlaterne über dem Gehweg, außerhalb des Bilds
+    m.lampe(fa(8.6, -4.6, 7.2), fa(9.9, -.2, 1.2), .35 * S, 8., '#ffd3a8', art='SPOT', kegel=82, weich=.9)                     # Straßenlaterne über dem Gehweg, außerhalb des Bilds
     D_ = m.an(empty('m10b_blau'), bewegt=True); D_.location = fa(12.0, -6.3, 2.3); 
-    for s_ in (1, -1): m.lampe((s_ * .004, 0, 0), (s_, 0, -.10), .16 * S, 12., '#2f62ff', art='SPOT', kegel=86, weich=1.).parent = D_
+    for s_ in (1, -1): m.lampe((s_ * .004, 0, 0), (s_, 0, -.10), .16 * S, 12., '#2f62ff', art='SPOT', kegel=122, weich=1.).parent = D_
     m.lampe((.05, .30, 1.15), (.0, .62, .1), .55, .9, '#7f9cd6')
     def bewegung(t):
         rollen(t); wind(t); k = flacker(t); m.lampe_setzen(la, 1.9 * k); m.glut_setzen(ST_['a_led'], 7. * k); m.glut_setzen(ST_['a_decke'], 9. * k); D_.rotation_euler = (0, 0, BLAU0 - TAU * t / 2.8)
