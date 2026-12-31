@@ -90,3 +90,9 @@ RTX PRO 4500 Blackwell mit 8 zugeteilten Kernen und 62 GB Speicher, fünf Blende
 - Startweise `gl-egl` taugt nicht, die Textebene bekommt schwarze Balken. `GPU_LINUX_ART` von Hand wird von `gpu_three` überschrieben.
 - Das Speicherleck in `render_three.mjs` (Absturz nach rund 1.100 Bildern) ist behoben. Beim Beenden über `exec-pod` immer Prozessnummern nehmen, `pkill -f` trifft sonst den eigenen Befehl. `stopAt` beim Mieten setzen, die Notbremse im Skript greift nicht (Schlüssel fehlt).
 - Wunsch vom 25.12.2026, 8 Uhr: Die übrigen Videos (schwarzes Studio, Garderobe) auf dem PC rendern.
+
+### Erfahrungen vom 31.12.2026 (Blender, „Das ist 2026 alles passiert“, RTX 4090 im Rechenzentrum, 0,89 $/h)
+- 4255 Bilder in 1080 × 1920 mit 40 Abtastungen, vier Blender nebeneinander: nach der Umstellung des Rauschfilters auf die Grafikkarte rund 0,7 bis 1,0 s je Bild statt 6,5 s.
+- **Eine Stunde verloren, weil `schrift/` fehlte:** Der Mietrechner holt nur einzelne Ordner, die gemeinsame Textebene war nicht dabei. Die Textseite wurde dadurch nie fertig, und das Programm wartete ohne Meldung. Seitdem holt `kit/mietrechner.sh` den Ordner `schrift/` immer mit, und `kit/textebene.mjs` bricht nach 60 Sekunden ab und nennt die fehlenden Dateien.
+- Steht im Protokoll länger als fünf Minuten dieselbe Zeile, sofort mit `ps` und den Dateizeiten nachsehen. Eine Zeile wie „Schreibe die Textebene …“ heißt nicht, dass wirklich gearbeitet wird.
+- `kit/textebene.mjs` nimmt jetzt mit bis zu acht Browsern zugleich auf (rund 40 Bilder je Sekunde mit vier Browsern).
