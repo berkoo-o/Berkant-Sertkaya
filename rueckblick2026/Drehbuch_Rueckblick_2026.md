@@ -41,7 +41,7 @@ Ziel: Neujahr online. 1080 × 1920, rund 83 bis 90 s (217 Wörter bei Toms übli
 | April | Kapsel vor dem Mond, winzige Erde | NASA, Fotos der Crew vom 06. und 07.04.2026, gemeinfrei |
 | Mai | Weißes Expeditionsschiff vor Anker, gelbe Quarantäneflagge | Foto des Schiffs suchen |
 | Juni | Thermometer steigt auf 41,8, Boden reißt | Berlin, 28.06.2026, Wikimedia, CC BY-SA 4.0 |
-| Juli | Pokal und Konfetti; danach stilles Bild: Kerzen und Blumen am Straßenrand | kein FIFA-Material; vom Anschlag nichts zeigen |
+| Juli | WM-Pokal als eigenes Goldmodell und Konfetti; danach stilles Bild: Kerzen und Blumen am Straßenrand | selbst modelliert, ohne Schrift, Logo oder FIFA-Bilder (die Form des Pokals ist geschützt, das Risiko trägt der Kanal); vom Anschlag nichts zeigen |
 | August | Flughafen bei Nacht, Drohne im Scheinwerfer; dann schiebt sich der Mond vor die Sonne | Finsternis in Spanien, 12.08.2026, CC BY 4.0 |
 | September | Wahlurne, Balken 43,8 % | Landtag Magdeburg, Foto noch zu prüfen |
 | Oktober | **das dunkle Fach geht an**: Platz voller Menschen mit leeren Pappschildern, am Abend flackerndes Licht, Rollladen kracht zu | noch zu prüfen |
