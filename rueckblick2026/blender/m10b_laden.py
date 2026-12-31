@@ -67,12 +67,14 @@ def rissstoff():
     if m: return m
     m = bpy.data.materials.new('m10b_riss'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); a = N.new('ShaderNodeBsdfTranslucent'); a.inputs[0].default_value = (.95, 1, 1, 1); d = N.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (.9, .96, .97, 1); g = N.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = .25
     x = N.new('ShaderNodeMixShader'); x.inputs[0].default_value = .35; y = N.new('ShaderNodeMixShader'); y.inputs[0].default_value = .30; L.new(a.outputs[0], x.inputs[1]); L.new(d.outputs[0], x.inputs[2]); L.new(x.outputs[0], y.inputs[1]); L.new(g.outputs[0], y.inputs[2]); L.new(y.outputs[0], o.inputs[0]); return m
-def lamellenstoff():
+def lamellenstoff(schlitz=False):
     """pulverbeschichtetes Aluminium, jede Lamelle mit eigenen Kratzern und Schmutz (Zufall je Objekt)"""
     def f(nt, b):
         L = nt.links; i = nt.nodes.new('ShaderNodeObjectInfo'); tc = nt.nodes.new('ShaderNodeTexCoord'); v = nt.nodes.new('ShaderNodeVectorMath'); v.operation = 'ADD'; L.new(tc.outputs['Object'], v.inputs[0]); L.new(kom(nt, ma(nt, 'MULTIPLY', i.outputs['Random'], 37.), 0., ma(nt, 'MULTIPLY', i.outputs['Random'], 19.)), v.inputs[1]); o = v.outputs[0]
         k = _misch(nt, _rau(nt, o, 1.2, 6, .35, .72), '#b9bfc4', '#9ca2a8'); k = _mal(nt, k, ma(nt, 'MULTIPLY_ADD', i.outputs['Random'], .08, .96)); L.new(k, b.inputs['Base Color']); b.inputs['Metallic'].default_value = .30; L.new(_rau(nt, o, 1.4, 4, .3, .7, .32, .42), b.inputs['Roughness']); L.new(rel(nt, _rau(nt, o, 2.2, 2, .3, .7), .0012), b.inputs['Normal'])
-    return G_('m10b_lamelle', f)
+    def g(nt, b):
+        f(nt, b); q = sep(nt, _map(nt, (1, 1, 1))); u = ma(nt, 'FRACT', ma(nt, 'DIVIDE', ma(nt, 'ADD', q[0], 20.), .145)); k = ma(nt, 'MULTIPLY', ma(nt, 'MULTIPLY', ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', ma(nt, 'SUBTRACT', u, .5)), .30), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[2]), .0062)), ma(nt, 'LESS_THAN', ma(nt, 'ABSOLUTE', q[0]), 1.34)); nt.links.new(ma(nt, 'SUBTRACT', 1., k), b.inputs['Alpha'])
+    return G_('m10b_lamelle' + ('_schlitz' if schlitz else ''), g if schlitz else f)
 def dielen(name, hell, dunkel, rau=.35):
     def f(nt, b):
         L = nt.links; o = _map(nt, (1, 1, 1)); q = nt.nodes.new('ShaderNodeTexBrick'); q.offset = .37; L.new(o, q.inputs['Vector'])
@@ -83,6 +85,11 @@ def holz(name, hell, dunkel, rau=.45):
     def f(nt, b):
         L = nt.links; L.new(_misch(nt, _rau(nt, _map(nt, (.8, 16, 16)), 1.4, 7, .32, .68, 0, 1, .6), dunkel, hell), b.inputs['Base Color']); b.inputs['Roughness'].default_value = rau; b.inputs['Coat Weight'].default_value = .5; b.inputs['Coat Roughness'].default_value = .10
     return G_('m10b_' + name, f)
+def acryl(name, c, st, mx, mz, hb, hh, teil=1.1):
+    """hinterleuchtetes Acrylglas: zur Kante hin dunkler, dahinter ahnt man die Leuchtstäbe; ein Feld ist etwas matter"""
+    m = bpy.data.materials.new('m10b_' + name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); e = N.new('ShaderNodeEmission'); g = N.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = .12; ad = N.new('ShaderNodeMixShader'); ad.inputs[0].default_value = .05; q = sep(nt, _map(nt, (1, 1, 1)))
+    u = ma(nt, 'ABSOLUTE', ma(nt, 'DIVIDE', ma(nt, 'SUBTRACT', q[mx[0]], mx[1]), hb)); w = ma(nt, 'ABSOLUTE', ma(nt, 'DIVIDE', ma(nt, 'SUBTRACT', q[2], mz), hh)); k = ma(nt, 'MULTIPLY', _bereich(nt, w, 1.05, .1, .34, 1.), _bereich(nt, u, 1.02, .80, .55, 1.)); k = ma(nt, 'MULTIPLY', k, ma(nt, 'MULTIPLY_ADD', ma(nt, 'COSINE', ma(nt, 'MULTIPLY', q[mx[0]], TAU / teil * 2)), .10, .90)); k = ma(nt, 'MULTIPLY', k, ma(nt, 'MULTIPLY_ADD', ma(nt, 'SINE', ma(nt, 'MULTIPLY', ma(nt, 'FLOOR', ma(nt, 'DIVIDE', q[mx[0]], teil)), 2.3)), .09, .91))
+    L.new(_mal(nt, _misch(nt, k, ton(c, .82), c), k), e.inputs[0]); e.inputs['Strength'].default_value = st; L.new(e.outputs[0], ad.inputs[1]); L.new(g.outputs[0], ad.inputs[2]); L.new(ad.outputs[0], o.inputs[0]); return m
 def bildglut(name, arr, st):
     m = bpy.data.materials.new('m10b_' + name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; N.clear(); o = N.new('ShaderNodeOutputMaterial'); e = N.new('ShaderNodeEmission'); t = N.new('ShaderNodeTexImage'); t.image = img_to_blender(arr, 'm10b_' + name); t.extension = 'EXTEND'; e.inputs['Strength'].default_value = st; nt.links.new(t.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs[0]); return m
 
@@ -208,7 +215,7 @@ def ladenfront(m, E, x0, x1, tuer=None, riss=None):
 def leuchtband(N, x0, x1, licht, art=0):
     """Leuchtkasten ohne Schrift über der Front: Metallrahmen, Acrylfront, Lichtkante"""
     al, dk = ST_['alu'], ST_['dunkel']; mx, b, zm = (x0 + x1) / 2, x1 - x0, (BAND + SIMS) / 2; N.box((b, .16, SIMS - BAND - .012), (mx, .055, zm), dk, .006)
-    if art == 0: N.box((b - .14, .030, .30), (mx, -.040, zm), al, .004); N.box((b - .18, .012, .26), (mx, -.058, zm), licht, .004)
+    if art == 0: N.box((b - .14, .030, .30), (mx, -.040, zm), al, .004); N.box((b - .18, .012, .26), (mx, -.058, zm), licht, .004); [N.box((.010, .003, .262), (x, -.0655, zm), dk) for x in np.arange(math.ceil((x0 + .2) / 1.24) * 1.24, x1 - .1, 1.24)]
     elif art == 1: N.box((b - .10, .020, .36), (mx, -.036, zm + .02), stoff('blech', '#4a3d30', .38, .7, .2, 2, 0), .004); N.box((b - .10, .016, .022), (mx, -.036, BAND + .040), licht)
     else: N.box((b - .30, .030, .16), (mx, -.040, zm), al, .004); N.box((b - .33, .012, .13), (mx, -.058, zm), licht, .003)
 def raum(N, x0, x1, tief, wand, boden, decke, rechts=None):
@@ -243,7 +250,7 @@ def scheibe_riss(m, E, x0, x1, z0, z1, cx, cz, seed=5):
         linie([pol(R0[i], a), Z_[i], pol(R0[j], b)], .010, .010)
         for _ in range(3): g = a + ((b - a) % TAU) * r.uniform(.1, .9); q = (R0[i] + R0[j]) / 2 * 1.2; linie([pol(q, g), pol(q + r.uniform(.03, .10), g + r.uniform(-.10, .10)), pol(q + r.uniform(.10, .19), g + r.uniform(-.2, .2))], .007, .002)
     m.an(N.fertig(), eltern=E)
-def splitter(m, E, cx, cy, n=150, seed=9):
+def splitter(m, E, cx, cy, n=190, seed=9):
     """Scherben und Krümel, die flach auf dem Gehweg liegen und sich nicht überdecken"""
     r = random.Random(seed); N = Netz('m10b_splitter'); gl = glas('scherbe', (.86, .95, .94), .95, .16, .03, 0., .07); ka = ST_['kante']; B = []
     def frei(x, y, q):
@@ -251,7 +258,7 @@ def splitter(m, E, cx, cy, n=150, seed=9):
         B.append((x, y, q)); return True
     i = 0
     while i < n:
-        i += 1; q = (r.uniform(.04, .11) if i < 34 else r.uniform(.012, .04)); w = r.gauss(0, .55); d = abs(r.gauss(0, .55)) * (1 if i > 20 else .7) + .02; x, y = cx + w, cy - d
+        i += 1; q = (r.uniform(.045, .14) if i < 60 else r.uniform(.012, .04)); w = r.gauss(0, .62); d = abs(r.gauss(0, .62)) + .03; x, y = cx + w, cy - d
         if y < -2.1 or y > .10 or not frei(x, y, q): continue
         k = r.choice((3, 3, 4, 4, 5)); a0 = r.uniform(0, TAU); P = [(q * r.uniform(.55, 1.) * math.cos(a0 + TAU * (j + r.uniform(-.25, .25)) / k), q * r.uniform(.55, 1.) * math.sin(a0 + TAU * (j + r.uniform(-.25, .25)) / k)) for j in range(k)]; d_ = .008 if q > .04 else .006; nx, ny = r.gauss(0, .055), r.gauss(0, .055); hz = lambda p: p[0] * nx + p[1] * ny; mi = min(hz(p) for p in P)
         U = [(x + p[0], y + p[1], .0055 + hz(p) - mi) for p in P]; O = [(a, b, c + d_) for a, b, c in U]; N.add(O, [tuple(range(k))], gl); N.add(U + O, [(j, (j + 1) % k, k + (j + 1) % k, k + j) for j in range(k)], ka)
@@ -333,11 +340,11 @@ def laden_c(m, E):
 def rollladen(m, E):
     """35 Lamellen aus demselben Netz plus Endleiste; oben laufen sie im Kasten auf eine Spirale. Gibt stell(t) zurück"""
     x0, x1 = PF[3] + .012, PF[4] - .012; L = x1 - x0; P = .077; n = 35; h = P / 2 - .0002; lm = lamellenstoff()
-    au = [(-.0045 - .0075 * (1 - (2 * k / 10 - 1) ** 2) ** .8, -.0335 + .067 * k / 10) for k in range(11)]; prof = [(.0045, -h), (.0005, -h), (.0005, -.0345)] + au + [(.0005, .0345), (.0005, h), (.0045, h)]     # (y, z): Außenwölbung zur Straße, Gelenknut oben und unten
+    au = [(-.0050 - .0085 * (1 - (2 * k / 10 - 1) ** 2) ** .8, -.0345 + .069 * k / 10) for k in range(11)]; prof = [(.0085, -h), (.0050, -h), (.0050, -.0346)] + au + [(.0050, .0346), (.0050, h), (.0085, h)]     # (y, z): Außenwölbung zur Straße, Gelenknut oben und unten
     N = Netz('m10b_lamelle'); N.prisma(prof, -L / 2, L / 2, lm, 'x'); N.S = [False] * len(N.S); k = len(prof)
     for i in range(3, 13): N.S[2 + i] = True
-    me = N.netz(); me.transform(Matrix.Translation((0, .0, 0))); A = []
-    for i in range(n): A.append(m.an(link(bpy.data.objects.new(f'm10b_lam{i:02d}', me)), bewegt=True, eltern=E))
+    me = N.netz(); me2 = me.copy(); me2.materials.clear(); me2.materials.append(lamellenstoff(True)); A = []
+    for i in range(n): A.append(m.an(link(bpy.data.objects.new(f'm10b_lam{i:02d}', me2 if 14 <= i <= 27 else me)), bewegt=True, eltern=E))
     N = Netz('m10b_endleiste'); N.box((L, .026, .070), (0, 0, .047), ST_['alu'], .004); N.box((L - .01, .018, .013), (0, 0, .0065), ST_['gummi'], .004); N.box((L * .16, .008, .014), (0, -.017, .055), ST_['dunkel'], .003); leiste = m.an(N.fertig(), bewegt=True, eltern=E)
     R1, st, zc, yc = .140, .020, 2.90, YR + .140; auf = STURZ - .055; W0 = zc
     def hoehe(t):
@@ -347,7 +354,7 @@ def rollladen(m, E):
         if u < 1: return auf * (1 - (u * u / (2 * a) if u < a else u - a / 2) / (1 - a / 2))
         d = t - ZU; return .016 * math.sin(math.pi * d / .13) ** 1 if d < .13 else 0.                                       # ein knappes Nachfedern, dann Ruhe
     def stell(t):
-        b = .0058 + hoehe(t); leiste.location = (x0 + L / 2, YR, b)
+        b = .0014 + hoehe(t); leiste.location = (x0 + L / 2, YR, b)
         for i, o in enumerate(A):
             z = b + .0825 + P * (i + .5); q = z - zc
             if q <= 0: o.location = (x0 + L / 2, YR, z); o.rotation_euler = (0, 0, 0)
@@ -367,18 +374,19 @@ def strassenmoebel(m, E):
     for z in (.05, .38, .72): N.ring(R - .003, (0, 0, z), bl, .007, 48, 8, (0, 0, 1))
     for i in range(24): w = TAU * (i + .5) / 24; N.box((.014, .003, .26), ((R - .004) * math.cos(w), (R - .004) * math.sin(w), .215), inn, 0, (0, 0, w + math.pi / 2)); N.box((.014, .003, .26), ((R - .004) * math.cos(w), (R - .004) * math.sin(w), .550), inn, 0, (0, 0, w + math.pi / 2))
     N.X = Matrix(); r = random.Random(6); pa, be, br = ST_['papier'], ST_['becher'], ST_['braun']
-    def knaeuel(x, y, R_, mm):
-        n1, n2 = 9, 7; V = [(0, 0, -R_)]; F = []
-        for i in range(1, n2): V += [((R_ * r.uniform(.72, 1.05)) * math.sin(math.pi * i / n2) * math.cos(TAU * j / n1), (R_ * r.uniform(.72, 1.05)) * math.sin(math.pi * i / n2) * math.sin(TAU * j / n1), -R_ * math.cos(math.pi * i / n2)) for j in range(n1)]
+    def knaeuel(x, y, R_, mm, z=.004, fl=(1., 1.)):
+        n1, n2 = 20, 13; V = [(0, 0, -R_)]; F = []; kn = [(Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized(), r.uniform(.72, .93)) for _ in range(30)]
+        def rad(d): return R_ * min(1.04, min(a / max(1e-3, d @ k) if d @ k > 0 else 9. for k, a in kn)) * r.uniform(.965, 1.02)          # viele Schnittebenen ergeben Knicke
+        for i in range(1, n2):
+            for j in range(n1): d = Vector((math.sin(math.pi * i / n2) * math.cos(TAU * j / n1), math.sin(math.pi * i / n2) * math.sin(TAU * j / n1), -math.cos(math.pi * i / n2))); V.append(tuple(d * rad(d)))
         V.append((0, 0, R_)); F += [(0, 1 + (j + 1) % n1, 1 + j) for j in range(n1)] + [(1 + i * n1 + j, 1 + i * n1 + (j + 1) % n1, 1 + (i + 1) * n1 + (j + 1) % n1, 1 + (i + 1) * n1 + j) for i in range(n2 - 2) for j in range(n1)] + [(len(V) - 1, 1 + (n2 - 2) * n1 + j, 1 + (n2 - 2) * n1 + (j + 1) % n1) for j in range(n1)]
-        N.add(np.array(V) + (x, y, R_ + .005), F, mm)
+        V = np.array(V) * (*fl, 1.); V[:, 2] -= V[:, 2].min(); N.add(V + (x, y, z), F, mm)
     def becher(x, y, a):
         N.X = lage((x, y, .0465), (math.pi / 2 - .13, 0, a)); N.dreh([(.001, 0), (.029, 0), (.041, .105), (.0425, .108), (.0385, .105), (.027, .006), (.001, .006)], (0, 0, 0), be, 24); N.dreh([(.0355, .035), (.0400, .078)], (0, 0, 0), br, 24); N.X = Matrix()
     knaeuel(6.72, -.98, .045, pa); knaeuel(6.55, -1.42, .036, pa); knaeuel(6.92, -1.52, .050, br); becher(6.80, -1.25, 1.1); becher(8.30, -1.65, 2.6); m.an(N.fertig(), eltern=E)
     # Kartons vor dem Schuhladen
     N = Netz('m10b_kartons'); K = [ST_[f'k{i}'] for i in range(7)]; lab = ST_['etikett']; karton(N, lage((6.02, -.62, .006), (0, 0, .62)), K[4], lab, True); karton(N, lage((6.32, -1.02, .006), (0, 0, -.35)), K[1], lab, False, K[1]); karton(N, lage((8.12, -.42, .006), (0, 0, .95)), K[2], lab, False, K[2]); karton(N, lage((8.10, -.43, .131), (0, 0, .62)), K[5], lab, False, K[0]); N.X = lage((6.42, -.38, .006), (0, 0, 1.0)); [N.box(q, p, K[4]) for q, p in (((.34, .21, .003), (0, 0, .002)), ((.34, .003, .04), (0, .1035, .02)), ((.34, .003, .04), (0, -.1035, .02)), ((.003, .204, .04), (.1685, 0, .02)), ((.003, .204, .04), (-.1685, 0, .02)))]; N.X = Matrix()
-    loft(N, [(.050, .10, .06, 0, 0, .3, 5, 1), (.100, .13, .075, 0, 0, .25, 5, 1.6), (.150, .10, .055, .01, 0, .35, 5, 2.4), (.185, .05, .03, .02, 0, .3, 5, 3)], pa, 22, False); N.V[-2] = N.V[-2] + (0, 0, 0)
-    V = N.V[-2] ; c = lage((6.02, -.62, .006), (0, 0, .62)); M_ = np.array(c); N.V[-2] = N.V[-2] @ M_[:3, :3].T + M_[:3, 3]; N.V[-1] = N.V[-1] @ M_[:3, :3].T + M_[:3, 3]; turnschuh(N, lage((7.02, -1.92, .006), (0, 0, 2.3)), ST_['s0'], ST_['sohle'], ST_['s2']); m.an(N.fertig(), eltern=E)
+    [knaeuel(6.02 + a, -.62 + b, .072, pa, .012, (1.05, 1.05)) for a, b in ((-.055, -.038), (.058, .045))]; turnschuh(N, lage((7.02, -1.92, .006), (0, 0, 2.3)), ST_['s0'], ST_['sohle'], ST_['s2']); m.an(N.fertig(), eltern=E)
     # Papier: gewellte Blätter, eine Kante liegt auf
     def blatt(name, w, h, welle, sd):
         q = random.Random(sd); n = 12; k1, k2 = q.uniform(2, 4), q.uniform(0, 6); V = [(w * (i / n - .5), h * j / n, .0035 + welle * (j / n) ** 1.5 * (.55 + .45 * math.sin(k1 * i / n * 2 + k2)) + .0015 * abs(math.sin(5 * i / n + j))) for j in range(n + 1) for i in range(n + 1)]; N = Netz('m10b_' + name); N.add(V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)], pa, True); return N.netz()
@@ -395,7 +403,7 @@ def stoffe_anlegen(m):
     for i, c in enumerate(('#d8d5cd', '#a9805a', '#26292d', '#2e6168', '#b4532f', '#7d8a90', '#d0a44c')): ST_[f'k{i}'] = stoff(f'karton{i}', c, .62, 0, .10, 6, .0002, 90)
     for i, c in enumerate(('#e2dfd8', '#23262b', '#b9472c', '#3c6a80')): ST_[f's{i}'] = stoff(f'schuh{i}', c, .55, 0, .08, 14, .0004, 150)
     for i, c in enumerate(('#a9763f', '#6e1f2a', '#2f4a3c', '#1f2c44', '#cfc4b0', '#4b4f55', '#7c6a4d', '#8d3b26')): t = stoff(f'tuch{i}', c, .9, 0, .14, 5, .0008, 220, 0, .2); ST_[f't{i}'] = t; next(n for n in t.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Sheen Weight'].default_value = .3
-    gl('a_led', '#eaf3ff', 7.); gl('a_decke', '#eef4ff', 9.); gl('a_band', '#8fc9cf', .50); gl('b_band', '#ffcf94', 9.); gl('b_licht', '#ffdcae', 14.); gl('c_led', '#e6f0ff', 8.); gl('c_band', '#ffe9cf', 1.0); gl('nase', '#ffcf9a', .75); gl('vorhang', '#d9924f', .28)
+    gl('a_led', '#eaf3ff', 7.); gl('a_decke', '#eef4ff', 9.); ST_['a_band'] = m.glut(acryl('a_band', '#a9dbe0', .72, (0, 6.56), 3.34, 1.86, .135, 1.24)); gl('b_band', '#ffcf94', 9.); gl('b_licht', '#ffdcae', 14.); gl('c_led', '#e6f0ff', 8.); gl('c_band', '#ffe9cf', 1.0); ST_['nase'] = m.glut(acryl('nase', '#ffd6a4', 1.1, (1, -.46), 3.98, .28, .28, 9.)); gl('vorhang', '#d9924f', .28)
 
 EIN = ((.62, .055, .72), (2.62, .060, .80), (2.86, .045, .50))          # Einbrüche des Lichts im Schuhladen: Zeit, halbe Breite, Tiefe
 def flacker(t):
@@ -412,7 +420,7 @@ def bau():
     bild_an(m, 'ferne', [(.02, 1.135, 0), (.32, 1.135, 0), (.32, 1.135, 1.18), (.02, 1.135, 1.18)], ferne(), 1.); bild_an(m, 'gegenueber', [(.486, .95, 0), (.486, .10, 0), (.486, .10, .70), (.486, .95, .70)], gegenueber(), 1.8)
     la = m.lampe(fa(6.9, 1.35, 2.86), fa(6.9, .55, .0), 2.6 * S, 1.9, '#e9f1ff', 1.3 * S); m.lampe(fa(10.2, 1.25, 2.86), fa(10.2, .35, .0), 2.4 * S, 2.4, '#ffd3a0', 1.3 * S)
     m.lampe(fa(8.6, -4.6, 7.2), fa(9.9, -.2, 1.2), .35 * S, 8., '#ffc78f', art='SPOT', kegel=82, weich=.9)                     # Straßenlaterne über dem Gehweg, außerhalb des Bilds
-    D_ = m.an(empty('m10b_blau'), bewegt=True); D_.location = fa(13.2, -6.3, 2.3); 
+    D_ = m.an(empty('m10b_blau'), bewegt=True); D_.location = fa(12.0, -6.3, 2.3); 
     for s_ in (1, -1): m.lampe((s_ * .004, 0, 0), (s_, 0, -.10), .16 * S, 12., '#2f62ff', art='SPOT', kegel=86, weich=1.).parent = D_
     m.lampe((.05, .30, 1.15), (.0, .62, .1), .55, .9, '#7f9cd6')
     def bewegung(t):

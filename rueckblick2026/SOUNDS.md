@@ -1,12 +1,46 @@
-# Geräusche im Jahresrückblick 2026 (Stand: Stiltests)
+# Geräusche im Jahresrückblick 2026 (Stand: 31.12.2026)
 
-Die Dateien liegen in `sfx/` und nicht im Repository. Lizenz Soundza: frei für kommerzielle Nutzung, keine Nennung nötig (https://soundza.com/license).
+Gemischt wird mit `python3 ton.py <ausgabe.flac> [--nur-effekte] [--liste] [--spuren]`; alle Zeiten liest das Skript aus `blender/filmplan.py` und `blender/zeiten.py`. `--liste` zeigt jedes Geräusch mit Sekunde und Pegel. Die Dateien liegen in `sfx/` und nicht im Repository, vier weitere kommen aus `krieg/sfx/`, `konto/sfx/` und `wirecard/sfx/`. Lizenz aller Geräusche von Soundza: frei für kommerzielle Nutzung, keine Nennung nötig (https://soundza.com/license). Im ganzen Film ist kein Geräusch laut Soundza mit KI erzeugt.
+
+## Ganzer Film (`ton.py`)
+
+| Datei | Quelle | Einsatz (Sekunde) |
+|---|---|---|
+| schalter_schwer | [Heavy Light Switch On](https://soundza.com/sound/heavy-light-switch-on) | erstes Fenster 0,09; Ausfall des Oktobers 4,81 (tief gestimmt); der Oktober geht an 66,55 |
+| krieg/sfx/schalter | [Theater Switch Clunks](https://soundza.com/sound/theater-switch-clunks) | Körper unter jedem Fenster 0,10 bis 1,00; Oktober 66,55 |
+| klack | [Breaker Switch Clunk](https://soundza.com/sound/breaker-switch-clunk) | je Fenster ein Klack 0,10 bis 1,00; einzelne Häuser in Berlin; Fenster gehen aus 83,92 bis 84,66 |
+| schaltkasten | [Electrical Cutout Box Switch](https://soundza.com/sound/electrical-cutout-box-switch) | sieben verschiedene Schläge im Einstieg; Oktober 66,55; Kapitol; Schluss |
+| flackern | [Malfunctioning Light Flicker](https://soundza.com/sound/malfunctioning-light-flicker) | Oktober flackert 4,43 bis 5,05 |
+| luftzug | [Long Wind Gust](https://soundza.com/sound/long-wind-gust) | Wind vor der Fassade 81,3 bis 6,2 (über die Naht); alle Flüge; tiefer Zug beim Übergang ins Original (8,75, 26,5, 31,0, 54,5, 62,7) |
+| windstoss | [Short Wind](https://soundza.com/sound/short-wind) | Flüge, dazu ein Hauch bei den Kerzen 47,0 bis 50,4 |
+| hubschrauber | [Deep Helicopter Flyby](https://soundza.com/sound/deep-helicopter-flyby) | Januar 5,85 bis 10,2, zieht sich unter dem Foto zurück |
+| relais | [Relay Switch Click](https://soundza.com/sound/relay-switch-click) | Berlin: 15 Häuser fallen aus, 13,76 bis 15,70, immer leiser und dumpfer; Kapitol 75,33 bis 77,05 |
+| bucht_boot | [Waves and Distant Small Boat, Perast](https://soundza.com/sound/waves-and-distant-small-boat-perast-montenegro) | Tanker 16,1 bis 19,8; Bucht im Mai 33,6 bis 38,3; Hafen im Dezember 77,7 bis 81,2 |
+| schiffshorn | [Ship Horn](https://soundza.com/sound/ship-horn) | Tanker, fern 17,15 |
+| regen | [Rain at Night, Light Shower 2](https://soundza.com/sound/rain-at-night-light-shower-2) | Nieselregen an der Tankstelle 19,5 bis 22,2; Vorfeld im August 50,7 bis 54,95 |
+| zaehler | [Tally Counter Clicks](https://soundza.com/sound/tally-counter-clicks) | Zählwerk der Zapfsäule: 15 Klicks im Lauf des Preises, 20,13 bis 21,13, langsamer werdend |
+| strand | [Calm Beach Waves and Birdsong](https://soundza.com/sound/calm-beach-waves-and-birdsong) | flaches Wasser im März 22,3 bis 28,4 |
+| moewen | [Distant Seagulls Calling](https://soundza.com/sound/distant-seagulls-calling) | zweimal fern, 22,75 und 25,55 |
+| giessen | [Pouring Liquid](https://soundza.com/sound/pouring-liquid) | Wasser aus dem Eimer über den Wal 23,41 |
+| funkrauschen | [Radio Static with Lightning](https://soundza.com/sound/radio-static-with-lightning) | April, zwei kurze Stöße 28,62 und 30,02 |
+| ankerkette | [Ship Chain Raising](https://soundza.com/sound/ship-chain-raising) | Mai, einmal fern 34,35 |
+| grillen | [Night Field Cricket Ambience](https://soundza.com/sound/night-field-cricket-ambience) | Juni 38,2 bis 42,6, sehr leise |
+| stadion | [Stadium Crowd Goal Reaction](https://soundza.com/sound/stadium-crowd-goal-reaction) | Juli 41,55 bis 46,75, der Jubel bricht bei 43,15 los |
+| konfetti_knall | [Party Popper Pop With Air Rush](https://soundza.com/sound/party-popper-pop-with-air-rush) | Konfettikanone 43,21 |
+| propeller | [Small Propeller Plane Flyby](https://soundza.com/sound/small-propeller-plane-flyby) | Ersatz für ein Drohnensummen: höher gestimmt und auslaufend, 50,85 bis 52,75 |
+| staunen | [Medium Crowd Gasping Surprise](https://soundza.com/sound/medium-crowd-gasping-surprise) | Finsternis, weit weg 54,75 |
+| umschlag | [Sliding Envelope Into Drawer](https://soundza.com/sound/sliding-envelope-into-drawer) | drei Stimmzettel gleiten in den Schlitz (58,57, 60,17, 61,77) und fallen auf den Stapel (je 0,8 s später) |
+| menge | [Fringe Festival Crowds Cheering, Edinburgh](https://soundza.com/sound/fringe-festival-crowds-cheering-edinburgh-scotland) | Oktober 66,55 bis 72,2; drei Stellen übereinander, über 1,5 kHz gedämpft und verhallt, damit keine Worte zu verstehen sind |
+| rolltor | [Metal Gate Sliding](https://soundza.com/sound/metal-gate-sliding) | Rollladen rauscht herunter 73,53 bis 73,95 |
+| konto/sfx/gate.48k | [Heavy Gate Slam with Courtyard Echo](https://soundza.com/sound/heavy-gate-slam-with-courtyard-echo) | Aufsetzen des Rollladens 73,95 |
+| krieg/sfx/klank | [Industrial Clank Crash](https://soundza.com/sound/industrial-clank-crash) | Metall im selben Schlag 73,95 |
+| nebelhorn | [Ship Fog Horn](https://soundza.com/sound/ship-fog-horn) | Dezember, fern über dem Hafen 78,35 |
+
+Musik: „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 39 Takte ab Takt 17 der Aufnahme, 0,01 % gedehnt auf 85,10 s, in den letzten 50 ms auf den Anlauf vor Takt 17 übergeblendet. Der volle Beat setzt bei 17,45 s ein. Beim Satz zum CSD (46,9 bis 50,5 s) liegt die Musik 5,5 dB tiefer, im April 2,5 dB.
+
+## Stiltests (`ton_test.py`)
 
 | Datei | Quelle | Einsatz |
 |---|---|---|
-| schalter_schwer.wav | [Heavy Light Switch On](https://soundza.com/sound/heavy-light-switch-on) | erstes Licht bei 0 s, tief gestimmt beim Ausfall des Oktobers |
-| klack.wav | [Breaker Switch Clunk](https://soundza.com/sound/breaker-switch-clunk) | je Fach ein Klack |
-| flackern.wav | [Malfunctioning Light Flicker](https://soundza.com/sound/malfunctioning-light-flicker) | Oktober flackert und geht aus |
-| tief_ki.wav | [Deep Cinematic Whoosh 4](https://soundza.com/sound/deep-cinematic-whoosh-4), mit KI erzeugt | Flug ins Fach, Übergang Modell zu Original |
-
-Musik der Stiltests: „Displaced“ (Robert Ruth, Epidemic Sound), gemischt mit `ton_test.py`. Für das fertige Video folgen drei Hörproben.
+| schalter_schwer.wav, klack.wav, flackern.wav | siehe oben | Einstieg und Oktober |
+| tief_ki.wav | [Deep Cinematic Whoosh 4](https://soundza.com/sound/deep-cinematic-whoosh-4), **mit KI erzeugt** | nur in den Stiltests (Flug ins Fach, Übergang Modell zu Original), im Film durch echten Wind ersetzt |

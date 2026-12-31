@@ -146,7 +146,7 @@ def lufs(y): s = ff(y, 'ebur128=peak=true')[1].split('Summary:')[1]; return floa
 def begrenzt(y, db): return ff(np.concatenate([y, y, y]), f'volume={db}dB,aresample=192000,alimiter=limit=0.82:level=false:attack=3:release=70:latency=true,aresample=48000')[0][N:2 * N]
 y = vo + fx + mu; db = -14 - lufs(y)[0]
 for _ in range(4): m = begrenzt(y, db); I, TP = lufs(m); db += -14 - I
-aus = fx * 10 ** (db / 20) if NUR_FX else begrenzt(y, db); I, TP = lufs(aus); assert len(aus) == N
+aus = fx * 10 ** (db / 20) if NUR_FX else begrenzt(vo + fx, db) if '--ohne-musik' in sys.argv else begrenzt(y, db); I, TP = lufs(aus); assert len(aus) == N
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'flac', '-sample_fmt', 's32', '-bits_per_raw_sample', '24', AUS], input=aus.astype(np.float32).tobytes(), check=True)
 
 # ==== Messung ====

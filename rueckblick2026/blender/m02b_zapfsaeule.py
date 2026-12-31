@@ -122,7 +122,7 @@ def nassboden(uhr):
     return G_('m02b_boden', f)
 
 # ======================================================================= Preis: vier Rollen mit Ziffernband
-ZB, ZH, ZR = .148, .270, .30        # Breite und Höhe eines Ziffernfelds, Halbmesser der Rolle (m)
+ZB, ZH, ZR = .156, .285, .30        # Breite und Höhe eines Ziffernfelds, Halbmesser der Rolle (m)
 START, ZIEL, T0, T1 = 1749., 2447., .30, 1.90
 STUFEN = [.12, .25, .5, 1., 2., 4., 10.]    # Wischlängen (in Ziffern) der unscharfen Bänder
 def wert(t):
@@ -138,7 +138,7 @@ def wisch(t):
     return [float(np.interp(math.log(max(1e-4, abs(b - a))), [math.log(x) for x in [.03] + STUFEN], range(len(STUFEN) + 1))) for a, b in zip(rollen(t - .02), rollen(t))]
 def ziffernband(w, h):
     """Band 0 … 9 von oben nach unten, h Bildpunkte je Ziffer (linear, weiß auf schwarz)"""
-    gr = h * .31 / ZH; F = ImageFont.truetype(f'{D}/{BC}', round(gr * 2)); im = Image.new('L', (w * 2, h * 20)); d = ImageDraw.Draw(im); g = .70 * gr * 2
+    gr = h * .325 / ZH; F = ImageFont.truetype(f'{D}/{BC}', round(gr * 2)); im = Image.new('L', (w * 2, h * 20)); d = ImageDraw.Draw(im); g = .70 * gr * 2
     for i in range(10): b = d.textbbox((0, 0), str(i), font=F, anchor='ls'); m = F.getmask(str(i)).getbbox(); d.text((w - F.getlength(str(i)) / 2, h * 2 * (i + .5) + g / 2), str(i), font=F, fill=255, anchor='ls')
     return np.asarray(im.resize((w, h * 10), Image.LANCZOS), np.float32) / 255
 def rollenstoff(m, i):
@@ -245,12 +245,12 @@ def saeule(m):
             s_ = sonder.get((i, j)); x, z = x0 + i * .050 + (.008 if i == 3 else 0) - .0095, z0 - j * .040; rund(K, 'y', x, z, .046 if s_ else .040, .031, .005, -.0205, -.0125, plaste('m02b_t' + s_[1], s_[0], .4) if s_ else stahl('m02b_taste', '#c2c6ca', 0, .30, 0), .0028)
             tx = s_[1] if s_ else (['1', '2', '3'][i] if j == 0 else ['4', '5', '6'][i] if j == 1 else ['7', '8', '9'][i] if j == 2 else ['*', '0', '#'][i]) if i < 3 else 'F'; g_ = .0085 if s_ else .022; schrift(T, tx, x, -.0211, z - g_ * .36, g_, druck if s_ else dr2, IT6, 'm')
     # Anzeige: Edelstahlrahmen, schwarze Blende mit Fenster für die Rollen
-    zc, zp = 1.018, .952; rahmen(N, 0, zc, .792, .706, .034, .738, .652, .016, -.066, .0, -.040, ex, .009, 4); rahmen(N, 0, zc, .740, .654, .016, .676, .296, .010, -.046, -.020, .040, gl, .0025, 3, 8, 0, zp - zc)
-    N.box((.72, .004, .40), (0, .045, zp), tief); xs = [-.254, -.050, .102, .254]; xk = (xs[0] + xs[1]) / 2; stell = []
+    zc, zp = 1.018, .952; rahmen(N, 0, zc, .792, .706, .034, .738, .652, .016, -.066, .0, -.040, ex, .009, 4); rahmen(N, 0, zc, .740, .654, .016, .704, .312, .010, -.046, -.020, .040, gl, .0025, 3, 8, 0, zp - zc)
+    N.box((.72, .004, .40), (0, .045, zp), tief); xs = [-.260, -.052, .104, .260]; xk = (xs[0] + xs[1]) / 2; stell = []
     for i, x in enumerate(xs): mt, a, b = rollenstoff(m, i); bogen(f'm02b_rolle{i}', x, zp, ZB - .006, mt, m); stell.append((a, b))
     for x in (xs[0] - ZB / 2 - .006, xk - .029, xk + .029, xs[1] + ZB / 2 + .002, xs[2] + ZB / 2 + .002, xs[3] + ZB / 2 + .006): N.box((.005, .05, .36), (x, .006, zp), tief)
-    N.box((.054, .004, .36), (xk, .012, zp), tief); schrift(T, ',', xk - .001, -.026, zp - .1085, .34, ws, BC, 'm')
-    schrift(T, 'Diesel', -.322, -.0482, 1.196, .118, ws, IT8, 'l', 1.035); schrift(T, '€ je Liter', .322, -.0482, 1.196, .066, gr, IT6, 'r'); N.box((.648, .0016, .0022), (0, -.0470, 1.158), gr); schrift(T, 'Zapfpistole entnehmen', -.322, -.0482, .726, .030, gr, IT6); K.dreh([(0.0001, -.003), (.006, -.002), (.0085, 0)], (.313, -.0470, .737), gn, 20, (0, 1, 0)); schrift(T, 'bereit', .296, -.0482, .726, .030, gr, IT6, 'r')
+    N.box((.054, .004, .36), (xk, .012, zp), tief); schrift(T, ',', xk - .001, -.026, zp - .1138, .355, ws, BC, 'm')
+    schrift(T, 'Diesel', -.345, -.0482, 1.196, .118, ws, IT8, 'l', 1.035); schrift(T, '€ je Liter', .345, -.0482, 1.196, .066, gr, IT6, 'r'); N.box((.690, .0016, .0022), (0, -.0470, 1.158), gr); schrift(T, 'Zapfpistole entnehmen', -.345, -.0482, .726, .030, gr, IT6); K.dreh([(0.0001, -.003), (.006, -.002), (.0085, 0)], (.336, -.0470, .7365), gn, 20, (0, 1, 0)); schrift(T, 'bereit', .319, -.0482, .726, .030, gr, IT6, 'r')
     for sx in (-1, 1):
         for sz in (-1, 1): K.zyl((sx * .3825, -.0665, zc + sz * .33), (sx * .3825, -.069, zc + sz * .33), .0052, hebel, 14); K.box((.0062, .0016, .0012), (sx * .3825, -.0694, zc + sz * .33), tief, 0., (0, .5 * sx, 0))
     # Kopf mit Regenschirmkante und Leuchtleiste
