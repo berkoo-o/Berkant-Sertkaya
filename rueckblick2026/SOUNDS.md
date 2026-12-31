@@ -36,7 +36,17 @@ Gemischt wird mit `python3 ton.py <ausgabe.flac> [--timmy=<Aufnahme>] [--musik=a
 | krieg/sfx/klank | [Industrial Clank Crash](https://soundza.com/sound/industrial-clank-crash) | Metall im selben Schlag 73,95 |
 | nebelhorn | [Ship Fog Horn](https://soundza.com/sound/ship-fog-horn) | Dezember, fern über dem Hafen 78,35 |
 
-**Musik seit dem 31.12.2026 abends (Wunsch „finde eine passende Hintergrundmusik und mach sie etwas lauter an ein paar Stellen“): „Aero“** (Trevor Kowalski, Epidemic Sound, zeitgenössisches Orchester, entschlossen, 107 BPM, ID 54b010cc-a4be-484d-888d-27d89315a296, Datei `israel/sfx/epidemic/music_aero.48k.wav`), 38 Takte der Aufnahme auf 85,10 s, um 0,15 % gekürzt:
+**Musikstil (31.12.2026, kurz vor Mitternacht):** Das Orchesterstück „Aero“ hat dem Nutzer nicht gefallen („bei mir gefällt dieser Stil nicht, den Rest kannst du beibehalten“). Daraufhin hat er drei fertige Fassungen ohne Orchester zur Wahl bekommen, alle mit denselben lauteren und leiseren Stellen (`STELLEN` in `ton.py`):
+
+| Nr. | Aufruf | Stück | Takte der Aufnahme |
+|---|---|---|---|
+| 1 | `--musik=bone` | „Bone Shaker“ (Max Anson, 117 BPM, treibende Elektronik, ID a93ef252-8d36-3a8b-bfb4-e30ac4479447) | 50–55, 24–31, 9–17, 2–10, 40–49 |
+| 2 | `--musik=fragment` | „Fragment“ (Lennon Hutton, 105 BPM, ruhiger moderner Puls, ID 23a7aedb-ca72-4784-9176-f0b69b18397d) | 29–35, 44–46, 60–62, 47–53, 36–37, 14–28 |
+| 3 | `--musik=displaced2` | „Displaced“ (Robert Ruth, 110 BPM) mit den lauteren Stellen und kräftigerem Schluss | 16–54 |
+
+Alle Schnitte liegen auf der Eins, die Aufnahmen laufen bei 1 und 2 über die Naht einfach weiter. Gemessen, nicht angehört.
+
+Erste Fassung mit neuer Musik (abgelehnt): **Musik seit dem 31.12.2026 abends (Wunsch „finde eine passende Hintergrundmusik und mach sie etwas lauter an ein paar Stellen“): „Aero“** (Trevor Kowalski, Epidemic Sound, zeitgenössisches Orchester, entschlossen, 107 BPM, ID 54b010cc-a4be-484d-888d-27d89315a296, Datei `israel/sfx/epidemic/music_aero.48k.wav`), 38 Takte der Aufnahme auf 85,10 s, um 0,15 % gekürzt:
 
 | Zeit im Film (ohne Pause) | Takte der Aufnahme | Klang | Inhalt |
 |---|---|---|---|
