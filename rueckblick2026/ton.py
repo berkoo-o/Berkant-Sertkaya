@@ -144,16 +144,16 @@ def hebung(*L):
     for a, b, d in L: p += [(a, 0), (a + .3, d), (b - .3, d), (b, 0)]
     return p
 # lautere und leisere Stellen, für jedes Stück gleich: Einstieg, Flüge, WM-Pokal (steht auch im Stand vorn), Schluss; Kerzen und Kuba bleiben ohne Akzent
-STELLEN = [hebung((-.6, .75, 3), (5.3, 6.75, 4), (15.75, 17.0, 4), (21.8, 22.9, 2.5), (33.3, 34.4, 3.5), (37.95, 38.9, 2.5)), [(41.3, 0), (41.6, 5), (43.2, 5), (43.8, 2.5), (46.3, 2.5), (46.9, 0)], hebung((57.3, 58.7, -4), (64.95, 66.5, 1.5), (74.3, 75.4, 4), (77.5, 78.6, 3.5), (81.2, 82.5, 3), (84.2, 86.0, 3)),
-           [(46.4, 0), (47.1, -2), (50.0, -2), (50.3, -8), (50.9, -8), (51.6, 0), (80.1, 0), (80.4, -5), (80.9, -5), (81.4, 0)]]
+STELLEN = [hebung((-.6, .75, 3), (5.3, 6.75, 4), (15.75, 17.0, 4), (21.8, 22.9, 2.5), (33.3, 34.4, 3.5), (37.95, 38.9, 2.5)), [(41.3, 0), (41.6, 5), (43.2, 5), (43.8, 2.5), (45.5, 2.5), (46.1, 0)], hebung((57.3, 58.7, -4), (65.6, 66.5, 1.5), (74.3, 75.4, 4), (77.5, 78.6, 1), (81.2, 82.5, 3), (84.2, 86.0, 3)),
+           [(46.0, 0), (46.4, -2), (50.0, -2), (50.3, -8), (50.9, -8), (51.6, 0), (80.1, 0), (80.4, -5), (80.9, -5), (81.4, 0)]]
 STUECK = {
     'aero': (107.0, .186, [*range(64, 70), *range(41, 48), *range(28, 36), *range(47, 64)], {45: 4, 46: 3, 47: 3, 28: 1, 29: 1, 50: 2}, -20.3, STELLEN),
     # „Bone Shaker“: treibende Elektronik; leiser Teil (29 bis 31) beim Wal, Vorspiel (2, 3) bei den Kerzen, stärkster Teil ab „Und der Oktober?“ über die Naht
-    'bone': (117.0, .294, [*range(50, 56), *range(24, 32), *range(9, 18), *range(2, 11), *range(40, 50)], {29: 3, 30: 3, 31: 3, 2: 3, 3: 3}, -20.3, STELLEN),
+    'bone': (117.0, .294, [*range(50, 56), *range(24, 32), *range(9, 18), *range(2, 11), *range(40, 50)], {29: 3, 30: 3, 31: 3, 2: 3, 3: 3}, -20.3, [*STELLEN, [(64.6, 0), (64.8, -9), (65.13, -9), (65.35, 0)]]),
     # „Fragment“: ruhiger, moderner Puls; ohne Schlagzeug (60 bis 62) beim Wal, zurückgenommen (36, 37) bei den Kerzen, der Beat setzt bei „Und der Oktober?“ ein
-    'fragment': (105.0, .02, [*range(29, 36), *range(44, 47), *range(60, 63), *range(47, 54), 36, 37, *range(14, 29)], {60: 5, 61: 5, 62: 5, 36: 3, 37: 3, **{b: 2 for b in range(14, 20)}, **{b: 1.5 for b in range(44, 54)}}, -20.3, STELLEN),
+    'fragment': (105.0, .02, [*range(29, 36), *range(44, 47), *range(60, 63), *range(47, 54), 36, 37, *range(14, 29)], {60: 5, 61: 5, 62: 5, 37: 1, **{b: 2 for b in range(14, 20)}, **{b: 1.5 for b in range(44, 54)}}, -20.3, STELLEN),
     # „Displaced“ am Stück, aber mit denselben lauteren Stellen und einem kräftigeren Finale
-    'displaced2': (110.0, 0., list(range(16, 55)), {}, -20.8, [*STELLEN, [(0, 2), (5.2, 2), (6.8, 0), (22.0, 0), (22.8, -4), (28.0, -4), (29.0, -2), (32.9, -2), (33.7, 0), (46.3, 0), (47.0, -4), (50.4, -4), (51.6, 0), (64.9, 0), (65.6, 2), (85.1, 2)]]),
+    'displaced2': (110.0, 0., list(range(16, 55)), {}, -20.8, [*STELLEN, [(0, 2), (5.2, 2), (6.8, 0), (22.0, 0), (22.8, -4), (28.0, -4), (29.0, -2), (32.9, -2), (33.7, 0), (46.3, 0), (47.0, -4), (50.4, -4), (51.6, 0), (65.6, 0), (66.3, 2), (85.1, 2)]]),
     'displaced': (110.0, 0., list(range(16, 55)), {}, -19.5, [[(28.2, 0), (29.0, -2.5), (32.9, -2.5), (33.7, 0), (46.35, 0), (46.95, -5.5), (50.45, -5.5), (51.1, 0)]])}
 BPM, EINS, TAKTE, AUSGLEICH, PEGEL, VERLAUF = STUECK[MUSIK]; BAR = 240 / BPM; roh = lade(MUSIK); TN = N / len(TAKTE); X = int(.06 * SR); mu = np.zeros((N + X, 2)); VERSATZ = lambda b: -.062 if MUSIK == 'aero' and b >= 45 else 0; f = N / (len(TAKTE) * BAR * SR)      # f = Dehnung, höchstens 0,2 %
 lauf = [(q, b) for q, b in enumerate(TAKTE) if q == 0 or b != TAKTE[q - 1] + 1 or VERSATZ(b) != VERSATZ(b - 1)] + [(len(TAKTE), None)]

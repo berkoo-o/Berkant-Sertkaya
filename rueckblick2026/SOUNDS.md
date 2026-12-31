@@ -44,7 +44,7 @@ Gemischt wird mit `python3 ton.py <ausgabe.flac> [--timmy=<Aufnahme>] [--musik=a
 | 2 | `--musik=fragment` | „Fragment“ (Lennon Hutton, 105 BPM, ruhiger moderner Puls, ID 23a7aedb-ca72-4784-9176-f0b69b18397d) | 29–35, 44–46, 60–62, 47–53, 36–37, 14–28 |
 | 3 | `--musik=displaced2` | „Displaced“ (Robert Ruth, 110 BPM) mit den lauteren Stellen und kräftigerem Schluss | 16–54 |
 
-Alle Schnitte liegen auf der Eins, die Aufnahmen laufen bei 1 und 2 über die Naht einfach weiter. Gemessen, nicht angehört.
+Alle Schnitte liegen auf der Eins, die Aufnahmen laufen bei 1 und 2 über die Naht einfach weiter. Gemessen, nicht angehört. Nach der Prüfrunde nachgebessert: Direkt nach dem AfD-Satz, vor dem CSD-Satz und bei „Und im Dezember“ steigt die Musik nicht mehr an, der WM-Pokal ist überall die lauteste dieser Stellen. Die Hörfassungen im Chat (23:43 Uhr) sind noch ohne diese Nachbesserung; nach der Wahl die verbesserte Fassung schicken und in `00_Hochladen/` legen (dort liegt bis dahin noch „Aero“).
 
 Erste Fassung mit neuer Musik (abgelehnt): **Musik seit dem 31.12.2026 abends (Wunsch „finde eine passende Hintergrundmusik und mach sie etwas lauter an ein paar Stellen“): „Aero“** (Trevor Kowalski, Epidemic Sound, zeitgenössisches Orchester, entschlossen, 107 BPM, ID 54b010cc-a4be-484d-888d-27d89315a296, Datei `israel/sfx/epidemic/music_aero.48k.wav`), 38 Takte der Aufnahme auf 85,10 s, um 0,15 % gekürzt:
 
