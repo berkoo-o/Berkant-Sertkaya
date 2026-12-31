@@ -11,6 +11,7 @@ SPAET = ['i_m02_februar', 'i_m03_maerz', 'i_m01b_berlin', 'i_m07b_kerzen', 'i_m1
 C.sort(key=lambda c: (SPAET.index(c[1]) + 1 if c[1] in SPAET else 0, -(int(c[-1]) - int(c[-2]))))
 kopf = {'width': 1080, 'height': 1920, 'fps': P.FPS, 'crf': 16, 'upload': ['_mit_Musik']}
 bl = {'cwd': 'rueckblick2026/blender', 'pattern': 'f%04d.png', 'procs': 2, 'stark': {'breite': 1080, 'spp': 40, 'procs': 3}, 'env': {'FPS': str(P.FPS)}}
+if os.path.exists(H + '/gleich.json'): bl.update(json.load(open(H + '/gleich.json')))         # von Hand geprüft: Bilder früherer Stände, die weiter gelten (siehe kit/blender_pc.mjs)
 jobs = [{'name': 'Rueckblick_2026', 'frames': P.BILDER, 'audio': [{'file': 'mix_rueckblick_music.flac', 'suffix': '_mit_Musik'}, {'file': 'mix_rueckblick_nomusic.flac', 'suffix': '_nur_Effekte'}]}]
 j = lambda x: json.dumps(x, ensure_ascii=False)
 open(H + '/render.json', 'w').write('{' + j(kopf)[1:-1] + ',\n "blender": {' + j(bl)[1:-1] + ',\n  "cmds": [\n   ' + ',\n   '.join(j(c) for c in C) + '],\n  "nachlauf": [["montage.py", "{OUT}"]], "overlay": {"script": "rueckblick2026/ov.mjs"}, "filter": 2},\n "jobs": ' + j(jobs) + '}\n')

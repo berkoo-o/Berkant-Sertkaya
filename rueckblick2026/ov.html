@@ -12,21 +12,22 @@ const TITEL = [
   ['t', 10.85, 13.25, 'Berlin<small>Anschlag auf das Stromnetz</small>'],
   ['n', 13.45, 15.80, '45.000<small>Haushalte, manche tagelang ohne Strom</small>'],
   ['t', 16.75, 19.40, 'Februar<small>Krieg am Persischen Golf</small>'],
-  ['t', 19.75, 21.80, 'Rekordpreis<small>Diesel, 7. April, laut ADAC</small>'],
-  ['t', 22.75, 27.85, 'März<small>Buckelwal in flachem Wasser</small>'],
+  ['t', 19.75, 22.05, 'Rekordpreis<small>Diesel: 2,447 Euro am 7. April</small>'],
+  ['t', 22.75, 26.35, 'März<small>Buckelwal in flachem Wasser</small>'],
+  ['t', 26.60, 27.90, 'Rettungsversuch<small>Bucht bei Poel, im April</small>'],
   ['t', 28.80, 33.30, 'April<small>Artemis 2, der Rekordflug</small>'],
   ['t', 34.25, 37.90, 'Mai<small>Notfall auf der „MV Hondius“</small>'],
-  ['t', 38.70, 40.15, 'Juni<small>27. Juni, Sachsen-Anhalt</small>'],
-  ['n', 40.32, 42.05, '41,8<i class="r">Grad</i><small>so heiß war es hier noch nie</small>'],
+  ['t', 38.55, 40.15, 'Juni<small>Drewitz in Sachsen-Anhalt</small>'],
+  ['n', 40.32, 42.05, '41,8<i class="r">Grad</i><small>Rekord für Deutschland</small>'],
   ['t', 43.00, 46.35, 'Juli<small>1 : 0 im Finale gegen Argentinien</small>'],
   ['t', 47.45, 50.40, '25. Juli<small>Berlin trauert</small>'],
   ['t', 51.35, 54.15, 'August<small>Drohnenfund neben dem Rollfeld</small>'],
   ['t', 54.75, 57.40, '12. August<small>Totale Finsternis über Spanien</small>'],
   ['t', 58.35, 62.40, 'September<small>Landtagswahl am 6. September</small>'],
-  ['t', 62.60, 65.00, '8. Dezember<small>Wahl zum Ministerpräsidenten</small>'],
+  ['t', 62.60, 65.00, 'Magdeburg<small>AfD-Ministerpräsident seit 8. Dezember</small>'],
   ['t', 66.60, 71.75, 'Oktober<small>Proteste in rund 30 Städten</small>'],
   ['t', 72.00, 74.20, '31. Oktober<small>Der Abend kippt</small>'],
-  ['t', 75.15, 77.45, 'November<small>Midterms in den USA</small>'],
+  ['t', 75.15, 77.45, 'November<small>Zwischenwahlen in den USA</small>'],
   ['t', 78.40, 80.65, 'Dezember<small>Luftschlag auf Havanna</small>']];
 const SUB = [
   [0.0, 3.04, 'Das ist 2026 alles passiert,'], [3.12, 5.72, 'und mindestens einen Monat hast du schon vergessen.'],
@@ -47,8 +48,8 @@ const SUB = [
   [81.09, 82.85, 'Welcher Monat bleibt dir im Kopf?'], [82.92, 84.75, 'Überleg gut, denn:']];
 const MV = 'Modell vereinfacht';
 const QUELLEN = [[0, 'Quellen: bpb, ZDFheute, NASA · ' + MV], [6.2, 'Quelle: ZDFheute · ' + MV], [8.75, 'Originalaufnahme: US-Luftwaffe, 3. Januar 2026'], [10.8, 'Quelle: Senat Berlin · ' + MV], [16.6, 'Quelle: bpb · ' + MV], [19.65, 'Quelle: ADAC · ' + MV],
-  [22.6, 'Quelle: IFAW · ' + MV], [26.5, 'Bucht bei Poel, April 2026 · Foto: Roy Zuo, CC BY-SA 4.0'], [28.7, 'Quelle: NASA · ' + MV], [31.0, 'Originalaufnahme: NASA, Artemis 2, April 2026'], [34.1, 'Quelle: WHO · ' + MV], [38.6, 'Quelle: ZDFheute, Drewitz (Möckern) · ' + MV], [42.8, 'Quelle: ZDFheute · ' + MV],
-  [47.2, 'Quelle: deutschland.de · Szene nachgestellt'], [51.2, 'Quelle: ORF · ' + MV], [54.5, 'Originalaufnahme (Mehrfachbelichtung): NASA/Bill Ingalls'], [58.2, 'Quelle: Berliner Zeitung · ' + MV], [62.6, 'Quelle: ORF · ' + MV], [66.2, 'Quelle: ZDFheute · ' + MV], [72.1, 'Quelle: Handelsverband Hessen · ' + MV], [75.0, 'Quelle: ZDFheute · ' + MV], [78.2, 'Quelle: Tagesspiegel · ' + MV], [81.0, 'Quellen: bpb, ZDFheute, NASA · ' + MV]];
+  [22.6, 'Quelle: IFAW · ' + MV], [26.5, 'Foto: Roy Zuo, CC BY-SA 4.0'], [28.7, 'Quelle: NASA · ' + MV], [31.0, 'Originalaufnahme: NASA, Artemis 2, April 2026'], [34.1, 'Quelle: WHO · ' + MV], [38.6, 'Quelle: ZDFheute · 27. Juni · ' + MV], [42.8, 'Quelle: ZDFheute · ' + MV],
+  [47.2, 'Quelle: deutschland.de · Symbolbild (3D-Modell)'], [51.2, 'Quelle: ORF · ' + MV], [54.5, 'Originalaufnahme (Mehrfachbelichtung): NASA/Bill Ingalls'], [58.2, 'Quelle: Berliner Zeitung · ' + MV], [62.6, 'Quelle: ORF · ' + MV], [66.2, 'Quelle: ZDFheute · ' + MV], [72.1, 'Quelle: Handelsverband Hessen · ' + MV], [75.0, 'Quelle: ZDFheute · ' + MV], [78.2, 'Quelle: Tagesspiegel · ' + MV], [81.0, 'Quellen: bpb, ZDFheute, NASA · ' + MV]];
 const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN: [39.0, 42.0]}); window.setT = t => setOv(t);
 if (Q.get('bg')) { const b = document.getElementById('bg'); b.src = Q.get('bg'); b.style.display = 'block'; await b.decode() }
 await document.fonts.ready; setOv(+Q.get('t') || 0); fertig(1);

@@ -241,7 +241,7 @@ def stadtbild(w, h, seed, r, tuerme, himmel=True, streu=0):
         v = np.linspace(0, 1, h)[:, None, None]; st = [(0, '#04081a'), (.35, '#0a1534'), (.62, '#1c2a55'), (.80, '#4a3f5e'), (1., '#7a5a50')]; im[:] = np.stack([np.interp(v[..., 0], [p for p, _ in st], [col(c)[k] for _, c in st]) for k in range(3)], -1)
         wo = np.zeros((h, w))                                       # aufgerissene Winterwolken, von der Stadt her schwach warm angeleuchtet
         for q, g in ((.075, 1.), (.036, .55), (.017, .30), (.008, .15)): f = gaussian_filter(rg.normal(size=(h, w)), (h * q * .55, w * q * 1.5), mode='wrap'); wo += g * f / f.std()
-        wo = np.clip(wo / wo.std() * .5 + .28, 0, 1.7); wo = (wo ** 1.3)[..., None]; warm = np.linspace(.25, 1., h)[:, None, None]; im += wo * (warm * col('#5a4466') * .30 + (1 - warm) * col('#33508f') * .24); al[:] = 1
+        wo = np.clip(wo / wo.std() * .5 + .28, 0, 1.7); wo = (wo ** 1.3)[..., None] * np.clip(np.linspace(0, 1, h) / .16, 0, 1)[:, None, None] ** 1.5; warm = np.linspace(.25, 1., h)[:, None, None]; im += wo * (warm * col('#5a4466') * .30 + (1 - warm) * col('#33508f') * .24); al[:] = 1
     pt = np.zeros_like(im)
     for x0, x1, o, dichte, warm in tuerme:
         a, b, t = int(x0 * w), int(x1 * w), int(o * h); a, b = max(a, 0), min(b, w); g = np.linspace(1., .55, h - t)[:, None, None]; im[t:, a:b] = col('#0c1226') * (.8 + .5 * warm) * g[: h - t]; al[t:, a:b] = 1
@@ -260,7 +260,8 @@ def kulisse(name, arr, breite, y, kraft=1., alpha=False):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; t.interpolation = 'Cubic'; t.extension = 'EXTEND'; nt.links.new(t.outputs[0], e.inputs[0]); e.inputs[1].default_value = kraft; out = e.outputs[0]
     if alpha: q = nt.nodes.new('ShaderNodeMixShader'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); nt.links.new(t.outputs[1], q.inputs[0]); nt.links.new(tr.outputs[0], q.inputs[1]); nt.links.new(out, q.inputs[2]); out = q.outputs[0]
     nt.links.new(out, o.inputs[0]); m.cycles.emission_sampling = 'NONE'
-    b, hh = breite / 2, breite * h / w; me = bpy.data.meshes.new(name); me.from_pydata([(-b, 0, 0), (b, 0, 0), (b, 0, hh), (-b, 0, hh)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name='UVMap'); [setattr(uv.data[i], 'uv', q) for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m)
+    b, hh = breite / 2, breite * h / w; weit_, hoch = (1., 1.) if alpha else (1.6, 2.2)      # über der obersten Bildzeile geht der dunkle Himmel weiter (steiler Blick nach oben in Bild 0)
+    me = bpy.data.meshes.new(name); me.from_pydata([(-b * weit_, 0, 0), (b * weit_, 0, 0), (b * weit_, 0, hh * hoch), (-b * weit_, 0, hh * hoch)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name='UVMap'); [setattr(uv.data[i], 'uv', q) for i, q in enumerate(((.5 - weit_ / 2, 0), (.5 + weit_ / 2, 0), (.5 + weit_ / 2, hoch), (.5 - weit_ / 2, hoch)))]; me.materials.append(m)
     ob = link(bpy.data.objects.new(name, me)); ob.visible_shadow = False; ob.visible_diffuse = False; ob.visible_glossy = False; return ob
 def hintergrund():
     A = stadtbild(1400, 1540, 5, 11., [(0, .17, .52, .34, .5), (.13, .27, .60, .42, .8), (.24, .36, .47, .30, .3), (.34, .52, .66, .45, .8), (.50, .60, .50, .32, .5), (.58, .74, .62, .45, .9), (.72, .84, .44, .30, .4), (.82, 1., .56, .38, .7)], True, 260)

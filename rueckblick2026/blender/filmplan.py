@@ -5,7 +5,7 @@ BILDER = 4255
 # Flüge vor der Fassade: (Beginn, Ende, von Fach, nach Fach); 0 = Ansicht der ganzen Wand. In der Mitte des Flugs sieht man die Fassade.
 FLUEGE = [
     (5.45, 6.55, 0, 1), (15.85, 17.00, 1, 2), (21.85, 23.00, 2, 3), (27.90, 29.05, 3, 4), (33.35, 34.50, 4, 5), (37.95, 39.10, 5, 6),
-    (42.10, 43.25, 6, 7), (50.45, 51.60, 7, 8), (57.45, 58.60, 8, 9), (65.05, 66.35, 9, 10), (74.25, 75.40, 10, 11), (77.50, 78.65, 11, 12), (80.70, 82.30, 12, 0)]
+    (41.85, 43.25, 6, 7), (50.45, 51.60, 7, 8), (57.45, 58.60, 8, 9), (65.05, 66.35, 9, 10), (74.25, 75.40, 10, 11), (77.50, 78.65, 11, 12), (80.70, 82.30, 12, 0)]
 # Miniaturen: Fach, Zeitpunkt t = 0 der Miniatur
 M = {'m01_januar': (1, 6.05), 'm01b_berlin': (1, 12.60),       # Berlin: Lichter fallen von 13,6 bis 15,9 („für 45.000 Haushalte die Lichter aus“)
      'm02_februar': (2, 16.24), 'm02b_zapfsaeule': (2, 19.75),  # Preis läuft von 20,05 bis 21,65

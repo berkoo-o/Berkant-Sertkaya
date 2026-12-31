@@ -12,10 +12,12 @@ def anfahrt(tau):
     v = .60
     if tau >= 0: s = cl(tau / 1.45); return (1 - s) ** 2 * (1 + (2 - v * 1.45) * s)
     s = cl(1 + tau / 2.0); return 3 * s * s - 2 * s ** 3 + (s ** 3 - s * s) * (-v * 2.0)
+def NEIGE(t): x = cl((t - 2.35) / 2.35) if t < 40 else 0.; return x ** 3 * (10 - 15 * x + 6 * x * x)
 def ganz(t):
     """Ansicht der ganzen Wand (Ort, Ziel, hoch, Linse)"""
     tau = tief(t); a = tau - 1.5; k = anfahrt(tau)
     p = Vector((.66 - .26 * a, -9.75 + .06 * a, 4.05 + .060 * a)); z = Vector((.05 - .02 * a, 0, 3.42 + .008 * a))
+    n = NEIGE(t); p = p.lerp(Vector((-.05 - .05 * a, -7.35, 1.75)), n); z = z.lerp(Vector((-.60, 0, .86)), n)      # „mindestens einen Monat hast du schon vergessen“: hinunter zum Oktober, der gerade ausgeht
     return p + Vector((.80, 3.48, -3.78)) * k, z + Vector((.12, 0, .375)) * k, Vector((0, 0, 1)), 33.5
 def hell(nr, t):
     if t < 20 and nr != 10 or t < 6: return Z.hell(nr, t)
@@ -25,6 +27,7 @@ def hell(nr, t):
 def innenlicht(name, t):
     """Licht der Miniaturen beim Szenenwechsel im selben Monat: Stadion und Platz werden dunkler, die Kerzen kommen aus dem Dunkel"""
     if t >= P.SCHLUSS: return 1.                                          # Schlussansicht: alle Fächer wieder wie am Anfang
+    if name == 'm02_februar': return 1 - .88 * ss(18.95, 19.60, t)
     if name == 'm07_juli': return 1 - .94 * ss(46.20, 46.95, t)
     if name == 'm07b_kerzen': return .10 + .90 * ss(46.75, 47.70, t)
     if name == 'm10_oktober': return 1 - .60 * ss(71.30, 72.10, t)
@@ -43,7 +46,7 @@ class Film:
         return p, v, u, l, fs, fo
     def foto(s, nr): d = FB / (36 / 43.5); return ort(nr) + Vector((0, FY - d, H / 2)), Vector((0, 1, 0)), Vector((0, 0, 1)), 43.5, 24., d
     def szene(s, nr, t): return P.ZWEITE[nr] if nr in P.AB and P.AB[nr] <= t < P.SCHLUSS else P.ERSTE[nr]
-    def weit(s, t): p, z, u, l = ganz(t); v = (z - p).normalized(); k = cl(anfahrt(tief(t))) ** 1.5; f = Vector((0, .15, 2.9)).lerp(Vector((.5, YZ, ZZ + .5)), k); return p, v, u, l, .50, (f - p).dot(v)
+    def weit(s, t): p, z, u, l = ganz(t); v = (z - p).normalized(); k = cl(anfahrt(tief(t))) ** 1.5; f = Vector((0, .15, 2.9)).lerp(Vector((.5, YZ, ZZ + .5)), k).lerp(Vector((-.6, .10, .9)), NEIGE(t)); return p, v, u, l, .50, (f - p).dot(v)
     def kamera(s, t):
         """(Ort, Richtung, hoch, Linse, Blende, Schärfe, nah, von, nach): nah = 1 im Fach, 0 vor der Fassade"""
         for a, b, A, B in P.FLUEGE:

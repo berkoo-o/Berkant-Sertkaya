@@ -80,7 +80,7 @@ class Stoffe:
         f = _r(g, 'SUBTRACT', 1., _r(g, 'EXPONENT', _r(g, 'DIVIDE', _r(g, 'MAXIMUM', _r(g, 'SUBTRACT', _att(g, 'fern').outputs['Fac'], 14.), 0.), -150.))); lp = N.new('ShaderNodeLightPath'); f = _r(g, 'MULTIPLY', f, lp.outputs['Is Camera Ray'])
         s.kalt, s.warm = N.new('ShaderNodeEmission'), N.new('ShaderNodeEmission'); s.kalt.inputs[0].default_value = srgb('#4a78b8'); s.warm.inputs[0].default_value = srgb('#ff9d55'); s.kalt.inputs[1].default_value = .17; s.warm.inputs[1].default_value = .10
         ad = N.new('ShaderNodeAddShader'); L.new(s.kalt.outputs[0], ad.inputs[0]); L.new(s.warm.outputs[0], ad.inputs[1]); mx = N.new('ShaderNodeMixShader'); L.new(f, mx.inputs[0]); L.new(gi.outputs[0], mx.inputs[1]); L.new(ad.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], go.inputs[0]); s.g = g
-        s.wand = s.neu('wand', s._wand); s.dach = s.neu('dach', s._dach); s.schnee = s.neu('schnee', s._schnee); s.eisen = s.neu('eisen', lambda nt, b: s._glatt(nt, b, .42, .55, True)); s.lack = s.neu('lack', lambda nt, b: s._glatt(nt, b, .28, 0., True, 1.)); s.glas = s.neu('glas', lambda nt, b: s._glatt(nt, b, .06, 0., False, 1.)); s.matt = s.neu('matt', lambda nt, b: s._glatt(nt, b, .8, 0., False)); s.rinde = s.neu('rinde', s._rinde)
+        s.wand = s.neu('wand', s._wand); s.dach = s.neu('dach', s._dach); s.schnee = s.neu('schnee', s._schnee); s.eisen = s.neu('eisen', lambda nt, b: s._glatt(nt, b, .42, .55, True)); s.lack = s.neu('lack', lambda nt, b: s._glatt(nt, b, .28, 0., True, 1.)); s.glas = s.neu('glas', lambda nt, b: s._glatt(nt, b, .06, 0., False, 1.)); s.matt = s.neu('matt', lambda nt, b: s._glatt(nt, b, .8, 0., False)); s.rinde = s.neu('rinde', s._rinde); s.brand = s.neu('brand', s._brand)
     def anmelden(s, k): g = [k, k.default_value]; s.m._glut.append(g); s.m.vals.append((k, 'default_value')); return g
     def neu(s, name, f, licht=False):
         m = bpy.data.materials.new(N_ + name); nt, b = nodes(m); f(nt, b); o = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); k = nt.nodes.new('ShaderNodeGroup'); k.node_tree = s.g; nt.links.new(o.inputs[0].links[0].from_socket, k.inputs[0]); nt.links.new(k.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'AUTO' if licht else 'NONE'; return m
@@ -89,6 +89,12 @@ class Stoffe:
         h = _r(nt, 'ADD', _hoch(nt), _r(nt, 'MULTIPLY', _r(nt, 'SUBTRACT', _rau(nt, _ort(nt), sc, 4, .25, .75), .5), .42)); f = _bereich(nt, h, a, z); nt.links.new(_misch(nt, f, col, '#dfe8f4'), b.inputs['Base Color']); nt.links.new(_r(nt, 'ADD', _r(nt, 'MULTIPLY', f, .75 - rau), rau), b.inputs['Roughness']); return f
     def _wand(s, nt, b):
         o = _ort(nt); k = _att(nt, 'Col').outputs['Color']; k = _mal(nt, k, _rau(nt, o, .55, 5, .28, .74, .72, 1.12)); k = _mal(nt, k, _rau(nt, _ort(nt, (3.2, 3.2, .22)), 1., 4, .42, .78, 1.03, .66)); s._oben(nt, b, k, .86); b.inputs['Specular IOR Level'].default_value = .3; nt.links.new(_bump(nt, _rau(nt, o, 14, 5, .3, .7), .25, .0012), b.inputs['Normal'])
+    def _brand(s, nt, b):
+        """alte Brandmauer: dunkler, fleckiger Putz mit Wasserläufen, wo er abgefallen ist, liegt Ziegel frei"""
+        o = _ort(nt); x = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(o, x.inputs[0]); c = nt.nodes.new('ShaderNodeCombineXYZ'); nt.links.new(x.outputs[0], c.inputs[0]); nt.links.new(x.outputs[2], c.inputs[1])
+        t = nt.nodes.new('ShaderNodeTexBrick'); t.offset = .5; [setattr(t.inputs[n], 'default_value', v) for n, v in (('Scale', 1.), ('Brick Width', .46), ('Row Height', .165), ('Mortar Size', .016), ('Mortar Smooth', .3), ('Color1', srgb('#45332d')), ('Color2', srgb('#5a453c')), ('Mortar', srgb('#37322f')))]; nt.links.new(c.outputs[0], t.inputs['Vector'])
+        f = _bereich(nt, _rau(nt, o, .34, 7, .2, .8), .47, .53); k = _misch(nt, f, _misch(nt, _rau(nt, o, .9, 5, .3, .7), '#45413e', '#5f5953'), t.outputs['Color']); k = _mal(nt, k, _rau(nt, _ort(nt, (2.4, 2.4, .16)), 1., 5, .36, .76, 1.12, .55)); k = _mal(nt, k, _rau(nt, o, .22, 3, .3, .7, .78, 1.15))
+        s._oben(nt, b, k, .9); b.inputs['Specular IOR Level'].default_value = .2; nt.links.new(_bump(nt, _r(nt, 'ADD', _r(nt, 'MULTIPLY', f, -.8), _r(nt, 'MULTIPLY', _r(nt, 'MULTIPLY', t.outputs['Fac'], f), -.5)), .5, .0010, _bump(nt, _rau(nt, o, 14, 5, .3, .7), .25, .0010)), b.inputs['Normal'])
     def _dach(s, nt, b):
         t = nt.nodes.new('ShaderNodeTexBrick'); t.offset = .5; [setattr(t.inputs[n], 'default_value', v) for n, v in (('Scale', 1.), ('Brick Width', .30), ('Row Height', .22), ('Mortar Size', .018), ('Mortar Smooth', .3), ('Color1', (.75, .75, .75, 1)), ('Color2', (1.15, 1.15, 1.15, 1)), ('Mortar', (.3, .3, .3, 1)))]; nt.links.new(_uvv(nt), t.inputs['Vector'])
         v = nt.nodes.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY'; nt.links.new(_att(nt, 'Col').outputs['Color'], v.inputs[0]); nt.links.new(t.outputs['Color'], v.inputs[1]); u = _uv(nt)
@@ -295,6 +301,14 @@ class Haus:
             S.wand(0, b, z0 if j else 0, z0 + sh + (.3 if j == stock - 1 else 0), [(l[0], l[1], max(0., l[2]), l[3]) for l in L], T.wand, h.f)
         S.k([(0, b, 0, .06, 0, .85)], T.wand, '#7d7a74'); S.k([(-.05, b + .05, -.3, .55, H_, H_ + .16)], T.wand, '#cbc6ba'); S.k([(0, b, .55, .67, H_ + .02, H_ + .15)], T.eisen, '#6b7277'); S.wulst(0, b, .0, .64, H_ + .15, .18, r, T.schnee, 0, 6); z = H_ + .15; S.q([[(0, .3, z), (b, .3, z), (b, -6, z + 2.6), (0, -6, z + 2.6)]], T.schnee)
         S.q([[(0, 0, 0), (0, -6, 0), (0, -6, z + 2.4), (0, 0, z)], [(b, 0, 0), (b, -6, 0), (b, -6, z + 2.4), (b, 0, z)]], T.wand, '#8f887c'); u = b * .35; S.k([(u - .7, u + .7, -3.5, -2.8, z, z + 2.9)], T.wand, '#8b8378'); S.wulst(u - .7, u + .7, -3.5, -2.8, z + 2.9, .14, r, T.schnee, 4, 5); return H_
+def brandmauer(S, T, p, e, n, z, art, tief, F, saat):
+    """freie Seitenwand am vorderen Ende einer Zeile (nur von draußen, beim An- und Abflug, zu sehen): reicht bis an die Fachwand; w = Weg von der Straße nach hinten, F = kleine Fenster (w, z, Breite, Höhe)"""
+    r = np.random.default_rng(saat); S.frei(); S.setz(p - e * .20, -n, -e); S.vers = 60. * saat; c = '#ffffff'; O = [(0., z + .34), (1.45, z + 3.54), (5.6, z + 4.34), (tief, z + 4.34)] if art == 'alt' else [(0., z + .12), (6., z + 2.80), (tief, z + 2.80)]; z0 = O[0][1]
+    S.wand(0, tief, 0, z0, [(w - b / 2, w + b / 2, h, h + hh) for w, h, b, hh in F], T.brand, c, tiefe=.17); S.roh([(tief, 0, z0), *[(w, 0, h) for w, h in O[::-1]]], [tuple(range(len(O) + 1))], T.brand, c); S.q([[(0, 0, 0), (0, -.24, 0), (0, -.24, z0), (0, 0, z0)]], T.brand, c)
+    for w, h, b, hh in F:
+        a, d = w - b / 2, w + b / 2; S.q([[(a, -.16, h), (d, -.16, h), (d, -.16, h + hh), (a, -.16, h + hh)]], T.glas, '#0b1016'); S.k([(a, a + .06, -.16, -.11, h, h + hh), (d - .06, d, -.16, -.11, h, h + hh), (a, d, -.16, -.11, h, h + .06), (a, d, -.16, -.11, h + hh - .06, h + hh), (w - .025, w + .025, -.16, -.115, h, h + hh)], T.matt, '#6d6a64'); S.k([(a - .08, d + .08, -.10, .09, h - .09, h)], T.matt, '#4d4945'); S.wulst(a - .07, d + .07, -.10, .085, h, .09, r, T.schnee, 3, 4)
+    X = np.unique(np.concatenate([np.linspace(0, tief, 30), [w for w, _ in O]])); Z = np.interp(X, *np.array(O).T); g = np.linspace(0, math.pi, 7); hh = (.20 + .07 * r.random(len(X))) * (1 - .45 * (np.gradient(Z, X) > 1.)); V = np.stack([np.repeat(X, 7), np.tile(-.16 + .27 * np.cos(g), len(X)), (Z[:, None] - .03 + hh[:, None] * np.sin(g)[None] ** .6).ravel()], 1); i = (np.arange(len(X) - 1)[:, None] * 7 + np.arange(6)[None]).ravel(); S.roh(V, np.stack([i, i + 1, i + 8, i + 7], 1), T.schnee, '#ffffff', True)
+    S.roh(V[:7], [tuple(range(7))], T.schnee); S.wulst(-.1, tief, -.30, .80, .10, .34, r, T.schnee, 10, 6); S.frei()
 def misch_(a, b, k): p, q = hexrgb(a), hexrgb(b); return '#%02x%02x%02x' % tuple(round(x + (y - x) * k) for x, y in zip(p, q))
 
 # ---------- Fahrbahn: Höhenbild mit Reifenspuren und Fußstapfen ----------
@@ -380,8 +394,9 @@ def bau():
     S = Sam(N_ + 'haeuser')
     for se, i, p, q, art, f, o, mi, zeit in HAUS:
         r = np.random.default_rng(100 + 17 * i + (5 if se > 0 else 0)); e = (q - p) / np.linalg.norm(q - p); n = np.array((-e[1], e[0])) * se; g, st = T.fenster(f'fenster{"r" if se > 0 else "l"}{i}', bild, 6.); AUS.append((st, 6., zeit)); S.frei(); S.setz(p, e, n); S.vers = 37. * i + 11 * se; h = Haus(S, T, r, float(np.linalg.norm(q - p)), f, g, fein=mi[1] < 78)
-        if art == 'alt': h.altbau(**o); kerze = h.kerze if h.kerze is not None else kerze; KAMIN += h.kamin[-1:] if se > 0 and i in (4, 6) else []
-        else: h.neubau(**o)
+        if art == 'alt': hoch = h.altbau(**o) + .04; kerze = h.kerze if h.kerze is not None else kerze; KAMIN += h.kamin[-1:] if se > 0 and i in (4, 6) else []
+        else: hoch = h.neubau(**o) + .15
+        if i == 0: brandmauer(S, T, p, e, n, hoch, art, *((7.7, [(1.9, 4.3, .75, 1.15), (4.6, 7.2, .95, 1.15), (1.9, 10.1, .75, 1.15), (4.4, 13.0, .60, .80)], 3) if se > 0 else (8.0, [(2.4, 5.9, .75, 1.25), (5.0, 9.6, .75, 1.25), (2.4, 13.3, .60, .85)], 4)))
     S.frei(); S.fertig(m)
     def ausfall(y): return float(np.interp(y, *np.array(sorted((h[7][1], h[8]) for h in HAUS)).T))
     # Boden

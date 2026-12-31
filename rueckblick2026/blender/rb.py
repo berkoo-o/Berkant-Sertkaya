@@ -99,11 +99,10 @@ def platzhalter(nr):
     huelle(m, verlauf_mat(f'ph{nr}', [(0, f), (1, '#101318')], .5), M(f'ph{nr}b', f, .8)); o = m.an(box('ph', (.34, .34, .34), (0, .6, .19), M(f'ph{nr}w', '#d9d4c8', .5), .02), bewegt=True); m.lampe((0, .3, 1.15), (0, .6, .2), .4, 45., '#ffe2b8')
     m.bewegung = lambda t: setattr(o, 'rotation_euler', (0, 0, t * .3 + nr)); return m
 def laden(nr, echt=None):
-    """Miniatur nr; fehlt die Datei (oder MINIS=platz in der Umgebung), kommt ein Platzhalter"""
+    """Miniatur nr; nur mit MINIS=platz in der Umgebung oder ohne Datei kommt ein Platzhalter"""
     if echt is None: echt = os.environ.get('MINIS', 'echt') == 'echt'
     if echt and os.path.exists(f'{D}/{MODULE[nr - 1]}.py'):
-        try: return importlib.import_module(MODULE[nr - 1]).bau()
-        except Exception as e: import traceback; print(f'!! {MODULE[nr - 1]}: {e!r}'); traceback.print_exc()
+        return importlib.import_module(MODULE[nr - 1]).bau()              # ein Fehler bricht ab, sonst käme unbemerkt ein Platzhalter ins Video
     return platzhalter(nr)
 
 def sammeln(pose, minis, mov=(), vals=()):

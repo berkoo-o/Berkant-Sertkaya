@@ -125,6 +125,48 @@ def bild_an(m, name, P, arr, st):
     """Bildtafel aus vier Fachpunkten (unten links, unten rechts, oben rechts, oben links, von der Kamera aus gesehen)"""
     me = bpy.data.meshes.new('m10b_' + name); me.from_pydata(P, [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); s = 1. / max(1., arr.max()); bm = bildglut(name, np.where(arr * s <= .0031308, arr * s * 12.92, 1.055 * np.clip(arr * s, 1e-6, 1) ** (1 / 2.4) - .055), st / s); me.materials.append(bm); m.glut(bm); return m.an(link(bpy.data.objects.new('m10b_' + name, me)))
 
+# ======================================================================= Hintergrund fürs Herausfliegen: nur Kamerastrahlen sehen ihn, Licht und Spiegelungen der Innenansicht bleiben dadurch unverändert
+RUND = .22; UM = 2 * (T - RUND) + math.pi * RUND + W - 2 * RUND        # Bogenlänge der Innenhaut: vorn links über die Rückwand nach vorn rechts
+def stadtrand(w=2568, h=1000, hor=.094):
+    """abgewickelte Innenhaut: Nachthimmel mit demselben Verlauf wie die Tafel „ferne“, links und rechts der Tafel dunkle, unscharfe Häuser, unter dem Horizont die nasse Straße"""
+    r = np.random.RandomState(12); pu, pz = w / UM, h / H; H0 = round(h - hor * pz); k = np.clip(1 - (H0 - 1 - np.arange(H0)) / ((1.18 - hor) * pz), 0, 1)[:, None, None]; A = np.zeros((h, w, 3), np.float32); A[:H0] = np.array([.010, .016, .040]) * (1 - k) ** 1.2 + np.array([.105, .070, .085]) * k ** 2.4
+    for u, b, top, i in ((1.265, .060, .78, 0), (1.375, .048, .74, 1), (1.455, .058, .80, 2), (1.560, .044, .77, 1), (1.985, .046, .69, 1), (2.075, .056, .60, 0), (2.180, .050, .66, 2)):          # Türme: (Anfang, Breite, Höhe, Ton)
+        x0, x1, y0 = round(u * pu), round((u + b) * pu), round(h - top * pz); A[y0:H0, x0:x1] = np.array([.016, .020, .037]) * (1 + .20 * i) + np.array([.05, .032, .036]) * np.linspace(0, 1, H0 - y0)[:, None, None] ** 2
+        for y in range(y0 + 7, H0 - 24, 8):
+            for x in range(x0 + 3, x1 - 3, 5):
+                if r.rand() < .20: A[y:y + 4, x:x + 3] = np.array([[1., .74, .42], [.80, .88, 1.], [1., .84, .60]][r.randint(3)]) * r.uniform(.08, .40)
+    for u, b, top in ((1.180, .130, .40), (1.310, .110, .47), (1.420, .150, .43), (1.860, .110, .486), (1.970, .086, .42), (2.056, .104, .53), (2.160, .110, .46), (2.270, .120, .50)):          # Häuser davor
+        x0, x1, y0 = round(u * pu), round((u + b) * pu), round(h - top * pz); A[y0:H0, x0:x1] = (.020, .018, .024)
+        for y in range(y0 + 12, H0 - 62, 28):
+            for x in range(x0 + 6, x1 - 8, 12):
+                if r.rand() < .34: A[y:y + 15, x:x + 6] = np.array([1., .70, .38]) * r.uniform(.12, .5)
+        for x in range(x0 + 4, x1 - 9, 11): A[H0 - 36:H0 - 7, x:x + 8] = np.array([[1., .74, .44], [1., .86, .66], [.7, .85, 1.]][r.randint(3)]) * r.uniform(.10, .55)
+    A = np.stack([gaussian_filter(A[..., k], 6.) for k in range(3)], 2); ob = A[H0 - 1 - np.arange(h - H0) * 3]; A[H0:] = np.stack([gaussian_filter(ob[..., k], (10., 2.)) for k in range(3)], 2) * .62 + .004
+    return np.clip(A * r.normal(1., .015, (h, w, 1)), 0, 1)
+def nur_kamera(o): o.visible_diffuse = o.visible_glossy = o.visible_transmission = o.visible_volume_scatter = o.visible_shadow = False; return o
+def nachthaut(m):
+    """Innenhaut des Fachs: die Kamera sieht den Stadtrand, alle übrigen Strahlen weiter den alten dunklen Verlauf"""
+    v = verlauf_mat('m10b_himmel', [(0, '#1a1722'), (.35, '#0c1120'), (1, '#04060c')], .10); nt = v.node_tree; N, L = nt.nodes, nt.links; aus = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); alt = aus.inputs[0].links[0].from_socket; A = stadtrand()
+    t = N.new('ShaderNodeTexImage'); t.image = img_to_blender(np.where(A <= .0031308, A * 12.92, 1.055 * np.clip(A, 1e-6, 1) ** (1 / 2.4) - .055), 'm10b_stadtrand'); t.extension = 'EXTEND'; e = N.new('ShaderNodeEmission'); L.new(t.outputs[0], e.inputs[0])
+    lp = N.new('ShaderNodeLightPath'); mx = N.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); L.new(alt, mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], aus.inputs[0]); v.cycles.emission_sampling = 'NONE'
+    o = huelle(m, v, None, RUND, z0=-.0022); me = o.data; n = len(me.vertices) // 2; C = np.array([q.co for q in me.vertices]); u = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C[:n, :2], axis=0), axis=1))]); u /= u[-1]; uv = me.uv_layers.new(name='UVMap')
+    for p in me.polygons:
+        for li, vi in zip(p.loop_indices, p.vertices): uv.data[li].uv = (0., 1.) if p.index == n - 1 else (u[vi % n], C[vi, 2] / H)
+    return o
+def weicher_rand(o, l, r, ob):
+    """Tafel links, rechts und oben weich auslaufen lassen (Anteile der Breite bzw. Höhe)"""
+    nt = o.data.materials[0].node_tree; N, L = nt.nodes, nt.links; aus = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); e = next(n for n in N if n.type == 'EMISSION'); tc = N.new('ShaderNodeTexCoord'); q = sep(nt, tc.outputs['UV'])
+    mx = N.new('ShaderNodeMixShader'); L.new(ma(nt, 'MULTIPLY', ma(nt, 'MULTIPLY', _bereich(nt, q[0], 0., l), _bereich(nt, q[0], 1., 1. - r)), _bereich(nt, q[1], 1., 1. - ob)), mx.inputs[0]); L.new(N.new('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], aus.inputs[0]); return o
+def gegenhaus(m):
+    """macht aus der Tafel „gegenueber“ ein Haus: Eckpfeiler, Gesimse, Dachrand, Mansarddach mit Gauben und Schornsteinen (Maße im Fach)"""
+    N = Netz('m10b_gegenhaus'); st = stoff('gegenstein', '#3d3833', .8, 0, .25, 26, 0); da = stoff('gegendach', '#1d2127', .6, 0, .25, 30, 0); y0, y1 = .012, .972; ym = (y0 + y1) / 2
+    N.box((.022, .022, .700), (.4875, .961, .350), st, .001); N.box((.018, .088, .700), (.4895, .056, .350), st, .001)
+    N.box((.014, y1 - y0, .010), (.4915, ym, .189), st, .001); N.box((.024, y1 - y0, .010), (.4865, ym, .693), st, .001); N.box((.033, y1 - y0 + .012, .016), (.4820, ym, .706), st, .002)
+    N.prisma([(.4700, .714), (.4985, .714), (.4985, .786), (.4910, .786)], y0, y1, da, 'y'); N.box((.011, y1 - y0, .005), (.4930, ym, .788), st)
+    for i, y in enumerate((.14, .30, .46, .62, .78, .92)): N.box((.018, .044, .044), (.4830, y, .742), da, .001); N.box((.024, .052, .005), (.4820, y, .766), st); N.flach([(.4736, y + .015, .727), (.4736, y - .015, .727), (.4736, y - .015, .759), (.4736, y + .015, .759)], ST_['vorhang'] if i in (1, 4) else ST_['nacht'])
+    for y in (.38, .70): N.box((.013, .046, .060), (.4915, y, .812), st, .001); N.box((.013, .054, .006), (.4915, y, .842), da)
+    return nur_kamera(m.an(N.fertig()))
+
 # ======================================================================= Bauteile
 def loft(N, R, m, n=28, glatt=True, kappen=True):
     """Ringe [(z, rx, ry, cx, cy, falte, k, phase)] → Haut (Büsten, Kleidung)"""
@@ -271,19 +313,33 @@ def boden(m, E):
     """Granitplatten einzeln verlegt (kleine Neigungen brechen die Spiegelung), Schlitzrinne, dunkles Bett"""
     r = random.Random(21); N = Netz('m10b_pflaster'); st = nassstein(); bett = stoff('bett', '#141414', .5, 0, .2, 8, .002); y = .19; reihe = 0; B = Netz('m10b_bett'); B.flach([(-W / 2, 0, -.022 * S), (W / 2, 0, -.022 * S), (W / 2, T, -.022 * S), (-W / 2, T, -.022 * S)], bett); m.an(B.fertig())
     drin = lambda xa, xb, ya, yb: all(abs(q[0]) <= W / 2 and 0 <= q[1] <= T for q in (fa(x, y) for x in (xa, xb) for y in (ya, yb)))          # Platten außerhalb des Fachs weglassen
+    KA = Netz('m10b_pflasterrand')                                                                                             # eigenes Netz: die Zufallstöne der ganzen Platten bleiben gleich
+    def rest(xa, xb, ya, yb, mm):
+        """Platte über der Fachkante: nur der Teil im Fach, als Fläche mit derselben Fuge (beim Herausfliegen sieht man sonst einen gezackten Pflasterrand)"""
+        P = [fa(x, y)[:2] for x, y in ((xa, ya), (xb, ya), (xb, yb), (xa, yb))]
+        for ax, g_, v_ in ((0, -W / 2 + .001, 1), (0, W / 2 - .001, -1), (1, .001, 1), (1, T - .001, -1)):
+            Q = []
+            for a, b in zip(P, P[1:] + P[:1]):
+                da, db = (a[ax] - g_) * v_, (b[ax] - g_) * v_
+                if da >= 0: Q.append(a)
+                if (da >= 0) != (db >= 0): k = da / (da - db); Q.append((a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])))
+            P = Q
+            if len(P) < 3: return
+        KA.flach([(((X - P0[0]) * _c + (Y - P0[1]) * _s) / S, (-(X - P0[0]) * _s + (Y - P0[1]) * _c) / S, -.0002) for X, Y in P], mm)
     while y > -7.2:
         if reihe == 5:                                                                                                       # Schlitzrinne
             for i in range(20):
-                if not drin(-1. + i, i, y - .11, y): continue
+                if not drin(-1. + i, i, y - .11, y): rest(-.9925 + i, -.0075 + i, y - .1075, y - .0025, ST_['rinne']); continue
                 N.box((.985, .105, .02), (-.5 + i, y - .055, -.011), ST_['rinne'], .002); [N.box((.085, .016, .002), (-.5 + i - .43 + k * .123, y - .055, .0005), ST_['nacht']) for k in range(8)]
             y -= .118
         b = (.40, .40, .30, .50)[reihe % 4] if reihe else .40; x = 1. - r.random() * .7; g = .006
         while x < 19.5:
             l = r.choice((.6, .6, .8, .5)); xm, ym = x + l / 2, y - b / 2; 
             if drin(x, x + l, y - b, y): N.X = lage((xm, ym, -.030 + r.uniform(-.0010, .0006)), (r.gauss(0, .00045), r.gauss(0, .00045), 0)); N.box((l - g, b - g, .06), (0, 0, 0), st, .0020); N.X = Matrix()
+            else: rest(x + g / 2, x + l - g / 2, y - b + g / 2, y - g / 2, st)
             x += l
         y -= b; reihe += 1
-    m.an(N.fertig(), eltern=E)
+    m.an(N.fertig(), eltern=E); nur_kamera(m.an(KA.fertig(), eltern=E))
 def laden_a(m, E):
     """Schuhladen: Regalwand mit Kartons, Podeste im Fenster, Spuren (leere Fächer, Kartons am Boden)"""
     x0, x1 = PF[1], PF[2]; r = random.Random(4); N = Netz('m10b_laden_a'); w = stoff('wand_a', '#b9bcbd', .8, 0, .06, 1.2, 0); raum(N, x0, x1, 2.72, w, stoff('estrich', '#6b6e70', .25, 0, .25, 1.5, 0, 60, .3), stoff('decke_a', '#5a5e61', .9, 0, .08, 2, 0), stoff('rueck_a', '#2b3236', .7, 0, .15, 2, 0))
@@ -413,13 +469,13 @@ def flacker(t):
     for z, b, d in EIN: k *= 1 - d * math.exp(-((t - z) / b) ** 2)
     return k
 def bau():
-    m = Mini(16); stoffe_anlegen(m); huelle(m, verlauf_mat('m10b_himmel', [(0, '#1a1722'), (.35, '#0c1120'), (1, '#04060c')], .10), None, z0=-.0022)
+    m = Mini(16); stoffe_anlegen(m); nachthaut(m)
     E = m.an(empty('m10b_zeile')); E.location = (P0[0], P0[1], .0); E.rotation_euler = (0, 0, WINKEL); E.scale = (S,) * 3
     fassade(m, E); ladenfront(m, E, PF[1], PF[2], None, True); ladenfront(m, E, PF[3], PF[4]); ladenfront(m, E, PF[5], PF[6], (PF[5] + .02, PF[5] + 1.0)); scheibe_riss(m, E, PF[1] + .057, PF[2] - .057, .205, STURZ - .075, 7.42, 1.42)
     N = Netz('m10b_baender'); leuchtband(N, PF[1] - .12, PF[2] + .10, ST_['a_band'], 0); leuchtband(N, PF[3] - .10, PF[4] + .10, ST_['b_band'], 1); leuchtband(N, PF[5] - .10, PF[6] + .14, ST_['c_band'], 2)
     x, zz = (PF[4] + PF[5]) / 2, 3.98; N.zyl((x, .02, zz + .26), (x, -.80, zz + .26), .014, ST_['dunkel'], 10); N.zyl((x, .02, zz - .26), (x, -.80, zz - .26), .014, ST_['dunkel'], 10); N.box((.13, .60, .60), (x, -.46, zz), ST_['dunkel'], .02); [N.box((.010, .54, .54), (x + s_ * .068, -.46, zz), ST_['nase'], .004) for s_ in (-1, 1)]; m.an(N.fertig(), eltern=E)
     laden_a(m, E); laden_b(m, E); laden_c(m, E); boden(m, E); splitter(m, E, 7.35, .02); rollen = rollladen(m, E); wind = strassenmoebel(m, E)
-    bild_an(m, 'ferne', [(.02, 1.135, 0), (.32, 1.135, 0), (.32, 1.135, 1.18), (.02, 1.135, 1.18)], ferne(), 1.); bild_an(m, 'gegenueber', [(.486, .95, 0), (.486, .10, 0), (.486, .10, .70), (.486, .95, .70)], gegenueber(), 1.8)
+    weicher_rand(bild_an(m, 'ferne', [(.02, 1.135, 0), (.32, 1.135, 0), (.32, 1.135, 1.18), (.02, 1.135, 1.18)], ferne(), 1.), .10, .13, .12); bild_an(m, 'gegenueber', [(.486, .95, 0), (.486, .10, 0), (.486, .10, .70), (.486, .95, .70)], gegenueber(), 1.8); gegenhaus(m)
     la = m.lampe(fa(6.9, 1.35, 2.86), fa(6.9, .55, .0), 2.6 * S, 1.9, '#e9f1ff', 1.3 * S); m.lampe(fa(10.2, 1.25, 2.86), fa(10.2, .35, .0), 2.4 * S, 2.4, '#ffd3a0', 1.3 * S)
     m.lampe(fa(8.6, -4.6, 7.2), fa(9.9, -.2, 1.2), .35 * S, 8., '#ffd3a8', art='SPOT', kegel=82, weich=.9)                     # Straßenlaterne über dem Gehweg, außerhalb des Bilds
     D_ = m.an(empty('m10b_blau'), bewegt=True); D_.location = fa(12.0, -6.3, 2.3); 

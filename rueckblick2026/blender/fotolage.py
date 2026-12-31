@@ -10,7 +10,7 @@ def lade(name):
 WEG = {
     'jan': [(8.55, 1385, 1200, 2360), (11.10, 1010, 1370, 1520)],
     'mrz': [(26.30, 1900, 1110, 1500), (29.10, 2120, 1125, 1560)],
-    'aug': [(54.20, 2090, 1560, 1500), (58.70, 1985, 2250, 3300)],
+    'aug': [(54.20, 2330, 1600, 1500), (58.70, 2380, 2170, 2750)],
     'sep': [(62.40, 1900, 1000, 1500), (66.40, 1900, 1000, 1400)]}
 def lage(name, t):
     """(x0, y0, s) für Bildbreite 1; s = Bildbreiten je Fotopunkt"""
@@ -19,7 +19,7 @@ def lage(name, t):
         import zeiten as Z
         q = t - (P.M['m04_april'][1] - Z.APRIL0)                                   # Zeit des Stiltests: dort deckt sich das Modell mit dem Foto
         x0, m, oben = Z.foto(q); x0, y0, s = x0, -oben / m, m / 1080
-        u = np.clip((t - 31.0) / (33.45 - 31.0), 0, 1); u = u * u * (3 - 2 * u); z = 1 + .32 * u;   # danach langsam auf die Erde zu, bis das Foto auch das ganze Fenster füllt
+        u = np.clip((t - 31.0) / (32.55 - 31.0), 0, 1); u = u * u * (3 - 2 * u); z = 1 + .32 * u;   # danach langsam auf die Erde zu, bis das Foto auch das ganze Fenster füllt
         cx, cy = x0 + .5 / s, y0 + .5 * HB / s; zx, zy = 2420, 1040; cx, cy = cx + (zx - cx) * u, cy + (zy - cy) * u; s *= z; x0, y0 = cx - .5 / s, cy - .5 * HB / s
     else:
         a, b = WEG[name]; u = (t - a[0]) / (b[0] - a[0]); cx, cy = a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u; h = a[3] * (b[3] / a[3]) ** u; s = HB / h; x0, y0 = cx - .5 / s, cy - .5 * h

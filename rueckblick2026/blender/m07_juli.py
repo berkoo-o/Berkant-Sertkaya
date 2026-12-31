@@ -1,8 +1,9 @@
-# Juli: „Spanien wird Weltmeister“. Offene Arena in der Dämmerung, volle Ränge, Flutlicht, in der Mitte ein frei gestalteter goldener Pokal mit zwei Henkeln, rot-gelbes Konfetti.
+# Juli: „Spanien wird Weltmeister“. Offene Arena in der Dämmerung, volle Ränge, Flutlicht, in der Mitte der WM-Pokal (m07_pokal.py), rot-gelbes Konfetti.
 # Aufbau: Schüssel = Umriss C(u) (gerundetes U, offen zur Kamera), nach außen um d versetzt, Höhe z; vorn niedrig, hinten hoch. Zuschauer sind verknüpfte Kopien auf Dreiecksflächen (streuen).
 from rb import *
 from netzbau import *
 import figuren as fg
+from m07_pokal import pokal
 N_ = 'm07_'
 MITTE = (0., .50)                                    # Pokal steht hier
 R_ = np.random.default_rng(7)
@@ -77,59 +78,6 @@ def gold_mat(name, rau, streu, c='#ffdc7a', matt=0.):
     if matt: L.new(_bump(nt, _rau(nt, _map(nt, (1, 1, 60)), 12, 4, .3, .7), matt, .0006), b.inputs['Normal'])
     return m
 
-# ---------- Pokal ----------
-def pokal(gold, matt):
-    """frei gestalteter Henkelpokal, Fuß auf z = 0, Höhe .52: gestufter Fuß, Nodus, unten gerippte Kuppa, mattes Band mit Lorbeerrelief, geschweifte Henkel mit Volute"""
-    S, Q = .52, .80; n = 128
-    A = [(.0, .0), (.250, .0), (.256, .006), (.256, .022), (.246, .030), (.232, .032), (.230, .046), (.222, .052), (.206, .058), (.170, .078), (.128, .108), (.092, .142), (.070, .176), (.060, .200), (.062, .206), (.078, .210), (.082, .217), (.078, .224), (.066, .228), (.074, .240), (.090, .252), (.096, .266), (.090, .280), (.074, .292), (.062, .302), (.066, .306), (.080, .310), (.082, .317), (.078, .323), (.070, .326)]
-    G = [(.085, .334), (.130, .350), (.172, .374), (.206, .406), (.231, .444), (.248, .486), (.258, .520)]
-    B = [(.262, .524), (.268, .528), (.268, .540), (.262, .544), (.2625, .560), (.262, .640), (.2615, .720), (.263, .742), (.269, .746), (.269, .756), (.264, .760), (.268, .800), (.277, .850), (.291, .900), (.308, .945), (.322, .972), (.330, .984), (.333, .994), (.328, 1.0), (.318, .996), (.300, .950), (.280, .890), (.262, .800), (.250, .640), (.230, .500), (.150, .400), (.0, .380)]
-    N = Netz(N_ + 'pokal'); g = lambda P: [(r * Q * S, z * S) for r, z in P]
-    def fein(P, k):
-        """Profil nachglätten (Catmull-Rom), harte Stufen bleiben, weil dort die Punkte dicht liegen"""
-        P = np.array(P); R = []
-        for i in range(len(P) - 1):
-            a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]; m = k if np.linalg.norm(c - b) > .02 else 1
-            for j in range(m): t = j / m; R.append(tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)))
-        return R + [tuple(P[-1])]
-    N.dreh(g(fein(A, 3)), (0, 0, 0), gold, n)
-    # gerippte Kuppa: 16 Züge, laufen oben glatt aus
-    P = fein([A[-1]] + G + [B[0]], 4); V = []; K = len(P); a = np.arange(n * 2) / (n * 2) * TAU
-    for i, (r, z) in enumerate(P): u = i / (K - 1); tief = .085 * math.sin(math.pi * min(1., u * 1.06)) ** .8 if u * 1.06 < 1 else 0.; rr = r * (1 - tief * (1 - np.abs(np.cos(a * 10)) ** .75)); V.append(np.stack([rr * np.cos(a) * Q * S, rr * np.sin(a) * Q * S, np.full(len(a), z * S)], 1))
-    k = len(a); N.add(np.concatenate(V), [(j * k + i, j * k + (i + 1) % k, (j + 1) * k + (i + 1) % k, (j + 1) * k + i) for j in range(K - 1) for i in range(k)], gold, True)
-    BF = fein(B, 3); z0, z1 = .545, .741; band = [p for p in BF if z0 <= p[1] <= z1 and p[0] > .255 and BF.index(p) < 40]; i0, i1 = BF.index(band[0]), BF.index(band[-1]); N.dreh(g(BF[:i0 + 1]), (0, 0, 0), gold, n); N.dreh(g(BF[i0:i1 + 1]), (0, 0, 0), matt, n); N.dreh(g(BF[i1:]), (0, 0, 0), gold, n)
-    def perle(p, r):
-        ph = np.linspace(0, math.pi, 6); N.dreh([(max(1e-5, r * math.sin(x)), -r * math.cos(x)) for x in ph], p, gold, 8)
-    for i in range(44): w = TAU * i / 44; perle((.2685 * Q * S * math.cos(w), .2685 * Q * S * math.sin(w), .534 * S), .0030)
-    for i in range(40): w = TAU * i / 40; perle((.236 * Q * S * math.cos(w), .236 * Q * S * math.sin(w), .0395 * S), .0028)
-    # Lorbeerrelief auf dem matten Band, vorn und hinten
-    def blatt(w, z, dreh, l, b):
-        rr = .2625 * Q * S; T = np.array([-math.sin(w), math.cos(w), 0]); U = np.array([0, 0, 1.]); R = np.array([math.cos(w), math.sin(w), 0]); d = math.cos(dreh) * T + math.sin(dreh) * U; q = -math.sin(dreh) * T + math.cos(dreh) * U; V = []; c = np.array([rr * math.cos(w), rr * math.sin(w), z])
-        for s, br in ((0, 0), (.2, .62), (.45, 1.), (.72, .74), (1., 0)):
-            for v in (-1, 0, 1): p = c + d * l * (s - .5) + q * b * br * v; h = .0022 * (1 - abs(v)) * (1 if br else .4) + .0002; e = p[:2] / np.linalg.norm(p[:2]); V.append((*(e * (rr + h)), p[2]))
-        N.add(V, [(j * 3 + i, j * 3 + i + 1, (j + 1) * 3 + i + 1, (j + 1) * 3 + i) for j in range(4) for i in range(2)], gold, True)
-    for v0 in (-math.pi / 2, math.pi / 2):
-        for s in (-1, 1):
-            for i in range(9):
-                p = i / 8; ph = -math.pi / 2 + s * (.22 + p * 2.35); x, z = .040 * math.cos(ph), .0415 * math.sin(ph); w = v0 + x / (.2625 * Q * S); tang = ph + s * math.pi / 2
-                for q in (-1, 1): blatt(w + q * .0052 * math.cos(ph) / (.2625 * Q * S), .6425 * S + z + q * .0052 * math.sin(ph), tang - q * .55 * s, .0165 * (1 - .25 * p), .0036)
-    # Henkel
-    def bogen(P, m=10):
-        P = [np.array(p, float) for p in P]; R = []
-        for i in range(len(P) - 1):
-            a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
-            for j in range(m): t = j / m; R.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
-        return R + [P[-1]]
-    H1 = [(.262, .868), (.300, .915), (.362, .950), (.425, .930), (.458, .868), (.452, .790), (.420, .712), (.372, .640), (.318, .575), (.272, .515), (.244, .462)]
-    spir = [(.244 + .036 + (.036 - .0030 * i) * math.cos(math.pi + i * .52), .462 + (.036 - .0030 * i) * math.sin(math.pi + i * .52)) for i in range(1, 11)]
-    kopf = [(.300 + (.033 - .0028 * i) * math.cos(1.9 + i * .55) + .020, .950 + .030 + (.033 - .0028 * i) * math.sin(1.9 + i * .55)) for i in range(0, 10)]
-    for s in (-1, 1):
-        P = bogen(H1); K = len(P); R = [(.0105 + .0070 * math.sin(math.pi * min(1, i / (K - 1) * 1.05)) ** .8) * S * 1.15 for i in range(K)]; N.zug([(s * x * Q * S * 1.02, 0, z * S) for x, z in P], R, gold, 14)
-        P = bogen([(.250, .470), (.244, .462)] + spir, 4); K = len(P); N.zug([(s * x * Q * S * 1.02, 0, z * S) for x, z in P], [(.0125 - .0065 * i / (K - 1)) * S for i in range(K)], gold, 12); perle((s * P[-1][0] * Q * S * 1.02, 0, P[-1][1] * S), .0056)
-        # Blatt auf der Henkelschulter
-        for i, (x, z, r) in enumerate(((.405, .955, .0060), (.428, .962, .0048), (.447, .958, .0036))): perle((s * x * Q * S * 1.02, 0, z * S), r)
-    return N
-
 # ---------- Schüssel ----------
 VORN, ACH, BCH, YM = .085, .335, .375, .475                 # vordere Kante, halbe Innenbreite, Tiefe der Rundung, Mittelpunkt der Rundung
 def umriss(n=190):
@@ -161,7 +109,7 @@ def bau():
     beton = M(N_ + 'beton', '#4a4e58', .85, noise=.1, nscale=40, bump=.15, bscale=120); dunkel = M(N_ + 'dunkel', '#1b1e26', .7); stahl = M(N_ + 'stahl', '#8f959d', .4, .8); weiss = M(N_ + 'linie', '#eef0ea', .8)
     band_r = m.glut(leucht(N_ + 'band_rot', '#e0231c', 1.5)); band_g = m.glut(leucht(N_ + 'band_gelb', '#ffb81f', 1.7)); kante = m.glut(leucht(N_ + 'kante', '#ffe6bd', 3.)); warm = m.glut(leucht(N_ + 'gang', '#ffb467', 1.6))
     # ---- Rasen und Linien ----
-    me = bpy.data.meshes.new(N_ + 'rasen'); me.from_pydata([(-.5, 0, 0), (.5, 0, 0), (.5, .9, 0), (-.5, .9, 0)], [], [(0, 1, 2, 3)]); me.materials.append(rasen_mat()); m.an(link(bpy.data.objects.new(N_ + 'rasen', me)))
+    me = bpy.data.meshes.new(N_ + 'rasen'); me.from_pydata([(-.5, 0, 0), (.5, 0, 0), (.5, .9, 0), (-.5, .9, 0)], [], [(0, 1, 2, 3)]); me.materials.append(rasen_mat()); m.an(link(bpy.data.objects.new(N_ + 'rasen', me))).visible_glossy = False      # sonst wird das Gold grün
     L = Netz(N_ + 'linien'); zl, b2 = .0024, .0017
     def strich(x0, y0, x1, y1): L.flach([(min(x0, x1) - b2, min(y0, y1) - b2, zl), (max(x0, x1) + b2, min(y0, y1) - b2, zl), (max(x0, x1) + b2, max(y0, y1) + b2, zl), (min(x0, x1) - b2, max(y0, y1) + b2, zl)], weiss)
     def kreis(cx, cy, r, a0, a1, n=96):
@@ -246,9 +194,9 @@ def bau():
         e = Vector(zi); d = (e - o_); quer = Vector((d.z, 0, -d.x)).normalized(); b0, b1 = br * .52, br * 1.55; m.an(tafel(N_ + 'kegel', [o_ - quer * b0 + Vector((0, -.02, 0)), o_ + quer * b0 + Vector((0, -.02, 0)), e + quer * b1, e - quer * b1], kegel, 8, 16))
     m.an(F.fertig())
     # ---- Sockel und Pokal ----
-    lack = M(N_ + 'lack', '#15171c', .22, coat=.6, noise=.05, nscale=18); gold = gold_mat(N_ + 'gold', .13, .05); matt = gold_mat(N_ + 'goldmatt', .33, .06, '#ffd078', .5); SO = .088
+    lack = M(N_ + 'lack', '#15171c', .22, coat=.6, noise=.05, nscale=18); gold = gold_mat(N_ + 'gold', .13, .05); SO = .088
     K = Netz(N_ + 'sockel'); K.dreh([(0, .0), (.158, .0), (.158, .015), (.156, .017), (.137, .017), (.137, .019), (.1335, .022), (.1335, SO - .010), (.1355, SO - .006), (.1355, SO - .002), (.1335, SO), (0, SO)], (0, 0, 0), lack, 96, glatt=False); K.ring(.1338, (0, 0, .028), gold, .0016, 96, 8, (0, 0, 1)); m.an(K.fertig((*MITTE, .0002)))
-    m.glut(gold); m.glut(matt); po = m.an(pokal(gold, matt).fertig((*MITTE, SO + .0004), .0))
+    m.glut(gold); po = m.an(pokal(.54)); po.location = (*MITTE, SO + .0004); [m.glut(q) for q in po.data.materials]
     # ---- Konfetti ----
     papier = [M(N_ + 'kf_rot', '#b90c15', .42), M(N_ + 'kf_gelb', '#fbb512', .36), M(N_ + 'kf_dunkelrot', '#860a13', .4)]; stuecke = []
     for i, mt in enumerate((papier[0], papier[1], papier[2], papier[1])):
@@ -276,6 +224,7 @@ def bau():
     m.lampe((-.34, .06, 1.12), (0, .50, .34), .26, 14., '#ffeccc'); m.lampe((.40, .16, .62), (0, .50, .38), .10, 5., '#ffc98c', .42)
     m.lampe((.36, .97, .70), (0, .50, .40), .14, 9., '#fff0d8'); m.lampe((-.36, .97, .70), (0, .50, .40), .14, 9., '#fff0d8')
     m.lampe((0, .62, 1.20), (0, .60, 0), .55, 15., '#e9f0ff')
+    m.lampe((-.16, -.30, .40), (0, .50, .36), .42, 2.6, '#ffdca6', .62)                # warmes Vorderlicht, spiegelt sich im Gold
     # ---- Bewegung ----
     zt = 1.235
     def bewegung(t):
