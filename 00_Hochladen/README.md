@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="00000000_Das_ist_2026_alles_passiert/Thumbnail_rueckblick2026.png" width="90"> | [**Das ist 2026 alles passiert (Jahresrückblick, heute Abend hochladen)**](00000000_Das_ist_2026_alles_passiert) | bereit |
 | <img src="0000000_Sechs_Zeichen_Feuerwerk/Thumbnail_feuerwerk.png" width="90"> | [**Kennst du alle 6 Zeichen auf deinem Feuerwerk? (Quiz Teil 3, am 29.12. hochladen)**](0000000_Sechs_Zeichen_Feuerwerk) | bereit |
 | <img src="000000_USA_bombardieren_Kuba/Thumbnail_kuba.png" width="90"> | [**Die USA haben Kuba bombardiert (Nachricht vom 28.12.2026)**](000000_USA_bombardieren_Kuba) | bereit |
 | <img src="00000_Resturlaub/Thumbnail_resturlaub.png" width="90"> | [**Silvester will dir deinen Resturlaub klauen**](00000_Resturlaub) | bereit |
