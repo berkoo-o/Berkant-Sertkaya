@@ -1,4 +1,4 @@
-# Das ist 2026 alles passiert (31.12.2026)
+# Das ist 2026 alles passiert (01.01.2027)
 
 TikTok hat kein Titelfeld, deshalb übernimmt dort der erste Satz die Überschrift. Die Namen der Fotografen stehen im Video in der Quellenzeile und hier in jeder Beschreibung.
 
@@ -9,7 +9,7 @@ Das ist 2026 alles passiert, und mindestens einen Monat hast du schon vergessen.
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 01.01.2027
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -17,11 +17,11 @@ Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (C
 ## Instagram
 
 ```text
-Zwölf Fenster, zwölf Monate: Das ist 2026 alles passiert. Welches Fenster hättest du nicht mehr gewusst?
+Ein Flug durch zwölf Monate: Das ist 2026 alles passiert. Was davon hättest du nicht mehr gewusst?
 
 Schreib den Monat, der dir im Kopf bleibt, in die Kommentare.
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 01.01.2027
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -33,7 +33,7 @@ Ein ganzes Jahr in 87 Sekunden: vom US-Einsatz in Venezuela über Wal Timmy und 
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC · Fotos: NASA, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 01.01.2027
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland
 ```
@@ -47,11 +47,11 @@ Das ist 2026 alles passiert: das Jahr in 87 Sekunden
 ## YouTube-Beschreibung
 
 ```text
-Zwölf Fenster, zwölf Monate: der Jahresrückblick 2026 mit eigenen 3D-Modellen und echten Aufnahmen von NASA und US-Luftwaffe.
+Ein Flug durch zwölf Monate: der Jahresrückblick 2026 mit eigenen 3D-Modellen und echten Aufnahmen von NASA und US-Luftwaffe.
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, NASA, WHO, ADAC, ORF, IFAW, Senat Berlin · Fotos: NASA, NASA/Bill Ingalls, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 31.12.2026
+Quellen: bpb, ZDFheute, NASA, WHO, ADAC, ORF, IFAW, Senat Berlin · Fotos: NASA, NASA/Bill Ingalls, US-Luftwaffe, Roy Zuo (CC BY-SA 4.0) · Song: Valkyra-Solara · Stand: 01.01.2027
 
 #function #2026 #Jahresrückblick #Nachrichten #Deutschland #Politik #Artemis2 #WalTimmy
 ```
