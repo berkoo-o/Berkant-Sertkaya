@@ -20,7 +20,7 @@
 | Zeit | Bild | Sprecher | Text im Bild |
 |---|---|---|---|
 | 0,0–4,4 | Neujahrsmorgen im Nebel, Böller fallen im Takt auf fünf Halter, Kamera fährt zurück | Jeder dieser Böller steht für eine Einsatzkraft, die in der Silvesternacht verletzt wurde. | 1 Böller = 1 Verletzter |
-| 4,9–14,4 | Fünf Säulen, Zahlkarten fallen obenauf | Bisher sind es mindestens 77: 28 in Berlin, 24 in NRW, 13 in Hannover und je sechs in Hamburg und Leipzig. | 77 |
+| 4,9–14,4 | Fünf Säulen, Zahlkarten schieben sich hinter den Böllern hoch | Bisher sind es mindestens 77: 28 in Berlin, 24 in NRW, 13 in Hannover und je sechs in Hamburg und Leipzig. | 77 |
 | 14,5–19,2 | Böller drehen sich und färben sich um: blau, gelb, weiß | 71 sind von der Polizei, fünf von der Feuerwehr, eine vom Rettungsdienst. | 71 · 5 · 1 |
 | 19,4–22,7 | Löschfahrzeug mit Blaulicht kommt aus dem Nebel und fährt vorbei | In Berlin rückt die Feuerwehr 1.611 Mal aus, | 1.611 |
 | 22,8–25,4 | 60 Böller fallen als Uhr, Rakete läuft als Zeiger auf 25 | das ist etwa alle 25 Sekunden. | 25 Sekunden |
@@ -47,7 +47,7 @@ Stimme: ElevenLabs „Tom Magic“, eleven_v4, Take 1 (51,12 s), drei zusätzlic
 
 - Eine einzige Straße, eine einzige Fahrt, kein Schnitt
 - Straße wiederholt sich nach 49,76 m (acht Häuser), deshalb ist das letzte Bild gleich dem ersten
-- Stationen in Fahrtrichtung: Säulen (0 m), Löschfahrzeug (Gegenverkehr), Uhr (10,8 m), Handschellen (15–23 m), Grablichter (30 m, Gehweg rechts), Handschuh Lübeck (34,9 m), Handschuh Unna (37,8 m), Vergleich (43 m), einzelner Böller (46,7 m), leere Halter (49,8 m)
+- Stationen in Fahrtrichtung: Säulen (0 m), Löschfahrzeug (Gegenverkehr), Uhr (10,8 m), Handschellen (15–23 m), Grablichter (30 m, Gehweg rechts), Fäustling Lübeck (34,9 m), Fäustling Unna (37,8 m), Vergleich (43 m), einzelner Böller (46,7 m), leere Halter (49,8 m)
 - Zahlen stimmen im Bild: 77 Böller, 60 Böller in der Uhr, 409 Handschellen, 18 und 16 Böller im Vergleich (1 Böller = 100 Einsätze, gerundet)
 
 ## F Higgsfield-Prompts (nur falls gewünscht, im Video nicht benutzt)
