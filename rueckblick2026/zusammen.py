@@ -7,7 +7,8 @@ NEU = {}                                                            # Bild des V
 for p in sorted(glob.glob(H + '/blender/ue[0-9][0-9].py')):
     n = os.path.basename(p)[:-3]; a, b = importlib.import_module(n).AB
     for f in range(math.ceil(a * fps - 1e-6), math.ceil(b * fps - 1e-6)):
-        t = f / fps; v = round((t if t < SCHNITT else t + PAUSE) * fps); q = f'{D}/{n}/m/f{f:04d}.png'
+        t = f / fps; v = math.floor((t if t < SCHNITT else t + PAUSE) * fps + 1e-6)   # abrunden: bei 25 Bildern/s ist die Pause 54,5 Bilder lang, runden ließe jedes zweite Bild aus
+        q = f'{D}/{n}/m/f{f:04d}.png'
         if os.path.exists(q): o = [x for x in glob.glob(f'{O}/*/o{f:04d}.png')]; NEU[v] = (q, o[0] if o else None)
         else: print('fehlt', n, f)
 W, HO = 1080, 1920; N0, N1 = round(von * fps), round(bis * fps); print(len(NEU), 'neue Bilder, ohne Text:', sum(o is None for _, o in NEU.values()))
