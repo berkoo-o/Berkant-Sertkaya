@@ -20,7 +20,7 @@ st('mai', 'm05_mai', 'jun', [(0, (.29, -.40, .245), SONNE5, (.34, .65)), (1, (.1
 st('jun', 'm06_juni', 'jul', [(0, (.20, -.72, .62), SONNE6, (.34, .72)), (1, (-.10, .12, .62), SONNE6, (.44, .75))], 1.6, SONNE6)
 st('jul', 'm07_juli', 'aug', [(0, (.03, -.62, .60), KUGEL, (.44, .75)), (.35, (.045, -.38, .605), KUGEL, (.42, .74)), (1, (.16, .12, .61), FLUT, (.55, .66))], 1.6, FLUT)
 st('aug', 'm08_august', 'sep', [(0, (.02, -.74, .70), KREIS, (.5, 1.22)), (1, (.0, -.12, .46), KREIS, (.5, 1.05))], 1.0, KREIS, normale=(0, -.114, .993))
-st('sep', 'm09_september', 'nov', [(0, (-.02, -1.05, .69), FENSTER, (.46, .66)), (.4, (-.02, -.62, .70), FENSTER, (.47, .70)), (1, (-.045, .60, .71), FENSTER, (.50, .85))], 1.0, FENSTER)
+st('sep', 'm09_september', 'nov', [(0, (-.02, -1.05, .69), FENSTER, (.46, .66)), (.4, (-.02, -.62, .70), FENSTER, (.47, .70)), (1, (-.045, .60, .71), FENSTER, (.50, .85))], 1.0, FENSTER, weg=())
 st('nov', 'm11_november', 'dez', [(0, (0, -1.05, .57), LATERNE, (.50, .62)), (1, (.02, .10, .62), LATERNE, (.50, .72))], .7, LATERNE)
 st('dez', 'm12_dezember', 'okt', [(0, (.01, -.72, .40), GLUT12, (.58, 1.14)), (1, (.02, .02, .325), GLUT12, (.52, .98))], 1.2, GLUT12)
 # Oktober: brennt bis „vergessen“, dann flackern die Lichter aus
@@ -47,7 +47,7 @@ AUFTRITTE['jan'] = dict(szene='m01_januar', von=5.30, bis=AB[1], kam=_jan, zeit=
 # Aussehen der zehn Öffnungen: Farbe des Lichts, Radius am Anfang und Ende …
 TOR = dict(mrz=('feb', dict(farbe=(1, .94, .80), r0=.024, r1=.95)), apr=('mrz', dict(farbe=(.90, .96, 1.), r0=.0, r1=1.1)), mai=('apr', dict(farbe=(.80, .90, 1.), r0=.0, r1=.85)), jun=('mai', dict(farbe=(1, .95, .84), r0=.0, r1=1.0)),
            jul=('jun', dict(farbe=(1, .97, .90), r0=.11, r1=1.15)), aug=('jul', dict(farbe=(1, .98, .93), r0=.02, r1=1.1)), sep=('aug', dict(farbe=(1, .98, .94), r0=.10, r1=1.0)), nov=('sep', dict(farbe=(1, .98, .93), r0=.02, r1=.8)),
-           dez=('nov', dict(farbe=(1, .62, .48), r0=.01, r1=.7)), okt=('dez', dict(farbe=(1, .72, .42), r0=.01, r1=1.0)))
+           dez=('nov', dict(farbe=(1, .62, .48), r0=.01, r1=.7, hof=.4)), okt=('dez', dict(farbe=(1, .72, .42), r0=.01, r1=1.0, hof=.5)))
 FOLGE = ['feb'] + list(TC)
 def misch(t, hol, w):
     for i, n in enumerate(TC):

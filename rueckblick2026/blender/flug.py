@@ -15,8 +15,8 @@ def bahn(P):
     return kam
 # ---------- Maske ----------
 DUNST = ('dunst', '_hof', 'kegel', 'strahl', 'staub', 'regen', 'schein', 'feuer', 'konfetti', 'atem', 'turmhof', 'boothof', 'suchhof', 'sterne')
-def maske(mitte, normale=(0, -1, 0), weg=(), halb=1.6):
-    """bau(m) für den Maskenauftritt: leuchtende Ebene durch mitte; alles andere ist schwarz"""
+def maske(mitte, normale=(0, -1, 0), weg=('huelle', 'erde'), halb=1.6):
+    """bau(m) für den Maskenauftritt: leuchtende Ebene durch mitte; alles andere ist schwarz. weg: Teile, die das Tor nicht verdecken dürfen (die Hülle schnitte es an den runden Ecken gerade ab, die Erde ist selbst das Tor)"""
     def bau(m):
         from direkt import bpy, Vector, link
         s = bpy.context.scene; s.cycles.max_bounces = 0; s.cycles.use_denoising = False; s.cycles.samples = max(16, s.cycles.samples); s.view_settings.view_transform = 'Raw'; s.view_settings.look = 'None'
@@ -38,14 +38,23 @@ def auftritte(x, szene, von, bis, kam, zeit, mitte=None, tor=None, licht=None, b
     return A
 # ---------- Öffnung ----------
 def _ln(f): return np.float32([(c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in f])
-def oeffne(a, b, K, k, farbe, r0=.02, r1=1.0, rand=.28, form=2.2, hof=.9, kern=.55, rest=.72, bfarbe=None):
-    """a = alte Szene, b = neue Szene, K = Maske, k = 0 … 1 Fortschritt. r0, r1 = Radius des Tors am Anfang und Ende (Fachmaß), rand = Breite des weichen Rands (Anteil des Radius),
-    hof = Leuchten um das Tor, kern = bis zu diesem Anteil ist das Tor noch reines Licht, rest = ab hier lösen sich die Reste der alten Szene im Licht"""
-    w = a.shape[1]; cov = K[..., 0]; d = np.where(cov > .02, K[..., 1] / np.maximum(cov, .02), 1.) * RM; A, B = lin(a), lin(b); F = _ln(farbe)
-    r = r0 + (r1 - r0) * k ** form; f = rand * r + .004; x = np.clip((r + f - d) / (2 * f), 0, 1); x = x * x * (3 - 2 * x); M = cov * x
-    q = ss(rest, 1., k); um = weich(M, .018 + .05 * k); M = np.clip(M + (1 - M) * np.clip(um * 1.5 - .35, 0, 1) * ss(.25, .8, k), 0, 1); M = M + (1 - M) * q                # Licht frisst die dünnen Kanten davor an
-    an = ss(0., .22, k); h = ss(kern * .25, kern, k); rim = np.exp(-((d - r) / (.5 * r + .02)) ** 2) * cov
-    I = B * h + F * (1 - h) * (1.05 * an) ; I = I + F * (rim * (.55 * (1 - ss(.45, .95, k)))[..., None] if np.ndim(rim) == 2 and False else 0.)
-    g = np.exp(-np.maximum(d - r, 0) / (.10 + .5 * r)) * cov; g = weich(g, .012 + .02 * k) * hof * an * (1 - ss(.55, .95, k))
+def mitte_im_bild(K, x, y):
+    """Bildstelle der Tormitte: Der Abstand in der Maske wächst vom Mittelpunkt aus gleichmäßig (d² ist ein Paraboloid); ausgeglichen über alles, was vom Tor zu sehen ist"""
+    cov = K[..., 0]; m = (cov > .9) & (K[..., 1] < .72); n = int(m.sum())
+    if n < 40: return None
+    X, Y = x[m], y[m]; s = max(1, n // 4000); X, Y, D = X[::s], Y[::s], ((K[..., 1] / cov.clip(.02))[m][::s] * RM) ** 2
+    a = np.linalg.lstsq(np.stack([X * X, Y * Y, X * Y, X, Y, np.ones_like(X)], 1).astype(float), D.astype(float), rcond=None)[0]; A = np.array([[2 * a[0], a[2]], [a[2], 2 * a[1]]])
+    return tuple(np.linalg.solve(A, -a[3:5])) if abs(np.linalg.det(A)) > 1e-6 else None
+def oeffne(a, b, K, k, farbe, r0=.02, r1=1.0, rand=.28, form=2.2, hof=.7, kern=.55, rest=.86, vorbei=1.5):
+    """a = alte Szene, b = neue Szene, K = Maske, k = 0 … 1 Fortschritt. r0, r1 = Radius des Tors am Anfang und Ende (Fachmaß), rand = Breite des weichen Rands (Anteil des Radius), hof = Leuchten um das Tor,
+    kern = bis zu diesem Anteil ist das Tor noch reines Licht, vorbei = so stark schießt die Kamera am Ende durch das Tor: Was davor steht, wächst aus dem Bild hinaus (kein Geisterbild), rest = ab hier löst sich der letzte Rand"""
     if k <= 0: return a
-    o = (A + F * g[..., None]) * (1 - M[..., None] * an) + I * M[..., None] * (1 if an >= 1 else 1.) * an; return sicht(o)
+    w = a.shape[1]; x, y = netz(w); A, B = lin(a), lin(b); F = _ln(farbe); u = max(0., (k - .34) / .66); z = math.exp(vorbei * u * u); rate = 2 * vorbei * u / .66 * .11
+    if z > 1.004:
+        c = mitte_im_bild(K, x, y) or (.5, HB / 2); G = sog(zoom(np.dstack([A, K]), z, c), rate, c); A, K = np.clip(G[..., :3], 0, None), np.clip(G[..., 3:], 0, 1)
+    cov = K[..., 0]; d = np.where(cov > .02, K[..., 1] / np.maximum(cov, .02), 1.) * RM
+    r = r0 + (r1 - r0) * k ** form; f = rand * r + .004; q = np.clip((r + f - d) / (2 * f), 0, 1); q = q * q * (3 - 2 * q); M = cov * q
+    um = weich(M, .018 + .03 * k); M = M + (1 - M) * np.clip(um * 1.6 - .75, 0, 1) * ss(.3, .7, k); M = M + (1 - M) * ss(rest, 1., k)                # Licht frisst nur dünne Kanten vor dem Tor an
+    an = ss(0., .22, k); h = ss(kern * .25, kern, k); I = B * h + F * (1 - h) * 1.05 * an
+    g = np.exp(-np.maximum(d - r, 0) / (.10 + .5 * r)) * cov; g = weich(g, .012 + .02 * k) * hof * an * (1 - ss(.55, .95, k))
+    return sicht((A + F * g[..., None]) * (1 - M[..., None] * an) + I * M[..., None] * an)
