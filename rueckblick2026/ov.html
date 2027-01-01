@@ -8,6 +8,7 @@
 const Q = new URLSearchParams(location.search); if (!Q.get('bg')) document.body.classList.add('ebene');
 const {textebene} = await import('../schrift/schrift.js');
 const TITEL = [
+  ['n', -1, 3.05, '2026<small>Weißt du noch alles?</small>'],
   ['t', 6.30, 10.40, 'Januar<small>US-Einsatz in Caracas</small>'],
   ['t', 10.85, 13.25, 'Berlin<small>Anschlag auf das Stromnetz</small>'],
   ['n', 13.45, 15.80, '45.000<small>Haushalte, manche tagelang ohne Strom</small>'],
@@ -28,7 +29,8 @@ const TITEL = [
   ['t', 66.60, 71.75, 'Oktober<small>Proteste in rund 30 Städten</small>'],
   ['t', 72.00, 74.20, '31. Oktober<small>Der Abend kippt</small>'],
   ['t', 75.15, 77.45, 'November<small>Zwischenwahlen in den USA</small>'],
-  ['t', 78.40, 80.65, 'Dezember<small>Luftschlag auf Havanna</small>']];
+  ['t', 78.40, 80.65, 'Dezember<small>Luftschlag auf Havanna</small>'],
+  ['n', 83.70, 99, '2026<small>Weißt du noch alles?</small>']];
 const SUB = [
   [0.0, 3.04, 'Das ist 2026 alles passiert,'], [3.12, 5.72, 'und mindestens einen Monat hast du schon vergessen.'],
   [6.05, 7.95, 'Am dritten Januar nehmen US-Soldaten'], [8.00, 10.45, 'Venezuelas Präsidenten Maduro gefangen.'],
