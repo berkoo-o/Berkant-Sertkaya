@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Schriftpaare im Vergleich</title><style>
+html,body{margin:0;background:#15171b}
+#g{display:grid;grid-template-columns:repeat(4,1080px);gap:24px;padding:24px}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;background-size:cover}
+.s{position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(to bottom,#8b92a6 0,#8b92a6 420px,#fff 760px),linear-gradient(to top,#7c8498 0,#7c8498 540px,#fff 800px);background-blend-mode:multiply}
+.t{position:absolute;left:84px;top:276px;white-space:nowrap;text-shadow:0 2px 22px rgba(7,12,26,.34)}
+.sub{position:absolute;left:190px;width:700px;top:1398px;text-align:center;text-wrap:balance;text-shadow:0 0 3px rgba(7,12,26,.5),0 1px 14px rgba(7,12,26,.6)}
+.q{position:absolute;left:84px;top:1534px;opacity:.86;text-shadow:0 1px 8px rgba(7,12,26,.6)}
+.l{position:absolute;left:0;bottom:0;background:#000;font:500 34px/1.5 'Inter Tight';padding:6px 18px}
+</style></head><body><div id="g"></div><script>
+const P = new URLSearchParams(location.search), bild = P.get('bild') || 4, V = P.get('v') || '1';
+// Titel: Familie, Stärke, Größe, Laufweite (em) · Fließtext: Familie, Stärke, Größe, Laufweite
+const L = [['inter-tight', 'Inter Tight', 800, 104, -.022, 'poppins', 'Poppins', 500, 44, 0], ['inter-tight', 'Inter Tight', 800, 104, -.022, 'inter-tight', 'Inter Tight', 600, 48, .002],
+  ['schibsted-grotesk', 'Schibsted Grotesk', 800, 100, -.022, 'schibsted-grotesk', 'Schibsted Grotesk', 600, 46, 0], ['hanken-grotesk', 'Hanken Grotesk', 800, 106, -.022, 'hanken-grotesk', 'Hanken Grotesk', 600, 47, 0],
+  ['archivo', 'Archivo', 800, 100, -.018, 'instrument-sans', 'Instrument Sans', 600, 46, 0], ['source-serif-4', 'Source Serif 4', 700, 108, -.014, 'inter-tight', 'Inter Tight', 600, 48, .002],
+  ['geist-sans', 'Geist Sans', 800, 100, -.03, 'geist-sans', 'Geist Sans', 600, 45, 0], ['barlow-semi-condensed', 'Barlow Semi Condensed', 700, 118, -.008, 'barlow', 'Barlow', 600, 48, .002]];
+const S = {1: ['Kennst du alle<br>6 Zeichen?', 'Das letzte kann dein Leben retten', 'Die Ladung reagiert gefährlich mit Wasser.'], 2: ['15.000 Volt', 'üblich bei der Bahn · 1.234.567.890', '„Süß“ groß Öl Ähre: 83 Stühle räumen.'], 3: ['Wenn heute<br>Wahl wäre', 'Sitze für Union und SPD', 'ein Pfeil blinden Menschen die Richtung']}[V];
+const st = document.createElement('style'), lade = new Set();
+for (const p of L) for (const [d, f, w] of [[p[0], p[1], p[2]], [p[5], p[6], p[7]], [p[5], p[6], 500], ['inter-tight', 'Inter Tight', 500]]) {const k = d + w; if (lade.has(k)) continue; lade.add(k); st.textContent += `@font-face{font-family:'${f}';font-weight:${w};src:url(/node_modules/@fontsource/${d}/files/${d}-latin-${w}-normal.woff2)}`;}
+document.head.append(st);
+g.innerHTML = L.map((p, i) => `<div class="f" style="background-image:url(bild_${bild}.jpg)"><div class="s"></div><div class="t" style="font:${p[2]} ${p[3]}px/1 '${p[1]}';letter-spacing:${p[4]}em">${S[0]}<div style="font:${p[7]} 40px/1.25 '${p[6]}';letter-spacing:0;margin-top:22px">${S[1]}</div></div><div class="sub" style="font:${p[7]} ${p[8]}px/1.22 '${p[6]}';letter-spacing:${p[9]}em">${S[2]}</div><div class="q" style="font:500 24px/1 '${p[6]}'">Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung</div><div class="l">${i + 1} ${p[1]} ${p[2]} + ${p[6]} ${p[7]}</div></div>`).join('');
+Promise.all([...document.fonts].map(f => f.load())).then(() => {const c = document.createElement('canvas').getContext('2d'); window.info = L.map(p => {c.font = `${p[2]} 100px '${p[1]}'`; const m = x => c.measureText(x); return [p[1], 'H', m('H').actualBoundingBoxAscent.toFixed(1), 'x', m('x').actualBoundingBoxAscent.toFixed(1), '1/0 Breite', m('1').width.toFixed(1), m('0').width.toFixed(1), 'K links', (-m('K').actualBoundingBoxLeft).toFixed(1)].join(' ');}); window.ready = true;});
+</script></body></html>

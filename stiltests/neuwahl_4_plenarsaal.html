@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stiltest Neuwahl 4: Der echte Saal</title><style>
+@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#1b2229;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,30,.40) 0,rgba(10,18,30,.40) 300px,rgba(10,18,30,.24) 430px,rgba(14,20,28,0) 540px),linear-gradient(to top,rgba(12,16,22,.72) 0,rgba(12,16,22,.62) 330px,rgba(12,16,22,.52) 470px,rgba(12,16,22,.26) 560px,rgba(12,16,22,0) 660px)}
+#t{position:absolute;left:78px;top:224px;font-family:'Inter Tight';font-weight:800;font-size:108px;line-height:1.02;letter-spacing:-3px;text-shadow:0 3px 22px rgba(8,12,18,.55)}
+#sub{position:absolute;left:0;right:0;top:1402px;text-align:center;font-weight:500;font-size:45px;line-height:1.28;text-shadow:0 0 10px rgba(8,12,18,.85),0 2px 18px rgba(8,12,18,.85),0 0 3px rgba(8,12,18,.7)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.84);text-shadow:0 1px 8px rgba(8,12,18,.7)}
+body.ohne #ov{display:none}
+</style></head><body><canvas id="gl" width="1080" height="1920"></canvas><div id="ov"><div id="shade"></div><div id="t">Wenn heute<br>Wahl wäre</div><div id="sub">83 Stühle räumen.</div><div id="src">Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung</div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./neuwahl_4_plenarsaal.js"></script></body></html>

@@ -1,0 +1,19 @@
+{
+  "page": "knolling.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Silvester",
+      "query": "?fps=45",
+      "frames": 2129,
+      "audio": [
+        {"file": "mix_silvester_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_silvester_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "So viel Geld verballert Deutschland an Silvester (Knolling auf dunkelblauem Papier, 45 fps, 47 s)",
+  "upload": ["_mit_Musik"]
+}

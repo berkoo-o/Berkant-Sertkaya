@@ -1,0 +1,10 @@
+L=[(64,'f1','Guckloch-Zeitung','hinter den Nachrichten schaut einer hervor'),
+(65,'b1','Jalousieblick','neugierig durch die Lamellen geschaut'),
+(66,'h1','Kiste mit Auge','Deckel auf, und jemand schaut heraus'),
+(67,'e2','Doppelblick','ein Kopf, der in beide Richtungen schaut'),
+(68,'i2','Hinterm Vorhang','der Spalt im Vorhang ist ein Kopf'),
+(69,'e1','Tür im Kopf','aufmachen, und die Treppe führt hinein'),
+(70,'d1','Schlüsselloch-Hoodie','der Pulli ist das Schloss, der Schlüssel hängt dran'),
+(71,'a1','Reißverschluss-Auge','er geht auf, und dahinter schaut ein Auge'),
+(72,'d2','Kopf im Kopf','aufklappen, und darin steckt der nächste'),
+(73,'g1','Vom Knäuel zur Treppe','aus dem Wirrwarr wird Schritt für Schritt Klarheit')]

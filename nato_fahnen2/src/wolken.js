@@ -1,0 +1,39 @@
+// Echte Raumwolken für die Himmelsszenen: ein Wolkenmeer (Unterseite z = 88, Kuppen bis 128 m) und bis zu vier einzelne Wolkenbänke, durch die Kamera und Jets fliegen können.
+// Je Teilbild ein Strahlenlauf in halber Auflösung mit versetzten Schritten; erst das Mittel aller Teilbilder ist glatt. Die Tiefe der Szene wird gelesen, deshalb tauchen Modelle weich ein und nichts schneidet hart.
+// Alles hängt nur von der Zeit ab. Aufruf in ereignisse(t) oder bewegt(tt):
+//   meer(dichte)                      Wolkenmeer 0 … 1. Ohne Aufruf gilt: unter 40 m Kamerahöhe keins, ab 75 m voll (Sturz durch die Decke geht damit von selbst)
+//   bank(nr, [x, y, z], [rx, ry, rz], dichte)   Wolkenbank nr 0 … 3 als Ellipsoid mit Halbachsen in Metern (etwa [60, 40, 14]), dichte 0 … 1
+//   drift(x, y)                       Versatz der Wolkenform in Metern, etwa drift(t * 3, 0)
+import {THREE, W, H, DUNST, WOLKENRAUM, scene, grund, weich} from './kern.js';
+export const wolkenRT = new THREE.WebGLRenderTarget(W >> 1, H >> 1, {type: THREE.HalfFloatType, depthBuffer: false});
+const U = {N3: {value: WOLKENRAUM}, tz: {value: null}, inv: {value: new THREE.Matrix4()}, ro: {value: new THREE.Vector3()}, vor: {value: new THREE.Vector3()}, nf: {value: new THREE.Vector2()}, so: {value: new THREE.Vector3()}, uM: {value: 1}, uD: {value: new THREE.Vector2()}, saat: {value: 0}, nebel: {value: 0.001}, uB: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uR: {value: [0, 1, 2, 3].map(() => new THREE.Vector3(1, 1, 1))}, nB: {value: 0}};
+const mat = new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: U, vertexShader: 'out vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `precision highp sampler3D; in vec2 vU; out vec4 aus; uniform sampler3D N3; uniform sampler2D tz; uniform mat4 inv; uniform vec3 ro, vor, so; uniform vec2 nf, uD; uniform float uM, saat, nebel; uniform vec4 uB[4]; uniform vec3 uR[4]; uniform int nB;\n${DUNST}
+const float ZU = 88., ZO = 130., SIG = .20;
+float form(vec3 p){ float g = texture(N3, vec3(p.xy / 540., .31)).r, g2 = texture(N3, vec3(p.yx / 1900. + .4, .73)).r, b = texture(N3, p / 118.).r; float oben = mix(98., ZO, smoothstep(.18, .80, g * .72 + g2 * .42)), hf = (p.z - ZU) / (oben - ZU); return max(g * .42 + b * 1.02 - hf * .92 - .06, .55 - hf * 1.7); }
+float dM(vec3 p){ if (p.z < ZU || p.z > ZO + 8.) return 0.; p.xy += uD; float s = form(p); if (s < -.05) return 0.; s -= (1. - texture(N3, p / 27.).g) * .24 * (1. - clamp(s * 1.4, 0., 1.)); return clamp(s * 4.2, 0., 1.) * uM * smoothstep(ZU, ZU + 5., p.z); }
+float dB(vec3 p, int i){ vec3 q = (p - uB[i].xyz) / uR[i]; float r = dot(q, q); if (r > 1.) return 0.; p.xy += uD + float(i) * 37.; q.z += .25; float s = (1. - r) * 1.05 + texture(N3, p / 74.).r * 1.0 - .92; s -= (1. - texture(N3, p / 21.).g) * .26 * (1. - clamp(s, 0., 1.)); return clamp(s * 2.6, 0., 1.) * uB[i].w; }
+vec3 warm, kalt, dun; float ph;
+vec3 farbe(float tau, float hoehe, float d){ float li = exp(-tau) * .82 + exp(-tau * .22) * .18, pu = 1. - .55 * exp(-d * 3.5); return warm * li * mix(1., pu, .6) * (.62 + ph) + kalt * (.30 + .70 * hoehe); }
+void main(){ vec4 a = inv * vec4(vU * 2. - 1., -1., 1.), b = inv * vec4(vU * 2. - 1., 1., 1.); vec3 o = a.xyz / a.w, rd = normalize(b.xyz / b.w - o), sn = normalize(so); float gl = length(so);
+  float z = texture(tz, vU).r, vz = nf.x * nf.y / (nf.y - z * (nf.y - nf.x)), tm = z > .999999 ? 1e6 : (vz / dot(rd, vor) - dot(o - ro, vor) / dot(rd, vor)); // Weg bis zum ersten festen Ding
+  ivec2 px = ivec2(gl_FragCoord.xy); float j0 = fract(52.9829189 * fract(dot(vec2(px), vec2(.06711056, .00583715)))), jit = fract(j0 + saat * .61803399), jit2 = fract(j0 * 7.31 + saat * .75487767);
+  float co = max(dot(rd, sn), 0.); ph = .55 * pow(co, 3.) + 1.5 * pow(co, 22.); warm = vec3(1.62, 1.06, .62) * gl; dun = dunst(rd, so); kalt = mix(vec3(.30, .38, .54), dun, .22); vec3 C = vec3(0.); float T = 1.;
+  for (int i = 0; i < nB; i++) { vec3 q = (o - uB[i].xyz) / uR[i], v = rd / uR[i]; float A = dot(v, v), B = dot(q, v), D = B * B - A * (dot(q, q) - 1.); if (D <= 0.) continue; D = sqrt(D); float t0 = max((-B - D) / A, 0.), t1 = min((-B + D) / A, tm); if (t1 <= t0) continue; float dt = (t1 - t0) / 9., fern = 0.; vec3 Cb = vec3(0.); float Tb = 1.;
+    for (int k = 0; k < 9; k++) { float t = t0 + (float(k) + jit) * dt; vec3 p = o + rd * t; float d = dB(p, i); if (d > .003) { float tau = (dB(p + sn * 4., i) * 7. + dB(p + sn * 13., i) * 12.) * SIG * .8; float e = exp(-d * SIG * .8 * dt); float h = clamp((p.z - uB[i].z) / uR[i].z * .5 + .5, 0., 1.); Cb += Tb * (1. - e) * farbe(tau, h, d); Tb *= e; if (Tb < .02) break; } }
+    float nl = 1. - exp(-pow(distance(uB[i].xyz, ro) * nebel, 1.35)); C += T * mix(Cb, dun * (1. - Tb), nl); T *= Tb; }
+  if (uM > .001 && T > .02) { float t0 = 0., t1 = 1500.; if (o.z > ZO + 8.) { if (rd.z > -1e-4) t1 = -1.; else t0 = (ZO + 8. - o.z) / rd.z; } else if (o.z < ZU) { if (rd.z < 1e-4) t1 = -1.; else t0 = (ZU - o.z) / rd.z; }
+    float ende = rd.z < 0. ? (ZU - o.z) / rd.z : rd.z > 0. ? (ZO + 8. - o.z) / rd.z : 1e6; bool offen = ende > t0 + 1500.; if (t1 > 0.) t1 = min(min(t0 + 1500., ende), tm); vec3 Cm = vec3(0.); float Tm = 1., weg = 0.;
+    if (t1 > t0) { float R = t1 - t0, A = 7. + t0 * .05, lk = log(1. + R / A) / 22., tv = t0; for (int k = 0; k < 22; k++) { float t = t0 + A * (exp((float(k) + jit) * lk) - 1.); if (t > t1) break; vec3 p = o + rd * t; float d = dM(p);
+        if (d > .004) { float u = tv, v = t; for (int s = 0; s < 4; s++) { float m = (u + v) * .5; if (dM(o + rd * m) > .004) v = m; else u = m; } t = v; float dt = clamp(t * .012, 1.6, 9.); weg = t; t += dt * jit2;
+          for (int s = 0; s < 7; s++) { if (t > t1) break; p = o + rd * t; d = dM(p); if (d > .003) { float tau = (dM(p + sn * 5.) * 9. + dM(p + sn * 17.) * 18. + dM(p + sn * 42.) * 26.) * SIG * .55, e = exp(-d * SIG * dt), h = clamp((p.z - ZU) / 36., 0., 1.); Cm += Tm * (1. - e) * farbe(tau, h * h, d); Tm *= e; } t += dt; dt *= 1.35; } if (Tm < .03) break; }
+        tv = t; } if (Tm < .06) Tm = 0.; }
+    vec3 fernC = dun * vec3(.98, .97, 1.) + warm * .10; float nl = 1. - exp(-pow(weg * nebel, 1.35)); Cm = mix(Cm, fernC * (1. - Tm), nl); if (offen && rd.z < 0. && tm > 1e5) { float f = smoothstep(0., .012, -rd.z) * uM; Cm += Tm * f * fernC; Tm *= 1. - f; } C += T * Cm; T *= Tm; }
+  aus = vec4(C, T); }`});
+const sz = new THREE.Scene(), oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); {const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false; sz.add(q);}
+let vorgabe = null; const BK = [0, 1, 2, 3].map(() => ({p: new THREE.Vector3(), r: new THREE.Vector3(1, 1, 1), k: 0}));
+export const meer = u => {vorgabe = u;}, bank = (nr, p, r, k = 1) => {const b = BK[nr]; b.p.set(...(p.toArray?.() || p)); b.r.set(...r); b.k = k;}, drift = (x, y) => U.uD.value.set(x, y);
+grund(() => {vorgabe = null; U.uD.value.set(0, 0); for (const b of BK) b.k = 0;});
+export const meerBei = z => vorgabe ?? weich(40, 75, z);
+export function maleWolken(r, cam, tiefe, saat, nebel) { // → true, wenn Wolken im Bild sein können (dann liegt das Ergebnis in wolkenRT: Farbe und Durchlass)
+  const m = meerBei(cam.position.z), L = BK.filter(b => b.k > 0.002).sort((a, b) => a.p.distanceToSquared(cam.position) - b.p.distanceToSquared(cam.position)); if (m < 0.002 && !L.length) return false;
+  U.uM.value = m; U.nB.value = L.length; L.forEach((b, i) => {U.uB.value[i].set(b.p.x, b.p.y, b.p.z, b.k); U.uR.value[i].copy(b.r);}); U.tz.value = tiefe; U.inv.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse); U.ro.value.copy(cam.position); cam.getWorldDirection(U.vor.value); U.nf.value.set(cam.near, cam.far); const f = scene.fog.color; U.so.value.set(f.r, f.g, f.b); U.saat.value = saat; U.nebel.value = nebel; r.setRenderTarget(wolkenRT); r.render(sz, oc); return true;}

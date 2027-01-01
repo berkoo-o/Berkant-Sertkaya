@@ -1,0 +1,19 @@
+{
+  "page": "saal.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Feueralarm_Amtseid",
+      "query": "?fps=45",
+      "frames": 2995,
+      "audio": [
+        {"file": "mix_landtag_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_landtag_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Feueralarm beim Amtseid (Architekturmodell des Plenarsaals, 45 fps, 66,6 s)",
+  "upload": ["_mit_Musik"]
+}

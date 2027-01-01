@@ -1,0 +1,15 @@
+{"width": 1080, "height": 1920, "fps": 50, "crf": 16, "upload": ["_mit_Musik"],
+ "blender": {
+  "cwd": "superwahljahr/blender", "pattern": "f%04d.png", "procs": 2, "stark": {"breite": 1080, "spp": 40, "procs": 3}, "env": {"FPS": "50"},
+  "cmds": [
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "0", "440"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "440", "880"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "880", "1320"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "1320", "1760"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "1760", "2200"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "2200", "2640"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "2640", "3080"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "3080", "3520"],
+   ["run.py", "sz", "anim", "810", "16", "{OUT}", "3520", "3927"]],
+  "overlay": {"script": "superwahljahr/ov.mjs"}, "filter": 2},
+ "jobs": [{"name": "Superwahljahr_2027", "frames": 3927, "audio": [{"file": "mix_superwahljahr_music.flac", "suffix": "_mit_Musik"}, {"file": "mix_superwahljahr_nomusic.flac", "suffix": "_nur_Effekte"}]}]}

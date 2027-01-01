@@ -1,0 +1,1010 @@
+{
+"take": "Take 1 (09.12.2026), 74,9 s",
+"words": [
+{
+"text": "[curious]",
+"start": 0.0,
+"end": 0.064
+},
+{
+"text": "Deine",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "Blitzer-App",
+"start": 0.48,
+"end": 1.04
+},
+{
+"text": "kann",
+"start": 1.12,
+"end": 1.2
+},
+{
+"text": "dich",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "mehr",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "kosten",
+"start": 1.76,
+"end": 2.08
+},
+{
+"text": "als",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "der",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "Blitzer",
+"start": 2.44,
+"end": 2.72
+},
+{
+"text": "selbst.",
+"start": 2.8,
+"end": 3.36
+},
+{
+"text": "[short",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "pause]",
+"start": 3.68,
+"end": 3.92
+},
+{
+"text": "Dazu",
+"start": 3.96,
+"end": 4.24
+},
+{
+"text": "gleich",
+"start": 4.28,
+"end": 4.48
+},
+{
+"text": "mehr.",
+"start": 4.52,
+"end": 4.96
+},
+{
+"text": "[explaining]",
+"start": 5.2,
+"end": 5.253
+},
+{
+"text": "In",
+"start": 5.267,
+"end": 5.28
+},
+{
+"text": "Deutschland",
+"start": 5.36,
+"end": 5.76
+},
+{
+"text": "stehen",
+"start": 5.8,
+"end": 6.0
+},
+{
+"text": "inzwischen",
+"start": 6.08,
+"end": 6.4
+},
+{
+"text": "fast",
+"start": 6.48,
+"end": 6.72
+},
+{
+"text": "4.800",
+"start": 6.88,
+"end": 8.0
+},
+{
+"text": "fest",
+"start": 8.16,
+"end": 8.4
+},
+{
+"text": "installierte",
+"start": 8.56,
+"end": 8.88
+},
+{
+"text": "Blitzer,",
+"start": 8.96,
+"end": 9.6
+},
+{
+"text": "dazu",
+"start": 9.64,
+"end": 9.92
+},
+{
+"text": "kommen",
+"start": 10.0,
+"end": 10.24
+},
+{
+"text": "mobile",
+"start": 10.44,
+"end": 10.64
+},
+{
+"text": "Geräte",
+"start": 10.72,
+"end": 11.12
+},
+{
+"text": "und",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "Blitzer-Anhänger.",
+"start": 11.44,
+"end": 12.32
+},
+{
+"text": "Für",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "die",
+"start": 12.84,
+"end": 12.88
+},
+{
+"text": "Städte",
+"start": 12.96,
+"end": 13.28
+},
+{
+"text": "lohnt",
+"start": 13.32,
+"end": 13.44
+},
+{
+"text": "sich",
+"start": 13.52,
+"end": 13.68
+},
+{
+"text": "das.",
+"start": 13.8,
+"end": 14.0
+},
+{
+"text": "Hamburg",
+"start": 14.32,
+"end": 14.72
+},
+{
+"text": "hat",
+"start": 14.8,
+"end": 14.88
+},
+{
+"text": "2025",
+"start": 14.96,
+"end": 16.16
+},
+{
+"text": "damit",
+"start": 16.24,
+"end": 16.56
+},
+{
+"text": "41,8",
+"start": 16.64,
+"end": 17.2
+},
+{
+"text": "Millionen",
+"start": 17.36,
+"end": 18.32
+},
+{
+"text": "Euro",
+"start": 18.4,
+"end": 18.64
+},
+{
+"text": "eingenommen,",
+"start": 18.72,
+"end": 19.44
+},
+{
+"text": "Berlin",
+"start": 19.64,
+"end": 19.84
+},
+{
+"text": "37,9",
+"start": 20.08,
+"end": 20.72
+},
+{
+"text": "Millionen.",
+"start": 20.8,
+"end": 22.08
+},
+{
+"text": "Ein",
+"start": 22.2,
+"end": 22.32
+},
+{
+"text": "einziger",
+"start": 22.36,
+"end": 22.72
+},
+{
+"text": "Blitzer",
+"start": 22.8,
+"end": 23.12
+},
+{
+"text": "am",
+"start": 23.2,
+"end": 23.28
+},
+{
+"text": "Bielefelder",
+"start": 23.36,
+"end": 23.84
+},
+{
+"text": "Berg",
+"start": 23.92,
+"end": 24.16
+},
+{
+"text": "auf",
+"start": 24.2,
+"end": 24.24
+},
+{
+"text": "der",
+"start": 24.32,
+"end": 24.4
+},
+{
+"text": "A2",
+"start": 24.48,
+"end": 24.8
+},
+{
+"text": "hat",
+"start": 25.2,
+"end": 25.36
+},
+{
+"text": "seit",
+"start": 25.4,
+"end": 25.52
+},
+{
+"text": "2008",
+"start": 25.6,
+"end": 26.32
+},
+{
+"text": "sogar",
+"start": 26.4,
+"end": 26.64
+},
+{
+"text": "mehr",
+"start": 26.68,
+"end": 26.8
+},
+{
+"text": "als",
+"start": 26.88,
+"end": 27.04
+},
+{
+"text": "67",
+"start": 27.12,
+"end": 27.92
+},
+{
+"text": "Millionen",
+"start": 28.0,
+"end": 28.4
+},
+{
+"text": "Euro",
+"start": 28.48,
+"end": 28.72
+},
+{
+"text": "eingebracht.",
+"start": 28.8,
+"end": 29.56
+},
+{
+"text": "[explaining]",
+"start": 29.76,
+"end": 29.824
+},
+{
+"text": "Und",
+"start": 29.84,
+"end": 29.92
+},
+{
+"text": "was",
+"start": 30.0,
+"end": 30.08
+},
+{
+"text": "kostet",
+"start": 30.16,
+"end": 30.4
+},
+{
+"text": "es",
+"start": 30.48,
+"end": 30.56
+},
+{
+"text": "dich?",
+"start": 30.64,
+"end": 31.08
+},
+{
+"text": "Innerorts",
+"start": 31.28,
+"end": 31.84
+},
+{
+"text": "zahlst",
+"start": 31.92,
+"end": 32.16
+},
+{
+"text": "du",
+"start": 32.2,
+"end": 32.24
+},
+{
+"text": "bis",
+"start": 32.32,
+"end": 32.48
+},
+{
+"text": "zehn",
+"start": 32.56,
+"end": 32.76
+},
+{
+"text": "Kilometer",
+"start": 32.8,
+"end": 33.2
+},
+{
+"text": "pro",
+"start": 33.28,
+"end": 33.36
+},
+{
+"text": "Stunde",
+"start": 33.44,
+"end": 33.68
+},
+{
+"text": "zu",
+"start": 33.76,
+"end": 33.84
+},
+{
+"text": "schnell",
+"start": 33.92,
+"end": 34.16
+},
+{
+"text": "30",
+"start": 34.32,
+"end": 34.72
+},
+{
+"text": "Euro,",
+"start": 34.8,
+"end": 35.36
+},
+{
+"text": "bis",
+"start": 35.44,
+"end": 35.52
+},
+{
+"text": "fünfzehn",
+"start": 35.6,
+"end": 36.08
+},
+{
+"text": "sind",
+"start": 36.16,
+"end": 36.24
+},
+{
+"text": "es",
+"start": 36.32,
+"end": 36.4
+},
+{
+"text": "50",
+"start": 36.48,
+"end": 36.8
+},
+{
+"text": "Euro,",
+"start": 36.96,
+"end": 37.52
+},
+{
+"text": "und",
+"start": 37.6,
+"end": 37.68
+},
+{
+"text": "ab",
+"start": 37.76,
+"end": 37.92
+},
+{
+"text": "21",
+"start": 38.0,
+"end": 38.56
+},
+{
+"text": "zu",
+"start": 38.64,
+"end": 38.72
+},
+{
+"text": "viel",
+"start": 38.8,
+"end": 39.04
+},
+{
+"text": "werden",
+"start": 39.12,
+"end": 39.44
+},
+{
+"text": "115",
+"start": 39.52,
+"end": 40.4
+},
+{
+"text": "Euro",
+"start": 40.48,
+"end": 40.72
+},
+{
+"text": "und",
+"start": 40.8,
+"end": 40.96
+},
+{
+"text": "ein",
+"start": 41.04,
+"end": 41.12
+},
+{
+"text": "Punkt",
+"start": 41.28,
+"end": 41.52
+},
+{
+"text": "in",
+"start": 41.56,
+"end": 41.6
+},
+{
+"text": "Flensburg",
+"start": 41.68,
+"end": 42.08
+},
+{
+"text": "fällig.",
+"start": 42.16,
+"end": 42.88
+},
+{
+"text": "Vorher",
+"start": 42.933,
+"end": 43.2
+},
+{
+"text": "werden",
+"start": 43.28,
+"end": 43.52
+},
+{
+"text": "drei",
+"start": 43.56,
+"end": 43.68
+},
+{
+"text": "Kilometer",
+"start": 43.84,
+"end": 44.24
+},
+{
+"text": "pro",
+"start": 44.32,
+"end": 44.4
+},
+{
+"text": "Stunde",
+"start": 44.48,
+"end": 44.72
+},
+{
+"text": "Toleranz",
+"start": 44.8,
+"end": 45.28
+},
+{
+"text": "abgezogen.",
+"start": 45.36,
+"end": 46.12
+},
+{
+"text": "Jetzt",
+"start": 46.4,
+"end": 46.64
+},
+{
+"text": "zur",
+"start": 46.72,
+"end": 46.8
+},
+{
+"text": "App.",
+"start": 46.88,
+"end": 47.32
+},
+{
+"text": "Wer",
+"start": 47.52,
+"end": 47.6
+},
+{
+"text": "während",
+"start": 47.68,
+"end": 47.92
+},
+{
+"text": "der",
+"start": 47.96,
+"end": 48.0
+},
+{
+"text": "Fahrt",
+"start": 48.16,
+"end": 48.4
+},
+{
+"text": "eine",
+"start": 48.453,
+"end": 48.56
+},
+{
+"text": "Blitzer-App",
+"start": 48.64,
+"end": 49.12
+},
+{
+"text": "nutzt,",
+"start": 49.2,
+"end": 49.6
+},
+{
+"text": "zahlt",
+"start": 49.64,
+"end": 49.92
+},
+{
+"text": "75",
+"start": 49.96,
+"end": 50.56
+},
+{
+"text": "Euro",
+"start": 50.72,
+"end": 50.96
+},
+{
+"text": "und",
+"start": 51.04,
+"end": 51.2
+},
+{
+"text": "bekommt",
+"start": 51.28,
+"end": 51.6
+},
+{
+"text": "einen",
+"start": 51.64,
+"end": 51.92
+},
+{
+"text": "Punkt,",
+"start": 52.0,
+"end": 52.56
+},
+{
+"text": "auch",
+"start": 52.64,
+"end": 52.88
+},
+{
+"text": "wenn",
+"start": 52.933,
+"end": 53.04
+},
+{
+"text": "die",
+"start": 53.08,
+"end": 53.12
+},
+{
+"text": "App",
+"start": 53.2,
+"end": 53.28
+},
+{
+"text": "auf",
+"start": 53.36,
+"end": 53.44
+},
+{
+"text": "dem",
+"start": 53.52,
+"end": 53.6
+},
+{
+"text": "Handy",
+"start": 53.68,
+"end": 53.84
+},
+{
+"text": "des",
+"start": 53.92,
+"end": 54.0
+},
+{
+"text": "Beifahrers",
+"start": 54.08,
+"end": 54.56
+},
+{
+"text": "läuft",
+"start": 54.64,
+"end": 54.88
+},
+{
+"text": "und",
+"start": 54.96,
+"end": 55.04
+},
+{
+"text": "dich",
+"start": 55.08,
+"end": 55.28
+},
+{
+"text": "warnt.",
+"start": 55.36,
+"end": 55.92
+},
+{
+"text": "Bis",
+"start": 55.973,
+"end": 56.08
+},
+{
+"text": "fünfzehn",
+"start": 56.16,
+"end": 56.52
+},
+{
+"text": "Kilometer",
+"start": 56.56,
+"end": 56.96
+},
+{
+"text": "pro",
+"start": 57.04,
+"end": 57.2
+},
+{
+"text": "Stunde",
+"start": 57.28,
+"end": 57.44
+},
+{
+"text": "zu",
+"start": 57.52,
+"end": 57.68
+},
+{
+"text": "schnell",
+"start": 57.76,
+"end": 58.0
+},
+{
+"text": "ist",
+"start": 58.08,
+"end": 58.24
+},
+{
+"text": "die",
+"start": 58.28,
+"end": 58.32
+},
+{
+"text": "App",
+"start": 58.4,
+"end": 58.56
+},
+{
+"text": "also",
+"start": 58.72,
+"end": 58.88
+},
+{
+"text": "teurer",
+"start": 58.96,
+"end": 59.28
+},
+{
+"text": "als",
+"start": 59.36,
+"end": 59.52
+},
+{
+"text": "das",
+"start": 59.6,
+"end": 59.68
+},
+{
+"text": "Foto.",
+"start": 59.76,
+"end": 60.28
+},
+{
+"text": "[warm]",
+"start": 60.48,
+"end": 60.576
+},
+{
+"text": "Das",
+"start": 60.608,
+"end": 60.64
+},
+{
+"text": "Geld",
+"start": 60.72,
+"end": 60.88
+},
+{
+"text": "aus",
+"start": 60.96,
+"end": 61.04
+},
+{
+"text": "den",
+"start": 61.08,
+"end": 61.12
+},
+{
+"text": "Bußgeldern",
+"start": 61.2,
+"end": 61.84
+},
+{
+"text": "fließt",
+"start": 61.92,
+"end": 62.16
+},
+{
+"text": "übrigens",
+"start": 62.2,
+"end": 62.56
+},
+{
+"text": "in",
+"start": 62.6,
+"end": 62.64
+},
+{
+"text": "den",
+"start": 62.72,
+"end": 62.88
+},
+{
+"text": "allgemeinen",
+"start": 62.96,
+"end": 63.36
+},
+{
+"text": "Haushalt",
+"start": 63.44,
+"end": 63.92
+},
+{
+"text": "und",
+"start": 64.08,
+"end": 64.24
+},
+{
+"text": "ist",
+"start": 64.36,
+"end": 64.48
+},
+{
+"text": "nicht",
+"start": 64.56,
+"end": 64.72
+},
+{
+"text": "fest",
+"start": 64.8,
+"end": 65.04
+},
+{
+"text": "für",
+"start": 65.12,
+"end": 65.2
+},
+{
+"text": "mehr",
+"start": 65.253,
+"end": 65.36
+},
+{
+"text": "Verkehrssicherheit",
+"start": 65.44,
+"end": 66.16
+},
+{
+"text": "vorgesehen.",
+"start": 66.2,
+"end": 66.92
+},
+{
+"text": "[curious]",
+"start": 67.12,
+"end": 67.216
+},
+{
+"text": "Und",
+"start": 67.248,
+"end": 67.28
+},
+{
+"text": "was",
+"start": 67.36,
+"end": 67.44
+},
+{
+"text": "meinst",
+"start": 67.48,
+"end": 67.68
+},
+{
+"text": "du?",
+"start": 67.8,
+"end": 68.12
+},
+{
+"text": "Sind",
+"start": 68.32,
+"end": 68.48
+},
+{
+"text": "Blitzer",
+"start": 68.52,
+"end": 68.88
+},
+{
+"text": "Abzocke,",
+"start": 69.0,
+"end": 69.6
+},
+{
+"text": "oder",
+"start": 69.68,
+"end": 69.76
+},
+{
+"text": "machen",
+"start": 69.84,
+"end": 70.0
+},
+{
+"text": "sie",
+"start": 70.08,
+"end": 70.16
+},
+{
+"text": "unsere",
+"start": 70.24,
+"end": 70.4
+},
+{
+"text": "Straßen",
+"start": 70.48,
+"end": 70.88
+},
+{
+"text": "sicherer?",
+"start": 70.92,
+"end": 71.68
+},
+{
+"text": "Schreib",
+"start": 71.72,
+"end": 72.0
+},
+{
+"text": "A",
+"start": 72.08,
+"end": 72.32
+},
+{
+"text": "für",
+"start": 72.4,
+"end": 72.56
+},
+{
+"text": "Abzocke",
+"start": 72.68,
+"end": 73.12
+},
+{
+"text": "oder",
+"start": 73.36,
+"end": 73.52
+},
+{
+"text": "B",
+"start": 73.68,
+"end": 73.84
+},
+{
+"text": "für",
+"start": 74.0,
+"end": 74.08
+},
+{
+"text": "Sicherheit.",
+"start": 74.16,
+"end": 74.96
+}
+]
+}

@@ -1,0 +1,9 @@
+<!doctype html><body><script src="falt.js"></script><script>
+const q=new URLSearchParams(location.search), v=+(2||q.get('v')||0);
+const stage=n=>`void stageHit(vec3 ro,vec3 rd,inout H h){ if(rd.z>-1e-5&&rd.z<1e-5)return; for(int k=0;k<4;k++){ float zz=-float(k)*.17+.17; float R=1.92-float(k)*.13; float t=(zz-ro.z)/rd.z; if(t>1e-4&&t<h.t){ vec2 p=ro.xy+rd.xy*t; if(k==3||length(p)>R){h.t=t;h.n=vec3(0,0,rd.z<0.?1.:-1.);h.m=${n}+k;h.thin=false;} } } }`;
+// Farben: 0 innen hell,1 innen dunkler,2 aussen,3 aussen 2, 4.. Buehne
+const F=[['FFEDE6','FFC4B6','E01E2B','C81525','5A0A1C','8E0E22','C0162A','F4E9E4'],['FFB3A2','F4574A','FFF4EF','FFE4DB','5A0A1C','8E0E22','B81226','E01E2B'],['E01E2B','8E0E22','FFF4EF','FFE4DB','E01E2B','F4574A','FF9A86','FFD6CB']][v];
+const R=falt({stage:stage(4),mats:F,maxTri:16,fov:.36,SPP:64});
+window.setT=async t=>{ const H=himmel(.52,.52), a=.32, r=p=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a),p[2]]; const lo=Math.min(...H.T.flatMap(t=>t.v.map(p=>p[2])));
+ const k={i1:0,i2:1,o1:2,o2:3}; await R({tris:H.T.map(t=>t.v.map(p=>{p=r(p);return [p[0]*1.05,p[1]*1.05,(p[2]-lo)*1.05-.33];})),cols:H.T.map(t=>[k[t.k],k[t.k]]),eye:[0,-1.7,4.9],at:[0,.02,.05]}); };
+</script>

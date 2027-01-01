@@ -1,0 +1,647 @@
+[
+{
+"text": "Jeder",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "dieser",
+"start": 0.44,
+"end": 0.64
+},
+{
+"text": "Böller",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "steht",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "für",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "eine",
+"start": 1.493,
+"end": 1.6
+},
+{
+"text": "Einsatzkraft,",
+"start": 1.68,
+"end": 2.48
+},
+{
+"text": "die",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "in",
+"start": 2.68,
+"end": 2.72
+},
+{
+"text": "der",
+"start": 2.76,
+"end": 2.8
+},
+{
+"text": "Silvesternacht",
+"start": 2.88,
+"end": 3.52
+},
+{
+"text": "verletzt",
+"start": 3.6,
+"end": 3.92
+},
+{
+"text": "wurde.",
+"start": 4.0,
+"end": 4.32
+},
+{
+"text": "Bisher",
+"start": 4.949,
+"end": 5.04
+},
+{
+"text": "sind",
+"start": 5.08,
+"end": 5.2
+},
+{
+"text": "es",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "mindestens",
+"start": 5.44,
+"end": 5.92
+},
+{
+"text": "77:",
+"start": 6.0,
+"end": 7.28
+},
+{
+"text": "28",
+"start": 7.36,
+"end": 7.92
+},
+{
+"text": "in",
+"start": 8.0,
+"end": 8.08
+},
+{
+"text": "Berlin,",
+"start": 8.28,
+"end": 8.72
+},
+{
+"text": "24",
+"start": 8.8,
+"end": 9.28
+},
+{
+"text": "in",
+"start": 9.44,
+"end": 9.48
+},
+{
+"text": "Nordrhein-Westfalen,",
+"start": 9.52,
+"end": 10.64
+},
+{
+"text": "13",
+"start": 10.72,
+"end": 11.04
+},
+{
+"text": "in",
+"start": 11.12,
+"end": 11.2
+},
+{
+"text": "Hannover",
+"start": 11.28,
+"end": 11.68
+},
+{
+"text": "und",
+"start": 12.0,
+"end": 12.16
+},
+{
+"text": "je",
+"start": 12.24,
+"end": 12.32
+},
+{
+"text": "sechs",
+"start": 12.4,
+"end": 12.64
+},
+{
+"text": "in",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "Hamburg",
+"start": 12.88,
+"end": 13.2
+},
+{
+"text": "und",
+"start": 13.28,
+"end": 13.36
+},
+{
+"text": "Leipzig.",
+"start": 13.44,
+"end": 14.4
+},
+{
+"text": "71",
+"start": 14.48,
+"end": 14.96
+},
+{
+"text": "sind",
+"start": 15.04,
+"end": 15.2
+},
+{
+"text": "von",
+"start": 15.28,
+"end": 15.36
+},
+{
+"text": "der",
+"start": 15.4,
+"end": 15.44
+},
+{
+"text": "Polizei,",
+"start": 15.52,
+"end": 16.4
+},
+{
+"text": "fünf",
+"start": 16.48,
+"end": 16.64
+},
+{
+"text": "von",
+"start": 16.72,
+"end": 16.8
+},
+{
+"text": "der",
+"start": 16.84,
+"end": 16.88
+},
+{
+"text": "Feuerwehr,",
+"start": 16.96,
+"end": 17.76
+},
+{
+"text": "eine",
+"start": 17.8,
+"end": 18.0
+},
+{
+"text": "vom",
+"start": 18.08,
+"end": 18.16
+},
+{
+"text": "Rettungsdienst.",
+"start": 18.24,
+"end": 19.16
+},
+{
+"text": "In",
+"start": 19.36,
+"end": 19.44
+},
+{
+"text": "Berlin",
+"start": 19.52,
+"end": 19.84
+},
+{
+"text": "rückt",
+"start": 19.92,
+"end": 20.053
+},
+{
+"text": "die",
+"start": 20.107,
+"end": 20.16
+},
+{
+"text": "Feuerwehr",
+"start": 20.24,
+"end": 20.64
+},
+{
+"text": "1.611",
+"start": 20.72,
+"end": 21.84
+},
+{
+"text": "Mal",
+"start": 22.0,
+"end": 22.16
+},
+{
+"text": "aus,",
+"start": 22.24,
+"end": 22.72
+},
+{
+"text": "das",
+"start": 22.76,
+"end": 22.8
+},
+{
+"text": "ist",
+"start": 22.88,
+"end": 22.96
+},
+{
+"text": "etwa",
+"start": 23.04,
+"end": 23.28
+},
+{
+"text": "alle",
+"start": 23.44,
+"end": 23.6
+},
+{
+"text": "25",
+"start": 23.76,
+"end": 24.4
+},
+{
+"text": "Sekunden.",
+"start": 24.48,
+"end": 25.36
+},
+{
+"text": "Die",
+"start": 25.4,
+"end": 25.44
+},
+{
+"text": "Polizei",
+"start": 25.52,
+"end": 25.92
+},
+{
+"text": "nimmt",
+"start": 26.0,
+"end": 26.16
+},
+{
+"text": "dort",
+"start": 26.213,
+"end": 26.32
+},
+{
+"text": "409",
+"start": 26.48,
+"end": 27.2
+},
+{
+"text": "Menschen",
+"start": 27.28,
+"end": 27.6
+},
+{
+"text": "fest.",
+"start": 27.68,
+"end": 28.0
+},
+{
+"text": "Zwei",
+"start": 28.464,
+"end": 28.64
+},
+{
+"text": "Männer",
+"start": 28.72,
+"end": 28.96
+},
+{
+"text": "sterben",
+"start": 29.04,
+"end": 29.36
+},
+{
+"text": "durch",
+"start": 29.44,
+"end": 29.6
+},
+{
+"text": "Feuerwerk,",
+"start": 29.68,
+"end": 30.48
+},
+{
+"text": "einer",
+"start": 30.52,
+"end": 30.72
+},
+{
+"text": "in",
+"start": 30.76,
+"end": 30.8
+},
+{
+"text": "Niedersachsen,",
+"start": 30.88,
+"end": 31.76
+},
+{
+"text": "einer",
+"start": 31.84,
+"end": 32.0
+},
+{
+"text": "in",
+"start": 32.08,
+"end": 32.16
+},
+{
+"text": "Brandenburg.",
+"start": 32.28,
+"end": 33.0
+},
+{
+"text": "Und",
+"start": 33.267,
+"end": 33.28
+},
+{
+"text": "schon",
+"start": 33.36,
+"end": 33.52
+},
+{
+"text": "vor",
+"start": 33.6,
+"end": 33.76
+},
+{
+"text": "Silvester",
+"start": 33.84,
+"end": 34.32
+},
+{
+"text": "trifft",
+"start": 34.36,
+"end": 34.56
+},
+{
+"text": "es",
+"start": 34.64,
+"end": 34.72
+},
+{
+"text": "die",
+"start": 34.76,
+"end": 34.8
+},
+{
+"text": "Jüngsten:",
+"start": 34.88,
+"end": 35.6
+},
+{
+"text": "In",
+"start": 35.68,
+"end": 35.76
+},
+{
+"text": "Lübeck",
+"start": 35.84,
+"end": 36.16
+},
+{
+"text": "verliert",
+"start": 36.24,
+"end": 36.48
+},
+{
+"text": "ein",
+"start": 36.56,
+"end": 36.64
+},
+{
+"text": "Vierzehnjähriger",
+"start": 36.72,
+"end": 37.44
+},
+{
+"text": "Teile",
+"start": 37.6,
+"end": 37.84
+},
+{
+"text": "seiner",
+"start": 37.92,
+"end": 38.16
+},
+{
+"text": "Hand.",
+"start": 38.24,
+"end": 38.68
+},
+{
+"text": "In",
+"start": 38.88,
+"end": 38.96
+},
+{
+"text": "Unna",
+"start": 39.04,
+"end": 39.36
+},
+{
+"text": "explodiert",
+"start": 39.44,
+"end": 39.92
+},
+{
+"text": "ein",
+"start": 40.0,
+"end": 40.08
+},
+{
+"text": "Böller",
+"start": 40.16,
+"end": 40.4
+},
+{
+"text": "in",
+"start": 40.44,
+"end": 40.48
+},
+{
+"text": "der",
+"start": 40.56,
+"end": 40.64
+},
+{
+"text": "Hand",
+"start": 40.76,
+"end": 40.88
+},
+{
+"text": "eines",
+"start": 40.92,
+"end": 41.12
+},
+{
+"text": "Zwölfjährigen.",
+"start": 41.2,
+"end": 42.0
+},
+{
+"text": "Und",
+"start": 42.448,
+"end": 42.48
+},
+{
+"text": "trotzdem",
+"start": 42.56,
+"end": 42.96
+},
+{
+"text": "sagt",
+"start": 43.04,
+"end": 43.2
+},
+{
+"text": "die",
+"start": 43.24,
+"end": 43.28
+},
+{
+"text": "Berliner",
+"start": 43.36,
+"end": 43.68
+},
+{
+"text": "Feuerwehr:",
+"start": 43.76,
+"end": 44.32
+},
+{
+"text": "Das",
+"start": 44.64,
+"end": 44.8
+},
+{
+"text": "hat",
+"start": 44.88,
+"end": 44.96
+},
+{
+"text": "sich",
+"start": 45.013,
+"end": 45.12
+},
+{
+"text": "in",
+"start": 45.16,
+"end": 45.2
+},
+{
+"text": "Maßen",
+"start": 45.28,
+"end": 45.6
+},
+{
+"text": "gehalten.",
+"start": 45.64,
+"end": 46.08
+},
+{
+"text": "Sollte",
+"start": 46.544,
+"end": 46.72
+},
+{
+"text": "privates",
+"start": 46.8,
+"end": 47.28
+},
+{
+"text": "Feuerwerk",
+"start": 47.32,
+"end": 47.68
+},
+{
+"text": "verboten",
+"start": 47.76,
+"end": 48.16
+},
+{
+"text": "werden?",
+"start": 48.24,
+"end": 48.68
+},
+{
+"text": "Schreib",
+"start": 48.88,
+"end": 49.04
+},
+{
+"text": "es",
+"start": 49.12,
+"end": 49.2
+},
+{
+"text": "in",
+"start": 49.24,
+"end": 49.28
+},
+{
+"text": "die",
+"start": 49.32,
+"end": 49.36
+},
+{
+"text": "Kommentare,",
+"start": 49.44,
+"end": 50.24
+},
+{
+"text": "aber",
+"start": 50.32,
+"end": 50.4
+},
+{
+"text": "denk",
+"start": 50.48,
+"end": 50.6
+},
+{
+"text": "daran:",
+"start": 50.64,
+"end": 51.12
+}
+]

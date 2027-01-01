@@ -1,0 +1,51 @@
+// „32 Fahnen“, Fassung 2: setzt die drei Teile zusammen. Nahtlose Schleife, jedes Bild entsteht nur aus t (setT / renderFrame).
+// Ein Bild = Mittel aus n Teilbildern (Sonne, Himmelsrichtung, Linse, Zeit, Pixelraster), dazu die Spiegelung im nassen Stein und die Raumwolken. Bauanleitung: ../BAUEN.md
+import {THREE, PA, PI, V, W, H, cl, mi, weich, renderer, scene, S, sonneNach, sonne, oben, UL, backeHimmel, himmelRuck, buehne} from './kern.js';
+import {flach} from './platz.js'; import {stoff} from './fahnen.js'; import {spRT, UB, malBaender} from './boden.js'; import {spiegeln as briefSpiegeln} from './brief.js'; import './reichstag.js';
+import {maleWolken, wolkenRT} from './wolken.js'; import {schwebTakt} from './gischt.js'; import {kamera, lage, stelleKamera, setzeTeile, teilZeit, hauptteil} from './kamera.js';
+import {T, L, GRENZEN, DOPPELT} from './zeit.js'; import {setOv} from '../../nato/src/ov.js';
+const N = +(PA.get('n') || 28), ZEITEN = +(PA.get('z') || 6), TOTAL = 3164, um = t => ((t % L) + L) % L, RAND = 1.2;
+if (DOPPELT.length) console.warn('INFO Namen in mehreren Zeitentabellen (T.a / T.b / T.c benutzen):', DOPPELT.join());
+
+// ---------- Teile laden: Ein Fehler in einem Teil legt nur diesen lahm ----------
+const nur = PA.get('nur'), NAMEN = ['a', 'b', 'c'], ersatz = {T: {}, kam: t => ({pos: [0, -17, 3.4], ziel: [0, 4, 4.4], weit: 30, c: [0, 12, 0]}), ereignisse() {}, bewegt() {}, weg() {}};
+const TEILE = await Promise.all(NAMEN.map(async (n, i) => {if (nur && !nur.includes(n)) return {...ersatz}; try {const m = await import(`./teil_${n}.js`); return {ereignisse() {}, bewegt() {}, weg() {}, ...m, kam: m.kam || ersatz.kam};} catch (e) {console.error(`Teil ${n} lädt nicht: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`); return {...ersatz};}})); setzeTeile(TEILE);
+const sicher = (i, was, t) => {try {TEILE[i][was](t);} catch (e) {if (!TEILE[i].kaputt) {TEILE[i].kaputt = true; console.error(`Teil ${NAMEN[i]}, ${was}(${t.toFixed(3)}): ${e.message}\n${(e.stack || '').split('\n').slice(1, 4).join('\n')}`);}}};
+const VON = [0, ...GRENZEN], BIS = [...GRENZEN, L], aktiv = t => {const h = hauptteil(t), A = NAMEN.map((_, i) => i).filter(i => {const x = teilZeit(i, t); return x > VON[i] - RAND && x < BIS[i] + RAND;}); return [...A.filter(i => i !== h), h];};      // Gäste zuerst, der Hauptteil zuletzt: er hat bei gemeinsamen Modellen das letzte Wort
+
+// ---------- Belichtung ----------
+const HFT = THREE.HalfFloatType, tief = new THREE.DepthTexture(W, H, THREE.UnsignedIntType), rtA = new THREE.WebGLRenderTarget(W, H, {type: HFT, depthTexture: tief}), rtS = new THREE.WebGLRenderTarget(W, H, {type: THREE.FloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter}), gl8 = [0, 1].map(() => new THREE.WebGLRenderTarget(W >> 3, H >> 3, {type: HFT, depthBuffer: false}));
+const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), voll = (fragmentShader, u, o = {}) => {const m = new THREE.ShaderMaterial({uniforms: Object.fromEntries(Object.entries(u).map(([k, value]) => [k, {value}])), vertexShader: vs, fragmentShader, depthTest: false, depthWrite: false, ...o}), s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m)); s.u = m.uniforms; return s;};
+const addS = voll('varying vec2 vUv; uniform sampler2D t, w; uniform float k, g, uw; void main(){ vec3 c = max(texture2D(t, vUv).rgb, vec3(0.)); if (uw > .5) { vec4 q = texture2D(w, vUv); c = c * q.a + q.rgb; } gl_FragColor = vec4(min(c, vec3(g)) * k, 1.); }', {t: rtA.texture, w: wolkenRT.texture, k: 1, g: 9, uw: 0}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor});
+const weichS = voll('varying vec2 vUv; uniform sampler2D t; uniform vec2 d; uniform float s; void main(){ vec3 c = vec3(0.); float g = 0.; for (int i = -12; i <= 12; i++) { float w = exp(-float(i * i) / 60.); vec3 q = texture2D(t, vUv + d * float(i)).rgb; if (s > .5) q = max(q - 1.0, 0.) * .9; c += q * w; g += w; } gl_FragColor = vec4(c / g, 1.); }', {t: null, d: new THREE.Vector2(), s: 1});
+const endS = voll(`varying vec2 vUv; uniform sampler2D t, b; uniform vec2 so; uniform float hell, uk; void main(){ vec3 c = texture2D(t, vUv).rgb + texture2D(b, vUv).rgb * .36; vec2 p = (vUv - so) * vec2(.5625, 1.); c += vec3(1., .62, .30) * .10 * uk * exp(-dot(p, p) * 5.0); c *= hell;
+  vec2 q = vUv - .5; c *= 1. - .30 * smoothstep(.25, .85, length(q * vec2(1.0, 1.1))); float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, 1.17); c = mix(c, c * vec3(.90, .98, 1.12), (1. - smoothstep(.0, .30, l)) * .60); c = mix(c, c * vec3(1.05, 1., .93), smoothstep(.45, 1.3, l) * .5); c = pow(max(c, 0.), vec3(1.16)) * 1.10; gl_FragColor = vec4(c, 1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  float r = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453); gl_FragColor.rgb += (r - .5) / 255.; }`, {t: rtS.texture, b: gl8[0].texture, so: new THREE.Vector2(), hell: 1, uk: 1});
+const cam = new THREE.PerspectiveCamera(20, W / H, 0.2, 700), vcam = new THREE.PerspectiveCamera(), halton = (i, b) => {let f = 1, r = 0; while (i > 0) {f /= b; r += f * (i % b); i = Math.floor(i / b);} return r;};
+const richte = (l, dir, c, weit, q) => {l.target.position.copy(c); l.position.copy(c).addScaledVector(dir, Math.max(9, weit * 4)); l.target.updateMatrixWorld(); l.updateMatrixWorld(); const s = l.shadow.camera; s.up.set(0.02, 1, 0); if (Math.abs(s.right - weit) > weit * 1e-5) {s.left = s.bottom = -weit; s.right = s.top = weit; s.near = 0.2; s.far = Math.max(18, weit * 9); s.updateProjectionMatrix(); l.shadow.normalBias = 0.0012 * weit * (q ? 2.2 : 1);} UL.value[q].copy(dir);};
+const OFFEN = 0.012; // Verschlusszeit in Sekunden (gut 180 Grad bei 50 Bildern/s)
+const zug = t => {const a = 2 * PI * t / L + 1.15 * (weich(10.2, 13.6, t) + weich(63.0, 60.5, t) - 1), r = 1.25; return [Math.sin(a) * r, r - Math.cos(a) * r];}; // Wolken ziehen auf einer großen Runde: langsam, im Zeitraffer der Beitritte schneller, im Rücklauf zurück
+let A = [];
+function bild(t, n = N) {
+  const r = renderer; r.autoClear = false; r.setRenderTarget(rtS); r.setClearColor(0, 0); r.clear(); const zn = Math.min(ZEITEN, n), je = Math.ceil(n / zn); let K;
+  buehne.start(); A = aktiv(t); for (let i = 0; i < 3; i++) if (!A.includes(i)) TEILE[i].weg(); const Km = kamera(t), hK = weich(35, 90, Km.pos.z); sonneNach(Km.az, Km.el, Km.glut); scene.fog.density = Km.nebel; for (const i of A) sicher(i, 'ereignisse', teilZeit(i, t)); malBaender(); backeHimmel(zug(t), hK);
+  const sv = V(), sw = V(), S1 = V(), mitSpiegel = Km.spiegel !== false && Km.pos.z < 70; addS.u.g.value = Km.kappe;
+  for (let i = 0; i < n; i++) {
+    if (i % je === 0) stoff(um(t + OFFEN * ((Math.floor(i / je) + 0.5) / zn - 0.5))); // Stoff in Stufen, alles andere für jedes Teilbild
+    const tt = um(t + OFFEN * ((i + 0.5) / n - 0.5)); for (const q of A) sicher(q, 'bewegt', teilZeit(q, tt)); schwebTakt(tt); K = kamera(tt); sonneNach(K.az, K.el, K.glut); scene.fog.density = K.nebel; sv.copy(S).cross(V(0, 0, 1)).normalize(); sw.copy(S).cross(sv); UB.uz.value = 6 * Math.sin(6 * PI * tt / L); UB.uZt.value = tt;
+    const h2 = halton(i + 1, 2), h3 = halton(i + 1, 3), h5 = halton(i + 1, 5), h7 = halton(i + 1, 7), a = 2 * PI * h3, rs = Math.sqrt(h2) * 0.016;
+    richte(sonne, S1.copy(S).addScaledVector(sv, Math.cos(a) * rs).addScaledVector(sw, Math.sin(a) * rs).normalize(), K.c, K.weit, 0); const sz = Math.sqrt(1 - (i + 0.5) / n * 0.9), sr = Math.sqrt(1 - sz * sz), sa = 2 * PI * ((i * 0.61803399) % 1); richte(oben, V(Math.cos(sa) * sr, Math.sin(sa) * sr, sz), K.c, K.weit, 1);
+    const la = 2 * PI * ((i * 0.75487766) % 1), lr = Math.sqrt((i * 0.56984029 + 0.5) % 1) * K.un * K.D / K.br, dx = Math.cos(la) * lr, dy = Math.sin(la) * lr, jx = (h5 - 0.5) * 2 / W, jy = (h7 - 0.5) * 2 / H;
+    buehne.anteil((i * 0.41421356 + 0.5 / n) % 1); himmelRuck((i * 0.7548777) % 1 - 0.5, (i * 0.5698403) % 1 - 0.5); r.shadowMap.autoUpdate = true;
+    if (mitSpiegel) {flach.visible = false; briefSpiegeln(true); buehne.spiegeln(true); stelleKamera(vcam, K, dx, dy, jx, jy, -1); r.setRenderTarget(spRT); r.setClearColor('#5d6877', 1); r.clear(); r.render(scene, vcam); flach.visible = true; briefSpiegeln(false); buehne.spiegeln(false); UB.tm.value.multiplyMatrices(vcam.projectionMatrix, vcam.matrixWorldInverse); r.shadowMap.autoUpdate = false;} UB.saat.value = i + 1;
+    stelleKamera(cam, K, dx, dy, jx, jy, 1); r.setRenderTarget(rtA); r.setClearColor(0, 0); r.clear(); r.render(scene, cam); addS.u.uw.value = maleWolken(r, cam, tief, i, K.nebel) ? 1 : 0; r.setRenderTarget(rtS); addS.u.k.value = 1 / n; r.render(addS, oc);}
+  buehne.ende(); r.shadowMap.autoUpdate = true; stelleKamera(cam, Km); sonneNach(Km.az, Km.el, Km.glut); endS.u.hell.value = Km.hell; const vor = cam.getWorldDirection(V()).dot(S), s = S.clone().multiplyScalar(300).add(cam.position).project(cam); endS.u.uk.value = weich(0.35, 0.75, vor) * cl(1 - (1 - Km.glut) * 6); if (vor > 0.1) endS.u.so.value.set(s.x * 0.5 + 0.5, s.y * 0.5 + 0.5);
+  weichS.u.t.value = rtS.texture; weichS.u.s.value = 1; weichS.u.d.value.set(8 / W, 0); r.setRenderTarget(gl8[1]); r.render(weichS, oc); weichS.u.t.value = gl8[1].texture; weichS.u.s.value = 0; weichS.u.d.value.set(0, 8 / H); r.setRenderTarget(gl8[0]); r.render(weichS, oc); r.setRenderTarget(null); r.render(endS, oc);}
+
+// ---------- Schnittstelle ----------
+if (PA.has('ohne')) document.body.classList.add('ohne'); const px1 = new Uint8Array(4), warte = () => {const g = renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px1);};
+window.setT = (t, n = N) => {t = um(t); bild(t, n); warte(); setOv(t); return t;}; window.TOTAL = TOTAL; window.renderFrame = f => window.setT(f * L / TOTAL); window.T = T; window.LAENGE = L; window.pruefe = {teile: TEILE, kamera: t => kamera(t), info: () => ({dreiecke: renderer.info.render.triangles, teile: A.map(i => NAMEN[i]).join('')}), scene, renderer};
+window.setT(+(PA.get('t') || 0)); window.ready = true;
+if (PA.has('spiel')) {const a = performance.now(), f = () => {setT((performance.now() - a) / 1000 + +(PA.get('t') || 0), +(PA.get('n') || 4)); requestAnimationFrame(f);}; f();}

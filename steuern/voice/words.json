@@ -1,0 +1,930 @@
+{
+ "words": [
+  {
+   "text": "[curious]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.064
+  },
+  {
+   "text": "Wohin",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.48
+  },
+  {
+   "text": "geht",
+   "type": "word",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "eigentlich",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "text": "dein",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "Steuergeld?",
+   "type": "word",
+   "start": 1.44,
+   "end": 2.44
+  },
+  {
+   "text": "Der",
+   "type": "word",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "größte",
+   "type": "word",
+   "start": 2.96,
+   "end": 3.36
+  },
+  {
+   "text": "Brocken",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "überrascht",
+   "type": "word",
+   "start": 3.84,
+   "end": 4.24
+  },
+  {
+   "text": "fast",
+   "type": "word",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "jeden.",
+   "type": "word",
+   "start": 4.64,
+   "end": 5.16
+  },
+  {
+   "text": "[explaining]",
+   "type": "word",
+   "start": 5.36,
+   "end": 5.413
+  },
+  {
+   "text": "Der",
+   "type": "word",
+   "start": 5.427,
+   "end": 5.44
+  },
+  {
+   "text": "Bund",
+   "type": "word",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "text": "gibt",
+   "type": "word",
+   "start": 5.84,
+   "end": 6.0
+  },
+  {
+   "text": "nächstes",
+   "type": "word",
+   "start": 6.04,
+   "end": 6.4
+  },
+  {
+   "text": "Jahr",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "rund",
+   "type": "word",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "text": "fünfhundertsechzig",
+   "type": "word",
+   "start": 7.04,
+   "end": 8.08
+  },
+  {
+   "text": "Milliarden",
+   "type": "word",
+   "start": 8.16,
+   "end": 8.8
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 8.96,
+   "end": 9.2
+  },
+  {
+   "text": "aus.",
+   "type": "word",
+   "start": 9.28,
+   "end": 9.8
+  },
+  {
+   "text": "Stell",
+   "type": "word",
+   "start": 10.0,
+   "end": 10.16
+  },
+  {
+   "text": "dir",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "vor,",
+   "type": "word",
+   "start": 10.44,
+   "end": 10.613
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 10.667,
+   "end": 10.72
+  },
+  {
+   "text": "wären",
+   "type": "word",
+   "start": 10.76,
+   "end": 11.04
+  },
+  {
+   "text": "hundert",
+   "type": "word",
+   "start": 11.12,
+   "end": 11.44
+  },
+  {
+   "text": "Euro.",
+   "type": "word",
+   "start": 11.6,
+   "end": 12.0
+  },
+  {
+   "text": "Fast",
+   "type": "word",
+   "start": 12.48,
+   "end": 12.72
+  },
+  {
+   "text": "ein",
+   "type": "word",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "Viertel,",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.6
+  },
+  {
+   "text": "dreiundzwanzig",
+   "type": "word",
+   "start": 13.64,
+   "end": 14.32
+  },
+  {
+   "text": "Euro,",
+   "type": "word",
+   "start": 14.4,
+   "end": 14.8
+  },
+  {
+   "text": "geht",
+   "type": "word",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 15.04,
+   "end": 15.12
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 15.16,
+   "end": 15.2
+  },
+  {
+   "text": "Rente.",
+   "type": "word",
+   "start": 15.28,
+   "end": 15.76
+  },
+  {
+   "text": "Das",
+   "type": "word",
+   "start": 15.92,
+   "end": 16.0
+  },
+  {
+   "text": "ist",
+   "type": "word",
+   "start": 16.08,
+   "end": 16.16
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 16.2,
+   "end": 16.24
+  },
+  {
+   "text": "größte",
+   "type": "word",
+   "start": 16.32,
+   "end": 16.56
+  },
+  {
+   "text": "Posten.",
+   "type": "word",
+   "start": 16.64,
+   "end": 17.2
+  },
+  {
+   "text": "Knapp",
+   "type": "word",
+   "start": 17.36,
+   "end": 17.6
+  },
+  {
+   "text": "zwanzig",
+   "type": "word",
+   "start": 17.68,
+   "end": 18.0
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 18.16,
+   "end": 18.4
+  },
+  {
+   "text": "bekommt",
+   "type": "word",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 18.8,
+   "end": 18.88
+  },
+  {
+   "text": "Bundeswehr.",
+   "type": "word",
+   "start": 18.92,
+   "end": 19.68
+  },
+  {
+   "text": "Dreizehn",
+   "type": "word",
+   "start": 19.84,
+   "end": 20.24
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 20.32,
+   "end": 20.56
+  },
+  {
+   "text": "fließen",
+   "type": "word",
+   "start": 20.72,
+   "end": 20.96
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 21.04,
+   "end": 21.12
+  },
+  {
+   "text": "Bürgergeld,",
+   "type": "word",
+   "start": 21.2,
+   "end": 21.92
+  },
+  {
+   "text": "Grundsicherung",
+   "type": "word",
+   "start": 21.96,
+   "end": 22.64
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 22.72,
+   "end": 22.8
+  },
+  {
+   "text": "Arbeitsmarkt.",
+   "type": "word",
+   "start": 22.88,
+   "end": 23.76
+  },
+  {
+   "text": "Gut",
+   "type": "word",
+   "start": 23.92,
+   "end": 24.08
+  },
+  {
+   "text": "sieben",
+   "type": "word",
+   "start": 24.16,
+   "end": 24.32
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 24.48,
+   "end": 24.72
+  },
+  {
+   "text": "zahlt",
+   "type": "word",
+   "start": 24.8,
+   "end": 25.04
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 25.08,
+   "end": 25.12
+  },
+  {
+   "text": "Bund",
+   "type": "word",
+   "start": 25.2,
+   "end": 25.44
+  },
+  {
+   "text": "nur",
+   "type": "word",
+   "start": 25.52,
+   "end": 25.68
+  },
+  {
+   "text": "für",
+   "type": "word",
+   "start": 25.76,
+   "end": 25.92
+  },
+  {
+   "text": "Zinsen,",
+   "type": "word",
+   "start": 26.0,
+   "end": 26.64
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 26.72,
+   "end": 26.8
+  },
+  {
+   "text": "bis",
+   "type": "word",
+   "start": 26.88,
+   "end": 26.96
+  },
+  {
+   "text": "zweitausenddreißig",
+   "type": "word",
+   "start": 27.04,
+   "end": 27.84
+  },
+  {
+   "text": "soll",
+   "type": "word",
+   "start": 28.0,
+   "end": 28.08
+  },
+  {
+   "text": "sich",
+   "type": "word",
+   "start": 28.16,
+   "end": 28.24
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 28.32,
+   "end": 28.48
+  },
+  {
+   "text": "fast",
+   "type": "word",
+   "start": 28.56,
+   "end": 28.8
+  },
+  {
+   "text": "verdoppeln.",
+   "type": "word",
+   "start": 28.92,
+   "end": 29.68
+  },
+  {
+   "text": "Knapp",
+   "type": "word",
+   "start": 29.72,
+   "end": 29.92
+  },
+  {
+   "text": "sieben",
+   "type": "word",
+   "start": 30.0,
+   "end": 30.16
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 30.32,
+   "end": 30.56
+  },
+  {
+   "text": "gehen",
+   "type": "word",
+   "start": 30.64,
+   "end": 30.8
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 30.88,
+   "end": 31.04
+  },
+  {
+   "text": "Bildung,",
+   "type": "word",
+   "start": 31.12,
+   "end": 31.52
+  },
+  {
+   "text": "Familie",
+   "type": "word",
+   "start": 31.6,
+   "end": 32.08
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 32.16,
+   "end": 32.24
+  },
+  {
+   "text": "Forschung,",
+   "type": "word",
+   "start": 32.32,
+   "end": 33.04
+  },
+  {
+   "text": "knapp",
+   "type": "word",
+   "start": 33.12,
+   "end": 33.36
+  },
+  {
+   "text": "fünf",
+   "type": "word",
+   "start": 33.44,
+   "end": 33.68
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 33.76,
+   "end": 33.84
+  },
+  {
+   "text": "Straßen",
+   "type": "word",
+   "start": 33.92,
+   "end": 34.4
+  },
+  {
+   "text": "und",
+   "type": "word",
+   "start": 34.48,
+   "end": 34.56
+  },
+  {
+   "text": "Schienen.",
+   "type": "word",
+   "start": 34.64,
+   "end": 35.28
+  },
+  {
+   "text": "Die",
+   "type": "word",
+   "start": 35.32,
+   "end": 35.36
+  },
+  {
+   "text": "restlichen",
+   "type": "word",
+   "start": 35.44,
+   "end": 35.84
+  },
+  {
+   "text": "fünfundzwanzig",
+   "type": "word",
+   "start": 35.92,
+   "end": 36.48
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 36.64,
+   "end": 36.88
+  },
+  {
+   "text": "verteilen",
+   "type": "word",
+   "start": 36.96,
+   "end": 37.28
+  },
+  {
+   "text": "sich",
+   "type": "word",
+   "start": 37.36,
+   "end": 37.44
+  },
+  {
+   "text": "auf",
+   "type": "word",
+   "start": 37.52,
+   "end": 37.68
+  },
+  {
+   "text": "alles",
+   "type": "word",
+   "start": 37.76,
+   "end": 38.0
+  },
+  {
+   "text": "andere,",
+   "type": "word",
+   "start": 38.08,
+   "end": 38.64
+  },
+  {
+   "text": "von",
+   "type": "word",
+   "start": 38.68,
+   "end": 38.72
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 38.8,
+   "end": 38.88
+  },
+  {
+   "text": "Polizei",
+   "type": "word",
+   "start": 38.92,
+   "end": 39.36
+  },
+  {
+   "text": "bis",
+   "type": "word",
+   "start": 39.6,
+   "end": 39.76
+  },
+  {
+   "text": "zur",
+   "type": "word",
+   "start": 39.787,
+   "end": 39.84
+  },
+  {
+   "text": "Gesundheit.",
+   "type": "word",
+   "start": 39.92,
+   "end": 40.48
+  },
+  {
+   "text": "[explaining]",
+   "start": 40.88,
+   "end": 40.947,
+   "type": "word"
+  },
+  {
+   "text": "Gut",
+   "start": 40.96,
+   "end": 41.12,
+   "type": "word"
+  },
+  {
+   "text": "zwei",
+   "start": 41.2,
+   "end": 41.44,
+   "type": "word"
+  },
+  {
+   "text": "Euro",
+   "start": 41.6,
+   "end": 41.84,
+   "type": "word"
+  },
+  {
+   "text": "davon",
+   "start": 41.893,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "gehen",
+   "start": 42.32,
+   "end": 42.48,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 42.52,
+   "end": 42.56,
+   "type": "word"
+  },
+  {
+   "text": "die",
+   "start": 42.64,
+   "end": 42.68,
+   "type": "word"
+  },
+  {
+   "text": "Ukraine.",
+   "start": 42.72,
+   "end": 43.3,
+   "type": "word"
+  },
+  {
+   "text": "Seit",
+   "start": 43.76,
+   "end": 43.92,
+   "type": "word"
+  },
+  {
+   "text": "Kriegsbeginn",
+   "start": 43.96,
+   "end": 44.56,
+   "type": "word"
+  },
+  {
+   "text": "sind",
+   "start": 44.6,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "es",
+   "start": 44.8,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "laut",
+   "start": 44.96,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "Bundesregierung",
+   "start": 45.173,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "rund",
+   "start": 45.92,
+   "end": 46.16,
+   "type": "word"
+  },
+  {
+   "text": "hundert",
+   "start": 46.24,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "Milliarden",
+   "start": 46.64,
+   "end": 47.2,
+   "type": "word"
+  },
+  {
+   "text": "Euro,",
+   "start": 47.36,
+   "end": 47.74,
+   "type": "word"
+  },
+  {
+   "text": "die",
+   "start": 48.08,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "Hilfe",
+   "start": 48.187,
+   "end": 48.48,
+   "type": "word"
+  },
+  {
+   "text": "für",
+   "start": 48.56,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "Geflüchtete",
+   "start": 48.68,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "eingerechnet.",
+   "start": 49.28,
+   "end": 50.03,
+   "type": "word"
+  },
+  {
+   "text": "[serious]",
+   "type": "word",
+   "start": 50.64,
+   "end": 50.736
+  },
+  {
+   "text": "Und",
+   "type": "word",
+   "start": 50.768,
+   "end": 50.8
+  },
+  {
+   "text": "mehr",
+   "type": "word",
+   "start": 50.88,
+   "end": 51.04
+  },
+  {
+   "text": "als",
+   "type": "word",
+   "start": 51.16,
+   "end": 51.28
+  },
+  {
+   "text": "jeder",
+   "type": "word",
+   "start": 51.36,
+   "end": 51.68
+  },
+  {
+   "text": "fünfte",
+   "type": "word",
+   "start": 51.76,
+   "end": 52.16
+  },
+  {
+   "text": "dieser",
+   "type": "word",
+   "start": 52.213,
+   "end": 52.4
+  },
+  {
+   "text": "hundert",
+   "type": "word",
+   "start": 52.48,
+   "end": 52.72
+  },
+  {
+   "text": "Euro",
+   "type": "word",
+   "start": 52.8,
+   "end": 53.12
+  },
+  {
+   "text": "ist",
+   "type": "word",
+   "start": 53.36,
+   "end": 53.52
+  },
+  {
+   "text": "geliehen.",
+   "type": "word",
+   "start": 53.6,
+   "end": 54.08
+  },
+  {
+   "text": "[curious]",
+   "type": "word",
+   "start": 54.56,
+   "end": 54.62
+  },
+  {
+   "text": "Wofür",
+   "type": "word",
+   "start": 54.64,
+   "end": 54.96
+  },
+  {
+   "text": "sollte",
+   "type": "word",
+   "start": 55.013,
+   "end": 55.2
+  },
+  {
+   "text": "der",
+   "type": "word",
+   "start": 55.28,
+   "end": 55.36
+  },
+  {
+   "text": "Staat",
+   "type": "word",
+   "start": 55.4,
+   "end": 55.68
+  },
+  {
+   "text": "mehr",
+   "type": "word",
+   "start": 55.76,
+   "end": 55.92
+  },
+  {
+   "text": "ausgeben?",
+   "type": "word",
+   "start": 56.0,
+   "end": 56.56
+  },
+  {
+   "text": "[short",
+   "type": "word",
+   "start": 56.96,
+   "end": 56.975
+  },
+  {
+   "text": "pause]",
+   "type": "word",
+   "start": 56.982,
+   "end": 56.996
+  },
+  {
+   "text": "[warm]",
+   "type": "word",
+   "start": 57.004,
+   "end": 57.025
+  },
+  {
+   "text": "Schreib's",
+   "type": "word",
+   "start": 57.033,
+   "end": 57.28
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 57.32,
+   "end": 57.36
+  },
+  {
+   "text": "die",
+   "type": "word",
+   "start": 57.4,
+   "end": 57.44
+  },
+  {
+   "text": "Kommentare.",
+   "type": "word",
+   "start": 57.52,
+   "end": 58.32
+  }
+ ],
+ "text": "[curious] Wohin geht eigentlich dein Steuergeld? Der größte Brocken überrascht fast jeden. [explaining] Der Bund gibt nächstes Jahr rund fünfhundertsechzig Milliarden Euro aus. Stell dir vor, das wären hundert Euro. Fast ein Viertel, dreiundzwanzig Euro, geht in die Rente. Das ist der größte Posten. Knapp zwanzig Euro bekommt die Bundeswehr. Dreizehn Euro fließen in Bürgergeld, Grundsicherung und Arbeitsmarkt. Gut sieben Euro zahlt der Bund nur für Zinsen, und bis zweitausenddreißig soll sich das fast verdoppeln. Knapp sieben Euro gehen in Bildung, Familie und Forschung, knapp fünf in Straßen und Schienen. Die restlichen fünfundzwanzig Euro verteilen sich auf alles andere, von der Polizei bis zur Gesundheit. [explaining] Gut zwei Euro davon gehen an die Ukraine. Seit Kriegsbeginn sind es laut Bundesregierung rund hundert Milliarden Euro, die Hilfe für Geflüchtete eingerechnet. [serious] Und mehr als jeder fünfte dieser hundert Euro ist geliehen. [curious] Wofür sollte der Staat mehr ausgeben? [short pause] [warm] Schreib's in die Kommentare.",
+ "note": "Take 2 mit eingefügtem Ukraine-Satz (Take 1 vom 01.12.2026) bei 40,64 s, alles danach um 9.84 s verschoben"
+}

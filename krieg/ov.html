@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8"><base href="/">
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:transparent;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#shade{position:absolute;inset:0}
+.t{position:absolute;left:78px;top:232px;font-family:'Inter Tight';font-weight:800;font-size:78px;line-height:1.06;letter-spacing:-2px;max-width:800px;text-shadow:0 3px 24px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.25);text-wrap:balance}
+.t.h{font-size:112px;line-height:1.0;letter-spacing:-3.6px;max-width:920px}
+.t small,.n small{display:block;font-family:Poppins;font-weight:500;font-size:36px;letter-spacing:0;margin-top:18px;line-height:1.25;opacity:.95;max-width:790px}
+.n{position:absolute;left:74px;top:220px;font-family:'Inter Tight';font-weight:800;font-size:150px;line-height:1;letter-spacing:-5px;white-space:nowrap;text-shadow:0 3px 24px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.n small{white-space:normal}.n i{font-style:normal;font-size:.5em;letter-spacing:-1.5px;margin:0 0 0 .22em}.n b{display:inline-block}
+.t,.n{opacity:0}
+#subw{position:absolute;left:0;right:0;top:1400px;height:240px;padding-top:62px;box-sizing:border-box;text-align:center}
+#sub{display:inline-block;max-width:900px;font-weight:500;font-size:44px;line-height:1.28;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.74);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* Fahrstuhl-Tafel: zeigt, wie tief wir schon sind; der rote Punkt ist der rote Faden */
+#lift{position:absolute;left:926px;top:236px;width:76px;height:356px;border-radius:38px;background:rgba(10,11,14,.46);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.20),0 8px 30px rgba(0,0,0,.28);visibility:hidden}
+#lift span{position:absolute;left:0;width:76px;height:56px;line-height:56px;text-align:center;font-family:'Inter Tight';font-weight:800;font-size:32px;letter-spacing:-.5px}
+#rot{position:absolute;left:10px;top:0;width:56px;height:56px;border-radius:50%;background:#E01E2B;box-shadow:0 0 22px rgba(224,30,43,.55)}
+#cta{position:absolute;left:0;top:0;display:flex;align-items:center;font-family:Poppins;font-weight:600;font-size:37px;letter-spacing:-.2px;padding:10px 26px 10px 10px;border-radius:50px;background:#fff;color:#16171b;filter:drop-shadow(0 10px 18px rgba(10,20,50,.28)) drop-shadow(0 1px 1.5px rgba(22,23,27,.16));visibility:hidden}
+#cta::after{content:"";position:absolute;right:37px;bottom:-14px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:15px solid #fff}
+#cta .plus{display:block;width:46px;height:46px;border-radius:50%;background:#E01E2B;margin-right:11px;position:relative}
+#cta svg{position:absolute;inset:0;width:46px;height:46px}
+</style><img id="bg"><div id="shade"></div><div id="tx"></div><div id="lift"><div id="rot"></div></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div>
+<script>
+// Textebene „Vorbereitet für den Krieg“ (durchsichtig über den Blender-Bildern). setT(t) stellt jedes Bild unabhängig von der Reihenfolge ein; bei 65,46 s steht wieder genau das Bild von 0.
+const TITEL = 'Vorbereitet<br>für den Krieg';
+const S = { c: '10,11,14', ct: [28.7, 32.2],
+  // Abdunklung oben und unten je Szene: [ab, oben, unten, Farbton oben]; im Abendlicht blau statt grau, damit der Himmel leuchtet
+  sh: [[-1, .56, .46, [12, 30, 66]], [2.7, .56, .46, [12, 30, 66]], [3.4, .58, .50, [14, 30, 62]], [8.2, .58, .50, [14, 28, 58]], [9.6, .50, .52, [12, 16, 26]], [12.8, .50, .52, [12, 16, 26]], [13.8, .58, .50, [14, 28, 58]], [16.3, .58, .50, [14, 28, 58]], [17.4, .52, .56, [10, 11, 14]], [28.2, .52, .56, [10, 11, 14]], [28.7, .44, .50, [16, 20, 28]], [30.2, .44, .50, [16, 20, 28]], [30.8, .42, .46, [18, 42, 82]], [32.6, .42, .50, [18, 42, 82]], [33.1, .52, .56, [10, 11, 14]], [49.6, .54, .58, [10, 11, 14]], [50.6, .54, .54, [12, 24, 50]], [63.2, .54, .54, [12, 26, 56]], [65.46, .56, .46, [12, 30, 66]]],
+  src: [[-1, 'Bundeswehr'], [18.3, 'Berliner Unterwelten, Berliner Kurier'], [28.2, 'Denkmalpflege Baden-Württemberg'], [34.5, 'Hochtief, Börsen-Zeitung'], [40.9, 'BBK'], [50.1, 'Bundestag, beck-aktuell'], [63.4, 'Bundeswehr']],
+  lift: [[0, 0], [17.24, 0], [17.98, 1], [27.24, 1], [27.98, 2], [33.58, 2], [34.32, 3], [40.12, 3], [40.96, 4], [50.10, 4], [51.40, 0], [99, 0]], la: [6.36, 60.3],
+  bl: [{ k: 't h', a: -1, b: 3.22, h: TITEL },
+   { k: 't', a: 3.62, b: 6.06, h: 'Nur gesteckt<small>Die Mittelleitplanke ließ sich herausziehen</small>' },
+   { k: 'n', a: 6.40, b: 8.10, h: '416<small>Landungen auf der A 29, Frühjahr 1984</small>' },
+   { k: 't', a: 8.16, b: 9.70, h: 'Vier Etagen<br>nach unten' },
+   { k: 't', a: 9.86, b: 12.60, h: 'Kein Gullydeckel<small>sondern ein Schacht, im Frieden leer</small>' },
+   { k: 't', a: 12.84, b: 14.96, h: 'Um einen Vormarsch<br>aufzuhalten' },
+   { k: 'n', a: 15.24, b: 17.90, h: '<b>6.000</b><small>vorbereitete Sperren, laut Bundeswehr</small>', num: [15.24, 16.3, 6000] },
+   { k: 't', a: 19.10, b: 21.38, h: 'U-Bahnhof Pankstraße<small>Berlin, Linie U8</small>' },
+   { k: 'n', a: 22.70, b: 24.56, h: '<b>3.339</b><small>Menschen sollten hier Platz finden</small>', num: [22.70, 23.8, 3339] },
+   { k: 'n', a: 26.30, b: 28.10, h: '≈ 48<small>Menschen pro Toilette</small>' },
+   { k: 't', a: 28.46, b: 31.40, h: 'Rottenburg am Neckar<small>Schulhof, große Pause</small>' },
+   { k: 'n', a: 32.52, b: 34.40, h: '384<i>Betten</i><small>Hilfskrankenhaus, nie in Betrieb</small>' },
+   { k: 't', a: 34.62, b: 36.40, h: 'Cochem an der Mosel<small>zwei Garagentore im Wohngebiet</small>' },
+   { k: 'n', a: 37.92, b: 40.52, h: '15<i>Mrd. Mark</i><small>Ersatzgeld der Bundesbank,<br>1988/89 vernichtet</small>' },
+   { k: 't', a: 40.92, b: 43.76, h: 'Der Barbarastollen<small>bei Freiburg im Schwarzwald</small>' },
+   { k: 'n', a: 45.26, b: 47.24, h: '1,3<i>Mrd.</i><small>Aufnahmen auf Mikrofilm</small>' },
+   { k: 'n', a: 48.20, b: 50.00, h: '500<i>Jahre</i><small>sollen die Filme überstehen</small>' },
+   { k: 't h', a: 50.32, b: 51.70, h: 'Und wir?' },
+   { k: 'n', a: 51.92, b: 58.02, h: '<b>579</b><small></small>', num: [54.40, 55.24, 579, 0], sm: [[51.92, 'öffentliche Schutzräume gibt es noch'], [54.50, 'davon sind einsatzbereit']] },
+   { k: 't', a: 58.40, b: 60.48, h: 'Die Geschichte hat<br>einen Bunker' },
+   { k: 't h', a: 60.56, b: 61.52, h: 'Wir nicht.' },
+   { k: 't', a: 61.64, b: 63.52, h: 'Sollte Deutschland<br>wieder Bunker bauen?' },
+   { k: 't h', a: 64.90, b: 999, h: TITEL }],
+  sub: [[0.0, 1.10, 'Auf dieser Autobahn'], [1.14, 3.22, 'sind wirklich Kampfjets gelandet.'], [3.45, 5.58, 'Die Leitplanke war dafür nur gesteckt.'], [5.62, 7.28, 'Und das ist erst das Erdgeschoss,'], [7.32, 9.40, 'das Wertvollste liegt ganz unten.'], [9.44, 11.26, 'Auch dieser Gullydeckel ist keiner.'], [11.30, 12.42, 'Darunter liegt ein Schacht,'], [12.46, 14.90, 'um im Krieg die eigene Straße zu sprengen.'], [14.94, 16.50, 'Rund 6.000 Sperren waren'], [16.54, 18.16, 'in Westdeutschland vorbereitet.'],
+   [18.55, 19.82, 'Auf diesem Berliner Bahnsteig'], [19.86, 21.40, 'wartest du ein paar Minuten.'], [21.46, 22.70, 'Im Atomkrieg sollten hier'], [22.74, 24.68, 'über 3.000 Menschen warten,'], [24.74, 25.95, 'zwei Wochen lang.'], [26.37, 27.98, 'Fast 50 pro Toilette.'], [28.31, 29.74, 'Auf diesem Schulhof in Rottenburg'], [29.78, 31.40, 'ist gerade große Pause.'], [31.46, 32.46, 'Direkt darunter liegt'], [32.50, 34.18, 'ein ganzes Krankenhaus.'],
+   [34.22, 36.34, 'Und hinter dieser Doppelgarage an der Mosel'], [36.38, 37.74, 'lag ein geheimer Bunker,'], [37.78, 40.36, 'mit rund 15 Milliarden Mark Ersatzgeld.'], [40.63, 42.28, 'Und ganz unten, in einem Stollen'], [42.32, 44.72, 'im Schwarzwald, liegt unser Gedächtnis:'], [44.82, 47.24, 'über eine Milliarde Bilder auf Mikrofilm,'], [47.30, 49.82, 'in Stahlfässern für 500 Jahre.'],
+   [50.21, 51.60, 'Und was ist mit uns?'], [51.77, 54.28, 'Von 579 öffentlichen Schutzräumen'], [54.34, 56.38, 'ist kein einziger einsatzbereit,'], [56.42, 58.05, 'und neue sind nicht geplant.'], [58.26, 60.46, 'Unsere Geschichte hat also einen Bunker.'], [60.68, 61.44, 'Wir nicht.'], [61.56, 63.36, 'Sollte Deutschland wieder welche bauen?'], [63.69, 65.44, 'Und jetzt schau mal genau hin:']] };
+const P = new URLSearchParams(location.search), $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out = x => 1 - Math.pow(1 - cl(x), 3), s5 = x => { x = cl(x); return x * x * x * (x * (x * 6 - 15) + 10) };
+const VO = [[0, 1], [330, .84], [430, .66], [520, .47], [610, .29], [700, .155], [790, .065], [880, .018], [960, 0]], VU = [[0, 1], [330, .86], [420, .72], [500, .53], [580, .33], [660, .17], [740, .07], [820, .018], [890, 0]];      // weich auslaufend, sonst steht im hellen Himmel eine Unterkante
+const shade = (o, u, c) => $('shade').style.background = `linear-gradient(to bottom,${VO.map(([y, k]) => `rgba(${c},${(o * k).toFixed(4)}) ${y}px`)}),linear-gradient(to top,${VU.map(([y, k]) => `rgba(${S.c},${(u * k).toFixed(4)}) ${y}px`)})`;
+const EL = S.bl.map(b => { const e = document.createElement('div'); e.className = b.k; e.innerHTML = b.h; $('tx').append(e); return e }), Y = i => 14 + i * 68;
+['0', '−1', '−2', '−3', '−4'].forEach((n, i) => { const e = document.createElement('span'); e.textContent = n; e.style.top = Y(i) + 'px'; $('lift').append(e) });
+window.setT = t => {
+  let j = S.sh.findLastIndex(q => t >= q[0]), a = S.sh[j], b = S.sh[Math.min(j + 1, S.sh.length - 1)], k = b === a ? 0 : cl((t - a[0]) / (b[0] - a[0])); shade((a[1] + (b[1] - a[1]) * k).toFixed(3), (a[2] + (b[2] - a[2]) * k).toFixed(3), a[3].map((x, i) => Math.round(x + (b[3][i] - x) * k)).join());
+  { const k = S.src.findLastIndex(q => t >= q[0]), n = S.src[k + 1]; $('src').textContent = `Quelle: ${S.src[k][1]} · Modell vereinfacht`; $('src').style.opacity = (k ? ss(S.src[k][0], S.src[k][0] + .2, t) : 1) * (n ? 1 - ss(n[0] - .2, n[0], t) : 1) }
+  { const [a, b] = S.ct, e = $('cta'), k = cl((t - a) / .5), pop = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, u = cl((t - a - .6) / 1.0), nod = Math.sin(Math.PI * 2 * u) ** 2 * (1 - u * .35), o = ss(a, a + .2, t) * (1 - ss(b - .3, b, t));
+    e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o; const w = e.offsetWidth; e.style.transformOrigin = `${w - 50}px ${e.offsetHeight + 15}px`; e.style.transform = `translate(${1054 - w}px,${742 + 7 * nod}px) scale(${.6 + .4 * pop})` }
+  { const [a, b] = S.la, e = $('lift'), o = ss(a, a + .28, t) * (1 - ss(b - .3, b, t)), j = S.lift.findLastIndex(q => t >= q[0]), A = S.lift[Math.max(0, j)], B = S.lift[Math.min(j + 1, S.lift.length - 1)], p = B === A ? A[1] : A[1] + (B[1] - A[1]) * s5((t - A[0]) / (B[0] - A[0])); e.style.visibility = o > .002 ? 'visible' : 'hidden'; e.style.opacity = o; e.style.transform = `translateX(${(1 - out((t - a) / .5)) * 40}px)`; $('rot').style.top = Y(p) + 'px'; e.querySelectorAll('span').forEach((x, i) => x.style.opacity = .70 + .30 * cl(1 - Math.abs(p - i))) }
+  S.bl.forEach((b, i) => { const a = b.a < 0 ? 1 : ss(b.a, b.a + .26, t), z = 1 - ss(b.b - .16, b.b, t); EL[i].style.opacity = a * z; EL[i].style.transform = `translateY(${(1 - (b.a < 0 ? 1 : out((t - b.a) / .4))) * 26 - (1 - z) * 14}px)`;
+    if (b.num) { const [p, q, v, w] = b.num, g = (t - p) / (q - p); EL[i].querySelector('b').textContent = Math.round(w === undefined ? v * out(g) : v + (w - v) * cl(g)).toLocaleString('de-DE') }
+    if (b.sm) { const m = b.sm.findLastIndex(q => t >= q[0]), n = b.sm[m + 1], e = EL[i].querySelector('small'); e.textContent = b.sm[Math.max(0, m)][1]; e.style.opacity = .95 * (m > 0 ? ss(b.sm[m][0], b.sm[m][0] + .2, t) : 1) * (n ? 1 - ss(n[0] - .2, n[0], t) : 1) } });
+  const s = S.sub.find(s => t >= s[0] - .05 && t < s[1]); $('sub').textContent = s ? s[2] : ''; $('sub').style.opacity = s ? Math.min(s[0] ? ss(s[0] - .05, s[0] + .09, t) : 1, 1 - ss(s[1] - .10, s[1], t)) : 0;
+};
+if (P.get('bg')) { $('bg').src = P.get('bg'); $('bg').style.display = 'block' }
+window.ready = document.fonts.ready.then(() => Promise.all(['800 76px "Inter Tight"', '500 36px Poppins', '600 21px Poppins'].map(f => document.fonts.load(f)))).then(() => setT(+(P.get('t') || 0)));
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Silvester-Bilanz · Textebene</title>
+<style>html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}#ov{position:absolute;inset:0}#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:none}</style>
+<link rel="stylesheet" href="../schrift/schrift.css"></head><body class="bild-nacht" style="--ton:rgb(70 74 92);--oben:.34;--unten:.62">
+<img id="bg"><div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div></div>
+<script>let fertig; window.ready = new Promise(r => fertig = r);</script>
+<script type="module">
+// Textebene der Silvester-Bilanz (Zeiten nach voice/words_take1.json samt den drei Pausen aus blender/plan.py). ?t=<s>&bg=<bild> zum Beurteilen
+const Q = new URLSearchParams(location.search); if (!Q.get('bg')) document.body.classList.add('ebene');
+const {textebene} = await import('../schrift/schrift.js');
+const HOOK = '1 Böller =<br>1 Verletzter<small>Einsatzkräfte in der Silvesternacht</small>';
+const TITEL = [
+  ['t', -1, 5.55, HOOK],
+  ['n', 5.75, 14.30, '77<small>verletzte Einsatzkräfte</small>'],
+  ['n', 14.50, 16.35, '71<small>von der Polizei</small>'],
+  ['n', 16.50, 17.70, '5<small>von der Feuerwehr</small>'],
+  ['n', 17.85, 19.35, '1<small>vom Rettungsdienst</small>'],
+  ['n', 20.70, 22.65, '1.611<small>Feuerwehreinsätze in Berlin</small>'],
+  ['n', 23.55, 25.25, '25<i class="r">Sekunden</i><small>Im Schnitt bis zum nächsten Einsatz</small>'],
+  ['n', 26.15, 28.35, '409<small>Festnahmen in Berlin</small>'],
+  ['n', 29.20, 33.60, '2<small>Tote durch Feuerwerk</small>'],
+  ['t', 36.45, 39.55, 'Lübeck<small>14 Jahre alt, am 28. Dezember</small>'],
+  ['t', 39.95, 42.90, 'Unna<small>12 Jahre alt, am 29. Dezember</small>'],
+  ['t', 43.60, 44.95, '1 Böller =<br>100 Einsätze'],
+  ['n', 45.15, 47.00, '−12<i class="r">%</i><small>Feuerwehreinsätze gegenüber dem Vorjahr</small>'],
+  ['t', 47.65, 50.95, 'Verbieten?<small>Privates Feuerwerk an Silvester</small>'],
+  ['t', 51.45, 99, HOOK]];
+const SUB = [
+  [0.16, 2.48, 'Jeder dieser Böller steht für eine Einsatzkraft,'], [2.56, 4.36, 'die in der Silvesternacht verletzt wurde.'],
+  [4.95, 7.28, 'Bisher sind es mindestens 77:'], [7.36, 10.64, '28 in Berlin, 24 in Nordrhein-Westfalen,'], [10.72, 14.40, '13 in Hannover und je sechs in Hamburg und Leipzig.'],
+  [14.48, 17.76, '71 sind von der Polizei, fünf von der Feuerwehr,'], [17.80, 19.20, 'eine vom Rettungsdienst.'],
+  [19.36, 22.72, 'In Berlin rückt die Feuerwehr 1.611 Mal aus,'], [22.76, 25.36, 'das ist etwa alle 25 Sekunden.'], [25.40, 28.05, 'Die Polizei nimmt dort 409 Menschen fest.'],
+  [28.91, 30.93, 'Zwei Männer sterben durch Feuerwerk,'], [30.97, 33.50, 'einer in Niedersachsen, einer in Brandenburg.'],
+  [34.12, 36.45, 'Und schon vor Silvester trifft es die Jüngsten:'], [36.53, 39.55, 'In Lübeck verliert ein Vierzehnjähriger Teile seiner Hand.'], [39.73, 42.90, 'In Unna explodiert ein Böller in der Hand eines Zwölfjährigen.'],
+  [43.58, 45.42, 'Und trotzdem sagt die Berliner Feuerwehr:'], [45.74, 47.25, '„Das hat sich in Maßen gehalten.“'],
+  [47.64, 49.80, 'Sollte privates Feuerwerk verboten werden?'], [49.98, 52.24, 'Schreib es in die Kommentare, aber denk daran:']];
+const MV = 'Modell vereinfacht', ST = 'Stand 01.01.2027';
+const QUELLEN = [[0, `Quellen: Polizei, dpa · ${ST}, vorläufig · ${MV}`], [19.3, `Quelle: Berliner Feuerwehr, 19 bis 6 Uhr · ${MV}`], [25.4, `Quelle: Polizei Berlin · ${ST} · ${MV}`], [28.6, `Quelle: ZDFheute · ${ST}`], [34.0, 'Quelle: Tagesspiegel, 28.12.2026 · ' + MV], [39.7, 'Quelle: Rundblick Unna, 30.12.2026 · ' + MV],
+  [43.2, `Quelle: Tagesspiegel (dpa) · 1 Böller = 100 Einsätze · ${MV}`], [47.5, `Quellen: Polizei, dpa · ${ST}, vorläufig · ${MV}`]];
+const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN: [25.3, 27.5]}); window.setT = t => setOv(t);
+if (Q.get('bg')) { const b = document.getElementById('bg'); b.src = Q.get('bg'); b.style.display = 'block'; await b.decode() }
+await document.fonts.ready; setOv(+Q.get('t') || 0); fertig(1);
+</script></body></html>

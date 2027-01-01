@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Figuren für den Klinikflur ansehen (?n=pfleger,aerztin)</title><style>html,body{margin:0;background:#888}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const Q = new URLSearchParams(location.search), namen = Q.get('n').split(','), W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true}); r.setSize(W, H); r.shadowMap.enabled = true; r.toneMapping = THREE.NeutralToneMapping;
+const s = new THREE.Scene(); s.background = new THREE.Color('#b9bbb9'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .55; const cam = new THREE.PerspectiveCamera(+(Q.get('f') || 24), W / H, .1, 50); cam.up.set(0, 0, 1); const z = +(Q.get('z') || .9), d = +(Q.get('d') || 4.8); cam.position.set(0, -d, z + .1); cam.lookAt(0, 0, z);
+const l = new THREE.DirectionalLight('#fff2dd', 3); l.position.set(-3, -2, 4); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0005; Object.assign(l.shadow.camera, {left: -2, right: 2, top: 2, bottom: -2}); s.add(l);
+const X = []; for (const n of namen) for (const w of (Q.get('w') || '20,200').split(',')) X.push([n, +w]);
+for (const [i, [n, w]] of X.entries()) {const [j, b] = await Promise.all([fetch(n + '.json').then(a => a.json()), fetch(n + '.bin').then(a => a.arrayBuffer())]), g = new THREE.Group();
+  for (const t of j.teile) {const G = new THREE.BufferGeometry(); let o = t.ab; const f = k => {const a = new Float32Array(b, o, t.v * k); o += t.v * k * 4; return a;}; G.setAttribute('position', new THREE.BufferAttribute(f(3), 3)); G.setAttribute('normal', new THREE.BufferAttribute(f(3), 3)); f(3); if (t.ton) f(1); G.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, t.f * 3), 1));
+    const m = new THREE.Mesh(G, new THREE.MeshStandardMaterial({color: t.farbe, roughness: t.art === 'metall' ? .3 : t.art === 'haar' ? .5 : .8, metalness: t.art === 'metall' ? 1 : 0, side: t.art === 'haar' ? 2 : 0})); m.castShadow = m.receiveShadow = true; g.add(m);} g.rotation.z = w * Math.PI / 180; g.position.x = (i - (X.length - 1) / 2) * +(Q.get('b') || .85); s.add(g);}
+r.render(s, cam); window.ready = true;
+</script></body></html>

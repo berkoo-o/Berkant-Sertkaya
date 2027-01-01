@@ -1,0 +1,47 @@
+[
+ [
+  "hook",
+  "Silvester will dir deinen Resturlaub klauen.",
+  0.3
+ ],
+ [
+  "warnung_fehlt",
+  "Doch ohne klare Warnung vom Chef behältst du deinen gesetzlichen Urlaub in der Regel auch im neuen Jahr.",
+  0.5
+ ],
+ [
+  "drei_punkte",
+  "Klar ist die Warnung, wenn er deine Urlaubstage nennt, dich auffordert, sie zu nehmen, und sagt, dass sie sonst verfallen.",
+  0.5
+ ],
+ [
+  "suche",
+  "Durchsuch also heute noch deine Mails bis zurück zum Januar, denn auch eine Warnung von damals kann reichen.",
+  0.4
+ ],
+ [
+  "beweis",
+  "Du findest nichts? Dann muss im Streitfall dein Chef beweisen, dass er dich gewarnt hat.",
+  0.5
+ ],
+ [
+  "zaehlen",
+  "Zähl danach deine genommenen Tage: Bei einer Fünftagewoche sind die ersten zwanzig gesetzlich, über alles Weitere entscheidet dein Vertrag.",
+  0.5
+ ],
+ [
+  "sichern",
+  "Und fotografier deinen Urlaubsstand, damit du die offenen Tage belegen kannst.",
+  0.4
+ ],
+ [
+  "frage",
+  "Hat dein Chef dich dieses Jahr gewarnt, ja oder nein?",
+  0.7
+ ],
+ [
+  "loop",
+  "Und holt er die Warnung im neuen Jahr rechtzeitig nach, heißt es wieder:",
+  0
+ ]
+]

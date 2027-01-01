@@ -1,0 +1,645 @@
+{
+"take": 2,
+"words": [
+{
+"text": "[curious]",
+"start": 0.0,
+"end": 0.096
+},
+{
+"text": "In",
+"start": 0.133,
+"end": 0.16
+},
+{
+"text": "einer",
+"start": 0.267,
+"end": 0.48
+},
+{
+"text": "einzigen",
+"start": 0.56,
+"end": 1.04
+},
+{
+"text": "Nacht",
+"start": 1.12,
+"end": 1.44
+},
+{
+"text": "schießt",
+"start": 1.48,
+"end": 1.76
+},
+{
+"text": "Deutschland",
+"start": 1.8,
+"end": 2.24
+},
+{
+"text": "hundertzweiundneunzig",
+"start": 2.32,
+"end": 3.52
+},
+{
+"text": "Millionen",
+"start": 3.6,
+"end": 4.0
+},
+{
+"text": "Euro",
+"start": 4.16,
+"end": 4.4
+},
+{
+"text": "in",
+"start": 4.48,
+"end": 4.56
+},
+{
+"text": "den",
+"start": 4.64,
+"end": 4.72
+},
+{
+"text": "Himmel.",
+"start": 4.827,
+"end": 5.11
+},
+{
+"text": "[short",
+"start": 5.18,
+"end": 5.32
+},
+{
+"text": "pause]",
+"start": 5.39,
+"end": 5.53
+},
+{
+"text": "[explaining]",
+"start": 5.6,
+"end": 5.664
+},
+{
+"text": "So",
+"start": 5.68,
+"end": 5.76
+},
+{
+"text": "viel",
+"start": 5.84,
+"end": 6.0
+},
+{
+"text": "haben",
+"start": 6.08,
+"end": 6.24
+},
+{
+"text": "wir",
+"start": 6.293,
+"end": 6.4
+},
+{
+"text": "zum",
+"start": 6.453,
+"end": 6.56
+},
+{
+"text": "letzten",
+"start": 6.64,
+"end": 6.88
+},
+{
+"text": "Jahreswechsel",
+"start": 6.96,
+"end": 7.6
+},
+{
+"text": "für",
+"start": 7.72,
+"end": 7.84
+},
+{
+"text": "Böller",
+"start": 7.867,
+"end": 8.08
+},
+{
+"text": "und",
+"start": 8.16,
+"end": 8.24
+},
+{
+"text": "Raketen",
+"start": 8.28,
+"end": 8.72
+},
+{
+"text": "ausgegeben,",
+"start": 8.8,
+"end": 9.68
+},
+{
+"text": "sagt",
+"start": 9.72,
+"end": 9.92
+},
+{
+"text": "der",
+"start": 9.96,
+"end": 10.0
+},
+{
+"text": "Verband",
+"start": 10.08,
+"end": 10.4
+},
+{
+"text": "der",
+"start": 10.48,
+"end": 10.56
+},
+{
+"text": "pyrotechnischen",
+"start": 10.64,
+"end": 11.28
+},
+{
+"text": "Industrie.",
+"start": 11.36,
+"end": 12.16
+},
+{
+"text": "Das",
+"start": 12.48,
+"end": 12.64
+},
+{
+"text": "sind",
+"start": 12.693,
+"end": 12.8
+},
+{
+"text": "rund",
+"start": 12.84,
+"end": 13.04
+},
+{
+"text": "zwei",
+"start": 13.12,
+"end": 13.28
+},
+{
+"text": "Euro",
+"start": 13.36,
+"end": 13.68
+},
+{
+"text": "dreißig",
+"start": 13.76,
+"end": 14.08
+},
+{
+"text": "für",
+"start": 14.16,
+"end": 14.32
+},
+{
+"text": "jeden",
+"start": 14.4,
+"end": 14.64
+},
+{
+"text": "Menschen",
+"start": 14.68,
+"end": 14.96
+},
+{
+"text": "im",
+"start": 15.0,
+"end": 15.04
+},
+{
+"text": "Land,",
+"start": 15.12,
+"end": 15.6
+},
+{
+"text": "vom",
+"start": 15.68,
+"end": 15.84
+},
+{
+"text": "Baby",
+"start": 15.92,
+"end": 16.24
+},
+{
+"text": "bis",
+"start": 16.4,
+"end": 16.56
+},
+{
+"text": "zur",
+"start": 16.6,
+"end": 16.72
+},
+{
+"text": "Oma.",
+"start": 16.8,
+"end": 17.32
+},
+{
+"text": "[short",
+"start": 17.6,
+"end": 17.627
+},
+{
+"text": "pause]",
+"start": 17.64,
+"end": 17.667
+},
+{
+"text": "Ein",
+"start": 17.68,
+"end": 17.84
+},
+{
+"text": "Jahr",
+"start": 17.867,
+"end": 17.92
+},
+{
+"text": "davor",
+"start": 18.0,
+"end": 18.4
+},
+{
+"text": "waren",
+"start": 18.48,
+"end": 18.72
+},
+{
+"text": "es",
+"start": 18.8,
+"end": 18.88
+},
+{
+"text": "sogar",
+"start": 18.933,
+"end": 19.12
+},
+{
+"text": "hundertsiebenundneunzig",
+"start": 19.2,
+"end": 20.24
+},
+{
+"text": "Millionen,",
+"start": 20.32,
+"end": 21.04
+},
+{
+"text": "so",
+"start": 21.12,
+"end": 21.28
+},
+{
+"text": "viel",
+"start": 21.32,
+"end": 21.44
+},
+{
+"text": "wie",
+"start": 21.52,
+"end": 21.6
+},
+{
+"text": "noch",
+"start": 21.72,
+"end": 21.84
+},
+{
+"text": "nie.",
+"start": 21.92,
+"end": 22.64
+},
+{
+"text": "Und",
+"start": 22.68,
+"end": 22.72
+},
+{
+"text": "die",
+"start": 22.8,
+"end": 22.88
+},
+{
+"text": "Raketen,",
+"start": 22.96,
+"end": 23.413
+},
+{
+"text": "die",
+"start": 23.467,
+"end": 23.52
+},
+{
+"text": "Deutschland",
+"start": 23.56,
+"end": 23.92
+},
+{
+"text": "einführt,",
+"start": 24.0,
+"end": 24.64
+},
+{
+"text": "kommen",
+"start": 24.76,
+"end": 24.88
+},
+{
+"text": "fast",
+"start": 25.04,
+"end": 25.2
+},
+{
+"text": "alle",
+"start": 25.32,
+"end": 25.44
+},
+{
+"text": "aus",
+"start": 25.52,
+"end": 25.6
+},
+{
+"text": "China.",
+"start": 25.68,
+"end": 26.027
+},
+{
+"text": "[short",
+"start": 26.053,
+"end": 26.24
+},
+{
+"text": "pause]",
+"start": 26.4,
+"end": 26.613
+},
+{
+"text": "Mit",
+"start": 26.667,
+"end": 26.72
+},
+{
+"text": "dem",
+"start": 26.76,
+"end": 26.8
+},
+{
+"text": "Geld",
+"start": 26.88,
+"end": 27.12
+},
+{
+"text": "gehen",
+"start": 27.2,
+"end": 27.44
+},
+{
+"text": "übrigens",
+"start": 27.52,
+"end": 27.84
+},
+{
+"text": "auch",
+"start": 27.92,
+"end": 28.08
+},
+{
+"text": "rund",
+"start": 28.16,
+"end": 28.32
+},
+{
+"text": "zweitausend",
+"start": 28.4,
+"end": 28.96
+},
+{
+"text": "Tonnen",
+"start": 29.04,
+"end": 29.28
+},
+{
+"text": "Feinstaub",
+"start": 29.44,
+"end": 29.92
+},
+{
+"text": "in",
+"start": 29.96,
+"end": 30.0
+},
+{
+"text": "die",
+"start": 30.08,
+"end": 30.12
+},
+{
+"text": "Luft,",
+"start": 30.16,
+"end": 30.72
+},
+{
+"text": "das",
+"start": 30.8,
+"end": 30.88
+},
+{
+"text": "meiste",
+"start": 30.96,
+"end": 31.2
+},
+{
+"text": "davon",
+"start": 31.28,
+"end": 31.6
+},
+{
+"text": "in",
+"start": 31.64,
+"end": 31.68
+},
+{
+"text": "der",
+"start": 31.76,
+"end": 31.8
+},
+{
+"text": "Silvesternacht.",
+"start": 31.84,
+"end": 32.587
+},
+{
+"text": "[short",
+"start": 32.613,
+"end": 32.88
+},
+{
+"text": "pause]",
+"start": 32.933,
+"end": 33.04
+},
+{
+"text": "In",
+"start": 33.12,
+"end": 33.2
+},
+{
+"text": "einer",
+"start": 33.28,
+"end": 33.44
+},
+{
+"text": "neuen",
+"start": 33.48,
+"end": 33.68
+},
+{
+"text": "Umfrage",
+"start": 33.76,
+"end": 34.24
+},
+{
+"text": "sind",
+"start": 34.32,
+"end": 34.48
+},
+{
+"text": "neunundsechzig",
+"start": 34.56,
+"end": 35.12
+},
+{
+"text": "Prozent",
+"start": 35.28,
+"end": 35.68
+},
+{
+"text": "für",
+"start": 35.76,
+"end": 35.84
+},
+{
+"text": "ein",
+"start": 35.92,
+"end": 36.0
+},
+{
+"text": "Böllerverbot",
+"start": 36.08,
+"end": 36.72
+},
+{
+"text": "für",
+"start": 36.8,
+"end": 36.88
+},
+{
+"text": "Privatleute.",
+"start": 36.96,
+"end": 37.8
+},
+{
+"text": "[curious]",
+"start": 38.0,
+"end": 38.096
+},
+{
+"text": "Und",
+"start": 38.128,
+"end": 38.16
+},
+{
+"text": "du?",
+"start": 38.28,
+"end": 38.6
+},
+{
+"text": "Bist",
+"start": 38.8,
+"end": 38.96
+},
+{
+"text": "du",
+"start": 39.04,
+"end": 39.12
+},
+{
+"text": "für",
+"start": 39.2,
+"end": 39.36
+},
+{
+"text": "kontrolliertes",
+"start": 39.44,
+"end": 40.0
+},
+{
+"text": "Böllern",
+"start": 40.08,
+"end": 40.32
+},
+{
+"text": "an",
+"start": 40.4,
+"end": 40.48
+},
+{
+"text": "festen",
+"start": 40.56,
+"end": 40.84
+},
+{
+"text": "Plätzen,",
+"start": 40.88,
+"end": 41.6
+},
+{
+"text": "oder",
+"start": 41.72,
+"end": 41.84
+},
+{
+"text": "soll",
+"start": 41.92,
+"end": 42.08
+},
+{
+"text": "jeder",
+"start": 42.12,
+"end": 42.32
+},
+{
+"text": "selbst",
+"start": 42.4,
+"end": 42.64
+},
+{
+"text": "zünden",
+"start": 42.72,
+"end": 42.96
+},
+{
+"text": "dürfen?",
+"start": 43.04,
+"end": 43.6
+}
+]
+}

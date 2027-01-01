@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf8><body><script>
+window.AAN=2;
+window.PARAM=t=>[1];
+window.MOTIV=`
+float gM,gu;
+float map(vec3 p){
+  float r=length(p); float th=acos(clamp(p.y/max(r,1e-4),-1.,1.)),ph=atan(p.z,p.x)/(2.*PI);
+  float N=3.2; float u=th/PI*N-ph; // Bandnummer
+  float k=round(u); float f=u-k; float tt=(k+ph)/N; // 0..1 entlang
+  gu=tt;
+  float w=.5*PI/N*r;                 // halber Abstand
+  float gap=.30;                     // Luecke
+  float s=abs(f)*2.*w-w*(1.-gap);
+  s=max(s,(tt-1.02)*3.);s=max(s,(-.02-tt)*3.);
+  float sh=abs(r-.93)-.07;
+  float d=smax(s*.8,sh,.10);
+  gM=0.; float c=r-.52; if(c<d){d=c;gM=1.;}
+  return d*.8;
+}
+vec3 nor(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+float shadow(vec3 o,vec3 d,float m){float s=1.,t=.02;for(int i=0;i<40;i++){float h=map(o+d*t);s=min(s,7.*h/t);t+=clamp(h,.015,.15);if(s<.005||t>m)break;}s=clamp(s,0.,1.);return s*s*(3.-2.*s);}
+float ao(vec3 p,vec3 n){float a=0.,s=1.;for(int i=1;i<=5;i++){float h=.05*float(i);a+=(h-map(p+n*h))*s;s*=.75;}return clamp(1.-1.8*a,0.,1.);}
+vec3 bg(vec2 q){return mix(hex(0xFFE9DC),hex(0xFFB9B0),length(q)*.8);}
+vec3 pixel(vec2 q){
+  q/=.80; vec3 ro=vec3(q,4.),rd=vec3(0,0,-1);
+  float a=.5,b=.35; mat3 X=mat3(1,0,0,0,cos(a),sin(a),0,-sin(a),cos(a)),Z=mat3(cos(b),sin(b),0,-sin(b),cos(b),0,0,0,1);
+  mat3 M=X*Z;ro=M*ro;rd=M*rd;
+  vec3 col=bg(q*.82);float t=2.8;bool hit=false;
+  for(int i=0;i<150;i++){vec3 p=ro+rd*t;float h=map(p);if(h<.0008){hit=true;break;}t+=h*.7;if(t>5.4)break;}
+  if(!hit)return col;
+  vec3 p=ro+rd*t;map(p);float m=gM,u=gu;vec3 n=nor(p),v=-rd;
+  vec3 L=M*normalize(vec3(-.55,.85,.75));
+  float dif=max(dot(n,L),0.),sh=dif>0.?shadow(p+n*.01,L,2.):0.,o=ao(p,n);
+  vec3 c=mix(hex(0xFF7A2B),hex(0xE01E2B),smoothstep(0.1,.45,u));c=mix(c,hex(0xC51AA0),smoothstep(.5,.75,u));c=mix(c,hex(0x5A1BD0),smoothstep(.75,1.,u));
+  if(dot(n,p)<0.)c=mix(c,hex(0xFFB03A),.8);
+  if(m>.5)c=hex(0xFFD24A);
+  vec3 k=c*(.45*o+.95*dif*sh);if(m>.5)k+=c*.5;
+  float f=pow(1.-max(dot(n,v),0.),3.);k+=hex(0xFF9AD0)*f*.4*o;
+  vec3 hh=normalize(L+v);k+=vec3(1,.9,.85)*pow(max(dot(n,hh),0.),50.)*.35*sh;
+  return k;
+}`;
+</script><script src=lib.js></script>

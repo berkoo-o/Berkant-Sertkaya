@@ -1,0 +1,782 @@
+[
+{
+"text": "Was",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "wäre,",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "wenn",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "nur",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "Männer",
+"start": 1.32,
+"end": 1.6
+},
+{
+"text": "ab",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "fünfundvierzig",
+"start": 1.88,
+"end": 2.48
+},
+{
+"text": "gewählt",
+"start": 2.56,
+"end": 2.96
+},
+{
+"text": "hätten?",
+"start": 2.987,
+"end": 3.28
+},
+{
+"text": "Das",
+"start": 3.813,
+"end": 3.84
+},
+{
+"text": "ist",
+"start": 3.92,
+"end": 4.0
+},
+{
+"text": "keine",
+"start": 4.04,
+"end": 4.24
+},
+{
+"text": "Umfrage.",
+"start": 4.36,
+"end": 5.12
+},
+{
+"text": "Die",
+"start": 5.2,
+"end": 5.28
+},
+{
+"text": "Antwort",
+"start": 5.36,
+"end": 5.68
+},
+{
+"text": "steckt",
+"start": 5.72,
+"end": 5.92
+},
+{
+"text": "in",
+"start": 6.0,
+"end": 6.08
+},
+{
+"text": "echten",
+"start": 6.16,
+"end": 6.48
+},
+{
+"text": "Stimmzetteln",
+"start": 6.56,
+"end": 7.12
+},
+{
+"text": "der",
+"start": 7.2,
+"end": 7.28
+},
+{
+"text": "Bundestagswahl",
+"start": 7.333,
+"end": 8.0
+},
+{
+"text": "zweitausendfünfundzwanzig.",
+"start": 8.08,
+"end": 9.68
+},
+{
+"text": "Die",
+"start": 9.72,
+"end": 9.76
+},
+{
+"text": "Union",
+"start": 9.84,
+"end": 10.16
+},
+{
+"text": "käme",
+"start": 10.24,
+"end": 10.48
+},
+{
+"text": "auf",
+"start": 10.56,
+"end": 10.64
+},
+{
+"text": "vierunddreißig",
+"start": 10.72,
+"end": 11.28
+},
+{
+"text": "Prozent,",
+"start": 11.36,
+"end": 12.0
+},
+{
+"text": "die",
+"start": 12.04,
+"end": 12.08
+},
+{
+"text": "AfD",
+"start": 12.16,
+"end": 12.64
+},
+{
+"text": "auf",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "dreiundzwanzig",
+"start": 12.88,
+"end": 13.52
+},
+{
+"text": "und",
+"start": 13.92,
+"end": 14.0
+},
+{
+"text": "die",
+"start": 14.04,
+"end": 14.08
+},
+{
+"text": "SPD",
+"start": 14.16,
+"end": 14.64
+},
+{
+"text": "auf",
+"start": 14.72,
+"end": 14.88
+},
+{
+"text": "siebzehn.",
+"start": 14.96,
+"end": 15.76
+},
+{
+"text": "Linke,",
+"start": 15.84,
+"end": 16.32
+},
+{
+"text": "FDP",
+"start": 16.4,
+"end": 16.88
+},
+{
+"text": "und",
+"start": 16.96,
+"end": 17.04
+},
+{
+"text": "BSW",
+"start": 17.12,
+"end": 17.6
+},
+{
+"text": "blieben",
+"start": 17.76,
+"end": 18.08
+},
+{
+"text": "unter",
+"start": 18.24,
+"end": 18.4
+},
+{
+"text": "fünf",
+"start": 18.48,
+"end": 18.64
+},
+{
+"text": "Prozent.",
+"start": 18.72,
+"end": 19.6
+},
+{
+"text": "Und",
+"start": 19.68,
+"end": 19.92
+},
+{
+"text": "wer",
+"start": 20.08,
+"end": 20.24
+},
+{
+"text": "lag",
+"start": 20.32,
+"end": 20.48
+},
+{
+"text": "bei",
+"start": 20.56,
+"end": 20.64
+},
+{
+"text": "Männern",
+"start": 20.72,
+"end": 21.04
+},
+{
+"text": "unter",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "fünfundvierzig",
+"start": 21.44,
+"end": 22.0
+},
+{
+"text": "vorn?",
+"start": 22.16,
+"end": 22.88
+},
+{
+"text": "Dort",
+"start": 22.96,
+"end": 23.12
+},
+{
+"text": "führte",
+"start": 23.2,
+"end": 23.44
+},
+{
+"text": "die",
+"start": 23.52,
+"end": 23.6
+},
+{
+"text": "AfD,",
+"start": 23.64,
+"end": 24.4
+},
+{
+"text": "mit",
+"start": 24.52,
+"end": 24.64
+},
+{
+"text": "achtundzwanzig",
+"start": 24.76,
+"end": 25.28
+},
+{
+"text": "Prozent.",
+"start": 25.36,
+"end": 26.16
+},
+{
+"text": "Bei",
+"start": 26.24,
+"end": 26.32
+},
+{
+"text": "Frauen",
+"start": 26.4,
+"end": 26.72
+},
+{
+"text": "in",
+"start": 26.76,
+"end": 26.8
+},
+{
+"text": "diesem",
+"start": 26.853,
+"end": 27.04
+},
+{
+"text": "Alter",
+"start": 27.12,
+"end": 27.44
+},
+{
+"text": "lag",
+"start": 27.52,
+"end": 27.6
+},
+{
+"text": "die",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "Linke",
+"start": 27.88,
+"end": 28.16
+},
+{
+"text": "knapp",
+"start": 28.2,
+"end": 28.48
+},
+{
+"text": "vorn,",
+"start": 28.56,
+"end": 28.88
+},
+{
+"text": "mit",
+"start": 28.96,
+"end": 29.04
+},
+{
+"text": "neunzehn",
+"start": 29.12,
+"end": 29.467
+},
+{
+"text": "Prozent.",
+"start": 29.52,
+"end": 30.24
+},
+{
+"text": "Und",
+"start": 30.32,
+"end": 30.4
+},
+{
+"text": "bei",
+"start": 30.48,
+"end": 30.56
+},
+{
+"text": "Frauen",
+"start": 30.64,
+"end": 30.88
+},
+{
+"text": "ab",
+"start": 30.96,
+"end": 31.04
+},
+{
+"text": "fünfundvierzig",
+"start": 31.12,
+"end": 31.76
+},
+{
+"text": "wieder",
+"start": 32.0,
+"end": 32.24
+},
+{
+"text": "die",
+"start": 32.32,
+"end": 32.4
+},
+{
+"text": "Union.",
+"start": 32.6,
+"end": 33.2
+},
+{
+"text": "Vier",
+"start": 33.253,
+"end": 33.36
+},
+{
+"text": "Gruppen",
+"start": 33.44,
+"end": 33.76
+},
+{
+"text": "ergeben",
+"start": 33.84,
+"end": 34.16
+},
+{
+"text": "also",
+"start": 34.24,
+"end": 34.48
+},
+{
+"text": "drei",
+"start": 34.56,
+"end": 34.72
+},
+{
+"text": "verschiedene",
+"start": 34.8,
+"end": 35.36
+},
+{
+"text": "Sieger.",
+"start": 35.44,
+"end": 36.16
+},
+{
+"text": "Am",
+"start": 36.293,
+"end": 36.32
+},
+{
+"text": "meisten",
+"start": 36.4,
+"end": 36.72
+},
+{
+"text": "überraschen",
+"start": 36.8,
+"end": 37.28
+},
+{
+"text": "aber",
+"start": 37.36,
+"end": 37.44
+},
+{
+"text": "die",
+"start": 37.52,
+"end": 37.6
+},
+{
+"text": "Männer",
+"start": 37.64,
+"end": 37.84
+},
+{
+"text": "ab",
+"start": 37.92,
+"end": 38.0
+},
+{
+"text": "fünfundvierzig",
+"start": 38.08,
+"end": 38.64
+},
+{
+"text": "selbst.",
+"start": 38.8,
+"end": 39.52
+},
+{
+"text": "Bis",
+"start": 39.589,
+"end": 39.68
+},
+{
+"text": "neunundfünfzig",
+"start": 39.76,
+"end": 40.48
+},
+{
+"text": "lagen",
+"start": 40.64,
+"end": 40.88
+},
+{
+"text": "AfD",
+"start": 40.96,
+"end": 41.44
+},
+{
+"text": "und",
+"start": 41.52,
+"end": 41.6
+},
+{
+"text": "Union",
+"start": 41.68,
+"end": 42.08
+},
+{
+"text": "fast",
+"start": 42.16,
+"end": 42.4
+},
+{
+"text": "gleichauf,",
+"start": 42.48,
+"end": 43.2
+},
+{
+"text": "beide",
+"start": 43.24,
+"end": 43.44
+},
+{
+"text": "bei",
+"start": 43.52,
+"end": 43.6
+},
+{
+"text": "rund",
+"start": 43.68,
+"end": 43.84
+},
+{
+"text": "dreißig",
+"start": 43.92,
+"end": 44.24
+},
+{
+"text": "Prozent.",
+"start": 44.32,
+"end": 45.04
+},
+{
+"text": "Ab",
+"start": 45.16,
+"end": 45.28
+},
+{
+"text": "siebzig",
+"start": 45.32,
+"end": 45.76
+},
+{
+"text": "führte",
+"start": 45.92,
+"end": 46.16
+},
+{
+"text": "die",
+"start": 46.2,
+"end": 46.24
+},
+{
+"text": "Union",
+"start": 46.32,
+"end": 46.64
+},
+{
+"text": "dagegen",
+"start": 46.72,
+"end": 47.04
+},
+{
+"text": "mit",
+"start": 47.12,
+"end": 47.28
+},
+{
+"text": "einundvierzig",
+"start": 47.36,
+"end": 48.0
+},
+{
+"text": "zu",
+"start": 48.08,
+"end": 48.24
+},
+{
+"text": "vierzehn.",
+"start": 48.32,
+"end": 49.04
+},
+{
+"text": "Und",
+"start": 49.12,
+"end": 49.2
+},
+{
+"text": "fast",
+"start": 49.36,
+"end": 49.52
+},
+{
+"text": "zwei",
+"start": 49.6,
+"end": 49.76
+},
+{
+"text": "von",
+"start": 49.92,
+"end": 50.08
+},
+{
+"text": "drei",
+"start": 50.12,
+"end": 50.32
+},
+{
+"text": "Stimmen",
+"start": 50.4,
+"end": 50.72
+},
+{
+"text": "kamen",
+"start": 50.8,
+"end": 51.04
+},
+{
+"text": "von",
+"start": 51.12,
+"end": 51.28
+},
+{
+"text": "Menschen",
+"start": 51.32,
+"end": 51.68
+},
+{
+"text": "ab",
+"start": 51.76,
+"end": 51.92
+},
+{
+"text": "fünfundvierzig.",
+"start": 52.0,
+"end": 53.2
+},
+{
+"text": "Hat",
+"start": 53.333,
+"end": 53.36
+},
+{
+"text": "deine",
+"start": 53.44,
+"end": 53.6
+},
+{
+"text": "Gruppe",
+"start": 53.68,
+"end": 53.92
+},
+{
+"text": "so",
+"start": 54.0,
+"end": 54.08
+},
+{
+"text": "gewählt",
+"start": 54.16,
+"end": 54.4
+},
+{
+"text": "wie",
+"start": 54.48,
+"end": 54.56
+},
+{
+"text": "du?",
+"start": 54.64,
+"end": 54.853
+},
+{
+"text": "Und",
+"start": 55.493,
+"end": 55.52
+},
+{
+"text": "beim",
+"start": 55.56,
+"end": 55.68
+},
+{
+"text": "nächsten",
+"start": 55.733,
+"end": 55.92
+},
+{
+"text": "Familienessen",
+"start": 56.0,
+"end": 56.72
+},
+{
+"text": "kannst",
+"start": 56.8,
+"end": 56.96
+},
+{
+"text": "du",
+"start": 57.0,
+"end": 57.04
+},
+{
+"text": "ja",
+"start": 57.12,
+"end": 57.2
+},
+{
+"text": "mal",
+"start": 57.28,
+"end": 57.36
+},
+{
+"text": "fragen:",
+"start": 57.4,
+"end": 57.96
+},
+{
+"text": "Was",
+"start": 58.16,
+"end": 58.4
+},
+{
+"text": "wäre,",
+"start": 58.48,
+"end": 58.8
+},
+{
+"text": "wenn",
+"start": 58.84,
+"end": 58.96
+},
+{
+"text": "nur",
+"start": 59.04,
+"end": 59.2
+},
+{
+"text": "Männer",
+"start": 59.28,
+"end": 59.6
+},
+{
+"text": "ab",
+"start": 59.68,
+"end": 59.76
+},
+{
+"text": "fünfundvierzig",
+"start": 59.84,
+"end": 60.4
+},
+{
+"text": "gewählt",
+"start": 60.56,
+"end": 60.88
+},
+{
+"text": "hätten?",
+"start": 60.933,
+"end": 61.44
+}
+]

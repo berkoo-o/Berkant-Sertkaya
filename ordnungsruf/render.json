@@ -1,0 +1,27 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 45,
+  "jobs": [
+    {
+      "name": "Ordnungsruf_im_Bundestag",
+      "query": "?fps=45&ss=2",
+      "frames": 4332,
+      "audio": [
+        {
+          "file": "mix_ordnungsruf_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "mix_ordnungsruf_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "Ordnungsruf im Bundestag, Fassung 3 (ganze Stimme neu in einem Stück, ruhiger Einstieg, 96,3 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

@@ -1,0 +1,927 @@
+{
+"laenge": 78.54,
+"bilder": 3927,
+"fps": 50,
+"woerter": [
+{
+"text": "Wohnst",
+"start": 0.04,
+"end": 0.28
+},
+{
+"text": "du",
+"start": 0.36,
+"end": 0.44
+},
+{
+"text": "in",
+"start": 0.56,
+"end": 0.68
+},
+{
+"text": "einem",
+"start": 0.72,
+"end": 1.0
+},
+{
+"text": "dieser",
+"start": 1.053,
+"end": 1.24
+},
+{
+"text": "fünf",
+"start": 1.32,
+"end": 1.48
+},
+{
+"text": "Länder?",
+"start": 1.56,
+"end": 2.12
+},
+{
+"text": "Dann",
+"start": 2.694,
+"end": 2.74
+},
+{
+"text": "wählst",
+"start": 2.78,
+"end": 2.98
+},
+{
+"text": "du",
+"start": 3.06,
+"end": 3.14
+},
+{
+"text": "zweitausendsiebenundzwanzig",
+"start": 3.22,
+"end": 4.34
+},
+{
+"text": "neu.",
+"start": 4.5,
+"end": 4.94
+},
+{
+"text": "Und",
+"start": 5.14,
+"end": 5.22
+},
+{
+"text": "in",
+"start": 5.3,
+"end": 5.46
+},
+{
+"text": "einem",
+"start": 5.5,
+"end": 5.7
+},
+{
+"text": "davon",
+"start": 5.78,
+"end": 6.1
+},
+{
+"text": "liegt",
+"start": 6.18,
+"end": 6.34
+},
+{
+"text": "inzwischen",
+"start": 6.42,
+"end": 6.82
+},
+{
+"text": "die",
+"start": 6.9,
+"end": 6.98
+},
+{
+"text": "Partei",
+"start": 7.06,
+"end": 7.38
+},
+{
+"text": "hinten,",
+"start": 7.46,
+"end": 8.02
+},
+{
+"text": "die",
+"start": 8.1,
+"end": 8.18
+},
+{
+"text": "dort",
+"start": 8.233,
+"end": 8.34
+},
+{
+"text": "seit",
+"start": 8.38,
+"end": 8.58
+},
+{
+"text": "über",
+"start": 8.66,
+"end": 8.9
+},
+{
+"text": "achtzig",
+"start": 9.06,
+"end": 9.38
+},
+{
+"text": "Jahren",
+"start": 9.46,
+"end": 9.78
+},
+{
+"text": "regiert.",
+"start": 9.9,
+"end": 10.82
+},
+{
+"text": "Hier",
+"start": 10.9,
+"end": 10.98
+},
+{
+"text": "ist",
+"start": 11.06,
+"end": 11.14
+},
+{
+"text": "das",
+"start": 11.22,
+"end": 11.3
+},
+{
+"text": "Superwahljahr",
+"start": 11.38,
+"end": 12.1
+},
+{
+"text": "als",
+"start": 12.18,
+"end": 12.26
+},
+{
+"text": "Rangliste,",
+"start": 12.34,
+"end": 13.14
+},
+{
+"text": "von",
+"start": 13.22,
+"end": 13.38
+},
+{
+"text": "deutlich",
+"start": 13.46,
+"end": 13.86
+},
+{
+"text": "bis",
+"start": 14.1,
+"end": 14.26
+},
+{
+"text": "hauchdünn.",
+"start": 14.34,
+"end": 15.1
+},
+{
+"text": "Platz",
+"start": 15.38,
+"end": 15.62
+},
+{
+"text": "fünf:",
+"start": 15.7,
+"end": 16.34
+},
+{
+"text": "Schleswig-Holstein,",
+"start": 16.38,
+"end": 17.54
+},
+{
+"text": "am",
+"start": 17.62,
+"end": 17.7
+},
+{
+"text": "achtzehnten",
+"start": 17.78,
+"end": 18.18
+},
+{
+"text": "April.",
+"start": 18.26,
+"end": 18.9
+},
+{
+"text": "Die",
+"start": 19.14,
+"end": 19.22
+},
+{
+"text": "CDU",
+"start": 19.3,
+"end": 19.7
+},
+{
+"text": "von",
+"start": 19.78,
+"end": 19.94
+},
+{
+"text": "Daniel",
+"start": 20.02,
+"end": 20.26
+},
+{
+"text": "Günther",
+"start": 20.34,
+"end": 20.74
+},
+{
+"text": "liegt",
+"start": 20.78,
+"end": 20.98
+},
+{
+"text": "in",
+"start": 21.02,
+"end": 21.06
+},
+{
+"text": "der",
+"start": 21.1,
+"end": 21.14
+},
+{
+"text": "Umfrage",
+"start": 21.22,
+"end": 21.62
+},
+{
+"text": "vierzehn",
+"start": 21.78,
+"end": 22.18
+},
+{
+"text": "Punkte",
+"start": 22.26,
+"end": 22.5
+},
+{
+"text": "vorn.",
+"start": 22.58,
+"end": 23.18
+},
+{
+"text": "Platz",
+"start": 23.46,
+"end": 23.7
+},
+{
+"text": "vier:",
+"start": 23.78,
+"end": 24.34
+},
+{
+"text": "Nordrhein-Westfalen,",
+"start": 24.42,
+"end": 25.54
+},
+{
+"text": "am",
+"start": 25.62,
+"end": 25.7
+},
+{
+"text": "fünfundzwanzigsten",
+"start": 25.78,
+"end": 26.5
+},
+{
+"text": "April.",
+"start": 26.58,
+"end": 27.18
+},
+{
+"text": "Die",
+"start": 27.38,
+"end": 27.54
+},
+{
+"text": "CDU",
+"start": 27.62,
+"end": 27.94
+},
+{
+"text": "von",
+"start": 28.02,
+"end": 28.18
+},
+{
+"text": "Hendrik",
+"start": 28.22,
+"end": 28.5
+},
+{
+"text": "Wüst",
+"start": 28.58,
+"end": 28.9
+},
+{
+"text": "hat",
+"start": 29.02,
+"end": 29.14
+},
+{
+"text": "zwölf",
+"start": 29.22,
+"end": 29.46
+},
+{
+"text": "Punkte",
+"start": 29.54,
+"end": 29.78
+},
+{
+"text": "Vorsprung",
+"start": 29.86,
+"end": 30.34
+},
+{
+"text": "vor",
+"start": 30.42,
+"end": 30.5
+},
+{
+"text": "der",
+"start": 30.54,
+"end": 30.58
+},
+{
+"text": "AfD.",
+"start": 30.66,
+"end": 31.42
+},
+{
+"text": "Platz",
+"start": 31.7,
+"end": 31.94
+},
+{
+"text": "drei:",
+"start": 32.02,
+"end": 32.58
+},
+{
+"text": "das",
+"start": 32.66,
+"end": 32.82
+},
+{
+"text": "Saarland,",
+"start": 32.9,
+"end": 33.7
+},
+{
+"text": "ebenfalls",
+"start": 33.74,
+"end": 34.18
+},
+{
+"text": "am",
+"start": 34.22,
+"end": 34.26
+},
+{
+"text": "achtzehnten",
+"start": 34.34,
+"end": 34.66
+},
+{
+"text": "April.",
+"start": 34.74,
+"end": 35.34
+},
+{
+"text": "Die",
+"start": 35.54,
+"end": 35.62
+},
+{
+"text": "SPD",
+"start": 35.7,
+"end": 36.1
+},
+{
+"text": "von",
+"start": 36.18,
+"end": 36.34
+},
+{
+"text": "Anke",
+"start": 36.42,
+"end": 36.58
+},
+{
+"text": "Rehlinger",
+"start": 36.66,
+"end": 37.14
+},
+{
+"text": "liegt",
+"start": 37.18,
+"end": 37.46
+},
+{
+"text": "auch",
+"start": 37.5,
+"end": 37.62
+},
+{
+"text": "zwölf",
+"start": 37.7,
+"end": 37.94
+},
+{
+"text": "Punkte",
+"start": 38.02,
+"end": 38.26
+},
+{
+"text": "vorn.",
+"start": 38.34,
+"end": 38.86
+},
+{
+"text": "Aber",
+"start": 39.06,
+"end": 39.22
+},
+{
+"text": "allein",
+"start": 39.34,
+"end": 39.54
+},
+{
+"text": "regieren",
+"start": 39.62,
+"end": 40.02
+},
+{
+"text": "könnte",
+"start": 40.1,
+"end": 40.34
+},
+{
+"text": "sie",
+"start": 40.42,
+"end": 40.5
+},
+{
+"text": "nicht",
+"start": 40.58,
+"end": 40.74
+},
+{
+"text": "mehr.",
+"start": 40.78,
+"end": 41.22
+},
+{
+"text": "Platz",
+"start": 41.46,
+"end": 41.7
+},
+{
+"text": "zwei:",
+"start": 41.86,
+"end": 42.5
+},
+{
+"text": "Niedersachsen,",
+"start": 42.54,
+"end": 43.38
+},
+{
+"text": "am",
+"start": 43.46,
+"end": 43.54
+},
+{
+"text": "sechsundzwanzigsten",
+"start": 43.62,
+"end": 44.34
+},
+{
+"text": "September.",
+"start": 44.42,
+"end": 45.18
+},
+{
+"text": "Die",
+"start": 45.38,
+"end": 45.46
+},
+{
+"text": "SPD",
+"start": 45.54,
+"end": 45.94
+},
+{
+"text": "von",
+"start": 46.02,
+"end": 46.1
+},
+{
+"text": "Olaf",
+"start": 46.18,
+"end": 46.42
+},
+{
+"text": "Lies",
+"start": 46.5,
+"end": 46.82
+},
+{
+"text": "hat",
+"start": 46.9,
+"end": 46.98
+},
+{
+"text": "nur",
+"start": 47.007,
+"end": 47.06
+},
+{
+"text": "noch",
+"start": 47.14,
+"end": 47.22
+},
+{
+"text": "sechs",
+"start": 47.3,
+"end": 47.46
+},
+{
+"text": "Punkte",
+"start": 47.62,
+"end": 47.86
+},
+{
+"text": "Vorsprung.",
+"start": 47.94,
+"end": 48.62
+},
+{
+"text": "Und",
+"start": 49.012,
+"end": 49.06
+},
+{
+"text": "Platz",
+"start": 49.14,
+"end": 49.38
+},
+{
+"text": "eins?",
+"start": 49.46,
+"end": 49.82
+},
+{
+"text": "Bremen,",
+"start": 50.58,
+"end": 51.22
+},
+{
+"text": "das",
+"start": 51.3,
+"end": 51.38
+},
+{
+"text": "kleinste",
+"start": 51.46,
+"end": 51.86
+},
+{
+"text": "Land,",
+"start": 51.94,
+"end": 52.42
+},
+{
+"text": "am",
+"start": 52.5,
+"end": 52.58
+},
+{
+"text": "dreißigsten",
+"start": 52.66,
+"end": 53.14
+},
+{
+"text": "Mai.",
+"start": 53.22,
+"end": 53.86
+},
+{
+"text": "Hier",
+"start": 53.94,
+"end": 54.02
+},
+{
+"text": "regiert",
+"start": 54.1,
+"end": 54.42
+},
+{
+"text": "die",
+"start": 54.46,
+"end": 54.5
+},
+{
+"text": "SPD",
+"start": 54.58,
+"end": 54.98
+},
+{
+"text": "seit",
+"start": 55.02,
+"end": 55.22
+},
+{
+"text": "neunzehnhundertfünfundvierzig.",
+"start": 55.3,
+"end": 57.22
+},
+{
+"text": "In",
+"start": 57.26,
+"end": 57.3
+},
+{
+"text": "der",
+"start": 57.38,
+"end": 57.42
+},
+{
+"text": "letzten",
+"start": 57.46,
+"end": 57.78
+},
+{
+"text": "Umfrage",
+"start": 57.86,
+"end": 58.26
+},
+{
+"text": "liegt",
+"start": 58.34,
+"end": 58.5
+},
+{
+"text": "die",
+"start": 58.58,
+"end": 58.66
+},
+{
+"text": "CDU",
+"start": 58.74,
+"end": 59.06
+},
+{
+"text": "einen",
+"start": 59.3,
+"end": 59.54
+},
+{
+"text": "Punkt",
+"start": 59.62,
+"end": 59.86
+},
+{
+"text": "vorn.",
+"start": 59.94,
+"end": 60.42
+},
+{
+"text": "Du",
+"start": 60.724,
+"end": 60.74
+},
+{
+"text": "wohnst",
+"start": 60.82,
+"end": 61.06
+},
+{
+"text": "woanders?",
+"start": 61.14,
+"end": 61.82
+},
+{
+"text": "Dann",
+"start": 62.02,
+"end": 62.18
+},
+{
+"text": "betrifft",
+"start": 62.26,
+"end": 62.58
+},
+{
+"text": "es",
+"start": 62.62,
+"end": 62.66
+},
+{
+"text": "dich",
+"start": 62.7,
+"end": 62.82
+},
+{
+"text": "trotzdem:",
+"start": 62.9,
+"end": 63.7
+},
+{
+"text": "Diese",
+"start": 63.82,
+"end": 63.94
+},
+{
+"text": "fünf",
+"start": 64.02,
+"end": 64.26
+},
+{
+"text": "Länder",
+"start": 64.367,
+"end": 64.58
+},
+{
+"text": "haben",
+"start": 64.66,
+"end": 64.9
+},
+{
+"text": "fast",
+"start": 65.06,
+"end": 65.22
+},
+{
+"text": "ein",
+"start": 65.34,
+"end": 65.46
+},
+{
+"text": "Drittel",
+"start": 65.5,
+"end": 65.7
+},
+{
+"text": "der",
+"start": 65.78,
+"end": 65.86
+},
+{
+"text": "Stimmen",
+"start": 65.94,
+"end": 66.26
+},
+{
+"text": "im",
+"start": 66.3,
+"end": 66.34
+},
+{
+"text": "Bundesrat.",
+"start": 66.42,
+"end": 67.3
+},
+{
+"text": "Und",
+"start": 67.38,
+"end": 67.46
+},
+{
+"text": "der",
+"start": 67.54,
+"end": 67.78
+},
+{
+"text": "hat",
+"start": 67.86,
+"end": 68.02
+},
+{
+"text": "zweitausendsechsundzwanzig",
+"start": 68.06,
+"end": 69.26
+},
+{
+"text": "die",
+"start": 69.38,
+"end": 69.46
+},
+{
+"text": "steuerfreie",
+"start": 69.54,
+"end": 70.1
+},
+{
+"text": "Tausend-Euro-Prämie",
+"start": 70.26,
+"end": 71.3
+},
+{
+"text": "gestoppt.",
+"start": 71.42,
+"end": 72.26
+},
+{
+"text": "Welche",
+"start": 72.34,
+"end": 72.58
+},
+{
+"text": "Regierung",
+"start": 72.66,
+"end": 73.06
+},
+{
+"text": "wird",
+"start": 73.14,
+"end": 73.3
+},
+{
+"text": "zweitausendsiebenundzwanzig",
+"start": 73.34,
+"end": 74.42
+},
+{
+"text": "abgewählt?",
+"start": 74.58,
+"end": 75.46
+},
+{
+"text": "Schreib",
+"start": 75.5,
+"end": 75.7
+},
+{
+"text": "das",
+"start": 75.78,
+"end": 75.86
+},
+{
+"text": "Land",
+"start": 75.94,
+"end": 76.1
+},
+{
+"text": "in",
+"start": 76.18,
+"end": 76.26
+},
+{
+"text": "die",
+"start": 76.3,
+"end": 76.34
+},
+{
+"text": "Kommentare.",
+"start": 76.42,
+"end": 77.3
+},
+{
+"text": "Und",
+"start": 77.38,
+"end": 77.46
+},
+{
+"text": "verrat",
+"start": 77.54,
+"end": 77.78
+},
+{
+"text": "mir",
+"start": 77.82,
+"end": 77.86
+},
+{
+"text": "noch:",
+"start": 77.94,
+"end": 78.5
+}
+]
+}

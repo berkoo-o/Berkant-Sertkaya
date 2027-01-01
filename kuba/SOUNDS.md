@@ -1,0 +1,2 @@
+# Ton „Die USA haben Kuba bombardiert“
+Musik „Displaced“ (Robert Ruth, Epidemic Sound, 110 BPM), 21 Takte. Geräusche von Epidemic Sound, alle schon aus anderen Projekten vorhanden (`*/sfx/*.48k.wav`, IDs in den dortigen SOUNDS.md): knall1–4, fernknall1–3, jetnah2 und 5, tief1–2, swisch1–3, karteschub1, klick1–2, stempel1, dumpf1, schalter1, hoehenwind1, dazu der Übergang `paket-test/sfx_epidemic/whoosh.mp3`. Stimme: ElevenLabs „Tom Magic“, Aufnahme 1. Mischen: `python kuba/audio_kuba.py`.

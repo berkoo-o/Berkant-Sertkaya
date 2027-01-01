@@ -1,0 +1,15 @@
+[
+ ["siegel", "Unter dem Siegel auf deinem Kennzeichen steckt ein Geheimcode.", 0.3],
+ ["code", "Er ist für die Online-Abmeldung gedacht, und sobald man ihn freikratzt, gilt das Kennzeichen als ungestempelt.", 0.4],
+ ["fuenf", "Fünf Zeichen kommen noch, und das letzte musst du selbst lösen.", 0.5],
+ ["balken", "Der schwarze Balken auf der Prüfplakette funktioniert wie ein Stundenzeiger: Steht er auf neun Uhr, ist dein Auto im September fällig.", 0.6],
+ ["ms", "Steht auf deinem Reifen nur M plus S, kostet dich eine Fahrt auf Schnee sechzig Euro und einen Punkt.", 0.2],
+ ["reicht", "Denn das reicht seit Oktober zweitausendvierundzwanzig nicht mehr.", 0.2],
+ ["alpine", "Dein Winterreifen braucht diesen Berg mit der Schneeflocke.", 0.5],
+ ["dot", "Am Ende der D-O-T-Nummer steht sein Alter: Zehn vierundzwanzig heißt, zehnte Woche zweitausendvierundzwanzig.", 0.5],
+ ["hufeisen", "Und dieses gelbe Hufeisen heißt: Prüf sofort den Reifendruck.", 0.3],
+ ["umfrage", "In einer Umfrage kannte das nicht mal jeder dritte Autohalter sicher.", 0.5],
+ ["pfeil", "Bleibt noch der kleine Pfeil neben der Zapfsäule. Was er bedeutet, verrate ich dir nicht.", 0.3],
+ ["frage", "Weißt du es? Schreib es in die Kommentare.", 0.6],
+ ["naht", "Und wenn du gleich am Auto nachschaust, denk dran:", 0]
+]

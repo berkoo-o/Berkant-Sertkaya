@@ -1,0 +1,13 @@
+// Kamerafahrt aus zwei Stücken: außen (vom hellen Rückspiegel-Licht bis zur vereisten Scheibe) und innen (Cockpit). Umgeschaltet wird nur, solange Eis (TAUEN) bzw. Licht (BLENDE) das ganze Bild deckt.
+// Stützen: [t, x, y, z, az, ho, breite, abstand, blende, {E, kegel, dx, dy, dz, blau, abend, regen}] in Weltmaß. Ziel (x, y, z); az = 0 schaut nach +y, az < 0 steht links; breite = Bildbreite am Ziel in m. Zeiten 0 … L, das äußere Stück läuft über die Naht.
+import {B, E, L, im} from './zeit.js';
+export const EIS = {voll: E('dot') + .52, um: E('dot') + .58, frei: im('hufeisen', 'gelbe') + .2};       // Scheibe füllt das Bild · Außen → Innen · aufgetaut
+export const LICHT = {an: im('naht', 'gleich') - .1, um: im('naht', 'nachschaust') + .15, aus: im('naht', 'denk') + .25};   // Spiegel blendet auf · Innen → Außen · abgeklungen
+const STD = {E: 3.3, kegel: .34, dx: 0, dy: 0, dz: 0, blau: 1, abend: 1, regen: 1}, LOG = [6, 7, 8];
+const zeile = k => {const o = {...STD, ...(k[9] || {})}; return [k[0], ...k.slice(1, 6), Math.log(k[6]), Math.log(k[7]), Math.log(Math.max(1e-4, k[8] ?? .012)), o.E, o.kegel, o.dx, o.dy, o.dz, o.blau, o.abend, o.regen];};
+function stueck(roh) { // monotone kubische Kurve (kein Überschwingen); an den Enden läuft sie gleichmäßig weiter
+  const K = roh.map(zeile).sort((a, b) => a[0] - b[0]), n = K.length, C = K[0].length; for (let i = 1; i < n; i++) if (K[i][0] <= K[i - 1][0]) throw new Error('Kamerastützen nicht aufsteigend bei ' + K[i][0]);
+  const st = (i, c) => {const u = i > 0 ? (K[i][c] - K[i - 1][c]) / (K[i][0] - K[i - 1][0]) : null, v = i < n - 1 ? (K[i + 1][c] - K[i][c]) / (K[i + 1][0] - K[i][0]) : null; if (u === null) return v; if (v === null) return u; if (u * v <= 0) return 0; const h = K[i][0] - K[i - 1][0], g = K[i + 1][0] - K[i][0], a = 2 * g + h, b = g + 2 * h; return (a + b) / (a / u + b / v);}, S = K.map((_, i) => K[0].map((_, c) => c ? st(i, c) : 0));
+  return t => {let i = 0; while (i < n - 2 && K[i + 1][0] <= t) i++; const a = K[i], b = K[i + 1], h = b[0] - a[0], u = (t - a[0]) / h, v = []; for (let c = 1; c < C; c++) {const q = u < 0 ? a[c] + S[i][c] * h * u : u > 1 ? b[c] + S[i + 1][c] * h * (u - 1) : (2 * u ** 3 - 3 * u * u + 1) * a[c] + (u ** 3 - 2 * u * u + u) * h * S[i][c] + (3 * u * u - 2 * u ** 3) * b[c] + (u ** 3 - u * u) * h * S[i + 1][c]; v.push(LOG.includes(c) ? Math.exp(q) : q);} return v;};}
+export const innen = t => t >= EIS.um && t < LICHT.um;
+export function kamerafahrt(aussen, drin) {const ue = aussen.map(k => k[0] < LICHT.um - .3 ? [k[0] + L, ...k.slice(1)] : k), a = ue.length > 1 ? stueck(ue) : () => [0, -2.1, .8, 0, 8, 2.6, 5, .012, 3.3, .34, 0, 0, 0, 1, 1, 1], i = drin.length > 1 ? stueck(drin) : a; return t => innen(t) ? i(t) : a(t >= LICHT.um ? t : t + L);}

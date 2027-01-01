@@ -1,0 +1,21 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Was_waere_wenn_die_Gruenen_allein_regieren",
+      "query": "?fps=60",
+      "frames": 5854,
+      "audio": [
+        {"file": "mix_gruene_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_gruene_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Was wäre, wenn die Grünen allein regieren? (Modellland, Hook 1, Take 2, Musik Displaced, 60 fps, 97,6 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

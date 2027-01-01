@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stiltest 6: Die leere Garderobe</title><style>
+@font-face{font-family:Poppins;font-weight:500;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins;background:#1d1a17;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,13,.62) 0,rgba(20,16,13,.50) 300px,rgba(20,16,13,.42) 480px,rgba(20,16,13,.15) 590px,rgba(14,11,9,0) 680px)}
+#shade::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,16,13,.46) 0,rgba(20,16,13,.52) 260px,rgba(20,16,13,.50) 390px,rgba(20,16,13,.24) 500px,rgba(14,11,9,0) 640px)}
+.t{position:absolute;left:78px;top:226px;font-family:'Inter Tight';font-weight:800;font-size:118px;line-height:1.02;letter-spacing:-3.4px;text-shadow:0 3px 22px rgba(10,8,6,.6)}
+.t small{display:block;font-family:Poppins;font-weight:500;font-size:38px;letter-spacing:0;margin-top:14px;line-height:1.25}
+#subw{position:absolute;left:0;right:0;top:1410px;text-align:center}
+#sub{display:inline-block;max-width:800px;font-weight:500;font-size:46px;line-height:1.28;text-shadow:0 0 10px rgba(10,8,6,.9),0 2px 18px rgba(10,8,6,.9),0 0 3px rgba(10,8,6,.8)}
+#src{position:absolute;left:80px;bottom:196px;font-weight:600;font-size:21px;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(10,8,6,.8)}
+</style></head><body><canvas id="gl" width="1080" height="1920"></canvas><div id="ov"><div id="shade"></div>
+<div class="t">Gedankenspiel<small>Was wäre ohne Zugewanderte?</small></div>
+<div id="subw"><span id="sub">Morgen fehlt jeder,</span></div><div id="src">Gedankenspiel · Modell vereinfacht</div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./zugewandert_6_garderobe.js"></script></body></html>

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ereignisse für den Ton</title></head><body style="margin:0;background:#000"><canvas id="gl" width="8" height="8" hidden></canvas>
+<iframe id="film" src="../video.html?n=1&z=1&s=.05&ohne" width="1080" height="1920" style="border:0"></iframe>
+<script type="module">
+// Nur für werkzeug/kamera.mjs: baut den Film im kleinsten Maßstab auf und meldet window.EREIGNISSE über das Protokoll des Bilddienstes (Seitenfehler werden dort in voller Länge mitgeschrieben)
+import {MODULE} from '../src/strecke.js'; const f = document.getElementById('film'); while (!(f.contentWindow && f.contentWindow.ready)) await new Promise(r => setTimeout(r, 100));
+const e = f.contentWindow.EREIGNISSE, text = JSON.stringify({e, fehlt: MODULE.filter(m => !e.some(x => x.modul === m))}); let gemeldet = false;
+window.setT = () => {if (!gemeldet) {gemeldet = true; setTimeout(() => {throw new Error('EREIGNISSE<<' + text + '>>');}, 0);}}; window.ready = true;
+</script></body></html>

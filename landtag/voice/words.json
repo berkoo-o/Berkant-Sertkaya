@@ -1,0 +1,785 @@
+{
+"take": "Take 1 (08.12.2026, mit Friedländer-Satz) + „Das Video dazu findet ihr in meiner Bio“ aus einem Zusatz-Take, eingesetzt vor der Schlussfrage",
+"words": [
+{
+"text": "[curious]",
+"start": 0.0,
+"end": 0.064
+},
+{
+"text": "Bei",
+"start": 0.08,
+"end": 0.16
+},
+{
+"text": "der",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "Vereidigung",
+"start": 0.4,
+"end": 0.96
+},
+{
+"text": "des",
+"start": 1.08,
+"end": 1.2
+},
+{
+"text": "ersten",
+"start": 1.28,
+"end": 1.6
+},
+{
+"text": "AfD-Ministerpräsidenten",
+"start": 1.76,
+"end": 3.28
+},
+{
+"text": "Deutschlands",
+"start": 3.36,
+"end": 3.92
+},
+{
+"text": "geht",
+"start": 4.24,
+"end": 4.4
+},
+{
+"text": "plötzlich",
+"start": 4.48,
+"end": 4.8
+},
+{
+"text": "der",
+"start": 4.92,
+"end": 5.04
+},
+{
+"text": "Feueralarm",
+"start": 5.12,
+"end": 5.68
+},
+{
+"text": "los.",
+"start": 5.76,
+"end": 6.36
+},
+{
+"text": "[short",
+"start": 6.64,
+"end": 6.667
+},
+{
+"text": "pause]",
+"start": 6.68,
+"end": 6.707
+},
+{
+"text": "Aber",
+"start": 6.72,
+"end": 6.88
+},
+{
+"text": "von",
+"start": 6.96,
+"end": 7.04
+},
+{
+"text": "vorne.",
+"start": 7.12,
+"end": 7.64
+},
+{
+"text": "[explaining]",
+"start": 7.92,
+"end": 7.973
+},
+{
+"text": "Im",
+"start": 7.987,
+"end": 8.0
+},
+{
+"text": "Landtag",
+"start": 8.08,
+"end": 8.4
+},
+{
+"text": "von",
+"start": 8.48,
+"end": 8.56
+},
+{
+"text": "Sachsen-Anhalt",
+"start": 8.667,
+"end": 9.36
+},
+{
+"text": "braucht",
+"start": 9.44,
+"end": 9.68
+},
+{
+"text": "Ulrich",
+"start": 9.76,
+"end": 10.0
+},
+{
+"text": "Siegmund",
+"start": 10.08,
+"end": 10.48
+},
+{
+"text": "zweiundvierzig",
+"start": 10.56,
+"end": 11.28
+},
+{
+"text": "von",
+"start": 11.36,
+"end": 11.6
+},
+{
+"text": "dreiundachtzig",
+"start": 11.64,
+"end": 12.24
+},
+{
+"text": "Stimmen.",
+"start": 12.32,
+"end": 12.987
+},
+{
+"text": "Schon",
+"start": 13.013,
+"end": 13.2
+},
+{
+"text": "während",
+"start": 13.227,
+"end": 13.44
+},
+{
+"text": "des",
+"start": 13.52,
+"end": 13.6
+},
+{
+"text": "ersten",
+"start": 13.68,
+"end": 13.92
+},
+{
+"text": "Wahlgangs",
+"start": 14.0,
+"end": 14.48
+},
+{
+"text": "ertönt",
+"start": 14.56,
+"end": 14.88
+},
+{
+"text": "aus",
+"start": 14.96,
+"end": 15.04
+},
+{
+"text": "einem",
+"start": 15.12,
+"end": 15.28
+},
+{
+"text": "Koffer",
+"start": 15.387,
+"end": 15.6
+},
+{
+"text": "plötzlich",
+"start": 15.68,
+"end": 16.08
+},
+{
+"text": "die",
+"start": 16.16,
+"end": 16.24
+},
+{
+"text": "Stimme",
+"start": 16.28,
+"end": 16.56
+},
+{
+"text": "der",
+"start": 16.64,
+"end": 16.72
+},
+{
+"text": "Holocaust-Überlebenden",
+"start": 16.8,
+"end": 17.92
+},
+{
+"text": "Margot",
+"start": 18.0,
+"end": 18.24
+},
+{
+"text": "Friedländer.",
+"start": 18.28,
+"end": 19.2
+},
+{
+"text": "Abgeordnete",
+"start": 19.28,
+"end": 19.84
+},
+{
+"text": "von",
+"start": 19.92,
+"end": 20.08
+},
+{
+"text": "Linken",
+"start": 20.2,
+"end": 20.4
+},
+{
+"text": "und",
+"start": 20.48,
+"end": 20.56
+},
+{
+"text": "Grünen",
+"start": 20.64,
+"end": 21.04
+},
+{
+"text": "haben",
+"start": 21.08,
+"end": 21.2
+},
+{
+"text": "die",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "Aufnahme",
+"start": 21.44,
+"end": 21.84
+},
+{
+"text": "offenbar",
+"start": 21.88,
+"end": 22.16
+},
+{
+"text": "mitgebracht,",
+"start": 22.24,
+"end": 23.12
+},
+{
+"text": "ein",
+"start": 23.2,
+"end": 23.28
+},
+{
+"text": "Saaldiener",
+"start": 23.36,
+"end": 23.84
+},
+{
+"text": "trägt",
+"start": 23.96,
+"end": 24.08
+},
+{
+"text": "den",
+"start": 24.16,
+"end": 24.24
+},
+{
+"text": "Koffer",
+"start": 24.32,
+"end": 24.48
+},
+{
+"text": "hinaus.",
+"start": 24.52,
+"end": 25.16
+},
+{
+"text": "[short",
+"start": 25.44,
+"end": 25.486
+},
+{
+"text": "pause]",
+"start": 25.509,
+"end": 25.554
+},
+{
+"text": "Siegmund",
+"start": 25.577,
+"end": 25.84
+},
+{
+"text": "bekommt",
+"start": 25.92,
+"end": 26.32
+},
+{
+"text": "einundvierzig",
+"start": 26.4,
+"end": 26.88
+},
+{
+"text": "Stimmen,",
+"start": 27.04,
+"end": 27.52
+},
+{
+"text": "es",
+"start": 27.6,
+"end": 27.68
+},
+{
+"text": "fehlt",
+"start": 27.72,
+"end": 27.92
+},
+{
+"text": "genau",
+"start": 28.08,
+"end": 28.48
+},
+{
+"text": "eine.",
+"start": 28.56,
+"end": 29.2
+},
+{
+"text": "Im",
+"start": 29.28,
+"end": 29.36
+},
+{
+"text": "zweiten",
+"start": 29.4,
+"end": 29.68
+},
+{
+"text": "Wahlgang",
+"start": 29.76,
+"end": 30.16
+},
+{
+"text": "sind",
+"start": 30.213,
+"end": 30.32
+},
+{
+"text": "es",
+"start": 30.4,
+"end": 30.48
+},
+{
+"text": "vierundvierzig.",
+"start": 30.56,
+"end": 31.68
+},
+{
+"text": "Seine",
+"start": 31.72,
+"end": 31.84
+},
+{
+"text": "AfD",
+"start": 31.92,
+"end": 32.4
+},
+{
+"text": "hat",
+"start": 32.48,
+"end": 32.64
+},
+{
+"text": "nur",
+"start": 32.693,
+"end": 32.8
+},
+{
+"text": "neununddreißig",
+"start": 32.88,
+"end": 33.52
+},
+{
+"text": "Sitze,",
+"start": 33.6,
+"end": 34.24
+},
+{
+"text": "mindestens",
+"start": 34.32,
+"end": 34.72
+},
+{
+"text": "fünf",
+"start": 34.8,
+"end": 35.0
+},
+{
+"text": "Stimmen",
+"start": 35.04,
+"end": 35.36
+},
+{
+"text": "kamen",
+"start": 35.44,
+"end": 35.68
+},
+{
+"text": "also",
+"start": 35.76,
+"end": 35.92
+},
+{
+"text": "aus",
+"start": 36.0,
+"end": 36.08
+},
+{
+"text": "anderen",
+"start": 36.2,
+"end": 36.4
+},
+{
+"text": "Fraktionen.",
+"start": 36.48,
+"end": 37.36
+},
+{
+"text": "Die",
+"start": 37.4,
+"end": 37.44
+},
+{
+"text": "Wahl",
+"start": 37.52,
+"end": 37.68
+},
+{
+"text": "ist",
+"start": 37.76,
+"end": 37.84
+},
+{
+"text": "geheim.",
+"start": 37.92,
+"end": 38.48
+},
+{
+"text": "[short",
+"start": 38.72,
+"end": 38.743
+},
+{
+"text": "pause]",
+"start": 38.754,
+"end": 38.777
+},
+{
+"text": "Dann",
+"start": 38.789,
+"end": 38.88
+},
+{
+"text": "soll",
+"start": 38.96,
+"end": 39.12
+},
+{
+"text": "er",
+"start": 39.16,
+"end": 39.2
+},
+{
+"text": "den",
+"start": 39.28,
+"end": 39.36
+},
+{
+"text": "Amtseid",
+"start": 39.44,
+"end": 39.84
+},
+{
+"text": "ablegen,",
+"start": 39.92,
+"end": 40.72
+},
+{
+"text": "und",
+"start": 40.8,
+"end": 41.04
+},
+{
+"text": "der",
+"start": 41.28,
+"end": 41.44
+},
+{
+"text": "Feueralarm",
+"start": 41.6,
+"end": 42.16
+},
+{
+"text": "schrillt.",
+"start": 42.24,
+"end": 42.96
+},
+{
+"text": "Der",
+"start": 43.0,
+"end": 43.04
+},
+{
+"text": "Landtagspräsident",
+"start": 43.12,
+"end": 43.92
+},
+{
+"text": "macht",
+"start": 44.0,
+"end": 44.16
+},
+{
+"text": "trotzdem",
+"start": 44.213,
+"end": 44.56
+},
+{
+"text": "weiter,",
+"start": 44.64,
+"end": 45.2
+},
+{
+"text": "viele",
+"start": 45.28,
+"end": 45.52
+},
+{
+"text": "Abgeordnete",
+"start": 45.6,
+"end": 46.16
+},
+{
+"text": "verlassen",
+"start": 46.24,
+"end": 46.56
+},
+{
+"text": "den",
+"start": 46.64,
+"end": 46.72
+},
+{
+"text": "Saal.",
+"start": 46.8,
+"end": 47.24
+},
+{
+"text": "[short",
+"start": 47.44,
+"end": 47.486
+},
+{
+"text": "pause]",
+"start": 47.509,
+"end": 47.554
+},
+{
+"text": "Offiziell",
+"start": 47.577,
+"end": 47.92
+},
+{
+"text": "heißt",
+"start": 48.0,
+"end": 48.24
+},
+{
+"text": "es:",
+"start": 48.32,
+"end": 48.48
+},
+{
+"text": "Fehlalarm.",
+"start": 48.8,
+"end": 49.68
+},
+{
+"text": "Was",
+"start": 49.76,
+"end": 49.84
+},
+{
+"text": "ihn",
+"start": 49.92,
+"end": 50.0
+},
+{
+"text": "ausgelöst",
+"start": 50.08,
+"end": 50.56
+},
+{
+"text": "hat,",
+"start": 50.64,
+"end": 50.76
+},
+{
+"text": "will",
+"start": 50.8,
+"end": 50.88
+},
+{
+"text": "der",
+"start": 50.96,
+"end": 51.04
+},
+{
+"text": "Landtag",
+"start": 51.12,
+"end": 51.44
+},
+{
+"text": "jetzt",
+"start": 51.52,
+"end": 51.68
+},
+{
+"text": "mit",
+"start": 51.72,
+"end": 51.76
+},
+{
+"text": "dem",
+"start": 51.84,
+"end": 51.92
+},
+{
+"text": "Landeskriminalamt",
+"start": 52.0,
+"end": 52.88
+},
+{
+"text": "auswerten.",
+"start": 52.96,
+"end": 53.52
+},
+{
+"text": "[warm]",
+"start": 54.06,
+"end": 54.156
+},
+{
+"text": "Das",
+"start": 54.188,
+"end": 54.22
+},
+{
+"text": "Video",
+"start": 54.38,
+"end": 54.54
+},
+{
+"text": "dazu",
+"start": 54.58,
+"end": 55.02
+},
+{
+"text": "findet",
+"start": 55.1,
+"end": 55.34
+},
+{
+"text": "ihr",
+"start": 55.38,
+"end": 55.46
+},
+{
+"text": "in",
+"start": 55.5,
+"end": 55.58
+},
+{
+"text": "meiner",
+"start": 55.66,
+"end": 55.82
+},
+{
+"text": "Bio.",
+"start": 55.98,
+"end": 56.46
+},
+{
+"text": "[curious]",
+"start": 56.82,
+"end": 56.916
+},
+{
+"text": "Was",
+"start": 56.948,
+"end": 56.98
+},
+{
+"text": "glaubst",
+"start": 57.02,
+"end": 57.22
+},
+{
+"text": "du?",
+"start": 57.3,
+"end": 57.54
+},
+{
+"text": "A,",
+"start": 57.94,
+"end": 58.3
+},
+{
+"text": "ein",
+"start": 58.42,
+"end": 58.58
+},
+{
+"text": "technischer",
+"start": 58.66,
+"end": 59.06
+},
+{
+"text": "Fehler,",
+"start": 59.14,
+"end": 59.78
+},
+{
+"text": "oder",
+"start": 59.86,
+"end": 59.94
+},
+{
+"text": "B,",
+"start": 60.1,
+"end": 60.46
+},
+{
+"text": "Absicht?",
+"start": 60.58,
+"end": 61.38
+}
+]
+}

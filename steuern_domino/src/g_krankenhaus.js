@@ -1,0 +1,69 @@
+// Krankenhaus: vier helle Geschosse auf einer durchgehenden Reihe türkiser Steine (Beiträge der Krankenkassen). Es stürzt nie ein, alle Klötze sind fest.
+// Aufbau wie ein Puppenhaus: in der Mitte offene Zimmer mit Betten, außen geschlossene Fenster, rechts vorn die Notaufnahme mit Rampe und Vordach, auf dem Dach Schild, Kreuz-Würfel und Landeplatz.
+// Der Rettungswagen (rtw.js) parkt auf der Zufahrt: Zelle x 3,8 … 9,6, y −4,7 … −2,3. Dort steht nichts.
+import {Haus} from './haus.js'; import {TUERKIS} from './plan.js';
+export function bauen() {
+  const h = new Haus('krankenhaus'); h.dauer = 0.2; h.frei = () => Infinity; const W = '#fdfaf3', W2 = '#efe8da', GL = '#5f8196', HO = '#d9b07c', AN = '#3c444d', HE = 0.05, SF = '#5d6b7a', GE = '#e9b949', LA = '#7faf6a', PI = Math.PI;
+  const st = (form, s, p, o = {}) => h.stein(form, s, p, {farbe: W, glut: HE, ...o, fest: true}), PL = st('box', [17.8, 8.9, 0.12], [0.15, 5.75, 0], {farbe: W2, mat: 'stein'}), de = (form, s, p, o = {}) => h.deko(PL, form, s, p, {farbe: W, glut: HE, ...o}), sch = (...a) => h.schild(PL, ...a);
+  const X0 = -8.4, X1 = 8.7, Y0 = 1.6, Y1 = 10, BB = (X1 - X0) / 6, TM = Y0 + 3.2, bx = i => X0 + (i + 0.5) * BB;      // sechs Achsen zu 2,85 m, Zimmertiefe 3,2 m
+  // Notaufnahme vorn rechts: Sockelplatte
+  const N0 = 4.9, N1 = 9, NM = (N0 + N1) / 2; st('box', [4.5, 1.58, 0.12], [NM, 0.51, 0], {farbe: W2, mat: 'stein'});
+  // ---- Die türkise Reihe (Beiträge) trägt das ganze Haus ----
+  const T0 = 0.12, TH = 0.92, reihe = (x0, y0, x1, y1, n) => {for (let i = 0; i < n; i++) {const a = (i + 0.5) / n, lx = Math.abs(x1 - x0) / n, ly = Math.abs(y1 - y0) / n; st('box', [lx || 0.9, ly || 0.9, TH], [x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, T0], {farbe: TUERKIS, rund: 0.055});}};
+  reihe(X0, Y0 + 0.45, N0, Y0 + 0.45, 9); reihe(X0 + 0.45, Y0 + 0.9, X0 + 0.45, Y1 - 0.9, 5); reihe(X1 - 0.45, Y0 + 0.9, X1 - 0.45, Y1 - 0.9, 5); reihe(X0, Y1 - 0.45, X1, Y1 - 0.45, 12); reihe(N0, 0.45, N1, 0.45, 3); st('box', [0.9, 0.7, TH], [N0 + 0.45, 1.25, T0], {farbe: TUERKIS, rund: 0.055});
+  // ---- Decken: durchlaufende helle Bänder, je Geschoss ein Boden ----
+  const EG = T0 + TH + 0.12, D = 0.28, Z = [EG, EG + 2.2 + D, EG + 4.3 + 2 * D, EG + 6.4 + 3 * D], HG = [2.2, 2.1, 2.1, 2.1], DA = Z[3] + 2.1;      // Fußboden und lichte Höhe der Geschosse, DA = Unterkante Dach
+  const platte = (z, d, r, o) => st('box', [X1 - X0 + 2 * r, Y1 - Y0 + 2 * r, d], [(X0 + X1) / 2, (Y0 + Y1) / 2, z], {farbe: W2, ...o});
+  platte(T0 + TH, 0.12, 0.06); st('box', [N1 - N0 + 0.12, Y0 - 0.06, 0.12], [NM, (Y0 - 0.12) / 2, T0 + TH], {farbe: W2}); for (const z of [Z[1], Z[2], Z[3]]) platte(z - D, D, 0.14); platte(DA, 0.3, 0.2);
+  // ---- Fassade vorn ----
+  const pf = (x, z, hh) => st('box', [0.34, 0.5, hh], [x, Y0 + 0.25, z], {farbe: W});
+  const fenster = (x, b, z, hh, n = 2) => {st('box', [b, 0.3, hh], [x, Y0 + 0.31, z], {farbe: '#efe8da'}); const g = (b - 0.24 - (n - 1) * 0.12) / n; for (let i = 0; i < n; i++) de('box', [g, 0.1, hh - 0.44], [x - b / 2 + 0.12 + g / 2 + i * (g + 0.12), Y0 + 0.14, z + 0.26], {farbe: GL, mat: 'glas', rund: 0.02}); de('box', [b, 0.3, 0.1], [x, Y0 + 0.13, z + 0.12], {farbe: W2});};
+  const di = (form, m, p, o) => de(form, m, p, {glut: 0.2, ...o});      // Einrichtung: leuchtet ein wenig, damit die Zimmer hell wirken
+  const zimmer = (i, s, z, hh) => {const x = bx(i), b = BB - 0.16, r = x + b / 2, l = x - b / 2, DE = ['#8fb3cf', GE, '#9db89a'][(i + s) % 3];      // helle Rückwand, Holzboden, ein Bett mit dem Kopfende rechts
+    st('box', [b, 0.16, hh], [x, TM, z], {farbe: '#fff6e4', glut: 0.42}); di('box', [b, 3.0, 0.05], [x, Y0 + 1.62, z], {farbe: '#e6cda3', mat: 'holz', rund: 0.01, glut: 0.12});
+    const y = Y0 + 1.7, bz = z + 0.05; di('box', [1.86, 0.92, 0.13], [r - 1.06, y, bz + 0.3], {farbe: '#cfd6da'}); for (const [ex, ey] of [[-0.8, -0.36], [0.8, -0.36], [-0.8, 0.36], [0.8, 0.36]]) di('zyl', [0.12, 0.12, 0.3], [r - 1.06 + ex, y + ey, bz], {farbe: AN});
+    di('box', [0.09, 0.98, 0.95], [r - 0.1, y, bz + 0.12], {farbe: HO, mat: 'holz'}); di('box', [0.08, 0.98, 0.62], [r - 2.03, y, bz + 0.12], {farbe: HO, mat: 'holz'});
+    di('box', [1.82, 0.88, 0.17], [r - 1.06, y, bz + 0.43], {farbe: '#ffffff', rund: 0.05}); di('box', [0.42, 0.64, 0.15], [r - 0.4, y, bz + 0.59], {farbe: '#ffffff', rund: 0.06}); di('box', [1.22, 0.96, 0.2], [r - 1.36, y, bz + 0.46], {farbe: DE, rund: 0.07}); di('box', [0.2, 0.965, 0.21], [r - 0.78, y, bz + 0.462], {farbe: '#ffffff', rund: 0.06});
+    if ((i + 2 * s) % 3 !== 1) {de('kugel', [0.32, 0.32, 0.32], [r - 0.42, y, bz + 0.68], {farbe: '#f0d3b4', glut: 0.4}); di('box', [1.0, 0.44, 0.16], [r - 1.28, y, bz + 0.58], {farbe: DE, rund: 0.07});}      // jemand liegt im Bett (Spielfigur ohne Gesicht)
+    di('box', [0.42, 0.42, 0.55], [r - 0.3, y + 0.92, bz], {farbe: W2}); di('kugel', [0.24, 0.24, 0.24], [r - 0.3, y + 0.92, bz + 0.58], {farbe: '#ffe2ae', mat: 'licht', glut: 0.9});
+    di('zyl', [0.05, 0.05, 1.6], [l + 0.62, y + 0.7, bz], {farbe: '#cfd6da', mat: 'metall'}); di('zyl', [0.36, 0.36, 0.05], [l + 0.62, y + 0.7, bz], {farbe: AN}); di('box', [0.2, 0.1, 0.32], [l + 0.62, y + 0.7, bz + 1.36], {farbe: '#cfe6ee', rund: 0.04});
+    di('box', [0.24, 0.16, hh], [l + 0.18, Y0 + 0.6, z], {farbe: DE, rund: 0.07});};      // Vorhang
+  for (let s = 1; s < 4; s++) {for (let i = 0; i <= 6; i++) {const x = X0 + i * BB; pf(i === 0 ? x + 0.17 : i === 6 ? x - 0.17 : x, Z[s], HG[s]); if (i > 0 && i < 6) st('box', [0.16, TM - Y0 - 0.58, HG[s]], [x, (Y0 + 0.5 + TM - 0.08) / 2, Z[s]], {farbe: '#fbf4e6', glut: 0.18});}
+    for (let i = 0; i < 6; i++) if (i > 0 && i < 5) zimmer(i, s, Z[s], HG[s]); else fenster(bx(i) + (i ? -0.085 : 0.085), BB - 0.51 + 0.17, Z[s], HG[s]);}
+  // Erdgeschoss: Glasfront, in der dritten Achse der Eingang mit Blick in die Halle
+  for (let i = 0; i <= 4; i++) {const x = X0 + i * BB; pf(i ? x : x + 0.17, EG, HG[0]);} fenster(bx(0) + 0.085, BB - 0.34, EG, HG[0]); fenster(bx(1), BB - 0.34, EG, HG[0]); fenster(bx(3), BB - 0.34, EG, HG[0]); fenster((X0 + 4 * BB + 0.17 + N0) / 2, N0 - X0 - 4 * BB - 0.17, EG, HG[0], 1);
+  const E = bx(2); st('box', [BB + 0.3, 0.16, HG[0]], [E, TM, EG], {farbe: '#fff6e4', glut: 0.2}); de('box', [BB - 0.16, 3.0, 0.04], [E, Y0 + 1.6, EG], {farbe: '#e6cda3', mat: 'holz', rund: 0.01}); for (const s of [-1, 1]) st('box', [0.16, TM - Y0 - 0.58, HG[0]], [E + s * BB / 2, (Y0 + 0.5 + TM - 0.08) / 2, EG], {farbe: '#fbf4e6', glut: 0.18});
+  de('box', [1.7, 0.5, 0.95], [E + 0.25, Y0 + 2.3, EG + 0.04], {farbe: HO, mat: 'holz', rund: 0.06}); de('box', [1.8, 0.62, 0.08], [E + 0.25, Y0 + 2.3, EG + 0.99], {farbe: W}); for (const s of [-1, 1]) de('box', [0.62, 0.07, 1.9], [E + s * 0.92, Y0 + 0.2, EG + 0.05], {farbe: '#a9c7d2', mat: 'glas', rund: 0.02});      // Tresen, zur Seite geschobene Glastüren
+  [[0, EG], [0.36, EG * 0.67], [0.72, EG * 0.34]].forEach(([u, hh], i) => st('box', [3.0, 0.37, hh], [E, 1.35 - u, 0], {farbe: i % 2 ? W2 : W, mat: 'stein'}));      // drei Stufen
+  st('box', [3.3, 1.5, 0.16], [E, 0.7, Z[1] - 0.24], {farbe: W}); for (const s of [-1, 1]) st('zyl', [0.17, 0.17, Z[1] - 0.24], [E + s * 1.45, 0.12, 0], {farbe: '#cfd6da'});
+  // ---- Seiten und Rückwand: große Klötze mit Fenstern ----
+  for (let s = 0; s < 4; s++) {const n = 3, y0 = Y0 + 0.5, ly = (Y1 - y0) / n; for (const q of [-1, 1]) for (let j = 0; j < n; j++) {const x = q < 0 ? X0 + 0.25 : X1 - 0.25, y = y0 + (j + 0.5) * ly; st('box', [0.5, ly, HG[s]], [x, y, Z[s]], {farbe: (s + j) % 2 ? W : '#f3ecdf'}); const a = q < 0 ? X0 : X1;
+      for (const e of [-1, 1]) de('box', [0.1, 0.86, HG[s] - 0.75], [a + q * 0.01, y + e * 0.5, Z[s] + 0.42], {farbe: GL, mat: 'glas', rund: 0.02}); de('box', [0.2, 2.06, 0.1], [a + q * 0.04, y, Z[s] + 0.3], {farbe: W2});}
+    for (let j = 0; j < 6; j++) st('box', [(X1 - X0 - 1) / 6, 0.4, HG[s]], [X0 + 0.5 + (j + 0.5) * (X1 - X0 - 1) / 6, Y1 - 0.2, Z[s]], {farbe: (s + j) % 2 ? W : '#f3ecdf'});}
+  // ---- Notaufnahme: Vorbau, Rampe, Vordach auf zwei Stützen, Schild ----
+  const T = 2.5, NZ = Z[1] - D; for (const s of [-1, 1]) {const b = (N1 - N0 - T) / 2; st('box', [b, 1.5, HG[0]], [NM + s * (T / 2 + b / 2), 0.76, EG], {farbe: W});} st('box', [T, 0.5, 0.3], [NM, 0.27, NZ - 0.3], {farbe: '#efe8da'});
+  st('box', [T + 0.3, 0.16, HG[0]], [NM, 3.4, EG], {farbe: '#fff6e4', glut: 0.22}); de('box', [T, 3.3, 0.04], [NM, 1.7, EG], {farbe: '#e6e3da', rund: 0.01}); for (const s of [-1, 1]) st('box', [0.14, 1.8, HG[0]], [NM + s * (T / 2 + 0.07), 2.42, EG], {farbe: '#fbf4e6', glut: 0.18});
+  for (const s of [-1, 1]) de('box', [0.56, 0.07, 1.82], [NM + s * 0.95, 0.24, EG + 0.04], {farbe: '#a9c7d2', mat: 'glas', rund: 0.02}); de('box', [0.22, 0.06, 0.8], [NM, 3.3, EG + 0.85], {farbe: TUERKIS, rund: 0.02}); for (const s of [-1, 1]) de('box', [0.29, 0.06, 0.22], [NM + s * 0.255, 3.3, EG + 1.14], {farbe: TUERKIS, rund: 0.02});
+  st('box', [N1 - N0 + 0.3, 1.62, D], [NM, 0.64, NZ], {farbe: W2}); st('keil', [2.3, 1.95, EG], [NM, -1.15, 0], {farbe: '#d8d3c6', mat: 'stein', rund: 0.01});
+  st('box', [4.7, 1.8, 0.18], [NM, -1.08, NZ + 0.05], {farbe: W}); for (const s of [-1, 1]) st('zyl', [0.2, 0.2, NZ + 0.05], [NM + s * 2.05, -1.75, 0], {farbe: '#cfd6da'});
+  st('box', [4.7, 0.2, 0.86], [NM, -1.86, NZ + 0.23], {farbe: TUERKIS, rund: 0.05}); sch({text: 'NOTAUFNAHME', farbe: '#ffffff', sperr: 0.05, gross: 0.74}, [4.4, 0.66], [NM, -1.97, NZ + 0.66], {glut: 0.34});
+  // ---- Dach: Brüstung, Schild, Kreuz-Würfel, Landeplatz mit Hubschrauber ----
+  const R = DA + 0.3, br = (s, p) => st('box', s, [p[0], p[1], R], {farbe: W}); br([X1 - X0 - 9.8, 0.24, 0.4], [(X0 + 9.8 + X1) / 2, Y0 + 0.12]); br([X1 - X0, 0.24, 0.4], [(X0 + X1) / 2, Y1 - 0.12]); for (const x of [X0 + 0.12, X1 - 0.12]) br([0.24, Y1 - Y0 - 0.48, 0.4], [x, (Y0 + Y1) / 2]);
+  st('box', [9.8, 0.34, 1.6], [X0 + 4.9, Y0 + 0.17, R], {farbe: TUERKIS, rund: 0.07}); sch({text: 'KRANKENHAUS', farbe: '#ffffff', sperr: 0.05, gross: 0.8}, [9.3, 1.3], [X0 + 4.9, Y0 - 0.01, R + 0.8], {glut: 0.34});
+  const kx = -5.3, ky = 6.5, KW = 2.8, kz = R + 0.45; st('box', [3.5, 3.5, 0.45], [kx, ky, R], {farbe: W2}); st('box', [KW, KW, KW], [kx, ky, kz], {farbe: TUERKIS, rund: 0.12});
+  for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0]]) {const v = (a, hh, off, z) => de('box', [dy ? a : 0.12, dy ? 0.12 : a, hh], [kx + dx * KW / 2 + (dy ? off : 0), ky + dy * KW / 2 + (dy ? 0 : off), z], {rund: 0.03, glut: 0.2}), m = kz + KW / 2; v(0.62, 1.9, 0, m - 0.95); for (const s of [-1, 1]) v(0.65, 0.62, s * 0.635, m - 0.31);}      // weißes Kreuz auf Vorderseite und Seiten
+  de('box', [0.62, 1.9, 0.12], [kx, ky, kz + KW - 0.06], {rund: 0.03}); for (const s of [-1, 1]) de('box', [0.65, 0.62, 0.12], [kx + s * 0.635, ky, kz + KW - 0.06], {rund: 0.03});
+  const lx = 5.0, ly = 4.6; st('box', [6.6, 7.4, 0.26], [lx, 5.95, R], {farbe: SF, rund: 0.08}); de('zyl', [4.7, 4.7, 0.05], [lx, ly, R + 0.24], {farbe: '#ffffff', rund: 0.01}); de('zyl', [4.25, 4.25, 0.05], [lx, ly, R + 0.26], {farbe: SF, rund: 0.01});
+  for (const s of [-1, 1]) de('box', [0.52, 2.7, 0.05], [lx + s * 0.86, ly, R + 0.28], {farbe: '#ffffff', rund: 0.01}); de('box', [1.2, 0.56, 0.05], [lx, ly, R + 0.28], {farbe: '#ffffff', rund: 0.01});
+  for (const [x, y] of [[-3.05, -3.4], [3.05, -3.4], [-3.05, 3.4], [3.05, 3.4], [-3.05, 0], [3.05, 0]]) de('zyl', [0.2, 0.2, 0.14], [lx + x, 5.95 + y, R + 0.26], {farbe: GE, mat: 'licht', glut: 0.7});
+  {const a = -0.3, c = Math.cos(a), s = Math.sin(a), ox = 5.15, oy = 8.15, oz = R + 0.26, hb = (f, m, [x, y, z], o = {}) => de(f, m, [ox + x * c - y * s, oy + x * s + y * c, oz + z], {farbe: GE, ...o, dreh: [0, 0, a]});      // Hubschrauber, Nase nach links
+    for (const q of [-1, 1]) {hb('box', [1.9, 0.09, 0.08], [-0.1, q * 0.5, 0.02], {farbe: AN}); for (const x of [-0.5, 0.4]) hb('box', [0.08, 0.08, 0.36], [x, q * 0.46, 0.08], {farbe: AN});}
+    hb('box', [1.55, 1.12, 1.0], [0.05, 0, 0.36], {rund: 0.26}); hb('box', [0.95, 1.0, 0.72], [-0.72, 0, 0.42], {farbe: GL, mat: 'glas', rund: 0.3}); hb('box', [1.0, 1.02, 0.3], [-0.76, 0, 0.36], {rund: 0.14}); hb('box', [0.95, 0.62, 0.32], [0.2, 0, 1.3], {rund: 0.12}); hb('box', [0.62, 1.16, 0.46], [0.28, 0, 0.72], {farbe: '#ffffff', rund: 0.05});
+    hb('box', [1.95, 0.26, 0.28], [1.65, 0, 0.86], {rund: 0.1}); hb('box', [0.42, 0.12, 0.85], [2.5, 0, 0.86], {rund: 0.05}); hb('box', [0.5, 0.75, 0.09], [2.15, 0, 0.98], {}); hb('box', [0.09, 0.05, 0.86], [2.5, -0.1, 0.92], {farbe: AN});
+    hb('zyl', [0.16, 0.16, 0.3], [0.2, 0, 1.58], {farbe: AN}); hb('box', [3.9, 0.2, 0.05], [0.2, 0, 1.84], {farbe: AN, rund: 0.02}); hb('box', [0.2, 3.9, 0.05], [0.2, 0, 1.815], {farbe: AN, rund: 0.02}); hb('zyl', [0.34, 0.34, 0.12], [0.2, 0, 1.8], {farbe: GE});}
+  // ---- Vorplatz: Zufahrt für den Rettungswagen, Bänke, Bäumchen ----
+  st('box', [10.1, 4.1, 0.03], [8.05, -3.96, 0], {farbe: '#8b939c', mat: 'matt', rund: 0.01}); for (const x of [3.35, 10.15]) de('box', [0.14, 2.7, 0.02], [x, -3.5, 0.025], {farbe: '#ffffff', rund: 0.005}); de('box', [6.66, 0.14, 0.02], [6.75, -2.22, 0.025], {farbe: '#ffffff', rund: 0.005});
+  const baum = (x, y, g) => {st('zyl', [1.15 * g, 1.15 * g, 0.34], [x, y, 0], {farbe: W2, rund: 0.05}); de('zyl', [0.95 * g, 0.95 * g, 0.04], [x, y, 0.32], {farbe: '#a58763', mat: 'matt'}); de('zyl', [0.2 * g, 0.2 * g, 0.95 * g], [x, y, 0.34], {farbe: HO, mat: 'holz'}); de('kugel', [1.5 * g, 1.5 * g, 1.55 * g], [x, y, 0.34 + 0.75 * g], {farbe: LA}); de('kugel', [0.95 * g, 0.95 * g, 0.95 * g], [x + 0.22 * g, y - 0.1 * g, 0.34 + 1.75 * g], {farbe: '#8fbd78'});};
+  baum(-7.6, -4.7, 1); baum(-3.6, -4.7, 0.9); baum(1.9, -4.7, 0.95);
+  const bank = x => {st('box', [1.7, 0.46, 0.1], [x, -4.75, 0.42], {farbe: HO, mat: 'holz'}); de('box', [1.7, 0.08, 0.36], [x, -4.53, 0.62], {farbe: HO, mat: 'holz'}); for (const s of [-1, 1]) de('box', [0.12, 0.46, 0.92], [x + s * 0.68, -4.58, 0], {farbe: AN});}; bank(-5.6); bank(-0.1);
+  return h;}

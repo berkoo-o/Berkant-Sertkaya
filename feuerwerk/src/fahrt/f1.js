@@ -1,0 +1,28 @@
+// Kamera Station 1: Kasten mit Raketen, Flug an der Glasfassade hinauf, Blick auf den Platz, Sturz zur Batterie. Zeile: [t, x, y, z der KAMERA, Blick rechts (Grad), Blick hoch (Grad), Bildwinkel quer (Grad), Schärfe (m), Neigung (Grad)]
+// Dazu die Ruhelagen der drei Raketen und die Lage der Rakete zur Kamera (an); s1_rakete.js hängt die fliegende Rakete an die fertige Fahrt, so bleibt sie ruhig im Bild.
+import * as THREE from 'three'; import {ORTE, flug, flugrichtung, richtung, kurve, V, GR, sm, mix, cl, T_START, T_PLATZ} from '../orte.js'; import {im} from '../zeit.js';
+export const ACHSE = -.0235, FELDMITTE = .5233, VORN = .037, AB = 5.94;      // Raketenachse vor dem Stab, Höhe des Kategoriefelds über dem Fuß, Halbmesser der Hülse; ab AB löst sich die Kamera von der Rakete
+export const OBEN = V(0, 0, 1), um = g => new THREE.Quaternion().setFromAxisAngle(OBEN, g * GR);
+// an der Rakete: [t, Abstand zur Raketenachse, Richtung zur Rakete (rechts, hoch), Blick (rechts, hoch), Bildwinkel, Neigung]
+const T = T_START; export const an = kurve([[4.16, .296, -9, -1, -7.4, 1.6, 34, 0], [T + .03, .292, -9, -1, -7.4, 1.7, 34, 0], [T + .20, .345, -7, 3, -5.5, 5, 38, -1], [T + .40, .355, -1, 13, 0, 13, 42, -3], [T + .65, .335, 14, 16, 15, 15, 42, -7], [5.42, .318, 42, 8, 43, 7.5, 41, -14], [5.90, .325, 60, 1, 61, 1.5, 41, -18], [6.40, .36, 62, 2, 62, 2, 45, -14]]);
+const lage = (o, g) => ({p: V(...o), q: um(g)});
+export const lageF3 = lage(ORTE.f3, 19), ruheF2 = lage(ORTE.f2, 9), ruheF2a = lage(ORTE.f2a, 15);
+export const inWelt = (l, x, y, z) => V(x, y, z).applyQuaternion(l.q).add(l.p), feldmitte = l => inWelt(l, 0, ACHSE, FELDMITTE);
+// Lage im Flug: Fuß p, Richtung d des Stabs, Etikett zur Kamera gedreht. Der Fuß folgt aus der gewünschten Mitte des Kategoriefelds
+export const drehung = (d, t) => new THREE.Quaternion().setFromUnitVectors(OBEN, d).multiply(um(-an(Math.min(t, 6.4))[1])), fluglage = (mitte, d, t) => {const q = drehung(d, t); return {p: mitte.clone().sub(V(0, ACHSE, FELDMITTE).applyQuaternion(q)), q, d};};
+export const spaet = u => Math.max(0, u - .15) + .15 * sm(.15, .75, u), ziel = t => {const u = t - T_START; if (u <= .15) return feldmitte(ruheF2); const s = Math.min(T_START + spaet(u), T_PLATZ), d = OBEN.clone().lerp(flugrichtung(s), sm(.15, .4, u)).normalize(); return feldmitte({p: flug(s), q: drehung(d, t)});};      // die Kamera folgt der Rakete .15 s später und holt sie ein
+// Nahe Einstellungen: Kamera im Abstand d vor der Raketenachse, blickt etwas daran vorbei (Rakete links der Mitte, Kategoriefeld unter der Mitte)
+const nah = (l, d, a, h, az, el) => {const p = feldmitte(l).addScaledVector(richtung(a, h), -d); return [p.x, p.y, p.z, az, el];};
+const vorn = [[0, ...nah(lageF3, .2965, -25, 2, -22, 4.55), 34, .2595, 0], [.6, ...nah(lageF3, .294, -24.6, 2, -21.7, 4.5), 34, .257, 0], [im('rakete', 'steht') - .30, ...nah(lageF3, .286, -23.8, 2, -21.2, 4.4), 34, .249, 0]];
+const beide = [[im('rakete', 'steht') + .31, 3.262, -.161, .659, -11.3, 5.4, 41, .355, 0], [im('rakete', 'statt') + .16, 3.263, -.150, .660, -11.7, 5.2, 41, .345, 0]];      // „F3 statt F2“: beide Raketen stehen knapp eine Sekunde ganz und ruhig nebeneinander, erst danach geht es zur F2-Rakete
+// Danach löst sie sich, steigt langsamer weiter, wird von der Zerlegung zurückgedrückt und stürzt dem ersten Funken nach
+const frei = kurve([[5.80, 7.05, 21.3, 32.6], [6.0, 7.75, 27.3, 39.3], [6.2, 8.15, 32.6, 45.2], [6.4, 8.15, 36.9, 50.2], [6.7, 7.5, 41.0, 55.4], [7.1, 5.8, 43.0, 59.2], [7.5, 4.0, 42.0, 61.6], [7.76, 3.0, 40.2, 62.8], [8.25, 1.6, 35.8, 64.2], [8.75, .9, 30.4, 63.6], [9.25, .3, 26.4, 59.4], [9.75, -.8, 24.2, 50.5], [10.25, -2.5, 23.6, 37.5], [10.70, -4.4, 24.2, 23.4], [11.02, -5.8, 25.2, 13.2], [11.30, -6.75, 26.5, 5.6]]);
+const blick = kurve([[6.6, 14, 34, 56, -5, 12], [7.0, 8, 31, 58, 0, 22], [7.45, 4, 27.5, 58, 0, 36], [7.76, 1.5, 25, 58, 0, 42], [8.2, 0, 22, 58, 0, 45], [8.55, -1, 6, 58, 0, 55], [8.95, -2, -34, 57, 0, 58], [9.35, -3, -66, 56, 0, 56], [9.8, -3, -83, 55, 0, 48], [10.25, -3, -84, 55, 0, 36], [10.75, -2, -70, 54, 1, 21], [11.05, -1, -52, 53, 2, 11], [11.30, 0, -36, 51, 1.5, 6]]);
+const roh = t => {const [d, a, h, az, el, hf, ro] = an(t), z = ziel(t), p = z.clone().addScaledVector(richtung(a, h), -d); if (t <= AB) return [p.x, p.y, p.z, az, el, hf, Math.max(.05, d - VORN), ro];
+  p.lerp(V(...frei(t)), sm(AB, AB + .34, t)); const r = z.clone().sub(p), e = r.length(), za = Math.atan2(r.x, r.y) / GR, ze = Math.asin(r.z / e) / GR, b = blick(t), m = sm(6.75, 7.5, t), v = sm(AB, AB + .4, t), hf2 = mix(hf, 57, sm(AB, 6.8, t)), au = [za + (az - a), ze + mix(el - h, -9, v)];
+  return [p.x, p.y, p.z, mix(au[0], b[0], m), mix(au[1], b[1], m), mix(hf2, b[2], m), mix(Math.max(.05, e - VORN), b[4], m), mix(mix(ro, -5, v), b[3], m)];};
+const mit = []; for (let t = +(T_START - .12).toFixed(2); t < 7.72; t += t < 6.5 ? .04 : .06) mit.push([+t.toFixed(3), ...roh(t)]);
+const nach = [7.76, 7.95, 8.15, 8.35, 8.55, 8.75, 8.95, 9.15, 9.35, 9.6, 9.85, 10.1, 10.35, 10.6, 10.82, 11.05, 11.30].map(t => [t, ...roh(t)]);
+export const F1 = [...vorn, ...beide, ...mit, ...nach, [11.70, -7.25, 28.1, 1.35, 0, -23, 48, 2.2, 0]];
+// Zeile: [t, Blende (Linsenradius m), Schattenweite (m), Vorderlicht, Ort des Vorderlichts zum Ziel (dx, dy, dz)]
+export const L1 = [[0, .0016, 1.4, 5.5, -.95, -.95, .62], [4.3, .0016, 1.4, 5.5, -.95, -.95, .62], [4.8, .0014, 8, 2.4, -.8, -.9, .3], [5.6, .0012, 45, 2.6, -.7, -.9, .3], [6.4, .003, 70, 1.2, -.8, -.9, .4], [7.2, .03, 90, .2, -.8, -.9, .4], [10.3, .04, 60, .2, -.8, -.9, .5], [11.3, .008, 16, 2, -.8, -.9, .6]];

@@ -1,0 +1,323 @@
+{
+ "name": "Deutschland ohne Zugewanderte (Pop-up-Buch)",
+ "titel_datei": "Deutschland_ohne_Zugewanderte",
+ "matte": "#6786a3",
+ "tisch": "#7f9bb5",
+ "grund": "#86a1ba",
+ "schatten": "22,38,58",
+ "folgen": [
+  29.4,
+  32.9
+ ],
+ "module": [
+  "s1_vorplatz",
+  "s2_kette",
+  "s3_aerzte",
+  "s4_flur",
+  "s5_strasse",
+  "s6_haeuser",
+  "s7_tuerme",
+  "s8_waage"
+ ],
+ "wenden": [
+  [
+   "klinik",
+   0.05,
+   0.9
+  ],
+  [
+   "fuenfte",
+   0.04,
+   0.88
+  ],
+  [
+   "aerzte",
+   0.04,
+   0.88
+  ],
+  [
+   "reinigung",
+   0.04,
+   0.86
+  ],
+  [
+   "strasse",
+   0.04,
+   0.86
+  ],
+  [
+   "wohnungen",
+   0.04,
+   0.88
+  ],
+  [
+   "beitraege",
+   0.05,
+   0.9
+  ]
+ ],
+ "zurueck": [
+  "oekonomen",
+  0.12
+ ],
+ "titel": [
+  [
+   "t",
+   -1,
+   3.05,
+   "<b class=\"h\">Gedankenspiel</b><small>Was wäre ohne Zugewanderte?</small>"
+  ],
+  [
+   "t",
+   "Bklinik+0.05",
+   "Eklinik+0.35",
+   "Öffnet dein<br>Krankenhaus noch?"
+  ],
+  [
+   "n",
+   7.9,
+   "Efuenfte+0.05",
+   "1 von 5<small>ist selbst eingewandert</small>"
+  ],
+  [
+   "n",
+   14.55,
+   "Eaerzte+0.05",
+   "1 von 4<small>Klinikärzten fehlt, mindestens</small>"
+  ],
+  [
+   "t",
+   "Bop+0.02",
+   "Eop+0.3",
+   "Wer putzt<br>den OP-Saal?"
+  ],
+  [
+   "n",
+   19.55,
+   "Ereinigung+0.05",
+   "6 von 10<small>fehlen fast in der Reinigung</small>"
+  ],
+  [
+   "t",
+   "Bstrasse+0.25",
+   "Estrasse+0.05",
+   "Busse und Lkw<br>bleiben stehen"
+  ],
+  [
+   "t",
+   "Bchaos",
+   "Echaos+0.4",
+   "Bricht alles<br>zusammen?"
+  ],
+  [
+   "t",
+   "Bwohnungen+0.1",
+   "Ewohnungen+0.05",
+   "Millionen<br>Wohnungen frei"
+  ],
+  [
+   "t",
+   "Bbuergergeld+0.1",
+   "Ezweite+0.2",
+   "Der Staat spart<small>früheres Bürgergeld: rund jeder Zweite zugewandert</small>"
+  ],
+  [
+   "n",
+   "Bbeitraege+1.9",
+   "Ebeitraege+0.05",
+   "9 Mio.<small>Erwerbstätige fehlen ihm</small>"
+  ],
+  [
+   "t",
+   "Bbilanz+0.1",
+   "Eoekonomen+0.1",
+   "Kostet oder<br>bringt es Geld?"
+  ],
+  [
+   "t",
+   "Bfrage",
+   "Efrage+0.45",
+   "Was würdest du<br>zuerst merken?"
+  ],
+  [
+   "t",
+   "Bloop",
+   99,
+   "<b class=\"h\">Gedankenspiel</b><small>Was wäre ohne Zugewanderte?</small>"
+  ]
+ ],
+ "quellen": [
+  [
+   -1,
+   ""
+  ],
+  [
+   "Bfuenfte-0.3",
+   "Destatis, Mikrozensus 2025: 16,4 von 82,7 Mio."
+  ],
+  [
+   "Baerzte-0.3",
+   "DKG/DKI 2026, Krankenhausärzte ohne deutschen Pass, Stand 2024"
+  ],
+  [
+   "Bop-0.3",
+   "Destatis, Mikrozensus 2025, Reinigungsberufe bundesweit"
+  ],
+  [
+   "Bstrasse-0.3",
+   "Destatis, Mikrozensus 2025, Lkw-, Bus- und Taxifahrer u. a."
+  ],
+  [
+   "Bchaos-0.3",
+   "Destatis, Mikrozensus 2025, eigene Rechnung"
+  ],
+  [
+   "Bbuergergeld-0.3",
+   "Destatis, Mikrozensus 2025 · Türme nicht maßstäblich"
+  ],
+  [
+   "Bbilanz-0.3",
+   "Raffelhüschen u. a. 2024, Werding 2025"
+  ],
+  [
+   "Bfrage-0.3",
+   ""
+  ]
+ ],
+ "untertitel": {
+  "morgen": [
+   [
+    "Morgen fehlt jeder,",
+    3
+   ],
+   [
+    "der nach Deutschland zugewandert ist.",
+    5
+   ]
+  ],
+  "fuenfte": [
+   [
+    "In diesem Gedankenspiel",
+    3
+   ],
+   [
+    "fehlt rund jeder Fünfte im Land,",
+    6
+   ],
+   [
+    "darunter Millionen mit deutschem Pass.",
+    5
+   ]
+  ],
+  "reinigung": [
+   [
+    "In der Reinigung",
+    3
+   ],
+   [
+    "fehlen fast 6 von 10 Leuten.",
+    6
+   ]
+  ],
+  "strasse": [
+   [
+    "Auch viele Busse und Lastwagen",
+    5
+   ],
+   [
+    "bleiben stehen,",
+    2
+   ],
+   [
+    "weil ihre Fahrer nicht mehr kommen.",
+    6
+   ]
+  ],
+  "kunden": [
+   [
+    "Das weiß niemand genau,",
+    4
+   ],
+   [
+    "denn es fehlen ja auch",
+    5
+   ],
+   [
+    "Patienten, Kunden und Mieter.",
+    4
+   ]
+  ],
+  "wohnungen": [
+   [
+    "Plötzlich stehen Millionen Wohnungen leer,",
+    5
+   ],
+   [
+    "und die Wohnungssuche wird viel leichter.",
+    6
+   ]
+  ],
+  "buergergeld": [
+   [
+    "Der Staat spart Milliarden",
+    4
+   ],
+   [
+    "beim früheren Bürgergeld.",
+    3
+   ]
+  ],
+  "zweite": [
+   [
+    "Rund jeder Zweite,",
+    3
+   ],
+   [
+    "der vor allem davon lebt, ist zugewandert.",
+    7
+   ]
+  ],
+  "beitraege": [
+   [
+    "Gleichzeitig verliert er",
+    3
+   ],
+   [
+    "die Steuern und Beiträge",
+    4
+   ],
+   [
+    "von rund 9 Millionen Menschen,",
+    5
+   ],
+   [
+    "die heute arbeiten.",
+    3
+   ]
+  ],
+  "bilanz": [
+   [
+    "Kostet Zuwanderung den Staat",
+    4
+   ],
+   [
+    "unterm Strich Geld,",
+    3
+   ],
+   [
+    "oder bringt sie welches?",
+    4
+   ]
+  ],
+  "loop": [
+   [
+    "Geh deinen Tag mal durch",
+    5
+   ],
+   [
+    "und stell dir vor,",
+    4
+   ]
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+<body><script src="rahmen.js"></script><script>
+const Q=new URLSearchParams(location.search),PAL=+(Q.get('p')||window.PALETTE||0);
+rahmen({SS:.01,linien:`
+uniform float R,auf,bx,by,dreh,pal;out vec4 o;
+const float N=17.5,PI=3.14159265;
+float ss(float a,float b,float x){return smoothstep(a,b,x);}
+// Hoehe der u-ten Linie ueber der Mittellinie: nahe am Lid mandelfoermig, weiter weg breiter und flacher
+float hoch(float x,float u,float h,float w){float W=w+1.1*u;float q=clamp(1.-x*x/(W*W),0.,1.);return u+h*pow(q,1.35+.9*u)*exp(-u*1.9);}
+float lin(float x,float y,float h,float w){float a=0.,b=2.2;for(int i=0;i<18;i++){float m=.5*(a+b);if(hoch(x,m,h,w)<y)a=m;else b=m;}return .5*(a+b);}
+// 0 = Grund, 1 = Linie, 2 = Augenweiss
+float iris(vec2 e){
+ float r=length(e),a=atan(e.x,e.y);
+ float gl=length(e-vec2(-.098,.108));if(gl<.052)return 2.;if(gl<.066)return 0.;
+ if(r>.318)return 0.;
+ if(r<.118)return 0.;
+ float k=floor((r-.128)/.0455);if(k<0.||k>3.)return 0.;
+ float rm=.128+.0455*(k+.5);
+ a+=dreh*(mod(k,2.)*2.-1.)*(1.+.35*k);
+ float bl=PI/3.,n=3.+k,ga=.024;            // sechs Bloecke mit Gaengen, je Reihe ein Platz mehr
+ float s=(mod(a+bl*.5+PI*4.,bl))*rm-ga*.5,br=bl*rm-ga,pl=br/n;
+ if(s<0.||s>br)return 0.;
+ float c=(fract(s/pl)-.5)*pl;
+ vec2 b=abs(vec2(c,r-rm))-vec2(pl*.5-.0062,.0165)+.007;
+ return length(max(b,0.))+min(max(b.x,b.y),0.)-.007<0.?2.:0.;
+}
+float tone(vec2 p){
+ float w=.90,hU=hoch(p.x,0.,.405*auf,w),hL=hoch(p.x,0.,.30*auf,w);
+ bool up=p.y>0.;float d=up?hU:hL,y=abs(p.y);
+ float x=abs(p.x);
+ if(y<d){
+  float gx=bx,sc=sqrt(1.-gx*gx*1.1);
+  vec2 e=(p-vec2(gx,by))/vec2(sc,1.);
+  if(length(e)<.332)return iris(e);
+  // Weiss: waagerechte Schattenlinien laufen aus den Winkeln und unter dem Oberlid spitz zu
+  float sch=max(ss(.42,.86,x),(1.-ss(.0,.085,hU-p.y))*.9);
+  float f=abs(fract(p.y*N*1.35)-.5)*2.;
+  return f<sch*1.02-.03?0.:2.;
+ }
+ float u=lin(p.x,y,up?.405*auf:.30*auf,w);
+ float f=abs(fract(u*N)-.5)*2.;            // 1 = Linienmitte (zwischen ganzen u*N)
+ float nah=pow(clamp(1.-p.x*p.x/1.0,0.,1.),1.2)*auf;
+ float L=.40;
+ if(up)L+=nah*(.62*exp(-pow((u-.10)/.055,2.))-.30*exp(-pow((u-.225)/.05,2.))+.42*exp(-pow((u-.40)/.13,2.)));
+ else L+=nah*(.45*exp(-pow((u-.07)/.05,2.))-.20*exp(-pow((u-.24)/.10,2.)));
+ L-=.16*ss(.55,1.05,length(p));
+ L-=.12*(1.-ss(.0,.05,u))*auf;
+ float hell=nah*(up?1.-ss(.30,.57,u):1.-ss(.12,.36,u));
+ float g=1.-f;                       // 0..1 von Fugenmitte zur Linienmitte
+ float wc=clamp(L,.10,.93)*ss(.02,.45,hell);if(wc<.03)wc=-1.;
+ float wd=mix(.30,1.,ss(.0,.35,hell));   // dunkler Grund um die hellen Linien
+ return g<wc?1.:(g<wd?3.:4.);
+}
+vec3 far(int i,float p){return i==0?vec3(168,8,24):i==3?vec3(168,8,24):i==4?vec3(214,18,34):vec3(255,246,232);}
+void main(){vec2 q=gl_FragCoord.xy;vec3 a=vec3(0);for(int i=0;i<5;i++)for(int j=0;j<5;j++){vec2 p=(q-.5+(vec2(i,j)+.5)/5.)/R*2.-1.;p.y-=.075;a+=pow(far(int(tone(p)+.5),pal)/255.,vec3(2.2));}a/=25.;
+ o=vec4(pow(a,vec3(1./2.2)),1);}
+`,param:t=>({pal:PAL,auf:.5*ease(t,.2,.95)+.5*ease(t,1.35,2.2),bx:-.34*ease(t,.15,.6)+.68*ease(t,.85,1.45)-.34*ease(t,1.5,2.15),by:.01,dreh:2.2*(1-ease(t,1.2,2.25))})});
+</script>

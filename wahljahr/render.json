@@ -1,0 +1,27 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Superwahljahr_2027_Fuenf_Laender_waehlen_neu",
+      "query": "?fps=60",
+      "frames": 3883,
+      "audio": [
+        {
+          "file": "mix_wahljahr_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "mix_wahljahr_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "Superwahljahr 2027: Fünf Länder wählen neu (Papierkarte mit Wappen, Hook 1, Take 2, Musik Displaced, 60 fps, 64,7 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

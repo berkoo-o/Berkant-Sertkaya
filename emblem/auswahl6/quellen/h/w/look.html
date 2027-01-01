@@ -1,0 +1,10 @@
+<!doctype html><body style="margin:0;background:#ddd"><script src="heads.js"></script>
+<script type="importmap">{"imports":{"three":"file:///home/user/Berkant-Sertkaya/node_modules/three/build/three.module.js"}}</script>
+<script type="module">import * as T from 'three';
+const d=(s,A)=>new A(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(540,540);document.body.append(r.domElement);r.setScissorTest(true);
+const s=new T.Scene();s.background=new T.Color('#ccc');s.add(new T.HemisphereLight('#fff','#666',1.2));const l=new T.DirectionalLight('#fff',2.5);l.position.set(-2,3,3);s.add(l);
+const M={};for(const k of ['m','f']){const h=HEADS[k],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d(h.p,Float32Array),3));g.setAttribute('normal',new T.BufferAttribute(d(h.n,Float32Array),3));g.setIndex(new T.BufferAttribute(d(h.i,Uint32Array),1));M[k]=new T.Mesh(g,new T.MeshStandardMaterial({color:'#e66',roughness:.5,side:2}));s.add(M[k]);}
+const c=new T.PerspectiveCamera(20,1,.01,10);
+window.setT=()=>{let n=0;for(const k of ['m','f'])for(const a of [0.6,1.57]){M.m.visible=k=='m';M.f.visible=k=='f';const y=k=='m'?1.64:1.6;c.position.set(Math.sin(a)*1.15,y+.03,Math.cos(a)*1.15);c.lookAt(0,y,0);const x=(n%2)*270,yy=n>1?0:270;r.setViewport(x,yy,270,270);r.setScissor(x,yy,270,270);r.render(s,c);n++}}
+</script>

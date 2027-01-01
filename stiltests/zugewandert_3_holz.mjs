@@ -1,0 +1,5 @@
+// Standbild des Stiltests: node stiltests/zugewandert_3_holz.mjs [ausgabe.png] [Teilbilder] [zusatz, z. B. "&cam=…&ohne"]
+import {launch} from '../kit/gpu.mjs'; import {fileURLToPath} from 'node:url';
+const [, , out = fileURLToPath(new URL('./bilder/zugewandert_3_holz.png', import.meta.url)), n = '128', zu = ''] = process.argv, b = await launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}}); let k = 0; const t0 = Date.now();
+p.on('pageerror', e => console.log('ERR', e.message, (e.stack || '').split('\n')[1] || '')); p.on('console', m => {if ((m.type() === 'error' || m.type() === 'warning') && k++ < 8) console.log('CON', m.text().slice(0, 700));});
+await p.goto(`http://localhost:8780/stiltests/zugewandert_3_holz.html?n=${n}${zu}`); const ok = await p.waitForFunction('window.ready===true', null, {timeout: 120000}).then(() => 1, () => 0); console.log(ok ? 'fertig' : 'nicht bereit', ((Date.now() - t0) / 1000).toFixed(1), 's', await p.evaluate(() => window.INFO ? JSON.stringify(window.INFO()) : '')); if (ok) await p.screenshot({path: out}); await b.close();

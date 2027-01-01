@@ -1,0 +1,3 @@
+// Kurzer stummer Bewegungsclip: node zeichen3/clip.mjs <aus.mp4> <von s> <bis s> [n 12] [bilder/s 25] [breite 432] [zusatz "&nur=2"]
+import path from 'node:path'; import {frage} from './film.mjs'; const [, , out, von, bis, n = '12', fps = '25', b = '432', zu = ''] = process.argv, Z = []; for (let i = 0; i / +fps < +bis - +von - 1e-6; i++) Z.push(+(+von + i / +fps).toFixed(4));
+const a = await frage({url: `http://localhost:8780/zeichen3/video.html?n=${n}&z=${Math.min(+n, 12)}${zu}`, zeiten: Z, fps: +fps, breite: +b, clip: true, out: path.resolve(out)}); console.log(a.log.join('\n')); process.exit(a.ok ? 0 : 1);

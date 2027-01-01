@@ -1,0 +1,27 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Wirecard_1_9_Milliarden_die_es_nie_gab",
+      "query": "?fps=60",
+      "frames": 5205,
+      "audio": [
+        {
+          "file": "mix_wirecard_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "mix_wirecard_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "1,9 Milliarden Euro, die es nie gab (Wirecard, schwarzer Look, Take 1, Musik Bone Shaker, 60 fps, 86,75 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

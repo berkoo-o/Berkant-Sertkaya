@@ -1,0 +1,16 @@
+// Bewegungstest: Panzer auf der Brücke. ?t=<s> · ?n=96 · ?z=16 · ?cam=x,y,z,az,ho,breite,abstand,blende
+import * as THREE from 'three'; import {Werk, P} from './werk.js'; import {textebene} from '../../schrift/schrift.js'; import {cl} from './zeit.js';
+const Q = new URLSearchParams(location.search), $ = i => document.getElementById(i), N = +(Q.get('n') || 48), Z = Math.min(N, +(Q.get('z') || 16)), FPS = +(Q.get('fps') || 50), D = 5.2;
+await Promise.all(['800 60px "Inter Tight"', '600 60px "Inter Tight"'].map(f => document.fonts.load(f, 'Kennst 60ö')));
+const w = new Werk($('gl')), root = new THREE.Group(); w.S.add(root); const m = (await import('./s1_bruecke.js')).bauen({w, lampe: o => w.lampe(o, root)}); root.add(m.g); m.strasse(w.g); w.strasseFertig();
+w.wald((x, y) => {const q = ((y + P / 2) % P + P) % P - P / 2; return (Math.abs(x) < 13 && q > -14 && q < 36) || (q > 1 && q < 33);}); w.umgebung();
+const STD = [3.3, .34, 0, 0, 0, 1, .55, .35]; // E, Kegel, Versatz, blau, abend, regen
+const K = [ // t, x, y, z, az, ho, breite, abstand, blende
+  [0, 2.35, 0, 2.15, 11, 1.2, 6.0, 8.4, .012], [1.4, 2.40, 0, 2.18, 10, 1.0, 5.7, 7.9, .012], [2.5, 2.75, -.1, 2.24, 7, .6, 4.9, 7.0, .011], [3.4, 3.95, -.2, 2.34, 1, .2, 2.7, 4.8, .009], [4.6, 4.45, -.2, 2.38, -3, 0, 1.75, 3.6, .008]];
+const kam = t => {const n = K.length; if (t <= K[0][0]) t = K[0][0]; if (t >= K[n - 1][0]) t = K[n - 1][0]; let i = 0; while (i < n - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], h = b[0] - a[0], u = (t - a[0]) / h, st = (j, c) => {if (j <= 0) return (K[1][c] - K[0][c]) / (K[1][0] - K[0][0]); if (j >= n - 1) return 0; const u = (K[j][c] - K[j - 1][c]) / (K[j][0] - K[j - 1][0]), v = (K[j + 1][c] - K[j][c]) / (K[j + 1][0] - K[j][0]); return u * v <= 0 ? 0 : 2 / (1 / u + 1 / v);};
+  return a.slice(1).map((_, c) => {c++; const x = u, x2 = x * x, x3 = x2 * x; return a[c] * (2 * x3 - 3 * x2 + 1) + h * st(i, c) * (x3 - 2 * x2 + x) + b[c] * (3 * x2 - 2 * x3) + h * st(i + 1, c) * (x3 - x2);});};
+window.CAM = Q.has('cam') ? Q.get('cam').split(',').map(Number) : null;
+const stelle = t => {w.zeit(t); m.stelle(t); const k = window.CAM ? [...window.CAM] : kam(t); if (!window.CAM) {const nah = Math.exp(-(((m.yP(t) + 5) / 5) ** 2)); k[2] += .012 * nah * Math.sin(t * 47) + .008 * nah * Math.sin(t * 71 + 1); k[0] += .008 * nah * Math.sin(t * 39 + 2);} const nahS = 1 - Math.min(1, Math.max(0, (k[5] - 1.5) / 3)); w.kamera([...k, STD[0] * (1.15 - .5 * nahS), .46 - .12 * nahS, -1.6 * (1 - nahS), 3 * (1 - nahS), -.4 * (1 - nahS), ...STD.slice(5)]);};
+const setOv = Q.has('ohne') ? () => {} : textebene({TITEL: [["t", -1, 99, "Kennst du alle<br>6 Zeichen?<small>Eins musst du selbst lösen</small>"]], SUB: [[-.2, 99, "Dieses Schild gilt nicht für dich,|sondern für Panzer."]], QUELLEN: [[-1, "Modell vereinfacht"]], FOLGEN: [90, 91], WORTE: []}); if (Q.has('ohne')) document.body.classList.add('ohne');
+window.setT = t => {w.bild(t, stelle, N, Z); setOv(t);}; window.TOTAL = Math.round(D * FPS); window.renderFrame = f => {window.setT(f / FPS); const g = w.r.getContext(), p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p);};
+window.WERK = w; window.M = m; window.INFO = w.r.info; window.setT(+(Q.get('t') || 0)); window.ready = true;

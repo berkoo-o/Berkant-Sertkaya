@@ -1,0 +1,760 @@
+[
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 3.6,
+  "nah": 2.45,
+  "art": "Panzer Motor",
+  "x": -0.45,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 3.4,
+  "nah": 2.45,
+  "art": "Panzer Ketten",
+  "x": -0.5,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 0,
+  "bis": 12,
+  "art": "Regen auf Stahl",
+  "x": 0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 0.934,
+  "bis": 1.334,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": -0.45,
+  "staerke": 0.9
+ },
+ {
+  "station": 1,
+  "t": 1.45,
+  "bis": 2.95,
+  "nah": 2.1,
+  "art": "Wasserschwall aus der Pfütze",
+  "x": -0.35,
+  "staerke": 0.9
+ },
+ {
+  "station": 1,
+  "t": 1.566,
+  "bis": 1.966,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": -0.45,
+  "staerke": 0.54
+ },
+ {
+  "station": 1,
+  "t": 1.974,
+  "bis": 2.947,
+  "nah": 2.45,
+  "art": "Panzer rollt dicht vorbei",
+  "x": -0.7,
+  "staerke": 1
+ },
+ {
+  "station": 1,
+  "t": 4,
+  "bis": 6.3,
+  "art": "Tropfen vom Schild",
+  "x": 0.1,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 5.069,
+  "bis": 5.369,
+  "art": "Lichtfleck auf 50",
+  "x": -0.1,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 5.6,
+  "bis": 8.1,
+  "nah": 7.43,
+  "art": "zweiter Panzer rollt dicht vorbei",
+  "x": -0.8,
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 5.809,
+  "bis": 6.129,
+  "art": "Lichtfleck auf 90",
+  "x": 0.2,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 6.224,
+  "bis": 6.624,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": -0.7,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 6.35,
+  "bis": 7.7,
+  "nah": 7.15,
+  "art": "Wasserschwall vom zweiten Panzer",
+  "x": -0.7,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 6.855,
+  "bis": 7.255,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": -0.7,
+  "staerke": 0.3
+ },
+ {
+  "station": 1,
+  "t": 6.9,
+  "bis": 9.6,
+  "nah": 8.25,
+  "art": "Kamera jagt durch die Brücke",
+  "x": 0,
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 7.92,
+  "bis": 8.2,
+  "nah": 8.02,
+  "art": "Luftschlag am Stahlträger",
+  "x": 0.1,
+  "staerke": 0.8
+ },
+ {
+  "station": 1,
+  "t": 8.11,
+  "bis": 8.46,
+  "art": "Licht an",
+  "x": 0.3,
+  "staerke": 0.55
+ },
+ {
+  "station": 1,
+  "t": 8.26,
+  "bis": 8.54,
+  "nah": 8.36,
+  "art": "Luftschlag am Stahlträger",
+  "x": 0.1,
+  "staerke": 0.72
+ },
+ {
+  "station": 1,
+  "t": 8.43,
+  "bis": 8.78,
+  "art": "Licht an",
+  "x": -0.3,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 8.58,
+  "bis": 8.86,
+  "nah": 8.68,
+  "art": "Luftschlag am Stahlträger",
+  "x": 0.1,
+  "staerke": 0.64
+ },
+ {
+  "station": 1,
+  "t": 8.83,
+  "bis": 9.18,
+  "art": "Licht an",
+  "x": 0.3,
+  "staerke": 0.45
+ },
+ {
+  "station": 1,
+  "t": 9.1,
+  "bis": 9.7,
+  "art": "Brücke öffnet sich, Kamera steigt",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 9.19,
+  "bis": 9.54,
+  "art": "Licht an",
+  "x": -0.3,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 9.47,
+  "bis": 9.82,
+  "art": "Licht an",
+  "x": 0.3,
+  "staerke": 0.35
+ },
+ {
+  "station": 1,
+  "t": 9.85,
+  "bis": 10.25,
+  "art": "Licht pulst",
+  "x": -0.35,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 11.1,
+  "bis": 12.6,
+  "art": "Kamera sinkt in den Nebel",
+  "x": 0,
+  "staerke": 0.45
+ },
+ {
+  "station": 2,
+  "t": 11.7,
+  "bis": 13.35,
+  "art": "Gegenverkehr",
+  "nah": 13.12,
+  "x": -0.8,
+  "staerke": 0.9
+ },
+ {
+  "station": 2,
+  "t": 12.75,
+  "bis": 13.6,
+  "art": "Gischt",
+  "nah": 13.18,
+  "x": -0.6,
+  "staerke": 0.7
+ },
+ {
+  "station": 2,
+  "t": 13.2,
+  "bis": 13.6,
+  "art": "Tropfen auf der Linse",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
+  "station": 2,
+  "t": 15.044,
+  "bis": 15.344,
+  "art": "Reflektor leuchtet auf",
+  "x": 0.3,
+  "staerke": 0.3
+ },
+ {
+  "station": 2,
+  "t": 15.1,
+  "bis": 17.1,
+  "art": "Überholer",
+  "nah": 16.1,
+  "x": -0.4,
+  "staerke": 0.9
+ },
+ {
+  "station": 2,
+  "t": 16.1,
+  "bis": 16.95,
+  "art": "Gischt",
+  "nah": 16.36,
+  "x": -0.2,
+  "staerke": 0.7
+ },
+ {
+  "station": 2,
+  "t": 16.15,
+  "bis": 17.2,
+  "art": "Kamera zieht über die Straße",
+  "nah": 16.75,
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 2,
+  "t": 17.284,
+  "bis": 17.584,
+  "art": "Reflektor leuchtet auf",
+  "x": -0.3,
+  "staerke": 0.3
+ },
+ {
+  "station": 3,
+  "t": 17.6,
+  "bis": 20.4,
+  "nah": 19.35,
+  "art": "laster_ueberholt",
+  "x": 0.8,
+  "staerke": 1
+ },
+ {
+  "station": 3,
+  "t": 18.7,
+  "bis": 20.2,
+  "nah": 19.6,
+  "art": "gischt_ueberholen",
+  "x": 0.6,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 20.2,
+  "bis": 23.6,
+  "art": "laster_fahrt",
+  "x": 0.1,
+  "staerke": 0.4
+ },
+ {
+  "station": 3,
+  "t": 23.6,
+  "bis": 26.2,
+  "nah": 25,
+  "art": "laster_vorbei",
+  "x": 0.6,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 24.38,
+  "bis": 24.75,
+  "nah": 24.5,
+  "art": "wasserwand",
+  "x": 0.2,
+  "staerke": 1
+ },
+ {
+  "station": 3,
+  "t": 24.58,
+  "bis": 24.78,
+  "nah": 24.68,
+  "art": "rad",
+  "x": 0.7,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 24.83,
+  "bis": 25.03,
+  "nah": 24.93,
+  "art": "rad",
+  "x": 0.7,
+  "staerke": 0.8
+ },
+ {
+  "station": 3,
+  "t": 25.5,
+  "bis": 25.7,
+  "nah": 25.6,
+  "art": "rad",
+  "x": 0.7,
+  "staerke": 0.9
+ },
+ {
+  "station": 4,
+  "t": 28.05,
+  "bis": 29.4,
+  "art": "Reflektoren glimmen",
+  "x": 0.3,
+  "staerke": 0.25
+ },
+ {
+  "station": 4,
+  "t": 30.6,
+  "bis": 31,
+  "art": "Laub raschelt, Reh hebt Kopf",
+  "x": 0.2,
+  "staerke": 0.3
+ },
+ {
+  "station": 4,
+  "t": 31.2,
+  "bis": 33.4,
+  "nah": 32.4,
+  "art": "Auto zieht vorbei, nasse Reifen",
+  "x": -0.6,
+  "staerke": 0.75
+ },
+ {
+  "station": 4,
+  "t": 32.5,
+  "bis": 33.8,
+  "art": "Bremsen auf nasser Straße",
+  "x": -0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": 4,
+  "t": 32.95,
+  "bis": 33.25,
+  "art": "Absprung im Laub",
+  "x": 0.7,
+  "staerke": 0.4
+ },
+ {
+  "station": 4,
+  "t": 33.31,
+  "art": "Huf im Kies",
+  "x": 0.75,
+  "staerke": 0.2
+ },
+ {
+  "station": 4,
+  "t": 33.556,
+  "bis": 34.1,
+  "art": "Reh stößt sich ab, Wasser spritzt",
+  "x": 0.25,
+  "staerke": 0.6
+ },
+ {
+  "station": 4,
+  "t": 34.339,
+  "bis": 34.578,
+  "art": "Reh landet, Wasser spritzt",
+  "x": -0.35,
+  "staerke": 0.6
+ },
+ {
+  "station": 4,
+  "t": 34.754,
+  "art": "Huf auf Asphalt",
+  "x": -0.49,
+  "staerke": 0.2
+ },
+ {
+  "station": 4,
+  "t": 34.874,
+  "art": "Huf auf Asphalt",
+  "x": -0.61,
+  "staerke": 0.2
+ },
+ {
+  "station": 4,
+  "t": 35.05,
+  "bis": 36.6,
+  "nah": 35.75,
+  "art": "Auto fährt an, nasse Reifen",
+  "x": -0.5,
+  "staerke": 0.7
+ },
+ {
+  "station": 4,
+  "t": 35.081,
+  "bis": 35.6,
+  "art": "Reh bricht ins Unterholz",
+  "x": -0.9,
+  "staerke": 0.4
+ },
+ {
+  "station": 5,
+  "t": 35.99,
+  "bis": 38.91,
+  "art": "Blinker klickt (alle 0,68 s)",
+  "x": -0.5,
+  "staerke": 0.2
+ },
+ {
+  "station": 5,
+  "t": 36.3,
+  "bis": 38.4,
+  "nah": 36.4,
+  "art": "rotes Auto wechselt die Spur nach links, nasse Reifen",
+  "x": -0.5,
+  "staerke": 0.5
+ },
+ {
+  "station": 5,
+  "t": 37.2,
+  "bis": 42.6,
+  "nah": 42.3,
+  "art": "Dieselmotor Bagger",
+  "x": 0.5,
+  "staerke": 0.35
+ },
+ {
+  "station": 5,
+  "t": 39.8,
+  "bis": 40.5,
+  "art": "Lichtglanz die Streifen hinab",
+  "x": 0.25,
+  "staerke": 0.5
+ },
+ {
+  "station": 5,
+  "t": 40.55,
+  "bis": 41.1,
+  "art": "Losfahren auf nasser Straße",
+  "x": 0,
+  "staerke": 0.6
+ },
+ {
+  "station": 5,
+  "t": 40.6,
+  "bis": 42.2,
+  "nah": 42.1,
+  "art": "Bagger schwenkt, Hydraulik",
+  "x": 0.5,
+  "staerke": 0.55
+ },
+ {
+  "station": 5,
+  "t": 40.77,
+  "bis": 41.04,
+  "nah": 40.89,
+  "art": "Lauflicht pulsiert, Bake dicht rechts",
+  "x": 0.8,
+  "staerke": 0.3
+ },
+ {
+  "station": 5,
+  "t": 40.8,
+  "bis": 43.1,
+  "nah": 42,
+  "art": "Luftzug je Bake, Tiefflug",
+  "x": 0.5,
+  "staerke": 0.6
+ },
+ {
+  "station": 5,
+  "t": 40.9,
+  "bis": 41.7,
+  "art": "Schotter rieselt aus der Schaufel",
+  "x": 0.45,
+  "staerke": 0.35
+ },
+ {
+  "station": 5,
+  "t": 41.8,
+  "bis": 42.6,
+  "nah": 42.3,
+  "art": "Schotter prasselt auf den Haufen",
+  "x": 0.6,
+  "staerke": 0.75
+ },
+ {
+  "station": 5,
+  "t": 41.83,
+  "bis": 42.1,
+  "nah": 41.95,
+  "art": "Lauflicht pulsiert, Bake dicht rechts",
+  "x": 0.8,
+  "staerke": 0.4
+ },
+ {
+  "station": 5,
+  "t": 42.92,
+  "bis": 43.19,
+  "nah": 43.04,
+  "art": "Lauflicht pulsiert, Bake dicht rechts",
+  "x": 0.8,
+  "staerke": 0.5
+ },
+ {
+  "station": 6,
+  "t": 43.35,
+  "bis": 44.1,
+  "art": "Kamera schwenkt hoch zum Dach",
+  "x": 0.4,
+  "staerke": 0.25
+ },
+ {
+  "station": 6,
+  "t": 44.2,
+  "bis": 49.2,
+  "nah": 45.17,
+  "art": "Hubschrauber donnert über uns weg, Rotor",
+  "x": -0.15,
+  "staerke": 1
+ },
+ {
+  "station": 6,
+  "t": 45.1,
+  "bis": 46.9,
+  "nah": 45.6,
+  "art": "Abwind, Regen und Laub",
+  "x": 0.1,
+  "staerke": 0.55
+ },
+ {
+  "station": 6,
+  "t": 45.65,
+  "bis": 47,
+  "nah": 46.3,
+  "art": "Kamera hebt ab, Wind",
+  "x": 0,
+  "staerke": 0.4
+ },
+ {
+  "station": 6,
+  "t": 46.2,
+  "bis": 46.5,
+  "art": "Suchlicht geht an",
+  "x": 0,
+  "staerke": 0.3
+ },
+ {
+  "station": 6,
+  "t": 46.34,
+  "bis": 46.66,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.35,
+  "staerke": 0.4
+ },
+ {
+  "station": 6,
+  "t": 47.092,
+  "bis": 47.372,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.32,
+  "staerke": 0.35
+ },
+ {
+  "station": 6,
+  "t": 47.602,
+  "bis": 47.832,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.29,
+  "staerke": 0.3
+ },
+ {
+  "station": 6,
+  "t": 47.972,
+  "bis": 48.192,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.26,
+  "staerke": 0.25
+ },
+ {
+  "station": 6,
+  "t": 48.1,
+  "bis": 49.3,
+  "nah": 48.9,
+  "art": "Kamera stürzt zur Straße",
+  "x": 0,
+  "staerke": 0.5
+ },
+ {
+  "station": 6,
+  "t": 48.432,
+  "bis": 48.672,
+  "art": "Licht springt zum Pfahl",
+  "x": -0.23,
+  "staerke": 0.2
+ },
+ {
+  "station": 7,
+  "t": 48.9,
+  "bis": 51.25,
+  "nah": 49.4,
+  "art": "laster_rollt_aus",
+  "x": 0.4,
+  "staerke": 0.6
+ },
+ {
+  "station": 7,
+  "t": 50.2,
+  "bis": 51.28,
+  "art": "bremse_leise",
+  "x": 0.3,
+  "staerke": 0.3
+ },
+ {
+  "station": 7,
+  "t": 51.35,
+  "bis": 52,
+  "art": "druckluft",
+  "x": 0.2,
+  "staerke": 0.7
+ },
+ {
+  "station": 7,
+  "t": 52.5,
+  "bis": 53.95,
+  "nah": 53.2,
+  "art": "laster_vorbei_leerlauf",
+  "x": 0.7,
+  "staerke": 0.6
+ },
+ {
+  "station": 7,
+  "t": 52.95,
+  "bis": 53.15,
+  "nah": 53.05,
+  "art": "rad",
+  "x": 0.7,
+  "staerke": 0.6
+ },
+ {
+  "station": 7,
+  "t": 53.02,
+  "bis": 53.6,
+  "nah": 53.18,
+  "art": "druckluft_wasser",
+  "x": 0.6,
+  "staerke": 0.8
+ },
+ {
+  "station": 7,
+  "t": 53.46,
+  "bis": 53.66,
+  "nah": 53.56,
+  "art": "rad",
+  "x": 0.7,
+  "staerke": 0.6
+ },
+ {
+  "station": 1,
+  "t": 54,
+  "bis": 56.727,
+  "art": "Regen auf Stahl",
+  "x": 0.2,
+  "staerke": 0.4
+ },
+ {
+  "station": 1,
+  "t": 54.2,
+  "bis": 56.727,
+  "art": "Motor kommt näher",
+  "x": 0.05,
+  "staerke": 0.5
+ },
+ {
+  "station": 1,
+  "t": 54.504,
+  "bis": 54.904,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": 0.05,
+  "staerke": 0.35
+ },
+ {
+  "station": 1,
+  "t": 55.135,
+  "bis": 55.535,
+  "art": "Rumpeln am Fahrbahnübergang",
+  "x": 0.05,
+  "staerke": 0.21
+ },
+ {
+  "station": 1,
+  "t": 55.2,
+  "bis": 56.727,
+  "art": "Ketten kommen näher",
+  "x": 0,
+  "staerke": 0.55
+ },
+ {
+  "station": 7,
+  "t": 55.234,
+  "bis": 56.6,
+  "art": "pfuetzenringe",
+  "x": 0,
+  "staerke": 0.5
+ }
+]

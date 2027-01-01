@@ -1,0 +1,339 @@
+{
+ "name": "Wenn heute Bundestagswahl wäre (Pop-up-Buch)",
+ "titel_datei": "Wenn_heute_Bundestagswahl_waere",
+ "matte": "#8a7f93",
+ "tisch": "#9c92a5",
+ "grund": "#a29aac",
+ "schatten": "38,30,50",
+ "folgen": [
+  36.2,
+  39.7
+ ],
+ "module": [
+  "s1_saal",
+  "s2_umfragen",
+  "s3_neuer_saal",
+  "s4_huerde",
+  "s5_mehrheit",
+  "s6_tisch",
+  "s7_kalender",
+  "s8_vertrauen"
+ ],
+ "wenden": [
+  [
+   "wahl",
+   0.05,
+   0.9
+  ],
+  [
+   "spiel",
+   0.04,
+   0.86
+  ],
+  [
+   "zulegen",
+   0.04,
+   0.86
+  ],
+  [
+   "frage",
+   0.05,
+   0.88
+  ],
+  [
+   "duo",
+   0.05,
+   0.86
+  ],
+  [
+   "bleibt",
+   0.16,
+   0.88
+  ],
+  [
+   "termin",
+   0.04,
+   0.86
+  ]
+ ],
+ "zurueck": [
+  "vertrauen",
+  0.16
+ ],
+ "titel": [
+  [
+   "t",
+   -1,
+   4.0,
+   "<b class=\"h\">Wenn heute<br>Wahl wäre</b>"
+  ],
+  [
+   "n",
+   4.05,
+   "Ewahl+0.3",
+   "328 → 245<small>Sitze für Union und SPD</small>"
+  ],
+  [
+   "t",
+   "Bspiel",
+   "Espiel+0.05",
+   "Keine Vorhersage<small>Schnitt aus 8 Umfragen</small>"
+  ],
+  [
+   "n",
+   "Bafd+1.0",
+   "Ezweihundert+0.2",
+   "152 → 201<small>Sitze für die AfD</small>"
+  ],
+  [
+   "t",
+   "Bzulegen",
+   "Ezulegen+0.05",
+   "Grüne +26, Linke +8<small>Sitze mehr als 2025</small>"
+  ],
+  [
+   "t",
+   "Bhuerde+0.1",
+   "Ehuerde+0.25",
+   "FDP 3,4 %<br>BSW 3,1 %"
+  ],
+  [
+   "t",
+   "Bfrage",
+   "Efrage+0.05",
+   "Wer könnte<br>regieren?"
+  ],
+  [
+   "n",
+   "Bmehrheit+0.9",
+   "Emehrheit+0.2",
+   "316<small>Sitze braucht eine Mehrheit</small>"
+  ],
+  [
+   "n",
+   "Bduo+0.3",
+   "Eduo+0.05",
+   "347<small>Sitze für AfD und Union zusammen</small>"
+  ],
+  [
+   "t",
+   "Bkeine+0.1",
+   "Ecdu+0.2",
+   "Zwei Absagen<small>an AfD und Linke</small>"
+  ],
+  [
+   "n",
+   "Bbleibt+0.4",
+   "Ebleibt+0.15",
+   "356<small>Union, SPD und Grüne zusammen</small>"
+  ],
+  [
+   "t",
+   "Btermin+0.1",
+   "Etermin+0.05",
+   "Reguläre Wahl:<br>Anfang 2029"
+  ],
+  [
+   "t",
+   "Bvertrauen+0.1",
+   "Evertrauen+0.1",
+   "So ginge es<br>früher"
+  ],
+  [
+   "t",
+   "Bschluss",
+   "Eschluss+0.5",
+   "Welches<br>Bündnis?"
+  ],
+  [
+   "t",
+   "Bdenn",
+   99,
+   "<b class=\"h\">Wenn heute<br>Wahl wäre</b>"
+  ]
+ ],
+ "quellen": [
+  [
+   -1,
+   "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"
+  ],
+  [
+   "Bspiel-0.3",
+   "wahlrecht.de, 8 Umfragen, 12.549 Befragte"
+  ],
+  [
+   "Bafd-0.3",
+   "eigene Rechnung nach Sainte-Laguë, 630 Sitze"
+  ],
+  [
+   "Bhuerde-0.3",
+   "wahlrecht.de, § 4 Bundeswahlgesetz"
+  ],
+  [
+   "Bmehrheit-0.3",
+   "Art. 63 Grundgesetz, eigene Rechnung"
+  ],
+  [
+   "Bkeine-0.3",
+   "YouGov, Mai 2026 · CDU-Beschluss vom 08.12.2018"
+  ],
+  [
+   "Btermin-0.3",
+   "Bundeswahlleiterin, Forschungsgruppe Wahlen"
+  ],
+  [
+   "Bvertrauen-0.3",
+   "Art. 68 und 39 Grundgesetz"
+  ],
+  [
+   "Bschluss-0.3",
+   "Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung"
+  ]
+ ],
+ "untertitel": {
+  "wahl": [
+   [
+    "Wäre heute Bundestagswahl,",
+    3
+   ],
+   [
+    "müssten Union und SPD",
+    4
+   ],
+   [
+    "83 Stühle räumen.",
+    3
+   ]
+  ],
+  "spiel": [
+   [
+    "Das ist keine Vorhersage,",
+    4
+   ],
+   [
+    "sondern ein Gedankenspiel",
+    3
+   ],
+   [
+    "mit aktuellen Umfragen.",
+    3
+   ]
+  ],
+  "zweihundert": [
+   [
+    "Sie hätte dann rund 200 Sitze,",
+    6
+   ],
+   [
+    "bei der letzten Wahl waren es 152.",
+    7
+   ]
+  ],
+  "huerde": [
+   [
+    "FDP und BSW blieben",
+    4
+   ],
+   [
+    "an der Fünf-Prozent-Hürde hängen.",
+    4
+   ]
+  ],
+  "mehrheit": [
+   [
+    "Für eine Mehrheit",
+    3
+   ],
+   [
+    "braucht man 316 Sitze.",
+    4
+   ]
+  ],
+  "duo": [
+   [
+    "Zu zweit schaffen das im Umfrageschnitt",
+    6
+   ],
+   [
+    "nur AfD und Union.",
+    4
+   ]
+  ],
+  "keine": [
+   [
+    "Mit der AfD will im Bundestag",
+    6
+   ],
+   [
+    "aber keine andere Partei koalieren.",
+    5
+   ]
+  ],
+  "cdu": [
+   [
+    "Und die CDU lehnt auch",
+    5
+   ],
+   [
+    "ein Bündnis mit der Linken ab.",
+    6
+   ]
+  ],
+  "bleibt": [
+   [
+    "Bleibt es dabei,",
+    3
+   ],
+   [
+    "reicht es rechnerisch nur für",
+    5
+   ],
+   [
+    "Union, SPD und Grüne zusammen.",
+    5
+   ]
+  ],
+  "termin": [
+   [
+    "Umfragen können aber danebenliegen,",
+    4
+   ],
+   [
+    "und regulär gewählt wird",
+    4
+   ],
+   [
+    "erst in gut zwei Jahren.",
+    5
+   ]
+  ],
+  "vertrauen": [
+   [
+    "Früher geht es zum Beispiel,",
+    5
+   ],
+   [
+    "wenn der Kanzler die Vertrauensfrage verliert",
+    6
+   ],
+   [
+    "und der Bundespräsident",
+    3
+   ],
+   [
+    "den Bundestag auflöst.",
+    3
+   ]
+  ],
+  "schluss": [
+   [
+    "Welches Bündnis",
+    2
+   ],
+   [
+    "könntest du dir vorstellen?",
+    4
+   ]
+  ]
+ }
+}

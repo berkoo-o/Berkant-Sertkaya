@@ -1,0 +1,88 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Entwurf A „Redaktion“: Textebene für die Videos</title><style>
+/* Eine Familie: Inter Tight. 800 = Titel und Zahlen, 600 = Unterzeile und Untertitel, 500 = Quelle
+   Aufruf: entwurf_a.html?bild=1..4 &z=titel|quiz|zahl|volt|gedanke &sub=0..3|- &t=<s seit Einsatz> &d=<Standzeit> &leer &folgen &zonen=tiktok|reels|shorts */
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+:root{--x:84px;--oben:288px}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:'Inter Tight';font-kerning:normal;-webkit-font-smoothing:antialiased}
+#bild{position:absolute;inset:0;background-size:cover}
+#o,#u{position:absolute;left:0;width:1080px;mix-blend-mode:multiply}#o{top:0}#u{bottom:0}
+/* Zeilen sind auf Versalhöhe und Grundlinie beschnitten, „top“ ist deshalb genau die Oberkante der Großbuchstaben */
+.z{display:block;width:max-content;white-space:nowrap;text-box:trim-both cap alphabetic}
+#kopf{position:absolute;left:var(--x);top:var(--oben);filter:drop-shadow(0 1px 1.5px rgba(6,10,22,.34)) drop-shadow(0 0 15px rgba(6,10,22,.34))} /* Schatten am Block, nicht je Zeile, sonst dunkelt Zeile 2 die Unterkante von Zeile 1 ab */
+.titel .z{font-weight:800;font-size:104px;line-height:1;letter-spacing:-.013em;word-spacing:.02em}.titel .z+.z{margin-top:32px}
+.zahl .z{font-weight:800;font-size:168px;line-height:1;letter-spacing:-.032em}.zahl .tab{font-feature-settings:'tnum'}
+.zahl .alt{opacity:.62}.zahl .einheit{font-size:84px;letter-spacing:-.02em;margin-left:.3em}
+.pfeil{display:inline-block;width:.62em;height:.73em;margin:0 .2em;vertical-align:baseline;overflow:visible}
+#kopf .unter{font-weight:600;font-size:40px;line-height:1;letter-spacing:.006em;word-spacing:.04em;margin-top:40px;text-shadow:0 0 16px rgba(6,10,22,.42)}
+#leiste{position:absolute;left:var(--x);top:262px;display:flex;gap:10px}
+#leiste i{position:relative;display:block;width:54px;height:54px;border-radius:13px;box-sizing:border-box;font:600 29px/54px 'Inter Tight';text-align:center;color:rgba(255,255,255,.82);background:rgba(8,14,32,.26);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+#leiste i.voll{background:#f3f5f9;box-shadow:0 2px 10px rgba(6,10,22,.3)}#leiste svg{position:absolute;left:5px;top:5px;width:44px;height:44px}
+#sub{position:absolute;left:var(--x);width:806px;top:1400px;font-weight:600;font-size:48px;line-height:1;letter-spacing:.006em;word-spacing:.04em;filter:drop-shadow(0 1px 1.5px rgba(6,10,22,.5)) drop-shadow(0 0 11px rgba(6,10,22,.5))}
+#sub .z+.z{margin-top:23px}
+#quelle{position:absolute;left:var(--x);top:1534px;font-weight:500;font-size:24px;line-height:1;letter-spacing:.008em;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(6,10,22,.5),0 0 12px rgba(6,10,22,.4)}
+#folgen{position:absolute;right:76px;top:861px;display:none;align-items:center;height:66px;box-sizing:border-box;padding:0 26px 0 10px;border-radius:33px;background:#fff;color:#16171b;font-weight:700;font-size:37px;letter-spacing:-.005em;filter:drop-shadow(0 8px 16px rgba(6,10,22,.28));transform-origin:calc(100% - 51px) 81px}
+#folgen::after{content:"";position:absolute;right:38px;bottom:-14px;border:solid transparent;border-width:15px 13px 0;border-top-color:#fff}
+#folgen svg{width:46px;height:46px;margin-right:11px}
+#zonen{position:absolute;inset:0;font:500 22px/1.2 'Inter Tight'}#zonen b{position:absolute;box-sizing:border-box;background:rgba(224,30,43,.30);border:2px solid rgba(255,90,100,.9);font-weight:600;padding:6px 10px;color:#fff}
+</style></head><body><div id="bild"></div><div id="o"></div><div id="u"></div><div id="kopf"></div><div id="leiste"></div><div id="sub"></div><div id="quelle"></div>
+<div id="folgen"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#E01E2B"/><path d="M23 13v20M13 23h20" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg>Folgen</div><div id="zonen"></div>
+<script type="module">
+const P = new URLSearchParams(location.search), $ = i => document.getElementById(i), bild = +(P.get('bild') || 1), t = P.has('t') ? +P.get('t') : 9;
+const PFEIL = '<svg class="pfeil" viewBox="0 0 62 73"><path d="M3 36.5H56M36 14.5L58 36.5L36 58.5" fill="none" stroke="#fff" stroke-width="13.5" stroke-linejoin="miter" stroke-linecap="butt"/></svg>';
+const KOPF = {titel: ['titel', ['Wenn heute', 'Wahl wäre']], quiz: ['titel', ['Kennst du alle', '6 Zeichen?'], 'Das letzte kann dein Leben retten'], gedanke: ['titel', ['Gedankenspiel'], 'Was wäre ohne Zugewanderte?'],
+  zahl: ['zahl', [`<span class="tab alt">328</span>${PFEIL}<span class="tab">245</span>`], 'Sitze für Union und SPD'], volt: ['zahl', ['15.000<span class="einheit">Volt</span>'], 'üblich bei der Bahn']};
+const SUB = ['Die Ladung reagiert gefährlich mit Wasser.', '83 Stühle räumen.', 'ein Pfeil blinden Menschen die Richtung', '„Süß“, sagt sie, „größer als ein Öltank.“'];
+const QUELLE = 'Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung';
+const VOR = {1: ['quiz', 0, 'Modell vereinfacht · Quelle: BAM, ADR'], 2: ['titel', 1, QUELLE], 3: ['zahl', 1, QUELLE], 4: ['gedanke', 2, 'Modell vereinfacht · Quelle: Statistisches Bundesamt']}[bild];
+const z = P.get('z') || VOR[0], sub = P.get('sub') ?? VOR[1];
+
+// Zeilenumbruch nach Sinn: getrennt wird vor Präposition, Artikel oder Bindewort und nach Satzzeichen, nie nach Artikel, Präposition, Zahl oder Beiwort; „|“ erzwingt den Umbruch
+const VORN = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|aber|denn|weil|dass|ob|wenn|als|wie|in|im|an|am|auf|aus|bei|beim|bis|durch|für|gegen|mit|nach|ohne|pro|seit|über|um|unter|von|vom|vor|zu|zum|zur|zwischen|nicht|rund|jeder|jede|jedes|Millionen|Milliarden)$/i, FUER = /^(ich|du|er|sie|es|wir|ihr|man|sich)$/;
+function umbruch(s, breit, max) { if (s.includes('|')) return s.split('|'); if (breit(s) <= max) return [s]; const w = s.split(' '); let b = null;
+  for (let i = 1; i < w.length; i++) { const l = w.slice(0, i).join(' '), r = w.slice(i).join(' '), bl = breit(l), br = breit(r); if (Math.max(bl, br) > max) continue; const v = w[i - 1];
+    let k = Math.abs(bl - br) / max * 1.1; if (i === 1 || i === w.length - 1) k += .9; if (/[,.:;!?]$/.test(v)) k -= .5; else if (VORN.test(v) || /\d$/.test(v)) k += 1; else if (/^[a-zäöü].*(en|er|es|em|e)$/.test(v) && /^[A-ZÄÖÜ]/.test(w[i])) k += .7; if (/^(und|oder)$/.test(w[i]) && /^[A-ZÄÖÜ]/.test(v) && /^[A-ZÄÖÜ]/.test(w[i + 1] || '')) k += .7; else if (VORN.test(w[i]) && !/^(Millionen|Milliarden|nicht)$/.test(w[i])) k -= .2; if (FUER.test(w[i])) k += .5; if (!b || k < b[0]) b = [k, [l, r]]; }
+  return b ? b[1] : [s]; }
+
+// Optische Kante: Die Vorbreite des ersten Zeichens wird ausgeglichen, senkrechte Stämme stehen genau auf x 84, Rundungen und Schrägen ragen 1 bis 2 % darüber hinaus
+const C = document.createElement('canvas').getContext('2d');
+function kante(e) { const s = getComputedStyle(e), c = e.textContent.trim()[0]; C.font = `${s.fontWeight} 200px 'Inter Tight'`; const g = parseFloat(s.fontSize), vor = -C.measureText(c).actualBoundingBoxLeft / 200, ueber = /[OCGQSÖ0-9etcosadqg]/.test(c) && c !== '1' ? .010 : /[WVYATJ1]/.test(c) ? .012 : 0; e.style.marginLeft = `${-(vor + ueber) * g}px`; }
+
+// Verlauf: multipliziert das Bild mit seinem eigenen, abgedunkelten Farbton. Stärke aus der gemessenen Helligkeit, dunkle Bilder bleiben unverändert (im Video ein fester Wert für das ganze Video, sonst pumpt es)
+async function verlauf() { const im = new Image(); im.src = `a/bild_${bild}.jpg`; await im.decode(); const c = document.createElement('canvas'); c.width = 108; c.height = 192; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0, 108, 192); const lin = v => (v / 255) ** 2.2;
+  const mess = (x0, y0, x1, y1, ziel) => { const d = x.getImageData(x0, y0, x1 - x0, y1 - y0).data, L = [], m = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) { L.push(.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2])); for (let k = 0; k < 3; k++) m[k] += d[i + k]; } L.sort((a, b) => a - b); const l = L[Math.floor(L.length * .9)], M = Math.max(...m), f = Math.min(1, (ziel / Math.max(l, .001)) ** (1 / 2.2)); const warm = m[0] === M ? Math.min(1, (1 - Math.min(...m) / M) * 8) : 0, kuehl = [.90 + .10 * warm, .95 + .05 * warm, 1]; // neutrale und blaue Bilder werden leicht kühl, warme behalten ihren eigenen Ton
+    return {l, f, ton: m.map((v, k) => f * (1 - (1 - (v / M) ** 1.5 * kuehl[k]) * Math.min(1, 1.7 * (1 - f))))}; };
+  const h = $('kopf').getBoundingClientRect().bottom, o = mess(8, 27, 80, Math.round(h / 10), .25), u = mess(8, 138, 89, 156, .185), rgb = (T, a) => `rgb(${T.map(v => Math.round(255 * (1 - (1 - v) * a))).join(' ')})`, weich = q => q * q * q * (q * (q * 6 - 15) + 10);
+  const stufen = (T, voll, ende) => { const s = [`${rgb(T, 1)} 0`, `${rgb(T, 1)} ${voll}px`]; for (let i = 1; i <= 12; i++) s.push(`${rgb(T, 1 - weich(i / 12))} ${Math.round(voll + (ende - voll) * i / 12)}px`); return s.join(','); };
+  $('o').style.height = `${h + 270}px`; $('o').style.background = `linear-gradient(to bottom,${stufen(o.ton, h + 6, h + 270)})`; $('u').style.height = '800px'; $('u').style.background = `linear-gradient(to top,${stufen(u.ton, 500, 800)})`;
+  return `Bild ${bild}: oben L ${o.l.toFixed(3)} Faktor ${o.f.toFixed(2)} ${rgb(o.ton, 1)} · unten L ${u.l.toFixed(3)} Faktor ${u.f.toFixed(2)} ${rgb(u.ton, 1)}`; }
+
+// Zeichenleiste der Quizvideos: klein als Kopfzeile über dem Titel
+const I = ['<rect x="8" y="14" width="44" height="32" rx="2" fill="#F47A00" stroke="#111" stroke-width="4"/><path d="M8 30h44" stroke="#111" stroke-width="4"/>', '<path d="M35 6L18 33h11l-6 21 20-29H32z" fill="#e0212c"/>', '', '', '', ''];
+function leiste() { $('leiste').innerHTML = I.map((s, i) => s && i < 2 ? `<i class="voll"><svg viewBox="0 0 60 60">${s}</svg></i>` : '<i>?</i>').join(''); document.documentElement.style.setProperty('--oben', '350px'); }
+
+const cl = x => Math.min(1, Math.max(0, x)), aus = x => 1 - (1 - cl(x)) ** 3;
+function bewegung(t, d = 1e9) { // t = Sekunden seit Einsatz, d = Standzeit. Titel: Zeilen steigen 22 px in 0,42 s, zweite Zeile 0,06 s später, Unterzeile 0,16 s · Zahl siehe unten · Untertitel nur Blende 0,08 s · alles endet mit Blende 0,16 s ohne Bewegung
+  const raus = cl((d - t) / .16);
+  [...$('kopf').children].forEach((e, i) => { const q = t - (e.classList.contains('unter') ? .16 : i * .06); e.style.opacity = cl(q / .22) * raus; e.style.transform = `translateY(${(1 - aus(q / .42)) * 22}px)`; });
+  $('sub').style.opacity = cl(t / .08); $('quelle').style.opacity = cl(t / .2);
+  if (z === 'zahl') { // erst steht der alte Wert allein in Weiß, dann schiebt sich der Pfeil auf, der neue Wert zählt und der alte tritt zurück
+    const [a, n] = document.querySelectorAll('.tab'), p = document.querySelector('.pfeil'), q = aus((t - .34) / .3); p.style.clipPath = `inset(-20% ${(1 - q) * 100}% -20% -5%)`; n.style.opacity = cl((t - .46) / .14);
+    n.textContent = Math.round(328 - 83 * aus((t - .5) / .8)); a.style.opacity = 1 - .38 * cl((t - .4) / .3); } }
+
+const ZONEN = {tiktok: [[0, 0, 52, 1920, ''], [1028, 0, 52, 1920, ''], [52, 0, 976, 250, 'TikTok: Suchleiste bis y 250'], [895, 953, 115, 900, 'Knöpfe'], [82, 1589, 720, 114, 'automatische Untertitel'], [52, 1730, 843, 190, 'Name, Beschreibung']],
+  reels: [[0, 0, 1080, 269, 'Reels: 14 % oben'], [0, 1550, 1080, 370, 'Name, Beschreibung, Ton'], [970, 1060, 110, 490, 'Knöpfe']], shorts: [[0, 0, 1080, 288, 'Shorts: 15 % oben'], [0, 1498, 1080, 422, 'Kanal, Titel, Abo (22 %)'], [950, 900, 130, 598, 'Knöpfe']]};
+
+await Promise.all([...document.fonts].map(f => f.load()));
+$('bild').style.backgroundImage = `url(a/bild_${bild}.jpg)`; if (z === 'quiz') leiste();
+const K = KOPF[z]; $('kopf').className = K[0]; $('kopf').innerHTML = K[1].map(l => `<span class="z">${l}</span>`).join('') + (K[2] ? `<span class="z unter">${K[2]}</span>` : '');
+$('quelle').innerHTML = `<span class="z">${VOR[2]}</span>`; C.font = "600 48px 'Inter Tight'"; C.letterSpacing = '.29px'; C.wordSpacing = '1.92px';
+const text = C.font; if (sub !== '-') $('sub').innerHTML = umbruch(SUB[sub], s => C.measureText(s).width, 806).map(l => `<span class="z">${l}</span>`).join('');
+document.querySelectorAll('#kopf .z,#quelle .z,#sub .z').forEach(kante);
+if (P.has('folgen')) $('folgen').style.display = 'flex'; $('zonen').innerHTML = (ZONEN[P.get('zonen')] || []).map(([x, y, w, h, s]) => `<b style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${s}</b>`).join('');
+const v = await verlauf(); bewegung(t, +(P.get('d') || 1e9)); if (P.has('leer')) for (const i of ['kopf', 'sub', 'quelle', 'leiste']) $(i).style.visibility = 'hidden'; window.bewegung = bewegung;
+const R = s => [...document.querySelectorAll(s)].map(e => { const r = e.getBoundingClientRect(); return `${e.textContent.slice(0, 24)} x ${r.left.toFixed(0)}–${r.right.toFixed(0)} y ${r.top.toFixed(0)}–${r.bottom.toFixed(0)}`; }).join(' | ');
+window.info = [v, R('#kopf .z,#leiste,#sub .z,#quelle .z,#folgen'), 'text-box ' + CSS.supports('text-box', 'trim-both cap alphabetic')]; window.umbruch = s => { C.font = text; return umbruch(s, x => C.measureText(x).width, 806); }; window.ready = true;
+</script></body></html>

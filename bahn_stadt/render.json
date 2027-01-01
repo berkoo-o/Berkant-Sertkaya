@@ -1,0 +1,27 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Bahn_3D_Stadt",
+      "query": "?fps=60",
+      "frames": 3518,
+      "audio": [
+        {
+          "file": "../bahn/mix_bahn_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "../bahn/mix_bahn_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "Warum kommt die Bahn so oft zu spät? (3D-Stadt, Tom Magic, Displaced von Robert Ruth, 60 fps, 58,6 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

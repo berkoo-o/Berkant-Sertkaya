@@ -1,0 +1,346 @@
+{
+ "name": "Geheime Zeichen auf der Straße",
+ "titel_datei": "Geheime_Zeichen_auf_der_Strasse",
+ "matte": "#000000",
+ "tisch": "#000000",
+ "grund": "#17294f",
+ "schatten": "7,15,36",
+ "folgen": [
+  31.0,
+  34.4
+ ],
+ "vorsatz": "Modell vereinfacht",
+ "leer": "Modell vereinfacht",
+ "module": [
+  "s1_laster",
+  "s2_blitz",
+  "s3_ring",
+  "s4_karte",
+  "s5_ampel",
+  "s6_pfeil",
+  "s7_saeulen"
+ ],
+ "wenden": [
+  [
+   "laster",
+   0,
+   1
+  ]
+ ],
+ "zurueck": [
+  "frage",
+  0.1
+ ],
+ "titel": [
+  [
+   "t",
+   -1,
+   "Elaster+0.75",
+   "Kennst du alle<b class=\"h\">6 Zeichen?</b><small>Das letzte kann dein Leben retten</small>"
+  ],
+  [
+   "n",
+   "Bx+0.1",
+   "Ex+0.15",
+   "X<small>Wasser nur mit Zustimmung von Sachverständigen</small>"
+  ],
+  [
+   "t",
+   "Bfuenf",
+   "Efuenf+0.25",
+   "Noch<b class=\"h\">5 Zeichen</b>"
+  ],
+  [
+   "t",
+   "Bblitz+0.1",
+   "Eblitz+0.2",
+   "Oberleitung<br>unter Spannung"
+  ],
+  [
+   "n",
+   17.2,
+   19.0,
+   "15.000 Volt<small>üblich bei der Bahn</small>"
+  ],
+  [
+   "t",
+   19.1,
+   "Evolt+0.25",
+   "Auch ohne<br>Berührung"
+  ],
+  [
+   "t",
+   "Bring+0.1",
+   "Ering+0.2",
+   "Was bedeutet<br>dieser Ring?<small>Antwort in die Kommentare</small>"
+  ],
+  [
+   "t",
+   "Bkarte+0.1",
+   32.0,
+   "Schatzkarte<br>der Feuerwehr"
+  ],
+  [
+   "t",
+   32.15,
+   "Ekarte+0.3",
+   "Erst zur Seite,<br>dann nach vorn"
+  ],
+  [
+   "t",
+   "Bknopf+0.1",
+   "Eknopf+0.2",
+   "Kein Trick für<br>schnelleres Grün"
+  ],
+  [
+   "t",
+   "Bfuehlen+0.1",
+   "Efuehlen+0.3",
+   "Pfeil = Richtung<small>Vibration = Grün</small>"
+  ],
+  [
+   "t",
+   "Bpfeil+0.1",
+   "Epfeil+0.15",
+   "Weg zur<br>Notrufsäule"
+  ],
+  [
+   "n",
+   "Bsaeule+0.1",
+   50.4,
+   "unter 1 km<small>meist bis zur nächsten Säule</small>"
+  ],
+  [
+   "t",
+   50.55,
+   "Esaeule+0.25",
+   "Auch ohne<br>Handynetz"
+  ],
+  [
+   "n",
+   "Bseltener+0.1",
+   55.6,
+   "<span id=\"zahl\">167.000</span><small id=\"zahlj\">Meldungen im Jahr 2009</small>"
+  ],
+  [
+   "t",
+   55.75,
+   "Eseltener+0.25",
+   "Noch nicht<br>entschieden"
+  ],
+  [
+   "t",
+   "Bfrage",
+   "Efrage+0.55",
+   "Was bedeutet<br>der Ring?<small>Antwort in die Kommentare</small>"
+  ],
+  [
+   "t",
+   "Bbrennt+0.1",
+   99,
+   "Kennst du alle<b class=\"h\">6 Zeichen?</b><small>Das letzte kann dein Leben retten</small>"
+  ]
+ ],
+ "quellen": [
+  [
+   -1,
+   "Quelle: BAM, ADR"
+  ],
+  [
+   "Bblitz-0.3",
+   "Quelle: StVO, Deutsche Bahn"
+  ],
+  [
+   "Bring-0.3",
+   ""
+  ],
+  [
+   "Bkarte-0.3",
+   "Quelle: Hamburg Wasser"
+  ],
+  [
+   "Bknopf-0.3",
+   "Quelle: Land Berlin, Stadt Köln"
+  ],
+  [
+   "Bpfeil-0.3",
+   "Quelle: ADAC, ACE"
+  ],
+  [
+   "Bseltener-0.3",
+   "1 Licht = 10.000 Meldungen · Quelle: Autobahn GmbH laut dpa"
+  ],
+  [
+   "Bfrage-0.2",
+   ""
+  ],
+  [
+   "Bbrennt-0.3",
+   "Quelle: BAM, ADR"
+  ]
+ ],
+ "untertitel": {
+  "laster": [
+   [
+    "Diesen Laster darf",
+    3
+   ],
+   [
+    "nicht mal die Feuerwehr",
+    4
+   ],
+   [
+    "einfach mit Wasser löschen.",
+    4
+   ]
+  ],
+  "blitz": [
+   [
+    "Am Bahnübergang warnt",
+    3
+   ],
+   [
+    "dieser Blitz vor der Oberleitung.",
+    5
+   ]
+  ],
+  "volt": [
+   [
+    "Bei der Bahn führt sie",
+    5
+   ],
+   [
+    "meist 15.000 Volt,",
+    3
+   ],
+   [
+    "und der Strom kann überspringen,",
+    5
+   ],
+   [
+    "bevor du sie berührst.",
+    4
+   ]
+  ],
+  "ring": [
+   [
+    "Und was bedeutet",
+    3
+   ],
+   [
+    "dieser rot-weiße Ring?",
+    3
+   ],
+   [
+    "Das verrate ich dir nicht.",
+    5
+   ],
+   [
+    "Schreib deine Antwort",
+    3
+   ],
+   [
+    "in die Kommentare.",
+    3
+   ]
+  ],
+  "karte": [
+   [
+    "Daneben hängt eine Schatzkarte",
+    4
+   ],
+   [
+    "für die Feuerwehr:",
+    3
+   ],
+   [
+    "Unter dem T stehen die Meter",
+    6
+   ],
+   [
+    "bis zum Hydranten.",
+    3
+   ]
+  ],
+  "knopf": [
+   [
+    "Der Knopf unter dem Ampelkasten",
+    5
+   ],
+   [
+    "ist kein Geheimtrick",
+    3
+   ],
+   [
+    "für schnelleres Grün.",
+    3
+   ]
+  ],
+  "fuehlen": [
+   [
+    "An vielen Ampeln zeigt dort",
+    5
+   ],
+   [
+    "ein Pfeil blinden Menschen die Richtung",
+    6
+   ],
+   [
+    "und vibriert bei Grün.",
+    4
+   ]
+  ],
+  "pfeil": [
+   [
+    "Auf der Autobahn zeigt",
+    4
+   ],
+   [
+    "dieser kleine Pfeil",
+    3
+   ],
+   [
+    "zur nächsten Notrufsäule.",
+    3
+   ]
+  ],
+  "saeule": [
+   [
+    "Sie ist meist keinen Kilometer entfernt",
+    6
+   ],
+   [
+    "und funktioniert auch ohne Handynetz.",
+    5
+   ]
+  ],
+  "seltener": [
+   [
+    "Doch heute werden die Säulen",
+    5
+   ],
+   [
+    "viel seltener genutzt,",
+    3
+   ],
+   [
+    "und gerade wird geprüft,",
+    4
+   ],
+   [
+    "ob man sie abschaltet.",
+    4
+   ]
+  ],
+  "frage": [
+   [
+    "Und, weißt du,",
+    3
+   ],
+   [
+    "was der Ring bedeutet?",
+    4
+   ]
+  ]
+ }
+}

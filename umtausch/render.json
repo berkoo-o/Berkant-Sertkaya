@@ -1,0 +1,27 @@
+{
+  "page": "umtausch.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Umtausch_ist_kein_Recht",
+      "query": "?fps=60",
+      "frames": 2814,
+      "audio": [
+        {
+          "file": "mix_umtausch_music.flac",
+          "suffix": "_mit_Musik"
+        },
+        {
+          "file": "mix_umtausch_fx.flac",
+          "suffix": "_nur_Effekte"
+        }
+      ]
+    }
+  ],
+  "title": "Umtausch ist kein Recht (Knete, Musik Fragment, 60 fps, 46,9 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

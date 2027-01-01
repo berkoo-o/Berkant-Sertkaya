@@ -1,0 +1,22 @@
+// Station 6 „keine andere Partei“: eine klare Glaswand fährt an der Blockgrenze Union | AfD aus dem Boden und bleibt bis 47 s stehen. Die Absage der CDU an die Linke zeigen nur Licht und Anzeige (Station 5), eine zweite Wand würde dort zwischen zwei Parteien stehen, um die es nicht geht.
+// Bauart je Reihe: Scheibe zwischen zwei Sesseln, Stahlpfosten an jeder Ecke mit Punkthaltern, Bodenschuh, Klemmschuh in der Fuge zwischen zwei Pulten, Deckprofil mit feiner Lichtkante. wand(grenze(a, b), Beginn) baut an jeder Blockgrenze dieselbe Wand.
+import * as THREE from 'three'; import {pol, L, kiste, zyl, gitter, setz, stoff, mat, glueh, ss, PI} from './bau.js'; import {grenze, R0, DR, STUFE, NR, zR} from './sitze.js'; import {wort, s5} from './zeit.js';
+const HO = 2.2, VOR = .05, zu = 47.0, tA = wort('keine', 1) - .1, zo = r => .12 + (r - R0) / DR * STUFE + HO;
+export function bauen(D) {
+  const G = new THREE.Group(), teile = [], uni = {glanz: {value: -9}}; G.name = 'st6';
+  // Glas: fast unsichtbar, dazu je Scheibe ein schräger Glanzstreifen und ein Lichtband, das einmal die Wand entlangläuft
+  const glasM = mat({color: '#d3ebf3', roughness: .05, transparent: true, opacity: .075, depthWrite: false, envMapIntensity: .7, side: THREE.DoubleSide}, {uni, kopf: 'uniform float glanz;\n', farbe: `float q = vUv.x * .9 + vUv.y * .55, st = smoothstep(.46, .54, q) * (1. - smoothstep(.70, .74, q)) + .7 * smoothstep(.79, .81, q) * (1. - smoothstep(.85, .87, q)); float fr = pow(1. - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.);
+    float d = length(vO.xy) + .35 * vUv.y - glanz; diffuseColor.a += .10 * st + .035 * fr + .30 * exp(-d * d * 1.6) * (.6 + .4 * vUv.y);`}); glasM.defines.USE_UV = '';
+  const kante = glueh('#f4fbff', 1.9), wand = (TH, t0) => TH.forEach((th, i) => {const o = new THREE.Group(), GL = [], ST = [], LE = [], a = R0 + i * DR + VOR, b = a + DR;
+    const scheibe = (p, r, za, zb, fuss) => {const l = p.distanceTo(r), w = Math.atan2(-(r.x - p.x), r.y - p.y), m = p.clone().add(r).multiplyScalar(.5), quer = [0, 0, w], schraeg = [Math.atan2(zb - za, l), 0, w], lo = Math.hypot(l, zb - za), M = z => L([m.x, m.y, z], schraeg); GL.push(gitter(1, 1, (u, v) => p.clone().lerp(r, u).setZ(fuss + ((1 - u) * za + u * zb - fuss) * v)));
+      ST.push(kiste([.050, lo + .04, .040], [0, 0, 0], .006, [0, 0, 0], 1).applyMatrix4(M((za + zb) / 2)), kiste([.050, l, .10], [0, 0, 0], .008, [0, 0, 0], 1).applyMatrix4(L([m.x, m.y, fuss + .045], quer))); LE.push(kiste([.026, lo + .03, .012], [0, 0, 0], 0).applyMatrix4(M((za + zb) / 2 + .024)));};
+    const pfosten = (r, w) => {const p = pol(r, w), f = zR(r > b - .01 ? Math.min(i + 1, NR - 1) : i), h = zo(r) - f; ST.push(kiste([.056, .056, h], [p.x, p.y, f + h / 2], .008, [0, 0, -w], 1)); for (const k of [.30, .62, .92]) ST.push(zyl(.026, .026, .082, [p.x, p.y, f + h * k], 12, [0, PI / 2, -w]));};
+    scheibe(pol(a, th), pol(b, th), zo(a), zo(b), zR(i)); pfosten(a, th); const nx = TH[i + 1]; if (nx === undefined) pfosten(b, th); else if (Math.abs(nx - th) * b > .06) {scheibe(pol(b, th), pol(b, nx), zo(b), zo(b), zR(i + 1)); pfosten(b, th);}
+    // Klemmschuh: umfasst die Fuge zwischen den beiden Pulten, das Glas steht darin
+    const s = pol(R0 + i * DR + .232, th); ST.push(kiste([.052, .37, .335], [s.x, s.y, zR(i) + .588], .010, [0, 0, -th], 1));
+    netze(o, GL, LE, ST); G.add(o); alle.unshift([GL, LE, ST]); teile.push({o, t: t0 + i * .035, ab: zu + i * .0175});});
+  const alle = [], netze = (o, GL, LE, ST) => {setz(o, GL, glasM, {wirft: false, faengt: false, reihe: 5, uv: true}); setz(o, LE, kante, {wirft: false, faengt: false, reihe: 1}); setz(o, ST, stoff('stahl'));};
+  // steht die Wand still, zeichnet ein einziges Netz alle Reihen (3 statt 54 Zeichenaufrufe je Durchgang), von hinten nach vorn wie die Einzelteile
+  wand(grenze('union', 'afd'), tA); const fest = new THREE.Group(); netze(fest, ...[0, 1, 2].map(k => alle.flatMap(q => q[k]))); G.add(fest); const steht = Math.max(...teile.map(p => p.t)) + .95;
+  return {g: G, stelle(t) {uni.glanz.value = R0 - 2 + (NR * DR + 4) * ss(tA + .75, tA + 2.5, t); fest.visible = t >= steht && t <= zu; for (const p of teile) {const k = s5(p.t, p.t + .95, t) * (1 - s5(p.ab, p.ab + 1, t)); p.o.visible = k > .001 && !fest.visible; p.o.position.z = -(HO + .4) * (1 - k);}},
+    ereignisse: [{t: tA, bis: tA + 1.55, art: 'glas_auf', x: .4, staerke: 1}, {t: zu, bis: zu + 1.3, art: 'glas_ab', x: .4, staerke: .5}]};}

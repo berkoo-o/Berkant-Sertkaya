@@ -1,0 +1,295 @@
+[
+ {
+  "station": "s_heck",
+  "t": 0.547,
+  "art": "lichtakzent",
+  "staerke": 0.6
+ },
+ {
+  "station": "s_heck",
+  "t": 1.247,
+  "bis": 2.267,
+  "art": "folie",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 2.587,
+  "art": "code_an",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 5.177,
+  "bis": 5.777,
+  "art": "scan",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 6.877,
+  "bis": 7.877,
+  "art": "kratzen",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 8.717,
+  "art": "erlischt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 10.118,
+  "art": "lichtpunkt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 10.498,
+  "art": "lichtpunkt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 10.838,
+  "art": "lichtpunkt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 11.198,
+  "art": "lichtpunkt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 11.498,
+  "art": "lichtpunkt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 17.051,
+  "bis": 17.931,
+  "art": "zifferblatt",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 18.711,
+  "art": "rasten",
+  "staerke": 1
+ },
+ {
+  "station": "s_heck",
+  "t": 20.151,
+  "art": "neun",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 23.134,
+  "art": "lichtakzent",
+  "staerke": 0.7
+ },
+ {
+  "station": "rad",
+  "t": 25.454,
+  "bis": 27.054,
+  "art": "schnee",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 28.514,
+  "bis": 28.854,
+  "art": "ms_flackert",
+  "staerke": 0.5
+ },
+ {
+  "station": "rad",
+  "t": 29.034,
+  "art": "ms_halb",
+  "staerke": 0.5
+ },
+ {
+  "station": "rad",
+  "t": 30.554,
+  "art": "ms_aus",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 31.127,
+  "bis": 32.815,
+  "art": "rollt",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 33.015,
+  "art": "berg",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 34.462,
+  "bis": 35.598,
+  "art": "rollt",
+  "staerke": 0.8
+ },
+ {
+  "station": "rad",
+  "t": 36.478,
+  "bis": 37.178,
+  "art": "rollt",
+  "staerke": 0.9
+ },
+ {
+  "station": "rad",
+  "t": 37.568,
+  "art": "ziffer",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 37.848,
+  "art": "ziffer",
+  "staerke": 1
+ },
+ {
+  "station": "rad",
+  "t": 39.168,
+  "art": "ziffer",
+  "staerke": 0.7
+ },
+ {
+  "station": "eis",
+  "t": 41.157,
+  "bis": 41.867,
+  "art": "eis_knistern",
+  "staerke": 0.55
+ },
+ {
+  "station": "eis",
+  "t": 41.817,
+  "bis": 42.48,
+  "art": "eis_taut",
+  "staerke": 0.7
+ },
+ {
+  "station": "eis",
+  "t": 42.067,
+  "bis": 42.58,
+  "art": "tropfen",
+  "staerke": 0.35
+ },
+ {
+  "station": "cockpit",
+  "t": 42.117,
+  "bis": 43.23,
+  "art": "gleiten_durch_scheibe",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 42.28,
+  "art": "warnton",
+  "staerke": 0.8
+ },
+ {
+  "station": "cockpit",
+  "t": 44.58,
+  "bis": 45.26,
+  "art": "leuchte_waechst",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 45.22,
+  "bis": 45.8,
+  "art": "reifen_sackt",
+  "staerke": 0.7
+ },
+ {
+  "station": "cockpit",
+  "t": 46.044,
+  "bis": 46.704,
+  "art": "leuchte_kehrt_zurueck",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
+  "t": 46.891,
+  "bis": 48.291,
+  "art": "zeiger_laeuft",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 48.291,
+  "art": "zeiger_steht",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 49.491,
+  "bis": 50.864,
+  "art": "gleiten_zur_tankanzeige",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
+  "t": 49.691,
+  "bis": 50.308,
+  "art": "anzeige_erwacht",
+  "staerke": 0.3
+ },
+ {
+  "station": "cockpit",
+  "t": 51.084,
+  "art": "pfeil_pulst",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 54.044,
+  "bis": 54.694,
+  "art": "fragezeichen",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 55.522,
+  "art": "pfeil_pulst",
+  "staerke": 0.5
+ },
+ {
+  "station": "cockpit",
+  "t": 57.015,
+  "art": "kommentar_tipp",
+  "staerke": 0.6
+ },
+ {
+  "station": "cockpit",
+  "t": 57.728,
+  "bis": 58.808,
+  "art": "schwenk_zum_spiegel",
+  "staerke": 0.4
+ },
+ {
+  "station": "eis",
+  "t": 58.738,
+  "bis": 59.668,
+  "art": "licht_schwillt",
+  "staerke": 0.7
+ },
+ {
+  "station": "eis",
+  "t": 59.668,
+  "bis": 60.528,
+  "art": "licht_klingt_ab",
+  "staerke": 0.4
+ }
+]

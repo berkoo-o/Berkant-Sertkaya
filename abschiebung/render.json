@@ -1,0 +1,21 @@
+{
+  "page": "video.html",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "jobs": [
+    {
+      "name": "Warum_scheitern_so_viele_Abschiebungen",
+      "query": "?fps=60",
+      "frames": 5566,
+      "audio": [
+        {"file": "mix_abschiebung_music.flac", "suffix": "_mit_Musik"},
+        {"file": "mix_abschiebung_fx.flac", "suffix": "_nur_Effekte"}
+      ]
+    }
+  ],
+  "title": "Warum scheitern so viele Abschiebungen? (Stil 1 Terminal, Hook 1, Take 1, Musik Displaced, 60 fps, 92,8 s)",
+  "upload": [
+    "_mit_Musik"
+  ]
+}

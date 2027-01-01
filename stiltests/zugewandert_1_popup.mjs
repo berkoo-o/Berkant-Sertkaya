@@ -1,0 +1,5 @@
+// Testbild rendern: node stiltests/zugewandert_1_popup.mjs [ausgabe.png] [teilbilder] [zusatz, z. B. "&t=.8&ohne"]
+import {launch} from '../kit/gpu.mjs'; import fs from 'node:fs'; import path from 'node:path';
+const [, , out = 'C:/Users/sertk/function/stiltests/bilder/zugewandert_1_popup.png', n = '112', zu = ''] = process.argv; fs.mkdirSync(path.dirname(out), {recursive: true});
+const b = await launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}}); let k = 0, t0 = Date.now(); p.on('pageerror', e => {console.log('ERR', e.stack || e.message); setTimeout(() => {b.close(); process.exit(1);}, 300);}); p.on('console', m => {if ((m.type() === 'error' || m.type() === 'warning') && k++ < 10) console.log('CON', m.text().slice(0, 500));});
+await p.goto(`http://localhost:8780/stiltests/zugewandert_1_popup.html?n=${n}${zu}`); await p.waitForFunction('window.ready===true', null, {timeout: 120000}); console.log('fertig nach', ((Date.now() - t0) / 1000).toFixed(1), 's, Dreiecke', await p.evaluate('window.INFO.render.triangles')); await p.screenshot({path: out}); await b.close();

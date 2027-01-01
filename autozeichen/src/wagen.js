@@ -1,0 +1,3 @@
+// Das rote Auto von außen (ohne linkes Vorderrad, das baut s_rad.js). Rollt über rollen.js. Modell aus Blender (wagen_modell.js); mit ?altesauto kommt der frühere Wagen aus auto.js.
+import * as THREE from 'three'; import {rollgrad} from './rollen.js';
+export async function bauen() {const alt = new URLSearchParams(location.search).has('altesauto'), A = alt ? (await import('./auto.js')).auto({ohneRad: [0]}) : await (await import('./wagen_modell.js')).wagenModell({ohneRad: [0]}), g = new THREE.Group(); g.add(A.g); A.licht(.55); return {g, A, amAuto: true, stelle(t) {const w = rollgrad(t) * Math.PI / 180; A.raeder.forEach(r => {r.rotation.x = -w;});}};}

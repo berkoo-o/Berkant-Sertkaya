@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Muster der Textebene</title>
+<!-- Vorlage zum Einbinden und zum Prüfen. ?bild=nacht|saal|schwarz|karte &z=quiz|titel|zahl|volt|gedanke (Standbild) &sub=0..3|- &folgen &app=tiktok|reels|shorts &ebene · ohne „z“: Ablauf mit allen Zuständen, ?spiel spielt ihn ab, ?t=<s> hält ihn an -->
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff}#bild{position:absolute;inset:0;width:1080px;height:1920px}</style>
+<link rel="stylesheet" href="schrift.css"></head>
+<body><img id="bild" alt=""><div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div>
+<div id="cta"><span class="plus"><svg viewBox="0 0 60 60"><path d="M30 17v26M17 30h26" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg></span><span>Folgen</span></div></div>
+<script type="module">
+import {textebene} from './schrift.js'; import {oberflaeche} from './muster/oberflaeche.js';
+const Q = new URLSearchParams(location.search), bild = Q.get('bild') || 'nacht', z = Q.get('z');
+document.body.classList.add({nacht: 'bild-nacht', saal: 'bild-hell', schwarz: 'bild-schwarz', karte: 'bild-warm'}[bild]); if (Q.has('ebene')) {document.body.classList.add('ebene'); document.documentElement.style.background = document.body.style.background = 'transparent'; document.getElementById('bild').remove();} else {const b = document.getElementById('bild'); b.src = `muster/${bild}.jpg`; await b.decode();}
+const T = {titel: ['t', '<b class="h">Wenn heute<br>Wahl wäre</b>'], quiz: ['t', 'Kennst du alle<b class="h">6 Zeichen?</b><small>Das letzte kann dein Leben retten</small>'], zahl: ['n', '328 → 245<small>Sitze für Union und SPD</small>'], volt: ['n', '15.000<i class="r">Volt</i><small>üblich bei der Bahn</small>'], gedanke: ['t', '<b class="h">Gedankenspiel</b><small>Was wäre ohne Zugewanderte?</small>']};
+const S = ['Die Ladung reagiert gefährlich mit Wasser.', '83 Stühle räumen.', 'ein Pfeil blinden Menschen die Richtung', '„Süß“, sagt sie, „größer als ein Öltank.“'], QU = 'Schnitt aus 8 Umfragen, 03. bis 22.12.2026, eigene Rechnung';
+if (z === 'quiz' || Q.has('quiz')) {document.body.classList.add('quiz'); const l = document.createElement('div'); l.id = 'leiste'; l.innerHTML = '<i class="voll"><svg viewBox="0 0 60 60"><rect x="8" y="14" width="44" height="32" rx="2" fill="#F47A00" stroke="#111" stroke-width="4"/><path d="M8 30h44" stroke="#111" stroke-width="4"/></svg></i><i class="voll"><svg viewBox="0 0 60 60"><path d="M35 6L18 33h11l-6 21 20-29H32z" fill="#e0212c"/></svg></i>' + '<i>?</i>'.repeat(4); document.getElementById('ov').append(l);}
+const eigen = Q.has('titel') ? [[Q.get('art') || 't', -1, 99, Q.get('titel')]] : null, sub = Q.get('sub') ?? '0', d = {QUELLEN: [[-1, Q.get('quelle') || QU]], FOLGEN: Q.has('folgen') ? [-9, 99] : [6, 9]};
+const setOv = textebene(z || eigen ? {...d, FOLGEN: Q.has('folgen') ? [-9, 99] : null, TITEL: eigen || [[T[z][0], -1, 99, T[z][1]]], SUB: sub === '-' ? [] : [[-1, 99, S[sub] || sub]]}
+  : {...d, TITEL: [['t', -1, 2.9, T.titel[1]], ['n', 3.1, 6.2, T.zahl[1], {neu: 4.1}], ['n', 6.4, 9, T.volt[1]], ['t', 9.2, 12, T.gedanke[1]], ['t', 12.2, 99, T.quiz[1]]], SUB: [[-1, 1.4, S[1]], [1.5, 2.8, S[0]], [3.6, 5.2, S[2]], [5.25, 8.2, 'Aber was passiert, wenn 630 Abgeordnete heute neu gewählt würden?'], [8.3, 11.8, S[3]], [12, 99, S[0]]]});
+window.TOTAL = 15; window.setT = t => setOv(t % 15); setT(+(Q.get('t') || 0)); oberflaeche(Q.get('app'));
+if (Q.has('spiel')) {const a = performance.now(), f = () => {setT((performance.now() - a) / 1000); requestAnimationFrame(f);}; f();} window.ready = true;
+</script></body></html>

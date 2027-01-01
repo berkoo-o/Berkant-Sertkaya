@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Staatskasse und Lohnabrechnung ansehen</title><style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+html,body{margin:0;background:#222}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Platz mit Staatskasse, Lohnabrechnung und den Dominosteinen der Strecke G: test_kasse.html?t=<Videozeit>&n=32&cam=x,y,z,az,ho,breite,abstand[,blende]   (ohne cam: Kamera des Films)
+import * as THREE from 'three'; import {Buehne, Belichter, Kamera, W, H} from './src/szene.js'; import {Haus} from './src/haus.js'; import {ROT} from './src/plan.js'; import * as D from './src/domino.js'; import * as M from './src/kasse.js';
+const Q = new URLSearchParams(location.search), film = await import('./src/kamera.js').catch(e => (console.log('ohne Filmkamera: ' + e.message), null)); await Promise.all(['800 60px "Inter Tight"', '600 60px "Inter Tight"'].map(f => document.fonts.load(f)));
+const r = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true}); r.setSize(W, H, false);
+const B = new Buehne(), X = new Belichter(r, B.scene, {n: +(Q.get('n') || 32), zeiten: +(Q.get('z') || 1)}); B.scene.background = new THREE.Color('#7f9fb2');
+const u = new Haus('umfeld'); u.stein('box', [75, 24, 2.5], [18, -25, -2.5], {farbe: '#e8dfce', fest: true, mat: 'stein'}); u.stein('box', [75, 6.5, 0.1], [18, -9.25, -0.16], {farbe: '#6d7580', fest: true, mat: 'matt'}); B.haus(u);
+const o = B.haus(M.bauen(), [0, 0, 0], {beweglich: true}), G = D.STRECKEN.G, dh = new Haus('domino'); G.st.forEach(() => dh.stein('box', [D.DI, D.BR, D.HO], [0, 0, 0], {farbe: ROT, rund: 0.06})); const d = B.haus(dh, [0, 0, 0], {beweglich: true}), K = new Kamera();
+const stelle = t => {M.pose(o, t); const A = D.winkel('G', D.front('G', t)); G.st.forEach((x, i) => {const l = D.lage(x, A[i]); d.setze(i, l.p.toArray(), l.q);}); d.auf(); const c = window.CAM; K.stelle(c || !film ? [[c[0], c[1], c[2]], c[3], c[4], c[5], c[6], c[7] ?? 0.6] : film.werte(t));};
+window.CAM = Q.get('cam') ? Q.get('cam').split(',').map(Number) : film ? null : [17.5, -25.3, 4.9, -28, 21, 18, 110, 0.6]; window.bild = t => {const t0 = performance.now(); X.bild(t, stelle, K); const px = new Uint8Array(4), g = r.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); return performance.now() - t0;};
+window.O = o; window.M = M; window.TOTAL = 3382; window.renderFrame = f => window.bild(f / 50); window.INFO = r.info; bild(+(Q.get('t') || 0)); window.ready = true;
+</script></body></html>

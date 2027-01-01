@@ -1,0 +1,3 @@
+// Alle Tonereignisse aus den Stationen holen: node neuwahl_studio/ereignisse.mjs → ereignisse.json
+import {launch} from '../kit/gpu.mjs'; import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; const D = path.dirname(fileURLToPath(import.meta.url)), b = await launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}});
+await p.goto('http://localhost:8780/neuwahl_studio/video.html?n=1&z=1'); await p.waitForFunction('window.ready===true', null, {timeout: 120000}); const E = await p.evaluate(() => window.EREIGNISSE); await b.close(); fs.writeFileSync(`${D}/ereignisse.json`, JSON.stringify(E, (k, v) => typeof v === 'number' ? +v.toFixed(3) : v, 1)); console.log(E.length, 'Ereignisse');

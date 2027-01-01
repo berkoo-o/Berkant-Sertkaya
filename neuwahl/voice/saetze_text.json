@@ -1,0 +1,82 @@
+[
+ [
+  "wahl",
+  "Wäre heute Bundestagswahl, müssten Union und SPD dreiundachtzig Stühle räumen.",
+  0.15
+ ],
+ [
+  "spiel",
+  "Das ist keine Vorhersage, sondern ein Gedankenspiel mit aktuellen Umfragen.",
+  0.15
+ ],
+ [
+  "afd",
+  "Die meisten dieser Stühle bekäme die AfD.",
+  0
+ ],
+ [
+  "zweihundert",
+  "Sie hätte dann rund zweihundert Sitze, bei der letzten Wahl waren es hundertzweiundfünfzig.",
+  0
+ ],
+ [
+  "zulegen",
+  "Auch Grüne und Linke würden zulegen.",
+  0.15
+ ],
+ [
+  "huerde",
+  "FDP und BSW blieben an der Fünf-Prozent-Hürde hängen.",
+  0.15
+ ],
+ [
+  "frage",
+  "Aber wer könnte dann regieren?",
+  0.2
+ ],
+ [
+  "mehrheit",
+  "Für eine Mehrheit braucht man dreihundertsechzehn Sitze.",
+  0
+ ],
+ [
+  "duo",
+  "Zu zweit schaffen das im Umfrageschnitt nur AfD und Union.",
+  0.15
+ ],
+ [
+  "keine",
+  "Mit der AfD will im Bundestag aber keine andere Partei koalieren.",
+  0
+ ],
+ [
+  "cdu",
+  "Und die CDU lehnt auch ein Bündnis mit der Linken ab.",
+  0.05
+ ],
+ [
+  "bleibt",
+  "Bleibt es dabei, reicht es rechnerisch nur für Union, SPD und Grüne zusammen.",
+  0.2
+ ],
+ [
+  "termin",
+  "Umfragen können aber danebenliegen, und regulär gewählt wird erst in gut zwei Jahren.",
+  0.1
+ ],
+ [
+  "vertrauen",
+  "Früher geht es zum Beispiel, wenn der Kanzler die Vertrauensfrage verliert und der Bundespräsident den Bundestag auflöst.",
+  0.2
+ ],
+ [
+  "schluss",
+  "Welches Bündnis könntest du dir vorstellen?",
+  0.15
+ ],
+ [
+  "denn",
+  "Überleg ruhig schon mal, denn",
+  0
+ ]
+]
