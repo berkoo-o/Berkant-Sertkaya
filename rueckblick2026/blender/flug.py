@@ -51,7 +51,7 @@ def oeffne(a, b, K, k, farbe, r0=.02, r1=1.0, rand=.28, form=2.2, hof=.7, kern=.
     if k <= 0: return a
     w = a.shape[1]; x, y = netz(w); A, B = lin(a), lin(b); F = _ln(farbe); u = max(0., (k - .34) / .66); z = math.exp(vorbei * u * u); rate = 2 * vorbei * u / .66 * .11
     if z > 1.004:
-        c = mitte_im_bild(K, x, y) or (.5, HB / 2); G = sog(zoom(np.dstack([A, K]), z, c), rate, c); A, K = np.clip(G[..., :3], 0, None), np.clip(G[..., 3:], 0, 1)
+        c = mitte_im_bild(K, x, y) or (.5, HB / 2); A, K = (np.clip(sog(zoom(q, z, c), rate, c), 0, None) for q in (A, K))
     cov = K[..., 0]; d = np.where(cov > .02, K[..., 1] / np.maximum(cov, .02), 1.) * RM
     r = r0 + (r1 - r0) * k ** form; f = rand * r + .004; q = np.clip((r + f - d) / (2 * f), 0, 1); q = q * q * (3 - 2 * q); M = cov * q
     um = weich(M, .018 + .03 * k); M = M + (1 - M) * np.clip(um * 1.6 - .75, 0, 1) * ss(.3, .7, k); M = M + (1 - M) * ss(rest, 1., k)                # Licht frisst nur dünne Kanten vor dem Tor an
