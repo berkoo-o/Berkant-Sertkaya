@@ -23,7 +23,7 @@ def _blick_b(t):
     """etwas weiter hinten, dafür ein wenig nach oben geneigt: die vordere Kante des Vorfelds bleibt dort, wo sie im fertigen Video liegt"""
     q = _schiebe(_nah_b(t), 0.); p, v = _schiebe(_nah_b(t), _vor_b(t)); ziel = _ort(q, KANTE)[1]
     for _ in range(12):
-        e = _ort((p, v), KANTE)[1] - ziel; o = np.cross(np.cross(v, (0, 0, 1.)), v); v = v - o / np.linalg.norm(o) * (-e) / F43 * .6; v = v / np.linalg.norm(v)
+        e = _ort((p, v), KANTE)[1] - ziel; o = np.cross(np.cross(v, (0, 0, 1.)), v); v = v - o / np.linalg.norm(o) * e / F43 * .6; v = v / np.linalg.norm(v)
     return p, v
 KANTE = (.02, .030, .0)
 def _schaerfe_a(t): b = .6025; return 1 / b + _auf(t) * CM / (F43 * A_)         # Kehrwert der Schärfeweite

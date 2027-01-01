@@ -90,6 +90,8 @@ sausen(51.02, -20, hell=False, d=1.1, r=.7)
 sausen(58.02, -12, hell=False, d=1.0)
 # September → Oktober: Der Stimmzettel gleitet in den Schlitz, es wird dunkel
 schlag('umschlag', 65.16, -7, a=2.94, d=.3, tief=5000); sausen(65.30, -12, hell=False, d=.7)
+# Oktober → November: Der Rollladen fährt hoch, dahinter steht das Kapitol
+x = lade('rolltor', 2.25, .78, 1.15)[:int(.68 * SR)]; x = hp(lp(x, 5200), 110); setz(rand(x, .12, .10), 74.60, -11, 0, .15, 'rolltor auf'); schlag('klank', 75.20, -13, d=.3, r=.9, tief=4500, aus=.2); sausen(74.92, -13, d=.8)
 # November → Dezember: Kuppel wird Kuppel
 sausen(78.07, -10, d=.9, r=.9)
 # Schluss: derselbe Flug rückwärts, unter der Frage leiser, zum Schluss lauter; er führt ohne Naht in Bild 0

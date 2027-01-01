@@ -32,7 +32,7 @@ def _bau_a(maske):
         if maske: v = bpy.context.scene.view_settings; v.view_transform = 'Raw'; v.look = 'None'
         return lambda t: None
     return bau
-NACHT = lambda t: lerp(.10, .17, ss(65.6, 66.5, t))      # Abendhimmel über dem dunklen Platz
+NACHT = lambda t: lerp(.30, .50, ss(65.6, 66.5, t))      # Abendhimmel über dem dunklen Platz
 def _bau_b(m):
     """vor 66,55 leuchtet nur der Himmel; dazu der Stimmzettel, der zum Plakat wird"""
     import bpy
