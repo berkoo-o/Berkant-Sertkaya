@@ -4,7 +4,7 @@ Ziel: Neujahr online. 1080 × 1920, rund 83 bis 90 s (217 Wörter bei Toms übli
 
 ## Idee
 
-- Wand mit zwölf beleuchteten Fächern (3 × 4), in jedem Fach ein Monat als hochwertige, bewegte Miniatur.
+- Seit 01.01.2027 ohne Hochhauswand: direkter Flug von Monat zu Monat, jeder Wechsel ist ein eigener Anschluss im Bild (Liste in `blender/UEBERGAENGE.md`). Jeder Monat ist eine hochwertige, bewegte Miniatur.
 - Kamera fliegt in ein Fach, das Modell wird im selben Blickwinkel zur **Originalaufnahme** (Match-Cut „Modell wird Wirklichkeit“), dann weiter ins nächste Fach.
 - Spannungsbogen: Ein Fach bleibt dunkel („mindestens einen Monat hast du vergessen“). Aufgelöst wird es erst nach gut einer Minute, beim Oktober.
 - Keine KI-Bilder: Neben echten Aufnahmen muss man sich auf jedes Bild verlassen können.
@@ -34,7 +34,7 @@ Ziel: Neujahr online. 1080 × 1920, rund 83 bis 90 s (217 Wörter bei Toms übli
 
 | Monat | Bild (3D-Modell im Fach) | Original |
 |---|---|---|
-| Einstieg | Wand mit zwölf Fächern, alles bewegt sich, eines dunkel und flackernd; Kamera zieht schnell heran | – |
+| Einstieg | Flug durch das ganze Jahr ohne Schnitt: durch Sonne, Erde, Fenster und Laterne in den nächsten Monat; im Oktober gehen die Lichter aus, der Suchscheinwerfer des Hubschraubers geht an | – |
 | Januar | Hubschrauber über Caracas bei Nacht, dann verschneite Berliner Häuserzeile, Fenster gehen Haus für Haus aus | Fotos von US-Behörden suchen; Berlin noch nichts gefunden |
 | Februar | Tanker in der Meerenge, rotes Warnlicht, dann Zapfsäule, Preis läuft hoch | US-Militärvideo auf DVIDS, gemeinfrei (nur Schiffe, keine Einschläge) |
 | März | Wal im flachen Wasser, Helfer, Bagger | Wikimedia-Sammlung „Timmy (whale)“, Lizenz je Bild prüfen |
@@ -74,7 +74,8 @@ Ziel: Neujahr online. 1080 × 1920, rund 83 bis 90 s (217 Wörter bei Toms übli
 
 ## H Übergänge und Sounddesign
 
-- 0 s: schwerer Schalter, Brummen des flackernden Fachs, kurzer Luftzug beim Heranfahren.
+- 0 bis 5 s: auf jeder Öffnung des Jahresfluges ein echtes Geräusch des neuen Monats mit Luftzug; 5,04 s Lichter aus, 5,60 s Suchscheinwerfer an (Zeiten in `SOUNDS.md`).
+- Zwölf direkte Übergänge, jeder mit eigenem Anschluss: Kerze → Abendsonne, Zapfsäule → Wasser → Wal, Bucht → Himmel → Mond, Erde → Meer, Meer → rissiger Flussboden, Hitzesonne → Pokal, Kerzenlicht → Flughafenlichter, Sonnenfinsternis → Wahlraum, Wahlurne → dunkler Platz, Rollladen → Kapitol, Kuppel → Kuppel.
 - Je Monat ein echtes Geräusch: Hubschrauber, Strom fällt ab, Schiffshorn, Meer und Wal, Funk und Stille im All, Nebelhorn, Zikaden, Stadionjubel, beim CSD Stille, Drohnensummen, Menge staunt, Stimmzettel, Sprechchor ohne Worte und Rollladen, Hammer, ferne Sirene.
 - Übergang Modell → Original: weicher tiefer Zug, kein Knall.
 - Musik mit Auftrieb, drei Hörproben zur Auswahl; läuft über die Nahtstelle weiter. −14 LUFS.
@@ -86,7 +87,7 @@ Das ist 2026 alles passiert, und mindestens einen Monat hast du schon vergessen.
 
 Welcher Monat bleibt dir im Kopf?
 
-Quellen: bpb, ZDFheute, Google Trends, NASA, WHO. Stand: 31.12.2026
+Quellen: bpb, ZDFheute, Google Trends, NASA, WHO. Stand: 01.01.2027
 #2026 #jahresrückblick #nachrichten #deutschland #function
 ```
 
