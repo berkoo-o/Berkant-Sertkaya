@@ -139,7 +139,7 @@ def build(w, h, spp):
             if fa and len(fa) == 2: u = float(ss(fa[0], fa[0] + .42, t)); o.color = (*fa[1][:3], float(ss(.30, .62, u)))
             o.location = (lo[0], lo[1], lo[2] + min(h_, 60.)); o.rotation_quaternion = lage_q(yw, sp + 5.5 * min(dt, 3.) + (TAU * u if lo[1] < 1 else 0.))
         u = float(ss(Z.WEISS - .05, Z.WEISS + .40, t)); VO.location.y -= .085 * u                      # der eine Böller für den Rettungsdienst rückt nach vorn
-        for e, zt, tl, k0 in KA: u = float(ss(tl - .36, tl, t)); k_ = k0 + (1 - k0) * u; e.scale = (k_, 1., k_); e.location.z = zt - .150 * (1 - u) if t > tl - .36 else 60.   # die Karte schiebt sich hinter den Böllern hoch
+        for e, zt, tl, k0 in KA: u = float(ss(tl - .36, tl, t)); k_ = k0 + (1 - k0) * u; e.location.z = zt - .150 * (1 - u); k_ = k_ if t > tl - .36 else .001; e.scale = (k_, k_ if k_ < .01 else 1., k_)   # die Karte schiebt sich hinter den Böllern hoch
         y = Z.WAGEN[1] - Z.WAGEN[2] * (t - Z.WAGEN[0]); an = y > -9 and y < 70; wa.location = (-1.95, y if an else 300., 0); fl.energy = 900. if an else 0.
         for q, (l_, st_) in enumerate(BL): ph = (t * 1.5 + .5 * q) % 1.; k = math.exp(-((ph - .5) / .17) ** 2); l_.energy = 620. * k if an else 0.; st_.default_value = 3. + 34. * k   # weich auf- und abschwellend, sonst flackert die ganze Straße
         ze.location.z = .048 + min(fall(t, Z.RING0 + .68, .004), 60.); u = cl((t - Z.ZEIGER[0]) / (Z.ZEIGER[1] - Z.ZEIGER[0])); se = 25 * u; ze.rotation_euler = (0, 0, math.pi / 2 - TAU * se / 60)
