@@ -19,7 +19,7 @@ Nur aus Suchergebnissen zusammengetragen, die Artikel selbst ließen sich hier n
 | Kreis Wesel, verletzte Feuerwehrleute | 1 | – | https://lokalklick.eu/2027/01/01/silvesterbilanz-nrw-friedliche-feiern-braende-und-gewalt/ |
 | Unfallkrankenhaus Berlin, Böllerverletzte | rund 20, davon 10 schwer (erwartet: 40 bis 60) | über 30 Schwerstverletzte, davon 8 Kinder | https://www.tagesspiegel.de/berlin/dpa-bilanz-der-silvesternacht-rund-20-bollerverletzte-im-berliner-unfallkrankenhaus-16472538.html |
 
-Eigene Summe der verletzten Einsatzkräfte: 28 + 23 + 13 + 6 + 6 + 1 = mindestens 77 (ohne die 11 aus dem normalen Dienst in Berlin).
+Eigene Summe der verletzten Einsatzkräfte: Berlin 28 + NRW 24 (23 Polizei, 1 Feuerwehr im Kreis Wesel) + Hannover 13 + Hamburg 6 + Leipzig 6 = mindestens 77 (ohne die 11 aus dem normalen Dienst in Berlin). Davon 71 Polizei, 5 Feuerwehr, 1 Rettungsdienst.
 
 ## Tage davor (Verkauf ab 29.12.)
 
