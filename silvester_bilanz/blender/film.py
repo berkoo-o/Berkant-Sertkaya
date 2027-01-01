@@ -20,7 +20,7 @@ KAM = [(0., *K0),
        (26.05, (.20, 12.15, 1.95), (.06, 16.3, .02), (.05, 16.4, 0.)), (27.4, (.05, 13.55, 1.72), (.02, 18.2, .05), (0, 17.2, 0.)),
        (28.3, (.35, 18.90, 2.10), (1.60, 27.0, .30), (1.8, 27., .1)), (29.6, (2.20, 27.55, .62), (3.96, 29.98, .34), (3.9, 29.9, .25)), (31.5, (2.45, 28.00, .50), (3.98, 29.98, .33), (3.9, 29.9, .25)), (33.5, (2.58, 28.28, .47), (3.97, 30.0, .32), (3.9, 29.9, .25)),
        (35.2, (.95, 32.70, .86), (.33, 34.9, .07), (.3, 34.86, .03)), (36.5, (.46, 34.28, .58), (.28, 34.89, .02), (.30, 34.86, .02)), (39.35, (.28, 34.37, .52), (.28, 34.89, .02), (.30, 34.86, .02)),
-       (40.5, (-.36, 37.14, .59), (-.175, 37.76, .02), (-.20, 37.74, .02)), (42.7, (-.18, 37.24, .52), (-.170, 37.77, .02), (-.20, 37.74, .02)),
+       (40.5, (-.38, 37.09, .61), (-.200, 37.76, .02), (-.20, 37.74, .02)), (42.7, (-.22, 37.17, .55), (-.198, 37.77, .02), (-.20, 37.74, .02)),
        (44.2, (-.10, 39.38, .96), (.0, 43.0, .62), (0, 43., .6)), (46.6, (.06, 39.60, .88), (.0, 43.0, .63), (0, 43., .6)),
        (48.35, (.99, 43.95, .60), (.95, 46.7, .27), (.90, 46.67, .2)), (50.15, (.66, 45.30, .36), (.95, 46.75, .215), (.90, 46.67, .2)), (51.25, (.44, 46.95, .31), (.56, P - .1, .24), (.5, P - .1, .2)),
        (DUR, *[(a, b + P, c) for a, b, c in K0])]
@@ -77,7 +77,7 @@ def build(w, h, spp):
     def karte(name, zahl, x, y, zt, tl, gz=.150, b_=.318):
         e = empty('karte_' + name); T = [box('karte', (b_, .004, .226), (0, 0, .122), schild, .003)]
         for s_, g_, z_, f_ in ((zahl, gz, .160, IT8), (name, .078, .052, IT8)): t_ = text3d(s_, g_, tx, .0008, 0, f_); t_.location = (0, -.0032, z_); T.append(t_)
-        [parent(o, e) for o in T]; e.location = (x, y - .002, zt); KA.append((e, zt, tl)); mov.append(e)
+        [parent(o, e) for o in T]; e.location = (x, y - .002, zt); KA.append((e, zt, tl, .182 / b_)); mov.append(e)
     def halter(X_, y): 
         b = Bau('halter')
         for x, z in X_:
@@ -139,7 +139,7 @@ def build(w, h, spp):
             if fa and len(fa) == 2: u = float(ss(fa[0], fa[0] + .42, t)); o.color = (*fa[1][:3], float(ss(.30, .62, u)))
             o.location = (lo[0], lo[1], lo[2] + min(h_, 60.)); o.rotation_quaternion = lage_q(yw, sp + 5.5 * min(dt, 3.) + (TAU * u if lo[1] < 1 else 0.))
         u = float(ss(Z.WEISS - .05, Z.WEISS + .40, t)); VO.location.y -= .085 * u                      # der eine Böller für den Rettungsdienst rückt nach vorn
-        for e, zt, tl in KA: u = float(ss(tl - .36, tl, t)); k_ = .58 + .42 * u; e.scale = (k_, 1., k_); e.location.z = zt - .150 * (1 - u) if t > tl - .36 else 60.   # die Karte schiebt sich hinter den Böllern hoch
+        for e, zt, tl, k0 in KA: u = float(ss(tl - .36, tl, t)); k_ = k0 + (1 - k0) * u; e.scale = (k_, 1., k_); e.location.z = zt - .150 * (1 - u) if t > tl - .36 else 60.   # die Karte schiebt sich hinter den Böllern hoch
         y = Z.WAGEN[1] - Z.WAGEN[2] * (t - Z.WAGEN[0]); an = y > -9 and y < 70; wa.location = (-1.95, y if an else 300., 0); fl.energy = 900. if an else 0.
         for q, (l_, st_) in enumerate(BL): ph = (t * 1.5 + .5 * q) % 1.; k = math.exp(-((ph - .5) / .17) ** 2); l_.energy = 620. * k if an else 0.; st_.default_value = 3. + 34. * k   # weich auf- und abschwellend, sonst flackert die ganze Straße
         ze.location.z = .048 + min(fall(t, Z.RING0 + .68, .004), 60.); u = cl((t - Z.ZEIGER[0]) / (Z.ZEIGER[1] - Z.ZEIGER[0])); se = 25 * u; ze.rotation_euler = (0, 0, math.pi / 2 - TAU * se / 60)
