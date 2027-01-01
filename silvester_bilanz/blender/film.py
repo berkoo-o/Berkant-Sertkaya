@@ -95,7 +95,7 @@ def build(w, h, spp):
     # ==== Löschfahrzeug ====
     fw, LI = loeschwagen(); wa = empty('wagen'); parent(kopie(fw), wa); mov.append(wa); BL = []
     for q, m_ in enumerate(LI): parent(kopie(m_), wa); l = bpy.data.lights.new('blitz', 'POINT'); l.color = (.10, .28, 1.); l.shadow_soft_size = .15; l.energy = 0; o = parent(link(bpy.data.objects.new('blitz', l)), wa); o.location = ((-1, 1)[q] * .62, .6, 3.15); em = next(n for n in bpy.data.materials['blau%d' % q].node_tree.nodes if n.type in ('EMISSION', 'BSDF_PRINCIPLED')); BL.append((l, em.inputs['Strength' if em.type == 'EMISSION' else 'Emission Strength'])); vals.append((l, 'energy')); vals.append((BL[-1][1], 'default_value'))
-    fl = bpy.data.lights.new('fern', 'SPOT'); fl.energy = 900; fl.spot_size = 1.1; fl.spot_blend = .8; fl.color = (1., .93, .80); fl.shadow_soft_size = .08; o = parent(link(bpy.data.objects.new('fern', fl)), wa); o.location = (0, -.3, 1.0); o.rotation_euler = (math.radians(82), 0, 0); vals.append((fl, 'energy'))
+    fl = bpy.data.lights.new('fern', 'SPOT'); fl.energy = 900; fl.spot_size = 1.1; fl.spot_blend = .8; fl.color = (1., .93, .80); fl.shadow_soft_size = .08; o = parent(link(bpy.data.objects.new('fern', fl)), wa); o.location = (0, -.3, 1.0); o.rotation_euler = (math.radians(-80), 0, 0); vals.append((fl, 'energy'))
     # ==== Uhr aus 60 Böllern, die Rakete ist der Sekundenzeiger ====
     UX, UY, UR = .74, 10.80, .87; UH = []
     for i in range(60):
@@ -132,7 +132,7 @@ def build(w, h, spp):
     hv = halter([(-.26, 18), (.26, 16)], 43.); kopie(hv, (0, 0, 0), 0., 1., 'halter_v'); kopie(hv, (0, P, 0), 0., 1., 'halter_v')
     for k, (n, x, f_) in enumerate(((18, -.26, '#8c8a86'), (16, .26, None))):
         for i in range(n): loc = (x + R_.normal(0, .0016), 43., .012 + D_ * (i + .5)); yw, sp = R_.normal(0, .05), R_.normal(0, .07); o = liegt(bn, loc, yw, sp); o.color = (*srgb(f_)[:3], .85) if f_ else (0, 0, 0, 0); mov.append(o); FA.append((o, loc, Z.VGL + Z.VGL_TAKT * i + .04 * k, yw, sp, None))
-        karte(('2025/26', '2026/27')[k], ('1.830', '1.611')[k], x, 43. + RBO * SK, .012 + n * D_, Z.VGL + Z.VGL_TAKT * n + .18 + .1 * k, .118, .40)
+        karte(('2025/26', '2026/27')[k], ('1.830', '1.611')[k], x, 43. + RBO * SK, .012 + n * D_, Z.VGL + Z.VGL_TAKT * n + .42 + .1 * k, .118, .40)
     l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 4.2; l.color = (1., .78, .54); l.angle = math.radians(2.2); o = link(bpy.data.objects.new('sonne', l)); o.rotation_euler = (Vector((0, 0, 0)) - Vector((-2.4, -1.5, 1.35))).to_track_quat('-Z', 'Y').to_euler()
     bpy.data.materials['lampenglas'].node_tree.nodes['staerke'].inputs[1].default_value = .55; nebel(list(bpy.data.materials)); bpy.context.view_layer.update()
     def pose(t):
@@ -141,9 +141,9 @@ def build(w, h, spp):
             h_ = fall(t, tl); dt = max(0., tl - t); u = 0.
             if fa and len(fa) == 2: u = float(ss(fa[0], fa[0] + .42, t)); o.color = (*fa[1][:3], float(ss(.30, .62, u)))
             o.location = (lo[0], lo[1], lo[2] + min(h_, 60.)); o.rotation_quaternion = lage_q(yw, sp + 5.5 * min(dt, 3.) + (TAU * u if lo[1] < 1 else 0.))
-        for e, zt, tl in KA: e.location.z = zt + min(fall(t, tl, .006), 60.)
+        for e, zt, tl in KA: u = float(ss(tl - .36, tl, t)); k_ = .62 + .38 * u; e.scale = (k_, 1., k_); e.location.z = zt - .142 * (1 - u) if t > tl - .36 else 60.   # die Karte schiebt sich hinter den Böllern hoch
         y = Z.WAGEN[1] - Z.WAGEN[2] * (t - Z.WAGEN[0]); an = y > -9 and y < 70; wa.location = (-1.95, y if an else 300., 0); fl.energy = 900. if an else 0.
-        for q, (l_, st_) in enumerate(BL): ph = (t * 2.1 + .5 * q) % 1.; k = max(math.exp(-((ph - c) / .045) ** 2) for c in (.10, .26)); l_.energy = 2600. * k if an else 0.; st_.default_value = 3. + 46. * k
+        for q, (l_, st_) in enumerate(BL): ph = (t * 1.5 + .5 * q) % 1.; k = math.exp(-((ph - .5) / .17) ** 2); l_.energy = 620. * k if an else 0.; st_.default_value = 3. + 34. * k   # weich auf- und abschwellend, sonst flackert die ganze Straße
         ze.location.z = .048 + min(fall(t, Z.RING0 + .68, .004), 60.); u = cl((t - Z.ZEIGER[0]) / (Z.ZEIGER[1] - Z.ZEIGER[0])); se = 25 * u; ze.rotation_euler = (0, 0, math.pi / 2 - TAU * se / 60)
         for o, x, y_, rz, tl, a, c in HS: d = max(0., tl - t); o.location = (x, y_, min(fall(t, tl, .010), 60.)); o.rotation_euler = (a * min(d, .6) * 4, c * min(d, .6) * 4, rz)
         for j, (l_, w_) in enumerate(GL): f = 1 + .16 * math.sin(TAU * 2.3 * t + 2 * j) * math.sin(TAU * .9 * t + j) + .09 * math.sin(TAU * 5.1 * t + 3 * j); l_.energy = 2.2 * f; w_.default_value = 1.05 * f

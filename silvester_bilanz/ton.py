@@ -89,7 +89,7 @@ for i in range(18):
     for k in (0, 1):
         if k and i >= 16: continue
         schlag('karton', P.VGL + P.VGL_TAKT * i + .04 * k, -10 - 5 * i / 18, d=.18, r=.95 + .025 * i, pan=(-.25, .25)[k], hoch=90, aus=.1)
-for k, n in enumerate((18, 16)): schlag('klotz', P.VGL + P.VGL_TAKT * n + .18 + .1 * k, -9, d=.25, r=.85, pan=(-.25, .25)[k], hoch=120, aus=.1)
+for k, n in enumerate((18, 16)): schlag('klotz', P.VGL + P.VGL_TAKT * n + .42 + .1 * k, -9, d=.25, r=.85, pan=(-.25, .25)[k], hoch=120, aus=.1)
 
 # ==== Kamerafahrten zwischen den Stationen: sehr weiche Züge; am Schluss zieht es in den Anfang hinein ====
 for a, db, d in ((19.75, -15, 1.4), (28.55, -17, 1.6), (34.2, -19, 1.5), (39.95, -20, 1.0), (43.35, -18, 1.1)): zug(a, db, d)
