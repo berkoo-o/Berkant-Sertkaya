@@ -4,7 +4,7 @@ sc = importlib.import_module(sys.argv[1]); mode, w, spp, out = sys.argv[2], int(
 pose = sc.build(w, round(w * 16 / 9), spp); S = bpy.context.scene; c = S.cycles; c.denoising_prefilter = 'FAST'; c.denoising_quality = 'HIGH'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.adaptive_threshold = .02
 
 if os.environ.get('FAEDEN'): S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ['FAEDEN'])
-if os.environ.get('SCHNELL'): c.denoising_prefilter = 'FAST'; c.denoising_quality = 'BALANCED'; c.adaptive_threshold = .06; c.max_bounces = min(c.max_bounces, 5)
+if os.environ.get('SCHNELL'): c.denoising_prefilter = 'FAST'; c.denoising_quality = 'BALANCED'; c.adaptive_threshold = .06; c.max_bounces = min(c.max_bounces, int(os.environ.get('BOUNCES', 5)))
 print('Aufbau', round(time.time() - t0, 1), 's', len(bpy.data.objects), 'Objekte', flush=True)
 def bake(f0, f1):
     """Lagen als lineare Schlüsselbilder; pose.mov = Objekte (Ort, Drehung, Größe), pose.vals = [(Datenblock, Pfad)] mit Zahlen"""
@@ -33,5 +33,5 @@ if mode == 'still':
 else:
     a, b = int(sys.argv[6]), int(sys.argv[7]); st = int(sys.argv[8]) if len(sys.argv) > 8 else 1; todo = [f for f in range(a, b, st) if not (os.path.exists(os.path.join(out, f'f{f:04d}.png')) and os.path.getsize(os.path.join(out, f'f{f:04d}.png')) > 5000)]
     if todo:
-        bake(todo[0], todo[-1]); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
+        bake(todo[0], todo[-1]); S.render.use_motion_blur = not os.environ.get('OHNE_UNSCHAERFE'); S.render.motion_blur_shutter = .5
         for f in todo: S.cycles.seed = f % 97 + 1; S.frame_set(f); getattr(pose, 'netz', lambda t: 0)(f / FPS); print('F', f, round(render(os.path.join(out, f'f{f:04d}.png')), 1), flush=True)

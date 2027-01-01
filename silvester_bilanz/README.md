@@ -1,6 +1,10 @@
-# Silvesternacht in Zahlen (Stiltests, Stand 01.01.2027)
+# Silvesternacht in Zahlen (Stand 01.01.2027)
 
-Zahlen und Quellen: `ideen/Silvester_2026_27_Zahlen.md`. Vier Stiltests liegen in `stiltests/`, die Szenen in `blender/`. Gewählt ist noch keiner.
+Zahlen und Quellen: `ideen/Silvester_2026_27_Zahlen.md`. **Gewählt am 01.01.2027: Stil 4 „Der Morgen danach“** („Nimm das mit den Böllern“). Das ganze Video: `Drehbuch_Silvester_Bilanz.md`, Szene `blender/film.py` (Zeiten `plan.py`, Gegenstände `teile.py`), Text `ov.html`, Ton `ton.py`, Texte `social/Texte.md`. Rendern über `render.json`.
+
+Vorschau in der Cloud: `cd silvester_bilanz/blender`, `OHNE_UNSCHAERFE=1 BOUNCES=3 SCHNELL=1 FPS=50 python run.py film anim 324 6 <ordner> 0 2618 2` (4 s je Bild mit zwei Kernen). Einzelbilder: `run.py film still 1080 40 <ordner> <sekunden…>`. Der Ordner `blender/` ist für `film.py` vollständig, die übernommenen Module stammen aus `krieg/blender/` und `boeller/blender/`.
+
+Vier Stiltests liegen in `stiltests/`, die Szenen dazu in `blender/N1.py` bis `N4.py`.
 
 | Nr. | Stil | Datei | Daten im Bild |
 |---|---|---|---|
