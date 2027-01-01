@@ -50,24 +50,52 @@ def teppich(n, t0, t1, db, a=0., r=1., ein=.5, aus=.6, tief=None, hoch=90, hall=
 def zug(mitte, db, d=1.5, a=7., r=.55, tief=420):
     """sehr weicher tiefer Luftzug, an- und abschwellend"""
     x = lade('luftzug', a, d * r + .05, r)[:int(d * SR)]; x = hp(lp(x, tief, 3), 70); w = np.sin(np.pi * np.arange(len(x)) / len(x)) ** 2; setz(x * w[:, None], mitte - d / 2, db, name='zug', fen=.4)
-SPALTE = lambda nr: ((nr - 1) % 3 - 1) * .38
 KASTEN = [.04, 2.04, 4.73, 6.62, 9.10, 10.92, 13.33]                             # sieben einzelne Schläge in schaltkasten.wav
 
-# ==== Einstieg: jedes Fach geht mit einem Schlag an, der Oktober zuletzt; Schnee und Wind vor der Fassade laufen über die Naht ====
-teppich('luftzug', 81.3, 91.3, -28, a=2.6, ein=1.2, aus=1.2, tief=420)
-EIN = sorted((a, nr) for nr, a in Z.AN.items() if a >= 0)
-schlag('schalter_schwer', EIN[0][0] - .01, 3, d=.42, aus=.36)                   # der große Lichtschalter auf dem ersten Fenster
-schlag('krieg_schalter', EIN[0][0], -3, a=.60, d=.26, r=.9, tief=5000, aus=.18)
-for i, (a, nr) in enumerate(EIN):
-    letzt = nr == 10; schlag('krieg_schalter', a, -8, a=.60, d=.10, r=[.95, .84, 1.02, .90][i % 4], pan=SPALTE(nr), tief=2500, aus=.07) if 0 < i and not letzt else None; schlag('klack', a, 0 if letzt else -3, d=.11, r=[1., .93, 1.07, .97, 1.04][i % 5], pan=SPALTE(nr), aus=.09); schlag('schaltkasten', a, -4 if letzt else -7, a=KASTEN[i % 7], d=.09, r=[.92, 1.0, .88, .96][i % 4], pan=SPALTE(nr), tief=7000, aus=.07)
-schlag('krieg_schalter', Z.AN[10], -2, a=.60, d=.24, r=.8, tief=3500, aus=.18)
-f = lade('flackern', 0, 8); e = np.convolve(np.abs(f).max(1), np.ones(2400) / 2400, 'same'); k = max(0, int(np.argmax(e)) / SR - .15); setz(rand(lp(hp(lade('flackern', k, .62), 140), 8500), .01, .12), Z.OKT_AUS - .02, -13, SPALTE(10), .1, 'flackern'); schlag('schalter_schwer', Z.OKT_AUS + .36, -9, d=1.2, r=.72, pan=SPALTE(10), aus=.6)
+# ==== Übergänge: Jeder Monat geht direkt in den nächsten über; auf jeder Öffnung sitzt ein Luftzug und das echte Geräusch des neuen Monats ====
+def sausen(mitte, db, hell=True, r=1., d=.62, pan=0.):
+    """kurzer Luftzug, dessen lautester Augenblick genau auf mitte liegt"""
+    x = lade('weichzug', 2.62 - d * .72, d * r + .05, r)[:int(d * SR)] if hell else lade('tief', 2.50 - d * .72, d * r + .05, r)[:int(d * SR)]; e = np.abs(x).max(1); m = int(np.argmax(np.convolve(e, np.ones(960) / 960, 'same'))); setz(rand(lp(hp(x, 70), 7000 if hell else 1600), d * .45, d * .22), mitte - m / SR, db, pan, .12, 'sausen')
+def jahr(Z, db, paare):
+    """Flug durch das Jahr: Z = {Monat: Mitte der Öffnung}, db = Lautheit gegenüber dem Einstieg"""
+    K = dict(feb=lambda a: setz(rand(hp(lp(lade('schiffshorn', 5.95, .62), 2600), 110), .03, .25), a - .05, db - 7, -.15, .2, 'schiffshorn'),
+        mrz=lambda a: schlag('platsch', a - .02, db - 3, d=.42, hoch=90, aus=.25), apr=lambda a: (schlag('tief', a, db - 5, a=2.2, d=.5, tief=900, aus=.3), setz(rand(hp(lp(lade('funkrauschen', 5.85, .3), 3200, 3), 450, 3), .02, .1), a + .06, db - 9, 0, .1, 'funkrauschen')),
+        mai=lambda a: setz(rand(lp(hp(lade('bucht_boot', 31, .5), 140), 6000), .05, .2), a - .06, db - 6, -.2, .15, 'bucht_boot'), jun=lambda a: schlag('eisriss', a - .02, db - 3, a=3.72, d=.34, r=.72, hoch=90, aus=.15),
+        jul=lambda a: (schlag('konfetti_knall', a, db - 2, d=.34, r=.95, hoch=60, tief=8000, aus=.2), setz(rand(hp(lade('stadion', 4.3, .62), 130), .05, .3), a - .08, db - 4, 0, .2, 'stadion')),
+        aug=lambda a: setz(rand(hp(lade('propeller', 21.2, .5), 150), .06, .22), a - .1, db - 6, .2, .15, 'propeller'), sep=lambda a: schlag('umschlag', a, db - 3, a=1.735, d=.3, tief=7000, aus=.15),
+        nov=lambda a: schlag('gate', a, db - 1, d=.42, hoch=60, tief=7000, aus=.3), dez=lambda a: setz(rand(hp(lp(lade('nebelhorn', .25, .7), 1500), 70), .05, .35), a - .08, db - 5, .2, .2, 'nebelhorn'),
+        okt=lambda a: setz(rand(hp(lade('menge', 22.0, .95), 160), .08, .3), a - .1, db - 6, 0, .2, 'menge'))
+    for i, (n, a) in enumerate(Z.items()): sausen(a - .03, db - 4 - paare * (i % 2), hell=i % 2 == 0, r=[1., .92, 1.08, .96][i % 4]); K[n](a)
+# Einstieg: Schiffshorn und Motor des Tankers stehen in Bild 0 (sie kommen aus dem Schluss herüber), dann Monat für Monat; bei „vergessen“ fallen die Lichter aus, im Dunkeln schaltet der Hubschrauber seinen Scheinwerfer ein
+schlag('krieg_schalter', .0, -5, a=.60, d=.24, r=.72, tief=1800, aus=.18); setz(rand(hp(lp(lade('schiffshorn', 5.95, .75), 3000), 100), .02, .3), -.02, -5, -.1, .2, 'schiffshorn')
+jahr(dict(mrz=.52, apr=.92, mai=1.32, jun=1.70, jul=2.10, aug=2.50, sep=2.90, nov=3.36, dez=3.98, okt=4.46), -2, 2)
+f = lade('flackern', 0, 8); e = np.convolve(np.abs(f).max(1), np.ones(2400) / 2400, 'same'); k = max(0, int(np.argmax(e)) / SR - .15); setz(rand(lp(hp(lade('flackern', k, .45), 140), 8500), .01, .12), 5.00, -10, 0, .1, 'flackern'); schlag('schalter_schwer', 5.22, -3, d=.9, r=.72, aus=.4)
+schlag('krieg_schalter', 5.60, 0, a=.60, d=.34, r=.85, tief=6000, aus=.22); schlag('relais', 5.72, -8, tief=6000)
+# Januar → Februar: Die Kerze wird zur Sonne
+sausen(16.37, -8, d=.8); x = lade('feuerzug', .05, 1.0); setz(rand(lp(hp(x, 90), 5000), .12, .6), 16.37 - .28, -10, .15, .15, 'feuerzug')
+# Februar → März: Das Wasser steigt, die Kamera taucht unter und wieder auf
+setz(rand(lp(hp(lade('giessen', .06, .55, .8), 120), 3500), .2, .2), 21.80, -14, 0, .2, 'giessen'); schlag('platsch', 22.18, -4, d=.5, r=.9, hoch=70, tief=6000, aus=.3); setz(rand(lp(lade('unterwasser', 1.35, .62, .8), 900), .05, .2), 22.24, -7, 0, .2, 'unterwasser'); schlag('platsch', 22.52, -9, d=.6, r=1.15, hoch=300, tief=8000, aus=.4)
+# März → April: Der Blick hebt sich in den Himmel, oben wird es still
+sausen(28.36, -12, d=.9, r=.85)
+# April → Mai: Sturz durch die Wolken
+x = lade('planet', .2, 1.15); setz(rand(lp(hp(x, 70), 5200), .3, .45), 33.38, -8, 0, .2, 'planet')
+# Mai → Juni: Das Meer trocknet aus, der Boden reißt auf
+for a, q, r, db, pan in ((38.20, 1.02, 1.05, -12, -.2), (38.30, 3.72, .95, -7, .1), (38.37, 2.20, 1.1, -11, -.35), (38.42, 4.28, .85, -7, .3), (38.50, 2.60, 1., -12, -.1), (38.58, 4.55, .9, -10, .2)): schlag('eisriss', a, db, a=q, d=.26, r=r, pan=pan, hoch=110, aus=.14)
+sausen(38.78, -14, d=.7)
+# Juni → Juli: Sonne wird zum Pokal; der Jubel schwillt schon an
+sausen(42.55, -8, d=.8)
+# Juli → August: Die Kerzen werden zu Lichtern; nur ein Hauch
+sausen(51.02, -20, hell=False, d=1.1, r=.7)
+# August → September: durch den Lichtkranz der Finsternis
+sausen(58.02, -12, hell=False, d=1.0)
+# September → Oktober: Der Stimmzettel gleitet in den Schlitz, es wird dunkel
+schlag('umschlag', 65.16, -7, a=2.94, d=.3, tief=5000); sausen(65.30, -12, hell=False, d=.7)
+# November → Dezember: Kuppel wird Kuppel
+sausen(78.07, -10, d=.9, r=.9)
+# Schluss: derselbe Flug rückwärts, unter der Frage leiser, zum Schluss lauter; er führt ohne Naht in Bild 0
+jahr(dict(nov=81.55, okt=82.25, sep=82.85), -9, 2); jahr(dict(aug=83.33, jul=83.73, jun=84.08, mai=84.42, feb=84.80), -4, 2)
 
-# ==== Flüge vor der Fassade: kalter Luftzug, höchstens jeder zweite betont; Übergänge vom Modell zum Original als sehr weicher tiefer Zug ====
-BETONT = {0: -13, 2: -15, 4: -15, 8: -15, 12: -14}
-for i, (a, b, _, _) in enumerate(P.FLUEGE):
-    db = BETONT.get(i, -22); d = b - a + .55; x = lade('luftzug', [6.1, 8.0, 3.0, 9.6, 5.1][i % 5], d * .8 + .05, .8)[:int(d * SR)]; y = lade('windstoss', [1.2, 0.6, 1.9][i % 3], d + .05)[:len(x)]; x = x[:len(y)]
-    x = hp(lp(x, 420), 90) + 1.2 * hp(lp(y, 900), 110); w = np.sin(np.pi * np.linspace(0, 1, len(x)) ** 1.15) ** 2; setz(x * w[:, None], a - .25, db, name=f'flug {i + 1}', fen=.4)
+# ==== Übergänge vom Modell zum Original als sehr weicher tiefer Zug ====
 for n, (a, b, *_) in P.FOTOS.items(): zug((a + b) / 2, {'apr': -13}.get(n, -17))
 
 # ==== Januar: Hubschrauber über den Hängen; Berlin: Haus für Haus fällt der Strom aus ====
@@ -127,9 +155,6 @@ for j, q in enumerate(np.linspace(0, 1, 9)): schlag('relais' if j % 2 else 'scha
 # ==== Dezember: fernes Horn über dem Hafen ====
 teppich('bucht_boot', 77.7, 81.2, -26, a=44, ein=.7, aus=.8, hoch=110, tief=2500)
 setz(fern(rand(lade('nebelhorn', .02, 2.1), .12, .7), 650, 2.2, .65), 78.35, -15, .25, .4, 'nebelhorn')
-
-# ==== Schluss: „denn:“ ein Fenster nach dem anderen geht aus, jedes leiser und dumpfer ====
-for j, (nr, a) in enumerate(sorted(P.AUS.items(), key=lambda q: q[1])): schlag('klack', a, -11 - 7 * j / (len(P.AUS) - 1), r=.92 - .02 * j, pan=SPALTE(nr), tief=7000 - 550 * j); schlag('schaltkasten', a, -14 - 7 * j / (len(P.AUS) - 1), a=KASTEN[j % 7], d=.25, r=.82, pan=SPALTE(nr), tief=4500 - 300 * j)
 
 # ==== Platz für die Stimme: solange gesprochen wird, treten alle Geräusche zwischen 1 und 4 kHz um rund 5 dB zurück (im Einstieg nur halb so viel) ====
 t = np.arange(N) / SR; ve = ring(lambda q: lp(q, 4), np.abs(vo[:, 0])); da = np.clip(ve / ve.max() * 6, 0, 1) * np.interp(t, [0, 1.15, 1.4, P.DUR], [.5, .5, 1, 1]); fx -= (.45 * da)[:, None] * ring(lambda q: sosfiltfilt(butter(1, [1000, 4000], 'band', fs=SR, output='sos'), q, axis=0), fx)
