@@ -26,13 +26,15 @@ def boeller_netz():
 def lage_q(yaw, spin): return (Euler((0, 0, yaw)).to_quaternion() @ Euler((0, math.pi / 2, 0)).to_quaternion() @ Euler((0, 0, spin)).to_quaternion())
 def liegt(me, loc, yaw=0., spin=0., s=SK, name='b'):
     o = link(bpy.data.objects.new(name, me)); o.location = loc; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = lage_q(yaw, spin); o.scale = (s,) * 3; o.color = (0, 0, 0, 0); return o
-def fetzen(name, X, Y, seed):
+def fetzen(name, X, Y, seed, blass=None):
     """Papierfetzen an den Orten (X, Y): kleine gebogene Stücke, rot und hell, liegen auf dem Boden"""
     r = rng(seed); M_ = [M('fetz_rot', '#b3141c', .8), M('fetz_rot2', '#8c1016', .85), M('fetz_hell', '#d9cba6', .85), M('fetz_grau', '#8d8578', .9)]; n = len(X); a = r.uniform(0, TAU, n); l, b_, bg = r.uniform(.006, .026, n), r.uniform(.004, .013, n), r.uniform(0, .010, n); V = []
     for i in range(4):
         u = i / 3 - .5
         for v in (-.5, .5): dx, dy = u * l, v * b_ * (1 - .35 * abs(u) * r.uniform(0, 2, n)); V.append(np.stack([X + dx * np.cos(a) - dy * np.sin(a), Y + dx * np.sin(a) + dy * np.cos(a), .0016 + bg * 4 * u * u + r.uniform(0, .0012, n)], 1))
-    V = np.stack(V, 1).reshape(-1, 3); k = np.arange(n)[:, None] * 8; F = np.stack([np.concatenate([k + 2 * i, k + 2 * i + 2, k + 2 * i + 3, k + 2 * i + 1], 1) for i in range(3)], 1).reshape(-1, 4); I = np.repeat(r.choice(4, n, p=[.50, .22, .18, .10]), 3)
+    V = np.stack(V, 1).reshape(-1, 3); k = np.arange(n)[:, None] * 8; F = np.stack([np.concatenate([k + 2 * i, k + 2 * i + 2, k + 2 * i + 3, k + 2 * i + 1], 1) for i in range(3)], 1).reshape(-1, 4); I = r.choice(4, n, p=[.50, .22, .18, .10])
+    if blass is not None: M_.append(M('fetz_blau', '#33506f', .85)); I = np.where(blass & (I < 2), rng(seed + 1).choice([2, 3, 4], n, p=[.42, .40, .18]), I)   # bei den Fäustlingen kein Rot auf dem Boden
+    I = np.repeat(I, 3)
     me = bpy.data.meshes.new(name); me.from_pydata(V.tolist(), [], F.tolist()); [me.materials.append(m) for m in M_]; me.polygons.foreach_set('material_index', I.astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update(); return me
 def rakete(b, p, a, l=.42, farbe=0):
     st = M('stab', '#b08d5c', .8); c = [M('rak_blau', '#274a86', .6), M('rak_gold', '#a8822f', .5, metal=.3), M('rak_gruen', '#2b6a45', .6), M('rak_rot', '#c4121b', .5)][farbe]; d = np.array([math.cos(a), math.sin(a), 0]); p = np.array(p, float); b.zyl(p, p + d * l, .0028, st, 8); q = p + d * l * .74 + np.array([-d[1], d[0], 0]) * .013 + np.array([0, 0, .008]); b.zyl(q, q + d * .095, .0115, c, 18); b.zyl(q + d * .095, q + d * .105, .0118, M('russ', '#1a1817', .9), 18); b.zyl(q - d * .004, q, .0100, M('russ', '#1a1817', .9), 18)
@@ -71,17 +73,24 @@ def grablicht(k=0):
     b = Bau('grablicht'); g = bpy.data.materials.new('rotglas%d' % k); nt, q = nodes(g); q.inputs['Base Color'].default_value = srgb('#b00d16'); q.inputs['Roughness'].default_value = .14; q.inputs['Coat Weight'].default_value = .8; q.inputs['Emission Color'].default_value = srgb('#ff1408'); sz = nt.nodes.new('ShaderNodeSeparateXYZ'); tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], sz.inputs[0]); w = nt.nodes.new('ShaderNodeMath'); w.operation = 'MULTIPLY'; w.name = 'glut'; w.inputs[1].default_value = 1.; r = nt.nodes.new('ShaderNodeValToRGB'); mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = 0.; mr.inputs[2].default_value = .19; nt.links.new(sz.outputs[2], mr.inputs[0]); nt.links.new(mr.outputs[0], r.inputs[0]); e = r.color_ramp.elements; r.color_ramp.interpolation = 'EASE'; e[0].position, e[0].color = 0., (.10, .10, .10, 1); e[1].position, e[1].color = 1., (.16, .16, .16, 1); x = e.new(.50); x.color = (1., 1., 1., 1); nt.links.new(r.outputs[0], w.inputs[0]); nt.links.new(w.outputs[0], q.inputs['Emission Strength']); g.cycles.emission_sampling = 'NONE'
     go = M('lichtgold', '#b98c3a', .30, metal=1.); b.dreh([(0, 0), (.040, 0), (.043, .004), (.046, .05), (.046, .13), (.043, .165), (.038, .185)], (0, 0, 0), g, 48); b.dreh([(.041, .180), (.047, .184), (.047, .196), (.038, .204), (.030, .222), (.012, .232), (.012, .240), (0, .242)], (0, 0, 0), go, 48); b.dreh([(.041, 0), (.049, .001), (.049, .010), (.044, .013)], (0, 0, 0), go, 48)
     return b.netz(), g
-def handschuh(name, c, c2, c3, c4, kind=.74, seed=1, brand=.088):
-    """Kinderhandschuh, leer, mit Brandspuren an der Innenseite; Griffmitte im Ursprung, Achse des Griffs = Z"""
-    e = H_.hand(); 
-    for o in list(e.children):
-        if o.name.startswith('aermel'): bpy.data.objects.remove(o)
-    hs, bu = [next(o for o in e.children if o.name.startswith(n)) for n in ('handschuh', 'buendchen')]; m1 = H_.strick_mat('strick_' + name, c, c2, .8); m2 = H_.strick_mat('strickb_' + name, c3, c4, .8)
-    for m in (m1, m2):
-        nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); q = b.inputs['Base Color'].links[0].from_socket; tc = nt.nodes.new('ShaderNodeTexCoord'); vl = nt.nodes.new('ShaderNodeVectorMath'); vl.operation = 'LENGTH'; sc = nt.nodes.new('ShaderNodeVectorMath'); sc.operation = 'MULTIPLY'; sc.inputs[1].default_value = (1, 1, .75); nt.links.new(tc.outputs['Object'], sc.inputs[0]); nt.links.new(sc.outputs[0], vl.inputs[0])
-        no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 60; no.inputs['Detail'].default_value = 6; nt.links.new(tc.outputs['Object'], no.inputs['Vector']); a = nt.nodes.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = .050; nt.links.new(no.outputs[0], a.inputs[0]); nt.links.new(vl.outputs['Value'], a.inputs[2]); ru = _bereich(nt, a.outputs[0], brand, brand - .028); nt.links.new(_misch(nt, ru, q, '#0e0c0b'), b.inputs['Base Color'])
-    hs.data = hs.data.copy(); hs.data.materials.clear(); hs.data.materials.append(m1); bu.data.materials.clear(); bu.data.materials.append(m2)
-    d = Vector(H_.DA); b = Bau('handschuhloch'); w = np.array(H_.WR); b.zyl(w + H_.DA * .020, w + H_.DA * .034, .0285, M('loch', '#050505', 1.), 40); parent(b.fertig(), e); e.scale = (kind,) * 3; return e
+def faeustling(name, c, c2, c3, c4, brand=.034, gross=1.2):
+    """leerer, flach liegender Kinderfäustling mit Strickbündchen, zwei hellen Streifen, Kordel und Brandfleck an der Spitze; Ursprung auf dem Boden unter der Spitze, Finger nach +Y"""
+    h = .0014; lo, hi = np.array([-.062, -.100, -.020]), np.array([.102, .124, .020]); n = np.ceil((hi - lo) / h).astype(int); G = np.stack(np.meshgrid(*[lo[i] + h * np.arange(n[i]) for i in range(3)], indexing='ij'), -1)
+    Q = G.copy(); Q[..., 2] = 0; d2 = H_._smin(H_._kaps(Q, (0, -.040, 0), (0, .062, 0), .036, .046), H_._kaps(Q, (.026, -.006, 0), (.066, .036, 0), .017, .0165), .016); r, T = .019, .0095
+    V, F = H_._netzflaeche((np.hypot(np.maximum(d2 + r, 0), G[..., 2] * r / T) - r).astype(np.float32), lo, h); w = np.sin(V[:, 0] * 95 + 1.1 * np.sin(V[:, 1] * 70)) * .0011 + np.sin(V[:, 1] * 120 + V[:, 0] * 60 + 2) * .0009 + np.sin(V[:, 1] * 38 + .6) * .0016
+    V[:, 2] = np.where(V[:, 2] > 0, V[:, 2] + w, V[:, 2]); V[:, 2] += .0098; V = V - (0, .088, 0); m1, m2 = H_.strick_mat('strick_' + name, c, c2, .62), H_.strick_mat('strickb_' + name, c3, c4, .62); m3 = H_.strick_mat('strickw_' + name, '#d8d0bd', '#f3eddd', .62)
+    for m in (m1, m3):
+        nt = m.node_tree; b = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); q = b.inputs['Base Color'].links[0].from_socket; tc = nt.nodes.new('ShaderNodeTexCoord'); vl = nt.nodes.new('ShaderNodeVectorMath'); vl.operation = 'LENGTH'; nt.links.new(tc.outputs['Object'], vl.inputs[0])
+        no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 55; no.inputs['Detail'].default_value = 6; nt.links.new(tc.outputs['Object'], no.inputs['Vector']); a = nt.nodes.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = .040; nt.links.new(no.outputs[0], a.inputs[0]); nt.links.new(vl.outputs['Value'], a.inputs[2]); ru = _bereich(nt, a.outputs[0], brand + .020, brand - .008); nt.links.new(_misch(nt, ru, q, '#15110e'), b.inputs['Base Color'])
+    me = bpy.data.meshes.new('faeustling'); me.from_pydata(V.tolist(), [], F.tolist()); [me.materials.append(m) for m in (m1, m3)]; my = V[F].mean(1)[:, 1] + .088; me.polygons.foreach_set('material_index', (((my > -.014) & (my < -.005)) | ((my > .002) & (my < .011))).astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update(); e = empty('faeustling_' + name); parent(link(bpy.data.objects.new('faeustling', me)), e)
+    seg, R_, VV, FF = 176, [(-.034, 1.02, 1.05), (-.040, 1.07, 1.25), (-.050, 1.08, 1.30), (-.070, 1.10, 1.32), (-.088, 1.13, 1.36), (-.094, 1.12, 1.33), (-.096, 1.06, 1.20), (-.093, .99, 1.02), (-.070, .92, .80), (-.045, .86, .60)], [], []      # Bündchen: außen hin, innen zurück, deshalb sieht man die leere Öffnung
+    for j, (y, fx, fz) in enumerate(R_):
+        for i in range(seg): a = TAU * i / seg; k = 1 + (.045 if 0 < j < 8 else .01) * math.cos(44 * a); VV.append((.0340 * fx * k * math.cos(a), y - .088 + .002 * math.sin(2 * a + 1), .0102 * fz * k * math.sin(a) * (1 + .25 * math.cos(a + .5)) + .0140))
+    for j in range(len(R_) - 1): FF += [(j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i) for i in range(seg)]
+    FF.append(tuple((len(R_) - 1) * seg + i for i in range(seg))); mb = bpy.data.meshes.new('buendchen'); mb.from_pydata(VV, [], FF); mb.materials.append(m2); mb.materials.append(M('loch', '#0b0a0a', 1.)); mb.polygons.foreach_set('material_index', [0 if k < 8 * seg else 1 for k in range(len(FF))]); mb.polygons.foreach_set('use_smooth', np.ones(len(FF), bool)); mb.update(); parent(link(bpy.data.objects.new('buendchen', mb)), e)
+    cu = bpy.data.curves.new('kordel', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .0021; cu.bevel_resolution = 3; sp = cu.splines.new('NURBS'); K_ = [(-.030, -.176, .020), (-.050, -.186, .008), (-.085, -.170, .0026), (-.118, -.120, .0026), (-.100, -.060, .0026), (-.128, -.005, .0026), (-.190, .010, .0026), (-.240, -.040, .0026), (-.310, -.030, .0026)]; sp.points.add(len(K_) - 1); sp.use_endpoint_u = True; sp.order_u = 4
+    for q, k in zip(sp.points, K_): q.co = (*k, 1.)
+    cu.materials.append(m2); parent(link(bpy.data.objects.new('kordel', cu)), e); e.scale = (gross,) * 3; return e
 def nebel(mats, D0=25., ab=5.2):
     """Morgennebel nach Entfernung in allen Materialien: unten warm und dicht, oben dünner und kühler"""
     for mt in mats:

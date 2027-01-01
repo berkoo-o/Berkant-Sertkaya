@@ -61,7 +61,7 @@ Stimme: ElevenLabs „Tom Magic“, eleven_v4, Take 1 (51,12 s), drei zusätzlic
 - Umfärben: eine Drehung um die eigene Achse, von unten nach oben
 - Kamera: durchgehende weiche Bahn, an jeder Station ruhig, geringe Tiefenschärfe
 - Nebel nimmt mit der Entfernung zu, tiefe warme Sonne, Kerzen im Hausschatten
-- Keine Personen, keine Verletzungen: Kinder nur als Handschuhe
+- Keine Personen, keine Verletzungen: Kinder nur als leere, flach liegende Strickfäustlinge (bewusst keine geformten Handschuhe, die wirkten wie Hände), dort auch kein rotes Papier auf dem Boden
 
 ## H Übergänge und Sounddesign
 

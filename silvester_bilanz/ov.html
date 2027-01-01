@@ -9,18 +9,19 @@ const Q = new URLSearchParams(location.search); if (!Q.get('bg')) document.body.
 const {textebene} = await import('../schrift/schrift.js');
 const HOOK = '1 Böller =<br>1 Verletzter<small>Einsatzkräfte in der Silvesternacht</small>';
 const TITEL = [
-  ['t', -1, 4.75, HOOK],
-  ['n', 5.90, 14.30, '77<small>verletzte Einsatzkräfte</small>'],
+  ['t', -1, 5.55, HOOK],
+  ['n', 5.75, 14.30, '77<small>verletzte Einsatzkräfte</small>'],
   ['n', 14.50, 16.35, '71<small>von der Polizei</small>'],
   ['n', 16.50, 17.70, '5<small>von der Feuerwehr</small>'],
   ['n', 17.85, 19.35, '1<small>vom Rettungsdienst</small>'],
   ['n', 20.70, 22.65, '1.611<small>Feuerwehreinsätze in Berlin</small>'],
   ['n', 23.55, 25.25, '25<i class="r">Sekunden</i><small>Im Schnitt bis zum nächsten Einsatz</small>'],
-  ['n', 26.35, 28.45, '409<small>Festnahmen in Berlin</small>'],
+  ['n', 26.15, 28.35, '409<small>Festnahmen in Berlin</small>'],
   ['n', 29.20, 33.60, '2<small>Tote durch Feuerwerk</small>'],
   ['t', 36.45, 39.55, 'Lübeck<small>14 Jahre alt, am 28. Dezember</small>'],
   ['t', 39.95, 42.90, 'Unna<small>12 Jahre alt, am 29. Dezember</small>'],
-  ['n', 45.25, 47.10, '−12<i class="r">%</i><small>Feuerwehreinsätze gegenüber dem Vorjahr</small>'],
+  ['t', 43.60, 44.95, '1 Böller =<br>100 Einsätze'],
+  ['n', 45.15, 47.00, '−12<i class="r">%</i><small>Feuerwehreinsätze gegenüber dem Vorjahr</small>'],
   ['t', 47.65, 50.95, 'Verbieten?<small>Privates Feuerwerk an Silvester</small>'],
   ['t', 51.45, 99, HOOK]];
 const SUB = [
@@ -35,7 +36,7 @@ const SUB = [
 const MV = 'Modell vereinfacht', ST = 'Stand 01.01.2027';
 const QUELLEN = [[0, `Quellen: Polizei, dpa · ${ST}, vorläufig · ${MV}`], [19.3, `Quelle: Berliner Feuerwehr, 19 bis 6 Uhr · ${MV}`], [25.4, `Quelle: Polizei Berlin · ${ST} · ${MV}`], [28.6, `Quelle: ZDFheute · ${ST}`], [34.0, 'Quelle: Tagesspiegel, 28.12.2026 · ' + MV], [39.7, 'Quelle: Rundblick Unna, 30.12.2026 · ' + MV],
   [43.2, `Quelle: Tagesspiegel (dpa) · 1 Böller = 100 Einsätze · ${MV}`], [47.5, `Quellen: Polizei, dpa · ${ST}, vorläufig · ${MV}`]];
-const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN: [25.9, 28.5]}); window.setT = t => setOv(t);
+const setOv = textebene({TITEL, SUB, QUELLEN, FOLGEN: [25.3, 27.5]}); window.setT = t => setOv(t);
 if (Q.get('bg')) { const b = document.getElementById('bg'); b.src = Q.get('bg'); b.style.display = 'block'; await b.decode() }
 await document.fonts.ready; setOv(+Q.get('t') || 0); fertig(1);
 </script></body></html>
