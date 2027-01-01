@@ -1,6 +1,22 @@
-# Geräusche im Jahresrückblick 2026 (Stand: 31.12.2026)
+# Geräusche im Jahresrückblick 2026 (Stand: 01.01.2027)
 
 Gemischt wird mit `python3 ton.py <ausgabe.flac> [--timmy=<Aufnahme>] [--musik=aero|displaced] [--nur-effekte] [--liste] [--spuren]`; alle Zeiten liest das Skript aus `blender/filmplan.py` und `blender/zeiten.py`. `--liste` zeigt jedes Geräusch mit Sekunde und Pegel. Die Dateien liegen in `sfx/` und nicht im Repository, vier weitere kommen aus `krieg/sfx/`, `konto/sfx/` und `wirecard/sfx/`. Lizenz aller Geräusche von Soundza: frei für kommerzielle Nutzung, keine Nennung nötig (https://soundza.com/license). Im ganzen Film ist kein Geräusch laut Soundza mit KI erzeugt.
+
+## Direkte Übergänge (seit 01.01.2027, ersetzen alle Geräusche der Hochhauswand)
+
+Im Einstieg (0 bis 6,5 s) und im Schlussflug (81,5 bis 85,1 s) bekommt jeder Monat auf der Öffnung ein kurzes echtes Geräusch aus der Tabelle darunter (Schiffshorn, Wasser, Funk, Wellen, Eisriss, Jubel, Propeller, Umschlag, Tor, Nebelhorn, Menge) und einen Luftzug. Die Zeiten der Wand in der Tabelle (Fenster, Flüge vor der Fassade, Schluss) gelten nicht mehr.
+
+| Datei | Quelle | Einsatz (Sekunde) |
+|---|---|---|
+| weichzug | [Soft Whoosh Transition](https://soundza.com/sound/soft-whoosh-transition) | Luftzug auf den Öffnungen; 16,37; 28,36; 38,78; 42,55; 74,92; 78,07 |
+| tief | Cinematic Deep Whoosh (Soundza) | jede zweite Öffnung; 51,02 (kaum hörbar, Kerzen); 58,02; 65,30 |
+| feuerzug | [Clean Fire Whoosh](https://soundza.com/sound/clean-fire-whoosh) | Kerze wird zur Sonne 16,37 |
+| platsch | Large Water Splash (Soundza) | Wasser schließt sich 22,18 und gibt den Wal frei 22,52; März im Einstieg |
+| unterwasser | [Underwater Bubbling](https://soundza.com/sound/underwater-bubbling) | unter Wasser 22,24 bis 22,86 |
+| planet | Planetary Flyby Whoosh (Soundza) | Sturz auf die Erde 33,38 bis 34,5 |
+| eisriss | [Ice Cracking](https://soundza.com/sound/ice-cracking) | der Meeresboden reißt auf, sechs Risse 38,20 bis 38,84; Juni im Einstieg |
+| rolltor | (siehe unten) | Rollladen fährt hoch 74,60 bis 75,28 |
+| krieg_schalter, relais | (siehe unten) | Suchscheinwerfer des Hubschraubers 5,60 |
 
 ## Ganzer Film (`ton.py`)
 
