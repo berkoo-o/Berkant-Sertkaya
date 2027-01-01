@@ -95,7 +95,7 @@ x = lade('rolltor', 2.25, .78, 1.15)[:int(.68 * SR)]; x = hp(lp(x, 5200), 110); 
 # November → Dezember: Kuppel wird Kuppel
 sausen(78.07, -10, d=.9, r=.9)
 # Schluss: derselbe Flug rückwärts, unter der Frage leiser, zum Schluss lauter; er führt ohne Naht in Bild 0
-jahr(dict(nov=81.55, okt=82.25, sep=82.85), -9, 2); jahr(dict(aug=83.33, jul=83.73, jun=84.08, mai=84.42, feb=84.80), -4, 2)
+jahr(dict(nov=81.55, okt=82.25, sep=82.85), -9, 2); jahr(dict(aug=83.33, jul=83.73, jun=84.08, mai=84.42, feb=84.80), -6, 2)
 
 # ==== Übergänge vom Modell zum Original als sehr weicher tiefer Zug ====
 for n, (a, b, *_) in P.FOTOS.items(): zug((a + b) / 2, {'apr': -13}.get(n, -17))
