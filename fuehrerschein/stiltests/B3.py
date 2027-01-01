@@ -20,7 +20,7 @@ def build(w, h, spp):
         for spur, rz in ((1.05, math.pi / 2), (3.1, -math.pi / 2)):
             x = r.uniform(1, 7)
             while x < 84:
-                if not (abs(x - 28.7) < 4 or abs(x - 81) < 4): kopie(AU[r.randint(5)], (X(x), Y(y + spur), .03), rz)
+                if not (abs(x - 28.7) < 4 or abs(x - 81) < 4 or (y == 44. and spur < 2 and abs(x - 50) < 9) or (y == 31.6 and spur > 2 and abs(x - 66.5) < 4)): kopie(AU[r.randint(5)], (X(x), Y(y + spur), .03), rz)
                 x += r.uniform(4.5, 14)
     kopie(RA, (X(66.5), Y(31.6 + 3.1), .03), -math.pi / 2); kopie(LK, (X(50), Y(44 + 1.05), .03), math.pi / 2, 1.)
     for x in (26.6, 79.0): [kopie(AU[r.randint(5)], (X(x + (1.05 if i % 2 else 3.1)), Y(17.5 + i * 3.7 + r.uniform(-.5, .5)), .03), 0 if i % 2 else math.pi) for i in range(4)]
