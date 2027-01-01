@@ -1,5 +1,5 @@
 <!-- von kit/hochladen.mjs -->
-# Das ist 2026 alles passiert (Jahresrückblick, am besten heute hochladen)
+# Das ist 2026 alles passiert (Jahresrückblick)
 
 [Video herunterladen](https://github.com/berkoo-o/Berkant-Sertkaya/raw/claude/nice-galileo-neyrpn/00_Hochladen/00000000_Das_ist_2026_alles_passiert/Rueckblick_2026_direkte_Uebergaenge.mp4)
 

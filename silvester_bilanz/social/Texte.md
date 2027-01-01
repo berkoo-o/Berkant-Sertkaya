@@ -33,15 +33,13 @@ Quellen: Polizei, Berliner Feuerwehr, dpa, ZDFheute · Stand: 01.01.2027, vorlä
 #silvester #böller #feuerwerk #einsatzkräfte #function
 ```
 
-## YouTube
-
-Titel:
+## YouTube-Titel
 
 ```
 1 Böller = 1 Verletzter: So war die Silvesternacht wirklich
 ```
 
-Beschreibung:
+## YouTube-Beschreibung
 
 ```
 Mindestens 77 verletzte Einsatzkräfte, 1.611 Feuerwehreinsätze und 409 Festnahmen allein in Berlin: die Silvesternacht 2026/27 in Zahlen, gestapelt aus Böllern.
