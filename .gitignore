@@ -55,3 +55,6 @@ nato_fahnen2/modelle/muenzfall.bin
 # Prüffilme der Agenten, nur auf dem PC
 */vorschau/pruef*.mp4
 kit/.bilddienst_pause
+
+# von schau_ue.py erzeugte Einzeiler der Übergänge
+rueckblick2026/blender/d_ue*.py
