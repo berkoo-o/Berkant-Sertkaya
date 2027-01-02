@@ -2,7 +2,7 @@
 
 1080 × 1920, 50 Bilder/s, **L = 52,36 s, 2618 Bilder**, nahtlose Schleife. Stil vom Nutzer gewählt am 02.01.2027: Stil 3 „2D-Motion“ (`stiltests/bilder/fuehrerschein_3_vorschau.mp4`, Code `stiltests/fuehrerschein_3_motion*.js`). Wünsche dazu: passende Geräusche, **andere Musik** als bisher, **Einstieg, der fesselt**. Früher gesagt: „Action, aber die Leute müssen mitkommen“, „nicht zu schnell“, nicht kindisch, nicht billig.
 
-Stimme: `voice/stimme.flac` (Schleife), Wortzeiten `voice/worte.json`, Sätze `voice/saetze.json`. Der letzte Satz „… schau auf deinen eigenen, denn“ führt in „Dein Führerschein verpetzt dich.“ hinein.
+Stimme: `voice/stimme.flac` (Schleife, Satz 2 „Die letzte Ziffer verrät, …“ nachträglich aus `take5.mp3` eingesetzt mit `stimme_satz2.py`, weil die Betonung in Take 4 nicht passte; die Bildzeiten in `src/zeit.js` blieben, Abweichung höchstens 0,12 s), Wortzeiten `voice/worte.json`, Sätze `voice/saetze.json`. Der letzte Satz „… schau auf deinen eigenen, denn“ führt in „Dein Führerschein verpetzt dich.“ hinein.
 
 ## Look
 

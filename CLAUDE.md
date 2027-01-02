@@ -38,7 +38,7 @@ Nur was heute gilt. Ältere Looks, abgelöste Regeln und Herleitungen: `CLAUDE_A
 
 ## Stimme
 
-- ElevenLabs „Tom Magic“ (`xouqnknI7nCiPaJ9gwt8`), eleven_v4 mit Audio-Tags, zwei Takes, Wortzeiten per Transkription, Kosten nicht erfragen. Natürliches Tempo, nicht beschleunigen und keine Pausen herausschneiden. Wichtige Zahlen aussprechen. Schleife schneiden mit `kit/stimme_schleife.py` (Hook am Ende der Aufnahme noch einmal sprechen lassen).
+- ElevenLabs „Tom Magic“ (`xouqnknI7nCiPaJ9gwt8`), eleven_v4 mit Audio-Tags, zwei Takes, Wortzeiten per Transkription, Kosten nicht erfragen. Aussagesätze im Einstieg ohne „[curious]“, sonst springt die Stimme und klingt wie eine Frage (vom Nutzer bemängelt); Betonung vor dem Bauen messen. Natürliches Tempo, nicht beschleunigen und keine Pausen herausschneiden. Wichtige Zahlen aussprechen. Schleife schneiden mit `kit/stimme_schleife.py` (Hook am Ende der Aufnahme noch einmal sprechen lassen).
 - Keine selbst entworfenen Stimmen, keine fremden Creator-Stimmen.
 
 ## Musik und Ton
