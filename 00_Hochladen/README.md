@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="0000000000_Das_aendert_sich_2027/Thumbnail_aendert2027.png" width="90"> | [**Das ändert sich 2027 (vor dem 6. Januar hochladen)**](0000000000_Das_aendert_sich_2027) | bereit |
 | <img src="000000000_Silvester_1_Boeller_1_Verletzter/Thumbnail_silvester.png" width="90"> | [**1 Böller = 1 verletzte Einsatzkraft (Silvesternacht in Zahlen, am besten heute hochladen)**](000000000_Silvester_1_Boeller_1_Verletzter) | bereit |
 | <img src="00000000_Das_ist_2026_alles_passiert/Thumbnail_rueckblick2026.png" width="90"> | [**Das ist 2026 alles passiert (Jahresrückblick)**](00000000_Das_ist_2026_alles_passiert) | bereit |
 | <img src="0000000_Sechs_Zeichen_Feuerwerk/Thumbnail_feuerwerk.png" width="90"> | [**Kennst du alle 6 Zeichen auf deinem Feuerwerk? (Quiz Teil 3, am 29.12. hochladen)**](0000000_Sechs_Zeichen_Feuerwerk) | bereit |
