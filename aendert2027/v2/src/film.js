@@ -218,7 +218,10 @@ function frage(t) {
 }
 
 // ================= Ablauf =================
+// Einstiege zur Auswahl (ein1.js bis ein3.js): malen bis 4,1 s alles selbst, danach übernimmt apotheke()
+let EV = null; export const einstieg = e => {EV = e;};
 function male(t) {
+  if (EV && t < 4.1) return EV.male(t);
   if (t > L - .62 || t < 4.1) turm(t > 20 ? t - L : t);
   if (t >= 14.04 && t < 22.2) bahn(t);
   if (t >= 3.2 && t < 14.87) apotheke(t);
@@ -230,7 +233,8 @@ function male(t) {
   if (t >= 52.5 && t <= L - .62) frage(t);
 }
 const NEUTRAL = [.045, .070, .125], LR = [.15, .030, .045], LG = [.018, .125, .070], LGO = [.140, .092, .034];
-function licht(t) {t = Math.max(t, 0);
+function licht(t) {t = Math.max(t, 0); if (EV?.licht && t < 4.4) {const a = EV.licht(t), b = lichtFilm(t), k = ss(3.9, 4.4, t); return [0, 1, 2, 3, 4, 5, 6].map(i => mix(a[i] ?? 0, b[i] ?? 0, k));} return lichtFilm(t);}
+function lichtFilm(t) {
   const s = [[0, LR], [3.3, LR], [4.3, NEUTRAL], [8.1, NEUTRAL], [8.6, LR], [10.6, LR], [11.5, NEUTRAL], [12.1, NEUTRAL], [12.6, LR], [13.9, LR], [14.9, NEUTRAL], [17.5, NEUTRAL], [17.9, LR], [21.8, LR], [22.7, NEUTRAL], [25.5, NEUTRAL], [25.8, LR], [28.34, LR], [28.6, LG], [34.2, LG], [35.0, LR], [35.6, LR], [36.3, LG], [38.5, LG], [39.3, LGO], [47.5, LGO], [47.7, LR], [49, LGO], [54.8, LGO], [56.1, LR], [99, LR]]; let i = s.findIndex(q => q[0] > t) - 1; const k = ss(s[i][0], s[i + 1][0], t), c = mixc(s[i][1], s[i + 1][1], k);
   return [K(t, [[0, 620], [3.3, 620], [4, 500], [34, 540], [35, 400], [42, 470], [55, 490], [56.2, 620]]), 930 + 20 * Math.sin(t * 2 * PI / L * 3), .92 + .06 * Math.sin(t * 2 * PI / L * 11), ...c];
 }

@@ -70,10 +70,10 @@ const VS = `#version 300 es
 in vec2 p; out vec2 v; void main(){v=p*.5+.5; gl_Position=vec4(p,0.,1.);}`;
 function prog(fs) {const P = gl.createProgram(); for (const [a, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {const q = gl.createShader(a); gl.shaderSource(q, s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(q)); gl.attachShader(P, q);} gl.bindAttribLocation(P, 0, 'p'); gl.linkProgram(P); return P;}
 const PA = prog(`#version 300 es
-precision highp float; in vec2 v; out vec4 o; uniform sampler2D b; uniform vec3 L,C; uniform float n;
+precision highp float; in vec2 v; out vec4 o; uniform sampler2D b; uniform vec3 L,C; uniform float n,O;
 void main(){vec2 q=vec2(v.x*1080.,(1.-v.y)*1920.); vec3 g=mix(vec3(.066,.090,.130),vec3(.026,.037,.056),smoothstep(0.,1.,q.y/1920.));
  float d=length((q-L.xy)*vec2(1.,.80))/700.; g+=C*L.z*exp(-d*d*1.9); vec2 z=v-.5; g*=1.-.30*smoothstep(.28,.75,length(z*vec2(.86,1.)));
- vec4 c=texture(b,v); float m=smoothstep(536.,584.,q.y)*(1.-smoothstep(1352.,1392.,q.y)); c*=m; vec3 r=g*(1.-c.a)+c.rgb; o=vec4(pow(max(r,0.),vec3(2.2))/n,1.);}`);
+ vec4 c=texture(b,v); float m=smoothstep(536.,584.,q.y)*(1.-smoothstep(1352.,1392.,q.y)); m=mix(m,1.,O); c*=m; vec3 r=g*(1.-c.a)+c.rgb; o=vec4(pow(max(r,0.),vec3(2.2))/n,1.);}`);
 const PB = prog(`#version 300 es
 precision highp float; in vec2 v; out vec4 o; uniform sampler2D b; uniform float s;
 float h(vec3 p){p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z);}
@@ -81,11 +81,11 @@ void main(){vec3 c=pow(texture(b,v).rgb,vec3(1./2.2)); vec2 f=floor(gl_FragCoord
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 function tex(int, ty) {const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, int, W, H, 0, gl.RGBA, ty, null); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t;}
 const tB = tex(gl.RGBA8, gl.UNSIGNED_BYTE), tA = tex(gl.RGBA32F, gl.FLOAT), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tA, 0); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-const uL = gl.getUniformLocation(PA, 'L'), uC = gl.getUniformLocation(PA, 'C'), uN = gl.getUniformLocation(PA, 'n'), uS = gl.getUniformLocation(PB, 's'), OFFEN = .0105;
+const uL = gl.getUniformLocation(PA, 'L'), uC = gl.getUniformLocation(PA, 'C'), uN = gl.getUniformLocation(PA, 'n'), uO = gl.getUniformLocation(PA, 'O'), uS = gl.getUniformLocation(PB, 's'), OFFEN = .0105;
 /** male(t) zeichnet ein Teilbild, licht(t) → [x, y, Stärke, r, g, b] */
 export function ausgabe(t, n, male, licht, bildNr) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); g = HG;
   for (let i = 0; i < n; i++) {const q = t + (n > 1 ? ((i + .5) / n - .5) * OFFEN : 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); male(q);
-    gl.useProgram(PA); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(uN, n); gl.bindTexture(gl.TEXTURE_2D, tB); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, haupt); const l = licht(q); gl.uniform3f(uL, l[0], l[1], l[2]); gl.uniform3f(uC, l[3], l[4], l[5]); gl.drawArrays(gl.TRIANGLES, 0, 3);}
+    gl.useProgram(PA); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(uN, n); gl.bindTexture(gl.TEXTURE_2D, tB); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, haupt); const l = licht(q); gl.uniform3f(uL, l[0], l[1], l[2]); gl.uniform3f(uC, l[3], l[4], l[5]); gl.uniform1f(uO, l[6] || 0); gl.drawArrays(gl.TRIANGLES, 0, 3);}
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.useProgram(PB); gl.uniform1f(uS, bildNr % 97 + 1); gl.bindTexture(gl.TEXTURE_2D, tA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
 }

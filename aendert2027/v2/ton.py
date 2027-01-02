@@ -24,10 +24,13 @@ def stueck(p, a, d, at, db, r=1., pan=0., ein=.02, aus=.2, tief=None, hoch=None,
 def stoss(at, db, r=1.2, d=.8): schlag(BOOM, at, db, d, r, tief=420)
 def hell(at, db, r=1.): schlag('silvester_bilanz/sfx/schelle.wav', at, db, .45, r, hoch=500, aus=.3)
 # 1 Der Greifer reißt dreimal die unterste Münze heraus: zupacken, reißen, der Turm kracht nach, die Münze landet oben in der Reihe
-stueck(A + 'servo.wav', .1, .62, L - .42, -12, 1.15, -.3, .25, .15, hoch=180)
-for i, t in enumerate((.545, 1.636, 2.727)):
-    schlag(KUPP, t - .13, -9, .16, 1.45, -.1, hoch=250); stueck(STAPEL, 0, .34, t, -4.5, .92 + .05 * i, -.15, .004, .15); schlag(MUENZ, t + .22, -2.6, .5, .78 + .03 * i, .15); stoss(t + .22, -2.2 + .5 * (i == 2)); schlag(MUENZ, t + .6, -10, .22, 1.35 + .08 * i, -.25 + .12 * i, hoch=900)
-zug(3.68, -12, 1.0, 1700, 1.15)
+import os; EIN = os.environ.get('EIN')  # Einstiege zur Auswahl: EIN=1 bis 3 nimmt ton_ein<Nr>.py statt des Greifers, ZIEL ist der Ausgabeordner
+if EIN: exec(open(f'aendert2027/v2/ton_ein{EIN}.py', encoding='utf-8').read())
+else:
+    stueck(A + 'servo.wav', .1, .62, L - .42, -12, 1.15, -.3, .25, .15, hoch=180)
+    for i, t in enumerate((.545, 1.636, 2.727)):
+        schlag(KUPP, t - .13, -9, .16, 1.45, -.1, hoch=250); stueck(STAPEL, 0, .34, t, -4.5, .92 + .05 * i, -.15, .004, .15); schlag(MUENZ, t + .22, -2.6, .5, .78 + .03 * i, .15); stoss(t + .22, -2.2 + .5 * (i == 2)); schlag(MUENZ, t + .6, -10, .22, 1.35 + .08 * i, -.25 + .12 * i, hoch=900)
+    zug(3.68, -12, 1.0, 1700, 1.15)
 # 2 Tablette: landet, rollt zur Seite, bricht, die Hälfte dockt an · Krankenbett: klappt auf, fünf Rasten, Bremse löst sich
 schlag('silvester_bilanz/sfx/karton.wav', 3.92, -10, .25, 1.3, tief=2500); zug(5.21, -15, .55, 2200, 1.3); stueck('konto/sfx/roll.48k.wav', 1.7, .8, 5.60, -14, .8, .1, .15, .25, tief=2600)
 schlag(A + 'knack.wav', 8.18, -1.5, .3, .72); schlag(A + 'knack.wav', 8.24, -8, .25, 1.15, .2); schlag('silvester_bilanz/sfx/karton.wav', 8.72, -6, .22, 1.5, .1)
@@ -68,5 +71,5 @@ LU = lambda x: -.691 + 10 * np.log10((kw(x) ** 2).sum(1).mean() + 1e-12)
 for name, y in (('music', vo + fx + m), ('nomusic', vo + fx)):
     y = y * 10 ** ((-14 - LU(y)) / 20)
     for _ in range(3): pk = np.abs(y).max(1); g = np.minimum(1, .86 / np.maximum(pk, 1e-9)); w = 480; e = np.r_[g[-w:], g, g[:w]]; g = np.array([e[a:a + 2 * w].min() for a in range(0, N, 48)]); g = np.interp(np.arange(N), np.arange(0, N, 48), fftconvolve(np.pad(g, 10, 'wrap'), np.hanning(21) / np.hanning(21).sum(), 'valid')); y = y * g[:, None]; y *= 10 ** (min(1.5, -14 - LU(y)) / 20)
-    y = np.clip(y, -.95, .95); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-sample_fmt', 's16', O + f'mix_aendert_{name}.flac'], input=y.astype(np.float32).tobytes(), check=True); print(name, 'Länge', round(len(y) / SR, 3), 'Lautheit', round(LU(y), 1), 'Spitze', round(20 * np.log10(np.abs(y).max()), 1), 'Naht', np.round(np.abs(y[0] - y[-1]), 4))
+    y = np.clip(y, -.95, .95); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-sample_fmt', 's16', os.environ.get('ZIEL', O) + f'mix_aendert_{name}.flac'], input=y.astype(np.float32).tobytes(), check=True); print(name, 'Länge', round(len(y) / SR, 3), 'Lautheit', round(LU(y), 1), 'Spitze', round(20 * np.log10(np.abs(y).max()), 1), 'Naht', np.round(np.abs(y[0] - y[-1]), 4))
 e = lambda x, a, b: LU(x[int(a * SR):int(b * SR)]); print('Effekte gegen Stimme je Sekunde', [round(e(fx, a, min(L, a + 1)) - V + .691) for a in range(int(L))]); print('Musik gegen Stimme', round(LU(m) - V + .691, 1))
