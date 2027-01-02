@@ -1,0 +1,16 @@
+{
+  "name": "aendert2027-v2",
+  "private": true,
+  "description": "Das ändert sich 2027, zweite Fassung: Remotion (Komposition, Render) + GSAP (Zeitleisten, Bewegungskurven) + eigene Canvas-Bühne mit Bewegungsunschärfe",
+  "scripts": {"studio": "remotion studio", "render": "node render.mjs"},
+  "dependencies": {
+    "@fontsource/inter-tight": "5.3.0",
+    "@remotion/bundler": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/renderer": "4.0.553",
+    "gsap": "3.13.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.553"
+  }
+}
