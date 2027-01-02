@@ -29,7 +29,7 @@ Dieses Repository gehört zum TikTok-Kanal **„function.“**, der kurze 3D-Erk
 
    Die Geräusche eines einzelnen Videos stehen mit ihrer ID in `<ordner>/SOUNDS.md` und gehören nach `<ordner>/sfx/epidemic/<name>.48k.wav`. Für fertige Videos brauchst du nichts davon, die fertigen Tonmischungen (`mix_*.flac`) liegen schon im Repository.
 6. **Erster Satz an Codex:**
-   > Lies AGENTS.md, CLAUDE.md und UEBERGABE.md. Dann mach mit dem nächsten offenen Punkt weiter und frag mich vorher, wenn etwas unklar ist.
+   > Lies AGENTS.md, CLAUDE.md, UEBERGABE.md und STATUS.md. Dann mach mit dem nächsten offenen Punkt weiter und frag mich vorher, wenn etwas unklar ist.
 
 ---
 
@@ -43,8 +43,8 @@ Dieses Repository gehört zum TikTok-Kanal **„function.“**, der kurze 3D-Erk
 
 ### 2. Was du zuerst liest
 1. **`CLAUDE.md`:** die festen Regeln des Nutzers. **Sie gelten für dich genauso.** Wo dort ein Claude-Werkzeug genannt wird, nimmst du den Ersatz aus Abschnitt 3.
-2. **`UEBERGABE.md`:** alle Videos mit Stand und Dateipfaden, offene Punkte, Ideen, Kosten und Befehle.
-3. **`STATUS.md`:** ausführliche Notizen zu einzelnen Videos. Lies nur den Abschnitt, den du brauchst.
+2. **`UEBERGABE.md`:** Schnellstart, technische Lehren, Kosten und Befehle.
+3. **`STATUS.md`:** was gerade in Arbeit ist, offene Punkte, Termine, alle Videos mit Dateien und der Verweis auf die Ideen in `ideen/`. Ausführliche Notizen zu älteren Videos liegen in `archiv/`, dort nur gezielt suchen.
 4. **Der Kanal-Styleguide** in `.claude/skills/function-erklaervideo/SKILL.md`. Wo er `CLAUDE.md` widerspricht, gilt `CLAUDE.md`.
 
 ### 3. Ersatz für Claudes Werkzeuge
@@ -258,4 +258,4 @@ Alle Werte gelten für ein Bild von **1080 × 1920 Pixeln**. Die Texte liegen al
 - Keine Dateien löschen oder überschreiben, die der Nutzer nicht ausdrücklich freigegeben hat.
 
 ### 9. Offene Aufgaben
-Der aktuelle Stand aller Videos und die offenen Punkte stehen immer in `UEBERGABE.md`. Lies dort nach, bevor du anfängst.
+Der aktuelle Stand aller Videos und die offenen Punkte stehen immer in `STATUS.md`. Lies dort nach, bevor du anfängst.
