@@ -1,6 +1,6 @@
-// Das ändert sich 2027, Fassung 2: eine einzige Einstellung. Münzturm und Greifer → Tablette → Krankenbett → Zug → Jahresring → Brief → Minus und Plus → Greifer gibt zurück → Zifferblatt → Zählerscheibe → Tankglas → sechs Münzen → Münzturm
+// Das ändert sich 2027, Fassung 2: eine einzige Einstellung. Sperrbildschirm mit drei Abbuchungen → Tablette → Krankenbett → Zug → Jahresring → Brief → Minus und Plus → Greifer gibt zurück → Zifferblatt → Zählerscheibe → Tankglas → sechs Themen → Sperrbildschirm
 import {g, W, H, WARM, SLATE, TIEF, KANTE, RED, GREEN, GOLD, BG, BRAUN, rgb, mixc, cl, mix, ss, K, G, nach, aus, zuf, ease, bild, rr, txt, um, mit, clip, glut, platte, schatten, zeichen, muenze, rollzahl, zaehlwerk, zug, rolle, ausgabe} from './werk.js';
-import {setOv} from './ov.js'; import {L} from '../../src/zeit.js';
+import {setOv} from './ov.js'; import {L} from '../../src/zeit.js'; import * as EIN from './ein1.js';
 const PI = Math.PI, grad = d => d * PI / 180, flug = (t, a, b, hoch) => {const u = cl((t - a) / (b - a)); return -hoch * 4 * u * (1 - u);};
 
 // ================= Greifer „2027“ =================
@@ -11,27 +11,8 @@ function greifer(gx, y, offen, gruen = 0, a = 1, mitArm = 1) { // gx = Mitte der
   const q = g.createLinearGradient(0, -84, 0, 84); q.addColorStop(0, rgb(hell)); q.addColorStop(.16, rgb(f)); q.addColorStop(.75, rgb(mixc(f, dk, .35))); q.addColorStop(1, rgb(dk)); platte(x0, -84, 300, 168, 36, q, 1, .5); txt('2027', x0 + 150, 37, 106, 800, [255, 255, 255], 1, 'center', -.03); g.restore();
 }
 
-// ================= 1 · Münzturm (t um die Nahtstelle: −0,62 … 4,1) =================
-const TX = 700, MR = 160, MD = 84, HB = 83, BODEN = 1236, R3 = [.545, 1.636, 2.727], SL = [[172, 768], [312, 768], [452, 768]];
-const turmY = i => BODEN - HB * (i + 1);
-const gx1 = t => K(t, [[-.52, -420], [0, 330, 'power1.in'], [.257, TX, 'power1.out'], [.42, TX], [.54, TX - 12, 'power1.inOut'], [.80, 372, 'ruck'], [1.02, 300, 'power1.inOut'], [1.12, 300], [1.46, TX, 'power2.inOut'], [1.53, TX], [1.63, TX - 12, 'power1.inOut'], [1.89, 372, 'ruck'], [2.10, 300, 'power1.inOut'], [2.20, 300], [2.53, TX, 'power2.inOut'], [2.60, TX], [2.722, TX - 18, 'power1.inOut'], [2.99, 372, 'ruck'], [3.3, 250, 'power1.inOut']]);
-const offen1 = t => K(t, [[.34, 1], [.42, 0, 'power2.in'], [.80, 0], [.90, 1, 'power2.out'], [1.44, 1], [1.52, 0, 'power2.in'], [1.89, 0], [1.99, 1, 'power2.out'], [2.51, 1], [2.59, 0, 'power2.in'], [2.99, 0], [3.09, 1, 'power2.out']]);
-const slotr = a => {for (const [x, y] of SL) mit(a, () => {g.strokeStyle = rgb(SLATE, .55); g.lineWidth = 4; g.setLineDash([13, 11.4]); g.beginPath(); g.arc(x, y, 56, 0, 7); g.stroke(); g.setLineDash([]);});};
-function turm(t) {
-  const cam = K(t, [[3.24, 0], [4.02, 900, 'ruhig']]); if (cam >= 899) return; g.save(); g.translate(0, cam);
-  slotr(ss(-.5, -.15, t)); schatten(TX, BODEN + 22, 460, 110, .75);
-  const gx = gx1(t), n = R3.filter(r => t >= r).length;
-  for (let j = 0; j < 6; j++) {
-    if (j < 3 && t >= R3[j] + .24) continue; let x = TX, y = turmY(j), dr = 0;
-    for (let k = 0; k < Math.min(j, 3); k++) {const u = t - R3[k] - .055 - .012 * (j - k); if (u > 0) {y += HB * cl((u / .165) ** 2); const v = u - .165; if (v > 0) {y -= 11 * (j - k) ** .5 * Math.abs(nach(v, 3.4, 11)); x += (k === 2 ? 9 : 6) * Math.sin((j - k) * .5) * nach(v, 2.6, k === 2 ? 3.6 : 5.5) * 1.5;}}}
-    for (let k = 0; k < 3; k++) {const s = K(t, [[R3[k] - .13, 0], [R3[k], 1, 'power1.in'], [R3[k] + .05, 0, 'power1.out']]); if (j >= k && s) x -= s * ((j === k ? 12 : 5 + (j - k) * (k === 2 ? 4.4 : 2.6)));}
-    if (j < 3 && t >= R3[j]) {x = gx; y = turmY(0);} else if (j < 3 && j === n && t > R3[j] - .12) x = gx;
-    muenze(x, y, MR, {kipp: 1, dick: MD});
-  }
-  greifer(gx, BODEN - 16, offen1(t));
-  for (let k = 0; k < 3; k++) {const a = R3[k] + .24, b = a + .36; if (t < a || (k === 0 && t >= 3.2)) continue; const u = cl((t - a) / (b - a)), e = ease('power1.inOut')(u), l = t - b, q = l > 0 ? nach(l, 3.2, 8) : 0; muenze(mix(372, SL[k][0], e), mix(turmY(0), SL[k][1], ease('power2.out')(u)) + 8 * q, mix(MR, 58, ease('power2.out')(u)) * (1 + .1 * q), {kipp: 1 - ease('power2.out')(cl(u * 1.25)), dick: MD, f2: 'rot', mk: ss(.1, .6, u), inhalt2: String(k + 1)});}
-  g.restore();
-}
+// ================= 1 · Sperrbildschirm mit drei Abbuchungen: ein1.js (bis 4,1 s und wieder ab L − 1,67 s) =================
+const MD = 84;
 
 // ================= 2 · Apotheke: anderthalb Tabletten, danach Krankenbett =================
 const TR = 180;
@@ -39,7 +20,7 @@ function halb(x, y, r, seite, f = RED) {g.save(); g.translate(x, y); g.beginPath
 function glanz(x, y, r, p) {if (p <= 0 || p >= 1) return; g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.translate(x + mix(-1.7, 1.7, p) * r, y); g.rotate(.5); const q = g.createLinearGradient(-r * .3, 0, r * .3, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(-r * .3, -r * 2, r * .6, r * 4); g.restore();}
 function apotheke(t) {
   const sprung = G(t, 3.2, 3.92, 'power2.inOut'), lande = t - 3.92, mitte = K(t, [[8.95, 0], [9.75, 85, 'ruhig']]);
-  const x = K(t, [[5.44, 540], [6.3, 310, 'ruhig']]) + mitte, cx = mix(SL[0][0], x, sprung), cy = mix(SL[0][1], 940, sprung) + flug(t, 3.2, 3.92, 120) - 10 * nach(lande, 2.6, 7), heb = G(t, 10.16, 10.42, 'power2.out') * (1 - G(t, 10.62, 10.9));
+  const x = K(t, [[5.44, 540], [6.3, 310, 'ruhig']]) + mitte, cx = x, cy = 940 - 10 * nach(lande, 2.6, 7), heb = G(t, 10.16, 10.42, 'power2.out') * (1 - G(t, 10.62, 10.9));
   const rot = G(t, 5.62, 6.38, 'ruhig'), stoss = nach(t - 8.74, 3, 7);
   if (rot > 0) { // zweite, rote Tablette: kommt hinter der ersten hervor, bricht, die linke Hälfte bleibt
     const X = mix(x, 700 + mitte, rot), bruch = t - 8.18, wack = PI * (1 - rot) * -1 + PI * G(t, 6.3, 7.92, 'power1.inOut'), sp = cl(bruch / .12) * 26; {const br = ss(8.2, 8.6, t); schatten(X - 88 * br + 52 * heb, 1142, mix(330, 190, br), 60, .5 * rot * (1 - ss(10.95, 11.3, t)));}
@@ -204,25 +185,22 @@ function tanken(t) {
 }
 const lv0 = 996, gl0 = k => mix(102, GX0, k), gl1 = k => mix(618, GX1, k);
 
-// ================= 9 · Sechs Münzen, die Frage, zurück zum Turm =================
+// ================= 9 · Sechs Themen und die Frage, danach übernimmt ein1.js und klappt die erste Abbuchung auf =================
 const M6 = [['apo', 'rot', 'Apotheke'], ['zug', 'rot', 'Ticket'], ['brief', 'rot', 'Brief'], ['lohn', 'gruen', 'Lohn'], ['strom', 'gruen', 'Strom'], ['sprit', 'gold', 'Tanken']], P6 = [[220, 760], [490, 760], [760, 760], [220, 1080], [490, 1080], [760, 1080]];
 function frage(t) {
   const kug = G(t, 52.5, 52.96, 'power2.inOut'), auf = G(t, 52.98, 53.3, 'power2.in');
   if (t < 53.3) {const y0 = pegel(52.5), w = mix(GX1 - GX0 - 16, 300, kug), h = mix(GB - 8 - y0, 300, kug), cy = mix((y0 + GB - 8) / 2, 930, kug), q = g.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); q.addColorStop(0, rgb([255, 210, 110])); q.addColorStop(.3, rgb([240, 184, 78])); q.addColorStop(1, rgb([176, 112, 30])); const s = 1 + .05 * Math.sin((t - 52.9) * 30) * ss(52.9, 52.98, t) - auf; if (s > .02) {g.fillStyle = q; rr(mix(MX, 490, kug) - w * s / 2, cy - h * s / 2, w * s, h * s, mix(20, 150, kug)); g.fill();}}
-  for (let i = 5; i >= 0; i--) { // untere Reihe zuerst in den Turmfuß, die obere kommt danach von oben
-    const a = 52.98 + i * .045, u = G(t, a, a + .5, 'back.out(1.25)'); if (t < a) continue; const s0 = 55.06 + (5 - i) * .10, v = cl((t - s0) / .5), e = ease('power2.inOut')(v), l = t - s0 - .5, hell = Math.max(...[0, 1].map(r => {const m = 53.52 + (i + r * 6) * .175; return ss(m - .07, m + .05, t) * (1 - ss(m + .12, m + .34, t));})) * (t < 54.7 ? 1 : 0), [ic, f, name] = M6[i], [px, py] = P6[i];
-    const x = mix(mix(490, px, u), TX, e), y = mix(mix(930, py, u) - 12 * hell, turmY(5 - i), v ** 1.6) - 120 * Math.sin(PI * v) * (1 - v) - (l > 0 ? 9 * Math.abs(nach(l, 4, 12)) : 0), r = mix(mix(50, 104, cl(u)) * (1 + .13 * hell), MR, e), kp = ease('power2.inOut')(cl(v * 1.15));
-    if (v <= 0) schatten(x, y + r + 10, 190, 40, .4 * cl(u)); if (i === 5) schatten(TX, BODEN + 22, 460, 110, .75 * ss(55.32, 55.56, t)); if (hell > 0) glut(x, y, 210, .3 * hell, f === 'rot' ? RED : f === 'gruen' ? GREEN : GOLD);
-    muenze(x, y, r, {kipp: kp, dick: MD, f: f, f2: 'gold', mk: ss(.2, .8, v), inhalt: ic, inhalt2: '€'}); txt(name, px, py + 158, 40, 700, WARM, ss(a + .2, a + .42, t) * (1 - ss(54.94, 55.08, t)), 'center');
+  for (let i = 5; i >= 0; i--) {
+    const a = 52.98 + i * .045, u = G(t, a, a + .5, 'back.out(1.25)'); if (t < a) continue; const hell = Math.max(...[0, 1].map(r => {const m = 53.52 + (i + r * 6) * .175; return ss(m - .07, m + .05, t) * (1 - ss(m + .12, m + .34, t));})) * (t < 54.7 ? 1 : 0), [ic, f, name] = M6[i], [px, py] = P6[i];
+    const x = mix(490, px, u), y = mix(930, py, u) - 12 * hell, r = mix(50, 104, cl(u)) * (1 + .13 * hell);
+    schatten(x, y + r + 10, 190, 40, .4 * cl(u)); if (hell > 0) glut(x, y, 210, .3 * hell, f === 'rot' ? RED : f === 'gruen' ? GREEN : GOLD);
+    muenze(x, y, r, {f: f, inhalt: ic}); txt(name, px, py + 158, 40, 700, WARM, ss(a + .2, a + .42, t) * (1 - ss(54.86, 55.02, t)), 'center');
   }
 }
 
 // ================= Ablauf =================
-// Einstiege zur Auswahl (ein1.js bis ein3.js): malen bis 4,1 s alles selbst, danach übernimmt apotheke()
-let EV = null; export const einstieg = e => {EV = e;};
 function male(t) {
-  if (EV && t < 4.1) return EV.male(t);
-  if (t > L - .62 || t < 4.1) turm(t > 20 ? t - L : t);
+  if (t < 4.1) return EIN.male(t); if (t >= L - 1.67) return EIN.ende(t - L, M6, P6);
   if (t >= 14.04 && t < 22.2) bahn(t);
   if (t >= 3.2 && t < 14.87) apotheke(t);
   if (t >= 21.84 && t < 28.4) post(t);
@@ -230,16 +208,14 @@ function male(t) {
   if (t >= 31.52 && t < 34.3) lohn(t);
   if (t >= 34.3 && t < 42.75) strom(t);
   if (t >= 41.95 && t < 53.02) tanken(t);
-  if (t >= 52.5 && t <= L - .62) frage(t);
+  if (t >= 52.5) frage(t);
 }
 const NEUTRAL = [.045, .070, .125], LR = [.15, .030, .045], LG = [.018, .125, .070], LGO = [.140, .092, .034];
-function licht(t) {t = Math.max(t, 0); if (EV?.licht && t < 4.4) {const a = EV.licht(t), b = lichtFilm(t), k = ss(3.9, 4.4, t); return [0, 1, 2, 3, 4, 5, 6].map(i => mix(a[i] ?? 0, b[i] ?? 0, k));} return lichtFilm(t);}
+/** [x, y, Stärke, r, g, b, offen]: am Anfang und am Ende gilt das Licht des Sperrbildschirms, offen = Bühne füllt das ganze Bild */
+function licht(t) {const k = t > L / 2 ? ss(L - 1.35, L - .3, t) : 1 - ss(3.9, 4.4, t), b = lichtFilm(Math.max(t, 0)); if (k <= 0) return b; const a = EIN.licht(t > L / 2 ? t - L : t); return [0, 1, 2, 3, 4, 5, 6].map(i => mix(b[i] ?? 0, a[i] ?? 0, k));}
 function lichtFilm(t) {
   const s = [[0, LR], [3.3, LR], [4.3, NEUTRAL], [8.1, NEUTRAL], [8.6, LR], [10.6, LR], [11.5, NEUTRAL], [12.1, NEUTRAL], [12.6, LR], [13.9, LR], [14.9, NEUTRAL], [17.5, NEUTRAL], [17.9, LR], [21.8, LR], [22.7, NEUTRAL], [25.5, NEUTRAL], [25.8, LR], [28.34, LR], [28.6, LG], [34.2, LG], [35.0, LR], [35.6, LR], [36.3, LG], [38.5, LG], [39.3, LGO], [47.5, LGO], [47.7, LR], [49, LGO], [54.8, LGO], [56.1, LR], [99, LR]]; let i = s.findIndex(q => q[0] > t) - 1; const k = ss(s[i][0], s[i + 1][0], t), c = mixc(s[i][1], s[i + 1][1], k);
   return [K(t, [[0, 620], [3.3, 620], [4, 500], [34, 540], [35, 400], [42, 470], [55, 490], [56.2, 620]]), 930 + 20 * Math.sin(t * 2 * PI / L * 3), .92 + .06 * Math.sin(t * 2 * PI / L * 11), ...c];
 }
 export function zeichne(t, n, bildNr) {ausgabe(t, n, male, licht, bildNr); setOv(t);}
-/** freigestelltes Motiv fürs Thumbnail: Der Greifer zieht die unterste Münze, drei sind gezählt */
-export const motiv = (k = 2) => bild('motiv', 1010 * k, 720 * k, () => {g.scale(k, k); g.translate(70, -620); const X = TX + 60, gx = X - 176;
-  muenze(gx, turmY(0), MR, {kipp: 1, dick: MD}); for (let j = 1; j < 6; j++) muenze(X + [0, 3, -2, 2, -1, 1][j], turmY(j), MR, {kipp: 1, dick: MD}); greifer(gx, BODEN - 16, 0, 0, 1, 0);
-  for (let i = 0; i < 3; i++) muenze(62 + i * 172, 790, 76, {f: 'rot', inhalt: String(i + 1)});}).toDataURL('image/png');
+export {motiv} from './ein1.js';

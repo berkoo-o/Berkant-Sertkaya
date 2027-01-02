@@ -1,4 +1,4 @@
-// Einstieg 1 „Sperrbildschirm“: Neujahrsnacht, drei Abbuchungen klappen als Mitteilungen auf das Glas, das rote Zeichen der ersten wird zur Tablette
+// Anfang und Schleifenende „Sperrbildschirm“: Neujahrsnacht, drei Abbuchungen klappen als Mitteilungen auf das Glas, das rote Zeichen der ersten wird zur Tablette
 import {g, W, H, WARM, RED, BG, rgb, mixc, cl, mix, ss, K, G, nach, zuf, ease, bild, rr, txt, breite, um, mit, glut, schatten, muenze} from './werk.js';
 const PI = Math.PI, GR = PI / 180, KW = 912, KX = 84, VX = 540, VY = 948, D = 1800, Q = 1.3, P = 6, ECKE = 50, LUECKE = 20, KL = 184;
 const R = [.2727, 1.3636, 2.4545], BETRAG = ['−2,50 €', '−3,80 €', '−0,20 €'], HS = [1.3, 1.12, .95], HH = HS.map(s => 330 * s);
@@ -65,14 +65,15 @@ const unten = (h, yT, th, hub) => VY + (yT + h * Math.cos(th) - VY) * D / (D - h
 // ---------- Ablauf ----------
 const T1 = VY - HH[0] / 2, T2 = VY - (HH[1] + LUECKE + KL) / 2, T3 = VY - (HH[2] + 2 * (LUECKE + KL)) / 2, FL = .36;
 function anflug(i, t) { // [Winkel, Hub, Oberkante]
-  if (i === 0) {const u = (t + 0) / R[0], e = u > 0 ? .35 * u + .65 * u ** 2.5 : .35 * u; return [Math.min(80, 29 * (1 - e)) * GR, 50 * (1 - e), T1 - 26 * (1 - e)];}
+  if (i === 0) {const u = t / R[0]; let e = .35 * u + .65 * Math.max(0, u) ** 2.5; if (t < 0) {const q = cl(1 + t / AUF), a = 1 - 79.5 / 29; e = (2 * q ** 3 - 3 * q * q + 1) * a + (q ** 3 - 2 * q * q + q) * 1.5 + (q ** 3 - q * q) * .35 / R[0] * AUF;} /* am Filmende klappt sie aus der Kante auf und läuft mit gleichem Tempo in Bild 0 */ return [29 * (1 - e) * GR, 50 * (1 - e), T1 - 26 * (1 - e)];}
   const u = cl((t - R[i] + FL) / FL), e = u ** 1.9; return [75 * (1 - e) * GR, (i === 1 ? 80 : 0) * (1 - e), [0, T2, T3][i] - (i === 1 ? 34 : 0) * (1 - e)];
 }
 const smax = (a, b, k = 14) => {const h = cl(.5 + .5 * (a - b) / k); return mix(b, a, h) + k * h * (1 - h);};
-const WEG = [3.13, 3.04, 2.95], DW = .36;
+const WEG = [3.13, 3.04, 2.95], DW = .36, AUF = .76;
+const kante = y => 90 + Math.atan((VY - y) / D) / GR; // bei diesem Winkel sieht man die weggeklappte Karte genau von der Kante
 
 export function male(t) {
-  const da = 1 - ss(3.16, 3.72, t); nacht(t, da); const C = cam(t);
+  const da = (1 - ss(3.16, 3.72, t)) * ss(-1.25, -.35, t), ein0 = ss(-AUF, -AUF + .3, t); nacht(t, da); const C = cam(t);
   g.save(); g.translate(VX + C.sx, VY + C.sy); g.scale(C.Z, C.Z); g.translate(-VX, -VY);
   // Lage der liegenden Karten: die neue drückt die Oberkante, die Unterkante gleitet mit
   const st2 = R[1] - FL, st3 = R[2] - FL, sl = (r, A, v = 0) => A * nach(t - r - v, 2.9, 9), P1 = [], P2 = [];
@@ -83,21 +84,36 @@ export function male(t) {
   const liegt = (i, y, b, o) => {const h = b - y, k = cl((HH[i] - h) / (HH[i] - KL)); um(KX + KW / 2, y + o + h / 2, 1 - .016 * nach(t - R[i], 3, 9), () => {g.translate(-KW / 2, -h / 2); karte(i, h, k, true);});};
   const glanzK = (i, y, h) => {const p = (t - R[i] - .06) / .62; if (p <= 0 || p >= 1) return; g.save(); rr(KX, y, KW, h, ECKE); g.clip(); const X = KX + mix(-300, KW + 200, ease('power1.inOut')(p)), q = g.createLinearGradient(X, y, X + 220, y + 70); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(255,255,255,.55)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(KX, y, KW, h); g.restore();};
   const Y = [y1 + o1, y2 + o2, T3], B = [b1 + o1, b2 + o2, T3 + HH[2]], letzte = t > R[2] - FL ? 2 : t > R[1] - FL ? 1 : 0;
-  for (let i = 0; i <= letzte; i++) {const vor = i === 0 && t < R[0] ? .30 + .4 * cl(t / R[0]) ** 2 : 0, u = t - R[i]; scheinK(t < R[i] ? T1 + 10 : Y[i], t < R[i] ? HH[i] - 10 : B[i] - Y[i], Math.max(vor, u > -.02 ? .78 * ss(-.02, .02, u) * Math.exp(-3.6 * Math.max(u, 0)) : 0) * (i && u < 0 ? 0 : 1));}
+  for (let i = 0; i <= letzte; i++) {const vor = i === 0 && t < R[0] ? .30 + .4 * cl(t / R[0]) ** 2 : 0, u = t - R[i]; scheinK(t < R[i] ? T1 + 10 : Y[i], t < R[i] ? HH[i] - 10 : B[i] - Y[i], Math.max(vor, u > -.02 ? .78 * ss(-.02, .02, u) * Math.exp(-3.6 * Math.max(u, 0)) : 0) * (i && u < 0 ? 0 : 1) * ein0);}
   for (let i = 0; i <= letzte; i++) schattenLage(i);
-  function schattenLage(i) {if (t < R[i]) {const [th, hb, yT] = anflug(i, t), s = Math.sin(th); schattenK(yT + 10, HH[i] * Math.cos(th), .62 * (1 - .55 * s) * (i ? ss(R[i] - FL, R[i] - FL + .12, t) : 1), 26 + 120 * s);} else schattenK(Y[i], B[i] - Y[i], .62 * (1 - ss(WEG[i], WEG[i] + .24, t)));}
+  function schattenLage(i) {if (t < R[i]) {const [th, hb, yT] = anflug(i, t), s = Math.sin(th); schattenK(yT + 10, HH[i] * Math.cos(th), .62 * (1 - .55 * s) * (i ? ss(R[i] - FL, R[i] - FL + .12, t) : ein0), 26 + 120 * s);} else schattenK(Y[i], B[i] - Y[i], .62 * (1 - ss(WEG[i], WEG[i] + .24, t)));}
   for (let i = 0; i <= letzte; i++) {
-    if (t < R[i]) {const [th, hb, yT] = anflug(i, t), ein = i ? ss(R[i] - FL, R[i] - FL + .07, t) : 1; mit(ein, () => {klappe(rand(HH[i]), HH[i], yT, th, hb, C, 13); klappe(kbild(i, 0), HH[i], yT, th, hb, C);});}
+    if (t < R[i]) {const [th, hb, yT] = anflug(i, t), ein = i ? ss(R[i] - FL, R[i] - FL + .07, t) : ss(-AUF, -AUF + .06, t); mit(ein, () => {klappe(rand(HH[i]), HH[i], yT, th, hb, C, 13); klappe(kbild(i, 0, i > 0 || t > -.05), HH[i], yT, th, hb, C);});}
     else if (t < WEG[i]) {if (i === 0 && t < st2 || i === 1 && t < st3 || i === 2) {liegt(i, Y[i], B[i], 0); glanzK(i, Y[i], B[i] - Y[i]);} else liegt(i, Y[i], B[i], 0);}
-    else if (t < WEG[i] + DW) {const u = (t - WEG[i]) / DW, e = u * u, h = B[i] - Y[i]; mit(1 - ss(.84, 1, u), () => {klappe(rand(Math.round(h)), h, Y[i], -86 * e * GR, 0, C, 13); klappe(kbild(i, i < 2 ? 1 : 0, i > 0), h, Y[i], -86 * e * GR, 0, C);});}
+    else if (t < WEG[i] + DW) {const u = (t - WEG[i]) / DW, e = u * u, h = B[i] - Y[i]; mit(1 - ss(.92, 1, u), () => {const w = -kante(Y[i]) * e * GR; klappe(rand(Math.round(h)), h, Y[i], w, 0, C, 13); klappe(kbild(i, i < 2 ? 1 : 0, i > 0), h, Y[i], w, 0, C);});}
   }
   g.restore();
   // rotes Zeichen der ersten Karte → Tablette
   if (t >= WEG[0]) {
-    const [ix, iy] = ico(0, 1), kw = 86 * GR * cl((t - WEG[0]) / DW) ** 2, kS = C.Z * D / (D + iy * Math.sin(kw)), sX = VX + C.sx + (KX + ix - VX) * kS, sY = VY + (y1 + iy * Math.cos(kw) - VY) * kS, f = G(t, 3.27, 3.90, 'power2.inOut'), fx = G(t, 3.27, 3.90, 'power1.inOut'), l = t - 3.90, fe = l > 0 ? nach(l, 3, 15) * (1 - ss(.1, .2, l)) : 0, vor = nach((t - 3.18) / 1, 2.6, 9) * (1 - f) * .06;
+    const [ix, iy] = ico(0, 1), kw = kante(y1) * GR * cl((t - WEG[0]) / DW) ** 2, kS = C.Z * D / (D + iy * Math.sin(kw)), sX = VX + C.sx + (KX + ix - VX) * kS, sY = VY + (y1 + iy * Math.cos(kw) - VY) * kS, f = G(t, 3.27, 3.90, 'power2.inOut'), fx = G(t, 3.27, 3.90, 'power1.inOut'), l = t - 3.90, fe = l > 0 ? nach(l, 3, 15) * (1 - ss(.1, .2, l)) : 0, vor = nach((t - 3.18) / 1, 2.6, 9) * (1 - f) * .06;
     const x = mix(sX, 540, mix(f, fx, .5)), y = mix(sY, 940, f) - 90 * Math.sin(PI * f) - 10 * nach(t - 3.92, 2.6, 7), /* gleiche Federung wie apotheke() */ r = mix(50, 180, f) * (1 + .035 * fe + vor), kreuz = ss(.06, .40, f), hell = G(t, 3.53, 3.76, 'power2.inOut'), fertig = ss(3.77, 3.88, t);
     schatten(x, mix(y + r * 1.0, 1142, f), 330 * r / 180, mix(r * 1.2, 60, f), .5 * ss(.1, 1, f));
     if (fertig < 1) marke(x, y, r, kreuz, hell); if (fertig > 0) muenze(x, y, r, {f: 'creme', inhalt: 'apo', glatt: true, a: fertig});
   }
 }
+
+// ---------- Filmende: die sechs Themen schieben sich hinter das erste, sein Kreuz wird zum Minus, dahinter klappt die erste Mitteilung auf ----------
+/** u = t − Filmlänge (−1,67 … 0), themen [[Zeichen, Farbe]], plaetze [[x, y]] wie in frage() */
+export function ende(u, themen, plaetze) {
+  male(u); if (u > -.05) return; const [ax, ay] = plaetze[0], lauf = [3, 1, 4, 2, 5], an = lauf.map((_, k) => -1.66 + .06 * k), DS = .40, stups = an.reduce((s, a) => s + nach(u - a - DS, 3.2, 11), 0);
+  for (let k = 4; k >= 0; k--) {const i = lauf[k], v = cl((u - an[k]) / DS); if (v >= 1) continue; const e = ease('power2.in')(v), x = mix(plaetze[i][0], ax, e), y = mix(plaetze[i][1], ay, e); schatten(x, y + mix(114, 96, e), 190, 40, .4 * (1 - ss(.6, 1, v))); muenze(x, y, mix(104, 96, e), {f: themen[i][1], inhalt: themen[i][0]});}
+  const [th, hb, yT] = anflug(0, u), [ix, iy, ir] = ico(0, 0), C = cam(u), pS = v => C.Z * D / (D - hb - v * Math.sin(th)), pY = v => VY + (yT + v * Math.cos(th) - VY) * pS(v), S0 = pS(iy);
+  const f = G(u, -1.04, -.42, 'power2.inOut'), b = G(u, -.5, -.08, 'power1.inOut'), x = mix(ax, VX + (KX + ix - VX) * S0, f), y = mix(ay, pY(iy), f), q = mix(104 * (1 + .035 * stups), ir * S0, f), flach = mix(1, (pY(iy + ir) - pY(iy - ir)) / (2 * ir * S0), b), knopfA = ss(-1.06, -.92, u);
+  schatten(x, mix(y + 114, y + q * .22, f), mix(190, q * 2.5, f), mix(40, q * 2.5 * flach, f), mix(.4, .28, f)); um(x, y, 1, () => {if (knopfA > 0) marke(0, 0, q, 1 - G(u, -.94, -.56, 'power2.inOut')); if (knopfA < 1) muenze(0, 0, q, {f: 'rot', inhalt: 'apo', a: 1 - knopfA});}, 0, flach);
+}
 export const licht = t => {const s = cl(R.reduce((q, r) => q + (t > r - .05 ? ss(-.05, .05, t - r) * Math.exp(-Math.max(0, t - r) * 2.1) : 0), t < R[0] ? .75 : 0)), k = ss(3.3, 3.9, t), a = [540, 930, .95, mix(.035, .150, s), mix(.055, .036, s), mix(.120, .062, s)], b = [500, 930, .95, .045, .07, .125]; return [...a.map((v, i) => mix(v, b[i], k)), 1];};
+
+/** freigestelltes Motiv fürs Thumbnail: Handy in der Neujahrsnacht, davor die drei Mitteilungen */
+export const motiv = (k = 2) => bild('motiv', 1040 * k, 1240 * k, () => {g.scale(k, k); const bw = 590, bh = 1170, bx = 520 - bw / 2, by = 24; let q = g.createLinearGradient(bx, by, bx + bw, by + bh); q.addColorStop(0, 'rgb(120,130,150)'); q.addColorStop(.25, 'rgb(46,52,66)'); q.addColorStop(.7, 'rgb(28,33,44)'); q.addColorStop(1, 'rgb(96,106,126)'); g.fillStyle = q; rr(bx, by, bw, bh, 96); g.fill(); g.fillStyle = 'rgb(6,8,13)'; rr(bx + 7, by + 7, bw - 14, bh - 14, 90); g.fill();
+  g.save(); rr(bx + 20, by + 20, bw - 40, bh - 40, 78); g.clip(); q = g.createLinearGradient(0, by, 0, by + bh); q.addColorStop(0, 'rgb(22,32,58)'); q.addColorStop(.5, 'rgb(38,24,46)'); q.addColorStop(1, 'rgb(12,16,28)'); g.fillStyle = q; g.fillRect(bx, by, bw, bh); for (const [s, x, y, d, f1, f2, n, bl] of [[0, 700, 250, 430, 'blau', 'eis', 34, 11], [1, 330, 1100, 430, 'blau', 'nacht', 30, 12], [2, 720, 1110, 360, 'rot', 'rot', 26, 12]]) g.drawImage(rakete(s, f1, f2, n, bl), x - d / 2, y - d / 2, d, d); txt('Fr., 1. Januar', 520, 168, 38, 600, [226, 234, 250], 1, 'center'); txt('0:00', 520, 310, 158, 700, [255, 255, 255], 1, 'center', -.03); g.restore();
+  g.fillStyle = '#000'; rr(520 - 62, by + 36, 124, 34, 17); g.fill(); let y = 372; for (const [i, kk] of [[2, 0], [1, 1], [0, 1]]) {const h = kk ? KL : HH[i]; g.save(); rr(bx, by, bw, bh, 96); g.clip(); g.translate(64 - KX, 0); schattenK(y, h, .75, 24); g.restore(); g.drawImage(kbild(i, kk), 64 - P, y - P, KW + 2 * P, h + 2 * P); y += h + LUECKE;}}).toDataURL('image/png');

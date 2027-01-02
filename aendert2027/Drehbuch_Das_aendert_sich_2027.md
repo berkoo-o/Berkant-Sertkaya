@@ -1,6 +1,6 @@
 # Das ändert sich 2027 (Stand 02.01.2027)
 
-Fassung 2 vom 02.01.2027, komplett neu gezeichnet und vertont (Wunsch des Nutzers: „überarbeite das Video komplett neu! Auch etwas andere Animationen!“). 2D-Motion in einer einzigen Einstellung: Münzen werden zu allem, worum es gerade geht. 56,72 Sekunden, 50 Bilder je Sekunde, Stimme Take 2, nahtloser Loop. Bühne mit Remotion und GSAP in `v2/` (`src/film.js` Stationen und Zeiten, `src/ov.js` Schrift, `src/werk.js` Werkzeug), Geräusche in `SOUNDS.md`, Fakten und Quellen in `Fakten.md`. Die erste Fassung (Banking-App mit Jeanstasche) liegt noch als `video.html`, `src/video.js` und `ton.py` im Ordner und wird nicht mehr gebraucht.
+Fassung 2 vom 02.01.2027, komplett neu gezeichnet und vertont (Wunsch des Nutzers: „überarbeite das Video komplett neu! Auch etwas andere Animationen!“). 2D-Motion in einer einzigen Einstellung: Münzen werden zu allem, worum es gerade geht. 56,72 Sekunden, 50 Bilder je Sekunde, Stimme Take 2, nahtloser Loop. Anfang am 02.01. auf Wunsch ersetzt („das mit den Münzen und der Zange gefällt mir nicht so“): Aus drei Clips hat der Nutzer Nummer 1 „Sperrbildschirm“ gewählt, die beiden anderen liegen in `v2/einstiege/`. Bühne mit Remotion und GSAP in `v2/` (`src/ein1.js` Anfang und Schleifenende, `src/film.js` Stationen und Zeiten, `src/ov.js` Schrift, `src/werk.js` Werkzeug), Geräusche in `SOUNDS.md`, Fakten und Quellen in `Fakten.md`. Die erste Fassung (Banking-App mit Jeanstasche) liegt noch als `video.html`, `src/video.js` und `ton.py` im Ordner und wird nicht mehr gebraucht.
 
 ## A Hooks
 1. „2027 greift dir dreimal in die Tasche.“
@@ -14,8 +14,8 @@ Fassung 2 vom 02.01.2027, komplett neu gezeichnet und vertont (Wunsch des Nutzer
 ## C Drehbuch
 | Zeit | Bild | Ton |
 |---|---|---|
-| 0,0–3,3 | Turm aus sechs Goldmünzen, roter Greifer „2027“ reißt dreimal die unterste heraus, sie landen rot als 1, 2, 3 | Zupacken, Münzen, dumpfer Stoß, auf den Takt |
-| 3,9–10,9 | Münze 1 wird zur Tablette: 5 €, daneben bricht eine rote durch, eine Hälfte bleibt: +2,50 | Zweig bricht, Andocken |
+| 0,0–3,3 | Sperrbildschirm in der Neujahrsnacht, drei Mitteilungen schlagen ein: −2,50 €, −3,80 €, −0,20 € | Handy-Vibration, dumpfer Stoß, auf den Takt |
+| 3,9–10,9 | Das rote Minus-Zeichen wird zum Kreuz und zur Tablette: 5 €, daneben bricht eine rote durch, eine Hälfte bleibt: +2,50 | Zweig bricht, Andocken |
 | 11,0–14,0 | Tabletten klappen zum Krankenbett auf: Decke aus 10 hellen und 5 roten Streifen | Kupplung, fünf Rasten |
 | 14,0–18,9 | Bett wird Zug, Anzeige „Deutschlandticket“, roter Waggon +3,80 kuppelt an | Fahrt, Kupplung |
 | 19,0–21,8 | Schiene rollt sich zum Jahresring, Waggon fährt zwölf Monate ab: 12 × 3,80 € | Ticken je Monat |
@@ -24,8 +24,8 @@ Fassung 2 vom 02.01.2027, komplett neu gezeichnet und vertont (Wunsch des Nutzer
 | 31,0–34,3 | Münze wird Zifferblatt: eine Stunde, das grüne Stück obendrauf ist +0,70 € | Ticken, Glocke |
 | 34,4–42,0 | Zifferblatt kippt zur Zählerscheibe auf rotem Steuerstapel, der stürzt auf 0,1 Cent; sieben 10-€-Münzen füllen genau die Lücke, Klammer „Dein Anbieter“ gibt frei | Sturz, Zählwerk, Münzen, Druckluft |
 | 42,1–52,4 | Münzen schmelzen zu Sprit, Plakette „Tankrabatt“ springt ab, Pegel steigt, roter Deckel „Höchstpreis“ schlägt zu, Pegel schwankt darunter | Einschenken, Platsch, Deckel |
-| 52,5–55,0 | Sechs Münzen mit Zeichen: „Was trifft dich am meisten?“ | Tropfen, Münzen |
-| 55,1–56,7 | Sie stapeln sich zum Turm, der Greifer kommt zurück = erstes Bild | Münzen |
+| 52,5–55,0 | Sechs runde Themenzeichen: „Was trifft dich am meisten?“ | Tropfen, Münzen |
+| 55,1–56,7 | Sie schieben sich hinter das Apotheken-Zeichen, dessen Kreuz wird zum Minus, dahinter klappt die erste Mitteilung auf = erstes Bild | leise Klacks, Luftzug |
 
 ## D Sprechertext (rund 60 Sekunden, nahtloser Loop)
 2027 greift dir dreimal in die Tasche. Erstens in der Apotheke: Für ein Medikament auf Rezept zahlst du jetzt in der Regel mindestens 7,50 Euro dazu statt fünf, und im Krankenhaus 15 Euro am Tag statt zehn. Zweitens beim Fahren: Das Deutschlandticket kostet jetzt 66,80 Euro, das sind 45,60 Euro mehr im Jahr. Drittens am Briefkasten: Ein normaler Brief kostet 1,15 Euro statt 95 Cent.
