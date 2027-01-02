@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0;background:#fff}canvas{display:block}</style><script type="module">
+// Ansicht der Karte: ?s=vorn|hinten&e=farbe|relief|holo&k=Skala&x=&y=&w=&h= (Ausschnitt in Karteneinheiten, Karte = 1600 x 1009) oder ?portrait
+const q=new URLSearchParams(location.search),c=document.createElement('canvas');document.body.append(c);let o;
+if(q.has('portrait')){o=(await import('./portrait.js')).portrait();}
+else{const k=await import('./karte.js');await k.laden();o=k.karte({seite:q.get('s')||'vorn',ebene:q.get('e')||'farbe',skala:+(q.get('k')||1),x:+(q.get('x')||0),y:+(q.get('y')||0),w:+(q.get('w')||1600),h:+(q.get('h')||1009)});}
+c.width=o.width;c.height=o.height;c.getContext('2d').drawImage(o,0,0);window.ready=true;
+</script>

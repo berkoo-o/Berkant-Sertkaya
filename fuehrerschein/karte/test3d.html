@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0;background:#111}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'; import {karte3d} from './karte3d.js';
+const q=new URLSearchParams(location.search),W=1400,Hh=900,r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,Hh);r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color('#15171b');s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.35;
+const k=await karte3d({skala:4,lupe:[{seite:'vorn',x:690,y:500,w:260,h:110,skala:16}]});s.add(k.g);const nah=q.has('nah');
+const l=new THREE.SpotLight(0xfff2e0,nah?3:9,0,.5,.6,1.6);l.position.set(-1.2,1.4,1.3);l.castShadow=true;s.add(l,l.target);
+const c=new THREE.PerspectiveCamera(30,W/Hh,.01,20);if(q.has('hinten'))k.g.rotation.y=Math.PI;if(nah){const z=k.ort(880,560);c.position.set(z.x-.12,z.y-.34,.3);c.lookAt(z);}else{c.position.set(.5,-1.5,1.75);c.lookAt(0,-.02,0);}
+r.render(s,c);window.ready=true;
+</script>

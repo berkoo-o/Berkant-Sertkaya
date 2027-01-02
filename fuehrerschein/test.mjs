@@ -1,0 +1,15 @@
+// Testbilder und kurze Clips der Stiltests. Immer nur ein Browser zugleich auf der Grafikkarte: Das Skript wartet selbst, bis die Sperre frei ist.
+//   node fuehrerschein/test.mjs bild "<seite>" <aus.jpg> <t> [<t2> …]     ein Bild, bei mehreren Zeiten ein Bogen nebeneinander (je 360 breit)
+//   node fuehrerschein/test.mjs clip "<seite>" <aus.mp4> <von> <bis> [fps=25]   stummer Clip in 720 x 1280
+// Die Seite ist 1080 x 1920, setzt window.ready = true und zeichnet mit window.setT(t) den Zeitpunkt t (Sekunden), gern als async.
+import {launch} from '../kit/gpu.mjs'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {spawn, execFileSync} from 'node:child_process';
+const [,, art, seite, aus, ...z] = process.argv, S = path.join(os.tmpdir(), 'function_gpu_sperre'), warte = ms => new Promise(r => setTimeout(r, ms));
+for (let i = 0; ; i++) {try {fs.mkdirSync(S); break;} catch {try {if (Date.now() - fs.statSync(S).mtimeMs > 420000) fs.rmdirSync(S);} catch {} if (!(i % 15)) console.log('warte auf die Grafikkarte …'); await warte(2000);}}
+const frei = () => {try {fs.rmdirSync(S);} catch {}}; process.on('exit', frei); process.on('SIGINT', () => process.exit(1)); process.on('SIGTERM', () => process.exit(1));
+const t0 = Date.now(), b = await launch(); try {
+  const p = await b.newPage({viewport: {width: 1080, height: 1920}}); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/X4000/.test(m.text()) && console.log('CON', m.text().slice(0, 300)));
+  await p.goto('http://localhost:8780/' + seite); await p.waitForFunction('window.ready===true', null, {timeout: 120000}); const foto = async t => {await p.evaluate(t => window.setT(t), t); return p.screenshot({type: 'jpeg', quality: 94});};
+  if (art === 'bild') {if (z.length === 1) fs.writeFileSync(aus, await foto(+z[0])); else {const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bogen')); for (const [i, t] of z.entries()) fs.writeFileSync(path.join(d, `${String(i).padStart(3, '0')}.jpg`), await foto(+t)); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(d, '%03d.jpg'), '-vf', `scale=360:-1,tile=${Math.min(6, z.length)}x${Math.ceil(z.length / 6)}:padding=6`, '-frames:v', '1', '-q:v', '3', aus]); fs.rmSync(d, {recursive: true});}}
+  else {const [von, bis, fps = 25] = z.map(Number), f = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', fps, '-i', '-', '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', aus], {stdio: ['pipe', 'inherit', 'inherit']});
+    for (let i = 0; i < Math.round((bis - von) * fps); i++) {const q = await foto(von + i / fps); if (!f.stdin.write(q)) await new Promise(r => f.stdin.once('drain', r));} f.stdin.end(); await new Promise(r => f.on('close', r));}
+} finally {await b.close();} console.log(aus, Math.round(fs.statSync(aus).size / 1024) + ' KB', ((Date.now() - t0) / 1000).toFixed(1) + ' s'); process.exit(0);
