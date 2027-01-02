@@ -4,6 +4,7 @@ Jeder Ordner enthält das fertige Video, das Thumbnail und alle Texte. Am Handy 
 
 | Thumbnail | Video | Stand |
 |---|---|---|
+| <img src="00000000000_Dein_Fuehrerschein_verpetzt_dich/Thumbnail_fuehrerschein.png" width="90"> | [**Dein Führerschein verpetzt dich (Quiz mit 6 Zahlen, vor dem 19. Januar hochladen)**](00000000000_Dein_Fuehrerschein_verpetzt_dich) | bereit |
 | <img src="0000000000_Das_aendert_sich_2027/Thumbnail_aendert2027.png" width="90"> | [**Das ändert sich 2027 (vor dem 6. Januar hochladen)**](0000000000_Das_aendert_sich_2027) | bereit |
 | <img src="000000000_Silvester_1_Boeller_1_Verletzter/Thumbnail_silvester.png" width="90"> | [**1 Böller = 1 verletzte Einsatzkraft (Silvesternacht in Zahlen, am besten heute hochladen)**](000000000_Silvester_1_Boeller_1_Verletzter) | bereit |
 | <img src="00000000_Das_ist_2026_alles_passiert/Thumbnail_rueckblick2026.png" width="90"> | [**Das ist 2026 alles passiert (Jahresrückblick)**](00000000_Das_ist_2026_alles_passiert) | bereit |

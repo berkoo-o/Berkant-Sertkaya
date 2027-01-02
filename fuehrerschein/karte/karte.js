@@ -14,11 +14,12 @@ export async function laden() {
 // Felder in Karteneinheiten (Mitte x, Mitte y, Breite, Höhe): Ziele für Kamera und Licht
 export const FELD = {nr5_letzte: [893, 560, 34, 42], nr5: [706, 560, 404, 46], f4a: [650, 380, 294, 44], f4b: [650, 500, 294, 44], name: [690, 140, 370, 46], klassen: [176, 788, 156, 40], bild: [225, 511, 376, 480],
   h_f12: [1196, 55, 60, 40], h_c1: [1118, 399, 90, 34], h_ce: [1196, 683, 320, 34], h_l: [1130, 826, 150, 34], h_unten: [235, 942, 110, 40], h_a: [1100, 256, 60, 34], h_b: [1100, 352, 60, 34]};
+// ohneBild: In diesen Zeilen fehlt das Fahrzeugbild, weil die Zuschauer die 174 erraten sollen (der Traktor wäre die Lösung). wasser: 0 lässt das Wasserzeichen auf der Rückseite weg (für die vergrößerten Kacheln)
 // Stimmige Musterdaten: Klasse 3 mit 18 Jahren (24.09.82, also ohne A1), umgetauscht am 22.01.25, Karte 15 Jahre gültig, CE je 5 Jahre; die 95 steht in neuen Karten nicht mehr
 export const DATEN = {name: 'Mustermann', vorname: 'Erika', geb: '12.08.64', ort: 'Berlin', a4: '22.01.25', b4: '21.01.40', c4: ['Landratsamt', 'Musterhausen am See'], nr: 'B072RRE2I55', klassen: 'AM/B/BE/C1/C1E/CE/L',
-  f12: {C1: '171', CE: '79(C1E>12000kg,L≤3)', L: '174,175'}, unten: '01.06', f10: {AM: '24.09.82', B: '24.09.82', C1: '24.09.82', BE: '24.09.82', C1E: '24.09.82', CE: '24.09.82', L: '24.09.82'}, f11: {CE: '21.01.30'}};
+  f12: {C1: '171', CE: '79(C1E>12000kg,L≤3)', L: '174,175'}, unten: '01.06', ohneBild: ['L', 'T'], f10: {AM: '24.09.82', B: '24.09.82', C1: '24.09.82', BE: '24.09.82', C1E: '24.09.82', CE: '24.09.82', L: '24.09.82'}, f11: {CE: '21.01.30'}};
 const BLAU = '#33499b', BLAU2 = '#2c3f92', TINTE = '#17161a';
-let BILD = null;
+const BILDER = {};   // Lichtbilder je Person: daten.foto = 1 (Vorgabe) oder 2 (auch 'kurz')
 
 function grund(g, hinten) {   // Papierfarbe: Grün außen, Rosa in der Mitte, dazu feine Linien
   const l = g.createLinearGradient(0, 0, B, 0); for (const [p, c] of hinten ? [[0, '#b9d6c0'], [.2, '#c6d8c6'], [.32, '#e6bfc4'], [.72, '#e5b9c2'], [.88, '#cfd2c6'], [1, '#b6d5bd']] : [[0, '#c3dbc6'], [.18, '#d2dccb'], [.34, '#eac6c6'], [.66, '#ebc3c3'], [.82, '#d8d4c6'], [1, '#bcd8c1']]) l.addColorStop(p, c);
@@ -67,9 +68,9 @@ function vornFarbe(g, d) {
   g.fillStyle = '#2f57a8'; g.fillRect(34, 38, 372, 204); g.fillStyle = '#f3c93e'; for (let i = 0; i < 12; i++) stern(g, 220 + 79 * Math.sin(i * Math.PI / 6), 140 - 79 * Math.cos(i * Math.PI / 6), 13.5, 1); text(g, 'D', 196, 169, 78, DIN, '#f4f5f7', {w: 600, breite: 48});
   text(g, 'FÜHRERSCHEIN', 436, 92, 70, DIN, '#2b3157', {w: 700, breite: 378}); text(g, 'BUNDESREPUBLIK DEUTSCHLAND', 850, 82, 60, DIN, '#4a62b4', {w: 400, breite: 684}); text(g, 'FÜHRERSCHEIN BUNDESREPUBLIK DEUTSCHLAND '.repeat(4), 851, 95, 8, DIN, '#4a62b4', {w: 600, breite: 683});
   const n = (s, x, y) => text(g, s, x, y, 47, DIN, '#4459a8', {w: 400, sx: .86}); n('1.', 436, 156); n('2.', 436, 276); n('3.', 436, 337); n('4a.', 436, 397); n('4c.', 876, 397); n('4b.', 436, 517); n('5.', 436, 577); n('7.', 436, 732); n('9.', 52, 803);
-  BILD ||= portrait(); g.drawImage(BILD, 37, 271, 376, 480); text(g, 'ERIKA MUSTERMANN', 424, 750, 9, DIN, TINTE, {w: 600, rot: -Math.PI / 2, ls: .6});
+  const foto = !d.foto || d.foto === 1 ? 1 : 2; BILDER[foto] ||= portrait(undefined, undefined, foto); g.drawImage(BILDER[foto], 37, 271, 376, 480); text(g, `${d.vorname} ${d.name}`.toUpperCase(), 424, 750, 9, DIN, TINTE, {w: 600, rot: -Math.PI / 2, ls: .6});
   const M = 503; laser(g, d.name, M, 156); laser(g, d.vorname, M, 276); laser(g, d.geb, M, 337); laser(g, d.ort, 873, 337); laser(g, d.a4, M, 397); laser(g, d.c4[0], 951, 397); laser(g, d.c4[1], M, 457); laser(g, d.b4, M, 517); laser(g, d.nr, M, 577); laser(g, d.klassen, 100, 803, {px: 46, p: 25});
-  unterschrift(g); text(g, 'MUSTER', 1252, 218, 66, 'SlabMuster', '#16161a', {w: 700, breite: 292}); text(g, '© 2013', 53, 971, 20, DIN, '#7a5a5c');
+  unterschrift(g); text(g, 'MUSTER', 1252, 218, 66, 'SlabMuster', '#16161a', {w: 700, breite: 292}); text(g, d.druck ?? '© 2013', 53, 971, 20, DIN, '#7a5a5c');   // druck: Aufdruck unten links, '' = keiner (Karten vor 2013)
 }
 function unterschrift(g) {   // frei geschwungen, keine echte Unterschrift
   g.save(); g.strokeStyle = '#1b1a20'; g.lineCap = g.lineJoin = 'round'; const P = [[514, 748], [556, 706], [606, 655], [668, 592], [700, 578], [676, 612], [640, 664], [628, 690], [650, 682], [690, 640], [712, 622], [704, 648], [694, 676], [714, 672], [740, 648], [744, 662], [736, 680], [760, 676], [790, 640], [820, 600], [806, 626], [782, 668], [786, 684], [812, 668], [828, 656], [824, 674], [836, 680], [862, 656], [856, 676], [878, 678], [900, 656], [894, 674], [912, 676], [936, 654], [930, 674], [950, 674], [974, 654], [970, 672], [994, 666], [1040, 660]];
@@ -77,11 +78,11 @@ function unterschrift(g) {   // frei geschwungen, keine echte Unterschrift
     const auf = q[1] < v[1]; g.lineWidth = (auf ? 1.5 : 2.7) + .4 * Math.sin(i * 1.7) + .25 * Math.sin(k * 2.1 + i); g.globalAlpha = .86 + .12 * Math.sin(i * 2.3 + k * .4); g.beginPath(); g.moveTo(...v); g.lineTo(...q); g.stroke(); v = q;} g.restore();}
 
 function hintenFarbe(g, d) {
-  grund(g, true); for (let i = 0; i < 9; i++) text(g, 'MUSTER · MODELL · '.repeat(6), (i % 2 ? -330 : -120), 200 + 97 * i, 62, DIN, 'rgba(255,250,250,.36)', {w: 700, stretch: 'normal', ls: 3});
+  grund(g, true); if (d.wasser !== 0) for (let i = 0; i < 9; i++) text(g, 'MUSTER · MODELL · '.repeat(6), i === 8 ? 345 : i % 2 ? -330 : -120, 200 + 97 * i, 62, DIN, 'rgba(255,250,250,.36)', {w: 700, stretch: 'normal', ls: 3});
   const n = (s, x, y) => text(g, s, x, y, 40, DIN, '#2d3f8c', {w: 400, sx: .9}); n('13.', 30, 122); n('14.(10.)', 30, 216); n('12.', 112, 957);
   g.strokeStyle = BLAU2; g.lineWidth = 1.7; g.beginPath(); for (let i = 0; i <= 17; i++) {g.moveTo(SP[0], ZEILE_Y(i)); g.lineTo(SP[4], ZEILE_Y(i));} for (const x of SP.slice(1, 4)) {g.moveTo(x, 36); g.lineTo(x, ZEILE_Y(17));} g.stroke();
   [[545, '9.'], [740, '10.'], [905, '11.'], [1176, '12.']].forEach(([x, s]) => n(s, x - 10, 70));
-  ZEILEN.forEach(([k, f], i) => {const y = ZEILE_Y(i + 1); g.save(); text(g, k, 440, y - 8, 41, DIN, BLAU2, {w: 400, sx: .95}); g.fillStyle = g.strokeStyle = BLAU2; g.translate(k.length > 2 ? 522 : 517, y - 7); g.scale(.98, .98); f(g); g.restore();
+  ZEILEN.forEach(([k, f], i) => {const y = ZEILE_Y(i + 1); g.save(); text(g, k, 440, y - 8, 41, DIN, BLAU2, {w: 400, sx: .95}); g.fillStyle = g.strokeStyle = BLAU2; g.translate(k.length > 2 ? 522 : 517, y - 7); g.scale(.98, .98); if (!d.ohneBild?.includes(k)) f(g); g.restore();
     const hat = d.f10[k]; const strich = (x, w) => {g.strokeStyle = TINTE; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - 24); g.lineTo(x + w, y - 24); g.stroke();};
     if (hat) laser(g, hat, 681, y - 9, {px: 31, p: 17.9}); else {strich(706, 92); strich(873, 92);} if (d.f11[k]) laser(g, d.f11[k], 848, y - 9, {px: 31, p: 17.9}); if (d.f12[k]) laser(g, d.f12[k], 1012, y - 9, {px: 31, p: 17.9});});
   if (d.unten) laser(g, d.unten, 176, 957, {px: 40, p: 23.5});

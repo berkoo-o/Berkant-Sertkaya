@@ -33,7 +33,7 @@ Ziel: 50 bis 60 Sekunden, alle Kanäle. **Termin: möglichst bis 08.01.2027 onli
 **Offene Frage geändert:** 95 wird in Deutschland seit dem 23.05.2021 nicht mehr neu eingetragen (eigene Karte für Berufskraftfahrer). Die 174 steht dagegen bei fast allen, die den Autoführerschein vor 1999 gemacht und umgetauscht haben, also genau bei der Zielgruppe ab Mitte 40.
 **Auflösung zur 174 (nur als spätere Antwort auf den angepinnten Kommentar, nicht ins Bild):** Traktor bis 40 km/h fahren, auch ohne Land- oder Forstwirtschaft, mit einachsigem Anhänger ebenfalls 40, mit anderen Anhängern 25 km/h, nur in Deutschland.
 
-## D Sprechertext für Tom (aufgenommen, zwei Takes, verwendet Take 4, Schleife 52,36 s)
+## D Sprechertext für Tom (aufgenommen, zwei Takes, verwendet Take 4, Satz 2 aus Take 5 (ruhig, ohne Audio-Tags), Schleife 52,36 s)
 
 Dein Führerschein verpetzt dich. Die letzte Ziffer verrät, wie viele du schon hattest. Steht da eine Fünf, ist das schon deine fünfte Karte. Verloren, geklaut oder umgetauscht: Jede neue zählt mit. Und kennst du auch die anderen fünf Zahlen? Nummer zwei: das Datum in Feld vier a. Steht da zweitausendzwei, drei oder vier, muss die Karte bis zum neunzehnten Januar umgetauscht sein. Danach ist sie ungültig. Jetzt dreh ihn um. Null eins Punkt null sechs: Du darfst nur mit Brille oder Kontaktlinsen fahren. Ohne kostet es fünfundzwanzig Euro. Achtundsiebzig: nur Automatik. Hunderteinundsiebzig: Damit darfst du sogar einen Bus fahren. Aber nur ohne Fahrgäste. Und die Hundertvierundsiebzig? Die verrate ich dir nicht. Schreib es in die Kommentare, wenn du es weißt. Und dann schau auf deinen eigenen, denn (→ Anfang)
 
