@@ -4,7 +4,7 @@
 # Schreibt stimme.flac (genau ganze Takte bei 110 BPM, Beginn t = 0), saetze.json {"takte", "satz": {schlüssel: [von, bis]}} und worte.json [{text, a, b}] in Videozeit.
 import json, re, subprocess, os, sys, math, numpy as np
 from scipy.io import wavfile
-D = f'{sys.argv[1]}/voice'; T = sys.argv[2]; RMIN = float(sys.argv[3]) if len(sys.argv) > 3 else 1.5; SR = 48000; TAKT = 240 / 110
+D = f'{sys.argv[1]}/voice'; T = sys.argv[2]; RMIN = float(sys.argv[3]) if len(sys.argv) > 3 else 1.5; SR = 48000; TAKT = 240 / float(os.environ.get('BPM', 110))   # Tempo der Musik: BPM=105 python kit/stimme_schleife.py …
 S = json.load(open(f'{D}/saetze_text.json', encoding='utf-8')); roh = json.load(open(f'{D}/words_take{T}.json', encoding='utf-8')); roh = roh['words'] if isinstance(roh, dict) else roh
 W = [w for w in roh if w.get('type', 'word') == 'word' and re.search(r'\w', w['text']) and not re.match(r'^\[', w['text']) and not w['text'].endswith(']')]
 nm = lambda s: re.sub(r'[^a-zäöüß0-9]', '', s.lower())

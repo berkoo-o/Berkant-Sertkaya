@@ -1,0 +1,15 @@
+// Viele Wagen auf einmal: das Modell aus zeichen3 (wagen_modell.js) in der leichten Fassung, je Werkstoff ein InstancedMesh, je Wagen eigener Lack, rollende und gelenkte Räder.
+//   const F = await flotte(farben);  F.setze(i, x, y, winkel (0 = Osten, gegen den Uhrzeigersinn), weg (Meter), lenk);  F.fertig(sichtbare Nummern)
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {wagenModell} from '../zeichen3/src/wagen_modell.js';
+export async function flotte(farben, mass) {
+  const A = await wagenModell(), leicht = await new GLTFLoader().loadAsync(new URL('../zeichen3/modelle/s2_wagen_leicht.glb', import.meta.url).href), N = new Map(), n = farben.length, g = new THREE.Group(), T = []; leicht.scene.traverse(o => {if (o.isMesh) N.set(o.name, o.geometry);});
+  A.licht(1); A.g.updateMatrixWorld(true); const ACH = A.achse.map(a => a.position.clone()), WEG = new Set(['heizdraht', 'schnee']); let nT = 0;
+  const sammle = (o, rad, M) => {for (const k of o.children) {const r = A.raeder.indexOf(k), m = r >= 0 || A.achse.includes(k) ? new THREE.Matrix4() : M.clone().multiply(k.matrix), q = r >= 0 ? r : rad;   // die Matrix im Rad zählt ab der Radmitte
+    if (k.isMesh && k.visible && !WEG.has(k.name) && !(k.isInstancedMesh)) {let geo = N.get(k.name) && q < 0 ? N.get(k.name) : k.geometry; const c = geo.index ? geo.index.count : geo.attributes.position.count, im = new THREE.InstancedMesh(geo, k.material, n); nT += c / 3; im.castShadow = k.castShadow && !k.material.transparent; im.receiveShadow = false; im.renderOrder = k.renderOrder; im.frustumCulled = false; im.name = k.name;
+      if (k.name === 'lack') {k.material.color.set('#ffffff'); farben.forEach((f, i) => im.setColorAt(i, new THREE.Color(f)));} T.push({im, rad: q, M: m, farbe: k.name === 'lack'}); g.add(im);} sammle(k, q, m);}};
+  sammle(A.g, -1, new THREE.Matrix4()); for (const k of ['lack', 'schwarz_glanz']) if (A.stoff[k]) A.stoff[k].needsUpdate = true;
+  A.g.traverse(o => {if (o.isMesh && o.name.startsWith('led_')) o.material.emissiveIntensity *= /rueck|brems/.test(o.name) ? .5 : .22;});   // kleine grelle Flächen zerfallen in der Unschärfe in Punkte, den Schein übernimmt Schein()
+  const W = farben.map(() => ({M: new THREE.Matrix4(), R: [0, 1, 2, 3].map(() => new THREE.Matrix4())})), S = new THREE.Matrix4().makeScale(mass, mass, mass), D = new THREE.Matrix4(), X = new THREE.Matrix4(), Q = new THREE.Matrix4(), farbe = farben.map(f => new THREE.Color(f));
+  return {g, n, dreiecke: nT, A, setze(i, x, y, w, weg, lenk = 0) {const e = W[i]; e.M.makeRotationZ(w - Math.PI / 2).setPosition(x, y, 0).multiply(S); for (let r = 0; r < 4; r++) {D.makeRotationZ(r < 2 ? lenk : 0).setPosition(ACH[r]); X.makeRotationX(-weg / A.R); e.R[r].copy(e.M).multiply(D).multiply(X);}},
+    fertig(liste) {for (const t of T) {liste.forEach((i, k) => {Q.copy(t.rad < 0 ? W[i].M : W[i].R[t.rad]).multiply(t.M); t.im.setMatrixAt(k, Q); if (t.farbe) t.im.setColorAt(k, farbe[i]);}); t.im.count = liste.length; t.im.instanceMatrix.needsUpdate = true; if (t.farbe) t.im.instanceColor.needsUpdate = true;}}};
+}

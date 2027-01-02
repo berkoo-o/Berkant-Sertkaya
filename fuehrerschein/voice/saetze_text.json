@@ -1,0 +1,20 @@
+[
+ ["hook", "Dein Führerschein verpetzt dich.", 0.2],
+ ["ziffer", "Die letzte Ziffer verrät, wie viele du schon hattest.", 0.3],
+ ["fuenf", "Steht da eine Fünf, ist das schon deine fünfte Karte.", 0.3],
+ ["verloren", "Verloren, geklaut oder umgetauscht: Jede neue zählt mit.", 0.3],
+ ["andere", "Und kennst du auch die anderen fünf Zahlen?", 0.5],
+ ["nr2", "Nummer zwei: das Datum in Feld vier a.", 0.2],
+ ["jahre", "Steht da zweitausendzwei, drei oder vier, muss die Karte bis zum neunzehnten Januar umgetauscht sein.", 0.2],
+ ["ungueltig", "Danach ist sie ungültig.", 0.5],
+ ["dreh", "Jetzt dreh ihn um.", 0.5],
+ ["brille", "Null eins Punkt null sechs: Du darfst nur mit Brille oder Kontaktlinsen fahren.", 0.2],
+ ["euro", "Ohne kostet es fünfundzwanzig Euro.", 0.5],
+ ["automatik", "Achtundsiebzig: nur Automatik.", 0.6],
+ ["bus", "Hunderteinundsiebzig: Damit darfst du sogar einen Bus fahren.", 0.2],
+ ["leer", "Aber nur ohne Fahrgäste.", 0.6],
+ ["offen", "Und die Hundertvierundsiebzig?", 0.5],
+ ["verrate", "Die verrate ich dir nicht.", 0.3],
+ ["kommentar", "Schreib es in die Kommentare, wenn du es weißt.", 0.3],
+ ["eigener", "Und dann schau auf deinen eigenen, denn", 0]
+]
