@@ -1,4 +1,4 @@
-# STATUS – function. (Stand 01.01.2027)
+# STATUS – function. (Stand 02.01.2027)
 
 > **Für jede neue Sitzung:** Zuerst diese Datei und `CLAUDE.md` lesen. Dort stehen alle festen Regeln (Stimme, Musik, Look, Thumbnails, Outro, Texte, Rendern). Nichts davon neu erfragen. Gearbeitet wird auf dem Branch `claude/nice-galileo-neyrpn`. Das ausführliche Protokoll aller früheren Schritte steht in `STATUS_Verlauf.md`, die kompakte Übersicht mit allen Videos, offenen Punkten, Einrichtung und Befehlen in `UEBERGABE.md` (Stand 22.12.2026, ganz oben die Kurzfassung für den nächsten Chat).
 
@@ -6,6 +6,8 @@
 
 Der Nutzer hat am 03.12.2026 einen neuen Chat begonnen, damit weniger Nutzungsguthaben verbraucht wird. Der alte Chat hat zuletzt das Inflationsvideo fertig gemacht, alles ist auf dem Branch `claude/nice-galileo-neyrpn` gepusht, und es läuft kein Auftrag mehr.
 
+- **Fertig am 02.01.2027: „Das ändert sich 2027“** (`aendert2027/`, 56,72 s, 50 fps, nahtloser Loop): 2D-Motion im Look einer Banking-App (Wahl des Nutzers statt der 3D-Stile), neun Stationen untereinander, Engine aus `urlaub2027/src/basis.js`. Zeiten `src/zeit.js`, Ton `ton.py`, Render in der Cloud `render_cloud.mjs`, Thumbnail `thumb.mjs`, Texte `social/Texte.md`. Vor dem 6. Januar hochladen (Spritpreisdeckel).
+- **Offen seit 02.01.2027: „Zahlen auf dem Führerschein“ (Quiz)** (`fuehrerschein/`): Stimme ist fertig, der Nutzer wählt am 02.01. den Stil. Drei neue Stilszenen liegen in `fuehrerschein/stiltests/` (F5 Schilderbrücke, F6 Explosionsansicht, `zwei.mjs` 2D mit Ziffernkacheln).
 - **Fertig am 01.01.2027: „1 Böller = 1 verletzte Einsatzkraft“** (`silvester_bilanz/`, 52,36 s, 50 fps, nahtloser Loop): die Silvesternacht 2026/27 in Zahlen am Morgen danach, jeder der 77 Böller steht für eine verletzte Einsatzkraft. Alle Zahlen vorläufig vom 01.01.2027. Einzelheiten in `UEBERGABE.md`.
 - **Fertig am 01.01.2027: „Das ist 2026 alles passiert“** (`rueckblick2026/`, 87,28 s, 50 fps, nahtloser Loop): Flug von Monat zu Monat mit direkten Übergängen statt der Hochhauswand, je Monat ein bewegtes Modell, vier echte Fotos, WM-Pokal als eigenes Modell, Liedzeile bei Timmy, Musik „Aero“. Einzelheiten in `UEBERGABE.md`.
 - **Stand 28.12.2026:** Die Videos vom 25. bis 28.12. (Urlaub 2027, Zeichen-Quiz Teil 1 und 2, Auto-Quiz, NATO, Männer ab 45, Resturlaub, Feuerwerk-Quiz) und das neue Logo stehen in `UEBERGABE.md`, Abschnitt ganz oben.
