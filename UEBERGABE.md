@@ -12,7 +12,7 @@ Für jede neue Sitzung, die ohne Vorwissen weitermachen soll. Die Regeln stehen 
 2. `node kit/server.mjs` im Hintergrund starten.
 3. Vor jedem Render nachsehen, ob schon einer läuft. Läuft der Bilddienst für Testbilder (`node kit/bilddienst.mjs`, Port 8781), lässt `touch kit/.bilddienst_pause` neue Testbilder warten. Dann den selbst gestarteten Dienst beenden, rendern, ihn neu starten und die Datei löschen.
 
-**In der Cloud:** Der PC ist von dort nicht erreichbar. Drehbuch, Code, Stimme, Ton und kleine Testbilder gehen, die Grafik läuft aber nur auf dem Prozessor. Reine 2D-Videos lassen sich mit Freigabe dort fertig rendern (Muster `aendert2027/render_cloud.mjs`). Alles andere entsteht auf dem PC: entweder im PC-Chat, oder der Auftrag kommt in `pc-auftrag.json` (`{"title", "folder", "task": "render"}`, mehrere mit `"queue"`, anhalten mit `"pause"`) und der Nutzer klickt doppelt auf „function. rendern“. Bleibt das Fenster offen, startet es neue Aufträge von selbst. Das Ergebnis kommt als Commit „PC-Render: …“.
+**In der Cloud:** Der PC ist von dort nicht erreichbar. Drehbuch, Code, Stimme, Ton und kleine Testbilder gehen, die Grafik läuft aber nur auf dem Prozessor. Reine 2D-Videos lassen sich mit Freigabe dort fertig rendern (Muster `aendert2027/render_cloud.mjs`, mit Remotion und GSAP `aendert2027/v2/render.mjs`). Alles andere entsteht auf dem PC: entweder im PC-Chat, oder der Auftrag kommt in `pc-auftrag.json` (`{"title", "folder", "task": "render"}`, mehrere mit `"queue"`, anhalten mit `"pause"`) und der Nutzer klickt doppelt auf „function. rendern“. Bleibt das Fenster offen, startet es neue Aufträge von selbst. Das Ergebnis kommt als Commit „PC-Render: …“.
 
 **Satz für einen neuen Chat:**
 > Arbeite auf dem Branch `claude/nice-galileo-neyrpn` weiter. Lies zuerst `CLAUDE.md`, `UEBERGABE.md` und `STATUS.md`.
@@ -39,6 +39,7 @@ Für jede neue Sitzung, die ohne Vorwissen weitermachen soll. Die Regeln stehen 
 
 - **Nachricht vom selben Tag:** 2D-Lagekarte `kuba/src/karte.js`.
 - **2D-Motion als App:** `urlaub2027/src/basis.js` (auch Grundlage von `aendert2027/` und `resturlaub/`).
+- **2D-Motion in einer Einstellung (Remotion, GSAP):** `aendert2027/v2/src/werk.js` mit Schlüsselbildern `K()`, Münzen, Zählwerk, farbigem Licht und Teilbildern in linearem Licht; Stationen in `film.js`, in denen jede Form aus der vorigen entsteht.
 - **Fahrzeuge und Militär:** rotes Auto `autozeichen/modelle/wagen.glb`, Panzer, Hubschrauber, Jet, Transporter und Soldaten in `nato_fahnen2/modelle/`, weitere Modelle in `zeichen3/modelle/`.
 - **Stadt mit spielerischen Einstürzen (Blender):** `ohnesteuern/blender/STADT.md`.
 

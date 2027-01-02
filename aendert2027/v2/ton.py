@@ -1,4 +1,4 @@
-# Ton „Das ändert sich 2027“, Fassung 2: nahtlose Schleife (26 Takte bei 110 BPM, 56,72 s). Aufruf aus dem Projektordner: python3 aendert2027/v2/ton.py → aendert2027/v2/mix_music.flac und mix_nomusic.flac
+# Ton „Das ändert sich 2027“, Fassung 2: nahtlose Schleife (26 Takte bei 110 BPM, 56,72 s). Aufruf aus dem Projektordner: python3 aendert2027/v2/ton.py → aendert2027/mix_aendert_music.flac und mix_aendert_nomusic.flac
 # Alles liegt auf einem Ring: Was am Ende ausklingt, klingt am Anfang weiter. Jede Zeile nennt Sekunde, Lautstärke gegen die Stimme (dB) und gehört zu einer sichtbaren Bewegung in src/film.js. Quellen in SOUNDS.md.
 import json, subprocess, numpy as np; from scipy.signal import butter, sosfilt, lfilter, fftconvolve
 SR = 48000; O = 'aendert2027/'; L = 56.72; N = round(L * SR)
@@ -26,14 +26,14 @@ def hell(at, db, r=1.): schlag('silvester_bilanz/sfx/schelle.wav', at, db, .45, 
 # 1 Der Greifer reißt dreimal die unterste Münze heraus: zupacken, reißen, der Turm kracht nach, die Münze landet oben in der Reihe
 stueck(A + 'servo.wav', .1, .62, L - .42, -12, 1.15, -.3, .25, .15, hoch=180)
 for i, t in enumerate((.545, 1.636, 2.727)):
-    schlag(KUPP, t - .13, -9, .16, 1.45, -.1, hoch=250); stueck(STAPEL, 0, .34, t, -4.5, .92 + .05 * i, -.15, .004, .15); schlag(MUENZ, t + .2, -2.6, .5, .78 + .03 * i, .15); stoss(t + .2, -2.2 + .5 * (i == 2)); schlag(MUENZ, t + .6, -10, .22, 1.35 + .08 * i, -.25 + .12 * i, hoch=900)
+    schlag(KUPP, t - .13, -9, .16, 1.45, -.1, hoch=250); stueck(STAPEL, 0, .34, t, -4.5, .92 + .05 * i, -.15, .004, .15); schlag(MUENZ, t + .22, -2.6, .5, .78 + .03 * i, .15); stoss(t + .22, -2.2 + .5 * (i == 2)); schlag(MUENZ, t + .6, -10, .22, 1.35 + .08 * i, -.25 + .12 * i, hoch=900)
 zug(3.68, -12, 1.0, 1700, 1.15)
 # 2 Tablette: landet, rollt zur Seite, bricht, die Hälfte dockt an · Krankenbett: klappt auf, fünf Rasten, Bremse löst sich
-schlag('silvester_bilanz/sfx/karton.wav', 3.92, -10, .25, 1.3, tief=2500); stueck('konto/sfx/roll.48k.wav', 1.7, .8, 5.60, -14, .8, .1, .15, .25, tief=2600)
+schlag('silvester_bilanz/sfx/karton.wav', 3.92, -10, .25, 1.3, tief=2500); zug(5.21, -15, .55, 2200, 1.3); stueck('konto/sfx/roll.48k.wav', 1.7, .8, 5.60, -14, .8, .1, .15, .25, tief=2600)
 schlag(A + 'knack.wav', 8.18, -1.5, .3, .72); schlag(A + 'knack.wav', 8.24, -8, .25, 1.15, .2); schlag('silvester_bilanz/sfx/karton.wav', 8.72, -6, .22, 1.5, .1)
-schlag(KUPP, 11.72, -11, .3, 1.7, 0, hoch=300); stueck(A + 'ratsche.wav', 3.8, .55, 12.11, -6, 1.1, .2, .01, .06, hoch=250); schlag(KUPP, 12.62, -7, .3, 1.3, .2)
+zug(11.3, -13, .7, 1700, 1.15); schlag(KUPP, 11.72, -11, .3, 1.7, 0, hoch=300); stueck(A + 'ratsche.wav', 3.8, .55, 12.11, -6, 1.1, .2, .01, .06, hoch=250); schlag(KUPP, 12.62, -7, .3, 1.3, .2)
 # 3 Zug: fährt an, der rote Waggon kuppelt an, die Schiene rollt sich ein, zwölf Monate
-stueck(KR + 'zugtuer.wav', 2.4, 5.0, 14.15, -19, 1., 0, 1.0, .9, tief=1500, fen=.5); schlag(KUPP, 17.56, -2.5, .7, .82, .2); stoss(17.56, -5, 1.3, .6); zug(19.3, -11, 1.0, 1900, 1.25)
+zug(14.3, -12, .8, 1700, 1.1); schlag(KUPP, 14.05, -9, .3, 1.3, .2); stueck(KR + 'zugtuer.wav', 5.2, 4.9, 14.3, -16, 1., 0, .8, .8, tief=1500, fen=.5); schlag(KUPP, 17.56, -2.5, .7, .82, .2); stoss(17.56, -5, 1.3, .6); zug(19.3, -11, 1.0, 1900, 1.25)
 for i in range(12): schlag(A + 'uhr.wav', 19.66 + 1.68 * np.arccos(1 - 2 * (i + .5) / 12) / np.pi, -11.5, .09, 1.25 + .045 * i, -.25 + .1 * (i % 6), hoch=300, aus=.05)
 schlag(KUPP, 21.34, -8, .4, 1.25, 0, hoch=150)
 # 4 Brief: Papier entfaltet sich, stößt an den geschlossenen Kasten, rote Marke, Deckel auf, Brief hinein, Deckel zu
@@ -56,7 +56,7 @@ stueck(KL + 'giessen.wav', .3, 1.45, 46.0, -14, .8, 0, .5, .12, tief=2600); schl
 schlag(KR + 'fassdeckel.wav', 49.05, -9, .4, .7, 0, tief=650); schlag(KR + 'fassdeckel.wav', 50.17, -11, .4, .65, 0, tief=650); stueck(KL + 'unterwasser.wav', 2.0, 1.3, 51.0, -17, .8, 0, .4, .5, tief=1400)
 # 9 Frage: Deckel hoch, sechs Münzen springen heraus, stapeln sich wieder zum Turm
 zug(52.72, -12, .8, 1900, 1.25); schlag(KR + 'tropfen.wav', 52.99, -8, .35, .9)
-for i in range(6): schlag(MUENZ, 53.22 + i * .045, -14, .12, 1.3 + .06 * i, -.2 + .08 * i, hoch=900); schlag(MUENZ, 55.34 + i * .14, -7.5 + (2.5 if i == 5 else 0), .3, 1.1 - .045 * i, .15, aus=.18)
+for i in range(6): schlag(MUENZ, 53.22 + i * .045, -14, .12, 1.3 + .06 * i, -.2 + .08 * i, hoch=900); schlag(MUENZ, 55.56 + i * .10, -7.5 + (2.5 if i == 5 else 0), .3, 1.1 - .045 * i, .15, aus=.18)
 # Musik „Displaced“: Der Film endet auf Takt 37 des Stücks und beginnt auf Takt 37, die Schleife läuft also im Stück selbst weiter. Ab Takt 2 die leichte Strophe, die auf Takt 24 (Sekunde 28,36, „Aber 2027 gibt dir …“) in den Refrain geht; einen halben Takt davor ist sie weg.
 TK = 240 / 110; X = int(.03 * SR); quelle = lade('wirecard/sfx/epidemic/music_displaced.48k.wav'); quelle = quelle - fi(quelle, 'low', 95) * (1 - 10 ** (-8 / 20))
 def teil(takt, von, bis): a = round(takt * TK * SR); return quelle[a + round((von) * SR) - round(von * SR):a + round((bis - von) * SR) + X], round(von * SR)
@@ -68,5 +68,5 @@ LU = lambda x: -.691 + 10 * np.log10((kw(x) ** 2).sum(1).mean() + 1e-12)
 for name, y in (('music', vo + fx + m), ('nomusic', vo + fx)):
     y = y * 10 ** ((-14 - LU(y)) / 20)
     for _ in range(3): pk = np.abs(y).max(1); g = np.minimum(1, .86 / np.maximum(pk, 1e-9)); w = 480; e = np.r_[g[-w:], g, g[:w]]; g = np.array([e[a:a + 2 * w].min() for a in range(0, N, 48)]); g = np.interp(np.arange(N), np.arange(0, N, 48), fftconvolve(np.pad(g, 10, 'wrap'), np.hanning(21) / np.hanning(21).sum(), 'valid')); y = y * g[:, None]; y *= 10 ** (min(1.5, -14 - LU(y)) / 20)
-    y = np.clip(y, -.95, .95); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-sample_fmt', 's16', O + f'v2/mix_{name}.flac'], input=y.astype(np.float32).tobytes(), check=True); print(name, 'Länge', round(len(y) / SR, 3), 'Lautheit', round(LU(y), 1), 'Spitze', round(20 * np.log10(np.abs(y).max()), 1), 'Naht', np.round(np.abs(y[0] - y[-1]), 4))
+    y = np.clip(y, -.95, .95); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-sample_fmt', 's16', O + f'mix_aendert_{name}.flac'], input=y.astype(np.float32).tobytes(), check=True); print(name, 'Länge', round(len(y) / SR, 3), 'Lautheit', round(LU(y), 1), 'Spitze', round(20 * np.log10(np.abs(y).max()), 1), 'Naht', np.round(np.abs(y[0] - y[-1]), 4))
 e = lambda x, a, b: LU(x[int(a * SR):int(b * SR)]); print('Effekte gegen Stimme je Sekunde', [round(e(fx, a, min(L, a + 1)) - V + .691) for a in range(int(L))]); print('Musik gegen Stimme', round(LU(m) - V + .691, 1))

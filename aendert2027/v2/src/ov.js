@@ -1,7 +1,7 @@
 // Titel, Zahlen, Untertitel, Quellen, Folgen-Blase (gemeinsame Textebene schrift/)
 import {textebene} from '../../../schrift/schrift.js';
 const TITEL = [
-  ['t', -1, 3.44, '2027 greift dir<br>in die Tasche'],
+  ['t', -1, 3.44, '2027 greift dir<br>3× in die Tasche'],
   ['t', 3.96, 8.56, '1. In der<br>Apotheke'], ['n', 8.70, 10.96, '7,50 €<small>mindestens je Medikament, vorher 5 €</small>'],
   ['n', 12.10, 14.06, '15 €<small>am Tag im Krankenhaus, vorher 10 €</small>'],
   ['t', 14.70, 17.40, '2. Beim<br>Fahren'], ['n', 17.54, 19.40, '66,80 €<small>im Monat, vorher 63 €</small>'], ['n', 19.66, 21.96, '45,60 €<small>mehr im Jahr</small>'],
@@ -10,7 +10,7 @@ const TITEL = [
   ['t', 31.44, 32.66, 'Der Mindestlohn<br>steigt'], ['n', 32.74, 34.40, '14,60 €<small>Mindestlohn je Stunde, vorher 13,90 €</small>'],
   ['t', 34.80, 38.98, 'Stromsteuer<br>fast weg'], ['n', 39.12, 42.06, '≈ 70 €<small>weniger im Jahr bei 3.000 Kilowattstunden</small>'],
   ['t', 42.46, 46.60, 'Und an der<br>Tankstelle?'], ['t', 47.56, 52.46, 'Deckel ab<br>6. Januar<small>ein Höchstpreis, kein fester Preis</small>'],
-  ['t', 52.96, 55.90, 'Was trifft dich<br>am meisten?'], ['t', 56.12, 999, '2027 greift dir<br>in die Tasche']];
+  ['t', 52.96, 55.90, 'Was trifft dich<br>am meisten?'], ['t', 56.12, 999, '2027 greift dir<br>3× in die Tasche']];
 const SUB = [
   [-1, 3.45, '2027 greift dir dreimal | in die Tasche.'],
   [3.76, 5.30, 'Erstens in der Apotheke:'], [5.44, 7.55, 'Für ein Medikament auf Rezept | zahlst du jetzt'], [7.55, 11.00, 'in der Regel mindestens | 7,50 Euro dazu statt 5,'], [11.08, 14.20, 'und im Krankenhaus | 15 Euro am Tag statt 10.'],
