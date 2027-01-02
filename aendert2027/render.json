@@ -1,0 +1,11 @@
+{
+ "page": "video.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 50,
+ "crf": 14,
+ "tabs": 6,
+ "upload": ["_mit_Musik"],
+ "title": "Das ändert sich 2027",
+ "jobs": [{"name": "Das_aendert_sich_2027", "query": "?fps=50&n=16", "frames": 2836, "audio": [{"file": "mix_aendert_music.flac", "suffix": "_mit_Musik"}]}]
+}
