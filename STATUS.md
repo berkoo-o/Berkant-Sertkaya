@@ -62,7 +62,7 @@ Die Originale liegen in `<ordner>/renders/`, die genauen Pfade stehen in `kit/ho
 
 | Video | Ordner | Länge | Fertig |
 |---|---|---|---|
-| Das ändert sich 2027 | `aendert2027/` | 56,7 s | 02.01. |
+| Das ändert sich 2027 (Fassung 2, neu gezeichnet und vertont) | `aendert2027/` (Bühne in `v2/`) | 56,7 s | 02.01. |
 | 1 Böller = 1 verletzte Einsatzkraft | `silvester_bilanz/` | 52,4 s | 01.01. |
 | Das ist 2026 alles passiert | `rueckblick2026/` (`…_direkte_Uebergaenge.mp4`, die anderen Dateien sind abgelöst) | 87,3 s | 01.01. |
 | 6 Zeichen auf deinem Feuerwerk (Quiz 3) | `feuerwerk/` | 58,9 s | 28.12. |

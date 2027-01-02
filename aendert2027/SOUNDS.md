@@ -1,18 +1,24 @@
-# Geräusche „Das ändert sich 2027“
+# Geräusche „Das ändert sich 2027“, Fassung 2
 
-Mischung: `python3 aendert2027/ton.py` → `mix_aendert_music.flac` (mit Musik) und `mix_aendert_nomusic.flac` (nur Effekte), beide 56,72 s, −14 LUFS, als Ring gemischt (Ende klingt am Anfang weiter). Alle Zeiten kommen aus `src/zeit.js`. Quellen der vorhandenen Dateien stehen in den SOUNDS.md der genannten Ordner; neu geladen wurde nichts.
+Mischung: `python3 aendert2027/v2/ton.py` → `mix_aendert_music.flac` (mit Musik) und `mix_aendert_nomusic.flac` (nur Effekte), beide 56,72 s, −14 LUFS, als Ring gemischt (das Ende klingt am Anfang weiter). Alle Geräusche sind echte Aufnahmen und neu gegenüber Fassung 1, nur der tiefe Stoß `boom.wav`, der leise Zug `rueckblick2026/sfx/weichzug.wav` und `klank.wav`, `relais.wav`, `papier.wav` lagen dort schon und sitzen jetzt an anderen Stellen. Sie liegen nicht im Repository. Niemand hat den Ton angehört, er ist gemessen.
 
-| Datei | Einsatz |
-|---|---|
-| `kennzeichen/sfx/cloth.48k.wav`, `wood.48k.wav`, `wirecard/sfx/boom.wav` | Griff in die Tasche (0,30 · 1,40 · 2,44 s), später zweimal hinein (29,98 · 30,72 s) |
-| `konto/sfx/coins.48k.wav`, `israel/sfx/epidemic/coin_drop.48k.wav` | Münzen klirren, Zusatzmünzen in den Reihen |
-| `rueckblick2026/sfx/weichzug.wav` | Fahrt von Station zu Station |
-| `rueckblick2026/sfx/klack.wav`, `relais.wav`, `schalter_schwer.wav` | Tablette, Monate, Preis rollt, Zähler, Schalter beim Stromanbieter |
-| `superwahljahr/sfx/soundza/papier.wav`, `abschiebung/sfx/stamp.48k.wav` | alte Marke ab, neue Marke drauf, Poststempel |
-| `nichtwaehlen/sfx/soundza/kasse_ding.wav` | Lohn, Ersparnis, Geld zurück |
-| `silvester_bilanz/sfx/tick.wav` | Uhr beim Mindestlohn |
-| `kennzeichen/sfx/power_up.48k.wav` (rückwärts) | Stromsteuer fällt |
-| `krieg/sfx/klank.wav` | Spritpreisdeckel schlägt zu |
-| `wirecard/sfx/epidemic/pop.48k.wav` | Münzreihen, Kacheln der Schlussfrage |
-| `wirecard/sfx/epidemic/music_displaced.48k.wav` | Musik „Displaced“ (Robert Ruth, Epidemic), 26 Takte ab Takt 9 |
-| `voice/take2.mp3` | Stimme Tom, Take 2, ungeschnitten |
+| Datei | Einsatz | Quelle |
+|---|---|---|
+| `aendert2027/sfx/kupplung.wav` | Greifer packt zu, Bettrahmen, Waggon kuppelt an, Klammer | Soundza „Metal Clunk“ `cmx5mxqh79b4pz6dxwbxgji91` |
+| `aendert2027/sfx/muenzen4.wav` | fallende und landende Münzen | Soundza „Coins 4“ `cmv5myxln00qb06l4dlrbxocf` |
+| `israel/sfx/epidemic/coins_stack.48k.wav` | Münze rutscht aus dem Turm | Epidemic |
+| `aendert2027/sfx/servo.wav` | Greifer fährt | Soundza „Servo Motor Click“ `cmx5mj0s8ff07fza3gib4h36v` |
+| `aendert2027/sfx/knack.wav` | Tablette bricht | Soundza „Wood Twigs Break 1“ `cmv5mzdr700wf06l42vt5a1wd` |
+| `aendert2027/sfx/ratsche.wav` | fünf rote Streifen am Bett | Soundza, schon für die Stiltests geladen |
+| `aendert2027/sfx/uhr.wav` | zwölf Monate, Zeiger beim Mindestlohn | Soundza „Wall Clock Ticking Loop“ `cmw9vnm62p755hpw47bs92tcm` |
+| `aendert2027/sfx/metallkasten.wav` | Brief stößt an, Klappe des Briefkastens | Soundza „Metallic Caja Clunk“ `cmx5mqsbee1k53k3ukwglkfyh` |
+| `aendert2027/sfx/druckluft.wav` | Greifer und Klammer geben frei | Soundza „Pneumatic Air Release“ `cmukdhc0rs6b52otl8klnsill` |
+| `aendert2027/sfx/einschenken.wav` | Münzen schmelzen zu Sprit | Soundza „Beer Pour Into Glass“ `cmvoxmm3e1b7x51dmk7qyw2iu` |
+| `krieg/sfx/zugtuer.wav`, `klank.wav`, `fassdeckel.wav`, `tropfen.wav` | Zugfahrt, Sturz der Stromsteuer, Deckel, Tropfen | siehe `krieg/SOUNDS.md` |
+| `rueckblick2026/sfx/umschlag.wav`, `platsch.wav`, `giessen.wav`, `unterwasser.wav`, `relais.wav` | Brief entfaltet sich, Plakette springt ab, Pegel steigt, Zählwerk | siehe `rueckblick2026/SOUNDS.md` |
+| `rueckblick2026/sfx/weichzug.wav` | leiser Luftzug bei sechs großen Umbauten | siehe `rueckblick2026/SOUNDS.md` |
+| `silvester_bilanz/sfx/karton.wav`, `schelle.wav` | Andocken, Marke, heller Ton bei Plus und Lohn | siehe `silvester_bilanz/SOUNDS.md` |
+| `superwahljahr/sfx/soundza/papier.wav`, `konto/sfx/roll.48k.wav` | Brief rutscht in den Kasten, Tablette rollt | siehe dort |
+| `wirecard/sfx/boom.wav` | tiefer Stoß unter den Schlüsselmomenten | Epidemic |
+| `wirecard/sfx/epidemic/music_displaced.48k.wav` | Musik „Displaced“ (Robert Ruth, Epidemic): Takt 37 und 38, Strophe ab Takt 13, Refrain ab Takt 24 | Epidemic |
+| `voice/take2.mp3` | Stimme Tom, Take 2, ungeschnitten | ElevenLabs |

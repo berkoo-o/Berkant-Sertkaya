@@ -1,6 +1,6 @@
 # Das ändert sich 2027 (Stand 02.01.2027)
 
-2D-Motion im Look einer Banking-App (Wahl des Nutzers vom 02.01.2027: „Bei Kosten nimmst du die 2d Animation“). 56,72 Sekunden, 50 Bilder je Sekunde, Stimme Take 2, nahtloser Loop. Fakten und Quellen in `Fakten.md`, Geräusche in `SOUNDS.md`, alle Zeiten in `src/zeit.js`.
+Fassung 2 vom 02.01.2027, komplett neu gezeichnet und vertont (Wunsch des Nutzers: „überarbeite das Video komplett neu! Auch etwas andere Animationen!“). 2D-Motion in einer einzigen Einstellung: Münzen werden zu allem, worum es gerade geht. 56,72 Sekunden, 50 Bilder je Sekunde, Stimme Take 2, nahtloser Loop. Bühne mit Remotion und GSAP in `v2/` (`src/film.js` Stationen und Zeiten, `src/ov.js` Schrift, `src/werk.js` Werkzeug), Geräusche in `SOUNDS.md`, Fakten und Quellen in `Fakten.md`. Die erste Fassung (Banking-App mit Jeanstasche) liegt noch als `video.html`, `src/video.js` und `ton.py` im Ordner und wird nicht mehr gebraucht.
 
 ## A Hooks
 1. „2027 greift dir dreimal in die Tasche.“
@@ -14,16 +14,18 @@
 ## C Drehbuch
 | Zeit | Bild | Ton |
 |---|---|---|
-| 0,0–3,3 | Jeanstasche voller Münzen, rote Kachel „2027“ greift dreimal hinein, Zähler 1×, 2×, 3× | Stoff, dumpfer Stoß, Münzen |
-| 4,2–14,0 | Apotheke: Tablettenstreifen, dann Münzreihen 5 gegen 7,50; Krankenhaus 10 gegen 15 | Klack, Münzen |
-| 14,9–21,8 | Deutschlandticket rollt von 63,00 auf 66,80, zwölf Monate füllen sich, Summe 45,60 € | Klacken je Monat |
-| 22,8–27,8 | Brief: Marke 0,95 löst sich, Marke 1,15 wird gestempelt | Papier, Stempel |
-| 28,7–31,0 | Leere Tasche, Falter fliegt heraus, grüne Kachel legt Münzen hinein, Folgen-Blase | Stoff, Kassenglocke |
-| 31,9–34,2 | Uhr läuft eine Stunde, 13,90 rollt auf 14,60, 40-Stunden-Woche +28 € | Ticken, Glocke |
-| 35,0–42,0 | Stromsteuer 2,05 → 0,10 Cent, Zähler bis 3.000 kWh, rund 70 €, Schalter „Anbieter gibt es weiter“ | Abschalten, Zähler, Relais |
-| 42,9–52,4 | Preiskurve, Tankrabatt fällt ab, roter Deckel „Höchstpreis“ senkt sich und bewegt sich | Metall, Zug |
-| 53,2–55,7 | Sechs Kacheln: „Was trifft dich am meisten?“ | Pops |
-| 55,7–56,7 | Fahrt zurück zur vollen Tasche = erstes Bild | Zug |
+| 0,0–3,3 | Turm aus sechs Goldmünzen, roter Greifer „2027“ reißt dreimal die unterste heraus, sie landen rot als 1, 2, 3 | Zupacken, Münzen, dumpfer Stoß, auf den Takt |
+| 3,9–10,9 | Münze 1 wird zur Tablette: 5 €, daneben bricht eine rote durch, eine Hälfte bleibt: +2,50 | Zweig bricht, Andocken |
+| 11,0–14,0 | Tabletten klappen zum Krankenbett auf: Decke aus 10 hellen und 5 roten Streifen | Kupplung, fünf Rasten |
+| 14,0–18,9 | Bett wird Zug, Anzeige „Deutschlandticket“, roter Waggon +3,80 kuppelt an | Fahrt, Kupplung |
+| 19,0–21,8 | Schiene rollt sich zum Jahresring, Waggon fährt zwölf Monate ab: 12 × 3,80 € | Ticken je Monat |
+| 21,9–27,6 | Ring wird Poststempel, Brief stößt an den geschlossenen Kasten, erst mit +20 Cent geht der Deckel auf | Papier, Blech, Marke |
+| 27,7–31,0 | Schlitz wird rotes Minus, Minus wird grünes Plus, grüner Greifer legt zwei Münzen hin, Folgen-Blase | Musik weg, dann Refrain, Münzen |
+| 31,0–34,3 | Münze wird Zifferblatt: eine Stunde, das grüne Stück obendrauf ist +0,70 € | Ticken, Glocke |
+| 34,4–42,0 | Zifferblatt kippt zur Zählerscheibe auf rotem Steuerstapel, der stürzt auf 0,1 Cent; sieben 10-€-Münzen füllen genau die Lücke, Klammer „Dein Anbieter“ gibt frei | Sturz, Zählwerk, Münzen, Druckluft |
+| 42,1–52,4 | Münzen schmelzen zu Sprit, Plakette „Tankrabatt“ springt ab, Pegel steigt, roter Deckel „Höchstpreis“ schlägt zu, Pegel schwankt darunter | Einschenken, Platsch, Deckel |
+| 52,5–55,0 | Sechs Münzen mit Zeichen: „Was trifft dich am meisten?“ | Tropfen, Münzen |
+| 55,1–56,7 | Sie stapeln sich zum Turm, der Greifer kommt zurück = erstes Bild | Münzen |
 
 ## D Sprechertext (rund 60 Sekunden, nahtloser Loop)
 2027 greift dir dreimal in die Tasche. Erstens in der Apotheke: Für ein Medikament auf Rezept zahlst du jetzt in der Regel mindestens 7,50 Euro dazu statt fünf, und im Krankenhaus 15 Euro am Tag statt zehn. Zweitens beim Fahren: Das Deutschlandticket kostet jetzt 66,80 Euro, das sind 45,60 Euro mehr im Jahr. Drittens am Briefkasten: Ein normaler Brief kostet 1,15 Euro statt 95 Cent.
@@ -35,20 +37,21 @@ Und an der Tankstelle? Da ist gerade der Tankrabatt weggefallen, und ab dem 6. J
 Was davon trifft dich am meisten? Schreib es in die Kommentare, denn (→ Anfang)
 
 ## E Szenenplan
-- Neun Stationen untereinander, Ansicht gleitet von einer zur nächsten, Station 9 schließt an Station 1 an
-- 1 Münze = 1 Euro, Rot = kostet, Grün = bringt, Blau = Tankstelle und Frage
+- Eine Einstellung ohne Schnitt, jede Station entsteht aus der Form davor
+- Rot = kostet, Grün = bringt, Gold = Geld
+- Mengen stimmen: 1 Streifen = 1 Euro im Krankenhaus, 1 Münze = 10 Euro beim Strom, Steuerstapel maßstäblich 2,05 zu 0,1 Cent
 
 ## F Higgsfield-Prompts
 - Nicht nötig, alles in Code gezeichnet
 
 ## G Animation und Kamera
-- Nur eine Hauptbewegung zugleich, Fahrten 0,8 bis 0,9 s, wichtige Zahlen mindestens 1,5 s ruhig
-- 16 Teilbilder je Bild (weiche Bewegungsunschärfe), feines Korn
-- Zahlen rollen stellenweise, Karten federn kurz ein
+- Kurven mit GSAP, jedes Bild hängt nur von t ab; 16 Teilbilder je Bild in linearem Licht
+- Nur eine Hauptbewegung zugleich, Umbauten 0,5 bis 0,9 s, wichtige Zahlen mindestens 1,5 s ruhig
+- Kein Stillstand über 0,5 s (gemessen), farbiges Licht wechselt mit der Aussage
 
 ## H Übergänge und Ton
-- Senkrechte Fahrt, oben und unten blendet das Spielfeld hinter der Schrift aus
-- „Displaced“, 26 Takte, genau eine Schleife; Effekte unter der Stimme, kräftig nur beim Einstieg, Stempel und Deckel
+- Formen gehen ineinander über: Tablette → Decke → Waggon, Schiene → Ring → Stempel, Schlitz → Minus → Plus, Münze → Uhr → Scheibe, Münzen → Sprit → Münzen
+- „Displaced“: leichte Strophe, einen halben Takt Pause, Refrain genau auf das Plus (28,36 s); Schleife läuft im Stück weiter
 
 ## I Beschreibung
 - Siehe `social/Texte.md`
