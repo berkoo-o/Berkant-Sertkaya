@@ -2,7 +2,7 @@
 
 Für jede neue Sitzung, die ohne Vorwissen weitermachen soll. Die Regeln stehen in `CLAUDE.md` und gehen allem vor, der Stand aller Videos, offene Punkte, Termine und Ideen in `STATUS.md`. Die langen früheren Fassungen liegen in `archiv/` und werden nur gezielt durchsucht.
 
-- **In Arbeit auf dem PC seit 02.01.2027: Führerschein-Quiz „Dein Führerschein verpetzt dich“ (`fuehrerschein/`).** Der Nutzer hat im PC-Chat den Stil 2D-Motion gewählt, dazu neuer Einstieg, andere Musik, 52,36 s. Bauanleitung `fuehrerschein/BAUEN.md`, Text und Fakten `fuehrerschein/Drehbuch_Fuehrerschein.md`. **Im Cloud-Chat bitte nicht parallel bauen.**
+- **In Arbeit auf dem PC:** zurzeit nichts. Zuletzt fertig (02.01.2027): Führerschein-Quiz „Dein Führerschein verpetzt dich“ (`fuehrerschein/`, 52,4 s), eine eigene 2D-Bühne in WebGL, die sich für weitere Motion-Videos eignet (`fuehrerschein/BAUEN.md`, Abschnitt „Bühne benutzen“).
 
 ## Schnellstart
 

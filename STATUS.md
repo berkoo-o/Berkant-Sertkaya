@@ -6,7 +6,7 @@ Regeln stehen in `CLAUDE.md`, Einrichtung, Werkzeuge und technische Lehren in `U
 
 ## In Arbeit
 
-- **In Arbeit auf dem PC seit 02.01.2027: Führerschein-Quiz „Dein Führerschein verpetzt dich“ (`fuehrerschein/`).** Der Nutzer hat im PC-Chat den Stil 2D-Motion gewählt, dazu neuer Einstieg, andere Musik, 52,36 s. Bauanleitung `fuehrerschein/BAUEN.md`, Text und Fakten `fuehrerschein/Drehbuch_Fuehrerschein.md`. **Im Cloud-Chat bitte nicht parallel bauen.** Zieltermin laut Drehbuch ist der 08.01.2027, weil das Video die Umtauschfrist am 19.01.2027 nennt.
+- Zurzeit nichts.
 
 ## Wartet auf den Nutzer
 
@@ -20,7 +20,7 @@ Regeln stehen in `CLAUDE.md`, Einrichtung, Werkzeuge und technische Lehren in `U
 | sofort | „1 Böller = 1 verletzte Einsatzkraft“ und „Das ist 2026 alles passiert“ hochladen, beide verlieren nach Neujahr schnell an Wirkung |
 | 06.01.2027 | „Das ändert sich 2027“ hochladen (danach gilt der Spritpreisdeckel) |
 | 07.01.2027 | Jahrestag „104 Stunden ohne Strom“ (`ideen/Alle_Kanaele.md`, Nummer 2, dem Nutzer empfohlen) |
-| 08.01.2027, spätestens 19.01.2027 | Führerschein-Quiz online |
+| 08.01.2027, spätestens 19.01.2027 | „Dein Führerschein verpetzt dich“ hochladen (nennt die Umtauschfrist am 19. Januar) |
 | Mitte Januar | Nur Anfang Januar sinnvolle Ideen: „Alte Rechnung verjährt“ und „Welches Bundesland hat die meisten freien Tage?“ (`ideen/Virale_Vorbilder_Januar_2027.md`, Nummer 13 und 2), „Bis zu zwei Tage mehr arbeiten“ (`ideen/Kalender_und_Arbeit_2027.md`, Nummer 4), Fitnessstudio-Abos (siehe „Geparkt“) |
 | 14.01.2027 | Urteil im Wirecard-Prozess; Teil 2 ist im angepinnten Kommentar von Teil 1 angekündigt |
 | 16.01.2027 | Die Grünen stimmen in Berlin ab: Regieren sie mit, sind es im Video `gruene/` 8 Länder und 35 Stimmen statt 7 und 31 |
@@ -29,7 +29,7 @@ Regeln stehen in `CLAUDE.md`, Einrichtung, Werkzeuge und technische Lehren in `U
 ## Offene Punkte
 
 1. **`00_Hochladen` aufräumen:** Laut den TikTok-Zahlen vom 30.12.2026 sind Urlaub 2027, Geheime Zeichen, NATO, Zugewanderte und „ohne Steuern“ schon online, stehen aber noch in `kit/hochladen.json`. Den Nutzer kurz fragen, was online ist und welche Fassung er bei NATO und Steuern genommen hat, dann austragen. Resturlaub und Feuerwerk-Quiz waren an Silvester gebunden; sind sie nicht online, ist ihr Zeitfenster vorbei.
-2. **Auflösungen der Quizvideos:** Etwa einen Tag nach dem Hochladen gehört die Lösung als Antwort unter den angepinnten Kommentar. Sie steht jeweils in `social/Texte.md` von `zeichen/`, `zeichen3/`, `autozeichen/` und `feuerwerk/`.
+2. **Auflösungen der Quizvideos:** Etwa einen Tag nach dem Hochladen gehört die Lösung als Antwort unter den angepinnten Kommentar. Sie steht jeweils in `social/Texte.md` von `zeichen/`, `zeichen3/`, `autozeichen/`, `feuerwerk/` und `fuehrerschein/`.
 3. **Blitzer (`blitzer/`) ist nicht freigegeben:** Bei etwa 60 s schiebt sich kurz eine Ampel vor den Polizisten. Die Stelle korrigieren, nur diesen Abschnitt neu rendern und einsetzen.
 4. **AfD-Regierung:** Die Teile im Repository haben bei 4,25 s (Bild 255) einen Lichtblitz. Die reparierte Fassung ging am 21.12.2026 nur in den Chat. Wird das Video noch einmal gebraucht, das Bild aus den Nachbarbildern ersetzen (`kit/bildfix.py` ist auf 50 Bilder/s eingestellt, dieses Video hat 60).
 5. **Vor dem Hochladen prüfen, falls noch nicht geschehen:**
@@ -62,6 +62,7 @@ Die Originale liegen in `<ordner>/renders/`, die genauen Pfade stehen in `kit/ho
 
 | Video | Ordner | Länge | Fertig |
 |---|---|---|---|
+| Dein Führerschein verpetzt dich (Quiz, 2D-Motion) | `fuehrerschein/` (Bauanleitung `BAUEN.md`) | 52,4 s | 02.01. |
 | Das ändert sich 2027 (Fassung 2, neu gezeichnet und vertont) | `aendert2027/` (Bühne in `v2/`) | 56,7 s | 02.01. |
 | 1 Böller = 1 verletzte Einsatzkraft | `silvester_bilanz/` | 52,4 s | 01.01. |
 | Das ist 2026 alles passiert | `rueckblick2026/` (`…_direkte_Uebergaenge.mp4`, die anderen Dateien sind abgelöst) | 87,3 s | 01.01. |

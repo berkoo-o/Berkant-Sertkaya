@@ -2,48 +2,125 @@
 
 ## Film (2D-Motion)
 
-Stand 02.01.2027. Die Geräusche sind ausgesucht, geschnitten und gemessen, aber noch nicht gemischt. **Niemand hat sie bisher angehört.** Die Zeiten stammen aus der Tabelle in `BAUEN.md`; gemischt wird mit den echten Ereigniszeiten des fertigen Films.
+Stand 02.01.2027. Der ganze Film ist gemischt: `mix_fuehrerschein_music.flac` (mit Musik) und `mix_fuehrerschein_nomusic.flac` (nur Stimme und Geräusche). **Der Ton ist nur gemessen und vom Hörmodell beurteilt, angehört hat ihn niemand.** Der Nutzer sollte die Vorschau mit Ton hören, bevor gerendert wird.
 
-Alle 67 Dateien liegen als `fuehrerschein/sfx/fs_<name>.48k.wav` (48 kHz, stereo, Spitze bei −3 dBFS), die ungeschnittenen Aufnahmen in `fuehrerschein/sfx/roh/`. Beides kommt nicht ins Repository. Nachladen: `node kit/epidemic.mjs get <id> fuehrerschein/sfx/roh`.
+### Neu mischen
 
-**Weniger ist mehr:** Die Tabelle ist eine Auswahl, kein Plan, alles zu spielen. Jedes Geräusch braucht eine sichtbare Bewegung, und die Folgen-Blase (24,3 bis 27,0) bleibt ohne Ton. Kräftig sind nur der Einstieg, der Stempel und der Balken über der 174.
+Nach jeder Änderung an einer Szene (`src/s1_hook.js` bis `src/s6_offen.js`) beide Befehle nacheinander aus dem Projektordner starten. Der erste holt die Ereignisse aus dem Film (Server auf Port 8780 muss laufen), der zweite legt die Geräusche auf die neuen Zeiten und schreibt beide Fassungen. Von Hand ist nichts nachzutragen.
 
-**Mit dem Hörmodell von „earshot“ geprüft** (`kit/ton_hoeren.py`, 02.01.2027): Fast alle Geräusche passen zu ihrer Beschreibung, in den drei Musikstücken ist kein Gesang zu erkennen.
+```
+node fuehrerschein/ereignisse.mjs
+"$LOCALAPPDATA/Programs/Python/Python313/python.exe" -X utf8 fuehrerschein/audio_fuehrerschein.py -v
+```
 
-### Zuordnung
+Mit `-v` druckt das Skript alle Prüfwerte und schreibt den Ablaufplan nach `mix_plan.tsv` (Zeit, Bild, Dateien, Pegel). Steht am Ende „OHNE TON“ oder „ÜBER EIN STICHWORT ZUGEORDNET“, kennt es einen neuen Ereignisnamen noch nicht; dann gehört ein Rezept `@zu('name')` dazu. Erprobt mit Zeiten, die um bis zu 0,12 s verschoben und in der Dauer um bis zu ein Viertel verändert waren, dazu mit einem unbekannten und einem fehlenden Ereignis.
 
-| Zeit | Action | Dateien | Hinweis |
+### Messwerte der Mischung
+
+| Größe | Wert |
+|---|---|
+| Lautheit und Spitze (beide Fassungen) | −14,0 LUFS, −1,7 dBTP |
+| Länge | 2.513.280 Samples, 52,36 s |
+| Musik unter der Stimme im Sprachband | 20 dB in jedem Abschnitt, in der Atempause (44,15 bis 46,15 s) noch einmal rund 10 dB leiser |
+| Geräusche unter der Stimme | im Mittel 13 dB, im Einstieg 8 dB, unter „Die verrate ich dir nicht“ 7 dB |
+| Knappste Wörter (Stimme über allem anderen) | „ungültig“ 4 dB, „Bus“ und „dich“ 5 dB, „verrate“, „fünfte“ und „verpetzt“ 6 dB |
+| Sitz der Schläge | auf dem Bild genau, gegen die Bewegung im gerenderten Film verglichen |
+| Naht | kein Sprung, kein Knacken |
+
+Kräftig sind der Aufprall der 5 (1,19 s), der Stempel (25,69 s) und der Balken über der Antwort auf die 174 (46,72 s). Ohne Ton bleiben mit Absicht das Glanzlicht (`lichtzug`) und die Folgen-Blase. Die Motoren des Busses liegen auf einer eigenen Spur, die der Stimme langsam ausweicht, damit sie nicht im Takt der Wörter pumpen.
+
+**Urteil des Hörmodells in der fertigen Mischung** (ab 2 passt deutlich, 1 bis 2 plausibel): Aufprall 3,9, Balken über der 174 4,8, Kalenderblatt reißt ab 4,5, Brille zischt weg 4,1, Kommentarfeld 3,9, Buchstaben als Schreibmaschine 3,9, Stempel 2,7, Bus an der Haltestelle 2,4, Brille aufgesetzt 2,3 („kleiner Gegenstand aus Plastik“, als Brille nur 0,9). Schwach bleiben sehr kurze Klänge: das Kreuz mit dem Stift (1,5), das Abnehmen der Brille (1,0) und die schnellen Balken bei 44,3 s (1,0). Diese drei zuerst anhören.
+
+Die 67 Dateien der ersten Auswahl liegen als `fuehrerschein/sfx/fs_<name>.48k.wav` (48 kHz, stereo, Spitze bei −3 dBFS), die ungeschnittenen Aufnahmen in `fuehrerschein/sfx/roh/`. Beides kommt nicht ins Repository. Nachladen: `node kit/epidemic.mjs get <id> fuehrerschein/sfx/roh`.
+
+**Weniger ist mehr:** Jedes Geräusch braucht eine sichtbare Bewegung, und die Folgen-Blase (24,3 bis 27,0) bleibt ohne Ton. Kräftig sind nur der Einstieg, der Stempel und der Balken über der 174.
+
+### Zuordnung in der Mischung
+
+Die Zeiten gelten für den Stand vom 02.01.2027 und verschieben sich mit dem Film. Maßgeblich ist immer `mix_plan.tsv`.
+
+| Zeit | Action | Dateien |
+|---|---|---|
+| 0,04 bis 0,88; 52,12 bis 52,31 | Schwarze Balken schießen über die Zeilen | `balken1` bis `balken5`, `balken7`, `balken8`, `faust3`, `anschlag1`, `anschlag2`, `magnet1`; die schweren dazu `wucht2`, `karton1`, `wisch1` |
+| 1,00 | Die 5 reißt sich los | `abriss1`, `abriss2`, `etikett1`, `swisch1` |
+| 1,19 | Die 5 knallt dem Zuschauer entgegen | `wucht1`, `wucht2`, `wucht3`, `faust3`, `tief1` |
+| 1,66 | Die 5 pocht | `dumpf1`, `faust3`, `zupf2` |
+| 2,00 / 15,90 / 27,97 / 40,82 | Die Ansicht fährt in die Karte hinein | `swisch1`, `zug2`, im Einstieg dazu `tiefluft2` |
+| 3,50 / 18,34 / 29,30 / 43,60 | Die Ansicht geht auf | `swisch1`, `zug1`, `zug2` |
+| 2,30 | Der Balken über der Nummer zieht sich auf | `klebe2`, `balken3` |
+| 2,72 / 22,52 | Eine Zahl sitzt wieder in ihrer Lücke | `puzzle`, `anschlag3`, `faust3`, `zupf2` |
+| 3,31 / 18,28 / 29,08 / 36,18 / 39,20 | Die gelbe Zahl hebt sich ab | `loesen1`, `loesen2`, `etikett1`, `sticker1`, `zug1`, `zug2` |
+| 2,86 / 6,56 | Die Ziffer leuchtet | `dumpf1`, `zug1`, `zug2` |
+| 4,22 bis 5,20 | Karten 1 bis 4 schnellen hervor | `karte1` bis `karte4`, `wisch1`, `faust3` |
+| 4,41 bis 5,39 | Die gelben Reiter klappen auf | `ablage1`, sehr leise |
+| 5,80 bis 6,31 | Die Reiter 1 bis 4 zählen mit | `kloetze1`, `zupf2`, leise |
+| 7,52 / 7,82 | Die 5 holt Schwung und setzt sich auf die Treppe | `wisch1`, `zug2` / `anschlag3`, `ablage2`, `faust3`, `karton1`, `tief1` |
+| 8,95 | „Verloren“: Karte trudelt weg | `trudel1`, `schub1`, `swisch1` |
+| 9,64 | „Geklaut“: Karte wird weggerissen | `klau1`, `klau2`, `wisch1`, `swisch1`, `schub1` |
+| 10,38 / 27,28 / 48,34 / 50,70 | Karte dreht sich um | `swisch1`, `wisch1`, `karte5` |
+| 11,14 / 15,60 / 28,03 / 36,25 / 39,06 / 51,50 | Karte liegt auf | `ablage1` bis `ablage3`, `karte4`, `faust3`; nach den großen Drehungen dazu `anschlag3`, `wucht1` |
+| 11,63 bis 12,45 | Fünf Kacheln rücken zur Zählreihe | `kloetze1`, `zupf2`, von Kachel zu Kachel etwas höher |
+| 13,66 bis 14,50 | Die Kacheln klappen zu Fragezeichen um | `karte2`, `karte3`, `karte5`, `wisch1` |
+| 14,99 / 26,86 / 35,83 / 38,67 / 50,38 | Die nächste Karte schiebt sich herein | `schub1`, `swisch1` |
+| 16,78 / 17,69 / 23,19 / 28,64 / 39,02 / 51,56 | Textmarker | `marker1`, `marker2`, `balken8`, so lang wie der Strich |
+| 19,02 bis 21,23 | 2002, 2003, 2004 rollen weiter und rasten ein | `walze1` / `rast1` bis `rast3`, `puzzle`, `zupf2`, `faust3` |
+| 22,02 | Die Jahreszahlen schieben sich zusammen | `karteschub1`, `zug2` |
+| 22,80 / 24,84 | Kalenderblatt landet und wird abgerissen | `kalender2`, `brief1`, `karton1`, `faust3`, `swisch1` / `riss1`, `kalender1`, `swisch1` |
+| 25,69 / 25,86 | Stempel UNGÜLTIG knallt auf und hebt ab | `stempel1`, `wucht1`, `wucht3`, `faust3`, `tief1`, `swisch1` / `stempel1`, `loesen1`, `zug1` |
+| 30,84 / 32,54 / 33,26 | Unscharf, scharf, wieder unscharf | `fokus2` / `fokus1`, `kamera1`, `zug1` / `fokus2` |
+| 31,08 / 31,70 | Brille kommt und sitzt | `brille3`, `buegel1`, `zug2` / `brille3`, `brille1` |
+| 33,21 / 33,57 | Brille hebt ab und zischt weg | `brille4`, `buegel3` / `swisch1`, `wisch1` |
+| 34,15 / 34,83 | Der Zettel über 25 Euro klatscht auf, ein Kreuz | `wucht2`, `kalender2`, `brief1`, `faust3`, `wisch1` / `kreuz1` |
+| 36,79 | Die Schaltkulisse schlägt auf | `wucht3`, `faust3`, `anschlag3`, `hebel3`, `swisch1` |
+| 37,04 / 37,62 / 37,92 | Gassen, Wählhebel, Raste auf D | `gasse1`, `platteschub2`, `hebel1` / `hebel2` / `hebel2`, `hebel3`, `faust3` |
+| 41,02 | Der Bus kommt und bremst | `busnah1`, läuft beim Bremsen langsamer, dazu `swisch1` |
+| 41,35 | Die 171 fällt in die Anzeige | `puzzle`, `anschlag3`, `faust3`, `swisch1` |
+| 41,90 / 42,20 | Druckluft, LEERFAHRT | `luft2` / `anzeige1`, `walze2` |
+| 42,80 | Der leere Bus gibt Gas und fährt vorbei | `busgas1`, `busnah1` |
+| 44,34 bis 44,80 | Balken über die Rückseite, die 174 reißt sich los | wie im Einstieg, rund 7 dB leiser |
+| 44,97 / 45,27 | Der Raum zieht sich zusammen, die 174 steht groß da | `tiefluft2`, `swisch1` / `tief1`, `wucht1`, `karton1`, `faust3` |
+| 45,90 / 46,33 bis 46,63 | Die Antwortzeile fährt heraus, vier Buchstaben | `lade3`, `zug1` / `schreib1` |
+| 46,72 | Der schwarze Balken knallt über die Antwort | `wucht1`, `wucht2`, `faust3`, `karton1`, `anschlag2`, `anschlag3`, `tief1`, `wisch1`, `balken7` |
+| 47,35 | Die Zeile schüttelt den Kopf | `zug1`, `zug2`, `ablage1` |
+| 48,70 / 49,01 bis 49,51 / 49,60 | Kommentarfeld, sechs Zeichen, Senden | `kommentar2`, `kommentar1`, `zug1` / `tippen1` / `hebel3`, `faust3` |
+
+### Zusätzliche Aufnahmen der Mischung
+
+Alle von Epidemic Sound. Die neu geladenen liegen als `sfx/roh/mix/<name>.48k.wav`; dieselben Nummern stehen in `audio_fuehrerschein.py` unter `NR`. Ob eine Aufnahme mit KI entstanden ist, gibt Epidemic in der Suche nicht an; den Titeln nach sind es echte Aufnahmen. `magnet1` ist dieselbe Aufnahme wie `anschlag1`.
+
+| Datei | Aufnahme | ID | Herkunft |
 |---|---|---|---|
-| 0,05 bis 0,95 | Acht schwarze Balken schießen über die Karte | `balken1`, `balken2`, `balken3`, `balken4`, `balken5`, `balken6`, `balken7`, `balken8` | Je Balken eine andere Datei, 1 bis 4 Klebeband, 5 bis 8 Filzstift, abwechselnd. Auf 0,10 bis 0,15 s kürzen. |
-| 0,05 bis 0,95 | Der Balken schlägt am Ende an | `anschlag1`, `anschlag2` | Trockener Klack auf dem Nachfedern, nicht bei jedem Balken. |
-| 0,95 | Die 5 reißt sich los | `abriss1`, `abriss2` | Endet genau auf dem Aufprall. |
-| 1,02 | Die 5 knallt dem Zuschauer entgegen | `wucht1`, `wucht2`, `tief1` | `wucht1` ist der Schlag, `tief1` leise darunter. Lautestes Geräusch des Films. |
-| 4,20 / 4,55 / 4,90 / 5,20 | Karten 1 bis 4 schnellen hervor | `karte1`, `karte2`, `karte3`, `karte4` (Reserve `karte5`) | Echte Spielkarten, geschnippt und aufgelegt. Die erste Auswahl (laminierte Blätter) klang laut Hörmodell nach nassem Schmatzen und wurde am 02.01.2027 ersetzt. |
-| 5,20 / 15,63 / 35,83 | Karte liegt auf oder kommt zur Ruhe | `ablage1`, `ablage2`, `ablage3` | Echte Plastikkarte auf dem Tisch. |
-| 7,80 | Die 5 setzt sich auf die Treppe | `anschlag3` | Mit `ablage1` leise darunter. |
-| 8,98 | „Verloren“: Karte trudelt weg | `trudel1`, `trudel2` | Wackelndes Foto, am Ende ausblenden. |
-| 9,54 | „Geklaut“: blitzschnell weggezogen | `klau1`, `klau2` | Beide zusammen: Griff, dann Luftzug. |
-| 10,34 / 27,26 / 50,35 | Karte dreht sich um | `wenden1`, `wenden2` | `wenden1` für die kurze Drehung, `wenden2` für die großen. |
-| 11,20 bis 12,30 | Reiter rücken zur Zählreihe | `rast1`, `rast2`, `rast3` | Nur auf drei der fünf Reiter, sonst klappert es. |
-| 12,89 bis 15,63 | Reiter klappen zu Fragezeichen um | `walze2` | Vier Klicks in 0,3 s, einmal. |
-| 16,80 / 28,60 | Textmarker zieht über Datum und 01.06 | `marker1`, `marker2` | Nach der Länge des Strichs kürzen. |
-| 17,80 / 30,10 / 36,00 / 38,90 / 44,28 | Kachel oder Zahl hebt sich ab | `loesen1`, `loesen2` | Leise, nicht bei jeder Zahl. |
-| 19,20 / 20,35 / 21,00 | Walze 2002, 2003, 2004 | `walze1`, `rast1`, `rast2`, `rast3` | `walze1` ist ein altes Rechenwerk, das langsamer wird. Je Jahreszahl ein Stück davon und zum Stehenbleiben ein `rast`. |
-| 22,60 | Kalenderblatt fällt auf die Karte | `kalender1`, `kalender2` | Abreißen, dann Auffallen. |
-| 25,70 | Roter Stempel UNGÜLTIG | `stempel1`, `stempel2`, `wucht3` | `stempel1` mit `wucht3` auf demselben Schlag, das macht ihn schwer. |
-| 30,90 | Brille klappt auf und setzt sich auf | `buegel1`, `buegel2`, `brille1`, `brille2` | Bügel beim Heranfahren, `brille1` beim Aufsetzen. |
-| 30,90 / 32,56 | Unscharf, dann scharf | `fokus1`, `fokus2` | Kameramotor, `fokus1` auf „fahren“. |
-| 34,20 | Brille hebt ab, 25 Euro | `buegel3`, `muenzen1`, `muenzen2` | `muenzen2` auf die Zahl, `muenzen1` ist heller und fällt länger. |
-| 35,90 bis 37,03 | Schaltkulisse, der Knauf rastet auf D ein | `gasse1`, `hebel1`, `hebel2`, `hebel3` | `gasse1` für die Handschaltung, `hebel2` ist ein echter Automatikhebel (zweiter Schlag auf 37,03). |
-| 41,35 / 42,23 | Bus fährt ins Bild und leer vorbei | `bus1`, `bus2`, `bus3` | `bus3` für die Vorbeifahrt, `bus2` ist das Anfahren. Lauteste Stelle auf die größte Nähe legen. |
-| 41,90 | Türen und Druckluft | `tuer1`, `luft1` | Nur eines von beiden. |
-| 42,23 | Anzeige springt auf LEERFAHRT | `anzeige1` | Klappanzeige, zwölf Klicks in 0,8 s. |
-| 46,66 bis 47,30 | Schwarzer Balken über die 174 | `balken7`, `anschlag3` | Derselbe Klang wie im Einstieg, langsamer. |
-| 48,70 | Kommentarfeld springt auf | `kommentar1`, `kommentar2` | Einzelne Wasserblase beziehungsweise Plopp mit dem Mund, keiner App nachempfunden. |
-| 48,90 bis 50,20 | „174 = “ wird getippt | `tippen1` | Finger auf einem Tablet, zehn Anschläge. Nach der Zahl der Zeichen schneiden. |
-| 2,70 / 50,35 | Ansicht fährt auf, Schluss läuft in den Anfang | `zug1`, `zug2` | Luftzug von Stoff, leise. `zug1` darf über die Naht laufen. |
+| `puzzle` | Toys, Puzzle, Toddlers, Wooden Piece, Place Onto Board | f3daaf58-b521-43fb-82c0-75bf0da9565f | neu geladen |
+| `sticker1` | Sticker, Security, Rip Fast From Cardboard Box | 5760653e-e043-4d8f-b840-9ad73379a1c3 | neu geladen |
+| `etikett1` | Tape, Label, Peel Quickly, Hard, From Surface | 4c829109-caed-4ba8-9e0e-b55d9b71b87b | neu geladen |
+| `faust3` | Wood Floor, Fist Hit, Thud 03 | 97809131-7892-415d-be3f-cb5d98cc9d08 | neu geladen |
+| `schub1` | Playing Card, Single, Slide, Pass On Table | 4a018eba-b422-4bc8-891d-5a32b290e17c | neu geladen |
+| `busnah1` | Vehicles, Bus, Exterior, Copenhagen City Bus, Door, Open, Close, Drive Away, Beep | 82bc1d72-46cd-48d1-a990-250b93cc5030 | neu geladen, nur ab 10,3 s, davor piept die Tür |
+| `busgas1` | Vehicles, Bus, Arrive, Pass, By, Brake, Screech, Creak, Medium Distance | a19b863a-e09e-4f35-b099-15a60cc056c4 | neu geladen, nur ab 29,1 s, davor quietscht die Bremse |
+| `luft2` | Air, Burst, Bus, Air Burst, Exterior, Slapback | cf788a9b-9f7e-40f2-8cc9-227f9008b149 | neu geladen |
+| `brille3` | Objects, Fashion, Glasses, Put On Table | d068b66c-1f4e-413d-8728-c9dc67edb65a | neu geladen |
+| `brille4` | Glasses, Put On Table 02 | 2822e25c-149e-4524-b05f-2cb750387c45 | neu geladen |
+| `lade3` | Office Supplies, Paper Drawer Tray, Plastic, Slide Open 01 | a3fd6b82-2df7-464a-bea1-a8481ce6b84d | neu geladen |
+| `riss1` | Paper, Rip, Paper Sheets, Single 01 | 336e466e-c4b2-492c-b77f-2b50776db71f | neu geladen |
+| `schreib1` | Communications, Typewriter, Olympia, Single Key | e2448814-bcdd-4c95-a2ee-776cbd2e18b4 | neu geladen |
+| `kreuz1` | Objects, Writing, Pen On Paper, Letter X | 8092a233-8b9e-47ed-829c-b06f39ff0aca | neu geladen |
+| `magnet1` | Objects, Household, Magnet, Stick On Refrigerator Door 02 | 9cfff36c-b1e2-4fe8-b160-5b452037b39d | vorhanden: `resturlaub/sfx/magnet1` |
+| `brief1` | siehe `neuwahl/SOUNDS.md` | cda39aae-673d-4bae-a99c-d47d84d646fe | vorhanden: `neuwahl/sfx/brief1` |
+| `zupf2` | siehe `neuwahl/SOUNDS.md` | 3286266d-0c20-443a-a04a-915f05af30b2 | vorhanden: `neuwahl/sfx/zupf2` |
+| `dumpf1` | siehe `maenner45/SOUNDS.md` | 592c2c17-b7b9-4352-9a26-e3cc3e89e9e7 | vorhanden: `maenner45/sfx/dumpf1` |
+| `kamera1` | siehe `resturlaub/SOUNDS.md` | a34c1033-3997-4d96-a5db-e3c36e4f8c3c | vorhanden: `resturlaub/sfx/kamera1` |
+| `karteschub1` | siehe `resturlaub/SOUNDS.md` | 604c921e-5e19-429e-88a7-6319719f8423 | vorhanden: `resturlaub/sfx/karteschub1` |
+| `klebe2` | siehe `resturlaub/SOUNDS.md` | 38dd5a21-3b1f-4214-9329-30929084331c | vorhanden: `resturlaub/sfx/klebe2` |
+| `kloetze1` | siehe `resturlaub/SOUNDS.md` | 48629ad9-2a10-49a0-ac52-cdf724b4a8b6 | vorhanden: `resturlaub/sfx/kloetze1` |
+| `karton1` | siehe `steuern_popup/SOUNDS.md` | d68ab8e5-502c-4871-a7c5-f01bcc554e2d | vorhanden: `steuern_popup/sfx/karton1` |
+| `platteschub2` | Stone, Slab, Scrape 07 | 297b7435-938f-4dee-a9ee-5f39cf00d7df | vorhanden: `nato/sfx/platteschub2` |
+| `tiefluft2` | Swooshes, Whoosh, Deep, Movement Slow, Low | 6343510c-8ce2-404b-b499-31785f8e9b21 | vorhanden: `nato/sfx/tiefluft2` |
+| `swisch1` | siehe `urlaub2027/SOUNDS.md` | 0b66a972-0aa7-4886-a1ae-f06cf284d626 | vorhanden: `urlaub2027/sfx/swisch1` |
+| `wisch1` | siehe `urlaub2027/SOUNDS.md` | 3f1dd139-e30d-4d23-b7af-446f763a33f4 | vorhanden: `urlaub2027/sfx/wisch1` |
 
-### Dateien
+### Dateien der ersten Auswahl
+
+Nicht gebraucht wurden am Ende `balken6`, `brille2`, `buegel2`, `bus1`, `bus2`, `bus3`, `luft1`, `muenzen1`, `muenzen2`, `stempel2`, `trudel2`, `tuer1`, `wenden1` und `wenden2`.
 
 „Schlag“ ist die lauteste Stelle nach dem Dateianfang. Diese Stelle gehört auf das Bild, der Dateianfang liegt also um so viel früher. „Ausschnitt“ nennt die Sekunden in der Aufnahme.
 

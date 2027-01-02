@@ -1,0 +1,139 @@
+Zeit (s)	Bild	Dateien	Pegel (dB gegen die Stimme)
+0,04	Ein schwarzer Balken schießt über die Zeile	balken5 faust3 anschlag1	-0,0
+0,14	Ein schwarzer Balken schießt über die Zeile	balken3 faust3 anschlag2	-1,0
+0,23	Ein schwarzer Balken schießt über die Zeile	balken8 faust3 magnet1	0,5
+0,32	Ein schwarzer Balken schießt über die Zeile	balken2 faust3 anschlag1	-0,4
+0,41	Ein schwarzer Balken schießt über die Zeile	balken7 faust3 anschlag2	1,1
+0,49	Ein schwarzer Balken schießt über die Zeile	balken4 faust3 magnet1	0,2
+0,59	Ein schwarzer Balken schießt über die Zeile	balken7 faust3 anschlag1	1,6
+0,69	Ein schwarzer Balken schießt über die Zeile	balken1 faust3 anschlag2	0,7
+0,88	Ein schwerer Balken schlägt auf	wucht2 faust3 karton1 magnet1 wisch1	4,0
+1,00	Die Zahl reißt sich los	abriss2 etikett1 abriss1 swisch1	1,5
+1,19	Die 5 knallt dem Zuschauer entgegen	wucht1 wucht2 faust3 wucht3 tief1	7,5
+1,66	Die 5 pocht wie ein Herz	dumpf1 faust3 zupf2	-2,5
+2,00	Die Ansicht fährt in die Karte hinein	swisch1 zug2 tiefluft2	-4,0
+2,30	Der Balken über der Nummer zieht sich auf	klebe2 balken3	-8,0
+2,72	Die 5 sitzt wieder in der Nummer	puzzle anschlag3 faust3 zupf2	-1,5
+2,86	Die Ziffer leuchtet und wächst kurz	dumpf1 zug2	-13,0
+3,31	Die gelbe Zahl hebt sich ab	loesen2 sticker1 zug1	-9,5
+3,50	Die Ansicht geht auf	swisch1 zug2	-10,0
+4,22	Frühere Karte 1 schnellt hervor	karte1 wisch1 faust3	-3,5
+4,41	Reiter 1 klappt auf	ablage1	-14,0
+4,55	Frühere Karte 2 schnellt hervor	karte3 wisch1 faust3	-3,0
+4,74	Reiter 2 klappt auf	ablage1	-13,5
+4,89	Frühere Karte 3 schnellt hervor	karte2 wisch1 faust3	-2,5
+5,08	Reiter 3 klappt auf	ablage1	-13,0
+5,20	Frühere Karte 4 schnellt hervor	karte4 wisch1 faust3	-2,0
+5,39	Reiter 4 klappt auf	ablage1	-12,5
+5,80	Reiter 1 zählt mit	kloetze1 zupf2	-16,0
+5,97	Reiter 2 zählt mit	kloetze1 zupf2	-15,2
+6,14	Reiter 3 zählt mit	kloetze1 zupf2	-14,4
+6,31	Reiter 4 zählt mit	kloetze1 zupf2	-13,6
+6,56	Die Ziffer leuchtet und wächst kurz	dumpf1 zug1	-13,0
+7,52	Die 5 holt Schwung	wisch1 zug2	-9,0
+7,82	Die 5 setzt sich als fünfte Stufe auf die Treppe	anschlag3 ablage2 faust3 karton1 tief1	1,0
+8,95	Die erste Karte trudelt davon	schub1 trudel1 swisch1	-5,0
+9,70	Die zweite Karte wird weggerissen	klau1 klau2 wisch1 swisch1 schub1	-1,0
+10,38	Die Karte dreht sich um	swisch1 wisch1 karte5	-7,0
+11,14	Die Karte landet auf dem Tisch	ablage1 karte4 faust3	-6,5
+11,63	Kachel 1 rückt an ihren Platz	kloetze1 zupf2	-8,0
+11,84	Kachel 2 rückt an ihren Platz	kloetze1 zupf2	-7,5
+12,04	Kachel 3 rückt an ihren Platz	kloetze1 zupf2	-7,0
+12,24	Kachel 4 rückt an ihren Platz	kloetze1 zupf2	-6,5
+12,45	Kachel 5 rückt an ihren Platz	kloetze1 zupf2 faust3	-5,5
+13,66	Kachel 1 klappt zum Fragezeichen um	karte5 wisch1	-8,5
+13,87	Kachel 2 klappt zum Fragezeichen um	karte2 wisch1	-8,0
+14,08	Kachel 3 klappt zum Fragezeichen um	karte5 wisch1	-7,5
+14,29	Kachel 4 klappt zum Fragezeichen um	karte3 wisch1	-7,0
+14,50	Kachel 5 klappt zum Fragezeichen um	karte5 wisch1	-6,5
+14,99	Die nächste Karte schiebt sich herein	schub1 swisch1	-6,0
+15,60	Die Karte landet auf dem Tisch	ablage2 karte4 faust3	-6,5
+15,90	Die Ansicht fährt in die Karte hinein	swisch1 zug2	-8,0
+16,78	Der Textmarker zieht über die Stelle	marker1 balken8	-8,5
+17,69	Der Textmarker zieht über die Stelle	marker2 balken8	-8,5
+18,28	Die gelbe Zahl hebt sich ab	loesen1 etikett1 zug1	-9,5
+18,34	Die Ansicht geht auf	swisch1 zug2	-10,0
+19,02	Die Jahreszahl rollt weiter	walze1 zug1	-8,0
+19,39	Die Jahreszahl rastet ein	rast1 puzzle zupf2 faust3	-7,0
+20,20	Die Jahreszahl rollt weiter	walze1 zug2	-8,0
+20,55	Die Jahreszahl rastet ein	rast2 puzzle zupf2 faust3	-6,5
+20,80	Die Jahreszahl rollt weiter	walze1 zug1	-8,0
+21,15	Die Jahreszahl rastet ein	rast3 puzzle zupf2 faust3	-6,0
+22,20	Die Jahreszahlen schieben sich zusammen	karteschub1 zug2	-10,0
+22,68	Es rastet ein	puzzle anschlag3 faust3 zupf2	-5,5
+22,90	Das Kalenderblatt landet auf der Karte	swisch1 kalender2 brief1 faust3 karton1	-3,0
+23,19	Der Textmarker zieht über die Stelle	marker1 balken8	-8,5
+24,84	Das Kalenderblatt wird abgerissen	riss1 kalender1 swisch1	-5,5
+25,69	Der rote Stempel UNGÜLTIG knallt auf die Karte	swisch1 stempel1 wucht3 faust3 wucht1 tief1	5,5
+25,86	Der Stempel hebt wieder ab	stempel1 loesen1 zug1	-11,0
+26,86	Die nächste Karte schiebt sich herein	schub1 swisch1	-6,0
+26,99	Das Alte wird aus dem Bild gefegt	wisch1 swisch1 schub1	-6,0
+27,28	Die Karte dreht sich um	swisch1 wisch1 karte5	-5,0
+27,97	Die Ansicht fährt in die Karte hinein	swisch1 zug2	-8,0
+28,03	Die Karte landet auf dem Tisch	ablage3 karte4 faust3 anschlag3 wucht1	-4,0
+28,64	Der Textmarker zieht über die Stelle	marker2 balken8	-8,5
+29,08	Die gelbe Zahl hebt sich ab	loesen2 sticker1 zug2	-9,5
+29,30	Die Ansicht geht auf	swisch1 zug1	-10,0
+30,84	Das Bild verschwimmt	fokus2	-9,5
+31,08	Die Brille gleitet heran, die Bügel klappen auf	brille3 buegel1 zug2	-7,5
+31,70	Die Brille sitzt	brille3 brille1	-3,5
+32,54	Das Bild klappt scharf	fokus1 kamera1 zug1	-6,0
+33,21	Die Brille geht wieder	brille4 buegel3	-7,5
+33,26	Das Bild verschwimmt	fokus2	-9,5
+33,57	und zischt aus dem Bild	swisch1 wisch1	-7,0
+34,15	Der Zettel über 25 Euro klatscht auf die Karte	wisch1 wucht2 kalender2 brief1 faust3	1,0
+34,83	Ein Kreuz mit dem Kugelschreiber	kreuz1	-9,0
+35,83	Die nächste Karte schiebt sich herein	schub1 swisch1	-6,0
+36,18	Die gelbe Zahl hebt sich ab	loesen1 etikett1 zug2	-9,5
+36,25	Die Karte landet auf dem Tisch	ablage1 karte4 faust3	-6,5
+36,79	Die Schaltkulisse schlägt auf die Karte	swisch1 hebel3 anschlag3 wucht3 faust3	-2,0
+37,04	Die Gassen fahren zur geraden Gasse zusammen	gasse1 platteschub2 hebel1	-6,0
+37,62	Der Wählhebel gleitet durch die Gasse	hebel2	-8,0
+37,92	Der Wählhebel rastet auf D ein	hebel2 hebel3 faust3	-0,5
+38,67	Die nächste Karte schiebt sich herein	schub1 swisch1	-6,0
+39,02	Der Textmarker zieht über die Stelle	marker1 balken8	-8,5
+39,06	Die Karte landet auf dem Tisch	ablage2 karte4 faust3	-6,5
+39,20	Die gelbe Zahl hebt sich ab	loesen2 sticker1 zug1	-9,5
+40,82	Die Ansicht fährt in die Karte hinein	swisch1 zug2	-8,0
+41,02	Der Bus kommt angefahren und bremst	busnah1	-4,5
+41,02	Fahrtwind des Busses	swisch1	-12,0
+41,35	Die 171 fällt in die Anzeige des Busses	swisch1 puzzle anschlag3 faust3	-5,0
+41,72	Die Wartenden bewegen die Arme	zug2	-13,0
+41,90	Druckluft an der Haltestelle	luft2	-6,0
+42,14	Die Anzeige klappt auf LEERFAHRT	anzeige1 walze2	-7,0
+42,96	Der leere Bus gibt Gas und fährt vorbei	busgas1 busnah1	-4,0
+43,10	Die Wartenden bewegen die Arme	zug1	-13,0
+43,60	Die Ansicht geht auf	swisch1 zug2	-10,0
+44,34	Ein schwarzer Balken schießt über die Zeile	balken5 faust3 anschlag1	-7,3
+44,49	Ein schwarzer Balken schießt über die Zeile	balken3 faust3 anschlag2	-7,3
+44,61	Ein schwarzer Balken schießt über die Zeile	balken8 faust3 magnet1	-8,5
+44,77	Ein schwerer Balken schlägt auf	wucht2 faust3 karton1 anschlag1 wisch1	-6,0
+44,80	Die Zahl reißt sich los	abriss2 etikett1 abriss1 swisch1	-3,5
+44,97	Der Raum zieht sich um die Zahl zusammen	tiefluft2 swisch1	-12,0
+45,27	Die 174 steht groß im Raum	faust3 karton1 wucht1 tief1	-1,0
+45,90	Die Antwortzeile fährt heraus	lade3 zug1	-8,0
+46,33	Buchstabe 1 schlägt auf	schreib1	-9,5
+46,41	Buchstabe 2 schlägt auf	schreib1	-8,5
+46,55	Buchstabe 3 schlägt auf	schreib1	-9,5
+46,63	Buchstabe 4 schlägt auf	schreib1	-8,5
+46,72	Der schwarze Balken knallt über die Antwort auf die 174	wucht2 faust3 karton1 anschlag2 wisch1 anschlag3 wucht1 tief1	5,0
+46,72	Filzstift im Anflug	balken7	-5,0
+47,35	Die Zeile schüttelt den Kopf	zug2 zug1 ablage1	-10,0
+48,34	Die Karte dreht sich um	swisch1 wisch1 karte5	-7,0
+48,70	Das Kommentarfeld springt auf	kommentar2 kommentar1 zug1	-5,0
+49,01	Ein Zeichen wird getippt	tippen1	-10,5
+49,11	Ein Zeichen wird getippt	tippen1	-9,5
+49,21	Ein Zeichen wird getippt	tippen1	-10,5
+49,31	Ein Zeichen wird getippt	tippen1	-9,5
+49,41	Ein Zeichen wird getippt	tippen1	-10,5
+49,51	Ein Zeichen wird getippt	tippen1	-9,5
+49,60	Der Knopf zum Senden wird gedrückt	hebel3 faust3	-7,5
+50,24	Das Alte wird aus dem Bild gefegt	wisch1 swisch1 schub1	-6,0
+50,38	Die Karte holt Schwung	schub1 swisch1	-12,0
+50,70	Die Karte dreht sich um	swisch1 wisch1 karte5	-5,0
+51,50	Die Karte landet auf dem Tisch	ablage3 karte4 faust3 anschlag3 wucht1	-4,0
+51,56	Der Textmarker zieht über die Stelle	marker2 balken8	-8,5
+51,98	Die gelbe Zahl hebt sich ab	loesen1 etikett1 zug1	-13,0
+52,12	Ein schwerer Balken schlägt auf	wucht2 faust3 karton1 anschlag1 wisch1	1,5
+52,21	Ein schwarzer Balken schießt über die Zeile	balken7 faust3 anschlag2	-0,6
+52,31	Ein schwarzer Balken schießt über die Zeile	balken1 faust3 magnet1	-1,5

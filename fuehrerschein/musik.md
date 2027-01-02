@@ -15,7 +15,7 @@ Nicht noch einmal verwendet: Displaced, Last Level Pt. 2, Midnight Specials, It'
 ## Warum „Special Delivery“
 
 - **Der Charakter passt am besten.** Epidemic beschreibt es als verspielt, schrullig, selbstbewusst und entschlossen. Das trifft „frech und leicht gerissen“, ohne albern zu werden.
-- **Der Schlag sitzt auf dem Einstieg.** Der Film beginnt mit dem dichtesten Teil des Stücks. Der dritte Schlag liegt bei 1,05 s und damit 0,03 s neben dem Aufprall der 5 (1,02 s).
+- **Der Schlag sitzt auf dem Einstieg.** Der Film beginnt mit dem dichtesten Teil des Stücks. Der dritte Schlag liegt bei 1,05 s. Im fertigen Film prallt die 5 erst bei 1,19 s auf; die Mischung verschiebt die Musik deshalb um 0,145 s, damit beides zusammenfällt (siehe „In der Mischung“).
 - **Es gibt eine echte Atempause.** Auf 43,98 s fällt der letzte Schlag eines Trommelteils, danach klingt alles aus. Genau dort fragt Tom „Und die Hundertvierundsiebzig?“.
 - **Die Naht braucht keinen Schnitt.** Die Takte 50, 51 und 52 stehen auch in der Aufnahme hintereinander, das Stück läuft also einfach weiter.
 
@@ -68,3 +68,15 @@ Gemessen: An keinem Schnitt liegt direkt vor der Eins ein Knacken über dem übl
 - Im Sprachband liegt sie über den ganzen Film 20 dB unter der Stimme. In den ersten 16 s, also in den Hörproben, sind es 18,5 dB (Special Delivery), 17,8 dB (Drummer's Game 1) und 19,2 dB (Don't Funk with Me), weil dort die vollen Teile spielen.
 - Die Hörproben haben −14,0 bis −14,1 LUFS bei höchstens −1,3 dB Spitze. Sie enthalten nur Stimme und Musik, noch keine Geräusche.
 - Idee für die Mischung: Solange das Bild unscharf ist (30,9 bis 32,6 s), auch die Musik dumpf machen und auf „fahren“ wieder öffnen.
+
+## In der Mischung (Stand 02.01.2027)
+
+`audio_fuehrerschein.py` nimmt „Special Delivery“ aus `sfx/musik_delivery.48k.wav` und verarbeitet das Stück so:
+
+- **Lage:** Die Schleife ist um 0,145 s nach hinten verschoben (`SCHUB`), damit der dritte Schlag genau auf den Aufprall der 5 bei 1,19 s fällt. Alle Zeiten in der Schnitt-Tabelle liegen im Film also 0,145 s später. Verschiebt sich der Aufprall deutlich, muss dieser Wert mitgehen.
+- **Pegel:** Im Sprachband liegt die Musik in jedem Abschnitt 20 dB unter der Stimme (gemessen 19,9 bis 20,3 dB).
+- **Atempause:** Von 44,15 bis 46,15 s ist sie knapp 10 dB leiser als im Mittel des Films, danach kommt sie bis zur Schleife rund 2 dB kräftiger zurück.
+- **Unscharfes Bild:** Solange das Bild verschwommen ist, klingt auch die Musik dumpf.
+- **Naht:** Der Sprung zwischen letztem und erstem Sample ist kleiner als der übliche Schritt daneben, es ist also kein Knacken zu erwarten.
+
+Auch die Mischung ist nur gemessen, angehört hat sie niemand.
