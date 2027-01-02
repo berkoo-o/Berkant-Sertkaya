@@ -1,0 +1,13 @@
+{"width": 1080, "height": 1920, "fps": 50, "crf": 16, "upload": ["_mit_Musik"],
+ "blender": {"cwd": "silvester_bilanz/blender", "pattern": "f%04d.png", "procs": 2, "stark": {"breite": 1080, "spp": 48, "procs": 3}, "env": {"FPS": "50"},
+  "cmds": [
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "0", "330"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "330", "660"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "660", "990"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "990", "1320"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "1320", "1650"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "1650", "1980"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "1980", "2300"],
+   ["run.py", "film", "anim", "1080", "20", "{OUT}", "2300", "2618"]],
+  "overlay": {"script": "silvester_bilanz/ov.mjs"}, "filter": 2},
+ "jobs": [{"name": "Silvester_Bilanz", "frames": 2618, "audio": [{"file": "mix_silvester_music.flac", "suffix": "_mit_Musik"}, {"file": "mix_silvester_nomusic.flac", "suffix": "_nur_Effekte"}]}]}

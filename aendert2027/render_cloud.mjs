@@ -1,0 +1,9 @@
+// Fertiges Video in der Cloud rendern: node aendert2027/render_cloud.mjs <ordner> <teil> <teile> [n]   (je Teil ein eigener Prozess; fertige Abschnitte werden übersprungen)
+import {launch} from '../kit/gpu.mjs'; import {spawn} from 'node:child_process'; import {once} from 'node:events'; import fs from 'node:fs';
+const [, , dir, ka, ma, n = '16'] = process.argv, k = +ka, m = +ma, N = 2836, CH = 142, b = await launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}});
+p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(`http://localhost:8780/aendert2027/video.html?fps=50&n=${n}`); await p.waitForFunction('window.ready===true', null, {timeout: 300000}); if (await p.evaluate(() => window.TOTAL) !== N) {console.log('ERR TOTAL'); process.exit(1);}
+for (let c = k; c * CH < N; c += m) {const a = c * CH, e = Math.min(N, a + CH), f = `${dir}/c_${String(c).padStart(2, '0')}.mp4`; if (fs.existsSync(f + '.ok')) continue; const t0 = Date.now();
+  const x = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '50', '-c:v', 'png', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '1', f], {stdio: ['pipe', 'inherit', 'inherit']}), zu = once(x, 'close');
+  for (let i = a; i < e; i++) {await p.evaluate(i => window.renderFrame(i), i); if (!x.stdin.write(await p.screenshot({type: 'png', timeout: 300000}))) await once(x.stdin, 'drain');}
+  x.stdin.end(); const [code] = await zu; if (code) {console.log('ERR ffmpeg', c); process.exit(1);} fs.writeFileSync(f + '.ok', ''); console.log(`Abschnitt ${c} (${a}-${e}) ${((Date.now() - t0) / 1000 / (e - a)).toFixed(2)} s je Bild`);}
+await b.close(); console.log('TEIL FERTIG', k);

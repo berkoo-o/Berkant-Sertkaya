@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Rückblick 2026 · Textebene Stiltest</title>
+<style>html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}#ov{position:absolute;inset:0}</style>
+<link rel="stylesheet" href="../schrift/schrift.css"></head><body class="bild-nacht ebene" style="--ton:rgb(58 66 92);--oben:.30;--unten:.72">
+<div id="ov"><div id="shade"></div><div id="tx"></div><div id="subw"><span id="sub"></span></div><div id="src"></div><div id="cta"></div></div>
+<script type="module">
+import {textebene} from '../schrift/schrift.js';
+const TITEL = [['t', 6.35, 11.6, 'April<small>Artemis 2, der Rekordflug</small>']];
+const SUB = [[0.0, 3.04, 'Das ist 2026 alles passiert,'], [3.12, 5.70, 'und mindestens einen Monat hast du schon vergessen.'], [5.85, 8.28, 'Im April fliegen vier Menschen um den Mond,'], [8.33, 11.5, 'weiter weg von der Erde als je ein Mensch zuvor.']];
+const QUELLEN = [[0, 'Stiltest · Modell vereinfacht'], [8.5, 'Originalaufnahme: NASA, Artemis 2, April 2026']];
+const setOv = textebene({TITEL, SUB, QUELLEN}); window.setT = t => setOv(t); window.ready = document.fonts.ready.then(() => {setOv(0); return 1});
+</script></body></html>

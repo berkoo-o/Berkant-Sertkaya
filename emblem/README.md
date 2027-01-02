@@ -2,6 +2,26 @@
 
 **Gewählt am 28.12.2026: die „Wortkugel“** (aus `auswahl9/`, Nr. 2). „function“ steht in zwei Zeilen als Kugel, daneben der Slogan „Die Welt klar erklärt.“ in Outfit 600. Fertige Dateien in `marke/final/`, Bauanleitung im Kopf von `marke/marke.html` und `marke/bau.mjs`, Vektoren in `marke/kugel/` (`einfarbig.svg` groß, `klein.svg` für kleine Größen, `profil.svg`, `profil_tiktok.svg` mit Platz für den Plus-Knopf), gezeichnet mit `auswahl9/wort2/bau.py`. Alles darunter ist Archiv.
 
+**Offen seit dem 29.12.2026: elfte Auswahl, drei exakt konstruierte Logos (Nummern 77 bis 79), in `auswahl11/`.** Zur zehnten Auswahl schrieb der Nutzer: „Ne Alles zu gezeichnet“. Deshalb keine Handschrift mehr, sondern gleich breite Bahnen, exakte Bögen und volle Farbflächen wie bei „Band“, „Labyrinth“ und „Kurve“ aus `auswahl2/`, weiterhin flach und ohne Gegenstände. Dateien: `Uebersicht.png`, `Profilbild_<Nr>.png` (77 auch in Petrol und Rot), `Logo_77_bewegt.mp4` (3 s, ohne Ton), `zeichen/` (Vektoren, durchsichtige PNG), `quellen/bau.py` (alle Maße), `quellen/runde1/` (zwölf erste Entwürfe). Die Wortkugel bleibt das offizielle Logo, bis der Nutzer sich entscheidet.
+
+| Nr. | Name | Idee | Schwäche laut KI-Betrachtern (vor der letzten Korrektur) |
+|---|---|---|---|
+| 77 | Der Tausch (Empfehlung) | zwei Bahnen drehen drei Viertel im Kreis, dann tauschen innen und außen die Plätze | erinnert manche an eine Schnecke oder die Buchstaben C und S |
+| 78 | Der Seitenwechsel | zwei Bahnen laufen nebeneinander, dann kreuzt die rote hinüber | kann als X gelesen werden |
+| 79 | Die Umkehr | in der Kurve wird jede Bahn zur Lücke und jede Lücke zur Bahn | kann als schräges m gelesen werden; die Flächen berühren sich nur an zwei Ecken, vor dem Sticken lösen |
+
+Aussortiert: c2 (Sichel mit Balken, zwei Betrachter dachten an Hammer und Sichel) und d2 (wirkte verrutscht). Eine rechtliche Markenprüfung fehlt.
+
+**Abgelehnt („alles zu gezeichnet“): zehnte Auswahl vom 29.12.2026, drei gezeichnete Logos (Nummern 74 bis 76), in `auswahl10/`.** Wunsch des Nutzers: „es soll 2d und keine Gegenstände oder Objekte - eine Zeichnung eine schraffur oder sonstiges etwas einfaches aber wiedererkennbares und ein Unikat“. Dateien: `Uebersicht.png`, `Profilbild_<Nr>.png`, `Logo_74_bewegt.mp4` (zeichnet sich selbst, 3,4 s, ohne Ton), `zeichen/` (Vektoren und durchsichtige PNG), `quellen/` (Bauskripte, verworfene Entwürfe). Die Wortkugel bleibt das offizielle Logo, bis der Nutzer sich entscheidet.
+
+| Nr. | Name | Idee | Schwäche laut KI-Betrachtern |
+|---|---|---|---|
+| 74 | Der fünfte Strich (Empfehlung) | vier Schraffurstriche, ein kräftiger Zug fasst sie zusammen | wird als Strichliste gelesen; das Motiv ist bekannt, laut einer Websuche gibt es in den USA Markenanmeldungen für ähnliche Strichlisten-Zeichen auf Kleidung (Suchtreffer bei trademarks.justia.com, der genaue Eintrag ließ sich von hier nicht nachprüfen) |
+| 75 | Der Durchbruch | ein Strich dreht eine Runde und bricht gerade durch sich selbst | nah am Häkchen im Kreis und am Ø, dafür klein am klarsten |
+| 76 | Zwei Richtungen | Schraffur, die mittendrin die Richtung wechselt | erinnert an einen Volleyball |
+
+Wichtig für weitere Entwürfe: Das Logo von „schraffuren“ ist ein weißer Zickzack-Kritzelstrich mit runden Enden auf fast Schwarz, so etwas ist tabu. Der Entwurf „Spurwechsel“ (S-Schwung mit abgewinkelten Querstrichen, `quellen/verworfen/Spurwechsel.svg`) wurde aussortiert, weil alle drei Betrachter entfernt eine Rune, Hakenkreuz-Teile oder die Wolfsangel sahen. Eine rechtliche Markenprüfung fehlt für alle drei.
+
 **Aktueller Stand (achte Auswahl, 25.12.2026):** Zehn neue Logos, Nummern 64 bis 73, in `auswahl8/`: `Uebersicht.png`, `Kleidung.jpg` (T-Shirts aus Blender), `Profilbild_<Nr>.png` (1080 × 1080), `zeichen/Logo_<Nr>.svg` und `_durchsichtig.png` (einfarbig), `zeichen/Profilbild_<Nr>.svg`, `quellen/` (alle 18 Entwürfe, Bauskripte). Vorgabe des Nutzers: „passend für mich, nicht zu viel, nicht zu wenig“, also eine Idee, die man in einer Sekunde erkennt, rund 5 bis 14 Formen, kräftige frische Farben. Noten von drei KI-Testzuschauern ohne Erklärung (bleibt hängen, gern getragen, passt zum Kanal; Schnitt von 10):
 
 | Nr. | Name | Idee | Schnitt | Bekannte Schwäche |

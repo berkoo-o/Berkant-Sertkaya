@@ -55,10 +55,10 @@ blender_holen() {
 projekt_holen() {   # nur kit und die Ordner dieses Videos, ohne Verlauf und ohne fertige Videos
   export GIT_TERMINAL_PROMPT=0; local cwd g="git -C $P"
   [ -d "$P/.git" ] || { rm -rf "$P"; versuche git clone -q --depth 1 --filter=blob:none --no-checkout -b "$ZWEIG" "$QUELLE" "$P" || return 1; }
-  versuche $g fetch -q --depth 1 --filter=blob:none origin "$ZWEIG" || return 1
+  versuche $g fetch -q --depth 1 --filter=blob:none origin "${STAND:-$ZWEIG}" || return 1   # STAND=<voller Commit> legt den Stand fest
   cwd=$($g show "FETCH_HEAD:$ORDNER/render.json" | grep -o '"cwd": *"[^"]*"' | head -1 | sed 's/.*"cwd": *"//; s/"$//'); [ -n "$cwd" ] || { sagt "$ORDNER/render.json hat keinen Block blender"; return 1; }
   $g config core.sparseCheckout true; $g config core.sparseCheckoutCone false; mkdir -p "$P/.git/info"
-  printf '%s\n' '/*' '!/*/' '/kit/' "/$ORDNER/" "/${cwd%%/*}/" '!/*/renders/' '!/*/social/' > "$P/.git/info/sparse-checkout"
+  printf '%s\n' '/*' '!/*/' '/kit/' '/schrift/' "/$ORDNER/" "/${cwd%%/*}/" '!/*/renders/' '!/*/social/' > "$P/.git/info/sparse-checkout"
   versuche $g reset -q --hard FETCH_HEAD || return 1
   sagt "Projekt: $($g log -1 --format='%h %s' | cut -c1-90)"
 }
